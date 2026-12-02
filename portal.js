@@ -209,7 +209,7 @@
           classificacao: "SUPRIMENTOS",
           badge: "PLANILHA",
           icone: "shield",
-          imagem: "/imagens/capa_excel.png"
+          imagem: "imagens/capa_excel.png"
         },
         {
           titulo: "Almoxarifado",

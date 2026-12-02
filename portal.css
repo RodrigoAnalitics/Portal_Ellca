@@ -1,1902 +1,1826 @@
-/* ==========================================================================
-   1. VARIÁVEIS GLOBAIS DE LAYOUT, CORES ISOLADAS POR PÁGINA E ANIMAÇÕES
-   ========================================================================== */
-:root {
-  /* Paleta padrão de fallback (Dashboard / Azul) */
-  --cor-primaria: #3b82f6;
-  --cor-secundaria: #1d4ed8;
-  --cor-destaque: #93c5fd;
-  --cor-sucesso: #2dd4bf;
-  --cor-alerta: #facc15;
-  --cor-borda-suave: rgba(59, 130, 246, 0.34);
-  --cor-borda-forte: rgba(147, 197, 253, 0.78);
-  --cor-glow-rgb: 59, 130, 246;
-  --cor-bg-rgb: 15, 23, 42;
+(function iniciarPortalClone() {
+  // ------------------------------------------------------------------------
+  // 0. RESOLVEDOR AUTOMÁTICO DE BASE DO PROJETO (EVITA 404 NO GITHUB PAGES)
+  //    Como o portal.js está na raiz do repositório, descobrimos a URL raiz
+  //    a partir do próprio src do script e resolvemos imagens e páginas sem
+  //    depender de "/" ou de níveis fixos de "../".
+  // ------------------------------------------------------------------------
+  function obterBaseUrlPortal() {
+    const scriptAtual =
+      document.currentScript ||
+      Array.from(document.scripts).find((s) => /(?:^|\/)portal\.js(?:[?#]|$)/i.test(s.src || ""));
 
-  /* Respiros ampliados da página e seções */
-  --page-max-w: clamp(300px, 98.5vw, 1780px);
-  --page-pad-y: clamp(10px, 1.5vh, 18px);
-  --page-pad-x: clamp(10px, 1.2vw, 20px);
-  --page-gap: clamp(8px, 1.1vh, 12px);
+    if (scriptAtual && scriptAtual.src) {
+      try {
+        return new URL("./", scriptAtual.src).href;
+      } catch {}
+    }
 
-  /* Dimensões padrão dos cards em grade / carrossel */
-  --card-w: clamp(244px, 21.2vw, 342px);
-  --card-h: clamp(306px, 41vh, 376px);
-  --card-img-h: clamp(106px, 13.8vh, 160px);
+    const pathname = String(window.location.pathname || "/");
+    const pastasInternas = ["home", "dashboard", "planilha", "supervisao", "supervisor", "gerencia", "organograma"];
+    const partes = pathname.split("/").filter(Boolean);
+    const ultimo = partes[partes.length - 1] || "";
+    const dirs = /\.[a-z0-9]+$/i.test(ultimo) ? partes.slice(0, -1) : partes;
 
-  /* Dimensões dos cards no modo palco 3D */
-  --card-3d-w: clamp(224px, 20.8vw, 304px);
-  --card-3d-h: clamp(318px, 42.5vh, 384px);
+    if (dirs.length > 0 && pastasInternas.includes(dirs[dirs.length - 1].toLowerCase())) {
+      dirs.pop();
+    }
+    return `${window.location.origin}/${dirs.join("/")}${dirs.length ? "/" : ""}`;
+  }
 
-  --card-img-gap: clamp(10px, 1.35vh, 16px);
+  const BASE_PORTAL_URL = obterBaseUrlPortal();
 
-  /* Altura dos botões principais dos cards */
-  --btn-acessar-h: clamp(34px, 4vh, 40px);
-  --btn-detalhes-h: clamp(31px, 3.6vh, 37px);
+  function resolverAssetPortal(caminho) {
+    const raw = String(caminho || "").trim();
+    if (!raw) return "";
+    if (/^(https?:|data:|blob:)/i.test(raw)) return raw;
+    // Remove "../", "./" ou "/" inicial para resolver sempre a partir da raiz do repositório
+    const limpo = raw.replace(/^(\.\.\/|\.\/|\/)+/, "");
+    try {
+      return new URL(limpo, BASE_PORTAL_URL).href;
+    } catch {
+      return `../${limpo}`;
+    }
+  }
 
-  /* Tempo de rotação do feixe luminoso (1 volta por card no revezamento) */
-  --card-turn: 3.6s;
-  --card-count: 4;
-  --cycle-total: calc(var(--card-turn) * var(--card-count));
-}
+  // ------------------------------------------------------------------------
+  // 1. LISTAS DE CARDS POR PÁGINA (DESCRIÇÕES + CLASSIFICAÇÕES + TEMPO REAL)
+  // ------------------------------------------------------------------------
+  const PAGINAS_CONFIG = {
+    home: {
+      ordenarAlfabetico: false,
+      ordenarPor: "Tempo Real",
+      badge: "PORTAL",
+      urlDestino: "home.html",
+      itens: [
+        {
+          key: "dashboards",
+          titulo: "DASHBOARDS",
+          desc: "Centralização de dados e indicadores para acompanhamento ágil e visual das informações.",
+          classificacao: "BI_DADOS",
+          atualizacao: "Tempo Real",
+          badge: "BI",
+          badgeGold: false,
+          icone: "chart",
+          imagem: "imagens/Dashboard.jpg",
+          kpiResumo: "+18% · Mensal",
+          url: "dashboard.html",
+          recursos: [
+            "Painéis interativos Power BI & Looker",
+            "Filtro por setor e competência",
+            "Exportação rápida de indicadores"
+          ]
+        },
+        {
+          key: "banco_dados",
+          titulo: "BANCO DE DADOS",
+          desc: "Controle unificado e planilhas inteligentes para auditoria.",
+          classificacao: "BI_DADOS",
+          atualizacao: "Tempo Real",
+          badge: "PLANILHA",
+          badgeGold: true,
+          icone: "database",
+          imagem: "imagens/base_dados.jpg",
+          kpiResumo: "92% · Período",
+          url: "planilha.html",
+          recursos: [
+            "Planilhas padronizadas por área",
+            "Base histórica consolidada",
+            "Consulta rápida de registros"
+          ]
+        },
+        {
+          key: "gerencial",
+          titulo: "GERÊNCIA 🏆",
+          desc: "Indicadores estratégicos e operacionais para uma visão integrada dos resultados da empresa.",
+          classificacao: "EXECUTIVO",
+          atualizacao: "Tempo Real",
+          badge: "EXECUTIVO",
+          badgeGold: true,
+          icone: "crown",
+          imagem: "imagens/gerencia.jpg",
+          kpiResumo: "Restrito · Diretoria",
+          url: "gerencia.html",
+          recursos: [
+            "Resumo executivo consolidado",
+            "Aderência às metas mensais",
+            "Governança e relatórios da diretoria"
+          ]
+        },
+        {
+          key: "organograma",
+          titulo: "ORGANOGRAMA",
+          desc: "Gestão centralizada de informações, acessos e cadastros dos colaboradores da empresa.",
+          classificacao: "EXECUTIVO",
+          atualizacao: "Tempo Real",
+          badge: "EQUIPE",
+          badgeGold: false,
+          icone: "users",
+          imagem: "imagens/Organograma.jpg",
+          kpiResumo: "Ativo · Cadastros",
+          url: "organograma.html",
+          recursos: [
+            "Cadastro e status de equipes",
+            "Controle de perfis e permissões",
+            "Histórico operacional por colaborador"
+          ]
+        },
+        {
+          key: "supervisor",
+          titulo: "SUPERVISOR",
+          desc: "Acompanhamento de equipes, rotinas operacionais e metas da supervisão em campo.",
+          classificacao: "SUPERVISAO",
+          atualizacao: "Tempo Real",
+          badge: "CAMPO",
+          badgeGold: false,
+          icone: "shieldUser",
+          imagem: "imagens/supervisor.jpg",
+          kpiResumo: "93% · Turno",
+          url: "supervisao.html",
+          recursos: [
+            "Monitoramento de produtividade diária",
+            "Programação de equipes em campo",
+            "Acompanhamento de ocorrências"
+          ]
+        }
+      ]
+    },
 
-/* Tema 1: HOME — Ciano / petróleo da logo Ellca */
-body[data-clone="home"] {
-  --cor-primaria: #22d3ee;
-  --cor-secundaria: #0284c7;
-  --cor-destaque: #a5f3fc;
-  --cor-sucesso: #34d399;
-  --cor-alerta: #fbbf24;
-  --cor-borda-suave: rgba(34, 211, 238, 0.34);
-  --cor-borda-forte: rgba(165, 243, 252, 0.82);
-  --cor-glow-rgb: 34, 211, 238;
-  --cor-bg-rgb: 2, 132, 199;
-}
+    dashboard: {
+      ordenarAlfabetico: true,
+      ordenarPor: "Tempo Real",
+      badge: "DASHBOARD",
+      urlDestino: "dashboard.html",
+      itens: [
+        {
+          titulo: "Almox. EPI/EPC",
+          desc: "Controle de entregas, validades, CA e estoque mínimo de equipamentos de proteção.",
+          classificacao: "SUPRIMENTOS",
+          atualizacao: "Tempo Real",
+          badge: "SEGURANÇA",
+          icone: "shield",
+          kpiResumo: "Tempo Real · Suprimentos",
+          recursos: ["Saldo por item e tamanho", "Alertas de reposição e CA", "Histórico de entregas por colaborador"]
+        },
+        {
+          titulo: "Almoxarifado",
+          desc: "Movimentação de materiais, giro de estoque, requisições e saldo físico consolidado.",
+          classificacao: "SUPRIMENTOS",
+          atualizacao: "Tempo Real",
+          badge: "ESTOQUE",
+          icone: "cube",
+          kpiResumo: "Tempo Real · Logística",
+          recursos: ["Entradas e saídas por obra/setor", "Curva ABC de insumos", "Acuracidade e inventário"]
+        },
+        {
+          titulo: "Backoffice",
+          desc: "Acompanhamento de demandas internas, fluxos administrativos e SLA de atendimento.",
+          classificacao: "ADMINISTRATIVO",
+          atualizacao: "Tempo Real",
+          badge: "APOIO",
+          icone: "clipboardCheck",
+          kpiResumo: "Tempo Real · Administrativo",
+          recursos: ["Volume de solicitações concluídas", "Tempo médio de atendimento (SLA)", "Pendências por área"]
+        },
+        {
+          titulo: "DP",
+          desc: "Indicadores de ponto, admissões, desligamentos, férias e conformidade trabalhista.",
+          classificacao: "PESSOAS",
+          atualizacao: "Tempo Real",
+          badge: "PESSOAL",
+          icone: "idBadge",
+          kpiResumo: "Tempo Real · Pessoas",
+          recursos: ["Controle de absenteísmo e horas extras", "Cronograma de férias", "Movimentação do quadro"]
+        },
+        {
+          titulo: "RH",
+          desc: "Gestão de recrutamento, treinamentos, turnover, clima e desenvolvimento de equipes.",
+          classificacao: "PESSOAS",
+          atualizacao: "Tempo Real",
+          badge: "TALENTOS",
+          icone: "users",
+          kpiResumo: "Tempo Real · Pessoas",
+          recursos: ["Funil de vagas e contratações", "Horas de capacitação", "Indicadores de retenção e turnover"]
+        },
+        {
+          titulo: "Infraestrutura",
+          desc: "Monitoramento de instalações, manutenção predial, disponibilidade e suporte operacional.",
+          classificacao: "OPERACIONAL",
+          atualizacao: "Tempo Real",
+          badge: "ESTRUTURA",
+          icone: "sitemap",
+          kpiResumo: "Tempo Real · Operacional",
+          recursos: ["Chamados de manutenção", "Disponibilidade de unidades", "Cronograma preventivo"]
+        },
+        {
+          titulo: "Projeto",
+          desc: "Avanço físico, marcos de entrega, escopo e desempenho de cronograma dos projetos.",
+          classificacao: "OPERACIONAL",
+          atualizacao: "Tempo Real",
+          badge: "PROJETOS",
+          icone: "layers",
+          kpiResumo: "Tempo Real · Engenharia",
+          recursos: ["Curva S de avanço físico", "Marcos críticos e entregas", "Status por frente de trabalho"]
+        },
+        {
+          titulo: "SESMT",
+          desc: "Indicadores de saúde e segurança do trabalho, inspeções, DDS, ASO e prevenção de riscos.",
+          classificacao: "SEGURANÇA",
+          atualizacao: "Tempo Real",
+          badge: "SST",
+          badgeGold: true,
+          icone: "shieldUser",
+          kpiResumo: "Tempo Real · Segurança",
+          recursos: ["Taxa de frequência e gravidade", "Controle de ASOs e NRs", "Inspeções de segurança em campo"]
+        },
+        {
+          titulo: "T.I",
+          desc: "Chamados técnicos, disponibilidade de sistemas, ativos de hardware e suporte ao usuário.",
+          classificacao: "TECNOLOGIA",
+          atualizacao: "Tempo Real",
+          badge: "SISTEMAS",
+          icone: "sliders",
+          kpiResumo: "Tempo Real · Tecnologia",
+          recursos: ["SLA de suporte e chamados", "Inventário de equipamentos", "Uptime de sistemas e redes"]
+        },
+        {
+          titulo: "Frota",
+          desc: "Controle de veículos, abastecimento, manutenção preventiva, quilometragem e custos.",
+          classificacao: "LOGÍSTICA",
+          atualizacao: "Tempo Real",
+          badge: "VEÍCULOS",
+          icone: "rocket",
+          kpiResumo: "Tempo Real · Logística",
+          recursos: ["Custo por km rodado", "Manutenções preventivas e corretivas", "Disponibilidade da frota"]
+        }
+      ]
+    },
 
-/* Tema 2: DASHBOARD — Azul royal + navy escuro */
-body[data-clone="dashboard"] {
-  --cor-primaria: #3b82f6;
-  --cor-secundaria: #1d4ed8;
-  --cor-destaque: #93c5fd;
-  --cor-sucesso: #2dd4bf;
-  --cor-alerta: #facc15;
-  --cor-borda-suave: rgba(59, 130, 246, 0.34);
-  --cor-borda-forte: rgba(147, 197, 253, 0.78);
-  --cor-glow-rgb: 59, 130, 246;
-  --cor-bg-rgb: 15, 23, 42;
-}
+    planilha: {
+      ordenarAlfabetico: true,
+      ordenarPor: "Tempo Real",
+      badge: "PLANILHA",
+      urlDestino: "planilha.html",
+      itens: [
+        {
+          titulo: "Almox. EPI/EPC",
+          desc: "Base tabular de entregas, fichas de EPI, validades de CA e movimentações de estoque.",
+          classificacao: "SUPRIMENTOS",
+          atualizacao: "Tempo Real",
+          badge: "PLANILHA",
+          icone: "shield",
+          imagem: "imagens/capa_excel.png"
+        },
+        {
+          titulo: "Almoxarifado",
+          desc: "Registros de entradas, saídas, requisições de materiais e inventário físico.",
+          classificacao: "SUPRIMENTOS",
+          atualizacao: "Tempo Real",
+          badge: "PLANILHA",
+          icone: "cube",
+          imagem: "imagens/capa_excel.png"
+        },
+        {
+          titulo: "Backoffice",
+          desc: "Controle de protocolos, solicitações administrativas e prazos de atendimento.",
+          classificacao: "ADMINISTRATIVO",
+          atualizacao: "Tempo Real",
+          badge: "PLANILHA",
+          icone: "clipboardCheck",
+          imagem: "imagens/capa_excel.png"
+        },
+        {
+          titulo: "DP",
+          desc: "Bases consolidadas de folha, ponto, férias, benefícios e movimentação de pessoal.",
+          classificacao: "PESSOAS",
+          atualizacao: "Tempo Real",
+          badge: "PLANILHA",
+          icone: "idBadge",
+          imagem: "imagens/capa_excel.png"
+        },
+        {
+          titulo: "RH",
+          desc: "Planilhas de recrutamento, treinamentos realizados, avaliações e indicadores de equipe.",
+          classificacao: "PESSOAS",
+          atualizacao: "Tempo Real",
+          badge: "PLANILHA",
+          icone: "users",
+          imagem: "imagens/capa_excel.png"
+        },
+        {
+          titulo: "Infraestrutura",
+          desc: "Controle de ordens prediais, ativos físicos, manutenções e recursos das unidades.",
+          classificacao: "OPERACIONAL",
+          atualizacao: "Tempo Real",
+          badge: "PLANILHA",
+          icone: "sitemap",
+          imagem: "imagens/capa_excel.png"
+        },
+        {
+          titulo: "Projeto",
+          desc: "Cronogramas, medições de avanço físico, entregas e acompanhamento de marcos.",
+          classificacao: "OPERACIONAL",
+          atualizacao: "Tempo Real",
+          badge: "PLANILHA",
+          icone: "layers",
+          imagem: "imagens/capa_excel.png"
+        },
+        {
+          titulo: "SESMT",
+          desc: "Registros de inspeções, controle de ASOs, treinamentos de NR e ocorrências.",
+          classificacao: "SEGURANÇA",
+          atualizacao: "Tempo Real",
+          badge: "PLANILHA",
+          badgeGold: true,
+          icone: "shieldUser",
+          imagem: "imagens/capa_excel.png"
+        },
+        {
+          titulo: "T.I",
+          desc: "Inventário de equipamentos, licenças, acessos e registros de suporte técnico.",
+          classificacao: "TECNOLOGIA",
+          atualizacao: "Tempo Real",
+          badge: "PLANILHA",
+          icone: "sliders",
+          imagem: "imagens/capa_excel.png"
+        },
+        {
+          titulo: "Frota",
+          desc: "Planilhas de abastecimento, quilometragem, revisões e despesas por veículo.",
+          classificacao: "LOGÍSTICA",
+          atualizacao: "Tempo Real",
+          badge: "PLANILHA",
+          icone: "rocket",
+          imagem: "imagens/capa_excel.png"
+        }
+      ]
+    },
 
-/* Tema 3: PLANILHAS — Grafite escuro + verde planilhas */
-body[data-clone="planilha"] {
-  --cor-primaria: #22c55e;
-  --cor-secundaria: #15803d;
-  --cor-destaque: #86efac;
-  --cor-sucesso: #4ade80;
-  --cor-alerta: #fde047;
-  --cor-borda-suave: rgba(34, 197, 94, 0.34);
-  --cor-borda-forte: rgba(134, 239, 172, 0.80);
-  --cor-glow-rgb: 34, 197, 94;
-  --cor-bg-rgb: 20, 83, 45;
-}
+    supervisor: {
+      ordenarAlfabetico: true,
+      ordenarPor: "Tempo Real",
+      badge: "SUPERVISÃO",
+      urlDestino: "supervisao.html",
+      itens: [
+        {
+          titulo: "Ordem de Serviços (OS)",
+          desc: "Acompanhamento em tempo real da abertura, execução, pendências e encerramento das OS.",
+          classificacao: "CAMPO",
+          atualizacao: "Tempo Real",
+          badge: "EXECUÇÃO",
+          icone: "clipboardCheck",
+          imagem: "imagens/supervisor.jpg",
+          kpiResumo: "Tempo Real · Campo",
+          recursos: [
+            "OS abertas, em andamento e concluídas",
+            "Cumprimento de prazo por equipe",
+            "Tratativa de pendências em campo"
+          ]
+        },
+        {
+          titulo: "Produção",
+          desc: "Produtividade diária das equipes, volume executado e atingimento de metas por turno.",
+          classificacao: "CAMPO",
+          atualizacao: "Tempo Real",
+          badge: "METAS",
+          icone: "chart",
+          imagem: "imagens/supervisor.jpg",
+          kpiResumo: "Tempo Real · Produtividade",
+          recursos: [
+            "Produção diária por equipe",
+            "Comparativo meta x realizado",
+            "Ranking de desempenho operacional"
+          ]
+        },
+        {
+          titulo: "Estrutura",
+          desc: "Distribuição das equipes em campo, escalas, alocações e recursos por frente de serviço.",
+          classificacao: "CAMPO",
+          atualizacao: "Tempo Real",
+          badge: "EQUIPES",
+          icone: "sitemap",
+          imagem: "imagens/supervisor.jpg",
+          kpiResumo: "Tempo Real · Alocação",
+          recursos: [
+            "Composição e escala das equipes",
+            "Alocação por frente de trabalho",
+            "Disponibilidade operacional"
+          ]
+        }
+      ]
+    },
 
-/* Tema 4: SUPERVISOR — Azul céu + azul profundo Ellca */
-body[data-clone="supervisor"] {
-  --cor-primaria: #0ea5e9;
-  --cor-secundaria: #1e3a8a;
-  --cor-destaque: #7dd3fc;
-  --cor-sucesso: #34d399;
-  --cor-alerta: #f59e0b;
-  --cor-borda-suave: rgba(14, 165, 233, 0.36);
-  --cor-borda-forte: rgba(125, 211, 252, 0.82);
-  --cor-glow-rgb: 14, 165, 233;
-  --cor-bg-rgb: 30, 58, 138;
-}
+    gerencia: {
+      ordenarAlfabetico: true,
+      ordenarPor: "Tempo Real",
+      badge: "GERÊNCIA",
+      urlDestino: "gerencia.html",
+      itens: [
+        {
+          titulo: "Dashboard Gerencial",
+          desc: "Visão executiva consolidada com os principais KPIs estratégicos e resultados da operação.",
+          classificacao: "EXECUTIVO",
+          atualizacao: "Tempo Real",
+          badge: "DIRETORIA",
+          badgeGold: true,
+          icone: "crown",
+          imagem: "imagens/gerencia.jpg",
+          kpiResumo: "Restrito · Diretoria",
+          recursos: [
+            "Painel executivo multidimensional",
+            "Aderência às metas corporativas",
+            "Indicadores críticos de decisão"
+          ]
+        },
+        {
+          titulo: "Ordem de Serviços (OS)",
+          desc: "Consolidado gerencial de volume de OS, eficiência de atendimento e backlog por contrato.",
+          classificacao: "OPERACIONAL",
+          atualizacao: "Tempo Real",
+          badge: "OPERAÇÃO",
+          icone: "clipboardCheck",
+          imagem: "imagens/gerencia.jpg",
+          kpiResumo: "Tempo Real · Contratos",
+          recursos: [
+            "Backlog e SLA global de OS",
+            "Desempenho por contrato/região",
+            "Análise de retrabalho e pendências"
+          ]
+        },
+        {
+          titulo: "Produção",
+          desc: "Evolução mensal da produção, capacidade instalada e performance comparativa entre unidades.",
+          classificacao: "OPERACIONAL",
+          atualizacao: "Tempo Real",
+          badge: "RESULTADOS",
+          icone: "trendUp",
+          imagem: "imagens/gerencia.jpg",
+          kpiResumo: "Tempo Real · Desempenho",
+          recursos: [
+            "Evolução histórica de produção",
+            "Comparativo entre contratos",
+            "Projeção de fechamento mensal"
+          ]
+        },
+        {
+          titulo: "Estrutura",
+          desc: "Dimensionamento de quadro, hierarquia operacional e distribuição de recursos da empresa.",
+          classificacao: "GOVERNANÇA",
+          atualizacao: "Tempo Real",
+          badge: "ORGANIZAÇÃO",
+          icone: "sitemap",
+          imagem: "imagens/gerencia.jpg",
+          kpiResumo: "Tempo Real · Governança",
+          recursos: [
+            "Dimensionamento por contrato",
+            "Custo e estrutura de equipes",
+            "Indicadores de capacidade"
+          ]
+        },
+        {
+          titulo: "Faturamento",
+          desc: "Acompanhamento de receita faturada, metas financeiras, previsibilidade e evolução mensal.",
+          classificacao: "FINANCEIRO",
+          atualizacao: "Tempo Real",
+          badge: "RECEITA",
+          badgeGold: true,
+          icone: "pie",
+          imagem: "imagens/gerencia.jpg",
+          kpiResumo: "Restrito · Financeiro",
+          recursos: [
+            "Faturamento realizado x previsto",
+            "Receita por contrato e cliente",
+            "Análise de margem e crescimento"
+          ]
+        },
+        {
+          titulo: "Medição",
+          desc: "Controle de boletins de medição, aprovação de serviços executados e status de faturamento.",
+          classificacao: "FINANCEIRO",
+          atualizacao: "Tempo Real",
+          badge: "CONTRATOS",
+          badgeGold: true,
+          icone: "sheet",
+          imagem: "imagens/gerencia.jpg",
+          kpiResumo: "Restrito · Contratos",
+          recursos: [
+            "Boletins medidos x pendentes",
+            "Cronograma de aprovação com cliente",
+            "Conciliação física e financeira"
+          ]
+        }
+      ]
+    }
+  };
 
-/* Tema 5: GERÊNCIA — Preto/grafite + bronze/âmbar executivo */
-body[data-clone="gerencia"] {
-  --cor-primaria: #d97706;
-  --cor-secundaria: #78350f;
-  --cor-destaque: #fcd34d;
-  --cor-sucesso: #34d399;
-  --cor-alerta: #fbbf24;
-  --cor-borda-suave: rgba(217, 119, 6, 0.38);
-  --cor-borda-forte: rgba(252, 211, 77, 0.82);
-  --cor-glow-rgb: 217, 119, 6;
-  --cor-bg-rgb: 120, 53, 15;
-}
+  function detectarPaginaAtual() {
+    const attrBody = (document.body.dataset.clone || document.body.dataset.pagina || "").trim().toLowerCase();
+    if (attrBody === "supervisao") return "supervisor";
+    if (PAGINAS_CONFIG[attrBody]) return attrBody;
 
-/* Propriedades customizadas animáveis para varredura cônica de borda */
-@property --sweep-angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
-}
+    const arq = String(window.location.pathname || "")
+      .split("/")
+      .pop()
+      .split("?")[0]
+      .split("#")[0]
+      .replace(/\.html$/i, "")
+      .trim()
+      .toLowerCase();
 
-@property --edge-a {
-  syntax: "<color>";
-  initial-value: #3b82f6;
-  inherits: false;
-}
+    if (arq === "supervisao") return "supervisor";
+    if (PAGINAS_CONFIG[arq]) return arq;
+    return "home";
+  }
 
-@property --edge-b {
-  syntax: "<color>";
-  initial-value: #1d4ed8;
-  inherits: false;
-}
+  const PAGINA_KEY = detectarPaginaAtual();
+  const CFG_PAGINA = PAGINAS_CONFIG[PAGINA_KEY] || PAGINAS_CONFIG.home;
 
-@property --edge-c {
-  syntax: "<color>";
-  initial-value: #93c5fd;
-  inherits: false;
-}
+  const CATEGORIAS_BASE = ["BI_DADOS", "EXECUTIVO", "SUPERVISAO"];
+  const IMAGENS_BASE = [
+    "imagens/Dashboard.jpg",
+    "imagens/base_dados.jpg",
+    "imagens/gerencia.jpg",
+    "imagens/Organograma.jpg",
+    "imagens/supervisor.jpg"
+  ];
+  const ICONES_BASE = ["chart", "database", "crown", "users", "shieldUser"];
 
-/* Rotação contínua do feixe de borda */
-@keyframes borderSweepContinuous {
-  from { --sweep-angle: 0deg; }
-  to   { --sweep-angle: 360deg; }
-}
+  function slugKey(texto, idx) {
+    const base = String(texto || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, "_")
+      .replace(/^_|_$/g, "");
+    return `${PAGINA_KEY}_${base || "item"}_${idx + 1}`;
+  }
 
-/* Revezamento de brilho e superfície dos cards usando a cor do tema ativo */
-@keyframes cardGlowRelay {
-  0%, 100% {
-    opacity: 0.84;
-    background: linear-gradient(
-      160deg,
-      rgba(var(--cor-bg-rgb), 0.34) 0%,
-      rgba(var(--cor-glow-rgb), 0.10) 48%,
-      rgba(6, 10, 20, 0.78) 100%
+  function ehTempoReal(mod) {
+    const origem = `${mod.atualizacao || ""} ${mod.kpiResumo || ""}`.toLowerCase();
+    return origem.includes("tempo real");
+  }
+
+  function montarListaCardsDaPagina() {
+    const listaBruta = Array.isArray(CFG_PAGINA.itens) ? [...CFG_PAGINA.itens] : [];
+
+    const itensNormalizados = listaBruta.map((entrada, idx) => {
+      const obj = typeof entrada === "object" && entrada !== null
+        ? entrada
+        : { titulo: String(entrada) };
+
+      const titulo = String(obj.titulo || "Módulo").trim();
+      const classificacao = String(obj.classificacao || obj.categoria || CATEGORIAS_BASE[idx % CATEGORIAS_BASE.length]).trim();
+      const atualizacao = String(obj.atualizacao || "Tempo Real").trim();
+      const desc = String(obj.desc || obj.descricao || `${titulo} — item disponível na página ${PAGINA_KEY.toUpperCase()}.`).trim();
+      const badge = String(obj.badge || CFG_PAGINA.badge).trim();
+      const imagemBruta = obj.imagem || IMAGENS_BASE[idx % IMAGENS_BASE.length];
+
+      return {
+        key: obj.key || slugKey(titulo, idx),
+        categoria: obj.categoria || classificacao,
+        classificacao,
+        atualizacao,
+        badge,
+        badgeGold: typeof obj.badgeGold === "boolean" ? obj.badgeGold : idx % 2 === 1,
+        icone: obj.icone || ICONES_BASE[idx % ICONES_BASE.length],
+        imagem: resolverAssetPortal(imagemBruta),
+        titulo,
+        desc,
+        kpiResumo: obj.kpiResumo || `${atualizacao} · ${classificacao}`,
+        url: obj.url || CFG_PAGINA.urlDestino,
+        searchTags: obj.searchTags || `${titulo} ${classificacao} ${atualizacao} ${badge} ${desc} ${PAGINA_KEY}`,
+        recursos: Array.isArray(obj.recursos) && obj.recursos.length
+          ? obj.recursos
+          : [
+              `Acesso direto: ${titulo}`,
+              `Classificação: ${classificacao} · ${atualizacao}`,
+              "Filtros por categoria, favoritos e busca"
+            ],
+        _ordemOriginal: idx
+      };
+    });
+
+    const modoOrdem = String(CFG_PAGINA.ordenarPor || "").trim().toLowerCase();
+
+    itensNormalizados.sort((a, b) => {
+      if (modoOrdem === "tempo real" || modoOrdem === "tempo_real") {
+        const aReal = ehTempoReal(a) ? 0 : 1;
+        const bReal = ehTempoReal(b) ? 0 : 1;
+        if (aReal !== bReal) return aReal - bReal;
+      }
+
+      if (CFG_PAGINA.ordenarAlfabetico) {
+        return a.titulo.localeCompare(b.titulo, "pt-BR", { sensitivity: "base" });
+      }
+
+      return a._ordemOriginal - b._ordemOriginal;
+    });
+
+    return itensNormalizados;
+  }
+
+  // Sempre conta a quantidade real de cards a partir do array da página
+  const MODULOS_ATUAIS = montarListaCardsDaPagina();
+  const TOTAL_CARDS_PAGINA = MODULOS_ATUAIS.length;
+
+  // ------------------------------------------------------------------------
+  // 2. ESTADO GLOBAL DA INTERFACE E HELPERS SEGUROS DE DOM
+  // ------------------------------------------------------------------------
+  let modoVisualizacao = "carrossel"; // "carrossel" | "3d" | "grade"
+  let categoriaAtiva = "TODOS";
+  let somenteFavoritos = false;
+  let indiceCarrossel = 0;
+  let autoPlayAtivo = true;
+  let timerCarrossel = null;
+  let itemAtualDrawer = null;
+  let assinaturaDomAtual = "";
+  let saindoParaIndex = false;
+  let duracaoVoltaCacheSeg = 3.2;
+
+  const ARQUIVO_PAGINA_ATUAL = PAGINA_KEY === "supervisor" ? "supervisao.html" : `${PAGINA_KEY}.html`;
+  const pilhaHistoricoAbas = [ARQUIVO_PAGINA_ATUAL];
+
+  const ROTAS_PORTAL = new Set([
+    "index.html",
+    "home.html",
+    "dashboard.html",
+    "planilha.html",
+    "supervisao.html",
+    "supervisor.html",
+    "gerencia.html",
+    "organograma.html",
+    "login.html"
+  ]);
+
+  let modoIconeAtivo = "nativo";
+  const cacheIconesSite = {};
+  let siteCdnDisponivel = null;
+
+  function byId(id) {
+    return document.getElementById(id);
+  }
+
+  function setText(id, valor) {
+    const el = byId(id);
+    if (el) el.textContent = String(valor ?? "");
+  }
+
+  function setHtml(id, html) {
+    const el = byId(id);
+    if (el) el.innerHTML = String(html ?? "");
+  }
+
+  function escaparHtml(texto) {
+    return String(texto || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function obterNomeArquivoRota(url, fallback = "home.html") {
+    const arquivo = String(url || "")
+      .split("/")
+      .pop()
+      .split("?")[0]
+      .split("#")[0]
+      .trim()
+      .toLowerCase();
+    return ROTAS_PORTAL.has(arquivo) ? arquivo : fallback;
+  }
+
+  function resolverCaminhoPaginaPortal(url) {
+    const raw = String(url || "").trim();
+    if (!raw || raw === "#") return "";
+    if (/^(https?:|mailto:|tel:)/i.test(raw)) return raw;
+
+    const arquivo = obterNomeArquivoRota(raw, "");
+    if (!arquivo) return resolverAssetPortal(raw);
+
+    const mapaRotasRaiz = {
+      "index.html": "index.html",
+      "login.html": "login.html",
+      "home.html": "home/home.html",
+      "dashboard.html": "dashboard/dashboard.html",
+      "planilha.html": "planilha/planilha.html",
+      "supervisao.html": "supervisao/supervisao.html",
+      "supervisor.html": "supervisao/supervisao.html",
+      "gerencia.html": "gerencia/gerencia.html",
+      "organograma.html": "organograma/organograma.html"
+    };
+
+    const destinoRelativoRaiz = mapaRotasRaiz[arquivo] || arquivo;
+    return resolverAssetPortal(destinoRelativoRaiz);
+  }
+
+  function voltarParaIndexSemLoop() {
+    if (saindoParaIndex) return;
+    saindoParaIndex = true;
+
+    if (timerCarrossel) {
+      clearInterval(timerCarrossel);
+      timerCarrossel = null;
+    }
+
+    try {
+      sessionStorage.removeItem("ellca_auth");
+      sessionStorage.removeItem("ellca_user_name");
+      sessionStorage.removeItem("ellca_user_setores");
+      sessionStorage.removeItem("ellca_navbar_permitido");
+      sessionStorage.removeItem("ellca_cards_permitidos");
+      sessionStorage.removeItem("ellca_tab_history");
+      localStorage.removeItem("ellca_user_name");
+    } catch {}
+
+    window.location.replace(resolverCaminhoPaginaPortal("index.html"));
+  }
+
+  // ------------------------------------------------------------------------
+  // 3. MAPA DE ÍCONES SVG NATIVOS
+  // ------------------------------------------------------------------------
+  const SVG_MAP = {
+    info: '<svg class="ico-svg" viewBox="0 0 24 24"><circle class="ico-fill-soft" cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="9.5"/><path d="M12 16.2v-4.6"/><circle cx="12" cy="8.2" r="1.15" fill="currentColor" stroke="none"/></svg>',
+
+    star: '<svg class="ico-svg" viewBox="0 0 24 24"><polygon points="12 2.4 15.05 8.58 21.85 9.56 16.92 14.36 18.08 21.14 12 17.94 5.92 21.14 7.08 14.36 2.15 9.56 8.95 8.58 12 2.4"/></svg>',
+
+    starFilled: '<svg class="ico-svg" viewBox="0 0 24 24"><polygon class="ico-fill-med" points="12 2.4 15.05 8.58 21.85 9.56 16.92 14.36 18.08 21.14 12 17.94 5.92 21.14 7.08 14.36 2.15 9.56 8.95 8.58 12 2.4"/><polygon points="12 2.4 15.05 8.58 21.85 9.56 16.92 14.36 18.08 21.14 12 17.94 5.92 21.14 7.08 14.36 2.15 9.56 8.95 8.58 12 2.4"/></svg>',
+
+    pin: '<svg class="ico-svg" viewBox="0 0 24 24"><path class="ico-fill-soft" d="M20.5 10c0 6.8-8.5 12.2-8.5 12.2S3.5 16.8 3.5 10a8.5 8.5 0 0 1 17 0z"/><path d="M20.5 10c0 6.8-8.5 12.2-8.5 12.2S3.5 16.8 3.5 10a8.5 8.5 0 0 1 17 0z"/><circle cx="12" cy="10" r="2.8"/></svg>',
+
+    sun: '<svg class="ico-svg" viewBox="0 0 24 24"><circle class="ico-fill-med" cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="4.6"/><path d="M12 2v2.2M12 19.8V22M4.93 4.93l1.55 1.55M17.52 17.52l1.55 1.55M2 12h2.2M19.8 12H22M4.93 19.07l1.55-1.55M17.52 6.48l1.55-1.55"/></svg>',
+
+    moon: '<svg class="ico-svg" viewBox="0 0 24 24"><path class="ico-fill-soft" d="M20.5 13.2A8.8 8.8 0 1 1 10.8 3.5a7 7 0 0 0 9.7 9.7z"/><path d="M20.5 13.2A8.8 8.8 0 1 1 10.8 3.5a7 7 0 0 0 9.7 9.7z"/></svg>',
+
+    cloudSun: '<svg class="ico-svg" viewBox="0 0 24 24"><circle class="ico-fill-med" cx="15.2" cy="8.2" r="3.4"/><path d="M12 2.2v1.8M20.2 8.2H22M18.6 3.6l-1.2 1.2"/><path class="ico-fill-soft" d="M14.5 19.5H7.2a4.8 4.8 0 1 1 4.7-5.8h1.1a3.25 3.25 0 0 1 1.5 5.8z"/><path d="M15.8 11.8a3.8 3.8 0 0 0-5.4-3.2"/><path d="M14.5 19.5H7.2a4.8 4.8 0 1 1 4.7-5.8h1.1a3.25 3.25 0 0 1 1.5 5.8z"/></svg>',
+
+    cloud: '<svg class="ico-svg" viewBox="0 0 24 24"><path class="ico-fill-soft" d="M17.5 19H9a6.8 6.8 0 1 1 6.5-8.8h2a4.4 4.4 0 1 1 0 8.8Z"/><path d="M17.5 19H9a6.8 6.8 0 1 1 6.5-8.8h2a4.4 4.4 0 1 1 0 8.8Z"/></svg>',
+
+    rain: '<svg class="ico-svg" viewBox="0 0 24 24"><path class="ico-fill-soft" d="M4.5 14.2A6.6 6.6 0 1 1 15.4 8h1.9a4.2 4.2 0 0 1 2.2 7.8"/><path d="M4.5 14.2A6.6 6.6 0 1 1 15.4 8h1.9a4.2 4.2 0 0 1 2.2 7.8"/><path d="M8.2 15.5v4.5M12 16.5v5M15.8 15.5v4.5"/></svg>',
+
+    bolt: '<svg class="ico-svg" viewBox="0 0 24 24"><polygon class="ico-fill-med" points="13 2.2 3.5 13.8 11.8 13.8 11 21.8 20.5 10.2 12.2 10.2 13 2.2"/><polygon points="13 2.2 3.5 13.8 11.8 13.8 11 21.8 20.5 10.2 12.2 10.2 13 2.2"/></svg>',
+
+    checkCircle: '<svg class="ico-svg" viewBox="0 0 24 24"><circle class="ico-fill-soft" cx="12" cy="12" r="9.5"/><path d="M21.5 11.2V12a9.5 9.5 0 1 1-5.6-8.7"/><polyline points="21.5 4.5 12 14 9 11"/></svg>',
+
+    check: '<svg class="ico-svg" viewBox="0 0 24 24"><polyline points="20.2 6.5 9.6 17.2 4.2 11.8"/></svg>',
+
+    rocket: '<svg class="ico-svg" viewBox="0 0 24 24"><path class="ico-fill-soft" d="m12 15-3-3a21 21 0 0 1 2-3.8A12.5 12.5 0 0 1 21.5 2.5c0 2.6-.75 7.2-5.7 10.5a21 21 0 0 1-3.8 2z"/><path d="M4.8 16.2c-1.4 1.2-1.8 4.6-1.8 4.6s3.4-.4 4.6-1.8c.65-.8.65-2-.08-2.72a2.05 2.05 0 0 0-2.72-.08z"/><path d="m12 15-3-3a21 21 0 0 1 2-3.8A12.5 12.5 0 0 1 21.5 2.5c0 2.6-.75 7.2-5.7 10.5a21 21 0 0 1-3.8 2z"/><circle cx="15.8" cy="8.2" r="1.4"/><path d="M9 12H4.5s.5-2.8 1.9-3.8c1.5-1 4.6 0 4.6 0"/><path d="M12 15v4.5s2.8-.5 3.8-1.9c1-1.5 0-4.6 0-4.6"/></svg>',
+
+    arrowLeft: '<svg class="ico-svg" viewBox="0 0 24 24"><line x1="19.5" y1="12" x2="4.8" y2="12"/><polyline points="11.5 18.8 4.8 12 11.5 5.2"/></svg>',
+
+    layers: '<svg class="ico-svg" viewBox="0 0 24 24"><polygon class="ico-fill-med" points="12 2.5 2.5 7.5 12 12.5 21.5 7.5 12 2.5"/><polygon points="12 2.5 2.5 7.5 12 12.5 21.5 7.5 12 2.5"/><polyline points="2.5 16.8 12 21.5 21.5 16.8"/><polyline points="2.5 12.2 12 17 21.5 12.2"/></svg>',
+
+    pie: '<svg class="ico-svg" viewBox="0 0 24 24"><path class="ico-fill-soft" d="M21 15.8A9.5 9.5 0 1 1 8.2 3"/><path class="ico-fill-med" d="M21.5 12A9.5 9.5 0 0 0 12 2.5V12z"/><path d="M21 15.8A9.5 9.5 0 1 1 8.2 3"/><path d="M21.5 12A9.5 9.5 0 0 0 12 2.5V12z"/></svg>',
+
+    chart: '<svg class="ico-svg" viewBox="0 0 24 24"><rect class="ico-fill-soft" x="4.5" y="13.5" width="3" height="6.5" rx="0.8"/><rect class="ico-fill-med" x="10.5" y="4.5" width="3" height="15.5" rx="0.8"/><rect class="ico-fill-soft" x="16.5" y="10" width="3" height="10" rx="0.8"/><path d="M3 20h18"/><rect x="4.5" y="13.5" width="3" height="6.5" rx="0.8"/><rect x="10.5" y="4.5" width="3" height="15.5" rx="0.8"/><rect x="16.5" y="10" width="3" height="10" rx="0.8"/></svg>',
+
+    trendUp: '<svg class="ico-svg" viewBox="0 0 24 24"><polyline points="21.5 7 13.5 15 8.5 10 2.5 16"/><polyline points="15.5 7 21.5 7 21.5 13"/></svg>',
+
+    calendar: '<svg class="ico-svg" viewBox="0 0 24 24"><rect class="ico-fill-soft" x="3.2" y="4.2" width="17.6" height="16.8" rx="2.4"/><path class="ico-fill-med" d="M3.2 6.6A2.4 2.4 0 0 1 5.6 4.2h12.8a2.4 2.4 0 0 1 2.4 2.4V10H3.2z"/><rect x="3.2" y="4.2" width="17.6" height="16.8" rx="2.4"/><line x1="16" y1="2.2" x2="16" y2="6.2"/><line x1="8" y1="2.2" x2="8" y2="6.2"/><line x1="3.2" y1="10" x2="20.8" y2="10"/></svg>',
+
+    database: '<svg class="ico-svg" viewBox="0 0 24 24"><path class="ico-fill-soft" d="M3.5 5.2v13.6c0 1.65 3.8 3 8.5 3s8.5-1.35 8.5-3V5.2"/><ellipse class="ico-fill-med" cx="12" cy="5.2" rx="8.5" ry="3"/><ellipse cx="12" cy="5.2" rx="8.5" ry="3"/><path d="M20.5 12c0 1.65-3.8 3-8.5 3s-8.5-1.35-8.5-3"/><path d="M3.5 5.2v13.6c0 1.65 3.8 3 8.5 3s8.5-1.35 8.5-3V5.2"/></svg>',
+
+    sheet: '<svg class="ico-svg" viewBox="0 0 24 24"><path class="ico-fill-soft" d="M14.2 2.5H6.2a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11.6a2 2 0 0 0 2-2V8z"/><path class="ico-fill-med" d="M14.2 2.5V8h5.6z"/><path d="M14.2 2.5H6.2a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11.6a2 2 0 0 0 2-2V8z"/><polyline points="14.2 2.5 14.2 8 19.8 8"/><line x1="8" y1="12.5" x2="16" y2="12.5"/><line x1="8" y1="16.5" x2="16" y2="16.5"/><line x1="12" y1="12.5" x2="12" y2="18.5"/></svg>',
+
+    crown: '<svg class="ico-svg" viewBox="0 0 24 24"><path class="ico-fill-med" d="m2.5 4.8 2.8 11.4h13.4l2.8-11.4-5.7 6.5L12 4.8l-3.8 6.5-5.7-6.5z"/><path d="m2.5 4.8 2.8 11.4h13.4l2.8-11.4-5.7 6.5L12 4.8l-3.8 6.5-5.7-6.5z"/><line x1="5" y1="19.8" x2="19" y2="19.8"/></svg>',
+
+    shield: '<svg class="ico-svg" viewBox="0 0 24 24"><path class="ico-fill-soft" d="M12 21.8s7.8-3.9 7.8-9.8V5.2L12 2.4 4.2 5.2V12c0 5.9 7.8 9.8 7.8 9.8z"/><path d="M12 21.8s7.8-3.9 7.8-9.8V5.2L12 2.4 4.2 5.2V12c0 5.9 7.8 9.8 7.8 9.8z"/></svg>',
+
+    shieldUser: '<svg class="ico-svg" viewBox="0 0 24 24"><path class="ico-fill-soft" d="M12 21.8s7.8-3.9 7.8-9.8V5.2L12 2.4 4.2 5.2V12c0 5.9 7.8 9.8 7.8 9.8z"/><path d="M12 21.8s7.8-3.9 7.8-9.8V5.2L12 2.4 4.2 5.2V12c0 5.9 7.8 9.8 7.8 9.8z"/><polyline points="9 12.2 11.1 14.3 15.2 10.1"/></svg>',
+
+    users: '<svg class="ico-svg" viewBox="0 0 24 24"><circle class="ico-fill-med" cx="9.2" cy="7.5" r="3.6"/><path class="ico-fill-soft" d="M16.5 20.5v-1.8a3.8 3.8 0 0 0-3.8-3.8H5.8A3.8 3.8 0 0 0 2 18.7v1.8"/><path d="M16.5 20.5v-1.8a3.8 3.8 0 0 0-3.8-3.8H5.8A3.8 3.8 0 0 0 2 18.7v1.8"/><circle cx="9.2" cy="7.5" r="3.6"/><path d="M22 20.5v-1.8a3.6 3.6 0 0 0-2.7-3.5"/><path d="M15.8 3.9a3.6 3.6 0 0 1 0 7.2"/></svg>',
+
+    userCheck: '<svg class="ico-svg" viewBox="0 0 24 24"><circle class="ico-fill-med" cx="8.8" cy="7.5" r="3.6"/><path class="ico-fill-soft" d="M15.5 20.5v-1.8a3.8 3.8 0 0 0-3.8-3.8H5.8A3.8 3.8 0 0 0 2 18.7v1.8"/><path d="M15.5 20.5v-1.8a3.8 3.8 0 0 0-3.8-3.8H5.8A3.8 3.8 0 0 0 2 18.7v1.8"/><circle cx="8.8" cy="7.5" r="3.6"/><polyline points="17 11.2 19.2 13.4 22.8 9.4"/></svg>',
+
+    idBadge: '<svg class="ico-svg" viewBox="0 0 24 24"><rect class="ico-fill-soft" x="4.2" y="2.4" width="15.6" height="19.2" rx="2.2"/><rect x="4.2" y="2.4" width="15.6" height="19.2" rx="2.2"/><circle class="ico-fill-med" cx="12" cy="9.2" r="2.4"/><circle cx="12" cy="9.2" r="2.4"/><path d="M8 16.5c0-1.8 1.8-3 4-3s4 1.2 4 3"/></svg>',
+
+    clipboardCheck: '<svg class="ico-svg" viewBox="0 0 24 24"><rect class="ico-fill-soft" x="4.2" y="4.2" width="15.6" height="17.4" rx="2.2"/><path d="M16 4.2h1.8a2 2 0 0 1 2 2v13.6a2 2 0 0 1-2 2H6.2a2 2 0 0 1-2-2V6.2a2 2 0 0 1 2-2H8"/><rect class="ico-fill-med" x="8" y="2.2" width="8" height="4" rx="1.1"/><rect x="8" y="2.2" width="8" height="4" rx="1.1"/><polyline points="9 14 11.2 16.2 15.2 12"/></svg>',
+
+    home: '<svg class="ico-svg" viewBox="0 0 24 24"><path class="ico-fill-soft" d="m3 9.5 9-7 9 7V20a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m3 9.5 9-7 9 7V20a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9.2 22 9.2 12.5 14.8 12.5 14.8 22"/></svg>',
+
+    sitemap: '<svg class="ico-svg" viewBox="0 0 24 24"><rect class="ico-fill-med" x="9" y="2.4" width="6" height="4.8" rx="1.2"/><rect class="ico-fill-soft" x="2.4" y="16.8" width="6" height="4.8" rx="1.2"/><rect class="ico-fill-soft" x="15.6" y="16.8" width="6" height="4.8" rx="1.2"/><rect x="9" y="2.4" width="6" height="4.8" rx="1.2"/><rect x="2.4" y="16.8" width="6" height="4.8" rx="1.2"/><rect x="15.6" y="16.8" width="6" height="4.8" rx="1.2"/><path d="M12 7.2v4.8M5.4 16.8V12h13.2v4.8"/></svg>',
+
+    sliders: '<svg class="ico-svg" viewBox="0 0 24 24"><line x1="4.5" y1="21" x2="4.5" y2="14"/><line x1="4.5" y1="10" x2="4.5" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="19.5" y1="21" x2="19.5" y2="16"/><line x1="19.5" y1="12" x2="19.5" y2="3"/><circle class="ico-fill-med" cx="4.5" cy="12" r="2.2"/><circle cx="4.5" cy="12" r="2.2"/><circle class="ico-fill-med" cx="12" cy="10" r="2.2"/><circle cx="12" cy="10" r="2.2"/><circle class="ico-fill-med" cx="19.5" cy="14" r="2.2"/><circle cx="19.5" cy="14" r="2.2"/></svg>',
+
+    cube: '<svg class="ico-svg" viewBox="0 0 24 24"><polygon class="ico-fill-med" points="12 2.5 20.5 7.4 12 12.2 3.5 7.4 12 2.5"/><path class="ico-fill-soft" d="M3.5 7.4 12 12.2v9.4l-8.5-4.9z"/><path d="M20.8 16V8a2 2 0 0 0-1-1.73l-6.8-3.9a2 2 0 0 0-2 0l-6.8 3.9A2 2 0 0 0 3.2 8v8a2 2 0 0 0 1 1.73l6.8 3.9a2 2 0 0 0 2 0l6.8-3.9a2 2 0 0 0 1-1.73z"/><polyline points="3.5 7.1 12 12 20.5 7.1"/><line x1="12" y1="21.8" x2="12" y2="12"/></svg>',
+
+    grid: '<svg class="ico-svg" viewBox="0 0 24 24"><rect class="ico-fill-soft" x="3.2" y="3.2" width="7" height="7" rx="1.4"/><rect class="ico-fill-med" x="13.8" y="3.2" width="7" height="7" rx="1.4"/><rect class="ico-fill-soft" x="13.8" y="13.8" width="7" height="7" rx="1.4"/><rect class="ico-fill-med" x="3.2" y="13.8" width="7" height="7" rx="1.4"/><rect x="3.2" y="3.2" width="7" height="7" rx="1.4"/><rect x="13.8" y="3.2" width="7" height="7" rx="1.4"/><rect x="13.8" y="13.8" width="7" height="7" rx="1.4"/><rect x="3.2" y="13.8" width="7" height="7" rx="1.4"/></svg>',
+
+    pause: '<svg class="ico-svg" viewBox="0 0 24 24"><rect class="ico-fill-med" x="5.8" y="4" width="4.4" height="16" rx="1.2"/><rect class="ico-fill-med" x="13.8" y="4" width="4.4" height="16" rx="1.2"/><rect x="5.8" y="4" width="4.4" height="16" rx="1.2"/><rect x="13.8" y="4" width="4.4" height="16" rx="1.2"/></svg>',
+
+    play: '<svg class="ico-svg" viewBox="0 0 24 24"><polygon class="ico-fill-med" points="6 3.6 19.8 12 6 20.4 6 3.6"/><polygon points="6 3.6 19.8 12 6 20.4 6 3.6"/></svg>',
+
+    eyeOff: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M17.9 17.9A10 10 0 0 1 12 20c-6.8 0-10.5-8-10.5-8a18 18 0 0 1 4.9-5.8M9.9 4.3A9 9 0 0 1 12 4c6.8 0 10.5 8 10.5 8a18 18 0 0 1-2.1 3.1m-6.6-1a3 3 0 1 1-4.2-4.2"/><line x1="2.5" y1="2.5" x2="21.5" y2="21.5"/></svg>',
+
+    menu: '<svg class="ico-svg" viewBox="0 0 24 24"><line x1="3.5" y1="6.5" x2="20.5" y2="6.5"/><line x1="3.5" y1="12" x2="20.5" y2="12"/><line x1="3.5" y1="17.5" x2="20.5" y2="17.5"/></svg>',
+
+    search: '<svg class="ico-svg search-ico" viewBox="0 0 24 24"><circle class="ico-fill-soft" cx="11" cy="11" r="7.5"/><circle cx="11" cy="11" r="7.5"/><line x1="20.8" y1="20.8" x2="16.4" y2="16.4"/></svg>',
+
+    chevronLeft: '<svg class="ico-svg" viewBox="0 0 24 24"><polyline points="14.8 18.2 8.8 12 14.8 5.8"/></svg>',
+
+    chevronRight: '<svg class="ico-svg" viewBox="0 0 24 24"><polyline points="9.2 18.2 15.2 12 9.2 5.8"/></svg>',
+
+    keyboard: '<svg class="ico-svg" viewBox="0 0 24 24"><rect class="ico-fill-soft" x="2.2" y="4.5" width="19.6" height="15" rx="2.4"/><rect x="2.2" y="4.5" width="19.6" height="15" rx="2.4"/><path d="M6.2 8.5h.01M10 8.5h.01M14 8.5h.01M17.8 8.5h.01M7.5 12h.01M11.2 12h.01M15 12h.01M18.2 12h.01M7.5 15.8h9"/></svg>',
+
+    close: '<svg class="ico-svg" viewBox="0 0 24 24"><line x1="17.5" y1="6.5" x2="6.5" y2="17.5"/><line x1="6.5" y1="6.5" x2="17.5" y2="17.5"/></svg>',
+
+    headset: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M3.2 17.5v-5.5a8.8 8.8 0 0 1 17.6 0v5.5"/><rect class="ico-fill-med" x="17.2" y="13.5" width="3.6" height="6.8" rx="1.5"/><rect class="ico-fill-med" x="3.2" y="13.5" width="3.6" height="6.8" rx="1.5"/><rect x="17.2" y="13.5" width="3.6" height="6.8" rx="1.5"/><rect x="3.2" y="13.5" width="3.6" height="6.8" rx="1.5"/></svg>',
+
+    logout: '<svg class="ico-svg" viewBox="0 0 24 24"><path class="ico-fill-soft" d="M9.5 21H5.2a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4.3"/><path d="M9.5 21H5.2a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4.3"/><polyline points="16.2 16.8 21 12 16.2 7.2"/><line x1="21" y1="12" x2="9.5" y2="12"/></svg>'
+  };
+
+  // ------------------------------------------------------------------------
+  // 4. ÍCONES DO SITE (LUCIDE CDN) COM FALLBACK AUTOMÁTICO
+  // ------------------------------------------------------------------------
+  const SITE_ICON_CDN = "https://unpkg.com/lucide-static@0.469.0/icons/";
+  const LUCIDE_NAME_MAP = {
+    info: "info", star: "star", starFilled: "star", pin: "map-pin",
+    sun: "sun", moon: "moon", cloudSun: "cloud-sun", cloud: "cloud",
+    rain: "cloud-rain", bolt: "zap", checkCircle: "circle-check", check: "check",
+    rocket: "rocket", arrowLeft: "arrow-left", layers: "layers",
+    pie: "chart-pie", chart: "bar-chart-3", trendUp: "trending-up", calendar: "calendar",
+    database: "database", sheet: "file-spreadsheet", crown: "crown", shield: "shield",
+    shieldUser: "shield-check", users: "users", userCheck: "user-check", idBadge: "contact",
+    clipboardCheck: "clipboard-check", home: "home", sitemap: "network",
+    sliders: "sliders-horizontal", cube: "box", grid: "layout-grid",
+    pause: "pause", play: "play", eyeOff: "eye-off", menu: "menu",
+    search: "search", chevronLeft: "chevron-left", chevronRight: "chevron-right",
+    keyboard: "keyboard", close: "x", headset: "headphones", logout: "log-out"
+  };
+
+  function svg(name) {
+    if (modoIconeAtivo === "site" && siteCdnDisponivel === true && cacheIconesSite[name]) {
+      return cacheIconesSite[name];
+    }
+    return SVG_MAP[name] || SVG_MAP.info;
+  }
+
+  function normalizarSvgExterno(rawSvg, name) {
+    if (!rawSvg || !rawSvg.includes("<svg")) return null;
+    const extraClass = name === "search" ? "ico-svg search-ico" : "ico-svg";
+    const filledStyle = name === "starFilled" ? ' style="fill:currentColor;"' : "";
+    const innerMatch = rawSvg.match(/<svg[^>]*>([\s\S]*?)<\/svg>/i);
+    if (!innerMatch) return null;
+    return `<svg class="${extraClass}"${filledStyle} viewBox="0 0 24 24">${innerMatch[1]}</svg>`;
+  }
+
+  async function tentarAtivarIconesDoSite() {
+    if (saindoParaIndex) return;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 6000);
+    try {
+      const probeResp = await fetch(`${SITE_ICON_CDN}${LUCIDE_NAME_MAP.layers}.svg`, {
+        signal: controller.signal,
+        cache: "force-cache"
+      });
+      if (!probeResp.ok) throw new Error("HTTP " + probeResp.status);
+      const parsedProbe = normalizarSvgExterno(await probeResp.text(), "layers");
+      if (!parsedProbe) throw new Error("SVG inválido");
+
+      cacheIconesSite["layers"] = parsedProbe;
+      const entries = Object.entries(LUCIDE_NAME_MAP).filter(([k]) => k !== "layers");
+      await Promise.allSettled(
+        entries.map(async ([key, slug]) => {
+          const r = await fetch(`${SITE_ICON_CDN}${slug}.svg`, {
+            signal: controller.signal,
+            cache: "force-cache"
+          });
+          if (!r.ok) return;
+          const clean = normalizarSvgExterno(await r.text(), key);
+          if (clean) cacheIconesSite[key] = clean;
+        })
+      );
+
+      clearTimeout(timer);
+      if (saindoParaIndex) return;
+      siteCdnDisponivel = true;
+      modoIconeAtivo = "site";
+      reaplicarTodosOsIcones();
+      renderizarCards(true);
+    } catch {
+      clearTimeout(timer);
+      siteCdnDisponivel = false;
+      modoIconeAtivo = "nativo";
+    }
+  }
+
+  function formatarKpiHtml(mod, qual) {
+    if (qual === "kpi1") {
+      const labelStatus = ehTempoReal(mod) ? "Tempo Real" : "Ativo";
+      return `<span class="kpi-success">${svg("trendUp")} ${escaparHtml(labelStatus)}</span>`;
+    }
+    const labelClassificacao = mod.classificacao || mod.categoria || CFG_PAGINA.badge;
+    return `<span>${svg(mod.icone)} ${escaparHtml(labelClassificacao)}</span>`;
+  }
+
+  // ------------------------------------------------------------------------
+  // 5. IDENTIFICAÇÃO DO USUÁRIO E CONTADORES AUTOMÁTICOS
+  // ------------------------------------------------------------------------
+  function capitalizarPrimeira(texto) {
+    const limpo = String(texto || "").trim();
+    if (!limpo) return "";
+    return limpo.charAt(0).toUpperCase() + limpo.slice(1).toLowerCase();
+  }
+
+  function formatarNomeSobrenome(nomeCompleto) {
+    const partes = String(nomeCompleto || "Rodrigo Lopes").trim().split(/\s+/).filter(Boolean);
+    if (partes.length === 0) return "Rodrigo Lopes";
+    if (partes.length === 1) return capitalizarPrimeira(partes[0]);
+    return `${capitalizarPrimeira(partes[0])} ${capitalizarPrimeira(partes[partes.length - 1])}`;
+  }
+
+  function obterIniciais(nome) {
+    const partes = String(nome || "RL").trim().split(/\s+/).filter(Boolean);
+    if (partes.length === 0) return "RL";
+    if (partes.length === 1) return partes[0].slice(0, 2).toUpperCase();
+    return (partes[0][0] + partes[partes.length - 1][0]).toUpperCase();
+  }
+
+  let usuarioAtual = "Rodrigo Lopes";
+  try {
+    usuarioAtual = sessionStorage.getItem("ellca_user_name") || localStorage.getItem("ellca_user_name") || "Rodrigo Lopes";
+  } catch {}
+  const nomeExibicao = formatarNomeSobrenome(usuarioAtual);
+
+  const cardsWrapper = byId("cardsWrapper");
+  const paginationDots = byId("paginationDots");
+  const detailsBackdrop = byId("detailsBackdrop");
+  const detailsDrawer = byId("detailsDrawer");
+
+  function sincronizarContadoresTotais() {
+    setText("catTodosCount", TOTAL_CARDS_PAGINA);
+    const totalEl = byId("heroTotalModulos");
+    if (totalEl) {
+      totalEl.textContent = `${TOTAL_CARDS_PAGINA} ${TOTAL_CARDS_PAGINA === 1 ? "Card" : "Cards"}`;
+    }
+  }
+
+  sincronizarContadoresTotais();
+  setText("footerUserName", usuarioAtual);
+  setText("userAvatarInitials", obterIniciais(usuarioAtual));
+  const avatarEl = byId("userAvatarInitials");
+  if (avatarEl) avatarEl.title = usuarioAtual;
+
+  const btnFooterSupport = byId("btnFooterSupport");
+  if (btnFooterSupport) {
+    btnFooterSupport.addEventListener("click", async () => {
+      const emailSuporte = "Rodrigo.lopes@ellca2.com.br";
+      let copiado = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(emailSuporte);
+          copiado = true;
+        }
+      } catch {}
+
+      if (copiado) {
+        const spanLabel = btnFooterSupport.querySelector("[data-support-label]");
+        const textoOriginal = spanLabel ? spanLabel.textContent : "";
+        if (spanLabel) spanLabel.textContent = `Copiado: ${emailSuporte}`;
+        setTimeout(() => {
+          if (spanLabel && textoOriginal) spanLabel.textContent = textoOriginal;
+        }, 2600);
+      } else {
+        alert(`E-mail de suporte: ${emailSuporte}`);
+      }
+    });
+  }
+
+  // ------------------------------------------------------------------------
+  // 6. CONTROLE DO MENU SUSPENSO MOBILE
+  // ------------------------------------------------------------------------
+  const btnToggleMobileDropdown = byId("btnToggleMobileDropdown");
+  const mobileDropdownPanel = byId("mobileDropdownPanel");
+  const mobileDropdownBackdrop = byId("mobileDropdownBackdrop");
+
+  function alternarMenuSuspensoMobile(forcarEstado = null) {
+    if (!mobileDropdownPanel || !btnToggleMobileDropdown) return;
+    const abrir = forcarEstado !== null
+      ? forcarEstado
+      : !mobileDropdownPanel.classList.contains("open");
+
+    mobileDropdownPanel.classList.toggle("open", abrir);
+    if (mobileDropdownBackdrop) mobileDropdownBackdrop.classList.toggle("open", abrir);
+    btnToggleMobileDropdown.classList.toggle("open", abrir);
+    btnToggleMobileDropdown.setAttribute("aria-expanded", String(abrir));
+    mobileDropdownPanel.setAttribute("aria-hidden", String(!abrir));
+    setHtml("iconMobileMenuBtn", svg(abrir ? "close" : "menu"));
+  }
+
+  if (btnToggleMobileDropdown) {
+    btnToggleMobileDropdown.addEventListener("click", () => alternarMenuSuspensoMobile());
+  }
+  if (mobileDropdownBackdrop) {
+    mobileDropdownBackdrop.addEventListener("click", () => alternarMenuSuspensoMobile(false));
+  }
+
+  // ------------------------------------------------------------------------
+  // 7. HISTÓRICO DE NAVEGAÇÃO ENTRE ABAS, BOTÃO VOLTAR E BOTÃO SAIR
+  // ------------------------------------------------------------------------
+  const btnVoltarPortal = byId("btnVoltarHome");
+  const btnVoltarMobile = byId("btnVoltarMobile");
+
+  function obterAbaAtual() {
+    return obterNomeArquivoRota(window.location.pathname || "", ARQUIVO_PAGINA_ATUAL);
+  }
+
+  function sincronizarHistoricoAbas() {
+    try {
+      const salvo = JSON.parse(sessionStorage.getItem("ellca_tab_history") || "null");
+      if (Array.isArray(salvo) && salvo.length > 0) {
+        const historicoLimpo = salvo
+          .map(item => obterNomeArquivoRota(item, ""))
+          .filter(Boolean);
+        if (historicoLimpo.length > 0) {
+          pilhaHistoricoAbas.splice(0, pilhaHistoricoAbas.length, ...historicoLimpo);
+        }
+      }
+    } catch {}
+    const atual = obterAbaAtual();
+    if (pilhaHistoricoAbas[pilhaHistoricoAbas.length - 1] !== atual) {
+      pilhaHistoricoAbas.push(atual);
+    }
+    try { sessionStorage.setItem("ellca_tab_history", JSON.stringify(pilhaHistoricoAbas)); } catch {}
+  }
+
+  function registrarVisitaAba(destinoHref) {
+    if (!destinoHref || destinoHref === "#" || destinoHref.startsWith("#") || destinoHref.startsWith("javascript:")) return;
+    const destino = obterNomeArquivoRota(destinoHref, "");
+    if (!destino) return;
+    const atual = obterAbaAtual();
+    if (pilhaHistoricoAbas[pilhaHistoricoAbas.length - 1] !== atual) pilhaHistoricoAbas.push(atual);
+    if (pilhaHistoricoAbas[pilhaHistoricoAbas.length - 1] !== destino) pilhaHistoricoAbas.push(destino);
+    try { sessionStorage.setItem("ellca_tab_history", JSON.stringify(pilhaHistoricoAbas)); } catch {}
+  }
+
+  function descobrirAbaAnterior() {
+    const atual = obterAbaAtual();
+    for (let i = pilhaHistoricoAbas.length - 1; i >= 0; i--) {
+      if (pilhaHistoricoAbas[i] && pilhaHistoricoAbas[i] !== atual) {
+        return obterNomeArquivoRota(pilhaHistoricoAbas[i], "home.html");
+      }
+    }
+    return "home.html";
+  }
+
+  function sincronizarLinkAtivoMenu() {
+    const path = (window.location.pathname || "").split("?")[0].split("#")[0];
+    let paginaAtual = path.split("/").filter(Boolean).pop() || PAGINA_KEY;
+    paginaAtual = paginaAtual.replace(/\.html$/i, "").toLowerCase();
+
+    document.querySelectorAll(".top-nav-link").forEach(link => {
+      const href = (link.getAttribute("href") || "").split("?")[0].split("#")[0];
+      const destino = (href.split("/").filter(Boolean).pop() || "").replace(/\.html$/i, "").toLowerCase();
+      const estaAtivo = destino === paginaAtual;
+
+      link.classList.toggle("active", estaAtivo);
+      if (estaAtivo) {
+        link.setAttribute("aria-current", "page");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  }
+
+  function atualizarVisualBotaoVoltar() {
+    const abaAnterior = descobrirAbaAnterior();
+    const labelAnterior = abaAnterior.replace(".html", "").toUpperCase();
+    [btnVoltarPortal, btnVoltarMobile].forEach(btn => {
+      if (!btn) return;
+      btn.dataset.prevTab = abaAnterior;
+      btn.title = `Voltar para a aba anterior (${labelAnterior})`;
+      btn.setAttribute("aria-label", `Voltar para a aba anterior (${labelAnterior})`);
+    });
+    sincronizarLinkAtivoMenu();
+  }
+
+  function executarVoltarAba() {
+    const atual = obterAbaAtual();
+    while (pilhaHistoricoAbas.length > 0 && pilhaHistoricoAbas[pilhaHistoricoAbas.length - 1] === atual) {
+      pilhaHistoricoAbas.pop();
+    }
+    const candidata = pilhaHistoricoAbas.pop() || (btnVoltarPortal && btnVoltarPortal.dataset.prevTab) || "home.html";
+    const abaAnterior = obterNomeArquivoRota(candidata, "home.html");
+    try { sessionStorage.setItem("ellca_tab_history", JSON.stringify(pilhaHistoricoAbas)); } catch {}
+    const destino = resolverCaminhoPaginaPortal(abaAnterior);
+    if (destino) {
+      window.location.href = destino;
+    }
+  }
+
+  sincronizarHistoricoAbas();
+  atualizarVisualBotaoVoltar();
+
+  document.querySelectorAll(".top-nav-link").forEach(link => {
+    const rawHref = link.getAttribute("href") || "";
+    if (rawHref && rawHref !== "#" && !rawHref.startsWith("#") && !rawHref.startsWith("javascript:")) {
+      const resolvedHref = resolverCaminhoPaginaPortal(rawHref);
+      if (resolvedHref) link.setAttribute("href", resolvedHref);
+    }
+
+    link.addEventListener("click", (e) => {
+      const href = link.getAttribute("href") || "";
+      if (!href || href === "#" || href.startsWith("#") || href.startsWith("javascript:")) {
+        e.preventDefault();
+        alternarMenuSuspensoMobile(false);
+        return;
+      }
+      alternarMenuSuspensoMobile(false);
+      registrarVisitaAba(href);
+    });
+  });
+
+  if (btnVoltarPortal) btnVoltarPortal.addEventListener("click", executarVoltarAba);
+  if (btnVoltarMobile) btnVoltarMobile.addEventListener("click", executarVoltarAba);
+  const btnSairRodape = byId("btnSairRodape");
+  if (btnSairRodape) btnSairRodape.addEventListener("click", voltarParaIndexSemLoop);
+
+  // ------------------------------------------------------------------------
+  // 8. SAUDAÇÃO DINÂMICA, RELÓGIO E CLIMA LOCAL
+  // ------------------------------------------------------------------------
+  const estadoClima = { cidade: "Ananindeua - PA", temperatura: "--°C", icone: "cloudSun" };
+
+  function obterSaudacaoPorHorario(hora) {
+    if (hora >= 5 && hora < 12) return "Bom dia";
+    if (hora >= 12 && hora < 18) return "Boa tarde";
+    return "Boa noite";
+  }
+
+  function mapearIconeClima(weatherCode, isDay) {
+    if (weatherCode === 0) return isDay ? "sun" : "moon";
+    if ([1, 2, 3].includes(weatherCode)) return isDay ? "cloudSun" : "moon";
+    if ([51, 53, 55, 61, 63, 65, 80, 81, 82].includes(weatherCode)) return "rain";
+    if ([95, 96, 99].includes(weatherCode)) return "bolt";
+    return "cloud";
+  }
+
+  function renderizarSaudacaoEHorario() {
+    if (saindoParaIndex) return;
+    const now = new Date();
+    const h = now.getHours();
+    const hh = String(h).padStart(2, "0");
+    const mm = String(now.getMinutes()).padStart(2, "0");
+    const ss = String(now.getSeconds()).padStart(2, "0");
+    const saudacao = obterSaudacaoPorHorario(h);
+
+    setHtml("homeGreetingIconWrap", svg(estadoClima.icone));
+    setHtml("homeGreetingText", `
+      <span class="pill-item">Olá, ${escaparHtml(saudacao)}, ${escaparHtml(nomeExibicao)}</span>
+      <span class="pill-sep">•</span>
+      <span class="pill-item">${svg("pin")}${escaparHtml(estadoClima.cidade)}</span>
+      <span class="pill-sep">•</span>
+      <span class="pill-item pill-temp">${escaparHtml(estadoClima.temperatura)}</span>
+      <span class="pill-sep">•</span>
+      <span class="pill-item pill-clock">${hh}:${mm}:${ss}</span>
+    `);
+    setText("liveClockTxt", `Portal ativo · ${hh}:${mm}`);
+  }
+
+  function montarSlotIcone(containerId, iconName, extraClass = "") {
+    const el = byId(containerId);
+    if (!el) return;
+    el.innerHTML = `<span class="${extraClass}" data-icon-slot="${iconName}">${svg(iconName)}</span>`;
+  }
+
+  function reaplicarTodosOsIcones() {
+    try {
+      document.querySelectorAll("[data-svg]").forEach(el => {
+        const antiga = el.querySelector("svg.ico-svg");
+        if (antiga) antiga.remove();
+        el.insertAdjacentHTML("afterbegin", svg(el.getAttribute("data-svg")));
+      });
+
+      setHtml("btnVoltarHome", svg("arrowLeft"));
+      setHtml("btnVoltarMobile", svg("arrowLeft"));
+      setHtml("iconMobileMenuBtn", svg(mobileDropdownPanel && mobileDropdownPanel.classList.contains("open") ? "close" : "menu"));
+      setHtml("heroMainIconBox", svg("layers"));
+
+      const clockEl = byId("liveClockTxt");
+      const clockText = clockEl ? clockEl.textContent : "Portal ativo · --:--";
+      setHtml("liveBadgeEl", `${svg("checkCircle")}<span id="liveClockTxt">${escaparHtml(clockText)}</span>`);
+
+      setHtml("favStarIcon", svg("starFilled"));
+      setHtml("iconAutoPlayWrap", svg(autoPlayAtivo ? "pause" : "play"));
+      setHtml("iconAutoPlayWrapMob", svg(autoPlayAtivo ? "pause" : "play"));
+
+      const oculto = document.body.classList.contains("menu-hidden");
+      setHtml("iconToggleMenuWrap", svg(oculto ? "menu" : "eyeOff"));
+
+      montarSlotIcone("searchIconSlot", "search");
+      montarSlotIcone("kbdIconSlot", "keyboard");
+
+      setHtml("btnPrevCard", svg("chevronLeft"));
+      setHtml("btnNextCard", svg("chevronRight"));
+
+      const footerSysText = byId("footerSysText");
+      if (footerSysText) {
+        footerSysText.querySelectorAll("[data-footer-ico]").forEach(n => n.remove());
+        footerSysText.insertAdjacentHTML("afterbegin", `<span data-footer-ico="1" style="color:#64748b;">${svg("shield")}</span>`);
+      }
+
+      if (btnFooterSupport) {
+        btnFooterSupport.querySelectorAll("[data-footer-ico]").forEach(n => n.remove());
+        btnFooterSupport.insertAdjacentHTML("afterbegin", `<span data-footer-ico="1" style="color:#38bdf8;">${svg("headset")}</span>`);
+      }
+
+      const footerUserWrap = byId("footerUserWrap");
+      if (footerUserWrap) {
+        footerUserWrap.querySelectorAll("[data-footer-ico]").forEach(n => n.remove());
+        footerUserWrap.insertAdjacentHTML("afterbegin", `<span data-footer-ico="1" style="color:#34d399;">${svg("userCheck")}</span>`);
+      }
+
+      if (btnSairRodape) {
+        btnSairRodape.querySelectorAll("svg.ico-svg").forEach(n => n.remove());
+        btnSairRodape.insertAdjacentHTML("afterbegin", svg("logout"));
+      }
+
+      setHtml("btnFecharDrawer", svg("close"));
+      renderizarSaudacaoEHorario();
+    } catch (err) {
+      console.warn("Aviso ao aplicar ícones:", err);
+    }
+  }
+
+  async function buscarClimaELocalizacao(lat, lon, cidadePadrao = null) {
+    if (saindoParaIndex) return;
+    try {
+      const meteoResp = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code,is_day&timezone=auto`);
+      if (meteoResp.ok) {
+        const meteoData = await meteoResp.json();
+        if (meteoData.current) {
+          estadoClima.temperatura = `${Math.round(meteoData.current.temperature_2m)}°C`;
+          estadoClima.icone = mapearIconeClima(meteoData.current.weather_code, meteoData.current.is_day === 1);
+        }
+      }
+      if (!cidadePadrao) {
+        const geoResp = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=pt`);
+        if (geoResp.ok) {
+          const geoData = await geoResp.json();
+          const cidade = capitalizarPrimeira(geoData.city || geoData.locality || "Ananindeua");
+          const uf = (geoData.principalSubdivisionCode || "BR-PA").replace("BR-", "").toUpperCase();
+          estadoClima.cidade = `${cidade} - ${uf}`;
+        }
+      } else {
+        estadoClima.cidade = cidadePadrao;
+      }
+    } catch (err) {
+      console.warn("Falha ao buscar clima/localização:", err);
+    } finally {
+      renderizarSaudacaoEHorario();
+    }
+  }
+
+  function iniciarLocalizacaoClima() {
+    if (saindoParaIndex) return;
+    const defaultLat = -1.3656, defaultLon = -48.3722;
+    if ("geolocation" in navigator) {
+      navigator.geolocation.getCurrentPosition(
+        (pos) => buscarClimaELocalizacao(pos.coords.latitude, pos.coords.longitude),
+        () => buscarClimaELocalizacao(defaultLat, defaultLon, "Ananindeua - PA"),
+        { timeout: 6000, maximumAge: 600000 }
+      );
+    } else {
+      buscarClimaELocalizacao(defaultLat, defaultLon, "Ananindeua - PA");
+    }
+  }
+
+  // ------------------------------------------------------------------------
+  // 9. FAVORITOS, FILTROS, RITMO DE GIRO 360° E NAVEGAÇÃO DOS CARDS
+  // ------------------------------------------------------------------------
+  function navegarParaModulo(mod) {
+    if (!mod) return;
+    abrirDrawerDetalhes(mod.key);
+  }
+
+  const STORAGE_FAVS_KEY = `ellca_${PAGINA_KEY}_favs`;
+
+  function obterFavoritos() {
+    try {
+      const lista = JSON.parse(localStorage.getItem(STORAGE_FAVS_KEY) || "[]");
+      return Array.isArray(lista) ? lista : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function salvarFavoritos(lista) {
+    try {
+      localStorage.setItem(STORAGE_FAVS_KEY, JSON.stringify(lista));
+    } catch {}
+    setText("favCountTxt", lista.length);
+  }
+  setText("favCountTxt", obterFavoritos().length);
+
+  function obterItensFiltrados() {
+    const searchInput = byId("moduleSearch");
+    const termo = searchInput ? searchInput.value.trim().toLowerCase() : "";
+    const favs = obterFavoritos();
+    return MODULOS_ATUAIS
+      .map((mod, idx) => ({ ...mod, origIdx: idx }))
+      .filter(mod => {
+        const okCat = categoriaAtiva === "TODOS" || mod.categoria === categoriaAtiva;
+        const okFav = !somenteFavoritos || favs.includes(mod.key);
+        const okBusca = !termo || `${mod.titulo} ${mod.desc} ${mod.classificacao} ${mod.searchTags}`.toLowerCase().includes(termo);
+        return okCat && okFav && okBusca;
+      })
+      .sort((a, b) => {
+        const aFav = favs.includes(a.key) ? 0 : 1;
+        const bFav = favs.includes(b.key) ? 0 : 1;
+        return aFav !== bFav ? aFav - bFav : a.origIdx - b.origIdx;
+      });
+  }
+
+  function obterQtdVisivelCarrossel() {
+    if (window.innerWidth <= 640) return 1;
+    if (window.innerWidth <= 1180) return 2;
+    return 4;
+  }
+
+  function lerDuracaoVoltaCssSegundos() {
+    const fallback = 3.2;
+    try {
+      const raw = getComputedStyle(document.documentElement).getPropertyValue("--card-turn").trim();
+      if (!raw) return fallback;
+      if (raw.endsWith("ms")) {
+        const ms = parseFloat(raw);
+        return Number.isFinite(ms) && ms > 0 ? ms / 1000 : fallback;
+      }
+      const seg = parseFloat(raw);
+      return Number.isFinite(seg) && seg > 0 ? seg : fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  duracaoVoltaCacheSeg = lerDuracaoVoltaCssSegundos();
+
+  function obterDuracaoVoltaSegundos() {
+    return duracaoVoltaCacheSeg;
+  }
+
+  // ------------------------------------------------------------------------
+  // 10. RENDERIZAÇÃO DOS CARDS E INTERAÇÕES
+  // ------------------------------------------------------------------------
+  function criarHtmlCard(mod, favs, slotIdx = 0, slotClass = "", duracaoVoltaSeg = 3.2) {
+    const isFav = favs.includes(mod.key);
+    const relayDelay = `${(slotIdx * duracaoVoltaSeg).toFixed(2)}s`;
+
+    return `
+      <div class="card-3d-wrap ${escaparHtml(slotClass)}" data-slot-idx="${slotIdx}" data-mod-key="${escaparHtml(mod.key)}">
+        <div class="card-surface" style="--relay-delay: ${relayDelay};">
+          <div class="card-body">
+            <div class="card-img-banner" style="background-image: url('${escaparHtml(mod.imagem)}');">
+              <span class="card-badge-tag ${mod.badgeGold ? "gold" : ""}">
+                ${escaparHtml(mod.badge)} ${svg(mod.icone)}
+              </span>
+              <button type="button" class="btn-fav-card ${isFav ? "favorited" : ""}" data-fav-key="${escaparHtml(mod.key)}" title="Fixar nos favoritos" aria-label="Fixar nos favoritos">
+                ${isFav ? svg("starFilled") : svg("star")}
+              </button>
+            </div>
+
+            <div class="card-copy-block">
+              <h3 class="card-title-txt">${escaparHtml(mod.titulo)}</h3>
+              <p class="card-desc-txt">${escaparHtml(mod.desc)}</p>
+            </div>
+
+            <div class="kpi-pills-row">
+              <span class="kpi-pill-item">${formatarKpiHtml(mod, "kpi1")}</span>
+              <span class="kpi-pill-item">${formatarKpiHtml(mod, "kpi2")}</span>
+            </div>
+
+            <div class="card-actions-stack">
+              <div class="acessar-line">
+                <button type="button" class="btn-primary-card btn-abrir-mod" data-key="${escaparHtml(mod.key)}" title="Acessar item">
+                  ACESSAR ${svg("rocket")}
+                </button>
+                <button type="button" class="btn-info-aba btn-detalhes-mod" data-key="${escaparHtml(mod.key)}" title="Ver detalhes na barra lateral" aria-label="Ver detalhes na barra lateral">
+                  ${svg("info")}
+                </button>
+              </div>
+              <button type="button" class="btn-glass-card btn-detalhes-mod" data-key="${escaparHtml(mod.key)}">
+                DETALHES
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderizarCards(forcarRebuild = false) {
+    if (!cardsWrapper) return;
+    sincronizarContadoresTotais();
+
+    const itens = obterItensFiltrados();
+    const totalFiltrado = itens.length;
+    const duracaoVoltaSeg = obterDuracaoVoltaSegundos();
+
+    const qtdVisivel = Math.min(obterQtdVisivelCarrossel(), totalFiltrado);
+    const qtdCicloGlow = modoVisualizacao === "grade"
+      ? Math.max(1, totalFiltrado)
+      : (modoVisualizacao === "3d" ? Math.max(1, Math.min(totalFiltrado, 4)) : Math.max(1, qtdVisivel));
+
+    document.documentElement.style.setProperty("--card-count", qtdCicloGlow);
+    cardsWrapper.classList.toggle("grid-mode", modoVisualizacao === "grade");
+    cardsWrapper.classList.toggle("mode-3d", modoVisualizacao === "3d");
+
+    const mostraSetas = modoVisualizacao !== "grade" && (modoVisualizacao === "3d" ? totalFiltrado > 1 : totalFiltrado > qtdVisivel);
+    const navControls = byId("carouselNavControls");
+    if (navControls) navControls.style.display = mostraSetas ? "inline-flex" : "none";
+    if (paginationDots) paginationDots.style.display = mostraSetas ? "flex" : "none";
+
+    const nomeModo = modoVisualizacao === "3d" ? "CARROSSEL 3D" : (modoVisualizacao === "grade" ? "MODO GRADE" : "MODO CARROSSEL");
+    setHtml(
+      "carouselStatusLabel",
+      `${svg("layers")} EXIBINDO ${totalFiltrado} DE ${TOTAL_CARDS_PAGINA} CARDS · ${escaparHtml(PAGINA_KEY.toUpperCase())} · ${nomeModo}`
     );
-    border-color: var(--cor-borda-suave);
-    box-shadow:
-      0 12px 28px rgba(0, 0, 0, 0.46),
-      inset 0 1px 0 rgba(255, 255, 255, 0.14);
-  }
-  2%, 22% {
-    opacity: 1;
-    background: linear-gradient(
-      160deg,
-      rgba(var(--cor-bg-rgb), 0.56) 0%,
-      rgba(var(--cor-glow-rgb), 0.22) 52%,
-      rgba(7, 12, 24, 0.86) 100%
-    );
-    border-color: var(--cor-borda-forte);
-    box-shadow:
-      0 20px 44px rgba(0, 0, 0, 0.68),
-      0 0 32px rgba(var(--cor-glow-rgb), 0.38),
-      0 0 12px rgba(var(--cor-glow-rgb), 0.28),
-      inset 0 1px 0 rgba(255, 255, 255, 0.30);
-  }
-  25% {
-    opacity: 0.84;
-    background: linear-gradient(
-      160deg,
-      rgba(var(--cor-bg-rgb), 0.34) 0%,
-      rgba(var(--cor-glow-rgb), 0.10) 48%,
-      rgba(6, 10, 20, 0.78) 100%
-    );
-    border-color: var(--cor-borda-suave);
-    box-shadow:
-      0 12px 28px rgba(0, 0, 0, 0.46),
-      inset 0 1px 0 rgba(255, 255, 255, 0.14);
-  }
-}
 
-/* Janela de visibilidade do feixe luminoso durante a vez de cada card */
-@keyframes borderBeamRelay {
-  0%        { opacity: 0; }
-  1.5%      { opacity: 1; }
-  22.5%     { opacity: 1; }
-  25%, 100% { opacity: 0; }
-}
-
-/* Alterna tons de destaque no feixe mantendo fidelidade à paleta da página */
-@keyframes paletteCycle360 {
-  0%, 24.99%  { --edge-a: var(--cor-primaria); --edge-b: var(--cor-secundaria); --edge-c: var(--cor-destaque); }
-  25%, 49.99% { --edge-a: var(--cor-destaque); --edge-b: var(--cor-primaria); --edge-c: #ffffff; }
-  50%, 74.99% { --edge-a: var(--cor-primaria); --edge-b: var(--cor-secundaria); --edge-c: var(--cor-destaque); }
-  75%, 100%   { --edge-a: var(--cor-destaque); --edge-b: var(--cor-primaria); --edge-c: #ffffff; }
-}
-
-/* Pulso do indicador de status online */
-@keyframes pulseDot {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.35); opacity: 0.65; }
-}
-
-/* ==========================================================================
-   2. RESET E FUNDO GLOBAL DA PÁGINA
-   ========================================================================== */
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-}
-
-html, body { min-height: 100%; }
-
-body {
-  background-color: #050811;
-  background-image:
-    radial-gradient(ellipse 75% 55% at 15% 4%, rgba(var(--cor-bg-rgb), 0.28) 0%, transparent 65%),
-    radial-gradient(ellipse 65% 48% at 88% 12%, rgba(var(--cor-glow-rgb), 0.18) 0%, transparent 60%),
-    radial-gradient(ellipse 65% 50% at 50% 55%, rgba(var(--cor-bg-rgb), 0.14) 0%, transparent 70%),
-    radial-gradient(ellipse 75% 50% at 50% 98%, rgba(var(--cor-bg-rgb), 0.20) 0%, transparent 65%);
-  color: #f8fafc;
-  min-height: 100vh;
-  min-height: 100dvh;
-  /* Respiro externo incluindo safe-area de dispositivos móveis */
-  padding:
-    calc(var(--page-pad-y) + env(safe-area-inset-top, 0px))
-    calc(var(--page-pad-x) + env(safe-area-inset-right, 0px))
-    calc(var(--page-pad-y) + env(safe-area-inset-bottom, 0px))
-    calc(var(--page-pad-x) + env(safe-area-inset-left, 0px));
-  display: flex;
-  flex-direction: column;
-  overflow-y: auto;
-  overflow-x: hidden;
-}
-
-/* ==========================================================================
-   3. SISTEMA DE ÍCONES SVG DUOTONE PREMIUM (COM RESPIRO ÓPTICO)
-   ========================================================================== */
-.ico-svg {
-  width: 1.12em;
-  height: 1.12em;
-  display: inline-block;
-  vertical-align: -0.17em;
-  flex-shrink: 0;
-  stroke: currentColor;
-  fill: none;
-  stroke-width: 1.85;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  shape-rendering: geometricPrecision;
-  overflow: visible;
-}
-
-/* Mantém espessura uniforme mesmo quando o ícone muda de escala */
-.ico-svg * {
-  vector-effect: non-scaling-stroke;
-}
-
-/* Camadas de preenchimento translúcido do estilo Duotone */
-.ico-fill-soft {
-  fill: currentColor;
-  fill-opacity: 0.16;
-  stroke: none;
-}
-
-.ico-fill-med {
-  fill: currentColor;
-  fill-opacity: 0.28;
-  stroke: none;
-}
-
-/* Wrappers de ícones dinâmicos mantidos em inline-flex para respeitar o gap do pai */
-#favStarIcon,
-#iconAutoPlayWrap,
-#iconAutoPlayWrapMob,
-#iconToggleMenuWrap,
-#homeGreetingIconWrap,
-#kbdIconSlot {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-/* Traço levemente mais firme em elementos de destaque e ação */
-.hero-icon-box .ico-svg,
-.hero-btn .ico-svg,
-.cat-btn .ico-svg,
-.btn-primary-card .ico-svg,
-.btn-info-aba .ico-svg,
-.carousel-arrow .ico-svg,
-.carousel-status-label .ico-svg,
-.btn-back-circle .ico-svg {
-  stroke-width: 2.05;
-}
-
-.hero-icon-box .ico-svg {
-  width: clamp(20px, 2.2vw, 27px);
-  height: clamp(20px, 2.2vw, 27px);
-  filter: drop-shadow(0 0 10px rgba(var(--cor-glow-rgb), 0.55));
-}
-
-.kpi-pill-item .ico-svg,
-.btn-fav-card .ico-svg,
-.hero-greeting-pill .ico-svg,
-.card-badge-tag .ico-svg,
-.top-nav-link .ico-svg {
-  stroke-width: 1.85;
-}
-
-.kpi-pill-item .ico-svg {
-  color: var(--cor-primaria);
-  filter: drop-shadow(0 0 5px rgba(var(--cor-glow-rgb), 0.40));
-}
-
-.btn-primary-card:hover .ico-svg,
-.btn-back-circle:hover .ico-svg,
-.carousel-arrow:hover .ico-svg,
-.cat-btn.active .ico-svg,
-.hero-btn.active .ico-svg {
-  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.35));
-}
-
-.tabular { font-variant-numeric: tabular-nums; }
-
-/* Barra de rolagem discreta alinhada ao tema */
-::-webkit-scrollbar { width: 6px; height: 6px; }
-::-webkit-scrollbar-track { background: #050811; }
-::-webkit-scrollbar-thumb { background: rgba(var(--cor-glow-rgb), 0.38); border-radius: 999px; }
-::-webkit-scrollbar-thumb:hover { background: rgba(var(--cor-glow-rgb), 0.65); }
-
-/* Container principal da página com respiro vertical generoso entre blocos */
-.page-container {
-  max-width: var(--page-max-w);
-  width: 100%;
-  min-height: calc(100dvh - (var(--page-pad-y) * 2));
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: var(--page-gap);
-}
-
-/* ==========================================================================
-   4. BARRA SUPERIOR (DESKTOP) E MENU SUSPENSO (MOBILE)
-   ========================================================================== */
-.top-navbar-collapse {
-  max-height: clamp(72px, 18vh, 145px);
-  opacity: 1;
-  transform: translateY(0);
-  overflow: hidden;
-  flex-shrink: 0;
-  transition: max-height 0.28s ease, opacity 0.22s ease, transform 0.25s ease, margin 0.25s ease;
-}
-
-body.menu-hidden .top-navbar-collapse {
-  max-height: 0;
-  opacity: 0;
-  transform: translateY(-10px);
-  pointer-events: none;
-  margin-bottom: -14px;
-}
-
-.top-navbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: clamp(8px, 1.1vw, 16px);
-  padding: clamp(3px, 0.5vh, 6px) 4px;
-  width: 100%;
-}
-
-.nav-brand-side {
-  display: flex;
-  align-items: center;
-  gap: clamp(8px, 1.1vw, 14px);
-  flex-shrink: 0;
-  min-width: 0;
-}
-
-.brand-logo {
-  display: inline-flex;
-  align-items: center;
-  gap: clamp(7px, 0.9vw, 11px);
-  text-decoration: none;
-  color: #ffffff;
-  font-weight: 800;
-  font-size: clamp(14px, 1.5vw, 18px);
-  flex-shrink: 0;
-}
-
-.brand-logo img {
-  height: clamp(24px, 2.9vw, 34px);
-  width: auto;
-  max-width: clamp(96px, 14vw, 144px);
-  object-fit: contain;
-  display: block;
-}
-
-.brand-fallback {
-  display: none;
-  align-items: center;
-  gap: 8px;
-  font-weight: 800;
-  font-size: clamp(14px, 1.5vw, 18px);
-  color: var(--cor-primaria);
-}
-
-.module-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: clamp(6px, 0.7vw, 9px);
-  padding: clamp(4px, 0.55vh, 6px) clamp(10px, 1.1vw, 14px);
-  border-radius: 999px;
-  background: rgba(var(--cor-glow-rgb), 0.14);
-  border: 1px solid var(--cor-borda-suave);
-  color: var(--cor-primaria);
-  font-size: clamp(7.8px, 0.82vw, 9.8px);
-  font-weight: 800;
-  letter-spacing: clamp(0.2px, 0.04vw, 0.45px);
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.module-pill .dot {
-  width: clamp(5px, 0.55vw, 6.5px);
-  height: clamp(5px, 0.55vw, 6.5px);
-  border-radius: 50%;
-  background: var(--cor-sucesso);
-  box-shadow: 0 0 8px var(--cor-sucesso);
-  animation: pulseDot 2s infinite;
-  flex-shrink: 0;
-}
-
-.user-avatar-ring {
-  width: clamp(27px, 2.7vw, 33px);
-  height: clamp(27px, 2.7vw, 33px);
-  border-radius: 50%;
-  border: 1.5px solid var(--cor-primaria);
-  background: rgba(15, 23, 42, 0.85);
-  box-shadow: 0 0 12px rgba(var(--cor-glow-rgb), 0.32);
-  color: var(--cor-destaque);
-  font-size: clamp(9px, 0.92vw, 11px);
-  font-weight: 800;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.mobile-menu-actions {
-  display: none;
-  align-items: center;
-  gap: 9px;
-  margin-left: auto;
-}
-
-.btn-mobile-dropdown {
-  height: 33px;
-  padding: 0 14px;
-  border-radius: 999px;
-  border: 1px solid var(--cor-borda-suave);
-  background: linear-gradient(135deg, rgba(var(--cor-bg-rgb), 0.32), rgba(15, 23, 42, 0.92));
-  color: #e0f2fe;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.45px;
-  text-transform: uppercase;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
-  box-shadow: 0 4px 14px rgba(var(--cor-glow-rgb), 0.22);
-  transition: all 0.2s ease;
-}
-
-.btn-mobile-dropdown.open {
-  background: linear-gradient(90deg, var(--cor-secundaria), var(--cor-primaria));
-  border-color: var(--cor-destaque);
-  color: #040d1e;
-}
-
-.nav-links-side {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: clamp(5px, 0.65vw, 9px);
-}
-
-.top-nav-link {
-  text-decoration: none;
-  color: #cbd5e1;
-  font-size: clamp(8.2px, 0.85vw, 10.2px);
-  font-weight: 700;
-  letter-spacing: clamp(0.15px, 0.03vw, 0.35px);
-  text-transform: uppercase;
-  display: inline-flex;
-  align-items: center;
-  gap: clamp(6px, 0.62vw, 8px);
-  padding: clamp(5px, 0.6vh, 7px) clamp(8px, 0.95vw, 12px);
-  border: 1px solid transparent;
-  border-radius: clamp(6px, 0.7vw, 9px);
-  white-space: nowrap;
-  transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
-}
-
-.top-nav-link:hover {
-  color: var(--cor-primaria);
-  background: rgba(var(--cor-glow-rgb), 0.14);
-}
-
-.top-nav-link.active {
-  color: var(--cor-destaque) !important;
-  background: linear-gradient(90deg, rgba(var(--cor-bg-rgb), 0.28), rgba(var(--cor-glow-rgb), 0.16)) !important;
-  border: 1px solid var(--cor-borda-suave) !important;
-  box-shadow: 0 0 14px rgba(var(--cor-glow-rgb), 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
-}
-
-.top-nav-link.active .ico-svg {
-  color: var(--cor-primaria) !important;
-  filter: drop-shadow(0 0 5px rgba(var(--cor-glow-rgb), 0.45));
-}
-
-.btn-back-circle {
-  position: relative;
-  overflow: hidden;
-  width: clamp(29px, 2.9vw, 35px);
-  height: clamp(29px, 2.9vw, 35px);
-  margin-left: clamp(2px, 0.35vw, 5px);
-  border-radius: 50%;
-  border: 1px solid var(--cor-borda-suave);
-  background: linear-gradient(145deg, rgba(var(--cor-bg-rgb), 0.28), rgba(15, 23, 42, 0.94));
-  color: var(--cor-destaque);
-  box-shadow: 0 4px 14px rgba(var(--cor-glow-rgb), 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  text-decoration: none;
-  font-size: clamp(9.5px, 1vw, 11.5px);
-  cursor: pointer;
-  flex-shrink: 0;
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, background 0.22s ease, box-shadow 0.25s ease, color 0.2s ease;
-}
-
-.btn-back-circle::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.35) 50%, transparent 80%);
-  transform: translateX(-140%);
-  transition: transform 0.52s ease;
-  pointer-events: none;
-}
-
-.btn-back-circle:hover {
-  transform: translateX(-2px) scale(1.06);
-  border-color: var(--cor-destaque);
-  background: linear-gradient(135deg, var(--cor-secundaria), var(--cor-primaria));
-  color: #040d1e;
-  box-shadow: 0 0 18px rgba(var(--cor-glow-rgb), 0.62), 0 6px 18px rgba(var(--cor-bg-rgb), 0.38);
-}
-
-.btn-back-circle:hover::before { transform: translateX(140%); }
-.btn-back-circle:active { transform: translateX(-1px) scale(0.95); }
-
-/* ==========================================================================
-   4B. PAINEL SUSPENSO MOBILE
-   ========================================================================== */
-.mobile-dropdown-backdrop {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 9970;
-  background: rgba(2, 6, 15, 0.65);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-}
-
-.mobile-dropdown-backdrop.open { display: block; }
-
-.mobile-dropdown-panel {
-  display: none;
-  position: fixed;
-  top: calc(54px + env(safe-area-inset-top, 0px));
-  left: 12px;
-  right: 12px;
-  z-index: 9980;
-  border-radius: 14px;
-  background: linear-gradient(165deg, rgba(13, 24, 48, 0.98) 0%, rgba(6, 12, 26, 0.99) 100%);
-  border: 1px solid var(--cor-borda-suave);
-  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(255, 255, 255, 0.16);
-  padding: 15px;
-  flex-direction: column;
-  gap: 12px;
-  transform: translateY(-10px);
-  opacity: 0;
-  pointer-events: none;
-  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
-}
-
-.mobile-dropdown-panel.open {
-  display: flex;
-  transform: translateY(0);
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.mobile-dd-section-title {
-  font-size: 9.5px;
-  font-weight: 800;
-  letter-spacing: 0.8px;
-  text-transform: uppercase;
-  color: var(--cor-destaque);
-  padding-left: 2px;
-}
-
-.mobile-dd-nav-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 8px;
-}
-
-.mobile-dd-nav-grid .top-nav-link {
-  justify-content: flex-start;
-  padding: 9px 12px;
-  gap: 8px;
-  font-size: 10px;
-  border-radius: 9px;
-  background: rgba(15, 23, 42, 0.72);
-  border: 1px solid rgba(148, 163, 184, 0.18);
-}
-
-.mobile-dd-controls-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 8px;
-}
-
-.mobile-dd-controls-grid .hero-btn {
-  width: 100%;
-  justify-content: center;
-  height: 34px;
-  gap: 7px;
-  font-size: 9px;
-}
-
-/* ==========================================================================
-   5. HERO BANNER (BLOCO SUPERIOR PRINCIPAL)
-   ========================================================================== */
-.hero-banner {
-  position: relative;
-  min-height: clamp(148px, 21vh, 206px);
-  border-radius: clamp(12px, 1.4vw, 18px);
-  padding: clamp(18px, 2.6vh, 28px) clamp(18px, 2.3vw, 32px);
-  /* Gradiente dinâmico conforme a cor do tema da página + imagem de fundo */
-  background:
-    linear-gradient(
-      135deg,
-      rgba(var(--cor-bg-rgb), 0.52) 0%,
-      rgba(7, 12, 24, 0.88) 55%,
-      rgba(var(--cor-bg-rgb), 0.44) 100%
-    ),
-    url('../imagens/HOME.jpg') center/cover no-repeat;
-  backdrop-filter: blur(20px) saturate(145%);
-  -webkit-backdrop-filter: blur(20px) saturate(145%);
-  border: 1px solid var(--cor-borda-suave);
-  box-shadow:
-    0 14px 32px rgba(0, 0, 0, 0.55),
-    inset 0 1px 0 rgba(255, 255, 255, 0.14);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: clamp(14px, 1.9vh, 20px);
-  overflow: hidden;
-  flex-shrink: 0;
-}
-
-.hero-banner::after {
-  content: "";
-  position: absolute;
-  top: -60px;
-  right: -40px;
-  width: clamp(160px, 22vw, 280px);
-  height: clamp(120px, 16vw, 200px);
-  background: radial-gradient(circle, rgba(var(--cor-glow-rgb), 0.22) 0%, rgba(var(--cor-bg-rgb), 0.16) 45%, transparent 72%);
-  pointer-events: none;
-}
-
-.hero-top-split {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: clamp(12px, 1.6vw, 22px);
-  position: relative;
-  z-index: 2;
-}
-
-.hero-title-row {
-  display: flex;
-  align-items: center;
-  gap: clamp(13px, 1.5vw, 20px);
-  max-width: clamp(260px, 72vw, 1180px);
-  flex: 1 1 auto;
-  min-width: 0;
-}
-
-.hero-title-col {
-  min-width: 0;
-  flex: 1 1 auto;
-}
-
-.hero-icon-box {
-  width: clamp(42px, 4.2vw, 54px);
-  height: clamp(42px, 4.2vw, 54px);
-  border-radius: clamp(11px, 1.2vw, 15px);
-  background: linear-gradient(145deg, rgba(var(--cor-bg-rgb), 0.34), rgba(var(--cor-glow-rgb), 0.22));
-  border: 1px solid var(--cor-borda-suave);
-  box-shadow: 0 6px 18px rgba(var(--cor-bg-rgb), 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-  color: var(--cor-destaque);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: clamp(16px, 1.7vw, 21px);
-  flex-shrink: 0;
-}
-
-.hero-greeting-pill {
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: nowrap;
-  gap: clamp(7px, 0.85vw, 12px);
-  max-width: 100%;
-  white-space: nowrap;
-  overflow-x: auto;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  min-height: clamp(27px, 3.5vh, 35px);
-  font-size: clamp(8.8px, 1vw, 11.5px);
-  font-weight: 700;
-  letter-spacing: 0.12px;
-  color: #fef08a;
-  background: rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(14px) saturate(150%);
-  -webkit-backdrop-filter: blur(14px) saturate(150%);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
-  padding: clamp(5px, 0.7vh, 8px) clamp(11px, 1.4vw, 18px);
-  border-radius: 999px;
-  margin-bottom: clamp(7px, 0.9vh, 11px);
-}
-
-.hero-greeting-pill::-webkit-scrollbar { display: none; }
-
-#homeGreetingText {
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: nowrap;
-  gap: inherit;
-  white-space: nowrap;
-}
-
-.hero-greeting-pill .pill-sep { opacity: 0.55; color: #cbd5e1; margin: 0 1px; flex-shrink: 0; }
-.hero-greeting-pill .pill-item { display: inline-flex; align-items: center; gap: clamp(5px, 0.5vw, 7px); flex-shrink: 0; }
-.hero-greeting-pill .pill-temp { color: var(--cor-primaria); }
-.hero-greeting-pill .pill-clock { color: var(--cor-sucesso); }
-
-.hero-main-title {
-  font-size: clamp(13.5px, 1.46vw, 18px);
-  font-weight: 800;
-  letter-spacing: 0.3px;
-  color: #ffffff;
-  text-transform: uppercase;
-  line-height: 1.2;
-}
-
-.hero-main-title span { color: var(--cor-primaria); }
-
-.hero-subtitle {
-  font-size: clamp(10px, 1.02vw, 12.2px);
-  color: #cbd5e1;
-  margin-top: 5px;
-  line-height: 1.45;
-}
-
-.hero-right-stats {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: clamp(8px, 1.05vw, 14px);
-}
-
-.quick-stat-pill {
-  padding: clamp(8px, 1.15vh, 12px) clamp(12px, 1.45vw, 18px);
-  border-radius: clamp(9px, 1.1vw, 13px);
-  background: rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(14px) saturate(150%);
-  -webkit-backdrop-filter: blur(14px) saturate(150%);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
-  min-width: clamp(86px, 10vw, 128px);
-}
-
-.quick-stat-pill small {
-  display: block;
-  font-size: clamp(7.5px, 0.8vw, 9.2px);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.45px;
-  color: #cbd5e1;
-}
-
-.quick-stat-pill strong {
-  display: block;
-  font-size: clamp(9.2px, 0.96vw, 11.5px);
-  font-weight: 800;
-  color: #ffffff;
-  margin-top: 3px;
-}
-
-.hero-actions-row {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: clamp(8px, 0.95vw, 12px);
-  padding-top: clamp(10px, 1.3vh, 15px);
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  position: relative;
-  z-index: 2;
-}
-
-.live-badge {
-  height: clamp(30px, 3.5vh, 35px);
-  padding: 0 clamp(11px, 1.3vw, 16px);
-  border-radius: clamp(7px, 0.8vw, 9px);
-  background: rgba(16, 185, 129, 0.14);
-  border: 1px solid rgba(52, 211, 153, 0.38);
-  color: var(--cor-sucesso);
-  font-size: clamp(8.8px, 0.9vw, 10.6px);
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  gap: clamp(6px, 0.65vw, 9px);
-}
-
-.hero-btn {
-  height: clamp(30px, 3.5vh, 35px);
-  padding: 0 clamp(12px, 1.35vw, 17px);
-  border-radius: clamp(7px, 0.8vw, 9px);
-  font-size: clamp(8.4px, 0.9vw, 10.4px);
-  font-weight: 800;
-  letter-spacing: clamp(0.2px, 0.04vw, 0.45px);
-  text-transform: uppercase;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(7px, 0.72vw, 9px);
-  text-decoration: none;
-  transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
-}
-
-.hero-btn:hover { transform: translateY(-1px); }
-.hero-btn:active { transform: translateY(0) scale(0.98); }
-
-.hero-btn-blue {
-  background: rgba(var(--cor-bg-rgb), 0.22);
-  border: 1px solid var(--cor-borda-suave);
-  color: var(--cor-destaque);
-}
-
-.hero-btn-blue:hover,
-.hero-btn-blue.active {
-  background: linear-gradient(90deg, var(--cor-secundaria), var(--cor-primaria));
-  border-color: var(--cor-destaque);
-  color: #040d1e;
-  box-shadow: 0 4px 14px rgba(var(--cor-glow-rgb), 0.32);
-}
-
-.hero-btn-cyan {
-  background: rgba(var(--cor-glow-rgb), 0.16);
-  border: 1px solid var(--cor-borda-suave);
-  color: #e0f2fe;
-}
-
-.hero-btn-cyan:hover,
-.hero-btn-cyan.active {
-  background: linear-gradient(90deg, var(--cor-secundaria), var(--cor-primaria));
-  border-color: var(--cor-destaque);
-  color: #040d1e;
-  box-shadow: 0 4px 14px rgba(var(--cor-glow-rgb), 0.32);
-}
-
-.hero-btn-gold {
-  background: rgba(234, 179, 8, 0.15);
-  border: 1px solid rgba(250, 204, 21, 0.45);
-  color: #fde047;
-}
-
-.hero-btn-gold:hover,
-.hero-btn-gold.active {
-  background: rgba(234, 179, 8, 0.32);
-  color: #fef08a;
-  box-shadow: 0 4px 14px rgba(250, 204, 21, 0.24);
-}
-
-.hero-btn-menu-toggle {
-  background: var(--cor-sucesso);
-  border: 1px solid #6ee7b7;
-  color: #042f2e;
-  box-shadow: 0 4px 14px rgba(52, 211, 153, 0.28);
-  margin-left: auto;
-}
-
-body.menu-hidden .hero-btn-menu-toggle {
-  background: rgba(var(--cor-bg-rgb), 0.48);
-  border: 1px solid var(--cor-borda-suave);
-  color: #e0f2fe;
-  box-shadow: none;
-}
-
-/* ==========================================================================
-   6. BARRA DE FILTROS E PESQUISA
-   ========================================================================== */
-.filter-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: clamp(8px, 1.1vw, 14px);
-  padding: clamp(8px, 1.1vh, 12px) clamp(12px, 1.4vw, 18px);
-  border-radius: clamp(10px, 1.2vw, 14px);
-  background: rgba(13, 19, 34, 0.76);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  backdrop-filter: blur(16px);
-  flex-shrink: 0;
-}
-
-.category-pills {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: clamp(6px, 0.8vw, 10px);
-}
-
-.cat-btn {
-  height: clamp(28px, 3.3vh, 33px);
-  padding: 0 clamp(10px, 1.25vw, 16px);
-  border-radius: clamp(7px, 0.8vw, 9px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(6, 10, 20, 0.72);
-  color: #94a3b8;
-  font-size: clamp(8.8px, 0.92vw, 10.6px);
-  font-weight: 700;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: clamp(6px, 0.65vw, 9px);
-  transition: transform 0.18s ease, all 0.2s ease;
-}
-
-.cat-btn:hover { color: #e0f2fe; border-color: var(--cor-borda-suave); transform: translateY(-1px); }
-.cat-btn.active {
-  background: linear-gradient(90deg, var(--cor-secundaria), var(--cor-primaria));
-  border-color: var(--cor-destaque);
-  color: #040d1e;
-  font-weight: 800;
-  box-shadow: 0 4px 12px rgba(var(--cor-glow-rgb), 0.28);
-}
-
-.search-box-wrap {
-  position: relative;
-  min-width: clamp(180px, 23vw, 260px);
-  flex: 0 1 clamp(240px, 30vw, 360px);
-}
-
-.search-box-wrap .search-ico {
-  position: absolute;
-  left: clamp(10px, 1.1vw, 13px);
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--cor-primaria);
-  font-size: clamp(11px, 1.1vw, 13px);
-  pointer-events: none;
-}
-
-.search-input {
-  width: 100%;
-  height: clamp(30px, 3.5vh, 35px);
-  padding: 0 clamp(10px, 1.2vw, 14px) 0 clamp(30px, 3vw, 38px);
-  border-radius: clamp(7px, 0.8vw, 9px);
-  background: rgba(5, 10, 22, 0.88);
-  border: 1px solid var(--cor-borda-suave);
-  color: #f8fafc;
-  font-size: clamp(10.2px, 1vw, 12px);
-  outline: none;
-}
-
-.search-input:focus {
-  border-color: var(--cor-primaria);
-  box-shadow: 0 0 0 2px rgba(var(--cor-glow-rgb), 0.18);
-}
-
-/* ==========================================================================
-   7. CONTAINER DO CARROSSEL, GRADE E CARDS
-   ========================================================================== */
-.carousel-shell {
-  position: relative;
-  border-radius: clamp(12px, 1.4vw, 18px);
-  background: rgba(10, 16, 30, 0.65);
-  border: 1px solid var(--cor-borda-suave);
-  padding: clamp(12px, 1.7vh, 18px) clamp(14px, 1.8vw, 24px);
-  backdrop-filter: blur(16px);
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52);
-  flex: 1 1 auto;
-  min-height: clamp(336px, 44vh, 424px);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: clamp(10px, 1.35vh, 15px);
-}
-
-.carousel-header-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: clamp(8px, 1vw, 12px);
-  flex-shrink: 0;
-}
-
-.carousel-status-label {
-  font-size: clamp(8.8px, 0.94vw, 11.2px);
-  font-weight: 800;
-  letter-spacing: clamp(0.25px, 0.04vw, 0.55px);
-  text-transform: uppercase;
-  color: var(--cor-destaque);
-  display: inline-flex;
-  align-items: center;
-  gap: clamp(7px, 0.8vw, 10px);
-}
-
-.kbd-hint {
-  font-size: clamp(8.2px, 0.82vw, 9.8px);
-  font-weight: 600;
-  color: #94a3b8;
-  text-transform: none;
-  letter-spacing: 0.25px;
-  padding: 4px clamp(8px, 0.85vw, 11px);
-  border-radius: 7px;
-  background: rgba(15, 23, 42, 0.72);
-  border: 1px solid rgba(148, 163, 184, 0.22);
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.carousel-nav-controls {
-  display: inline-flex;
-  align-items: center;
-  gap: clamp(7px, 0.8vw, 10px);
-}
-
-.carousel-arrow {
-  width: clamp(29px, 2.8vw, 35px);
-  height: clamp(29px, 2.8vw, 35px);
-  border-radius: clamp(7px, 0.8vw, 10px);
-  border: 1px solid var(--cor-borda-suave);
-  background: rgba(15, 23, 42, 0.88);
-  color: #e0f2fe;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.18s ease, all 0.2s ease;
-}
-
-.carousel-arrow:hover {
-  background: linear-gradient(135deg, var(--cor-secundaria), var(--cor-primaria));
-  border-color: var(--cor-destaque);
-  color: #040d1e;
-  transform: scale(1.05);
-}
-
-.cards-track {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(clamp(224px, 21.2vw, 296px), var(--card-w)));
-  gap: clamp(14px, 1.7vw, 24px);
-  justify-content: center;
-  align-items: center;
-  align-content: center;
-  flex: 1 1 auto;
-  width: 100%;
-  padding: 4px 0;
-  touch-action: pan-y;
-}
-
-.cards-track .card-3d-wrap {
-  width: 100%;
-  min-width: 0;
-  max-width: var(--card-w);
-  height: var(--card-h);
-  min-height: var(--card-h);
-  max-height: var(--card-h);
-  perspective: 1400px;
-  margin: 0 auto;
-  transition: opacity 0.35s ease, transform 0.35s ease;
-}
-
-.cards-track .card-img-banner { height: var(--card-img-h); }
-
-.cards-track.grid-mode {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(clamp(224px, 21.2vw, 296px), var(--card-w)));
-  gap: clamp(14px, 1.7vw, 24px);
-  justify-content: center;
-  align-items: center;
-  align-content: center;
-  padding: 6px 2px 10px;
-}
-
-@media (max-width: 1180px) {
-  .cards-track.grid-mode {
-    grid-template-columns: repeat(2, minmax(clamp(224px, 42vw, 306px), var(--card-w)));
-  }
-}
-
-.cards-track.mode-3d {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  min-height: clamp(336px, 44vh, 424px);
-  overflow: hidden;
-  padding: clamp(8px, 1.2vh, 14px) 0;
-  touch-action: pan-y;
-}
-
-.cards-track.mode-3d .card-3d-wrap {
-  position: absolute;
-  width: var(--card-3d-w);
-  min-width: var(--card-3d-w);
-  max-width: var(--card-3d-w);
-  height: var(--card-3d-h);
-  min-height: var(--card-3d-h);
-  max-height: var(--card-3d-h);
-  transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, filter 0.45s ease, z-index 0.2s ease;
-}
-
-.cards-track.mode-3d .card-img-banner { height: var(--card-img-h); }
-
-.cards-track.mode-3d .card-3d-wrap.slot-center {
-  transform: translate3d(0, 0, 0) scale(1);
-  opacity: 1;
-  filter: blur(0px);
-  z-index: 5;
-  pointer-events: auto;
-}
-
-.cards-track.mode-3d .card-3d-wrap.slot-left {
-  transform: translate3d(-86%, 0, 0) scale(0.86);
-  opacity: 0.48;
-  z-index: 2;
-  pointer-events: auto;
-  cursor: pointer;
-}
-
-.cards-track.mode-3d .card-3d-wrap.slot-right {
-  transform: translate3d(86%, 0, 0) scale(0.86);
-  opacity: 0.48;
-  z-index: 2;
-  pointer-events: auto;
-  cursor: pointer;
-}
-
-.cards-track.mode-3d .card-3d-wrap.slot-left:hover,
-.cards-track.mode-3d .card-3d-wrap.slot-right:hover { opacity: 0.68; }
-
-.cards-track.mode-3d .card-3d-wrap.slot-left .card-surface,
-.cards-track.mode-3d .card-3d-wrap.slot-right .card-surface {
-  animation: none !important;
-  opacity: 1;
-  background: linear-gradient(
-    155deg,
-    rgba(var(--cor-bg-rgb), 0.28) 0%,
-    rgba(var(--cor-glow-rgb), 0.12) 50%,
-    rgba(7, 12, 24, 0.68) 100%
-  );
-  backdrop-filter: blur(22px) saturate(145%);
-  -webkit-backdrop-filter: blur(22px) saturate(145%);
-  border-color: var(--cor-borda-suave);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.20);
-}
-
-.cards-track.mode-3d .card-3d-wrap.slot-left .card-surface::before,
-.cards-track.mode-3d .card-3d-wrap.slot-right .card-surface::before {
-  animation: none !important;
-  opacity: 0 !important;
-}
-
-.cards-track.mode-3d .card-3d-wrap.slot-center .card-surface {
-  animation: paletteCycle360 calc(var(--card-turn) * 4) steps(1, end) infinite;
-  opacity: 1;
-  background: linear-gradient(
-    160deg,
-    rgba(var(--cor-bg-rgb), 0.56) 0%,
-    rgba(var(--cor-glow-rgb), 0.22) 52%,
-    rgba(7, 12, 24, 0.86) 100%
-  );
-  border-color: var(--cor-borda-forte);
-  box-shadow:
-    0 20px 44px rgba(0, 0, 0, 0.68),
-    0 0 32px rgba(var(--cor-glow-rgb), 0.38),
-    0 0 12px rgba(var(--cor-glow-rgb), 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.30);
-}
-
-.cards-track.mode-3d .card-3d-wrap.slot-center .card-surface::before {
-  opacity: 1;
-  animation: borderSweepContinuous var(--card-turn) linear infinite;
-}
-
-.cards-track.mode-3d .card-3d-wrap.slot-hidden {
-  transform: translate3d(0, 8px, 0) scale(0.72);
-  opacity: 0;
-  z-index: 1;
-  pointer-events: none;
-}
-
-/* Superfície principal do card com gradiente temático da página */
-.card-surface {
-  --sweep-angle: 0deg;
-  --edge-a: var(--cor-primaria);
-  --edge-b: var(--cor-secundaria);
-  --edge-c: var(--cor-destaque);
-  --relay-delay: 0s;
-  position: relative;
-  border-radius: clamp(12px, 1.4vw, 17px);
-  background: linear-gradient(
-    160deg,
-    rgba(var(--cor-bg-rgb), 0.34) 0%,
-    rgba(var(--cor-glow-rgb), 0.10) 48%,
-    rgba(6, 10, 20, 0.78) 100%
-  );
-  backdrop-filter: blur(22px) saturate(155%);
-  -webkit-backdrop-filter: blur(22px) saturate(155%);
-  border: 1px solid var(--cor-borda-suave);
-  box-shadow:
-    0 12px 28px rgba(0, 0, 0, 0.46),
-    inset 0 1px 0 rgba(255, 255, 255, 0.14);
-  opacity: 0.84;
-  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transition: transform 0.35s ease-out, background 0.35s ease, opacity 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
-  height: 100%;
-  width: 100%;
-  overflow: hidden;
-  animation:
-    paletteCycle360 calc(var(--card-turn) * 4) steps(1, end) infinite,
-    cardGlowRelay var(--cycle-total) ease-in-out var(--relay-delay) infinite;
-}
-
-/* Borda iluminada em varredura cônica */
-.card-surface::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: clamp(12px, 1.4vw, 17px);
-  padding: 2.5px;
-  background: conic-gradient(
-    from var(--sweep-angle),
-    transparent 0deg,
-    transparent 195deg,
-    var(--edge-b) 258deg,
-    var(--edge-a) 315deg,
-    var(--edge-c) 352deg,
-    transparent 360deg
-  );
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0;
-  pointer-events: none;
-  z-index: 4;
-  animation:
-    borderSweepContinuous var(--card-turn) linear var(--relay-delay) infinite,
-    borderBeamRelay var(--cycle-total) ease-in-out var(--relay-delay) infinite;
-}
-
-.card-surface:hover {
-  opacity: 1 !important;
-  background: linear-gradient(
-    160deg,
-    rgba(var(--cor-bg-rgb), 0.60) 0%,
-    rgba(var(--cor-glow-rgb), 0.24) 52%,
-    rgba(7, 12, 24, 0.88) 100%
-  ) !important;
-  border-color: var(--cor-borda-forte) !important;
-  box-shadow:
-    0 20px 44px rgba(0, 0, 0, 0.68),
-    0 0 32px rgba(var(--cor-glow-rgb), 0.42),
-    0 0 12px rgba(var(--cor-glow-rgb), 0.30),
-    inset 0 1px 0 rgba(255, 255, 255, 0.32) !important;
-}
-
-.card-surface:hover::before { opacity: 1 !important; }
-
-body.glow-paused .card-surface,
-body.glow-paused .card-surface::before { animation-play-state: paused !important; }
-
-/* Conteúdo interno do card com respiro vertical distribuído */
-.card-body {
-  position: relative;
-  z-index: 2;
-  padding: clamp(12px, 1.4vw, 17px) clamp(13px, 1.55vw, 18px) clamp(13px, 1.5vw, 18px);
-  border-radius: clamp(11px, 1.3vw, 16px);
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: clamp(7px, 0.95vh, 11px);
-}
-
-.card-img-banner {
-  position: relative;
-  width: 100%;
-  height: var(--card-img-h);
-  border-radius: clamp(8px, 0.95vw, 11px);
-  background-size: cover;
-  background-position: center;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  overflow: hidden;
-  flex-shrink: 0;
-}
-
-.card-badge-tag {
-  position: absolute;
-  top: 8px;
-  left: 8px;
-  z-index: 2;
-  padding: 3.5px clamp(7px, 0.9vw, 10px);
-  border-radius: 6px;
-  font-size: clamp(7.2px, 0.76vw, 8.8px);
-  font-weight: 800;
-  letter-spacing: 0.45px;
-  text-transform: uppercase;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: rgba(var(--cor-glow-rgb), 0.88);
-  border: 1px solid var(--cor-destaque);
-  color: #ffffff;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
-}
-
-.card-badge-tag.gold {
-  background: rgba(234, 179, 8, 0.92);
-  border-color: rgba(254, 240, 138, 0.75);
-  color: #1c1402;
-}
-
-.btn-fav-card {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  z-index: 2;
-  width: clamp(25px, 2.5vw, 29px);
-  height: clamp(25px, 2.5vw, 29px);
-  border-radius: 7px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  background: rgba(5, 10, 22, 0.76);
-  color: #cbd5e1;
-  font-size: clamp(10px, 1vw, 11.5px);
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.18s ease, all 0.2s ease;
-}
-
-.btn-fav-card:hover { border-color: var(--cor-alerta); color: #fde047; transform: scale(1.06); }
-.btn-fav-card.favorited {
-  background: rgba(234, 179, 8, 0.92);
-  border-color: #fef08a;
-  color: #1c1402;
-}
-
-.card-copy-block {
-  margin-top: clamp(2px, 0.4vh, 5px);
-}
-
-.card-title-txt {
-  font-size: clamp(11px, 1.08vw, 12.5px);
-  font-weight: 800;
-  color: #ffffff;
-  letter-spacing: 0.25px;
-  text-transform: uppercase;
-}
-
-.card-desc-txt {
-  font-size: clamp(9px, 0.88vw, 10.2px);
-  line-height: 1.38;
-  color: #cbd5e1;
-  margin-top: 4px;
-  display: -webkit-box;
-  line-clamp: 2;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.kpi-pills-row {
-  display: flex;
-  align-items: center;
-  gap: clamp(6px, 0.75vw, 9px);
-  flex-wrap: wrap;
-}
-
-.kpi-pill-item {
-  display: inline-flex;
-  align-items: center;
-  gap: clamp(5px, 0.55vw, 7px);
-  padding: 3.5px clamp(7px, 0.8vw, 10px);
-  border-radius: 6px;
-  background: rgba(6, 16, 36, 0.68);
-  border: 1px solid var(--cor-borda-suave);
-  font-size: clamp(8.2px, 0.84vw, 9.8px);
-  font-weight: 700;
-  color: #e2e8f0;
-}
-
-.kpi-success { color: var(--cor-sucesso) !important; border-color: rgba(52, 211, 153, 0.35) !important; }
-.kpi-success .ico-svg { color: var(--cor-sucesso) !important; filter: drop-shadow(0 0 4px rgba(52, 211, 153, 0.35)); }
-
-.card-actions-stack {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(7px, 0.85vh, 10px);
-  margin-top: auto;
-  padding-top: 2px;
-}
-
-.acessar-line {
-  display: flex;
-  align-items: center;
-  gap: clamp(7px, 0.8vw, 10px);
-  width: 100%;
-  height: var(--btn-acessar-h);
-}
-
-.btn-primary-card {
-  flex: 1 1 auto;
-  width: 100%;
-  height: var(--btn-acessar-h);
-  min-height: var(--btn-acessar-h);
-  max-height: var(--btn-acessar-h);
-  padding: 0 clamp(12px, 1.3vw, 16px);
-  border-radius: clamp(8px, 0.85vw, 10px);
-  border: 1px solid var(--cor-borda-suave);
-  background: linear-gradient(180deg, rgba(var(--cor-glow-rgb), 0.38) 0%, rgba(var(--cor-bg-rgb), 0.24) 100%);
-  color: #ffffff;
-  font-size: clamp(8.8px, 0.92vw, 10.6px);
-  font-weight: 800;
-  letter-spacing: clamp(0.35px, 0.04vw, 0.65px);
-  text-transform: uppercase;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(7px, 0.72vw, 10px);
-  box-shadow: 0 4px 12px rgba(var(--cor-bg-rgb), 0.24);
-  transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
-}
-
-.btn-primary-card:hover {
-  background: linear-gradient(90deg, var(--cor-secundaria), var(--cor-primaria));
-  border-color: var(--cor-destaque);
-  color: #040d1e;
-  box-shadow: 0 6px 18px rgba(var(--cor-glow-rgb), 0.42);
-  transform: translateY(-1px);
-}
-
-.btn-primary-card:active { transform: translateY(0) scale(0.98); }
-
-.btn-glass-card {
-  flex: 0 0 var(--btn-detalhes-h);
-  width: 100%;
-  height: var(--btn-detalhes-h);
-  min-height: var(--btn-detalhes-h);
-  max-height: var(--btn-detalhes-h);
-  padding: 0 clamp(12px, 1.3vw, 16px);
-  border-radius: clamp(8px, 0.85vw, 10px);
-  border: 1px solid var(--cor-borda-suave);
-  background: rgba(var(--cor-bg-rgb), 0.28);
-  color: #e2e8f0;
-  font-size: clamp(8.2px, 0.88vw, 10px);
-  font-weight: 800;
-  letter-spacing: clamp(0.35px, 0.04vw, 0.55px);
-  text-transform: uppercase;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  transition: transform 0.18s ease, border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
-}
-
-.btn-glass-card:hover {
-  border-color: var(--cor-primaria);
-  color: #ffffff;
-  background: rgba(var(--cor-glow-rgb), 0.18);
-  transform: translateY(-1px);
-}
-
-.btn-glass-card:active { transform: translateY(0) scale(0.98); }
-
-.btn-info-aba {
-  width: var(--btn-acessar-h);
-  height: var(--btn-acessar-h);
-  min-height: var(--btn-acessar-h);
-  max-height: var(--btn-acessar-h);
-  flex-shrink: 0;
-  background: rgba(6, 18, 42, 0.84);
-  border: 1px solid var(--cor-borda-suave);
-  border-radius: clamp(8px, 0.85vw, 10px);
-  color: var(--cor-primaria);
-  font-size: clamp(11.5px, 1.15vw, 13.5px);
-  font-weight: 800;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-}
-
-.btn-info-aba:hover {
-  background: var(--cor-primaria);
-  border-color: #ffffff;
-  color: #02060f;
-  transform: translateY(-1px);
-}
-
-.btn-info-aba:active { transform: translateY(0) scale(0.97); }
-
-.pagination-dots {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: clamp(6px, 0.7vw, 8px);
-  margin-top: 4px;
-  flex-shrink: 0;
-}
-
-.p-dot {
-  width: clamp(7px, 0.75vw, 9px);
-  height: clamp(7px, 0.75vw, 9px);
-  border-radius: 999px;
-  border: none;
-  background: rgba(148, 163, 184, 0.35);
-  cursor: pointer;
-  transition: all 0.25s ease;
-}
-
-.p-dot.active {
-  width: clamp(20px, 2.2vw, 28px);
-  background: var(--cor-primaria);
-  box-shadow: 0 0 10px var(--cor-primaria);
-}
-
-/* ==========================================================================
-   8. DRAWER LATERAL DE DETALHES DO MÓDULO
-   ========================================================================== */
-.details-drawer-backdrop {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 9990;
-  background: rgba(2, 6, 15, 0.72);
-  backdrop-filter: blur(6px);
-}
-
-.details-drawer-backdrop.open { display: block; }
-
-.details-drawer {
-  position: fixed;
-  top: 0;
-  right: -105%;
-  width: 100%;
-  max-width: clamp(290px, 90vw, 420px);
-  height: 100vh;
-  height: 100dvh;
-  z-index: 9995;
-  background: linear-gradient(170deg, rgba(13, 22, 42, 0.98) 0%, rgba(5, 10, 22, 0.99) 100%);
-  border-left: 1px solid var(--cor-borda-suave);
-  box-shadow: -16px 0 42px rgba(0, 0, 0, 0.75);
-  padding: clamp(16px, 2.2vw, 26px);
-  display: flex;
-  flex-direction: column;
-  gap: clamp(12px, 1.6vh, 18px);
-  transition: right 0.3s ease;
-  overflow-y: auto;
-}
-
-.details-drawer.open { right: 0; }
-
-.details-drawer-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding-bottom: clamp(10px, 1.4vh, 14px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.details-drawer-top h3 { font-size: clamp(14px, 1.5vw, 17px); font-weight: 800; color: #ffffff; }
-
-.details-drawer-close {
-  width: clamp(30px, 3.1vw, 36px);
-  height: clamp(30px, 3.1vw, 36px);
-  border-radius: 9px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(15, 23, 42, 0.85);
-  color: #e2e8f0;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.2s ease;
-}
-
-.details-drawer-close:hover {
-  border-color: var(--cor-primaria);
-  color: #ffffff;
-  background: rgba(var(--cor-glow-rgb), 0.20);
-}
-
-.details-meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(8px, 1.1vw, 12px); }
-
-.details-meta-box {
-  padding: clamp(8px, 1.1vh, 12px) clamp(10px, 1.25vw, 14px);
-  border-radius: 10px;
-  background: rgba(5, 10, 22, 0.78);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.details-meta-box small {
-  display: block;
-  font-size: clamp(7.8px, 0.82vw, 9.6px);
-  color: #94a3b8;
-  text-transform: uppercase;
-  font-weight: 700;
-}
-
-.details-meta-box strong { display: block; font-size: clamp(10.5px, 1.08vw, 12.5px); color: #f8fafc; margin-top: 3px; }
-
-.details-sublist {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: clamp(7px, 1vh, 10px);
-  overflow-y: auto;
-  max-height: 44vh;
-}
-
-.details-sublist li {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: clamp(8px, 1.1vh, 12px) clamp(10px, 1.25vw, 14px);
-  border-radius: 10px;
-  background: rgba(15, 23, 42, 0.75);
-  border: 1px solid var(--cor-borda-suave);
-  font-size: clamp(9.8px, 0.98vw, 11.8px);
-  font-weight: 600;
-  color: #e2e8f0;
-}
-
-/* ==========================================================================
-   9. RODAPÉ OFICIAL
-   ========================================================================== */
-.ellca-official-footer {
-  padding: 6px 4px 2px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: clamp(8px, 1.1vw, 14px);
-  font-size: clamp(9px, 0.96vw, 11.5px);
-  color: #94a3b8;
-  flex-shrink: 0;
-}
-
-.footer-system-text { display: inline-flex; align-items: center; flex-wrap: wrap; gap: clamp(7px, 0.9vw, 11px); color: #94a3b8; }
-.footer-system-text strong { color: #f8fafc; font-weight: 700; }
-.footer-right-actions { display: inline-flex; align-items: center; flex-wrap: wrap; gap: clamp(8px, 1vw, 13px); }
-
-#footerUserWrap {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.btn-footer-support {
-  height: clamp(27px, 3.2vh, 33px);
-  padding: 0 clamp(11px, 1.3vw, 16px);
-  border-radius: 999px;
-  background: rgba(15, 23, 42, 0.82);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  color: #cbd5e1;
-  font-size: clamp(8.8px, 0.92vw, 11px);
-  font-weight: 600;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: clamp(6px, 0.65vw, 9px);
-  transition: transform 0.18s ease, all 0.2s ease;
-}
-
-.btn-footer-support:hover { border-color: var(--cor-primaria); color: #ffffff; background: rgba(var(--cor-glow-rgb), 0.16); transform: translateY(-1px); }
-
-.btn-footer-sair {
-  height: clamp(27px, 3.2vh, 33px);
-  padding: 0 clamp(12px, 1.35vw, 17px);
-  border-radius: 999px;
-  background: rgba(239, 68, 68, 0.16);
-  border: 1px solid rgba(248, 113, 113, 0.42);
-  color: #fca5a5;
-  font-size: clamp(8.8px, 0.92vw, 11px);
-  font-weight: 700;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: clamp(6px, 0.65vw, 9px);
-  transition: transform 0.18s ease, all 0.2s ease;
-}
-
-.btn-footer-sair:hover { background: rgba(239, 68, 68, 0.30); border-color: #f87171; color: #ffffff; transform: translateY(-1px); }
-
-/* ==========================================================================
-   10. RESPONSIVIDADE E MODO MOBILE CLEAN COM MENU SUSPENSO
-   ========================================================================== */
-@media (max-width: 1180px) {
-  .cards-track {
-    grid-template-columns: repeat(2, minmax(clamp(224px, 42vw, 306px), var(--card-w)));
-  }
-}
-
-@media (max-width: 900px) {
-  .top-navbar { gap: clamp(6px, 0.9vw, 10px); }
-  .nav-brand-side { gap: clamp(6px, 0.9vw, 10px); }
-  .nav-links-side { gap: clamp(4px, 0.55vw, 6px); }
-  .top-nav-link { padding: 4px clamp(6px, 0.9vw, 9px); gap: 5px; font-size: clamp(7.8px, 1.45vw, 9.2px); }
-  .kbd-hint { display: none; }
-}
-
-@media (max-width: 760px) {
-  .cards-track.mode-3d .card-3d-wrap {
-    width: clamp(198px, 66vw, 278px);
-    min-width: clamp(198px, 66vw, 278px);
-    max-width: clamp(198px, 66vw, 278px);
-  }
-  .cards-track.mode-3d .card-3d-wrap.slot-left { transform: translate3d(-66%, 0, 0) scale(0.76); }
-  .cards-track.mode-3d .card-3d-wrap.slot-right { transform: translate3d(66%, 0, 0) scale(0.76); }
-}
-
-@media (max-width: 640px) {
-  body.menu-hidden .top-navbar-collapse {
-    max-height: 64px;
-    opacity: 1;
-    transform: none;
-    pointer-events: auto;
-    margin-bottom: 0;
+    if (totalFiltrado === 0) {
+      assinaturaDomAtual = "vazio";
+      cardsWrapper.innerHTML = `
+        <div class="card-3d-wrap" style="grid-column: 1 / -1; position: relative; height: auto; max-height: none; max-width: 100%;">
+          <div class="card-surface">
+            <div class="card-body" style="text-align:center; padding:24px; min-height:160px;">
+              <strong style="color:#7dd3fc; font-size:15px;">Nenhum card encontrado para o filtro atual.</strong>
+              <span style="font-size:12px; color:#94a3b8; margin-top:4px;">Limpe a busca ou altere a categoria selecionada.</span>
+            </div>
+          </div>
+        </div>
+      `;
+      if (paginationDots) paginationDots.innerHTML = "";
+      return;
+    }
+
+    if (indiceCarrossel >= totalFiltrado) indiceCarrossel = 0;
+    const favs = obterFavoritos();
+
+    if (modoVisualizacao === "3d") {
+      const prevIdx = (indiceCarrossel - 1 + totalFiltrado) % totalFiltrado;
+      const nextIdx = (indiceCarrossel + 1) % totalFiltrado;
+      const novaAssinatura = `3d|${TOTAL_CARDS_PAGINA}|${modoIconeAtivo}|${duracaoVoltaSeg}|${itens.map(i => i.key).join(",")}|${favs.join(",")}`;
+
+      if (!forcarRebuild && assinaturaDomAtual === novaAssinatura) {
+        cardsWrapper.querySelectorAll(".card-3d-wrap[data-slot-idx]").forEach((wrap, idx) => {
+          wrap.classList.remove("slot-center", "slot-left", "slot-right", "slot-hidden");
+          let slotClass = "slot-hidden";
+          if (idx === indiceCarrossel) slotClass = "slot-center";
+          else if (totalFiltrado > 1 && idx === prevIdx) slotClass = "slot-left";
+          else if (totalFiltrado > 2 && idx === nextIdx) slotClass = "slot-right";
+          wrap.classList.add(slotClass);
+        });
+      } else {
+        assinaturaDomAtual = novaAssinatura;
+        cardsWrapper.innerHTML = itens.map((item, idx) => {
+          let slotClass = "slot-hidden";
+          if (idx === indiceCarrossel) slotClass = "slot-center";
+          else if (totalFiltrado > 1 && idx === prevIdx) slotClass = "slot-left";
+          else if (totalFiltrado > 2 && idx === nextIdx) slotClass = "slot-right";
+          return criarHtmlCard(item, favs, idx, slotClass, duracaoVoltaSeg);
+        }).join("");
+        vincularEventosCards();
+        aplicarTilt3D();
+      }
+    } else if (modoVisualizacao === "grade") {
+      const novaAssinatura = `grade|${TOTAL_CARDS_PAGINA}|${modoIconeAtivo}|${duracaoVoltaSeg}|${itens.map(i => i.key).join(",")}|${favs.join(",")}`;
+      if (forcarRebuild || assinaturaDomAtual !== novaAssinatura) {
+        assinaturaDomAtual = novaAssinatura;
+        cardsWrapper.innerHTML = itens.map((item, i) => criarHtmlCard(item, favs, i, "", duracaoVoltaSeg)).join("");
+        vincularEventosCards();
+        aplicarTilt3D();
+      }
+    } else {
+      const listaExibida = [];
+      for (let i = 0; i < qtdVisivel; i++) listaExibida.push(itens[(indiceCarrossel + i) % totalFiltrado]);
+      document.documentElement.style.setProperty("--card-count", Math.max(1, listaExibida.length));
+      const novaAssinatura = `carrossel|${TOTAL_CARDS_PAGINA}|${modoIconeAtivo}|${duracaoVoltaSeg}|${listaExibida.map(i => i.key).join(",")}|${favs.join(",")}`;
+      if (forcarRebuild || assinaturaDomAtual !== novaAssinatura) {
+        assinaturaDomAtual = novaAssinatura;
+        cardsWrapper.innerHTML = listaExibida.map((item, i) => criarHtmlCard(item, favs, i, "", duracaoVoltaSeg)).join("");
+        vincularEventosCards();
+        aplicarTilt3D();
+      }
+    }
+
+    if (mostraSetas && paginationDots) {
+      paginationDots.innerHTML = itens.map((_, idx) => `
+        <button type="button" class="p-dot ${idx === indiceCarrossel ? "active" : ""}" data-dot-idx="${idx}" aria-label="Slide ${idx + 1}"></button>
+      `).join("");
+
+      paginationDots.querySelectorAll(".p-dot").forEach(dot => {
+        dot.addEventListener("click", () => {
+          indiceCarrossel = Number(dot.getAttribute("data-dot-idx"));
+          renderizarCards(false);
+        });
+      });
+    }
   }
 
-  .nav-links-side { display: none; }
-  .mobile-menu-actions { display: inline-flex; }
+  function vincularEventosCards() {
+    if (!cardsWrapper) return;
+    cardsWrapper.querySelectorAll(".btn-abrir-mod").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const mod = MODULOS_ATUAIS.find(m => m.key === btn.getAttribute("data-key"));
+        navegarParaModulo(mod);
+      });
+    });
 
-  .module-pill {
-    max-width: 150px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    font-size: 7.8px;
-    padding: 4px 9px;
-    gap: 6px;
+    cardsWrapper.querySelectorAll(".btn-detalhes-mod").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        abrirDrawerDetalhes(btn.getAttribute("data-key"));
+      });
+    });
+
+    cardsWrapper.querySelectorAll(".btn-fav-card").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const key = btn.getAttribute("data-fav-key");
+        let favs = obterFavoritos();
+        if (favs.includes(key)) favs = favs.filter(x => x !== key);
+        else favs.unshift(key);
+        salvarFavoritos(favs);
+        renderizarCards(true);
+      });
+    });
+
+    cardsWrapper.querySelectorAll(".card-3d-wrap").forEach(wrap => {
+      wrap.addEventListener("click", () => {
+        if (modoVisualizacao !== "3d") return;
+        const slotIdx = Number(wrap.getAttribute("data-slot-idx"));
+        if (!Number.isNaN(slotIdx) && slotIdx !== indiceCarrossel) {
+          indiceCarrossel = slotIdx;
+          renderizarCards(false);
+        }
+      });
+    });
   }
 
-  .hero-banner {
-    min-height: auto;
-    padding: 13px 14px;
-    gap: 11px;
+  function aplicarTilt3D() {
+    document.querySelectorAll(".card-3d-wrap:not(.slot-left):not(.slot-right):not(.slot-hidden)").forEach(wrap => {
+      const surface = wrap.querySelector(".card-surface");
+      if (!surface || wrap.dataset.tiltBound) return;
+      wrap.dataset.tiltBound = "1";
+      wrap.addEventListener("mousemove", (e) => {
+        if (modoVisualizacao === "3d") return;
+        const rect = wrap.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        surface.style.setProperty("--ry", `${(nx * 2.2).toFixed(2)}deg`);
+        surface.style.setProperty("--rx", `${(-ny * 2.2).toFixed(2)}deg`);
+      });
+      wrap.addEventListener("mouseleave", () => {
+        surface.style.setProperty("--ry", "0deg");
+        surface.style.setProperty("--rx", "0deg");
+      });
+    });
   }
 
-  .hero-icon-box { display: none; }
-  .hero-subtitle { display: none; }
+  // ------------------------------------------------------------------------
+  // 11. DRAWER LATERAL DE DETALHES
+  // ------------------------------------------------------------------------
+  function abrirDrawerDetalhes(key) {
+    const mod = MODULOS_ATUAIS.find(m => m.key === key);
+    if (!mod) return;
+    itemAtualDrawer = mod;
+    const rotaResolvida = resolverCaminhoPaginaPortal(mod.url);
 
-  .hero-greeting-pill {
-    display: flex;
-    width: 100%;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    white-space: nowrap;
-    gap: 6px;
-    padding: 4px 10px;
-    font-size: clamp(7.2px, 2vw, 8.8px);
-    margin-bottom: 7px;
+    setText("drawerModTitulo", mod.titulo);
+    setText("drawerModDesc", mod.desc);
+    setText("drawerModCat", mod.classificacao || mod.categoria);
+    setText("drawerModKpi", mod.kpiResumo);
+    setText("drawerModRota", rotaResolvida || mod.url);
+
+    const permEl = byId("drawerModPerm");
+    if (permEl) {
+      permEl.textContent = "DISPONÍVEL";
+      permEl.style.color = "#34d399";
+    }
+
+    setHtml("drawerModRecursos", (mod.recursos || []).map(rec => `
+      <li><span>${escaparHtml(rec)}</span><span style="color:#38bdf8;">${svg("check")}</span></li>
+    `).join(""));
+
+    const btnDrawer = byId("btnDrawerAcessar");
+    if (btnDrawer) {
+      btnDrawer.disabled = false;
+      btnDrawer.style.opacity = "1";
+      btnDrawer.style.pointerEvents = "auto";
+      btnDrawer.innerHTML = `CONFIRMAR ITEM ${svg("rocket")}`;
+    }
+
+    if (detailsBackdrop) detailsBackdrop.classList.add("open");
+    if (detailsDrawer) {
+      detailsDrawer.classList.add("open");
+      detailsDrawer.setAttribute("aria-hidden", "false");
+    }
   }
 
-  .hero-main-title { font-size: 14.5px; }
-
-  .hero-top-split { align-items: flex-start; gap: 9px; }
-  .hero-right-stats { width: 100%; gap: 7px; }
-  .quick-stat-pill {
-    flex: 1 1 0;
-    min-width: 0;
-    padding: 7px 9px;
-  }
-  .quick-stat-pill strong { font-size: clamp(9.5px, 2.5vw, 11.5px); }
-
-  .hero-actions-row { padding-top: 9px; gap: 8px; }
-  .hero-actions-row .desktop-only-control { display: none !important; }
-  .hero-actions-row #btnFiltroFavoritos { margin-left: auto; }
-
-  .filter-toolbar {
-    flex-direction: column;
-    align-items: stretch;
-    padding: 9px 11px;
-    gap: 9px;
+  function fecharDrawerDetalhes() {
+    if (detailsDrawer) {
+      detailsDrawer.classList.remove("open");
+      detailsDrawer.setAttribute("aria-hidden", "true");
+    }
+    if (detailsBackdrop) detailsBackdrop.classList.remove("open");
   }
 
-  .category-pills {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-    gap: 7px;
-    padding-bottom: 2px;
-  }
-  .category-pills::-webkit-scrollbar { display: none; }
-  .cat-btn { flex-shrink: 0; gap: 6px; padding: 0 11px; }
-
-  .search-box-wrap {
-    width: 100%;
-    flex: 1 1 auto;
-    min-width: 0;
+  const btnFecharDrawer = byId("btnFecharDrawer");
+  if (btnFecharDrawer) btnFecharDrawer.addEventListener("click", fecharDrawerDetalhes);
+  if (detailsBackdrop) detailsBackdrop.addEventListener("click", fecharDrawerDetalhes);
+  const btnDrawerAcessar = byId("btnDrawerAcessar");
+  if (btnDrawerAcessar) {
+    btnDrawerAcessar.addEventListener("click", () => {
+      if (itemAtualDrawer) fecharDrawerDetalhes();
+    });
   }
 
-  .cards-track {
-    grid-template-columns: minmax(clamp(204px, 76vw, 296px), 1fr);
-    padding: 6px clamp(20px, 7vw, 36px);
-    gap: 12px;
+  // ------------------------------------------------------------------------
+  // 12. CONTROLES DE NAVEGAÇÃO (SETAS, TOUCH SWIPE, TECLADO E MODOS)
+  // ------------------------------------------------------------------------
+  function avancarCarrossel(passo) {
+    const total = obterItensFiltrados().length;
+    if (total <= 1) return;
+    indiceCarrossel = (indiceCarrossel + passo + total) % total;
+    renderizarCards(false);
   }
 
-  .cards-track.grid-mode {
-    grid-template-columns: repeat(2, minmax(clamp(130px, 42vw, 182px), 1fr));
-    padding: 6px 2px 10px;
-    gap: 10px;
+  const btnPrevCard = byId("btnPrevCard");
+  const btnNextCard = byId("btnNextCard");
+  if (btnPrevCard) btnPrevCard.addEventListener("click", () => avancarCarrossel(-1));
+  if (btnNextCard) btnNextCard.addEventListener("click", () => avancarCarrossel(1));
+
+  let touchStartX = 0;
+  let touchStartY = 0;
+  if (cardsWrapper) {
+    cardsWrapper.addEventListener("touchstart", (e) => {
+      if (!e.touches || !e.touches[0]) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    cardsWrapper.addEventListener("touchend", (e) => {
+      if (modoVisualizacao === "grade" || !e.changedTouches || !e.changedTouches[0]) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        avancarCarrossel(dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
   }
 
-  .cards-track .card-3d-wrap {
-    max-width: clamp(224px, 80vw, 308px);
-    height: clamp(296px, 40vh, 332px);
-    min-height: clamp(296px, 40vh, 332px);
-    max-height: clamp(296px, 40vh, 332px);
+  function iniciarAutoPlay() {
+    clearInterval(timerCarrossel);
+    timerCarrossel = null;
+    document.body.classList.toggle("glow-paused", !autoPlayAtivo);
+    if (!autoPlayAtivo || saindoParaIndex) return;
+    if (modoVisualizacao === "3d") {
+      timerCarrossel = setInterval(() => avancarCarrossel(1), 13000);
+    } else if (modoVisualizacao === "carrossel") {
+      timerCarrossel = setInterval(() => {
+        const total = obterItensFiltrados().length;
+        if (total > obterQtdVisivelCarrossel()) {
+          avancarCarrossel(1);
+        }
+      }, 13000);
+    }
   }
 
-  .cards-track.grid-mode .card-3d-wrap {
-    max-width: clamp(150px, 44vw, 182px);
-    height: clamp(274px, 37vh, 308px);
-    min-height: clamp(274px, 37vh, 308px);
-    max-height: clamp(274px, 37vh, 308px);
+  function alternarAutoPlay() {
+    autoPlayAtivo = !autoPlayAtivo;
+    const icone = autoPlayAtivo ? svg("pause") : svg("play");
+    const texto = autoPlayAtivo ? "AUTOPLAY: ON" : "AUTOPLAY: OFF";
+    setHtml("iconAutoPlayWrap", icone);
+    setText("txtAutoPlay", texto);
+    setHtml("iconAutoPlayWrapMob", icone);
+    setText("txtAutoPlayMob", texto);
+    iniciarAutoPlay();
   }
 
-  .card-img-banner { height: clamp(90px, 11.5vh, 112px); }
-  .ellca-official-footer { font-size: clamp(8.2px, 2.1vw, 9.8px); gap: 8px; }
-  .btn-footer-support, .btn-footer-sair {
-    height: 27px;
-    padding: 0 12px;
-    gap: 6px;
-    font-size: 9px;
+  const btnAutoPlay = byId("btnAutoPlay");
+  const btnAutoPlayMob = byId("btnAutoPlayMob");
+  if (btnAutoPlay) btnAutoPlay.addEventListener("click", alternarAutoPlay);
+  if (btnAutoPlayMob) {
+    btnAutoPlayMob.addEventListener("click", () => {
+      alternarAutoPlay();
+      alternarMenuSuspensoMobile(false);
+    });
   }
-}
 
-@media (max-width: 400px) {
-  .module-pill { display: none; }
-  .hero-greeting-pill { font-size: clamp(6.8px, 1.9vw, 7.8px); padding: 3.5px 8px; gap: 5px; }
-  .cards-track {
-    grid-template-columns: minmax(clamp(190px, 75vw, 260px), 1fr);
-    padding: 6px clamp(16px, 6vw, 26px);
+  document.addEventListener("keydown", (e) => {
+    const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : "";
+    if (["INPUT", "TEXTAREA", "SELECT"].includes(tag)) return;
+    if (e.key === "Escape") {
+      if (mobileDropdownPanel && mobileDropdownPanel.classList.contains("open")) alternarMenuSuspensoMobile(false);
+      if (detailsDrawer && detailsDrawer.classList.contains("open")) fecharDrawerDetalhes();
+      return;
+    }
+    if (e.key === "ArrowRight") { e.preventDefault(); avancarCarrossel(1); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); avancarCarrossel(-1); }
+    else if (e.code === "Space" || e.key === " ") { e.preventDefault(); alternarAutoPlay(); }
+  });
+
+  function atualizarBotoesModo(novoModo) {
+    modoVisualizacao = novoModo;
+    const pares = [
+      ["carrossel", "btnModoCarrossel", "btnModoCarrosselMob"],
+      ["3d", "btnModoCarrossel3D", "btnModoCarrossel3DMob"],
+      ["grade", "btnModoGrade", "btnModoGradeMob"]
+    ];
+    pares.forEach(([modo, idDesk, idMob]) => {
+      const ativo = novoModo === modo;
+      const cls = ativo ? "hero-btn hero-btn-cyan active" : "hero-btn hero-btn-blue";
+      const btnDesk = byId(idDesk);
+      const btnMob = byId(idMob);
+      if (btnDesk) btnDesk.className = `${cls} desktop-only-control`;
+      if (btnMob) btnMob.className = cls;
+    });
+    renderizarCards(true);
+    iniciarAutoPlay();
   }
-  .cards-track .card-3d-wrap {
-    max-width: clamp(200px, 78vw, 264px);
-    height: clamp(284px, 38vh, 314px);
-    min-height: clamp(284px, 38vh, 314px);
-    max-height: clamp(284px, 38vh, 314px);
+
+  const btnModoCarrossel = byId("btnModoCarrossel");
+  const btnModoCarrossel3D = byId("btnModoCarrossel3D");
+  const btnModoGrade = byId("btnModoGrade");
+  if (btnModoCarrossel) btnModoCarrossel.addEventListener("click", () => atualizarBotoesModo("carrossel"));
+  if (btnModoCarrossel3D) btnModoCarrossel3D.addEventListener("click", () => atualizarBotoesModo("3d"));
+  if (btnModoGrade) btnModoGrade.addEventListener("click", () => atualizarBotoesModo("grade"));
+
+  const btnModoCarrosselMob = byId("btnModoCarrosselMob");
+  const btnModoCarrossel3DMob = byId("btnModoCarrossel3DMob");
+  const btnModoGradeMob = byId("btnModoGradeMob");
+  if (btnModoCarrosselMob) {
+    btnModoCarrosselMob.addEventListener("click", () => {
+      atualizarBotoesModo("carrossel");
+      alternarMenuSuspensoMobile(false);
+    });
   }
-}
+  if (btnModoCarrossel3DMob) {
+    btnModoCarrossel3DMob.addEventListener("click", () => {
+      atualizarBotoesModo("3d");
+      alternarMenuSuspensoMobile(false);
+    });
+  }
+  if (btnModoGradeMob) {
+    btnModoGradeMob.addEventListener("click", () => {
+      atualizarBotoesModo("grade");
+      alternarMenuSuspensoMobile(false);
+    });
+  }
+
+  const btnFiltroFavoritos = byId("btnFiltroFavoritos");
+  if (btnFiltroFavoritos) {
+    btnFiltroFavoritos.addEventListener("click", () => {
+      somenteFavoritos = !somenteFavoritos;
+      btnFiltroFavoritos.classList.toggle("active", somenteFavoritos);
+      indiceCarrossel = 0;
+      renderizarCards(true);
+    });
+  }
+
+  document.querySelectorAll("#categoryPills .cat-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#categoryPills .cat-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      categoriaAtiva = btn.getAttribute("data-cat") || "TODOS";
+      indiceCarrossel = 0;
+      renderizarCards(true);
+    });
+  });
+
+  const moduleSearch = byId("moduleSearch");
+  if (moduleSearch) {
+    moduleSearch.addEventListener("input", () => {
+      indiceCarrossel = 0;
+      renderizarCards(true);
+    });
+  }
+
+  const btnToggleMenu = byId("btnToggleMenu");
+  if (btnToggleMenu) {
+    btnToggleMenu.addEventListener("click", () => {
+      const oculto = document.body.classList.toggle("menu-hidden");
+      setHtml("iconToggleMenuWrap", svg(oculto ? "menu" : "eyeOff"));
+      setText("txtToggleMenu", oculto ? "MOSTRAR MENU" : "OCULTAR MENU");
+    });
+  }
+
+  window.addEventListener("resize", () => {
+    duracaoVoltaCacheSeg = lerDuracaoVoltaCssSegundos();
+    if (window.innerWidth > 640 && mobileDropdownPanel && mobileDropdownPanel.classList.contains("open")) {
+      alternarMenuSuspensoMobile(false);
+    }
+    if (modoVisualizacao === "carrossel") renderizarCards(true);
+  });
+
+  // ------------------------------------------------------------------------
+  // 13. INICIALIZAÇÃO GERAL DO PORTAL
+  // ------------------------------------------------------------------------
+  reaplicarTodosOsIcones();
+  iniciarLocalizacaoClima();
+  setInterval(renderizarSaudacaoEHorario, 1000);
+  setInterval(iniciarLocalizacaoClima, 15 * 60 * 1000);
+  renderizarCards(true);
+  iniciarAutoPlay();
+  tentarAtivarIconesDoSite();
+})();

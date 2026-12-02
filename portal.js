@@ -613,13 +613,13 @@
       return `${PAGINA_KEY}.html`;
     }
     const mapaPastas = {
-      "home.html": "../home/home.html",
-      "dashboard.html": "../dashboard/dashboard.html",
-      "planilha.html": "../planilha/planilha.html",
-      "supervisao.html": "../supervisao/supervisao.html",
-      "supervisor.html": "../supervisor/supervisor.html",
-      "gerencia.html": "../gerencia/gerencia.html",
-      "organograma.html": "../organograma/organograma.html"
+      "home.html": "..home/home.html",
+      "dashboard.html": "..dashboard/dashboard.html",
+      "planilha.html": "..planilha/planilha.html",
+      "supervisao.html": "..supervisao/supervisao.html",
+      "supervisor.html": "..supervisor/supervisor.html",
+      "gerencia.html": "..gerencia/gerencia.html",
+      "organograma.html": "..organograma/organograma.html"
     };
     return mapaPastas[arquivo] || arquivo;
   }

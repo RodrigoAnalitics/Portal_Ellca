@@ -266,7 +266,7 @@
           badge: "PLANILHA",
           badgeGold: true,
           icone: "shieldUser",
-          imagem: "../imagens/capa_excel.png"
+          imagem: "./imagens/capa_excel.png"
         },
         {
           titulo: "T.I",
@@ -274,7 +274,7 @@
           classificacao: "TECNOLOGIA",
           badge: "PLANILHA",
           icone: "sliders",
-          imagem: "../imagens/capa_excel.png"
+          imagem: "./imagens/capa_excel.png"
         },
         {
           titulo: "Frota",
@@ -282,7 +282,7 @@
           classificacao: "LOGÍSTICA",
           badge: "PLANILHA",
           icone: "rocket",
-          imagem: "../imagens/capa_excel.png"
+          imagem: "./imagens/capa_excel.png"
         }
       ]
     },

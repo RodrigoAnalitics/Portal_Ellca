@@ -209,7 +209,7 @@
           classificacao: "SUPRIMENTOS",
           badge: "PLANILHA",
           icone: "shield",
-          imagem: "imagens/capa_excel.png"
+          imagem: "../imagens/capa_excel.png"
         },
         {
           titulo: "Almoxarifado",
@@ -217,7 +217,7 @@
           classificacao: "SUPRIMENTOS",
           badge: "PLANILHA",
           icone: "cube",
-          imagem: "/imagens/capa_excel.png"
+          imagem: "../imagens/capa_excel.png"
         },
         {
           titulo: "Backoffice",
@@ -225,7 +225,7 @@
           classificacao: "ADMINISTRATIVO",
           badge: "PLANILHA",
           icone: "clipboardCheck",
-          imagem: "/imagens/capa_excel.png"
+          imagem: "../imagens/capa_excel.png"
         },
         {
           titulo: "DP",
@@ -233,7 +233,7 @@
           classificacao: "PESSOAS",
           badge: "PLANILHA",
           icone: "idBadge",
-          imagem: "/imagens/capa_excel.png"
+          imagem: "../imagens/capa_excel.png"
         },
         {
           titulo: "RH",
@@ -241,7 +241,7 @@
           classificacao: "PESSOAS",
           badge: "PLANILHA",
           icone: "users",
-          imagem: "/imagens/capa_excel.png"
+          imagem: "../imagens/capa_excel.png"
         },
         {
           titulo: "Infraestrutura",
@@ -249,7 +249,7 @@
           classificacao: "OPERACIONAL",
           badge: "PLANILHA",
           icone: "sitemap",
-          imagem: "/imagens/capa_excel.png"
+          imagem: "../imagens/capa_excel.png"
         },
         {
           titulo: "Projeto",
@@ -257,7 +257,7 @@
           classificacao: "OPERACIONAL",
           badge: "PLANILHA",
           icone: "layers",
-          imagem: "/imagens/capa_excel.png"
+          imagem: "../imagens/capa_excel.png"
         },
         {
           titulo: "SESMT",
@@ -266,7 +266,7 @@
           badge: "PLANILHA",
           badgeGold: true,
           icone: "shieldUser",
-          imagem: "/imagens/capa_excel.png"
+          imagem: "../imagens/capa_excel.png"
         },
         {
           titulo: "T.I",
@@ -274,7 +274,7 @@
           classificacao: "TECNOLOGIA",
           badge: "PLANILHA",
           icone: "sliders",
-          imagem: "/imagens/capa_excel.png"
+          imagem: "../imagens/capa_excel.png"
         },
         {
           titulo: "Frota",
@@ -282,7 +282,7 @@
           classificacao: "LOGÍSTICA",
           badge: "PLANILHA",
           icone: "rocket",
-          imagem: "/imagens/capa_excel.png"
+          imagem: "../imagens/capa_excel.png"
         }
       ]
     },

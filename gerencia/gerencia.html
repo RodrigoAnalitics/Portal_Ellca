@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ELLCA | GERÊNCIA</title>
+
+  <!-- Fonte principal do portal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Folha de estilos da página Gerência -->
+  <link rel="stylesheet" href="/portal.css" />
+</head>
+
+<body data-clone="gerencia" data-pagina="gerencia">
+  <div class="page-container">
+
+    <!-- ========================================================================
+         BLOCO 1: BARRA SUPERIOR DE NAVEGAÇÃO (DESKTOP + BOTÃO SUSPENSO MOBILE)
+         ======================================================================== -->
+    <div class="top-navbar-collapse">
+      <header class="top-navbar">
+        <div class="nav-brand-side">
+          <a href="../index.html" class="brand-logo" title="ELLCA">
+            <img src="../logo_ellca.png" alt="Logo ELLCA"
+                 onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='inline-flex';" />
+            <span id="logoFallback" class="brand-fallback">🌀Ellca</span>
+          </a>
+
+          <span class="module-pill">
+            <span class="dot"></span>
+            REDES ONLINE • 12ms · GERÊNCIA
+          </span>
+
+          <span class="user-avatar-ring" id="userAvatarInitials" title="Rodrigo Lopes">RL</span>
+        </div>
+
+        <!-- Botões compactos exibidos apenas no mobile -->
+        <div class="mobile-menu-actions">
+          <button type="button" class="btn-back-circle" id="btnVoltarMobile" title="Voltar para a aba anterior" aria-label="Voltar para a aba anterior"></button>
+          <button type="button" class="btn-mobile-dropdown" id="btnToggleMobileDropdown" aria-expanded="false" aria-controls="mobileDropdownPanel">
+            <span id="iconMobileMenuBtn"></span>
+            <span>Menu</span>
+          </button>
+        </div>
+
+        <!-- Menu de navegação horizontal completo para desktop -->
+        <nav class="nav-links-side" aria-label="Menu do Portal">
+          <a href="../home/home.html" class="top-nav-link" data-svg="home">HOME</a>
+          <a href="../dashboard/dashboard.html" class="top-nav-link" data-svg="pie">DASHBOARD</a>
+          <a href="../planilha/planilha.html" class="top-nav-link" data-svg="sheet">PLANILHAS</a>
+          <a href="../supervisao/supervisao.html" class="top-nav-link" data-svg="shieldUser">SUPERVISÃO</a>
+          <a href="../gerencia/gerencia.html" class="top-nav-link" data-svg="crown">GERÊNCIA</a>
+          <a href="../organograma/organograma.html" class="top-nav-link" data-svg="sitemap">ORGANOGRAMA</a>
+          <button type="button" class="btn-back-circle" id="btnVoltarHome" title="Voltar para a aba anterior" aria-label="Voltar para a aba anterior"></button>
+        </nav>
+      </header>
+    </div>
+
+    <!-- ========================================================================
+         BLOCO 1B: MENU SUSPENSO MOBILE
+         ======================================================================== -->
+    <div class="mobile-dropdown-backdrop" id="mobileDropdownBackdrop"></div>
+    <div class="mobile-dropdown-panel" id="mobileDropdownPanel" aria-hidden="true">
+      <div class="mobile-dd-section-title">Navegação do Portal</div>
+      <div class="mobile-dd-nav-grid">
+        <a href="../home/home.html" class="top-nav-link" data-svg="home">HOME</a>
+        <a href="../dashboard/dashboard.html" class="top-nav-link" data-svg="pie">DASHBOARD</a>
+        <a href="../planilha/planilha.html" class="top-nav-link" data-svg="sheet">PLANILHAS</a>
+        <a href="../supervisao/supervisao.html" class="top-nav-link" data-svg="shieldUser">SUPERVISÃO</a>
+        <a href="../gerencia/gerencia.html" class="top-nav-link" data-svg="crown">GERÊNCIA</a>
+        <a href="../organograma/organograma.html" class="top-nav-link" data-svg="sitemap">ORGANOGRAMA</a>
+      </div>
+
+      <div class="mobile-dd-section-title">Modo de Exibição</div>
+      <div class="mobile-dd-controls-grid">
+        <button type="button" class="hero-btn hero-btn-cyan active" id="btnModoCarrosselMob" data-svg="sliders">CARROSSEL</button>
+        <button type="button" class="hero-btn hero-btn-blue" id="btnModoCarrossel3DMob" data-svg="cube">CARROSSEL 3D</button>
+        <button type="button" class="hero-btn hero-btn-blue" id="btnModoGradeMob" data-svg="grid">MODO GRADE</button>
+        <button type="button" class="hero-btn hero-btn-blue" id="btnAutoPlayMob">
+          <span id="iconAutoPlayWrapMob"></span> <span id="txtAutoPlayMob">AUTOPLAY: ON</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ========================================================================
+         BLOCO 2: HERO BANNER (CABEÇALHO PRINCIPAL)
+         ======================================================================== -->
+    <section class="hero-banner" id="heroBanner">
+      <div class="hero-top-split">
+        <div class="hero-title-row">
+          <div class="hero-icon-box" id="heroMainIconBox"></div>
+          <div class="hero-title-col">
+            <div class="hero-greeting-pill tabular" id="homeGreetingPill">
+              <span id="homeGreetingIconWrap"></span>
+              <span id="homeGreetingText">Olá, Rodrigo Lopes • Carregando local e clima...</span>
+            </div>
+            <h1 class="hero-main-title">VISÃO DE <span>GERÊNCIA ELLCA</span></h1>
+            <p class="hero-subtitle">Indicadores gerenciais, resultados consolidados e acompanhamento em ordem alfabética.</p>
+          </div>
+        </div>
+
+        <div class="hero-right-stats tabular">
+          <div class="quick-stat-pill">
+            <small>Visões Ativas</small>
+            <strong id="heroTotalModulos">6 Cards</strong>
+          </div>
+          <div class="quick-stat-pill">
+            <small>Ordenação</small>
+            <strong style="color:#7dd3fc;">A – Z</strong>
+          </div>
+          <div class="quick-stat-pill">
+            <small>Status</small>
+            <strong style="color:#6ee7b7;">Online</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-actions-row">
+        <span class="live-badge tabular" id="liveBadgeEl"></span>
+
+        <button type="button" class="hero-btn hero-btn-cyan active desktop-only-control" id="btnModoCarrossel" data-svg="sliders">MODO CARROSSEL</button>
+        <button type="button" class="hero-btn hero-btn-blue desktop-only-control" id="btnModoCarrossel3D" data-svg="cube">MODO CARROSSEL 3D</button>
+        <button type="button" class="hero-btn hero-btn-blue desktop-only-control" id="btnModoGrade" data-svg="grid">MODO GRADE</button>
+
+        <button type="button" class="hero-btn hero-btn-gold" id="btnFiltroFavoritos">
+          <span id="favStarIcon"></span> FAVORITOS (<span id="favCountTxt">0</span>)
+        </button>
+
+        <button type="button" class="hero-btn hero-btn-blue desktop-only-control" id="btnAutoPlay">
+          <span id="iconAutoPlayWrap"></span> <span id="txtAutoPlay">AUTOPLAY: ON</span>
+        </button>
+
+        <button type="button" class="hero-btn hero-btn-menu-toggle desktop-only-control" id="btnToggleMenu">
+          <span id="iconToggleMenuWrap"></span>
+          <span id="txtToggleMenu">OCULTAR MENU</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         BLOCO 3: BARRA DE FILTROS POR CATEGORIA E PESQUISA INSTÂNTÂNEA
+         ======================================================================== -->
+    <div class="filter-toolbar">
+      <div class="category-pills" id="categoryPills">
+        <button type="button" class="cat-btn active" data-cat="TODOS" data-svg="layers">Todos (<span id="catTodosCount">6</span>)</button>
+        <button type="button" class="cat-btn" data-cat="BI_DADOS" data-svg="pie">BI &amp; Dados</button>
+        <button type="button" class="cat-btn" data-cat="EXECUTIVO" data-svg="crown">Executivo &amp; Equipe</button>
+        <button type="button" class="cat-btn" data-cat="SUPERVISAO" data-svg="shieldUser">Supervisão</button>
+      </div>
+
+      <div class="search-box-wrap" id="searchBoxWrap">
+        <span id="searchIconSlot"></span>
+        <input type="search" id="moduleSearch" class="search-input" aria-label="Pesquisar visão na Gerência..." placeholder="Pesquisar visão na Gerência..." />
+      </div>
+    </div>
+
+    <!-- ========================================================================
+         BLOCO 4: ÁREA DOS CARDS (CARROSSEL / CARROSSEL 3D / GRADE)
+         ======================================================================== -->
+    <section class="carousel-shell">
+      <div class="carousel-header-bar">
+        <span class="carousel-status-label" id="carouselStatusLabel"></span>
+
+        <div class="carousel-nav-controls" id="carouselNavControls">
+          <span class="kbd-hint" id="kbdHintEl" title="Use as setas do teclado para navegar e Espaço para pausar">
+            <span id="kbdIconSlot"></span> ← → Navegar · Espaço Pausar
+          </span>
+          <button type="button" class="carousel-arrow" id="btnPrevCard" title="Anterior (Seta Esquerda)" aria-label="Anterior"></button>
+          <button type="button" class="carousel-arrow" id="btnNextCard" title="Próximo (Seta Direita)" aria-label="Próximo"></button>
+        </div>
+      </div>
+
+      <div class="cards-track" id="cardsWrapper"></div>
+      <div class="pagination-dots" id="paginationDots"></div>
+    </section>
+
+    <!-- ========================================================================
+         BLOCO 5: RODAPÉ DO SISTEMA
+         ======================================================================== -->
+    <footer class="ellca-official-footer">
+      <div class="footer-system-text" id="footerSysText">
+        <span>Sistema ELLCA <strong>v2.5.0</strong></span>
+        <span>•</span>
+        <span>Módulo: <strong>Gerência</strong></span>
+      </div>
+
+      <div class="footer-right-actions">
+        <button type="button" class="btn-footer-support" id="btnFooterSupport" title="Rodrigo.lopes@ellca2.com.br"><span data-support-label>Suporte</span></button>
+        <span style="color:#cbd5e1;" id="footerUserWrap">Olá, <strong id="footerUserName" style="color:#fff;">Rodrigo Lopes</strong></span>
+        <button type="button" class="btn-footer-sair" id="btnSairRodape" title="Voltar para o início">Sair</button>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ==========================================================================
+       BLOCO 6: GAVETA LATERAL (DRAWER) DE DETALHES DO MÓDULO
+       ========================================================================== -->
+  <div class="details-drawer-backdrop" id="detailsBackdrop"></div>
+  <aside class="details-drawer" id="detailsDrawer" aria-hidden="true">
+    <div class="details-drawer-top">
+      <h3 id="drawerModTitulo">Módulo</h3>
+      <button type="button" class="details-drawer-close" id="btnFecharDrawer" title="Fechar Detalhes" aria-label="Fechar Detalhes"></button>
+    </div>
+    <p id="drawerModDesc" style="font-size:12px; color:#cbd5e1; line-height:1.55;"></p>
+    <div class="details-meta-grid">
+      <div class="details-meta-box"><small>Categoria</small><strong id="drawerModCat">BI &amp; DADOS</strong></div>
+      <div class="details-meta-box"><small>Indicador</small><strong id="drawerModKpi">Ativo</strong></div>
+      <div class="details-meta-box"><small>Rota</small><strong id="drawerModRota">gerencia.html</strong></div>
+      <div class="details-meta-box"><small>Status</small><strong id="drawerModPerm" style="color:#34d399;">DISPONÍVEL</strong></div>
+    </div>
+    <div style="font-size:10px; font-weight:800; color:#38bdf8; text-transform:uppercase; letter-spacing:1px;">
+      Recursos Disponíveis
+    </div>
+    <ul class="details-sublist" id="drawerModRecursos"></ul>
+    <button type="button" class="btn-primary-card" id="btnDrawerAcessar" style="margin-top:auto; height:38px; min-height:38px; max-height:38px;"></button>
+  </aside>
+
+  <!-- Script dinâmico do portal -->
+  <script src="/portal.js"></script>
+</body>
+
+</html>

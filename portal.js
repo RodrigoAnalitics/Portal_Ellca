@@ -1,0 +1,1729 @@
+(function iniciarPortalClone() {
+  // ------------------------------------------------------------------------
+  // 1. LISTAS DE CARDS POR PÁGINA (DESCRIÇÕES + CLASSIFICAÇÕES + CONTAGEM)
+  //    Dica: dentro de "itens", você pode usar um objeto { titulo, desc, ... }
+  //    ou apenas uma string simples (ex.: "Novo Módulo") que ele gera tudo
+  //    automaticamente.
+  // ------------------------------------------------------------------------
+  const PAGINAS_CONFIG = {
+    home: {
+      ordenarAlfabetico: false,
+      badge: "PORTAL",
+      urlDestino: "home.html",
+      itens: [
+        {
+          key: "dashboards",
+          titulo: "DASHBOARDS",
+          desc: "Centralização de dados e indicadores para acompanhamento ágil e visual das informações.",
+          classificacao: "BI_DADOS",
+          badge: "BI",
+          badgeGold: false,
+          icone: "chart",
+          imagem: "../imagens/Dashboard.jpg",
+          kpiResumo: "+18% · Mensal",
+          url: "dashboard.html",
+          recursos: [
+            "Painéis interativos Power BI & Looker",
+            "Filtro por setor e competência",
+            "Exportação rápida de indicadores"
+          ]
+        },
+        {
+          key: "banco_dados",
+          titulo: "BANCO DE DADOS",
+          desc: "Controle unificado e planilhas inteligentes para auditoria.",
+          classificacao: "BI_DADOS",
+          badge: "PLANILHA",
+          badgeGold: true,
+          icone: "database",
+          imagem: "../imagens/base_dados.jpg",
+          kpiResumo: "92% · Período",
+          url: "planilha.html",
+          recursos: [
+            "Planilhas padronizadas por área",
+            "Base histórica consolidada",
+            "Consulta rápida de registros"
+          ]
+        },
+        {
+          key: "gerencial",
+          titulo: "GERÊNCIA 🏆",
+          desc: "Indicadores estratégicos e operacionais para uma visão integrada dos resultados da empresa.",
+          classificacao: "EXECUTIVO",
+          badge: "EXECUTIVO",
+          badgeGold: true,
+          icone: "crown",
+          imagem: "../imagens/gerencia.jpg",
+          kpiResumo: "Restrito · Diretoria",
+          url: "gerencia.html",
+          recursos: [
+            "Resumo executivo consolidado",
+            "Aderência às metas mensais",
+            "Governança e relatórios da diretoria"
+          ]
+        },
+        {
+          key: "organograma",
+          titulo: "ORGANOGRAMA",
+          desc: "Gestão centralizada de informações, acessos e cadastros dos colaboradores da empresa.",
+          classificacao: "EXECUTIVO",
+          badge: "EQUIPE",
+          badgeGold: false,
+          icone: "users",
+          imagem: "../imagens/Organograma.jpg",
+          kpiResumo: "Ativo · Cadastros",
+          url: "organograma.html",
+          recursos: [
+            "Cadastro e status de equipes",
+            "Controle de perfis e permissões",
+            "Histórico operacional por colaborador"
+          ]
+        },
+        {
+          key: "supervisor",
+          titulo: "SUPERVISOR",
+          desc: "Acompanhamento de equipes, rotinas operacionais e metas da supervisão em campo.",
+          classificacao: "SUPERVISAO",
+          badge: "CAMPO",
+          badgeGold: false,
+          icone: "shieldUser",
+          imagem: "../imagens/supervisor.jpg",
+          kpiResumo: "93% · Turno",
+          url: "supervisor.html",
+          recursos: [
+            "Monitoramento de produtividade diária",
+            "Programação de equipes em campo",
+            "Acompanhamento de ocorrências"
+          ]
+        }
+      ]
+    },
+
+    dashboard: {
+      ordenarAlfabetico: true,
+      badge: "DASHBOARD",
+      urlDestino: "dashboard.html",
+      itens: [
+        {
+          titulo: "Almox. EPI/EPC",
+          desc: "Controle de entregas, validades, CA e estoque mínimo de equipamentos de proteção.",
+          classificacao: "SUPRIMENTOS",
+          badge: "SEGURANÇA",
+          icone: "shield",
+          kpiResumo: "Ativo · Suprimentos",
+          recursos: ["Saldo por item e tamanho", "Alertas de reposição e CA", "Histórico de entregas por colaborador"]
+        },
+        {
+          titulo: "Almoxarifado",
+          desc: "Movimentação de materiais, giro de estoque, requisições e saldo físico consolidado.",
+          classificacao: "SUPRIMENTOS",
+          badge: "ESTOQUE",
+          icone: "cube",
+          kpiResumo: "Ativo · Logística",
+          recursos: ["Entradas e saídas por obra/setor", "Curva ABC de insumos", "Acuracidade e inventário"]
+        },
+        {
+          titulo: "Backoffice",
+          desc: "Acompanhamento de demandas internas, fluxos administrativos e SLA de atendimento.",
+          classificacao: "ADMINISTRATIVO",
+          badge: "APOIO",
+          icone: "clipboardCheck",
+          kpiResumo: "Ativo · Administrativo",
+          recursos: ["Volume de solicitações concluídas", "Tempo médio de atendimento (SLA)", "Pendências por área"]
+        },
+        {
+          titulo: "DP",
+          desc: "Indicadores de ponto, admissões, desligamentos, férias e conformidade trabalhista.",
+          classificacao: "PESSOAS",
+          badge: "PESSOAL",
+          icone: "idBadge",
+          kpiResumo: "Ativo · Pessoas",
+          recursos: ["Controle de absenteísmo e horas extras", "Cronograma de férias", "Movimentação do quadro"]
+        },
+        {
+          titulo: "RH",
+          desc: "Gestão de recrutamento, treinamentos, turnover, clima e desenvolvimento de equipes.",
+          classificacao: "PESSOAS",
+          badge: "TALENTOS",
+          icone: "users",
+          kpiResumo: "Ativo · Pessoas",
+          recursos: ["Funil de vagas e contratações", "Horas de capacitação", "Indicadores de retenção e turnover"]
+        },
+        {
+          titulo: "Infraestrutura",
+          desc: "Monitoramento de instalações, manutenção predial, disponibilidade e suporte operacional.",
+          classificacao: "OPERACIONAL",
+          badge: "ESTRUTURA",
+          icone: "sitemap",
+          kpiResumo: "Ativo · Operacional",
+          recursos: ["Chamados de manutenção", "Disponibilidade de unidades", "Cronograma preventivo"]
+        },
+        {
+          titulo: "Projeto",
+          desc: "Avanço físico, marcos de entrega, escopo e desempenho de cronograma dos projetos.",
+          classificacao: "OPERACIONAL",
+          badge: "PROJETOS",
+          icone: "layers",
+          kpiResumo: "Ativo · Engenharia",
+          recursos: ["Curva S de avanço físico", "Marcos críticos e entregas", "Status por frente de trabalho"]
+        },
+        {
+          titulo: "SESMT",
+          desc: "Indicadores de saúde e segurança do trabalho, inspeções, DDS, ASO e prevenção de riscos.",
+          classificacao: "SEGURANÇA",
+          badge: "SST",
+          badgeGold: true,
+          icone: "shieldUser",
+          kpiResumo: "Ativo · Segurança",
+          recursos: ["Taxa de frequência e gravidade", "Controle de ASOs e NRs", "Inspeções de segurança em campo"]
+        },
+        {
+          titulo: "T.I",
+          desc: "Chamados técnicos, disponibilidade de sistemas, ativos de hardware e suporte ao usuário.",
+          classificacao: "TECNOLOGIA",
+          badge: "SISTEMAS",
+          icone: "sliders",
+          kpiResumo: "Ativo · Tecnologia",
+          recursos: ["SLA de suporte e chamados", "Inventário de equipamentos", "Uptime de sistemas e redes"]
+        },
+        {
+          titulo: "Frota",
+          desc: "Controle de veículos, abastecimento, manutenção preventiva, quilometragem e custos.",
+          classificacao: "LOGÍSTICA",
+          badge: "VEÍCULOS",
+          icone: "rocket",
+          kpiResumo: "Ativo · Logística",
+          recursos: ["Custo por km rodado", "Manutenções preventivas e corretivas", "Disponibilidade da frota"]
+        }
+      ]
+    },
+
+    planilha: {
+      ordenarAlfabetico: true,
+      badge: "PLANILHA",
+      urlDestino: "planilha.html",
+      itens: [
+        {
+          titulo: "Almox. EPI/EPC",
+          desc: "Base tabular de entregas, fichas de EPI, validades de CA e movimentações de estoque.",
+          classificacao: "SUPRIMENTOS",
+          badge: "PLANILHA",
+          icone: "shield",
+          imagem: "/imagens/capa_excel.png"
+        },
+        {
+          titulo: "Almoxarifado",
+          desc: "Registros de entradas, saídas, requisições de materiais e inventário físico.",
+          classificacao: "SUPRIMENTOS",
+          badge: "PLANILHA",
+          icone: "cube",
+          imagem: "/imagens/capa_excel.png"
+        },
+        {
+          titulo: "Backoffice",
+          desc: "Controle de protocolos, solicitações administrativas e prazos de atendimento.",
+          classificacao: "ADMINISTRATIVO",
+          badge: "PLANILHA",
+          icone: "clipboardCheck",
+          imagem: "/imagens/capa_excel.png"
+        },
+        {
+          titulo: "DP",
+          desc: "Bases consolidadas de folha, ponto, férias, benefícios e movimentação de pessoal.",
+          classificacao: "PESSOAS",
+          badge: "PLANILHA",
+          icone: "idBadge",
+          imagem: "/imagens/capa_excel.png"
+        },
+        {
+          titulo: "RH",
+          desc: "Planilhas de recrutamento, treinamentos realizados, avaliações e indicadores de equipe.",
+          classificacao: "PESSOAS",
+          badge: "PLANILHA",
+          icone: "users",
+          imagem: "/imagens/capa_excel.png"
+        },
+        {
+          titulo: "Infraestrutura",
+          desc: "Controle de ordens prediais, ativos físicos, manutenções e recursos das unidades.",
+          classificacao: "OPERACIONAL",
+          badge: "PLANILHA",
+          icone: "sitemap",
+          imagem: "/imagens/capa_excel.png"
+        },
+        {
+          titulo: "Projeto",
+          desc: "Cronogramas, medições de avanço físico, entregas e acompanhamento de marcos.",
+          classificacao: "OPERACIONAL",
+          badge: "PLANILHA",
+          icone: "layers",
+          imagem: "/imagens/capa_excel.png"
+        },
+        {
+          titulo: "SESMT",
+          desc: "Registros de inspeções, controle de ASOs, treinamentos de NR e ocorrências.",
+          classificacao: "SEGURANÇA",
+          badge: "PLANILHA",
+          badgeGold: true,
+          icone: "shieldUser",
+          imagem: "/imagens/capa_excel.png"
+        },
+        {
+          titulo: "T.I",
+          desc: "Inventário de equipamentos, licenças, acessos e registros de suporte técnico.",
+          classificacao: "TECNOLOGIA",
+          badge: "PLANILHA",
+          icone: "sliders",
+          imagem: "/imagens/capa_excel.png"
+        },
+        {
+          titulo: "Frota",
+          desc: "Planilhas de abastecimento, quilometragem, revisões e despesas por veículo.",
+          classificacao: "LOGÍSTICA",
+          badge: "PLANILHA",
+          icone: "rocket",
+          imagem: "/imagens/capa_excel.png"
+        }
+      ]
+    },
+
+    supervisor: {
+      ordenarAlfabetico: true,
+      badge: "SUPERVISÃO",
+      urlDestino: "supervisor.html",
+      itens: [
+        {
+          titulo: "Ordem de Serviços (OS)",
+          desc: "Acompanhamento em tempo real da abertura, execução, pendências e encerramento das OS.",
+          classificacao: "CAMPO",
+          badge: "EXECUÇÃO",
+          icone: "clipboardCheck",
+          imagem: "../imagens/supervisor.jpg",
+          kpiResumo: "Ativo · Campo",
+          recursos: [
+            "OS abertas, em andamento e concluídas",
+            "Cumprimento de prazo por equipe",
+            "Tratativa de pendências em campo"
+          ]
+        },
+        {
+          titulo: "Produção",
+          desc: "Produtividade diária das equipes, volume executado e atingimento de metas por turno.",
+          classificacao: "CAMPO",
+          badge: "METAS",
+          icone: "chart",
+          imagem: "../imagens/supervisor.jpg",
+          kpiResumo: "Ativo · Produtividade",
+          recursos: [
+            "Produção diária por equipe",
+            "Comparativo meta x realizado",
+            "Ranking de desempenho operacional"
+          ]
+        },
+        {
+          titulo: "Estrutura",
+          desc: "Distribuição das equipes em campo, escalas, alocações e recursos por frente de serviço.",
+          classificacao: "CAMPO",
+          badge: "EQUIPES",
+          icone: "sitemap",
+          imagem: "../imagens/supervisor.jpg",
+          kpiResumo: "Ativo · Alocação",
+          recursos: [
+            "Composição e escala das equipes",
+            "Alocação por frente de trabalho",
+            "Disponibilidade operacional"
+          ]
+        }
+      ]
+    },
+
+    gerencia: {
+      ordenarAlfabetico: true,
+      badge: "GERÊNCIA",
+      urlDestino: "gerencia.html",
+      itens: [
+        {
+          titulo: "Dashboard Gerencial",
+          desc: "Visão executiva consolidada com os principais KPIs estratégicos e resultados da operação.",
+          classificacao: "EXECUTIVO",
+          badge: "DIRETORIA",
+          badgeGold: true,
+          icone: "crown",
+          imagem: "../imagens/gerencia.jpg",
+          kpiResumo: "Restrito · Diretoria",
+          recursos: [
+            "Painel executivo multidimensional",
+            "Aderência às metas corporativas",
+            "Indicadores críticos de decisão"
+          ]
+        },
+        {
+          titulo: "Ordem de Serviços (OS)",
+          desc: "Consolidado gerencial de volume de OS, eficiência de atendimento e backlog por contrato.",
+          classificacao: "OPERACIONAL",
+          badge: "OPERAÇÃO",
+          icone: "clipboardCheck",
+          imagem: "../imagens/gerencia.jpg",
+          kpiResumo: "Ativo · Contratos",
+          recursos: [
+            "Backlog e SLA global de OS",
+            "Desempenho por contrato/região",
+            "Análise de retrabalho e pendências"
+          ]
+        },
+        {
+          titulo: "Produção",
+          desc: "Evolução mensal da produção, capacidade instalada e performance comparativa entre unidades.",
+          classificacao: "OPERACIONAL",
+          badge: "RESULTADOS",
+          icone: "trendUp",
+          imagem: "../imagens/gerencia.jpg",
+          kpiResumo: "Ativo · Desempenho",
+          recursos: [
+            "Evolução histórica de produção",
+            "Comparativo entre contratos",
+            "Projeção de fechamento mensal"
+          ]
+        },
+        {
+          titulo: "Estrutura",
+          desc: "Dimensionamento de quadro, hierarquia operacional e distribuição de recursos da empresa.",
+          classificacao: "GOVERNANÇA",
+          badge: "ORGANIZAÇÃO",
+          icone: "sitemap",
+          imagem: "../imagens/gerencia.jpg",
+          kpiResumo: "Ativo · Governança",
+          recursos: [
+            "Dimensionamento por contrato",
+            "Custo e estrutura de equipes",
+            "Indicadores de capacidade"
+          ]
+        },
+        {
+          titulo: "Faturamento",
+          desc: "Acompanhamento de receita faturada, metas financeiras, previsibilidade e evolução mensal.",
+          classificacao: "FINANCEIRO",
+          badge: "RECEITA",
+          badgeGold: true,
+          icone: "pie",
+          imagem: "../imagens/gerencia.jpg",
+          kpiResumo: "Restrito · Financeiro",
+          recursos: [
+            "Faturamento realizado x previsto",
+            "Receita por contrato e cliente",
+            "Análise de margem e crescimento"
+          ]
+        },
+        {
+          titulo: "Medição",
+          desc: "Controle de boletins de medição, aprovação de serviços executados e status de faturamento.",
+          classificacao: "FINANCEIRO",
+          badge: "CONTRATOS",
+          badgeGold: true,
+          icone: "sheet",
+          imagem: "../imagens/gerencia.jpg",
+          kpiResumo: "Restrito · Contratos",
+          recursos: [
+            "Boletins medidos x pendentes",
+            "Cronograma de aprovação com cliente",
+            "Conciliação física e financeira"
+          ]
+        }
+      ]
+    }
+  };
+
+  function detectarPaginaAtual() {
+    const attrBody = (document.body.dataset.clone || document.body.dataset.pagina || "").trim().toLowerCase();
+    if (PAGINAS_CONFIG[attrBody]) return attrBody;
+
+    const arq = String(window.location.pathname || "")
+      .split("/")
+      .pop()
+      .split("?")[0]
+      .split("#")[0]
+      .replace(/\.html$/i, "")
+      .trim()
+      .toLowerCase();
+
+    if (arq === "supervisao") return "supervisor";
+    if (PAGINAS_CONFIG[arq]) return arq;
+    return "home";
+  }
+
+  const PAGINA_KEY = detectarPaginaAtual();
+  const CFG_PAGINA = PAGINAS_CONFIG[PAGINA_KEY] || PAGINAS_CONFIG.home;
+
+  const CATEGORIAS_BASE = ["BI_DADOS", "EXECUTIVO", "SUPERVISAO"];
+  const IMAGENS_BASE = [
+    "../imagens/Dashboard.jpg",
+    "../imagens/base_dados.jpg",
+    "../imagens/gerencia.jpg",
+    "../imagens/Organograma.jpg",
+    "../imagens/supervisor.jpg"
+  ];
+  const ICONES_BASE = ["chart", "database", "crown", "users", "shieldUser"];
+
+  function slugKey(texto, idx) {
+    const base = String(texto || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, "_")
+      .replace(/^_|_$/g, "");
+    return `${PAGINA_KEY}_${base || "item"}_${idx + 1}`;
+  }
+
+  function montarListaCardsDaPagina() {
+    const listaBruta = Array.isArray(CFG_PAGINA.itens) ? [...CFG_PAGINA.itens] : [];
+    if (CFG_PAGINA.ordenarAlfabetico) {
+      listaBruta.sort((a, b) => {
+        const titA = typeof a === "object" && a !== null ? a.titulo : a;
+        const titB = typeof b === "object" && b !== null ? b.titulo : b;
+        return String(titA || "").localeCompare(String(titB || ""), "pt-BR", { sensitivity: "base" });
+      });
+    }
+
+    return listaBruta.map((entrada, idx) => {
+      const obj = typeof entrada === "object" && entrada !== null
+        ? entrada
+        : { titulo: String(entrada) };
+
+      const titulo = String(obj.titulo || "Módulo").trim();
+      const classificacao = String(obj.classificacao || obj.categoria || CATEGORIAS_BASE[idx % CATEGORIAS_BASE.length]).trim();
+      const desc = String(obj.desc || obj.descricao || `${titulo} — item disponível na página ${PAGINA_KEY.toUpperCase()}.`).trim();
+      const badge = String(obj.badge || CFG_PAGINA.badge).trim();
+
+      return {
+        key: obj.key || slugKey(titulo, idx),
+        categoria: obj.categoria || classificacao,
+        classificacao,
+        badge,
+        badgeGold: typeof obj.badgeGold === "boolean" ? obj.badgeGold : idx % 2 === 1,
+        icone: obj.icone || ICONES_BASE[idx % ICONES_BASE.length],
+        imagem: obj.imagem || IMAGENS_BASE[idx % IMAGENS_BASE.length],
+        titulo,
+        desc,
+        kpiResumo: obj.kpiResumo || `Ativo · ${classificacao}`,
+        url: obj.url || CFG_PAGINA.urlDestino,
+        searchTags: obj.searchTags || `${titulo} ${classificacao} ${badge} ${desc} ${PAGINA_KEY}`,
+        recursos: Array.isArray(obj.recursos) && obj.recursos.length
+          ? obj.recursos
+          : [
+              `Acesso direto: ${titulo}`,
+              `Classificação: ${classificacao}`,
+              "Filtros por categoria, favoritos e busca"
+            ]
+      };
+    });
+  }
+
+  // Sempre conta a quantidade real de cards a partir do array da página
+  const MODULOS_ATUAIS = montarListaCardsDaPagina();
+  const TOTAL_CARDS_PAGINA = MODULOS_ATUAIS.length;
+
+  // ------------------------------------------------------------------------
+  // 2. ESTADO GLOBAL DA INTERFACE E HELPERS SEGUROS DE DOM
+  // ------------------------------------------------------------------------
+  let modoVisualizacao = "carrossel"; // "carrossel" | "3d" | "grade"
+  let categoriaAtiva = "TODOS";
+  let somenteFavoritos = false;
+  let indiceCarrossel = 0;
+  let autoPlayAtivo = true;
+  let timerCarrossel = null;
+  let itemAtualDrawer = null;
+  let assinaturaDomAtual = "";
+  let saindoParaIndex = false;
+  let duracaoVoltaCacheSeg = 3.2;
+  const pilhaHistoricoAbas = [`${PAGINA_KEY}.html`];
+
+  const ROTAS_PORTAL = new Set([
+    "index.html",
+    "home.html",
+    "dashboard.html",
+    "planilha.html",
+    "supervisao.html",
+    "supervisor.html",
+    "gerencia.html",
+    "organograma.html",
+    "login.html"
+  ]);
+
+  let modoIconeAtivo = "nativo";
+  const cacheIconesSite = {};
+  let siteCdnDisponivel = null;
+
+  function byId(id) {
+    return document.getElementById(id);
+  }
+
+  function setText(id, valor) {
+    const el = byId(id);
+    if (el) el.textContent = String(valor ?? "");
+  }
+
+  function setHtml(id, html) {
+    const el = byId(id);
+    if (el) el.innerHTML = String(html ?? "");
+  }
+
+  function escaparHtml(texto) {
+    return String(texto || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function obterNomeArquivoRota(url, fallback = "home.html") {
+    const arquivo = String(url || "")
+      .split("/")
+      .pop()
+      .split("?")[0]
+      .split("#")[0]
+      .trim()
+      .toLowerCase();
+    return ROTAS_PORTAL.has(arquivo) ? arquivo : fallback;
+  }
+
+  function resolverCaminhoRelativoParaRaiz(nomeArquivo) {
+    const pathname = String(window.location.pathname || "/");
+    const partes = pathname.split("/").filter(Boolean);
+    const ultimo = partes[partes.length - 1] || "";
+    const diretorios = /\.[a-z0-9]+$/i.test(ultimo) ? partes.slice(0, -1) : partes;
+    const idxPasta = diretorios.map(d => d.toLowerCase()).lastIndexOf(PAGINA_KEY);
+    if (idxPasta !== -1) {
+      const profundidade = diretorios.length - idxPasta;
+      return "../".repeat(profundidade) + nomeArquivo;
+    }
+    return "../" + nomeArquivo;
+  }
+
+  function resolverCaminhoPaginaPortal(url) {
+    const raw = String(url || "").trim();
+    if (!raw || raw === "#") return "";
+    if (/^(\.\.\/|\.\/|\/)/.test(raw)) return raw;
+    const arquivo = obterNomeArquivoRota(raw, "");
+    if (!arquivo) return "";
+    if (arquivo === "index.html" || arquivo === "login.html") {
+      return resolverCaminhoRelativoParaRaiz(arquivo);
+    }
+    if (arquivo === `${PAGINA_KEY}.html`) {
+      return `${PAGINA_KEY}.html`;
+    }
+    const mapaPastas = {
+      "home.html": "../home/home.html",
+      "dashboard.html": "../dashboard/dashboard.html",
+      "planilha.html": "../planilha/planilha.html",
+      "supervisao.html": "../supervisao/supervisao.html",
+      "supervisor.html": "../supervisor/supervisor.html",
+      "gerencia.html": "../gerencia/gerencia.html",
+      "organograma.html": "../organograma/organograma.html"
+    };
+    return mapaPastas[arquivo] || arquivo;
+  }
+
+  function voltarParaIndexSemLoop() {
+    if (saindoParaIndex) return;
+    saindoParaIndex = true;
+
+    if (timerCarrossel) {
+      clearInterval(timerCarrossel);
+      timerCarrossel = null;
+    }
+
+    try {
+      sessionStorage.removeItem("ellca_auth");
+      sessionStorage.removeItem("ellca_user_name");
+      sessionStorage.removeItem("ellca_user_setores");
+      sessionStorage.removeItem("ellca_navbar_permitido");
+      sessionStorage.removeItem("ellca_cards_permitidos");
+      sessionStorage.removeItem("ellca_tab_history");
+      localStorage.removeItem("ellca_user_name");
+    } catch {}
+
+    window.location.replace(resolverCaminhoRelativoParaRaiz("index.html"));
+  }
+
+  // ------------------------------------------------------------------------
+  // 3. MAPA DE ÍCONES SVG NATIVOS
+  // ------------------------------------------------------------------------
+  const SVG_MAP = {
+    info: '<svg class="ico-svg" viewBox="0 0 24 24"><circle class="ico-fill-soft" cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="9.5"/><path d="M12 16.2v-4.6"/><circle cx="12" cy="8.2" r="1.15" fill="currentColor" stroke="none"/></svg>',
+
+    star: '<svg class="ico-svg" viewBox="0 0 24 24"><polygon points="12 2.4 15.05 8.58 21.85 9.56 16.92 14.36 18.08 21.14 12 17.94 5.92 21.14 7.08 14.36 2.15 9.56 8.95 8.58 12 2.4"/></svg>',
+
+    starFilled: '<svg class="ico-svg" viewBox="0 0 24 24"><polygon class="ico-fill-med" points="12 2.4 15.05 8.58 21.85 9.56 16.92 14.36 18.08 21.14 12 17.94 5.92 21.14 7.08 14.36 2.15 9.56 8.95 8.58 12 2.4"/><polygon points="12 2.4 15.05 8.58 21.85 9.56 16.92 14.36 18.08 21.14 12 17.94 5.92 21.14 7.08 14.36 2.15 9.56 8.95 8.58 12 2.4"/></svg>',
+
+    pin: '<svg class="ico-svg" viewBox="0 0 24 24"><path class="ico-fill-soft" d="M20.5 10c0 6.8-8.5 12.2-8.5 12.2S3.5 16.8 3.5 10a8.5 8.5 0 0 1 17 0z"/><path d="M20.5 10c0 6.8-8.5 12.2-8.5 12.2S3.5 16.8 3.5 10a8.5 8.5 0 0 1 17 0z"/><circle cx="12" cy="10" r="2.8"/></svg>',
+
+    sun: '<svg class="ico-svg" viewBox="0 0 24 24"><circle class="ico-fill-med" cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="4.6"/><path d="M12 2v2.2M12 19.8V22M4.93 4.93l1.55 1.55M17.52 17.52l1.55 1.55M2 12h2.2M19.8 12H22M4.93 19.07l1.55-1.55M17.52 6.48l1.55-1.55"/></svg>',
+
+    moon: '<svg class="ico-svg" viewBox="0 0 24 24"><path class="ico-fill-soft" d="M20.5 13.2A8.8 8.8 0 1 1 10.8 3.5a7 7 0 0 0 9.7 9.7z"/><path d="M20.5 13.2A8.8 8.8 0 1 1 10.8 3.5a7 7 0 0 0 9.7 9.7z"/></svg>',
+
+    cloudSun: '<svg class="ico-svg" viewBox="0 0 24 24"><circle class="ico-fill-med" cx="15.2" cy="8.2" r="3.4"/><path d="M12 2.2v1.8M20.2 8.2H22M18.6 3.6l-1.2 1.2"/><path class="ico-fill-soft" d="M14.5 19.5H7.2a4.8 4.8 0 1 1 4.7-5.8h1.1a3.25 3.25 0 0 1 1.5 5.8z"/><path d="M15.8 11.8a3.8 3.8 0 0 0-5.4-3.2"/><path d="M14.5 19.5H7.2a4.8 4.8 0 1 1 4.7-5.8h1.1a3.25 3.25 0 0 1 1.5 5.8z"/></svg>',
+
+    cloud: '<svg class="ico-svg" viewBox="0 0 24 24"><path class="ico-fill-soft" d="M17.5 19H9a6.8 6.8 0 1 1 6.5-8.8h2a4.4 4.4 0 1 1 0 8.8Z"/><path d="M17.5 19H9a6.8 6.8 0 1 1 6.5-8.8h2a4.4 4.4 0 1 1 0 8.8Z"/></svg>',
+
+    rain: '<svg class="ico-svg" viewBox="0 0 24 24"><path class="ico-fill-soft" d="M4.5 14.2A6.6 6.6 0 1 1 15.4 8h1.9a4.2 4.2 0 0 1 2.2 7.8"/><path d="M4.5 14.2A6.6 6.6 0 1 1 15.4 8h1.9a4.2 4.2 0 0 1 2.2 7.8"/><path d="M8.2 15.5v4.5M12 16.5v5M15.8 15.5v4.5"/></svg>',
+
+    bolt: '<svg class="ico-svg" viewBox="0 0 24 24"><polygon class="ico-fill-med" points="13 2.2 3.5 13.8 11.8 13.8 11 21.8 20.5 10.2 12.2 10.2 13 2.2"/><polygon points="13 2.2 3.5 13.8 11.8 13.8 11 21.8 20.5 10.2 12.2 10.2 13 2.2"/></svg>',
+
+    checkCircle: '<svg class="ico-svg" viewBox="0 0 24 24"><circle class="ico-fill-soft" cx="12" cy="12" r="9.5"/><path d="M21.5 11.2V12a9.5 9.5 0 1 1-5.6-8.7"/><polyline points="21.5 4.5 12 14 9 11"/></svg>',
+
+    check: '<svg class="ico-svg" viewBox="0 0 24 24"><polyline points="20.2 6.5 9.6 17.2 4.2 11.8"/></svg>',
+
+    rocket: '<svg class="ico-svg" viewBox="0 0 24 24"><path class="ico-fill-soft" d="m12 15-3-3a21 21 0 0 1 2-3.8A12.5 12.5 0 0 1 21.5 2.5c0 2.6-.75 7.2-5.7 10.5a21 21 0 0 1-3.8 2z"/><path d="M4.8 16.2c-1.4 1.2-1.8 4.6-1.8 4.6s3.4-.4 4.6-1.8c.65-.8.65-2-.08-2.72a2.05 2.05 0 0 0-2.72-.08z"/><path d="m12 15-3-3a21 21 0 0 1 2-3.8A12.5 12.5 0 0 1 21.5 2.5c0 2.6-.75 7.2-5.7 10.5a21 21 0 0 1-3.8 2z"/><circle cx="15.8" cy="8.2" r="1.4"/><path d="M9 12H4.5s.5-2.8 1.9-3.8c1.5-1 4.6 0 4.6 0"/><path d="M12 15v4.5s2.8-.5 3.8-1.9c1-1.5 0-4.6 0-4.6"/></svg>',
+
+    arrowLeft: '<svg class="ico-svg" viewBox="0 0 24 24"><line x1="19.5" y1="12" x2="4.8" y2="12"/><polyline points="11.5 18.8 4.8 12 11.5 5.2"/></svg>',
+
+    layers: '<svg class="ico-svg" viewBox="0 0 24 24"><polygon class="ico-fill-med" points="12 2.5 2.5 7.5 12 12.5 21.5 7.5 12 2.5"/><polygon points="12 2.5 2.5 7.5 12 12.5 21.5 7.5 12 2.5"/><polyline points="2.5 16.8 12 21.5 21.5 16.8"/><polyline points="2.5 12.2 12 17 21.5 12.2"/></svg>',
+
+    pie: '<svg class="ico-svg" viewBox="0 0 24 24"><path class="ico-fill-soft" d="M21 15.8A9.5 9.5 0 1 1 8.2 3"/><path class="ico-fill-med" d="M21.5 12A9.5 9.5 0 0 0 12 2.5V12z"/><path d="M21 15.8A9.5 9.5 0 1 1 8.2 3"/><path d="M21.5 12A9.5 9.5 0 0 0 12 2.5V12z"/></svg>',
+
+    chart: '<svg class="ico-svg" viewBox="0 0 24 24"><rect class="ico-fill-soft" x="4.5" y="13.5" width="3" height="6.5" rx="0.8"/><rect class="ico-fill-med" x="10.5" y="4.5" width="3" height="15.5" rx="0.8"/><rect class="ico-fill-soft" x="16.5" y="10" width="3" height="10" rx="0.8"/><path d="M3 20h18"/><rect x="4.5" y="13.5" width="3" height="6.5" rx="0.8"/><rect x="10.5" y="4.5" width="3" height="15.5" rx="0.8"/><rect x="16.5" y="10" width="3" height="10" rx="0.8"/></svg>',
+
+    trendUp: '<svg class="ico-svg" viewBox="0 0 24 24"><polyline points="21.5 7 13.5 15 8.5 10 2.5 16"/><polyline points="15.5 7 21.5 7 21.5 13"/></svg>',
+
+    calendar: '<svg class="ico-svg" viewBox="0 0 24 24"><rect class="ico-fill-soft" x="3.2" y="4.2" width="17.6" height="16.8" rx="2.4"/><path class="ico-fill-med" d="M3.2 6.6A2.4 2.4 0 0 1 5.6 4.2h12.8a2.4 2.4 0 0 1 2.4 2.4V10H3.2z"/><rect x="3.2" y="4.2" width="17.6" height="16.8" rx="2.4"/><line x1="16" y1="2.2" x2="16" y2="6.2"/><line x1="8" y1="2.2" x2="8" y2="6.2"/><line x1="3.2" y1="10" x2="20.8" y2="10"/></svg>',
+
+    database: '<svg class="ico-svg" viewBox="0 0 24 24"><path class="ico-fill-soft" d="M3.5 5.2v13.6c0 1.65 3.8 3 8.5 3s8.5-1.35 8.5-3V5.2"/><ellipse class="ico-fill-med" cx="12" cy="5.2" rx="8.5" ry="3"/><ellipse cx="12" cy="5.2" rx="8.5" ry="3"/><path d="M20.5 12c0 1.65-3.8 3-8.5 3s-8.5-1.35-8.5-3"/><path d="M3.5 5.2v13.6c0 1.65 3.8 3 8.5 3s8.5-1.35 8.5-3V5.2"/></svg>',
+
+    sheet: '<svg class="ico-svg" viewBox="0 0 24 24"><path class="ico-fill-soft" d="M14.2 2.5H6.2a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11.6a2 2 0 0 0 2-2V8z"/><path class="ico-fill-med" d="M14.2 2.5V8h5.6z"/><path d="M14.2 2.5H6.2a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11.6a2 2 0 0 0 2-2V8z"/><polyline points="14.2 2.5 14.2 8 19.8 8"/><line x1="8" y1="12.5" x2="16" y2="12.5"/><line x1="8" y1="16.5" x2="16" y2="16.5"/><line x1="12" y1="12.5" x2="12" y2="18.5"/></svg>',
+
+    crown: '<svg class="ico-svg" viewBox="0 0 24 24"><path class="ico-fill-med" d="m2.5 4.8 2.8 11.4h13.4l2.8-11.4-5.7 6.5L12 4.8l-3.8 6.5-5.7-6.5z"/><path d="m2.5 4.8 2.8 11.4h13.4l2.8-11.4-5.7 6.5L12 4.8l-3.8 6.5-5.7-6.5z"/><line x1="5" y1="19.8" x2="19" y2="19.8"/></svg>',
+
+    shield: '<svg class="ico-svg" viewBox="0 0 24 24"><path class="ico-fill-soft" d="M12 21.8s7.8-3.9 7.8-9.8V5.2L12 2.4 4.2 5.2V12c0 5.9 7.8 9.8 7.8 9.8z"/><path d="M12 21.8s7.8-3.9 7.8-9.8V5.2L12 2.4 4.2 5.2V12c0 5.9 7.8 9.8 7.8 9.8z"/></svg>',
+
+    shieldUser: '<svg class="ico-svg" viewBox="0 0 24 24"><path class="ico-fill-soft" d="M12 21.8s7.8-3.9 7.8-9.8V5.2L12 2.4 4.2 5.2V12c0 5.9 7.8 9.8 7.8 9.8z"/><path d="M12 21.8s7.8-3.9 7.8-9.8V5.2L12 2.4 4.2 5.2V12c0 5.9 7.8 9.8 7.8 9.8z"/><polyline points="9 12.2 11.1 14.3 15.2 10.1"/></svg>',
+
+    users: '<svg class="ico-svg" viewBox="0 0 24 24"><circle class="ico-fill-med" cx="9.2" cy="7.5" r="3.6"/><path class="ico-fill-soft" d="M16.5 20.5v-1.8a3.8 3.8 0 0 0-3.8-3.8H5.8A3.8 3.8 0 0 0 2 18.7v1.8"/><path d="M16.5 20.5v-1.8a3.8 3.8 0 0 0-3.8-3.8H5.8A3.8 3.8 0 0 0 2 18.7v1.8"/><circle cx="9.2" cy="7.5" r="3.6"/><path d="M22 20.5v-1.8a3.6 3.6 0 0 0-2.7-3.5"/><path d="M15.8 3.9a3.6 3.6 0 0 1 0 7.2"/></svg>',
+
+    userCheck: '<svg class="ico-svg" viewBox="0 0 24 24"><circle class="ico-fill-med" cx="8.8" cy="7.5" r="3.6"/><path class="ico-fill-soft" d="M15.5 20.5v-1.8a3.8 3.8 0 0 0-3.8-3.8H5.8A3.8 3.8 0 0 0 2 18.7v1.8"/><path d="M15.5 20.5v-1.8a3.8 3.8 0 0 0-3.8-3.8H5.8A3.8 3.8 0 0 0 2 18.7v1.8"/><circle cx="8.8" cy="7.5" r="3.6"/><polyline points="17 11.2 19.2 13.4 22.8 9.4"/></svg>',
+
+    idBadge: '<svg class="ico-svg" viewBox="0 0 24 24"><rect class="ico-fill-soft" x="4.2" y="2.4" width="15.6" height="19.2" rx="2.2"/><rect x="4.2" y="2.4" width="15.6" height="19.2" rx="2.2"/><circle class="ico-fill-med" cx="12" cy="9.2" r="2.4"/><circle cx="12" cy="9.2" r="2.4"/><path d="M8 16.5c0-1.8 1.8-3 4-3s4 1.2 4 3"/></svg>',
+
+    clipboardCheck: '<svg class="ico-svg" viewBox="0 0 24 24"><rect class="ico-fill-soft" x="4.2" y="4.2" width="15.6" height="17.4" rx="2.2"/><path d="M16 4.2h1.8a2 2 0 0 1 2 2v13.6a2 2 0 0 1-2 2H6.2a2 2 0 0 1-2-2V6.2a2 2 0 0 1 2-2H8"/><rect class="ico-fill-med" x="8" y="2.2" width="8" height="4" rx="1.1"/><rect x="8" y="2.2" width="8" height="4" rx="1.1"/><polyline points="9 14 11.2 16.2 15.2 12"/></svg>',
+
+    home: '<svg class="ico-svg" viewBox="0 0 24 24"><path class="ico-fill-soft" d="m3 9.5 9-7 9 7V20a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m3 9.5 9-7 9 7V20a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9.2 22 9.2 12.5 14.8 12.5 14.8 22"/></svg>',
+
+    sitemap: '<svg class="ico-svg" viewBox="0 0 24 24"><rect class="ico-fill-med" x="9" y="2.4" width="6" height="4.8" rx="1.2"/><rect class="ico-fill-soft" x="2.4" y="16.8" width="6" height="4.8" rx="1.2"/><rect class="ico-fill-soft" x="15.6" y="16.8" width="6" height="4.8" rx="1.2"/><rect x="9" y="2.4" width="6" height="4.8" rx="1.2"/><rect x="2.4" y="16.8" width="6" height="4.8" rx="1.2"/><rect x="15.6" y="16.8" width="6" height="4.8" rx="1.2"/><path d="M12 7.2v4.8M5.4 16.8V12h13.2v4.8"/></svg>',
+
+    sliders: '<svg class="ico-svg" viewBox="0 0 24 24"><line x1="4.5" y1="21" x2="4.5" y2="14"/><line x1="4.5" y1="10" x2="4.5" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="19.5" y1="21" x2="19.5" y2="16"/><line x1="19.5" y1="12" x2="19.5" y2="3"/><circle class="ico-fill-med" cx="4.5" cy="12" r="2.2"/><circle cx="4.5" cy="12" r="2.2"/><circle class="ico-fill-med" cx="12" cy="10" r="2.2"/><circle cx="12" cy="10" r="2.2"/><circle class="ico-fill-med" cx="19.5" cy="14" r="2.2"/><circle cx="19.5" cy="14" r="2.2"/></svg>',
+
+    cube: '<svg class="ico-svg" viewBox="0 0 24 24"><polygon class="ico-fill-med" points="12 2.5 20.5 7.4 12 12.2 3.5 7.4 12 2.5"/><path class="ico-fill-soft" d="M3.5 7.4 12 12.2v9.4l-8.5-4.9z"/><path d="M20.8 16V8a2 2 0 0 0-1-1.73l-6.8-3.9a2 2 0 0 0-2 0l-6.8 3.9A2 2 0 0 0 3.2 8v8a2 2 0 0 0 1 1.73l6.8 3.9a2 2 0 0 0 2 0l6.8-3.9a2 2 0 0 0 1-1.73z"/><polyline points="3.5 7.1 12 12 20.5 7.1"/><line x1="12" y1="21.8" x2="12" y2="12"/></svg>',
+
+    grid: '<svg class="ico-svg" viewBox="0 0 24 24"><rect class="ico-fill-soft" x="3.2" y="3.2" width="7" height="7" rx="1.4"/><rect class="ico-fill-med" x="13.8" y="3.2" width="7" height="7" rx="1.4"/><rect class="ico-fill-soft" x="13.8" y="13.8" width="7" height="7" rx="1.4"/><rect class="ico-fill-med" x="3.2" y="13.8" width="7" height="7" rx="1.4"/><rect x="3.2" y="3.2" width="7" height="7" rx="1.4"/><rect x="13.8" y="3.2" width="7" height="7" rx="1.4"/><rect x="13.8" y="13.8" width="7" height="7" rx="1.4"/><rect x="3.2" y="13.8" width="7" height="7" rx="1.4"/></svg>',
+
+    pause: '<svg class="ico-svg" viewBox="0 0 24 24"><rect class="ico-fill-med" x="5.8" y="4" width="4.4" height="16" rx="1.2"/><rect class="ico-fill-med" x="13.8" y="4" width="4.4" height="16" rx="1.2"/><rect x="5.8" y="4" width="4.4" height="16" rx="1.2"/><rect x="13.8" y="4" width="4.4" height="16" rx="1.2"/></svg>',
+
+    play: '<svg class="ico-svg" viewBox="0 0 24 24"><polygon class="ico-fill-med" points="6 3.6 19.8 12 6 20.4 6 3.6"/><polygon points="6 3.6 19.8 12 6 20.4 6 3.6"/></svg>',
+
+    eyeOff: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M17.9 17.9A10 10 0 0 1 12 20c-6.8 0-10.5-8-10.5-8a18 18 0 0 1 4.9-5.8M9.9 4.3A9 9 0 0 1 12 4c6.8 0 10.5 8 10.5 8a18 18 0 0 1-2.1 3.1m-6.6-1a3 3 0 1 1-4.2-4.2"/><line x1="2.5" y1="2.5" x2="21.5" y2="21.5"/></svg>',
+
+    menu: '<svg class="ico-svg" viewBox="0 0 24 24"><line x1="3.5" y1="6.5" x2="20.5" y2="6.5"/><line x1="3.5" y1="12" x2="20.5" y2="12"/><line x1="3.5" y1="17.5" x2="20.5" y2="17.5"/></svg>',
+
+    search: '<svg class="ico-svg search-ico" viewBox="0 0 24 24"><circle class="ico-fill-soft" cx="11" cy="11" r="7.5"/><circle cx="11" cy="11" r="7.5"/><line x1="20.8" y1="20.8" x2="16.4" y2="16.4"/></svg>',
+
+    chevronLeft: '<svg class="ico-svg" viewBox="0 0 24 24"><polyline points="14.8 18.2 8.8 12 14.8 5.8"/></svg>',
+
+    chevronRight: '<svg class="ico-svg" viewBox="0 0 24 24"><polyline points="9.2 18.2 15.2 12 9.2 5.8"/></svg>',
+
+    keyboard: '<svg class="ico-svg" viewBox="0 0 24 24"><rect class="ico-fill-soft" x="2.2" y="4.5" width="19.6" height="15" rx="2.4"/><rect x="2.2" y="4.5" width="19.6" height="15" rx="2.4"/><path d="M6.2 8.5h.01M10 8.5h.01M14 8.5h.01M17.8 8.5h.01M7.5 12h.01M11.2 12h.01M15 12h.01M18.2 12h.01M7.5 15.8h9"/></svg>',
+
+    close: '<svg class="ico-svg" viewBox="0 0 24 24"><line x1="17.5" y1="6.5" x2="6.5" y2="17.5"/><line x1="6.5" y1="6.5" x2="17.5" y2="17.5"/></svg>',
+
+    headset: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M3.2 17.5v-5.5a8.8 8.8 0 0 1 17.6 0v5.5"/><rect class="ico-fill-med" x="17.2" y="13.5" width="3.6" height="6.8" rx="1.5"/><rect class="ico-fill-med" x="3.2" y="13.5" width="3.6" height="6.8" rx="1.5"/><rect x="17.2" y="13.5" width="3.6" height="6.8" rx="1.5"/><rect x="3.2" y="13.5" width="3.6" height="6.8" rx="1.5"/></svg>',
+
+    logout: '<svg class="ico-svg" viewBox="0 0 24 24"><path class="ico-fill-soft" d="M9.5 21H5.2a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4.3"/><path d="M9.5 21H5.2a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4.3"/><polyline points="16.2 16.8 21 12 16.2 7.2"/><line x1="21" y1="12" x2="9.5" y2="12"/></svg>'
+  };
+
+  // ------------------------------------------------------------------------
+  // 4. ÍCONES DO SITE (LUCIDE CDN) COM FALLBACK AUTOMÁTICO
+  // ------------------------------------------------------------------------
+  const SITE_ICON_CDN = "https://unpkg.com/lucide-static@0.469.0/icons/";
+  const LUCIDE_NAME_MAP = {
+    info: "info", star: "star", starFilled: "star", pin: "map-pin",
+    sun: "sun", moon: "moon", cloudSun: "cloud-sun", cloud: "cloud",
+    rain: "cloud-rain", bolt: "zap", checkCircle: "circle-check", check: "check",
+    rocket: "rocket", arrowLeft: "arrow-left", layers: "layers",
+    pie: "chart-pie", chart: "bar-chart-3", trendUp: "trending-up", calendar: "calendar",
+    database: "database", sheet: "file-spreadsheet", crown: "crown", shield: "shield",
+    shieldUser: "shield-check", users: "users", userCheck: "user-check", idBadge: "contact",
+    clipboardCheck: "clipboard-check", home: "home", sitemap: "network",
+    sliders: "sliders-horizontal", cube: "box", grid: "layout-grid",
+    pause: "pause", play: "play", eyeOff: "eye-off", menu: "menu",
+    search: "search", chevronLeft: "chevron-left", chevronRight: "chevron-right",
+    keyboard: "keyboard", close: "x", headset: "headphones", logout: "log-out"
+  };
+
+  function svg(name) {
+    if (modoIconeAtivo === "site" && siteCdnDisponivel === true && cacheIconesSite[name]) {
+      return cacheIconesSite[name];
+    }
+    return SVG_MAP[name] || SVG_MAP.info;
+  }
+
+  function normalizarSvgExterno(rawSvg, name) {
+    if (!rawSvg || !rawSvg.includes("<svg")) return null;
+    const extraClass = name === "search" ? "ico-svg search-ico" : "ico-svg";
+    const filledStyle = name === "starFilled" ? ' style="fill:currentColor;"' : "";
+    const innerMatch = rawSvg.match(/<svg[^>]*>([\s\S]*?)<\/svg>/i);
+    if (!innerMatch) return null;
+    return `<svg class="${extraClass}"${filledStyle} viewBox="0 0 24 24">${innerMatch[1]}</svg>`;
+  }
+
+  async function tentarAtivarIconesDoSite() {
+    if (saindoParaIndex) return;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 6000);
+    try {
+      const probeResp = await fetch(`${SITE_ICON_CDN}${LUCIDE_NAME_MAP.layers}.svg`, {
+        signal: controller.signal,
+        cache: "force-cache"
+      });
+      if (!probeResp.ok) throw new Error("HTTP " + probeResp.status);
+      const parsedProbe = normalizarSvgExterno(await probeResp.text(), "layers");
+      if (!parsedProbe) throw new Error("SVG inválido");
+
+      cacheIconesSite["layers"] = parsedProbe;
+      const entries = Object.entries(LUCIDE_NAME_MAP).filter(([k]) => k !== "layers");
+      await Promise.allSettled(
+        entries.map(async ([key, slug]) => {
+          const r = await fetch(`${SITE_ICON_CDN}${slug}.svg`, {
+            signal: controller.signal,
+            cache: "force-cache"
+          });
+          if (!r.ok) return;
+          const clean = normalizarSvgExterno(await r.text(), key);
+          if (clean) cacheIconesSite[key] = clean;
+        })
+      );
+
+      clearTimeout(timer);
+      if (saindoParaIndex) return;
+      siteCdnDisponivel = true;
+      modoIconeAtivo = "site";
+      reaplicarTodosOsIcones();
+      renderizarCards(true);
+    } catch {
+      clearTimeout(timer);
+      siteCdnDisponivel = false;
+      modoIconeAtivo = "nativo";
+    }
+  }
+
+  function formatarKpiHtml(mod, qual) {
+    if (qual === "kpi1") {
+      return `<span class="kpi-success">${svg("trendUp")} Ativo</span>`;
+    }
+    const labelClassificacao = mod.classificacao || mod.categoria || CFG_PAGINA.badge;
+    return `<span>${svg(mod.icone)} ${escaparHtml(labelClassificacao)}</span>`;
+  }
+
+  // ------------------------------------------------------------------------
+  // 5. IDENTIFICAÇÃO DO USUÁRIO E CONTADORES AUTOMÁTICOS
+  // ------------------------------------------------------------------------
+  function capitalizarPrimeira(texto) {
+    const limpo = String(texto || "").trim();
+    if (!limpo) return "";
+    return limpo.charAt(0).toUpperCase() + limpo.slice(1).toLowerCase();
+  }
+
+  function formatarNomeSobrenome(nomeCompleto) {
+    const partes = String(nomeCompleto || "Rodrigo Lopes").trim().split(/\s+/).filter(Boolean);
+    if (partes.length === 0) return "Rodrigo Lopes";
+    if (partes.length === 1) return capitalizarPrimeira(partes[0]);
+    return `${capitalizarPrimeira(partes[0])} ${capitalizarPrimeira(partes[partes.length - 1])}`;
+  }
+
+  function obterIniciais(nome) {
+    const partes = String(nome || "RL").trim().split(/\s+/).filter(Boolean);
+    if (partes.length === 0) return "RL";
+    if (partes.length === 1) return partes[0].slice(0, 2).toUpperCase();
+    return (partes[0][0] + partes[partes.length - 1][0]).toUpperCase();
+  }
+
+  let usuarioAtual = "Rodrigo Lopes";
+  try {
+    usuarioAtual = sessionStorage.getItem("ellca_user_name") || localStorage.getItem("ellca_user_name") || "Rodrigo Lopes";
+  } catch {}
+  const nomeExibicao = formatarNomeSobrenome(usuarioAtual);
+
+  const cardsWrapper = byId("cardsWrapper");
+  const paginationDots = byId("paginationDots");
+  const detailsBackdrop = byId("detailsBackdrop");
+  const detailsDrawer = byId("detailsDrawer");
+
+  function sincronizarContadoresTotais() {
+    setText("catTodosCount", TOTAL_CARDS_PAGINA);
+    const totalEl = byId("heroTotalModulos");
+    if (totalEl) {
+      totalEl.textContent = `${TOTAL_CARDS_PAGINA} ${TOTAL_CARDS_PAGINA === 1 ? "Card" : "Cards"}`;
+    }
+  }
+
+  sincronizarContadoresTotais();
+  setText("footerUserName", usuarioAtual);
+  setText("userAvatarInitials", obterIniciais(usuarioAtual));
+  const avatarEl = byId("userAvatarInitials");
+  if (avatarEl) avatarEl.title = usuarioAtual;
+
+  const btnFooterSupport = byId("btnFooterSupport");
+  if (btnFooterSupport) {
+    btnFooterSupport.addEventListener("click", async () => {
+      const emailSuporte = "Rodrigo.lopes@ellca2.com.br";
+      let copiado = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(emailSuporte);
+          copiado = true;
+        }
+      } catch {}
+
+      if (copiado) {
+        const spanLabel = btnFooterSupport.querySelector("[data-support-label]");
+        const textoOriginal = spanLabel ? spanLabel.textContent : "";
+        if (spanLabel) spanLabel.textContent = `Copiado: ${emailSuporte}`;
+        setTimeout(() => {
+          if (spanLabel && textoOriginal) spanLabel.textContent = textoOriginal;
+        }, 2600);
+      } else {
+        alert(`E-mail de suporte: ${emailSuporte}`);
+      }
+    });
+  }
+
+  // ------------------------------------------------------------------------
+  // 6. CONTROLE DO MENU SUSPENSO MOBILE
+  // ------------------------------------------------------------------------
+  const btnToggleMobileDropdown = byId("btnToggleMobileDropdown");
+  const mobileDropdownPanel = byId("mobileDropdownPanel");
+  const mobileDropdownBackdrop = byId("mobileDropdownBackdrop");
+
+  function alternarMenuSuspensoMobile(forcarEstado = null) {
+    if (!mobileDropdownPanel || !btnToggleMobileDropdown) return;
+    const abrir = forcarEstado !== null
+      ? forcarEstado
+      : !mobileDropdownPanel.classList.contains("open");
+
+    mobileDropdownPanel.classList.toggle("open", abrir);
+    if (mobileDropdownBackdrop) mobileDropdownBackdrop.classList.toggle("open", abrir);
+    btnToggleMobileDropdown.classList.toggle("open", abrir);
+    btnToggleMobileDropdown.setAttribute("aria-expanded", String(abrir));
+    mobileDropdownPanel.setAttribute("aria-hidden", String(!abrir));
+    setHtml("iconMobileMenuBtn", svg(abrir ? "close" : "menu"));
+  }
+
+  if (btnToggleMobileDropdown) {
+    btnToggleMobileDropdown.addEventListener("click", () => alternarMenuSuspensoMobile());
+  }
+  if (mobileDropdownBackdrop) {
+    mobileDropdownBackdrop.addEventListener("click", () => alternarMenuSuspensoMobile(false));
+  }
+
+  // ------------------------------------------------------------------------
+  // 7. HISTÓRICO DE NAVEGAÇÃO ENTRE ABAS, BOTÃO VOLTAR E BOTÃO SAIR
+  // ------------------------------------------------------------------------
+  const btnVoltarPortal = byId("btnVoltarHome");
+  const btnVoltarMobile = byId("btnVoltarMobile");
+
+  function obterAbaAtual() {
+    return obterNomeArquivoRota(window.location.pathname || "", `${PAGINA_KEY}.html`);
+  }
+
+  function sincronizarHistoricoAbas() {
+    try {
+      const salvo = JSON.parse(sessionStorage.getItem("ellca_tab_history") || "null");
+      if (Array.isArray(salvo) && salvo.length > 0) {
+        const historicoLimpo = salvo
+          .map(item => obterNomeArquivoRota(item, ""))
+          .filter(Boolean);
+        if (historicoLimpo.length > 0) {
+          pilhaHistoricoAbas.splice(0, pilhaHistoricoAbas.length, ...historicoLimpo);
+        }
+      }
+    } catch {}
+    const atual = obterAbaAtual();
+    if (pilhaHistoricoAbas[pilhaHistoricoAbas.length - 1] !== atual) {
+      pilhaHistoricoAbas.push(atual);
+    }
+    try { sessionStorage.setItem("ellca_tab_history", JSON.stringify(pilhaHistoricoAbas)); } catch {}
+  }
+
+  function registrarVisitaAba(destinoHref) {
+    if (!destinoHref || destinoHref === "#" || destinoHref.startsWith("#") || destinoHref.startsWith("javascript:")) return;
+    const destino = obterNomeArquivoRota(destinoHref, "");
+    if (!destino) return;
+    const atual = obterAbaAtual();
+    if (pilhaHistoricoAbas[pilhaHistoricoAbas.length - 1] !== atual) pilhaHistoricoAbas.push(atual);
+    if (pilhaHistoricoAbas[pilhaHistoricoAbas.length - 1] !== destino) pilhaHistoricoAbas.push(destino);
+    try { sessionStorage.setItem("ellca_tab_history", JSON.stringify(pilhaHistoricoAbas)); } catch {}
+  }
+
+  function descobrirAbaAnterior() {
+    const atual = obterAbaAtual();
+    for (let i = pilhaHistoricoAbas.length - 1; i >= 0; i--) {
+      if (pilhaHistoricoAbas[i] && pilhaHistoricoAbas[i] !== atual) {
+        return obterNomeArquivoRota(pilhaHistoricoAbas[i], "home.html");
+      }
+    }
+    return "home.html";
+  }
+
+  function sincronizarLinkAtivoMenu() {
+    const path = (window.location.pathname || "").split("?")[0].split("#")[0];
+    let paginaAtual = path.split("/").filter(Boolean).pop() || PAGINA_KEY;
+    paginaAtual = paginaAtual.replace(/\.html$/i, "").toLowerCase();
+
+    document.querySelectorAll(".top-nav-link").forEach(link => {
+      const href = (link.getAttribute("href") || "").split("?")[0].split("#")[0];
+      const destino = (href.split("/").filter(Boolean).pop() || "").replace(/\.html$/i, "").toLowerCase();
+      const estaAtivo = destino === paginaAtual;
+
+      link.classList.toggle("active", estaAtivo);
+      if (estaAtivo) {
+        link.setAttribute("aria-current", "page");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  }
+
+  function atualizarVisualBotaoVoltar() {
+    const abaAnterior = descobrirAbaAnterior();
+    const labelAnterior = abaAnterior.replace(".html", "").toUpperCase();
+    [btnVoltarPortal, btnVoltarMobile].forEach(btn => {
+      if (!btn) return;
+      btn.dataset.prevTab = abaAnterior;
+      btn.title = `Voltar para a aba anterior (${labelAnterior})`;
+      btn.setAttribute("aria-label", `Voltar para a aba anterior (${labelAnterior})`);
+    });
+    sincronizarLinkAtivoMenu();
+  }
+
+  function executarVoltarAba() {
+    const atual = obterAbaAtual();
+    while (pilhaHistoricoAbas.length > 0 && pilhaHistoricoAbas[pilhaHistoricoAbas.length - 1] === atual) {
+      pilhaHistoricoAbas.pop();
+    }
+    const candidata = pilhaHistoricoAbas.pop() || (btnVoltarPortal && btnVoltarPortal.dataset.prevTab) || "home.html";
+    const abaAnterior = obterNomeArquivoRota(candidata, "home.html");
+    try { sessionStorage.setItem("ellca_tab_history", JSON.stringify(pilhaHistoricoAbas)); } catch {}
+    const destino = resolverCaminhoPaginaPortal(abaAnterior);
+    if (destino) {
+      window.location.href = destino;
+    }
+  }
+
+  sincronizarHistoricoAbas();
+  atualizarVisualBotaoVoltar();
+
+  document.querySelectorAll(".top-nav-link").forEach(link => {
+    link.addEventListener("click", (e) => {
+      const href = link.getAttribute("href") || "";
+      if (!href || href === "#" || href.startsWith("#") || href.startsWith("javascript:")) {
+        e.preventDefault();
+        alternarMenuSuspensoMobile(false);
+        return;
+      }
+      alternarMenuSuspensoMobile(false);
+      registrarVisitaAba(href);
+    });
+  });
+
+  if (btnVoltarPortal) btnVoltarPortal.addEventListener("click", executarVoltarAba);
+  if (btnVoltarMobile) btnVoltarMobile.addEventListener("click", executarVoltarAba);
+  const btnSairRodape = byId("btnSairRodape");
+  if (btnSairRodape) btnSairRodape.addEventListener("click", voltarParaIndexSemLoop);
+
+  // ------------------------------------------------------------------------
+  // 8. SAUDAÇÃO DINÂMICA, RELÓGIO E CLIMA LOCAL
+  // ------------------------------------------------------------------------
+  const estadoClima = { cidade: "Ananindeua - PA", temperatura: "--°C", icone: "cloudSun" };
+
+  function obterSaudacaoPorHorario(hora) {
+    if (hora >= 5 && hora < 12) return "Bom dia";
+    if (hora >= 12 && hora < 18) return "Boa tarde";
+    return "Boa noite";
+  }
+
+  function mapearIconeClima(weatherCode, isDay) {
+    if (weatherCode === 0) return isDay ? "sun" : "moon";
+    if ([1, 2, 3].includes(weatherCode)) return isDay ? "cloudSun" : "moon";
+    if ([51, 53, 55, 61, 63, 65, 80, 81, 82].includes(weatherCode)) return "rain";
+    if ([95, 96, 99].includes(weatherCode)) return "bolt";
+    return "cloud";
+  }
+
+  function renderizarSaudacaoEHorario() {
+    if (saindoParaIndex) return;
+    const now = new Date();
+    const h = now.getHours();
+    const hh = String(h).padStart(2, "0");
+    const mm = String(now.getMinutes()).padStart(2, "0");
+    const ss = String(now.getSeconds()).padStart(2, "0");
+    const saudacao = obterSaudacaoPorHorario(h);
+
+    setHtml("homeGreetingIconWrap", svg(estadoClima.icone));
+    setHtml("homeGreetingText", `
+      <span class="pill-item">Olá, ${escaparHtml(saudacao)}, ${escaparHtml(nomeExibicao)}</span>
+      <span class="pill-sep">•</span>
+      <span class="pill-item">${svg("pin")}${escaparHtml(estadoClima.cidade)}</span>
+      <span class="pill-sep">•</span>
+      <span class="pill-item pill-temp">${escaparHtml(estadoClima.temperatura)}</span>
+      <span class="pill-sep">•</span>
+      <span class="pill-item pill-clock">${hh}:${mm}:${ss}</span>
+    `);
+    setText("liveClockTxt", `Portal ativo · ${hh}:${mm}`);
+  }
+
+  function montarSlotIcone(containerId, iconName, extraClass = "") {
+    const el = byId(containerId);
+    if (!el) return;
+    el.innerHTML = `<span class="${extraClass}" data-icon-slot="${iconName}">${svg(iconName)}</span>`;
+  }
+
+  function reaplicarTodosOsIcones() {
+    try {
+      document.querySelectorAll("[data-svg]").forEach(el => {
+        const antiga = el.querySelector("svg.ico-svg");
+        if (antiga) antiga.remove();
+        el.insertAdjacentHTML("afterbegin", svg(el.getAttribute("data-svg")));
+      });
+
+      setHtml("btnVoltarHome", svg("arrowLeft"));
+      setHtml("btnVoltarMobile", svg("arrowLeft"));
+      setHtml("iconMobileMenuBtn", svg(mobileDropdownPanel && mobileDropdownPanel.classList.contains("open") ? "close" : "menu"));
+      setHtml("heroMainIconBox", svg("layers"));
+
+      const clockEl = byId("liveClockTxt");
+      const clockText = clockEl ? clockEl.textContent : "Portal ativo · --:--";
+      setHtml("liveBadgeEl", `${svg("checkCircle")}<span id="liveClockTxt">${escaparHtml(clockText)}</span>`);
+
+      setHtml("favStarIcon", svg("starFilled"));
+      setHtml("iconAutoPlayWrap", svg(autoPlayAtivo ? "pause" : "play"));
+      setHtml("iconAutoPlayWrapMob", svg(autoPlayAtivo ? "pause" : "play"));
+
+      const oculto = document.body.classList.contains("menu-hidden");
+      setHtml("iconToggleMenuWrap", svg(oculto ? "menu" : "eyeOff"));
+
+      montarSlotIcone("searchIconSlot", "search");
+      montarSlotIcone("kbdIconSlot", "keyboard");
+
+      setHtml("btnPrevCard", svg("chevronLeft"));
+      setHtml("btnNextCard", svg("chevronRight"));
+
+      const footerSysText = byId("footerSysText");
+      if (footerSysText) {
+        footerSysText.querySelectorAll("[data-footer-ico]").forEach(n => n.remove());
+        footerSysText.insertAdjacentHTML("afterbegin", `<span data-footer-ico="1" style="color:#64748b;">${svg("shield")}</span>`);
+      }
+
+      if (btnFooterSupport) {
+        btnFooterSupport.querySelectorAll("[data-footer-ico]").forEach(n => n.remove());
+        btnFooterSupport.insertAdjacentHTML("afterbegin", `<span data-footer-ico="1" style="color:#38bdf8;">${svg("headset")}</span>`);
+      }
+
+      const footerUserWrap = byId("footerUserWrap");
+      if (footerUserWrap) {
+        footerUserWrap.querySelectorAll("[data-footer-ico]").forEach(n => n.remove());
+        footerUserWrap.insertAdjacentHTML("afterbegin", `<span data-footer-ico="1" style="color:#34d399;">${svg("userCheck")}</span>`);
+      }
+
+      if (btnSairRodape) {
+        btnSairRodape.querySelectorAll("svg.ico-svg").forEach(n => n.remove());
+        btnSairRodape.insertAdjacentHTML("afterbegin", svg("logout"));
+      }
+
+      setHtml("btnFecharDrawer", svg("close"));
+      renderizarSaudacaoEHorario();
+    } catch (err) {
+      console.warn("Aviso ao aplicar ícones:", err);
+    }
+  }
+
+  async function buscarClimaELocalizacao(lat, lon, cidadePadrao = null) {
+    if (saindoParaIndex) return;
+    try {
+      const meteoResp = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code,is_day&timezone=auto`);
+      if (meteoResp.ok) {
+        const meteoData = await meteoResp.json();
+        if (meteoData.current) {
+          estadoClima.temperatura = `${Math.round(meteoData.current.temperature_2m)}°C`;
+          estadoClima.icone = mapearIconeClima(meteoData.current.weather_code, meteoData.current.is_day === 1);
+        }
+      }
+      if (!cidadePadrao) {
+        const geoResp = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=pt`);
+        if (geoResp.ok) {
+          const geoData = await geoResp.json();
+          const cidade = capitalizarPrimeira(geoData.city || geoData.locality || "Ananindeua");
+          const uf = (geoData.principalSubdivisionCode || "BR-PA").replace("BR-", "").toUpperCase();
+          estadoClima.cidade = `${cidade} - ${uf}`;
+        }
+      } else {
+        estadoClima.cidade = cidadePadrao;
+      }
+    } catch (err) {
+      console.warn("Falha ao buscar clima/localização:", err);
+    } finally {
+      renderizarSaudacaoEHorario();
+    }
+  }
+
+  function iniciarLocalizacaoClima() {
+    if (saindoParaIndex) return;
+    const defaultLat = -1.3656, defaultLon = -48.3722;
+    if ("geolocation" in navigator) {
+      navigator.geolocation.getCurrentPosition(
+        (pos) => buscarClimaELocalizacao(pos.coords.latitude, pos.coords.longitude),
+        () => buscarClimaELocalizacao(defaultLat, defaultLon, "Ananindeua - PA"),
+        { timeout: 6000, maximumAge: 600000 }
+      );
+    } else {
+      buscarClimaELocalizacao(defaultLat, defaultLon, "Ananindeua - PA");
+    }
+  }
+
+  // ------------------------------------------------------------------------
+  // 9. FAVORITOS, FILTROS, RITMO DE GIRO 360° E NAVEGAÇÃO DOS CARDS
+  // ------------------------------------------------------------------------
+  function navegarParaModulo(mod) {
+    if (!mod) return;
+    abrirDrawerDetalhes(mod.key);
+  }
+
+  const STORAGE_FAVS_KEY = `ellca_${PAGINA_KEY}_favs`;
+
+  function obterFavoritos() {
+    try {
+      const lista = JSON.parse(localStorage.getItem(STORAGE_FAVS_KEY) || "[]");
+      return Array.isArray(lista) ? lista : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function salvarFavoritos(lista) {
+    try {
+      localStorage.setItem(STORAGE_FAVS_KEY, JSON.stringify(lista));
+    } catch {}
+    setText("favCountTxt", lista.length);
+  }
+  setText("favCountTxt", obterFavoritos().length);
+
+  function obterItensFiltrados() {
+    const searchInput = byId("moduleSearch");
+    const termo = searchInput ? searchInput.value.trim().toLowerCase() : "";
+    const favs = obterFavoritos();
+    return MODULOS_ATUAIS
+      .map((mod, idx) => ({ ...mod, origIdx: idx }))
+      .filter(mod => {
+        const okCat = categoriaAtiva === "TODOS" || mod.categoria === categoriaAtiva;
+        const okFav = !somenteFavoritos || favs.includes(mod.key);
+        const okBusca = !termo || `${mod.titulo} ${mod.desc} ${mod.classificacao} ${mod.searchTags}`.toLowerCase().includes(termo);
+        return okCat && okFav && okBusca;
+      })
+      .sort((a, b) => {
+        const aFav = favs.includes(a.key) ? 0 : 1;
+        const bFav = favs.includes(b.key) ? 0 : 1;
+        return aFav !== bFav ? aFav - bFav : a.origIdx - b.origIdx;
+      });
+  }
+
+  function obterQtdVisivelCarrossel() {
+    if (window.innerWidth <= 640) return 1;
+    if (window.innerWidth <= 1180) return 2;
+    return 4;
+  }
+
+  function lerDuracaoVoltaCssSegundos() {
+    const fallback = 3.2;
+    try {
+      const raw = getComputedStyle(document.documentElement).getPropertyValue("--card-turn").trim();
+      if (!raw) return fallback;
+      if (raw.endsWith("ms")) {
+        const ms = parseFloat(raw);
+        return Number.isFinite(ms) && ms > 0 ? ms / 1000 : fallback;
+      }
+      const seg = parseFloat(raw);
+      return Number.isFinite(seg) && seg > 0 ? seg : fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  duracaoVoltaCacheSeg = lerDuracaoVoltaCssSegundos();
+
+  function obterDuracaoVoltaSegundos() {
+    return duracaoVoltaCacheSeg;
+  }
+
+  // ------------------------------------------------------------------------
+  // 10. RENDERIZAÇÃO DOS CARDS E INTERAÇÕES
+  // ------------------------------------------------------------------------
+  function criarHtmlCard(mod, favs, slotIdx = 0, slotClass = "", duracaoVoltaSeg = 3.2) {
+    const isFav = favs.includes(mod.key);
+    const relayDelay = `${(slotIdx * duracaoVoltaSeg).toFixed(2)}s`;
+
+    return `
+      <div class="card-3d-wrap ${escaparHtml(slotClass)}" data-slot-idx="${slotIdx}" data-mod-key="${escaparHtml(mod.key)}">
+        <div class="card-surface" style="--relay-delay: ${relayDelay};">
+          <div class="card-body">
+            <div class="card-img-banner" style="background-image: url('${escaparHtml(mod.imagem)}');">
+              <span class="card-badge-tag ${mod.badgeGold ? "gold" : ""}">
+                ${escaparHtml(mod.badge)} ${svg(mod.icone)}
+              </span>
+              <button type="button" class="btn-fav-card ${isFav ? "favorited" : ""}" data-fav-key="${escaparHtml(mod.key)}" title="Fixar nos favoritos" aria-label="Fixar nos favoritos">
+                ${isFav ? svg("starFilled") : svg("star")}
+              </button>
+            </div>
+
+            <div class="card-copy-block">
+              <h3 class="card-title-txt">${escaparHtml(mod.titulo)}</h3>
+              <p class="card-desc-txt">${escaparHtml(mod.desc)}</p>
+            </div>
+
+            <div class="kpi-pills-row">
+              <span class="kpi-pill-item">${formatarKpiHtml(mod, "kpi1")}</span>
+              <span class="kpi-pill-item">${formatarKpiHtml(mod, "kpi2")}</span>
+            </div>
+
+            <div class="card-actions-stack">
+              <div class="acessar-line">
+                <button type="button" class="btn-primary-card btn-abrir-mod" data-key="${escaparHtml(mod.key)}" title="Acessar item">
+                  ACESSAR ${svg("rocket")}
+                </button>
+                <button type="button" class="btn-info-aba btn-detalhes-mod" data-key="${escaparHtml(mod.key)}" title="Ver detalhes na barra lateral" aria-label="Ver detalhes na barra lateral">
+                  ${svg("info")}
+                </button>
+              </div>
+              <button type="button" class="btn-glass-card btn-detalhes-mod" data-key="${escaparHtml(mod.key)}">
+                DETALHES
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderizarCards(forcarRebuild = false) {
+    if (!cardsWrapper) return;
+    sincronizarContadoresTotais();
+
+    const itens = obterItensFiltrados();
+    const totalFiltrado = itens.length;
+    const duracaoVoltaSeg = obterDuracaoVoltaSegundos();
+
+    const qtdVisivel = Math.min(obterQtdVisivelCarrossel(), totalFiltrado);
+    const qtdCicloGlow = modoVisualizacao === "grade"
+      ? Math.max(1, totalFiltrado)
+      : (modoVisualizacao === "3d" ? Math.max(1, Math.min(totalFiltrado, 4)) : Math.max(1, qtdVisivel));
+
+    document.documentElement.style.setProperty("--card-count", qtdCicloGlow);
+    cardsWrapper.classList.toggle("grid-mode", modoVisualizacao === "grade");
+    cardsWrapper.classList.toggle("mode-3d", modoVisualizacao === "3d");
+
+    const mostraSetas = modoVisualizacao !== "grade" && (modoVisualizacao === "3d" ? totalFiltrado > 1 : totalFiltrado > qtdVisivel);
+    const navControls = byId("carouselNavControls");
+    if (navControls) navControls.style.display = mostraSetas ? "inline-flex" : "none";
+    if (paginationDots) paginationDots.style.display = mostraSetas ? "flex" : "none";
+
+    const nomeModo = modoVisualizacao === "3d" ? "CARROSSEL 3D" : (modoVisualizacao === "grade" ? "MODO GRADE" : "MODO CARROSSEL");
+    setHtml(
+      "carouselStatusLabel",
+      `${svg("layers")} EXIBINDO ${totalFiltrado} DE ${TOTAL_CARDS_PAGINA} CARDS · ${escaparHtml(PAGINA_KEY.toUpperCase())} · ${nomeModo}`
+    );
+
+    if (totalFiltrado === 0) {
+      assinaturaDomAtual = "vazio";
+      cardsWrapper.innerHTML = `
+        <div class="card-3d-wrap" style="grid-column: 1 / -1; position: relative; height: auto; max-height: none; max-width: 100%;">
+          <div class="card-surface">
+            <div class="card-body" style="text-align:center; padding:24px; min-height:160px;">
+              <strong style="color:#7dd3fc; font-size:15px;">Nenhum card encontrado para o filtro atual.</strong>
+              <span style="font-size:12px; color:#94a3b8; margin-top:4px;">Limpe a busca ou altere a categoria selecionada.</span>
+            </div>
+          </div>
+        </div>
+      `;
+      if (paginationDots) paginationDots.innerHTML = "";
+      return;
+    }
+
+    if (indiceCarrossel >= totalFiltrado) indiceCarrossel = 0;
+    const favs = obterFavoritos();
+
+    if (modoVisualizacao === "3d") {
+      const prevIdx = (indiceCarrossel - 1 + totalFiltrado) % totalFiltrado;
+      const nextIdx = (indiceCarrossel + 1) % totalFiltrado;
+      const novaAssinatura = `3d|${TOTAL_CARDS_PAGINA}|${modoIconeAtivo}|${duracaoVoltaSeg}|${itens.map(i => i.key).join(",")}|${favs.join(",")}`;
+
+      if (!forcarRebuild && assinaturaDomAtual === novaAssinatura) {
+        cardsWrapper.querySelectorAll(".card-3d-wrap[data-slot-idx]").forEach((wrap, idx) => {
+          wrap.classList.remove("slot-center", "slot-left", "slot-right", "slot-hidden");
+          let slotClass = "slot-hidden";
+          if (idx === indiceCarrossel) slotClass = "slot-center";
+          else if (totalFiltrado > 1 && idx === prevIdx) slotClass = "slot-left";
+          else if (totalFiltrado > 2 && idx === nextIdx) slotClass = "slot-right";
+          wrap.classList.add(slotClass);
+        });
+      } else {
+        assinaturaDomAtual = novaAssinatura;
+        cardsWrapper.innerHTML = itens.map((item, idx) => {
+          let slotClass = "slot-hidden";
+          if (idx === indiceCarrossel) slotClass = "slot-center";
+          else if (totalFiltrado > 1 && idx === prevIdx) slotClass = "slot-left";
+          else if (totalFiltrado > 2 && idx === nextIdx) slotClass = "slot-right";
+          return criarHtmlCard(item, favs, idx, slotClass, duracaoVoltaSeg);
+        }).join("");
+        vincularEventosCards();
+        aplicarTilt3D();
+      }
+    } else if (modoVisualizacao === "grade") {
+      const novaAssinatura = `grade|${TOTAL_CARDS_PAGINA}|${modoIconeAtivo}|${duracaoVoltaSeg}|${itens.map(i => i.key).join(",")}|${favs.join(",")}`;
+      if (forcarRebuild || assinaturaDomAtual !== novaAssinatura) {
+        assinaturaDomAtual = novaAssinatura;
+        cardsWrapper.innerHTML = itens.map((item, i) => criarHtmlCard(item, favs, i, "", duracaoVoltaSeg)).join("");
+        vincularEventosCards();
+        aplicarTilt3D();
+      }
+    } else {
+      const listaExibida = [];
+      for (let i = 0; i < qtdVisivel; i++) listaExibida.push(itens[(indiceCarrossel + i) % totalFiltrado]);
+      document.documentElement.style.setProperty("--card-count", Math.max(1, listaExibida.length));
+      const novaAssinatura = `carrossel|${TOTAL_CARDS_PAGINA}|${modoIconeAtivo}|${duracaoVoltaSeg}|${listaExibida.map(i => i.key).join(",")}|${favs.join(",")}`;
+      if (forcarRebuild || assinaturaDomAtual !== novaAssinatura) {
+        assinaturaDomAtual = novaAssinatura;
+        cardsWrapper.innerHTML = listaExibida.map((item, i) => criarHtmlCard(item, favs, i, "", duracaoVoltaSeg)).join("");
+        vincularEventosCards();
+        aplicarTilt3D();
+      }
+    }
+
+    if (mostraSetas && paginationDots) {
+      paginationDots.innerHTML = itens.map((_, idx) => `
+        <button type="button" class="p-dot ${idx === indiceCarrossel ? "active" : ""}" data-dot-idx="${idx}" aria-label="Slide ${idx + 1}"></button>
+      `).join("");
+
+      paginationDots.querySelectorAll(".p-dot").forEach(dot => {
+        dot.addEventListener("click", () => {
+          indiceCarrossel = Number(dot.getAttribute("data-dot-idx"));
+          renderizarCards(false);
+        });
+      });
+    }
+  }
+
+  function vincularEventosCards() {
+    if (!cardsWrapper) return;
+    cardsWrapper.querySelectorAll(".btn-abrir-mod").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const mod = MODULOS_ATUAIS.find(m => m.key === btn.getAttribute("data-key"));
+        navegarParaModulo(mod);
+      });
+    });
+
+    cardsWrapper.querySelectorAll(".btn-detalhes-mod").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        abrirDrawerDetalhes(btn.getAttribute("data-key"));
+      });
+    });
+
+    cardsWrapper.querySelectorAll(".btn-fav-card").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const key = btn.getAttribute("data-fav-key");
+        let favs = obterFavoritos();
+        if (favs.includes(key)) favs = favs.filter(x => x !== key);
+        else favs.unshift(key);
+        salvarFavoritos(favs);
+        renderizarCards(true);
+      });
+    });
+
+    cardsWrapper.querySelectorAll(".card-3d-wrap").forEach(wrap => {
+      wrap.addEventListener("click", () => {
+        if (modoVisualizacao !== "3d") return;
+        const slotIdx = Number(wrap.getAttribute("data-slot-idx"));
+        if (!Number.isNaN(slotIdx) && slotIdx !== indiceCarrossel) {
+          indiceCarrossel = slotIdx;
+          renderizarCards(false);
+        }
+      });
+    });
+  }
+
+  function aplicarTilt3D() {
+    document.querySelectorAll(".card-3d-wrap:not(.slot-left):not(.slot-right):not(.slot-hidden)").forEach(wrap => {
+      const surface = wrap.querySelector(".card-surface");
+      if (!surface || wrap.dataset.tiltBound) return;
+      wrap.dataset.tiltBound = "1";
+      wrap.addEventListener("mousemove", (e) => {
+        if (modoVisualizacao === "3d") return;
+        const rect = wrap.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        surface.style.setProperty("--ry", `${(nx * 2.2).toFixed(2)}deg`);
+        surface.style.setProperty("--rx", `${(-ny * 2.2).toFixed(2)}deg`);
+      });
+      wrap.addEventListener("mouseleave", () => {
+        surface.style.setProperty("--ry", "0deg");
+        surface.style.setProperty("--rx", "0deg");
+      });
+    });
+  }
+
+  // ------------------------------------------------------------------------
+  // 11. DRAWER LATERAL DE DETALHES
+  // ------------------------------------------------------------------------
+  function abrirDrawerDetalhes(key) {
+    const mod = MODULOS_ATUAIS.find(m => m.key === key);
+    if (!mod) return;
+    itemAtualDrawer = mod;
+    const rotaResolvida = resolverCaminhoPaginaPortal(mod.url);
+
+    setText("drawerModTitulo", mod.titulo);
+    setText("drawerModDesc", mod.desc);
+    setText("drawerModCat", mod.classificacao || mod.categoria);
+    setText("drawerModKpi", mod.kpiResumo);
+    setText("drawerModRota", rotaResolvida || mod.url);
+
+    const permEl = byId("drawerModPerm");
+    if (permEl) {
+      permEl.textContent = "DISPONÍVEL";
+      permEl.style.color = "#34d399";
+    }
+
+    setHtml("drawerModRecursos", (mod.recursos || []).map(rec => `
+      <li><span>${escaparHtml(rec)}</span><span style="color:#38bdf8;">${svg("check")}</span></li>
+    `).join(""));
+
+    const btnDrawer = byId("btnDrawerAcessar");
+    if (btnDrawer) {
+      btnDrawer.disabled = false;
+      btnDrawer.style.opacity = "1";
+      btnDrawer.style.pointerEvents = "auto";
+      btnDrawer.innerHTML = `CONFIRMAR ITEM ${svg("rocket")}`;
+    }
+
+    if (detailsBackdrop) detailsBackdrop.classList.add("open");
+    if (detailsDrawer) {
+      detailsDrawer.classList.add("open");
+      detailsDrawer.setAttribute("aria-hidden", "false");
+    }
+  }
+
+  function fecharDrawerDetalhes() {
+    if (detailsDrawer) {
+      detailsDrawer.classList.remove("open");
+      detailsDrawer.setAttribute("aria-hidden", "true");
+    }
+    if (detailsBackdrop) detailsBackdrop.classList.remove("open");
+  }
+
+  const btnFecharDrawer = byId("btnFecharDrawer");
+  if (btnFecharDrawer) btnFecharDrawer.addEventListener("click", fecharDrawerDetalhes);
+  if (detailsBackdrop) detailsBackdrop.addEventListener("click", fecharDrawerDetalhes);
+  const btnDrawerAcessar = byId("btnDrawerAcessar");
+  if (btnDrawerAcessar) {
+    btnDrawerAcessar.addEventListener("click", () => {
+      if (itemAtualDrawer) fecharDrawerDetalhes();
+    });
+  }
+
+  // ------------------------------------------------------------------------
+  // 12. CONTROLES DE NAVEGAÇÃO (SETAS, TOUCH SWIPE, TECLADO E MODOS)
+  // ------------------------------------------------------------------------
+  function avancarCarrossel(passo) {
+    const total = obterItensFiltrados().length;
+    if (total <= 1) return;
+    indiceCarrossel = (indiceCarrossel + passo + total) % total;
+    renderizarCards(false);
+  }
+
+  const btnPrevCard = byId("btnPrevCard");
+  const btnNextCard = byId("btnNextCard");
+  if (btnPrevCard) btnPrevCard.addEventListener("click", () => avancarCarrossel(-1));
+  if (btnNextCard) btnNextCard.addEventListener("click", () => avancarCarrossel(1));
+
+  let touchStartX = 0;
+  let touchStartY = 0;
+  if (cardsWrapper) {
+    cardsWrapper.addEventListener("touchstart", (e) => {
+      if (!e.touches || !e.touches[0]) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    cardsWrapper.addEventListener("touchend", (e) => {
+      if (modoVisualizacao === "grade" || !e.changedTouches || !e.changedTouches[0]) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        avancarCarrossel(dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+  }
+
+  function iniciarAutoPlay() {
+    clearInterval(timerCarrossel);
+    timerCarrossel = null;
+    document.body.classList.toggle("glow-paused", !autoPlayAtivo);
+    if (!autoPlayAtivo || saindoParaIndex) return;
+    if (modoVisualizacao === "3d") {
+      timerCarrossel = setInterval(() => avancarCarrossel(1), 13000);
+    } else if (modoVisualizacao === "carrossel") {
+      timerCarrossel = setInterval(() => {
+        const total = obterItensFiltrados().length;
+        if (total > obterQtdVisivelCarrossel()) {
+          avancarCarrossel(1);
+        }
+      }, 13000);
+    }
+  }
+
+  function alternarAutoPlay() {
+    autoPlayAtivo = !autoPlayAtivo;
+    const icone = autoPlayAtivo ? svg("pause") : svg("play");
+    const texto = autoPlayAtivo ? "AUTOPLAY: ON" : "AUTOPLAY: OFF";
+    setHtml("iconAutoPlayWrap", icone);
+    setText("txtAutoPlay", texto);
+    setHtml("iconAutoPlayWrapMob", icone);
+    setText("txtAutoPlayMob", texto);
+    iniciarAutoPlay();
+  }
+
+  const btnAutoPlay = byId("btnAutoPlay");
+  const btnAutoPlayMob = byId("btnAutoPlayMob");
+  if (btnAutoPlay) btnAutoPlay.addEventListener("click", alternarAutoPlay);
+  if (btnAutoPlayMob) {
+    btnAutoPlayMob.addEventListener("click", () => {
+      alternarAutoPlay();
+      alternarMenuSuspensoMobile(false);
+    });
+  }
+
+  document.addEventListener("keydown", (e) => {
+    const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : "";
+    if (["INPUT", "TEXTAREA", "SELECT"].includes(tag)) return;
+    if (e.key === "Escape") {
+      if (mobileDropdownPanel && mobileDropdownPanel.classList.contains("open")) alternarMenuSuspensoMobile(false);
+      if (detailsDrawer && detailsDrawer.classList.contains("open")) fecharDrawerDetalhes();
+      return;
+    }
+    if (e.key === "ArrowRight") { e.preventDefault(); avancarCarrossel(1); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); avancarCarrossel(-1); }
+    else if (e.code === "Space" || e.key === " ") { e.preventDefault(); alternarAutoPlay(); }
+  });
+
+  function atualizarBotoesModo(novoModo) {
+    modoVisualizacao = novoModo;
+    const pares = [
+      ["carrossel", "btnModoCarrossel", "btnModoCarrosselMob"],
+      ["3d", "btnModoCarrossel3D", "btnModoCarrossel3DMob"],
+      ["grade", "btnModoGrade", "btnModoGradeMob"]
+    ];
+    pares.forEach(([modo, idDesk, idMob]) => {
+      const ativo = novoModo === modo;
+      const cls = ativo ? "hero-btn hero-btn-cyan active" : "hero-btn hero-btn-blue";
+      const btnDesk = byId(idDesk);
+      const btnMob = byId(idMob);
+      if (btnDesk) btnDesk.className = `${cls} desktop-only-control`;
+      if (btnMob) btnMob.className = cls;
+    });
+    renderizarCards(true);
+    iniciarAutoPlay();
+  }
+
+  const btnModoCarrossel = byId("btnModoCarrossel");
+  const btnModoCarrossel3D = byId("btnModoCarrossel3D");
+  const btnModoGrade = byId("btnModoGrade");
+  if (btnModoCarrossel) btnModoCarrossel.addEventListener("click", () => atualizarBotoesModo("carrossel"));
+  if (btnModoCarrossel3D) btnModoCarrossel3D.addEventListener("click", () => atualizarBotoesModo("3d"));
+  if (btnModoGrade) btnModoGrade.addEventListener("click", () => atualizarBotoesModo("grade"));
+
+  const btnModoCarrosselMob = byId("btnModoCarrosselMob");
+  const btnModoCarrossel3DMob = byId("btnModoCarrossel3DMob");
+  const btnModoGradeMob = byId("btnModoGradeMob");
+  if (btnModoCarrosselMob) {
+    btnModoCarrosselMob.addEventListener("click", () => {
+      atualizarBotoesModo("carrossel");
+      alternarMenuSuspensoMobile(false);
+    });
+  }
+  if (btnModoCarrossel3DMob) {
+    btnModoCarrossel3DMob.addEventListener("click", () => {
+      atualizarBotoesModo("3d");
+      alternarMenuSuspensoMobile(false);
+    });
+  }
+  if (btnModoGradeMob) {
+    btnModoGradeMob.addEventListener("click", () => {
+      atualizarBotoesModo("grade");
+      alternarMenuSuspensoMobile(false);
+    });
+  }
+
+  const btnFiltroFavoritos = byId("btnFiltroFavoritos");
+  if (btnFiltroFavoritos) {
+    btnFiltroFavoritos.addEventListener("click", () => {
+      somenteFavoritos = !somenteFavoritos;
+      btnFiltroFavoritos.classList.toggle("active", somenteFavoritos);
+      indiceCarrossel = 0;
+      renderizarCards(true);
+    });
+  }
+
+  document.querySelectorAll("#categoryPills .cat-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#categoryPills .cat-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      categoriaAtiva = btn.getAttribute("data-cat") || "TODOS";
+      indiceCarrossel = 0;
+      renderizarCards(true);
+    });
+  });
+
+  const moduleSearch = byId("moduleSearch");
+  if (moduleSearch) {
+    moduleSearch.addEventListener("input", () => {
+      indiceCarrossel = 0;
+      renderizarCards(true);
+    });
+  }
+
+  const btnToggleMenu = byId("btnToggleMenu");
+  if (btnToggleMenu) {
+    btnToggleMenu.addEventListener("click", () => {
+      const oculto = document.body.classList.toggle("menu-hidden");
+      setHtml("iconToggleMenuWrap", svg(oculto ? "menu" : "eyeOff"));
+      setText("txtToggleMenu", oculto ? "MOSTRAR MENU" : "OCULTAR MENU");
+    });
+  }
+
+  window.addEventListener("resize", () => {
+    duracaoVoltaCacheSeg = lerDuracaoVoltaCssSegundos();
+    if (window.innerWidth > 640 && mobileDropdownPanel && mobileDropdownPanel.classList.contains("open")) {
+      alternarMenuSuspensoMobile(false);
+    }
+    if (modoVisualizacao === "carrossel") renderizarCards(true);
+  });
+
+  // ------------------------------------------------------------------------
+  // 13. INICIALIZAÇÃO GERAL DO PORTAL
+  // ------------------------------------------------------------------------
+  reaplicarTodosOsIcones();
+  iniciarLocalizacaoClima();
+  setInterval(renderizarSaudacaoEHorario, 1000);
+  setInterval(iniciarLocalizacaoClima, 15 * 60 * 1000);
+  renderizarCards(true);
+  iniciarAutoPlay();
+  tentarAtivarIconesDoSite();
+})();

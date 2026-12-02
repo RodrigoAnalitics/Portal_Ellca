@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>ELLCA | ACESSO AO SISTEMA</title>
+
+    <!-- Fonte -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+    <!-- Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- CSS Unificado -->
+    <link rel="stylesheet" href="styles_index.css">
+
+    <!-- Estilos Exclusivos da Tela de Capa -->
+    <style>
+        :root {
+            --grid-cell: clamp(28px, 3.6vw, 48px);
+            --wrapper-max-w: clamp(320px, 86vw, 700px);
+            --wrapper-pad-y: clamp(20px, 4.2vh, 42px);
+            --wrapper-pad-x: clamp(14px, 3.5vw, 32px);
+            --pill-pad-y: clamp(5px, 0.8vh, 8px);
+            --pill-pad-x: clamp(11px, 1.8vw, 18px);
+            --pill-font: clamp(8.5px, 1.05vw, 10.5px);
+            --pill-gap: clamp(6px, 0.9vw, 10px);
+            --pill-mb: clamp(14px, 2.8vh, 26px);
+            --logo-h: clamp(66px, 11vh, 98px);
+            --logo-mb: clamp(14px, 2.6vh, 24px);
+            --halo-size: clamp(125px, 20vw, 190px);
+            --halo-blur: clamp(10px, 1.6vw, 16px);
+            --title-size: clamp(24px, 4.4vw, 48px);
+            --title-mb: clamp(10px, 1.8vh, 16px);
+            --subtitle-size: clamp(11.5px, 1.25vw, 14.5px);
+            --subtitle-max-w: clamp(280px, 72vw, 520px);
+            --subtitle-mb: clamp(20px, 3.6vh, 32px);
+            --btn-pad-y: clamp(11px, 1.6vh, 15px);
+            --btn-pad-x: clamp(26px, 4.2vw, 40px);
+            --btn-font: clamp(11px, 1.3vw, 13.5px);
+            --btn-gap: clamp(8px, 1.2vw, 13px);
+            --hint-size: clamp(9.5px, 1.1vw, 11px);
+            --hint-mt: clamp(12px, 2vh, 18px);
+            --version-size: clamp(8.5px, 1vw, 10px);
+            --version-mt: clamp(18px, 4vh, 36px);
+        }
+
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            min-height: 100dvh;
+            padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+            position: relative;
+            overflow-x: hidden;
+            overflow-y: auto;
+            background: #02050a;
+        }
+
+        .capa-bg {
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(circle at 50% 45%, rgba(0, 212, 255, 0.14) 0%, rgba(10, 32, 74, 0.35) 45%, rgba(2, 5, 10, 0.94) 100%),
+                url('index.jpg') center / cover no-repeat;
+            z-index: 0;
+            transform: scale(1.03);
+            animation: capaZoom 18s ease-in-out infinite alternate;
+        }
+
+        @keyframes capaZoom {
+            0% { transform: scale(1.02); }
+            100% { transform: scale(1.07); }
+        }
+
+        .capa-grid-overlay {
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(0, 212, 255, 0.045) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 212, 255, 0.045) 1px, transparent 1px);
+            background-size: var(--grid-cell) var(--grid-cell);
+            mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.85) 20%, transparent 80%);
+            -webkit-mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.85) 20%, transparent 80%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .capa-wrapper {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: var(--wrapper-pad-y) var(--wrapper-pad-x);
+            max-width: var(--wrapper-max-w);
+            width: clamp(290px, 92vw, 700px);
+            transition: opacity 0.38s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), filter 0.38s ease;
+        }
+
+        .capa-wrapper.saindo {
+            opacity: 0;
+            transform: scale(1.06);
+            filter: blur(8px);
+        }
+
+        .capa-status-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: var(--pill-gap);
+            max-width: 100%;
+            background: rgba(0, 212, 255, 0.08);
+            border: 1px solid rgba(0, 212, 255, 0.28);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: var(--pill-pad-y) var(--pill-pad-x);
+            border-radius: clamp(24px, 4vw, 50px);
+            font-size: var(--pill-font);
+            font-weight: 700;
+            letter-spacing: clamp(0.7px, 0.16vw, 1.5px);
+            color: var(--primary);
+            margin-bottom: var(--pill-mb);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .capa-logo-box {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: var(--logo-mb);
+        }
+
+        .capa-logo-box::before {
+            content: '';
+            position: absolute;
+            width: var(--halo-size);
+            height: var(--halo-size);
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.34) 0%, rgba(0, 85, 255, 0.12) 55%, transparent 75%);
+            filter: blur(var(--halo-blur));
+            animation: logoHaloPulse 3.5s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        @keyframes logoHaloPulse {
+            0%, 100% { transform: scale(0.95); opacity: 0.75; }
+            50% { transform: scale(1.12); opacity: 1; }
+        }
+
+        .capa-logo {
+            height: var(--logo-h);
+            width: auto;
+            max-width: clamp(160px, 60vw, 280px);
+            object-fit: contain;
+            display: block;
+            filter: drop-shadow(0 0 18px rgba(0, 212, 255, 0.45));
+        }
+
+        .capa-title {
+            font-size: var(--title-size) !important;
+            font-weight: 900;
+            line-height: clamp(1.08, 1.15, 1.2);
+            letter-spacing: clamp(0.5px, 0.12vw, 1.2px);
+            margin-bottom: var(--title-mb);
+            text-shadow: 0 4px 24px rgba(0, 0, 0, 0.8);
+        }
+
+        .capa-subtitle {
+            font-size: var(--subtitle-size);
+            color: #cbd5e1;
+            line-height: clamp(1.45, 1.6, 1.7);
+            max-width: var(--subtitle-max-w);
+            margin-bottom: var(--subtitle-mb);
+        }
+
+        .btn-iniciar {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--btn-gap);
+            min-height: clamp(44px, 6vh, 52px);
+            padding: var(--btn-pad-y) var(--btn-pad-x);
+            border-radius: clamp(28px, 4vw, 50px);
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.22) 0%, rgba(0, 142, 191, 0.48) 100%);
+            border: 1.5px solid var(--primary);
+            color: #ffffff !important;
+            font-size: var(--btn-font);
+            font-weight: 800;
+            letter-spacing: clamp(1.1px, 0.22vw, 2px);
+            text-transform: uppercase;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow:
+                0 0 24px rgba(0, 212, 255, 0.38),
+                inset 0 0 12px rgba(0, 212, 255, 0.28);
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            cursor: pointer;
+        }
+
+        .btn-iniciar:hover {
+            background: var(--primary);
+            border-color: #ffffff;
+            color: #02060f !important;
+            transform: translateY(clamp(-3px, -0.4vh, -2px)) scale(1.04);
+            box-shadow:
+                0 0 34px var(--primary),
+                0 0 12px rgba(255, 255, 255, 0.9);
+        }
+
+        .btn-iniciar:active {
+            transform: scale(0.97);
+        }
+
+        .capa-hint {
+            margin-top: var(--hint-mt);
+            font-size: var(--hint-size);
+            color: rgba(255, 255, 255, 0.52);
+            letter-spacing: clamp(0.4px, 0.08vw, 0.7px);
+        }
+
+        .capa-hint strong {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .version-tag {
+            margin-top: var(--version-mt);
+            font-size: var(--version-size);
+            font-weight: 700;
+            letter-spacing: clamp(1px, 0.2vw, 1.8px);
+            color: rgba(255, 255, 255, 0.36);
+            text-transform: uppercase;
+        }
+
+        /* Ajustes finos para tablets e telas em modo paisagem curto */
+        @media (min-width: 601px) and (max-width: 1024px) {
+            .capa-wrapper {
+                width: clamp(460px, 80vw, 680px);
+            }
+        }
+
+        @media (max-height: 540px) and (orientation: landscape) {
+            body {
+                align-items: flex-start;
+            }
+
+            .capa-wrapper {
+                padding: clamp(12px, 2.5vh, 22px) clamp(16px, 3vw, 28px);
+            }
+
+            .capa-status-pill,
+            .capa-logo-box,
+            .capa-title,
+            .capa-subtitle {
+                margin-bottom: clamp(6px, 1.4vh, 14px);
+            }
+
+            .version-tag {
+                margin-top: clamp(10px, 2vh, 20px);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="capa-bg"></div>
+    <div class="capa-grid-overlay"></div>
+
+    <div class="capa-wrapper" id="capaWrapper">
+        <!-- Badge de Status Superior -->
+        <div class="capa-status-pill">
+            <span class="pulse-dot"></span>
+            <span>AMBIENTE OPERACIONAL • CONEXÃO SEGURA</span>
+        </div>
+
+        <!-- Logo animada com halo de luz -->
+        <div class="capa-logo-box">
+            <img src="/logo_ellca.png" alt="Logo ELLCA" class="capa-logo">
+        </div>
+        
+        <!-- Título com efeito neon herdado -->
+        <h1 class="capa-title title">
+            SISTEMA DE <br><span>CONTROLE GERENCIAL</span>
+        </h1>
+        
+        <p class="capa-subtitle">
+            Plataforma integrada de indicadores operacionais, planilhas inteligentes e dashboards analíticos.
+        </p>
+        
+        <!-- Botão que direciona para a página principal -->
+        <a href="login.html" class="btn-iniciar" id="btnIniciar">
+            <span>INICIAR</span>
+            <i class="fa-solid fa-power-off"></i>
+        </a>
+
+        <span class="capa-hint">Pressione <strong>ENTER</strong> ou clique para acessar</span>
+
+        <!-- Rodapé simples de sistema -->
+        <div class="version-tag">ELLCA V2.5.0 • ACESSO RESTRITO</div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const btnIniciar = document.getElementById('btnIniciar');
+            const capaWrapper = document.getElementById('capaWrapper');
+
+            function entrarNoSistema(e) {
+                if (e) e.preventDefault();
+                if (!capaWrapper || !btnIniciar) {
+                    window.location.href = 'home.html';
+                    return;
+                }
+                capaWrapper.classList.add('saindo');
+                setTimeout(() => {
+                    window.location.href = btnIniciar.getAttribute('href');
+                }, 380);
+            }
+
+            if (btnIniciar) {
+                btnIniciar.addEventListener('click', entrarNoSistema);
+            }
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    entrarNoSistema(e);
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

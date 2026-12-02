@@ -1,0 +1,3423 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ELLCA | ORGANOGRAMA & ESTRUTURA • CENTRAL DE CONTROLE</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    if (sessionStorage.getItem('ellca_auth') !== 'true') {
+      window.location.replace('login.html');
+    }
+  </script>
+
+  <style>
+    :root {
+      /* Largura e espaçamento externo padronizados com o Dashboard */
+      --page-max-w: clamp(300px, 99vw, 1780px);
+      --page-pad-y: clamp(8px, 1.5vh, 18px);
+      --page-pad-x: clamp(8px, 1.1vw, 18px);
+      --page-gap: clamp(8px, 1.2vh, 13px);
+
+      /* ========================================================================
+         PALETA OFICIAL DE CORES ELLCA (DARK GLASSMORPHISM)
+         ======================================================================== */
+      --bg-base: #050811;
+      --bg-surface: rgba(10, 16, 30, 0.65);
+      --bg-surface-strong: rgba(13, 22, 42, 0.98);
+      --bg-card-grad-start: rgba(17, 35, 68, 0.46);
+      --bg-card-grad-end: rgba(7, 15, 32, 0.58);
+      --bg-card-active-start: rgba(24, 52, 98, 0.74);
+      --bg-card-active-end: rgba(9, 21, 44, 0.82);
+
+      --primary: #38bdf8;
+      --accent-blue: #2563eb;
+      --brand-royal: #2563eb;
+      --brand-cyan: #38bdf8;
+      --brand-sky: #7dd3fc;
+      --brand-ice: #bae6fd;
+
+      --status-online: #34d399;
+      --status-online-soft: #6ee7b7;
+      --accent-gold: #facc15;
+      --accent-gold-soft: #fde047;
+      --accent-danger: #fca5a5;
+
+      --text-primary: #ffffff;
+      --text-secondary: #f8fafc;
+      --text-muted: #cbd5e1;
+      --text-subtle: #94a3b8;
+
+      --border-subtle: rgba(255, 255, 255, 0.12);
+      --border-cyan: rgba(56, 189, 248, 0.38);
+      --border-cyan-strong: rgba(56, 189, 248, 0.62);
+
+      --gold-border: rgba(250, 204, 21, 0.48);
+      --silver-border: rgba(203, 213, 225, 0.44);
+      --bronze-border: rgba(251, 146, 60, 0.46);
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+
+    @keyframes fadeInOrg {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulseVertical {
+      0% { top: -100%; }
+      100% { top: 120%; }
+    }
+
+    @keyframes pulseHorizontal {
+      0% { left: -35%; }
+      50% { left: 100%; }
+      100% { left: -35%; }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    html, body {
+      min-height: 100%;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(ellipse 75% 55% at 15% 4%, rgba(37, 99, 235, 0.25) 0%, transparent 65%),
+        radial-gradient(ellipse 65% 48% at 88% 12%, rgba(56, 189, 248, 0.18) 0%, transparent 60%),
+        radial-gradient(ellipse 65% 50% at 50% 55%, rgba(29, 78, 216, 0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 75% 50% at 50% 98%, rgba(30, 64, 175, 0.18) 0%, transparent 65%);
+      color: var(--text-secondary);
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding:
+        calc(var(--page-pad-y) + env(safe-area-inset-top, 0px))
+        calc(var(--page-pad-x) + env(safe-area-inset-right, 0px))
+        calc(var(--page-pad-y) + env(safe-area-inset-bottom, 0px))
+        calc(var(--page-pad-x) + env(safe-area-inset-left, 0px));
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    body.fit-screen-mode {
+      overflow: hidden;
+      padding: 0;
+      background-color: #03060f;
+      background-image:
+        radial-gradient(ellipse 75% 55% at 18% 12%, rgba(37, 99, 235, 0.22) 0%, transparent 65%),
+        radial-gradient(ellipse 65% 50% at 84% 20%, rgba(56, 189, 248, 0.14) 0%, transparent 62%),
+        radial-gradient(ellipse 70% 55% at 50% 88%, rgba(29, 78, 216, 0.15) 0%, transparent 70%);
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    .ico-svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .ellipsis-single {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #050811; }
+    ::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.38); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(56, 189, 248, 0.65); }
+
+    .page-container {
+      max-width: var(--page-max-w);
+      width: 100%;
+      min-height: calc(100dvh - (var(--page-pad-y) * 2));
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--page-gap);
+    }
+
+    body.fit-screen-mode .page-container {
+      max-width: 100%;
+      width: 100vw;
+      height: 100dvh;
+      min-height: 100dvh;
+      margin: 0;
+      gap: 0;
+      overflow: hidden;
+    }
+
+    body.fit-screen-mode .top-navbar-collapse,
+    body.fit-screen-mode .hero-banner,
+    body.fit-screen-mode .filter-toolbar,
+    body.fit-screen-mode .org-shell-header,
+    body.fit-screen-mode .ellca-official-footer {
+      display: none !important;
+    }
+
+    /* ================= BARRA SUPERIOR RECOLHÍVEL E MENU SUSPENSO MOBILE ================= */
+    .top-navbar-collapse {
+      max-height: clamp(64px, 16vh, 130px);
+      opacity: 1;
+      transform: translateY(0);
+      overflow: hidden;
+      flex-shrink: 0;
+      transition: max-height 0.28s ease, opacity 0.22s ease, transform 0.25s ease, margin 0.25s ease;
+    }
+
+    body.menu-hidden .top-navbar-collapse {
+      max-height: 0;
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+      margin-bottom: -10px;
+    }
+
+    .top-navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: clamp(4px, 0.8vw, 10px);
+      padding: clamp(1px, 0.25vh, 3px) 2px;
+      width: 100%;
+    }
+
+    .nav-brand-side {
+      display: flex;
+      align-items: center;
+      gap: clamp(5px, 0.8vw, 10px);
+      flex-shrink: 0;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: clamp(5px, 0.7vw, 8px);
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 800;
+      font-size: clamp(14px, 1.5vw, 18px);
+      flex-shrink: 0;
+    }
+
+    .brand-logo img {
+      height: clamp(22px, 2.8vw, 32px);
+      width: auto;
+      max-width: clamp(92px, 14vw, 140px);
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-fallback {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      font-size: clamp(14px, 1.5vw, 18px);
+      color: #60a5fa;
+    }
+
+    .module-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: clamp(4px, 0.5vw, 6px);
+      padding: clamp(2.5px, 0.4vh, 4.5px) clamp(6px, 0.85vw, 11px);
+      border-radius: 999px;
+      background: rgba(14, 165, 233, 0.14);
+      border: 1px solid var(--border-cyan);
+      color: var(--brand-cyan);
+      font-size: clamp(7.5px, 0.8vw, 9.5px);
+      font-weight: 800;
+      letter-spacing: clamp(0.15px, 0.03vw, 0.4px);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .module-pill .dot {
+      width: clamp(4.5px, 0.5vw, 6px);
+      height: clamp(4.5px, 0.5vw, 6px);
+      border-radius: 50%;
+      background: var(--status-online);
+      box-shadow: 0 0 8px var(--status-online);
+      animation: pulseDot 2s infinite;
+      flex-shrink: 0;
+    }
+
+    .user-avatar-ring {
+      width: clamp(24px, 2.5vw, 30px);
+      height: clamp(24px, 2.5vw, 30px);
+      border-radius: 50%;
+      border: 1.5px solid var(--brand-cyan);
+      background: rgba(15, 23, 42, 0.85);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.32);
+      color: var(--brand-sky);
+      font-size: clamp(8.5px, 0.9vw, 10.5px);
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .mobile-menu-actions {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto;
+    }
+
+    .btn-mobile-dropdown {
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.32), rgba(15, 23, 42, 0.92));
+      color: #e0f2fe;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.22);
+      transition: all 0.2s ease;
+    }
+
+    .btn-mobile-dropdown.open {
+      background: linear-gradient(90deg, var(--brand-royal), var(--brand-cyan));
+      border-color: var(--brand-ice);
+      color: #040d1e;
+    }
+
+    .nav-links-side {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: clamp(2px, 0.4vw, 5px);
+    }
+
+    .top-nav-link {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: clamp(8px, 0.84vw, 10px);
+      font-weight: 700;
+      letter-spacing: clamp(0.1px, 0.03vw, 0.3px);
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: clamp(3px, 0.4vw, 5px);
+      padding: clamp(3px, 0.45vh, 5px) clamp(5px, 0.65vw, 8px);
+      border: 1px solid transparent;
+      border-radius: clamp(5px, 0.6vw, 8px);
+      white-space: nowrap;
+      transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .top-nav-link:hover {
+      color: var(--brand-cyan);
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    .top-nav-link.active {
+      color: var(--brand-sky) !important;
+      background: linear-gradient(90deg, rgba(37, 99, 235, 0.28), rgba(56, 189, 248, 0.16)) !important;
+      border: 1px solid var(--border-cyan-strong) !important;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.26), inset 0 1px 0 rgba(186, 230, 253, 0.28) !important;
+    }
+
+    .top-nav-link.active .ico-svg {
+      color: var(--brand-cyan) !important;
+      filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.45));
+    }
+
+    .btn-back-circle {
+      position: relative;
+      overflow: hidden;
+      width: clamp(24px, 2.6vw, 32px);
+      height: clamp(24px, 2.6vw, 32px);
+      border-radius: 50%;
+      border: 1px solid rgba(56, 189, 248, 0.72);
+      background: linear-gradient(145deg, rgba(37, 99, 235, 0.28), rgba(15, 23, 42, 0.94));
+      color: var(--brand-sky);
+      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.24), inset 0 1px 0 rgba(186, 230, 253, 0.35);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: clamp(9px, 0.95vw, 11px);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, background 0.22s ease, box-shadow 0.25s ease, color 0.2s ease;
+    }
+
+    .btn-back-circle::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 20%, rgba(186, 230, 253, 0.45) 50%, transparent 80%);
+      transform: translateX(-140%);
+      transition: transform 0.52s ease;
+      pointer-events: none;
+    }
+
+    .btn-back-circle:hover:not(:disabled) {
+      transform: translateX(-2px) scale(1.06);
+      border-color: #e0f2fe;
+      background: linear-gradient(135deg, var(--brand-royal), var(--brand-cyan));
+      color: #040d1e;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.62), 0 6px 18px rgba(37, 99, 235, 0.38);
+    }
+
+    .btn-back-circle:hover:not(:disabled)::before { transform: translateX(140%); }
+    .btn-back-circle:active:not(:disabled) { transform: translateX(-1px) scale(0.95); }
+
+    /* ================= PAINEL SUSPENSO MOBILE ================= */
+    .mobile-dropdown-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9970;
+      background: rgba(2, 6, 15, 0.65);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+
+    .mobile-dropdown-backdrop.open { display: block; }
+
+    .mobile-dropdown-panel {
+      display: none;
+      position: fixed;
+      top: calc(48px + env(safe-area-inset-top, 0px));
+      left: 10px;
+      right: 10px;
+      z-index: 9980;
+      border-radius: 14px;
+      background: linear-gradient(165deg, rgba(13, 24, 48, 0.98) 0%, rgba(6, 12, 26, 0.99) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      padding: 12px;
+      flex-direction: column;
+      gap: 10px;
+      transform: translateY(-10px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    }
+
+    .mobile-dropdown-panel.open {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-dd-section-title {
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--brand-sky);
+      padding-left: 2px;
+    }
+
+    .mobile-dd-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .mobile-dd-nav-grid .top-nav-link {
+      justify-content: flex-start;
+      padding: 8px 10px;
+      font-size: 10px;
+      border-radius: 9px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
+    .mobile-dd-controls-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .mobile-dd-controls-grid .hero-btn {
+      width: 100%;
+      justify-content: center;
+      height: 31px;
+      font-size: 9px;
+    }
+
+    /* ================= HERO BANNER EXECUTIVO ================= */
+    .hero-banner {
+      position: relative;
+      border-radius: 16px;
+      padding: 13px 20px;
+      background:
+        linear-gradient(135deg, rgba(15, 34, 68, 0.48) 0%, rgba(10, 20, 42, 0.56) 55%, rgba(15, 32, 64, 0.46) 100%),
+        url('img/estrutura.jpg') center/cover no-repeat;
+      backdrop-filter: blur(22px) saturate(150%);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      border: 1px solid rgba(125, 211, 252, 0.28);
+      box-shadow:
+        0 14px 32px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .hero-banner::after {
+      content: "";
+      position: absolute;
+      top: -60px;
+      right: -40px;
+      width: 280px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.20) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-top-split {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-title-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      max-width: 980px;
+    }
+
+    .hero-icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, rgba(250, 204, 21, 0.18), rgba(37, 99, 235, 0.22));
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(250, 204, 21, 0.42);
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      color: #facc15;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .hero-icon-box .ico-svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .hero-greeting-pill {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.42);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(250, 204, 21, 0.34);
+      color: #fde047;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      margin-bottom: 6px;
+    }
+
+    .hero-greeting-pill .pill-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: #e2e8f0;
+    }
+
+    .hero-greeting-pill .pill-item:first-child {
+      color: #fde047;
+    }
+
+    .hero-greeting-pill .pill-sep {
+      opacity: 0.45;
+      color: #94a3b8;
+    }
+
+    .hero-greeting-pill .pill-temp {
+      color: #38bdf8;
+      font-weight: 800;
+    }
+
+    .hero-greeting-pill .pill-clock {
+      color: #34d399;
+      font-weight: 800;
+    }
+
+    .hero-main-title {
+      font-size: clamp(16px, 1.5vw, 18px);
+      font-weight: 900;
+      letter-spacing: 0.3px;
+      color: #ffffff;
+      text-transform: uppercase;
+    }
+
+    .hero-main-title span { color: #38bdf8; }
+
+    .hero-subtitle {
+      font-size: 11.5px;
+      color: #cbd5e1;
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+
+    .hero-right-stats {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .quick-stat-pill {
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: rgba(8, 15, 32, 0.42);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(125, 211, 252, 0.24);
+      min-width: 112px;
+    }
+
+    .quick-stat-pill small {
+      display: block;
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #94a3b8;
+    }
+
+    .quick-stat-pill strong {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-top: 2px;
+    }
+
+    /* Faixa ELLCA IA • INSIGHT */
+    .exec-ai-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: rgba(8, 16, 36, 0.40);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(125, 211, 252, 0.22);
+      position: relative;
+      z-index: 2;
+    }
+
+    .exec-ai-msg-wrap {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      color: #e2e8f0;
+    }
+
+    .exec-ai-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(37, 99, 235, 0.24);
+      border: 1px solid rgba(96, 165, 250, 0.42);
+      color: #7dd3fc;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .exec-ai-text {
+      transition: opacity 0.16s ease;
+    }
+
+    .exec-ai-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-ai-next {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      border: 1px solid rgba(148, 163, 184, 0.26);
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(10px);
+      color: #cbd5e1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .btn-ai-next:hover {
+      border-color: #38bdf8;
+      color: #38bdf8;
+    }
+
+    .btn-ai-trigger {
+      height: 26px;
+      padding: 0 11px;
+      border-radius: 7px;
+      border: 1px solid rgba(125, 211, 252, 0.65);
+      background: linear-gradient(90deg, rgba(37, 99, 235, 0.88), rgba(59, 130, 246, 0.88));
+      color: #ffffff;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.30);
+      transition: all 0.2s ease;
+    }
+
+    .btn-ai-trigger:hover {
+      filter: brightness(1.1);
+    }
+
+    .hero-actions-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.10);
+      position: relative;
+      z-index: 2;
+    }
+
+    .live-badge {
+      height: 29px;
+      padding: 0 11px;
+      border-radius: 8px;
+      background: rgba(16, 185, 129, 0.12);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(52, 211, 153, 0.34);
+      color: #34d399;
+      font-size: 10.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-btn {
+      height: 29px;
+      padding: 0 11px;
+      border-radius: 8px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      backdrop-filter: blur(12px);
+      transition: all 0.2s ease;
+    }
+
+    .btn-exit-pure-fit {
+      position: fixed;
+      top: 14px;
+      right: 16px;
+      z-index: 950;
+      height: 38px;
+      padding: 0 16px;
+      border-radius: 11px;
+      border: 1px solid rgba(125, 211, 252, 0.45);
+      background: rgba(12, 22, 46, 0.46);
+      backdrop-filter: blur(18px) saturate(150%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      color: #e0f2fe;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.55px;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      transition: all 0.2s ease;
+    }
+
+    body.fit-screen-mode .btn-exit-pure-fit {
+      display: inline-flex;
+    }
+
+    .btn-exit-pure-fit:hover {
+      background: linear-gradient(90deg, #2563eb, #38bdf8);
+      color: #040d1e;
+      border-color: #bae6fd;
+    }
+
+    .hero-btn-blue {
+      background: rgba(37, 99, 235, 0.18);
+      border: 1px solid rgba(96, 165, 250, 0.40);
+      color: #93c5fd;
+    }
+
+    .hero-btn-blue:hover,
+    .hero-btn-blue.active {
+      background: linear-gradient(90deg, #2563eb, #38bdf8);
+      border-color: #7dd3fc;
+      color: #040d1e;
+    }
+
+    .hero-btn-cyan {
+      background: linear-gradient(90deg, rgba(37, 99, 235, 0.9), rgba(56, 189, 248, 0.9));
+      border: 1px solid #7dd3fc;
+      color: #040d1e;
+    }
+
+    .hero-btn-gold {
+      background: rgba(234, 179, 8, 0.12);
+      border: 1px solid rgba(250, 204, 21, 0.40);
+      color: #fde047;
+    }
+
+    .hero-btn-gold:hover,
+    .hero-btn-gold.active {
+      background: rgba(234, 179, 8, 0.30);
+      color: #fef08a;
+    }
+
+    .hero-btn-menu-toggle {
+      background: rgba(52, 211, 153, 0.88);
+      border: 1px solid #6ee7b7;
+      color: #042f2e;
+      box-shadow: 0 4px 14px rgba(52, 211, 153, 0.24);
+    }
+
+    body.menu-hidden .hero-btn-menu-toggle {
+      background: rgba(30, 58, 138, 0.36);
+      border: 1px solid rgba(96, 165, 250, 0.40);
+      color: #e0f2fe;
+      box-shadow: none;
+    }
+
+    /* ================= BARRA DE FILTROS & PESQUISA ================= */
+    .filter-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 13px;
+      background: rgba(13, 22, 42, 0.42);
+      border: 1px solid rgba(125, 211, 252, 0.18);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+      flex-shrink: 0;
+    }
+
+    .category-pills {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .cat-btn {
+      height: 28px;
+      padding: 0 11px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      background: rgba(8, 15, 30, 0.44);
+      backdrop-filter: blur(10px);
+      color: #94a3b8;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .cat-btn:hover { color: #e0f2fe; border-color: rgba(56, 189, 248, 0.38); }
+    .cat-btn.active {
+      background: linear-gradient(90deg, #2563eb, #38bdf8);
+      border-color: #7dd3fc;
+      color: #040d1e;
+      font-weight: 800;
+    }
+
+    .toolbar-right-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      flex: 1 1 320px;
+      justify-content: flex-end;
+    }
+
+    .sector-select {
+      height: 29px;
+      padding: 0 10px;
+      border-radius: 8px;
+      background: rgba(8, 15, 30, 0.48);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(125, 211, 252, 0.26);
+      color: #e2e8f0;
+      font-size: 11px;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .search-box-wrap {
+      position: relative;
+      min-width: 220px;
+      flex: 0 1 310px;
+    }
+
+    .search-box-wrap .search-ico {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #38bdf8;
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 29px;
+      padding: 0 12px 0 32px;
+      border-radius: 8px;
+      background: rgba(8, 15, 30, 0.48);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(125, 211, 252, 0.26);
+      color: #f8fafc;
+      font-size: 11.5px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.18);
+    }
+
+    /* ================= PALCO DO ORGANOGRAMA ================= */
+    .org-shell {
+      position: relative;
+      border-radius: 16px;
+      background: rgba(12, 22, 42, 0.36);
+      border: 1px solid rgba(125, 211, 252, 0.20);
+      padding: 14px 18px 16px;
+      backdrop-filter: blur(18px) saturate(145%);
+      -webkit-backdrop-filter: blur(18px) saturate(145%);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+      flex: 1 1 auto;
+      min-height: 392px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    body.fit-screen-mode .org-shell {
+      width: 100%;
+      height: 100%;
+      min-height: 100%;
+      max-height: 100%;
+      border-radius: 0;
+      border: none;
+      background: transparent;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      box-shadow: none;
+      padding: 18px 24px;
+      gap: 0;
+      overflow: hidden;
+    }
+
+    .org-shell-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .org-status-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: #7dd3fc;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .org-shell-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .btn-mini-pill {
+      height: 27px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(125, 211, 252, 0.30);
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(12px);
+      color: #e0f2fe;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-mini-pill:hover,
+    .btn-mini-pill.active {
+      background: linear-gradient(90deg, #2563eb, #38bdf8);
+      border-color: #7dd3fc;
+      color: #040d1e;
+    }
+
+    .org-stage {
+      width: 100%;
+      flex: 1 1 auto;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      position: relative;
+      min-height: 0;
+    }
+
+    body.fit-screen-mode .org-stage {
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    #organogramaContainer {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transform-origin: center center;
+      transition: transform 0.25s ease;
+    }
+
+    .org-tree {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      animation: fadeInOrg 0.35s ease;
+    }
+
+    .org-level {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      width: 100%;
+      position: relative;
+    }
+
+    .org-tree.fit-single-row { width: max-content; }
+    .org-tree.fit-single-row .org-level { flex-wrap: nowrap; width: max-content; }
+    .org-tree.fit-single-row .org-connector-bar { width: 94%; max-width: none; }
+
+    .org-tree.fit-two-rows { width: 1620px; }
+    .org-tree.fit-two-rows .org-level { flex-wrap: wrap; width: 1620px; }
+    .org-tree.fit-two-rows .org-connector-bar { width: 92%; max-width: none; }
+
+    .org-tree.fit-three-rows { width: 1120px; }
+    .org-tree.fit-three-rows .org-level { flex-wrap: wrap; width: 1120px; }
+    .org-tree.fit-three-rows .org-connector-bar { width: 92%; max-width: none; }
+
+    /* Conectores luminosos */
+    .org-connector-v {
+      width: 2px;
+      height: 22px;
+      background: rgba(56, 189, 248, 0.24);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.35);
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+      border-radius: 2px;
+    }
+
+    .org-connector-v::after {
+      content: '';
+      position: absolute;
+      top: -100%;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, transparent, #ffffff, #38bdf8, transparent);
+      animation: pulseVertical 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    .org-connector-bar {
+      width: 86%;
+      max-width: 1280px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.28) 15%, rgba(56, 189, 248, 0.28) 85%, transparent);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.3);
+      margin-bottom: 14px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 4px;
+    }
+
+    .org-connector-bar::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -35%;
+      width: 35%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.85), #ffffff, rgba(56, 189, 248, 0.85), transparent);
+      box-shadow: 0 0 14px #38bdf8;
+      animation: pulseHorizontal 3.4s ease-in-out infinite;
+    }
+
+    /* Cards em vidro transparente */
+    .org-card {
+      --stroke-color: #38bdf8;
+      width: 242px;
+      min-height: 256px;
+      padding: 15px 14px 13px 14px;
+      border-radius: 16px;
+      background: linear-gradient(160deg, rgba(19, 38, 74, 0.34) 0%, rgba(9, 18, 38, 0.44) 100%);
+      backdrop-filter: blur(20px) saturate(150%);
+      -webkit-backdrop-filter: blur(20px) saturate(150%);
+      border: 1px solid rgba(147, 197, 253, 0.22);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .org-card:hover {
+      transform: translateY(-4px);
+      background: linear-gradient(160deg, rgba(24, 48, 92, 0.44) 0%, rgba(11, 22, 46, 0.54) 100%);
+      border-color: rgba(125, 211, 252, 0.68);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.52), 0 0 22px rgba(56, 189, 248, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.20);
+    }
+
+    .org-card.tier-gold {
+      --stroke-color: #facc15;
+      width: 268px;
+      background: linear-gradient(155deg, rgba(245, 190, 65, 0.11) 0%, rgba(16, 22, 38, 0.44) 100%);
+      border-color: var(--gold-border);
+    }
+
+    .org-card.tier-silver {
+      --stroke-color: #e2e8f0;
+      width: 260px;
+      background: linear-gradient(155deg, rgba(148, 163, 184, 0.11) 0%, rgba(14, 22, 38, 0.44) 100%);
+      border-color: var(--silver-border);
+    }
+
+    .org-card.tier-bronze {
+      --stroke-color: #fb923c;
+      width: 252px;
+      background: linear-gradient(155deg, rgba(234, 88, 12, 0.10) 0%, rgba(16, 20, 36, 0.44) 100%);
+      border-color: var(--bronze-border);
+    }
+
+    .card-border-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+      overflow: visible;
+    }
+
+    .card-border-rect {
+      fill: none;
+      stroke: var(--stroke-color);
+      stroke-width: 1.25;
+      stroke-linecap: round;
+      pathLength: 100;
+      stroke-dasharray: 28 100;
+      stroke-dashoffset: 128;
+      opacity: 0;
+      filter: drop-shadow(0 0 4px var(--stroke-color));
+      transition: opacity 0.12s ease;
+    }
+
+    .org-card.active-trace .card-border-rect {
+      opacity: 1;
+    }
+
+    .org-card-top,
+    .org-card-bottom {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+    }
+
+    .org-card-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .org-card-bottom {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .card-top-meta {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 9px;
+    }
+
+    .org-badge {
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 20px;
+      background: rgba(14, 165, 233, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      color: #7dd3fc;
+      max-width: 185px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tier-gold .org-badge {
+      background: rgba(250, 204, 21, 0.12);
+      border-color: rgba(250, 204, 21, 0.38);
+      color: #fde047;
+    }
+
+    .tier-silver .org-badge {
+      background: rgba(226, 232, 240, 0.10);
+      border-color: rgba(203, 213, 225, 0.36);
+      color: #e2e8f0;
+    }
+
+    .tier-bronze .org-badge {
+      background: rgba(251, 146, 60, 0.12);
+      border-color: rgba(251, 146, 60, 0.38);
+      color: #fdba74;
+    }
+
+    .btn-fav-mini {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(8, 15, 30, 0.42);
+      color: #cbd5e1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .btn-fav-mini .ico-svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    .btn-fav-mini:hover {
+      border-color: #facc15;
+      color: #fde047;
+    }
+
+    .btn-fav-mini.favorited {
+      background: rgba(234, 179, 8, 0.92);
+      border-color: #fef08a;
+      color: #1c1402;
+    }
+
+    .org-avatar {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(56, 189, 248, 0.58);
+      background: rgba(15, 23, 42, 0.55);
+      margin-bottom: 9px;
+    }
+
+    .tier-gold .org-avatar { border-color: rgba(250, 204, 21, 0.78); }
+    .tier-silver .org-avatar { border-color: rgba(226, 232, 240, 0.78); }
+    .tier-bronze .org-avatar { border-color: rgba(251, 146, 60, 0.78); }
+
+    .org-name {
+      font-size: 13px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 2px;
+      line-height: 1.25;
+      text-transform: lowercase;
+    }
+
+    .org-role {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #bae6fd;
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+
+    .org-desc {
+      font-size: 10.5px;
+      line-height: 1.38;
+      color: #94a3b8;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .org-contact-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      width: 100%;
+    }
+
+    .btn-contact {
+      flex: 1;
+      padding: 6px 7px;
+      border-radius: 8px;
+      font-size: 10px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-contact .ico-svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    .btn-contact.wpp {
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.36);
+      color: #86efac;
+    }
+
+    .btn-contact.wpp:hover {
+      background: #22c55e;
+      color: #052e16;
+    }
+
+    .btn-contact.mail {
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.36);
+      color: #7dd3fc;
+    }
+
+    .btn-contact.mail:hover {
+      background: #38bdf8;
+      color: #040d1e;
+    }
+
+    .card-footer-actions {
+      margin-top: 8px;
+      padding-top: 7px;
+      width: 100%;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .btn-card-action {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      padding: 3px 6px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-card-action .ico-svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    .btn-card-action:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .btn-card-action.equipe-btn {
+      color: #38bdf8;
+    }
+
+    .btn-card-action.equipe-btn:hover {
+      background: rgba(56, 189, 248, 0.14);
+      color: #bae6fd;
+    }
+
+    .org-empty-state {
+      width: 100%;
+      max-width: 520px;
+      margin: 18px auto;
+      padding: 26px 22px;
+      border-radius: 16px;
+      text-align: center;
+      background: rgba(10, 18, 36, 0.46);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(125, 211, 252, 0.24);
+      color: #cbd5e1;
+    }
+
+    /* ================= MODAL DE PERFIL ================= */
+    .perfil-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 15, 0.68);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .perfil-modal-overlay.active {
+      display: flex;
+      animation: fadeInOrg 0.22s ease;
+    }
+
+    .perfil-modal-box {
+      width: 100%;
+      max-width: 400px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(16, 28, 54, 0.78) 0%, rgba(7, 14, 30, 0.86) 100%);
+      backdrop-filter: blur(22px) saturate(150%);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      border: 1px solid rgba(125, 211, 252, 0.36);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      padding: 26px 22px 22px 22px;
+      text-align: center;
+      position: relative;
+      color: #fff;
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.06);
+      color: #cbd5e1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-avatar {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #38bdf8;
+      margin-bottom: 10px;
+    }
+
+    .modal-badge {
+      display: inline-block;
+      font-size: 9.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      padding: 3px 12px;
+      border-radius: 20px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.34);
+      color: #7dd3fc;
+      margin-bottom: 8px;
+    }
+
+    .modal-name { font-size: 17px; font-weight: 900; margin-bottom: 3px; text-transform: lowercase; }
+    .modal-role { font-size: 11.5px; font-weight: 700; color: #cbd5e1; margin-bottom: 12px; }
+
+    .modal-bio {
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 11px 13px;
+      margin-bottom: 14px;
+    }
+
+    .modal-actions { display: flex; flex-direction: column; gap: 8px; }
+    .modal-contact-row { display: flex; gap: 8px; }
+
+    .btn-ver-equipe-modal {
+      width: 100%;
+      padding: 9px;
+      border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: linear-gradient(90deg, #2563eb, #38bdf8);
+      color: #040d1e;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-ver-equipe-modal:hover {
+      filter: brightness(1.08);
+    }
+
+    /* ================= DRAWER BRIEFING IA ================= */
+    .details-drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9990;
+      background: rgba(2, 6, 15, 0.72);
+      backdrop-filter: blur(6px);
+    }
+
+    .details-drawer-backdrop.open { display: block; }
+
+    .details-drawer {
+      position: fixed;
+      top: 0;
+      right: -440px;
+      width: 100%;
+      max-width: 410px;
+      height: 100vh;
+      height: 100dvh;
+      z-index: 9995;
+      background: linear-gradient(170deg, rgba(13, 22, 42, 0.98) 0%, rgba(5, 10, 22, 0.99) 100%);
+      border-left: 1px solid rgba(56, 189, 248, 0.38);
+      box-shadow: -16px 0 42px rgba(0, 0, 0, 0.75);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: right 0.3s ease;
+      overflow-y: auto;
+    }
+
+    .details-drawer.open { right: 0; }
+
+    .details-drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .details-drawer-top h3 {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .details-drawer-close {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(15, 23, 42, 0.8);
+      color: #e2e8f0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ai-briefing-card {
+      padding: 14px;
+      border-radius: 12px;
+      background: linear-gradient(155deg, rgba(14, 34, 72, 0.82) 0%, rgba(7, 15, 34, 0.92) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.36);
+      font-size: 12px;
+      line-height: 1.55;
+      color: #e2e8f0;
+    }
+
+    .ai-briefing-card strong { color: #fde047; }
+
+    .ai-prompt-chips {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .ai-chip-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.26);
+      color: #bae6fd;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .ai-chip-btn span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .ai-chip-btn:hover {
+      border-color: #38bdf8;
+      background: rgba(56, 189, 248, 0.16);
+      color: #ffffff;
+    }
+
+    .btn-drawer-blue {
+      width: 100%;
+      height: 38px;
+      margin-top: auto;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.58);
+      background: linear-gradient(180deg, rgba(14, 165, 233, 0.32) 0%, rgba(2, 132, 199, 0.20) 100%);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-drawer-blue:hover {
+      background: linear-gradient(90deg, #2563eb, #38bdf8);
+      border-color: #bae6fd;
+      color: #040d1e;
+    }
+
+    /* ================= RODAPÉ OFICIAL ================= */
+    .ellca-official-footer {
+      padding: 2px 2px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 11.5px;
+      color: #94a3b8;
+      flex-shrink: 0;
+    }
+
+    .footer-system-text {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      color: #94a3b8;
+    }
+
+    .footer-system-text strong { color: #f8fafc; font-weight: 700; }
+
+    .footer-right-actions {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-footer-support {
+      height: 28px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #cbd5e1;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-footer-support:hover {
+      border-color: #38bdf8;
+      color: #ffffff;
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    .btn-footer-sair {
+      height: 28px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      color: #fca5a5;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-footer-sair:hover { background: rgba(239, 68, 68, 0.28); color: #ffffff; }
+
+    @media (max-width: 1180px) {
+      .top-navbar { flex-wrap: wrap; }
+      .nav-links-side {
+        flex-wrap: wrap;
+        width: 100%;
+        justify-content: flex-end;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .toolbar-right-group { justify-content: stretch; }
+      .search-box-wrap, .sector-select { flex: 1 1 100%; }
+      body:not(.fit-screen-mode) .org-card,
+      body:not(.fit-screen-mode) .org-card.tier-gold,
+      body:not(.fit-screen-mode) .org-card.tier-silver,
+      body:not(.fit-screen-mode) .org-card.tier-bronze {
+        width: calc(50% - 8px);
+        min-width: 152px;
+        max-width: 230px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      body { padding: 10px 12px 14px; }
+      .hero-banner { padding: 12px 14px; }
+      .quick-stat-pill { min-width: 0; flex: 1 1 auto; }
+      body:not(.fit-screen-mode) .org-card,
+      body:not(.fit-screen-mode) .org-card.tier-gold,
+      body:not(.fit-screen-mode) .org-card.tier-silver,
+      body:not(.fit-screen-mode) .org-card.tier-bronze {
+        width: 100%;
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .top-navbar { gap: clamp(3px, 0.6vw, 6px); }
+      .nav-brand-side { gap: clamp(4px, 0.7vw, 6px); }
+      .nav-links-side { gap: clamp(2px, 0.35vw, 3px); }
+      .top-nav-link { padding: 3px clamp(4px, 0.8vw, 6px); font-size: clamp(7.5px, 1.45vw, 9px); }
+    }
+
+    @media (max-width: 640px) {
+      body.menu-hidden .top-navbar-collapse {
+        max-height: 60px;
+        opacity: 1;
+        transform: none;
+        pointer-events: auto;
+        margin-bottom: 0;
+      }
+
+      .nav-links-side { display: none; }
+      .mobile-menu-actions { display: inline-flex; }
+      .mobile-dropdown-panel { display: flex; }
+
+      .module-pill {
+        max-width: 155px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-size: 7.5px;
+        padding: 3px 8px;
+      }
+
+      .hero-actions-row .desktop-only-control { display: none !important; }
+    }
+
+    @media (max-width: 400px) {
+      .module-pill { display: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <button type="button" class="btn-exit-pure-fit" id="btnExitPureFit" title="Sair da visão exclusiva do organograma">
+    <span id="exitPureFitIco"></span>
+    <span>TAMANHO ORIGINAL</span>
+  </button>
+
+  <div class="page-container">
+
+    <!-- 1. BARRA SUPERIOR DE NAVEGAÇÃO (DESKTOP + BOTÃO SUSPENSO MOBILE) -->
+    <div class="top-navbar-collapse">
+      <header class="top-navbar">
+        <div class="nav-brand-side">
+          <a href="home.html" class="brand-logo" title="ELLCA">
+            <img src="img/logo_ellca.png" alt="Logo ELLCA"
+                 onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='inline-flex';" />
+            <span id="logoFallback" class="brand-fallback">🌀Ellca</span>
+          </a>
+
+          <span class="module-pill">
+            <span class="dot"></span>
+            <span id="navOrgStatus">REDES ONLINE • 12ms · ORGANOGRAMA</span>
+          </span>
+
+          <span class="user-avatar-ring" id="userAvatarInitials" title="Rodrigo Lopes">RL</span>
+        </div>
+
+        <!-- Botões compactos exibidos apenas no mobile (Voltar + Menu Suspenso) -->
+        <div class="mobile-menu-actions">
+          <button type="button" class="btn-back-circle" id="btnVoltarMobile" title="Voltar para a aba anterior" aria-label="Voltar para a aba anterior"></button>
+          <button type="button" class="btn-mobile-dropdown" id="btnToggleMobileDropdown" aria-expanded="false" aria-controls="mobileDropdownPanel">
+            <span id="iconMobileMenuBtn"></span>
+            <span>Menu</span>
+          </button>
+        </div>
+
+        <!-- Menu de navegação horizontal completo para desktop -->
+        <nav class="nav-links-side" aria-label="Menu do Portal">
+          <a href="home.html" class="top-nav-link" data-svg="home">HOME</a>
+          <a href="dashboard.html" class="top-nav-link" data-svg="pie">DASHBOARD</a>
+          <a href="planilha.html" class="top-nav-link" data-svg="sheet">PLANILHAS</a>
+          <a href="supervisor.html" class="top-nav-link" data-svg="shieldUser">SUPERVISÃO</a>
+          <a href="gerencial.html" class="top-nav-link" data-svg="crown">GERÊNCIA</a>
+          <a href="organograma.html" class="top-nav-link active" data-svg="sitemap">ORGANOGRAMA</a>
+          <button type="button" class="btn-back-circle" id="btnVoltarHome" title="Voltar para a aba anterior" aria-label="Voltar para a aba anterior"></button>
+        </nav>
+      </header>
+    </div>
+
+    <!-- 1B. MENU SUSPENSO MOBILE -->
+    <div class="mobile-dropdown-backdrop" id="mobileDropdownBackdrop"></div>
+    <div class="mobile-dropdown-panel" id="mobileDropdownPanel" aria-hidden="true">
+      <div class="mobile-dd-section-title">Navegação do Portal</div>
+      <div class="mobile-dd-nav-grid">
+        <a href="home.html" class="top-nav-link" data-svg="home">HOME</a>
+        <a href="dashboard.html" class="top-nav-link" data-svg="pie">DASHBOARD</a>
+        <a href="planilha.html" class="top-nav-link" data-svg="sheet">PLANILHAS</a>
+        <a href="supervisor.html" class="top-nav-link" data-svg="shieldUser">SUPERVISÃO</a>
+        <a href="gerencial.html" class="top-nav-link" data-svg="crown">GERÊNCIA</a>
+        <a href="organograma.html" class="top-nav-link active" data-svg="sitemap">ORGANOGRAMA</a>
+      </div>
+
+      <div class="mobile-dd-section-title">Controles do Organograma</div>
+      <div class="mobile-dd-controls-grid">
+        <button type="button" class="hero-btn hero-btn-cyan active" id="btnVisaoGeralMob" data-svg="sitemap">VISÃO GERAL</button>
+        <button type="button" class="hero-btn hero-btn-blue" id="btnToggleFitScreenMob">
+          <span id="iconFitScreenWrapMob"></span>
+          <span id="textFitScreenMob">AJUSTAR À TELA</span>
+        </button>
+        <button type="button" class="hero-btn hero-btn-blue" id="btnAutoPlayMob">
+          <span id="iconAutoPlayWrapMob"></span> <span id="txtAutoPlayMob">AUTOPLAY: ON</span>
+        </button>
+        <button type="button" class="hero-btn hero-btn-blue" id="btnBriefingOrgMob" data-svg="robot">BRIEFING IA</button>
+      </div>
+    </div>
+
+    <!-- 2. HERO BANNER EXECUTIVO -->
+    <section class="hero-banner">
+      <div class="hero-top-split">
+        <div class="hero-title-row">
+          <div class="hero-icon-box" id="heroMainIconBox"></div>
+          <div>
+            <div class="hero-greeting-pill tabular" id="orgGreetingPill">
+              <span id="orgGreetingIconWrap"></span>
+              <span id="orgGreetingText">Olá, Bom dia, Rodrigo Lopes • Carregando local e clima...</span>
+            </div>
+            <h1 class="hero-main-title" id="orgHeaderTitle">ORGANOGRAMA <span>CORPORATIVO</span></h1>
+            <p class="hero-subtitle" id="orgHeaderSubtitle">
+              Hierarquia, liderança setorial e equipes operacionais com acesso rápido a contatos e perfis da empresa.
+            </p>
+          </div>
+        </div>
+
+        <div class="hero-right-stats tabular">
+          <div class="quick-stat-pill">
+            <small>Liderança &amp; Setores</small>
+            <strong id="kpiTotalSetores">12 Áreas</strong>
+          </div>
+          <div class="quick-stat-pill">
+            <small>Estrutura Total</small>
+            <strong style="color:#fde047;" id="kpiTotalGeral">55 Pessoas</strong>
+          </div>
+          <div class="quick-stat-pill">
+            <small>Governança</small>
+            <strong style="color:#34d399;">Ativa</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAIXA ELLCA IA • INSIGHT -->
+      <div class="exec-ai-strip">
+        <div class="exec-ai-msg-wrap">
+          <span class="exec-ai-badge" id="execAiBadgeEl">
+            ELLCA IA • INSIGHT
+          </span>
+          <span class="exec-ai-text" id="insightMessageTxt">
+            12 lideranças setoriais mapeadas e equipes integradas sob coordenação e gerência operacional.
+          </span>
+        </div>
+
+        <div class="exec-ai-actions">
+          <button type="button" class="btn-ai-next" id="btnCycleInsight" title="Próximo insight da estrutura" aria-label="Próximo insight"></button>
+          <button type="button" class="btn-ai-trigger" id="btnBriefingOrg" title="Abrir Briefing com Inteligência Artificial">
+            BRIEFING IA
+          </button>
+        </div>
+      </div>
+
+      <!-- Barra de ações -->
+      <div class="hero-actions-row">
+        <span class="live-badge tabular" id="liveBadgeEl"></span>
+
+        <button type="button" class="hero-btn hero-btn-cyan active desktop-only-control" id="btnVisaoGeral" data-svg="sitemap">VISÃO GERAL</button>
+
+        <button type="button" class="hero-btn hero-btn-blue desktop-only-control" id="btnToggleFitScreen">
+          <span id="iconFitScreenWrap"></span>
+          <span id="textFitScreen">AJUSTAR À TELA</span>
+        </button>
+
+        <button type="button" class="hero-btn hero-btn-gold" id="btnFiltroFavoritos">
+          <span id="favStarIcon"></span> FAVORITOS (<span id="favCountTxt">0</span>)
+        </button>
+
+        <button type="button" class="hero-btn hero-btn-blue desktop-only-control" id="btnAutoPlay">
+          <span id="iconAutoPlayWrap"></span> <span id="txtAutoPlay">AUTOPLAY: ON</span>
+        </button>
+
+        <button type="button" class="hero-btn hero-btn-blue" id="btnVoltarEquipeHeader" style="display:none;" data-svg="arrowLeft">VOLTAR AO GERAL</button>
+
+        <button type="button" class="hero-btn hero-btn-menu-toggle desktop-only-control" id="btnToggleMenu" style="margin-left:auto;">
+          <span id="iconToggleMenuWrap"></span>
+          <span id="txtToggleMenu">OCULTAR MENU</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. BARRA DE FILTROS & PESQUISA -->
+    <div class="filter-toolbar">
+      <div class="category-pills" id="domainFilterGroup">
+        <button type="button" class="cat-btn active" data-domain="TODOS" data-svg="layers">Todos (12)</button>
+        <button type="button" class="cat-btn" data-domain="domain-operacao" data-svg="chartLine">Operação</button>
+        <button type="button" class="cat-btn" data-domain="domain-pessoas" data-svg="users">Pessoas</button>
+        <button type="button" class="cat-btn" data-domain="domain-estoque" data-svg="boxes">Estoque &amp; EPI</button>
+        <button type="button" class="cat-btn" data-domain="domain-suporte" data-svg="server">Suporte &amp; BI</button>
+      </div>
+
+      <div class="toolbar-right-group">
+        <select id="sectorJumpSelect" class="sector-select" title="Abrir equipe de um setor">
+          <option value="">Abrir equipe do setor...</option>
+        </select>
+
+        <div class="search-box-wrap" id="searchBoxWrap">
+          <input type="text" id="orgSearchInput" class="search-input" placeholder="Pesquisar integrante, cargo ou setor..." />
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. ÁREA DO ORGANOGRAMA -->
+    <section class="org-shell">
+      <div class="org-shell-header">
+        <span class="org-status-label ellipsis-single" id="orgStatusLabel"></span>
+
+        <div class="org-shell-actions">
+          <button type="button" class="btn-mini-pill" id="btnResetFilters" data-svg="filterClear">LIMPAR FILTROS</button>
+        </div>
+      </div>
+
+      <div class="org-stage" id="orgStage">
+        <div id="organogramaContainer"></div>
+      </div>
+    </section>
+
+    <!-- 5. RODAPÉ OFICIAL -->
+    <footer class="ellca-official-footer">
+      <div class="footer-system-text" id="footerSysText">
+        <span>Sistema ELLCA <strong>v2.5.0 · Max Star 2.0</strong></span>
+        <span>•</span>
+        <span>Módulo: <strong>Organograma Corporativo</strong></span>
+      </div>
+
+      <div class="footer-right-actions">
+        <button type="button" class="btn-footer-support" id="btnFooterSupport" title="Rodrigo.lopes@ellca2.com.br">Suporte</button>
+        <span style="color:#cbd5e1;" id="footerUserWrap">Olá, <strong id="footerUserName" style="color:#fff;">Rodrigo Lopes</strong></span>
+        <button type="button" class="btn-footer-sair" id="btnSairRodape" title="Sair do sistema">Sair</button>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- MODAL DE PERFIL INDIVIDUAL -->
+  <div class="perfil-modal-overlay" id="perfilModalOverlay">
+    <div class="perfil-modal-box">
+      <button type="button" class="modal-close-btn" id="btnFecharModal" title="Fechar" aria-label="Fechar"></button>
+      <img src="" alt="Foto" class="modal-avatar" id="modalAvatar" />
+      <div><span class="modal-badge" id="modalBadge">Setor</span></div>
+      <h3 class="modal-name" id="modalName">Nome</h3>
+      <p class="modal-role" id="modalRole">Função</p>
+      <p class="modal-bio" id="modalBio">Descrição das atividades.</p>
+
+      <div class="modal-actions">
+        <div class="modal-contact-row">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn-contact wpp" id="modalWpp" style="height:34px;"></a>
+          <a href="#" class="btn-contact mail" id="modalMail" style="height:34px;"></a>
+        </div>
+        <button type="button" class="btn-ver-equipe-modal" id="btnModalVerEquipe" style="display: none;"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DRAWER BRIEFING IA -->
+  <div class="details-drawer-backdrop" id="detailsBackdrop"></div>
+  <aside class="details-drawer" id="aiCopilotDrawer" aria-hidden="true">
+    <div class="details-drawer-top">
+      <h3><span id="aiDrawerTitleIco" style="color:#38bdf8;"></span> ELLCA IA • ESTRUTURA</h3>
+      <button type="button" class="details-drawer-close" id="btnFecharAiDrawer" title="Fechar Assistente IA" aria-label="Fechar Assistente IA"></button>
+    </div>
+
+    <div class="ai-briefing-card" id="aiBriefingOutput">
+      Carregando diagnóstico organizacional...
+    </div>
+
+    <div style="font-size:10px; font-weight:800; color:#fde047; text-transform:uppercase; letter-spacing:1px;">
+      Consultas Rápidas de Estrutura
+    </div>
+
+    <div class="ai-prompt-chips">
+      <button type="button" class="ai-chip-btn" data-ai-topic="geral" data-chip-ico="sitemap" data-chip-color="#38bdf8" data-chip-label="Resumo Hierárquico Geral">
+        <span>Resumo Hierárquico Geral</span>
+      </button>
+      <button type="button" class="ai-chip-btn" data-ai-topic="contingente" data-chip-ico="users" data-chip-color="#facc15" data-chip-label="Distribuição de Equipes por Setor">
+        <span>Distribuição de Equipes por Setor</span>
+      </button>
+      <button type="button" class="ai-chip-btn" data-ai-topic="liderancas" data-chip-ico="crown" data-chip-color="#34d399" data-chip-label="Mapa de Lideranças & Contatos">
+        <span>Mapa de Lideranças &amp; Contatos</span>
+      </button>
+    </div>
+
+    <button type="button" class="btn-drawer-blue" id="btnCopiarBriefingIA"></button>
+  </aside>
+
+  <script>
+    (function iniciarOrganogramaExecutivo() {
+      // ================= ESTADO GLOBAL INICIALIZADO NO TOPO =================
+      let isFitScreen = false;
+      let somenteFavoritos = false;
+      let viewMode = 'geral';
+      let activeLeaderId = null;
+      let activeDomain = 'TODOS';
+      let searchTerm = '';
+      let autoPlayAtivo = true;
+      let animacaoSequencialId = null;
+      let insightIdx = 0;
+
+      let modoIconeAtivo = 'nativo';
+      const cacheIconesSite = {};
+      let siteCdnDisponivel = null;
+
+      // ================= ÍCONES NATIVOS (FALLBACK LOCAL GARANTIDO) =================
+      const SVG_MAP = {
+        info: '<svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 16v-4.2"/><circle cx="12" cy="8.2" r="0.6" fill="currentColor" stroke="none"/></svg>',
+        star: '<svg class="ico-svg" viewBox="0 0 24 24"><polygon points="12 2.4 15 8.5 21.7 9.5 16.85 14.2 18 20.9 12 17.75 6 20.9 7.15 14.2 2.3 9.5 9 8.5 12 2.4"/></svg>',
+        starFilled: '<svg class="ico-svg" style="fill:currentColor;" viewBox="0 0 24 24"><polygon points="12 2.4 15 8.5 21.7 9.5 16.85 14.2 18 20.9 12 17.75 6 20.9 7.15 14.2 2.3 9.5 9 8.5 12 2.4"/></svg>',
+        pin: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M20.5 10c0 6.8-8.5 12.2-8.5 12.2S3.5 16.8 3.5 10a8.5 8.5 0 0 1 17 0z"/><circle cx="12" cy="10" r="2.8"/></svg>',
+        sun: '<svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.6"/><path d="M12 2v2.2M12 19.8V22M4.93 4.93l1.55 1.55M17.52 17.52l1.55 1.55M2 12h2.2M19.8 12H22M4.93 19.07l1.55-1.55M17.52 6.48l1.55-1.55"/></svg>',
+        moon: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M20.5 13.2A8.8 8.8 0 1 1 10.8 3.5a7 7 0 0 0 9.7 9.7z"/></svg>',
+        cloudSun: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 2.5v2M5.2 5.2l1.4 1.4M19.8 12h2M18.8 5.2l-1.4 1.4"/><path d="M15.8 12.5a3.8 3.8 0 0 0-5.6-3.9"/><path d="M13 21.5H7.2a4.8 4.8 0 1 1 4.7-5.8H13a2.9 2.9 0 0 1 0 5.8Z"/></svg>',
+        cloud: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M17.5 19H9a6.8 6.8 0 1 1 6.5-8.8h2a4.4 4.4 0 1 1 0 8.8Z"/></svg>',
+        rain: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M4.5 14.8A6.8 6.8 0 1 1 15.6 8.2h1.9a4.4 4.4 0 0 1 2.3 8.1"/><path d="M16 14.5v5.5M8 14.5v5.5M12 16.5v5.5"/></svg>',
+        bolt: '<svg class="ico-svg" viewBox="0 0 24 24"><polygon points="13 2.2 3.5 13.8 11.8 13.8 11 21.8 20.5 10.2 12.2 10.2 13 2.2"/></svg>',
+        check: '<svg class="ico-svg" viewBox="0 0 24 24"><polyline points="20 6.5 9.5 17 4.5 12"/></svg>',
+        arrowLeft: '<svg class="ico-svg" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>',
+        layers: '<svg class="ico-svg" viewBox="0 0 24 24"><polygon points="12 2.5 2.5 7.5 12 12.5 21.5 7.5 12 2.5"/><polyline points="2.5 16.8 12 21.5 21.5 16.8"/><polyline points="2.5 12.2 12 17 21.5 12.2"/></svg>',
+        pie: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M21 15.8A9.5 9.5 0 1 1 8.2 3"/><path d="M21.5 12A9.5 9.5 0 0 0 12 2.5V12z"/></svg>',
+        sheet: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M14.2 2.5H6.2a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11.6a2 2 0 0 0 2-2V8z"/><polyline points="14.2 2.5 14.2 8 19.8 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>',
+        crown: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="m2.5 4.8 2.8 11.4h13.4l2.8-11.4-5.7 6.5L12 4.8l-3.8 6.5-5.7-6.5z"/><line x1="5" y1="19.8" x2="19" y2="19.8"/></svg>',
+        shield: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 21.8s7.8-3.9 7.8-9.8V5.2L12 2.4 4.2 5.2V12c0 5.9 7.8 9.8 7.8 9.8z"/></svg>',
+        shieldUser: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 21.8s7.8-3.9 7.8-9.8V5.2L12 2.4 4.2 5.2V12c0 5.9 7.8 9.8 7.8 9.8z"/><circle cx="12" cy="10.2" r="2.4"/></svg>',
+        users: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M16.5 20.5v-1.8a3.8 3.8 0 0 0-3.8-3.8H5.8A3.8 3.8 0 0 0 2 18.7v1.8"/><circle cx="9.2" cy="7.5" r="3.6"/><path d="M22 20.5v-1.8a3.6 3.6 0 0 0-2.7-3.5"/><path d="M15.8 3.9a3.6 3.6 0 0 1 0 7.2"/></svg>',
+        userCheck: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M15.5 20.5v-1.8a3.8 3.8 0 0 0-3.8-3.8H5.8A3.8 3.8 0 0 0 2 18.7v1.8"/><circle cx="8.8" cy="7.5" r="3.6"/><polyline points="17 11.2 19.2 13.4 22.8 9.4"/></svg>',
+        userSlash: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="17" y1="8" x2="22" y2="13"/><line x1="22" y1="8" x2="17" y2="13"/></svg>',
+        idCard: '<svg class="ico-svg" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.2"/><circle cx="8.5" cy="11" r="2.1"/><path d="M5.5 16.5c.7-1.6 2.1-2.3 3-2.3s2.3.7 3 2.3"/><line x1="14.5" y1="10" x2="18.5" y2="10"/><line x1="14.5" y1="14" x2="18.5" y2="14"/></svg>',
+        home: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="m3 9.5 9-7 9 7V20a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9.2 22 9.2 12.5 14.8 12.5 14.8 22"/></svg>',
+        sitemap: '<svg class="ico-svg" viewBox="0 0 24 24"><rect x="9" y="2.4" width="6" height="4.8" rx="1.1"/><rect x="2.4" y="16.8" width="6" height="4.8" rx="1.1"/><rect x="15.6" y="16.8" width="6" height="4.8" rx="1.1"/><path d="M12 7.2v4.8M5.4 16.8V12h13.2v4.8"/></svg>',
+        pause: '<svg class="ico-svg" viewBox="0 0 24 24"><rect x="6" y="4" width="4.2" height="16" rx="1"/><rect x="13.8" y="4" width="4.2" height="16" rx="1"/></svg>',
+        play: '<svg class="ico-svg" viewBox="0 0 24 24"><polygon points="5.5 3.5 19.5 12 5.5 20.5 5.5 3.5"/></svg>',
+        eyeOff: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M17.9 17.9A10 10 0 0 1 12 20c-6.8 0-10.5-8-10.5-8a18 18 0 0 1 4.9-5.8M9.9 4.3A9 9 0 0 1 12 4c6.8 0 10.5 8 10.5 8a18 18 0 0 1-2.1 3.1m-6.6-1a3 3 0 1 1-4.2-4.2"/><line x1="2" y1="2" x2="22" y2="22"/></svg>',
+        menu: '<svg class="ico-svg" viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>',
+        search: '<svg class="ico-svg search-ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><line x1="20.8" y1="20.8" x2="16.4" y2="16.4"/></svg>',
+        chevronRight: '<svg class="ico-svg" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>',
+        close: '<svg class="ico-svg" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
+        headset: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M3.2 18v-6a8.8 8.8 0 0 1 17.6 0v6"/><path d="M20.8 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3.2 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3.2z"/></svg>',
+        logout: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M9.2 21H5.2a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>',
+        chartLine: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>',
+        boxes: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>',
+        server: '<svg class="ico-svg" viewBox="0 0 24 24"><rect x="2.5" y="3" width="19" height="7" rx="1.8"/><rect x="2.5" y="14" width="19" height="7" rx="1.8"/><line x1="6.5" y1="6.5" x2="6.51" y2="6.5"/><line x1="6.5" y1="17.5" x2="6.51" y2="17.5"/></svg>',
+        compress: '<svg class="ico-svg" viewBox="0 0 24 24"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>',
+        expand: '<svg class="ico-svg" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>',
+        filterClear: '<svg class="ico-svg" viewBox="0 0 24 24"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>',
+        whatsapp: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>',
+        mail: '<svg class="ico-svg" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.2"/><polyline points="21.5 6.5 12 13 2.5 6.5"/></svg>',
+        sparkles: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>',
+        robot: '<svg class="ico-svg" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2.5"/><path d="M12 2v6"/><circle cx="12" cy="2" r="1"/><path d="M9 14h.01M15 14h.01"/></svg>',
+        rotate: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><polyline points="21 3 21 8 16 8"/></svg>',
+        copy: '<svg class="ico-svg" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>'
+      };
+
+      // ================= ÍCONES DO SITE (LUCIDE CDN) COM FALLBACK NATIVO =================
+      const SITE_ICON_CDN = "https://unpkg.com/lucide-static@0.469.0/icons/";
+      const LUCIDE_NAME_MAP = {
+        info: "info",
+        star: "star",
+        starFilled: "star",
+        pin: "map-pin",
+        sun: "sun",
+        moon: "moon",
+        cloudSun: "cloud-sun",
+        cloud: "cloud",
+        rain: "cloud-rain",
+        bolt: "zap",
+        check: "check",
+        arrowLeft: "arrow-left",
+        layers: "layers",
+        pie: "pie-chart",
+        sheet: "file-spreadsheet",
+        crown: "crown",
+        shield: "shield",
+        shieldUser: "shield-check",
+        users: "users",
+        userCheck: "user-check",
+        userSlash: "user-x",
+        idCard: "id-card",
+        home: "home",
+        sitemap: "network",
+        pause: "pause",
+        play: "play",
+        eyeOff: "eye-off",
+        menu: "menu",
+        search: "search",
+        chevronRight: "chevron-right",
+        close: "x",
+        headset: "headphones",
+        logout: "log-out",
+        chartLine: "trending-up",
+        boxes: "boxes",
+        server: "server",
+        compress: "minimize-2",
+        expand: "maximize-2",
+        filterClear: "filter-x",
+        whatsapp: "message-circle",
+        mail: "mail",
+        sparkles: "sparkles",
+        robot: "bot",
+        rotate: "rotate-cw",
+        copy: "copy"
+      };
+
+      function svg(name) {
+        if (modoIconeAtivo === 'site' && siteCdnDisponivel === true && cacheIconesSite[name]) {
+          return cacheIconesSite[name];
+        }
+        return SVG_MAP[name] || SVG_MAP.info;
+      }
+
+      function normalizarSvgExterno(rawSvg, name) {
+        if (!rawSvg || !rawSvg.includes('<svg')) return null;
+        const extraClass = name === 'search' ? 'ico-svg search-ico' : 'ico-svg';
+        const filledStyle = name === 'starFilled' ? ' style="fill:currentColor;"' : '';
+        return rawSvg
+          .replace(/<svg\b([^>]*)>/i, `<svg class="${extraClass}"${filledStyle} viewBox="0 0 24 24">`)
+          .replace(/class="[^"]*"/i, `class="${extraClass}"`);
+      }
+
+      async function tentarAtivarIconesDoSite() {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 1400);
+
+        try {
+          const probeUrl = `${SITE_ICON_CDN}${LUCIDE_NAME_MAP.layers}.svg`;
+          const probeResp = await fetch(probeUrl, { signal: controller.signal, cache: 'force-cache' });
+          if (!probeResp.ok) throw new Error('HTTP ' + probeResp.status);
+
+          const probeText = await probeResp.text();
+          const parsedProbe = normalizarSvgExterno(probeText, 'layers');
+          if (!parsedProbe) throw new Error('SVG inválido');
+
+          cacheIconesSite['layers'] = parsedProbe;
+
+          const entries = Object.entries(LUCIDE_NAME_MAP).filter(([k]) => k !== 'layers');
+          await Promise.allSettled(
+            entries.map(async ([key, slug]) => {
+              const r = await fetch(`${SITE_ICON_CDN}${slug}.svg`, { signal: controller.signal, cache: 'force-cache' });
+              if (!r.ok) return;
+              const txt = await r.text();
+              const clean = normalizarSvgExterno(txt, key);
+              if (clean) cacheIconesSite[key] = clean;
+            })
+          );
+
+          clearTimeout(timer);
+          siteCdnDisponivel = true;
+          modoIconeAtivo = 'site';
+          reaplicarTodosOsIcones();
+          renderizarAtual();
+        } catch {
+          clearTimeout(timer);
+          siteCdnDisponivel = false;
+          modoIconeAtivo = 'nativo';
+        }
+      }
+
+      // ================= DADOS DO ORGANOGRAMA =================
+      const ORGANOGRAMA_DADOS = {
+        gerenciaContrato: {
+          nivel: 'Gerência de Contrato',
+          tier: 'tier-gold',
+          nome: 'Jean Francisquini',
+          funcao: 'Gerente de Contrato',
+          descricao: 'Gestão executiva do contrato, relacionamento institucional e direcionamento estratégico.',
+          foto: 'organograma/Jean.jpg',
+          fallbackFoto: 'https://ui-avatars.com/api/?name=Jean+Francisquini&background=78350f&color=fde68a&size=128',
+          whatsapp: '5591999990001',
+          email: 'jean.francisquini@ellca2.com.br'
+        },
+        gerenciaOperacional: {
+          nivel: 'Gerência Operacional',
+          tier: 'tier-silver',
+          nome: 'Arioston Paixão',
+          funcao: 'Gerente Operacional',
+          descricao: 'Supervisão geral das operações, cumprimento de metas contratuais e eficiência de campo.',
+          foto: 'organograma/Arioston.jpg',
+          fallbackFoto: 'https://ui-avatars.com/api/?name=Arioston+Paixao&background=334155&color=f1f5f9&size=128',
+          whatsapp: '5591999990002',
+          email: 'arioston.paixao@ellca2.com.br'
+        },
+        coordenacaoOperacional: {
+          nivel: 'Coordenação Operacional',
+          tier: 'tier-bronze',
+          nome: 'Jhonattan Alencar',
+          funcao: 'Coordenador Operacional',
+          descricao: 'Coordenação direta das frentes de serviço, planejamento diário e integração entre setores.',
+          foto: 'organograma/Jhonattan.jpg',
+          fallbackFoto: 'https://ui-avatars.com/api/?name=Jhonattan+Alencar&background=7c2d12&color=fdba74&size=128',
+          whatsapp: '5591999990003',
+          email: 'jhonattan.alencar@ellca2.com.br'
+        },
+        lideres: [
+          {
+            id: 'almox_epi',
+            setor: 'Almox. EPI e EPC',
+            domainClass: 'domain-estoque',
+            nome: 'Lilianne Lima',
+            funcao: 'Técnica de Segurança',
+            descricao: 'Controle de estoque, inspeção, validade e entrega de EPIs e EPCs às equipes.',
+            foto: 'organograma/Lilianne.jpg',
+            fallbackFoto: 'https://ui-avatars.com/api/?name=Lilianne+Lima&background=0c4a6e&color=7dd3fc&size=128',
+            whatsapp: '5591999990011',
+            email: 'lilianne.lima@ellca2.com.br',
+            equipe: [
+              { nome: 'Ciro Santos', funcao: 'Almoxarife', descricao: 'Separação de kits de segurança, registro de fichas e controle de CA.', foto: 'organograma/Epi.jpg', fallbackFoto: 'https://ui-avatars.com/api/?name=Ciro+Santos&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990108', email: 'epi@ellca2.com.br' },
+              { nome: 'Ismael Pereira', funcao: 'Jovem Aprendiz', descricao: 'Separação de kits de segurança, registro de fichas e controle de CA.', foto: 'organograma/Epi.jpg', fallbackFoto: 'https://ui-avatars.com/api/?name=Ismael+Pereira&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990108', email: 'epi@ellca2.com.br' },
+              { nome: 'Lucas Palheta', funcao: 'Almoxarife', descricao: 'Separação de kits de segurança, registro de fichas e controle de CA.', foto: 'organograma/Epi.jpg', fallbackFoto: 'https://ui-avatars.com/api/?name=Lucas+Palheta&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990108', email: 'epi@ellca2.com.br' },
+              { nome: 'Victor Matos', funcao: 'Almoxarife', descricao: 'Separação de kits de segurança, registro de fichas e controle de CA.', foto: 'organograma/Epi.jpg', fallbackFoto: 'https://ui-avatars.com/api/?name=Victor+Matos&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990108', email: 'epi@ellca2.com.br' }
+            ]
+          },
+          {
+            id: 'almoxarifado',
+            setor: 'Almoxarifado',
+            domainClass: 'domain-estoque',
+            nome: 'Adriana Souza',
+            funcao: 'Supervisora de Almoxarifado',
+            descricao: 'Gestão de estoque, recebimento, inventário e abastecimento de materiais operacionais.',
+            foto: 'organograma/Adriana.jpg',
+            fallbackFoto: 'https://ui-avatars.com/api/?name=Adriana+Souza&background=0c4a6e&color=7dd3fc&size=128',
+            whatsapp: '5591999990012',
+            email: 'adriana.souza@ellca2.com.br',
+            equipe: [
+              { nome: 'Larissa Melo', funcao: 'Assistente Administrativo', descricao: 'Função Medição e Baixa de Material.', foto: 'organograma/Larissa_Melo.jpeg', fallbackFoto: 'https://ui-avatars.com/api/?name=Larissa+Melo&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990109', email: 'almoxarifado@ellca2.com.br' },
+              { nome: 'Ajozildo Teixeira', funcao: 'Eletricista', descricao: 'Função Medição e Baixa de Material.', foto: 'organograma/Ajozildo_Teixeira.jpeg', fallbackFoto: 'https://ui-avatars.com/api/?name=Ajozildo+Teixeira&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990109', email: 'almoxarifado@ellca2.com.br' },
+              { nome: 'Glauskelly Gomes', funcao: 'Analista Administrativo', descricao: 'Assistente SAP e controle de movimentações.', foto: 'organograma/Glauskelly_Gomes.jpeg', fallbackFoto: 'https://ui-avatars.com/api/?name=Glauskelly+Gomes&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990109', email: 'almoxarifado@ellca2.com.br' },
+              { nome: 'Elizangela Lima', funcao: 'Assistente Administrativo', descricao: 'Gestão de Material e Baixa de Materiais.', foto: 'organograma/Elizangela_Lima.jpeg', fallbackFoto: 'https://ui-avatars.com/api/?name=Elizangela+Lima&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990109', email: 'almoxarifado@ellca2.com.br' },
+              { nome: 'Eduarda Silva', funcao: 'Assistente Administrativo', descricao: 'Gestão de Material e Baixa de Materiais.', foto: 'organograma/Eduarda_Silva.jpeg', fallbackFoto: 'https://ui-avatars.com/api/?name=Eduarda+Silva&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990109', email: 'almoxarifado@ellca2.com.br' },
+              { nome: 'Lucas Lima', funcao: 'Eletricista', descricao: 'Parametrização de MTR e Montagem de CS.', foto: 'organograma/Lucas_Lima.jpg', fallbackFoto: 'https://ui-avatars.com/api/?name=Lucas+Lima&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990109', email: 'almoxarifado@ellca2.com.br' },
+              { nome: 'Willian Alencar', funcao: 'Eletricista', descricao: 'Parametrização de MTR e Montagem de CS.', foto: 'organograma/Willian_Alencar.jpg', fallbackFoto: 'https://ui-avatars.com/api/?name=Willian+Alencar&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990109', email: 'almoxarifado@ellca2.com.br' },
+              { nome: 'Eduardo Maia', funcao: 'Eletricista', descricao: 'Gestão de Material e Controle de Estoque.', foto: 'organograma/Eduardo_Maia.jpg', fallbackFoto: 'https://ui-avatars.com/api/?name=Eduardo+Maia&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990109', email: 'almoxarifado@ellca2.com.br' },
+              { nome: 'André Acacio', funcao: 'Almoxarife', descricao: 'Gestão de Materiais e Controle de Estoque.', foto: 'organograma/Andre_Acacio.jpeg', fallbackFoto: 'https://ui-avatars.com/api/?name=Andre+Acacio&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990109', email: 'almoxarifado@ellca2.com.br' },
+              { nome: 'Domingos Janiel', funcao: 'Almoxarife', descricao: 'Gestão de Materiais e Controle de Estoque.', foto: 'organograma/Domingos_Janiel.jpg', fallbackFoto: 'https://ui-avatars.com/api/?name=Domingos+Janiel&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990109', email: 'almoxarifado@ellca2.com.br' },
+              { nome: 'Lorhenzo Rodrigo', funcao: 'Auxiliar de Almoxarife', descricao: 'Gestão de Materiais e Controle de Estoque.', foto: 'organograma/Lorhenzo_Rodrigo.jpg', fallbackFoto: 'https://ui-avatars.com/api/?name=Lorhenzo+Rodrigo&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990109', email: 'almoxarifado@ellca2.com.br' },
+              { nome: 'Victor Matheus', funcao: 'Almoxarife', descricao: 'Gestão de Materiais e Controle de Estoque.', foto: 'organograma/Victor_Matheus.jpeg', fallbackFoto: 'https://ui-avatars.com/api/?name=Victor+Matheus&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990109', email: 'almoxarifado@ellca2.com.br' }
+            ]
+          },
+          {
+            id: 'backoffice',
+            setor: 'Backoffice',
+            domainClass: 'domain-pessoas',
+            nome: 'Suellem Nunes',
+            funcao: 'Analista Administrativo',
+            descricao: 'Controle de processos administrativos, faturamento, medições e suporte operacional.',
+            foto: 'organograma/Suellem.jpg',
+            fallbackFoto: 'https://ui-avatars.com/api/?name=Suellem+Nunes&background=0c4a6e&color=7dd3fc&size=128',
+            whatsapp: '5591999990005',
+            email: 'suellem.nunes@ellca2.com.br',
+            equipe: [
+              { nome: 'Colaborador Backoffice 01', funcao: 'Assistente Administrativo', descricao: 'Conferência documental, lançamento de notas e controle de arquivos.', foto: 'organograma/Backoffice.jpg', fallbackFoto: 'https://ui-avatars.com/api/?name=Backoffice+01&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990102', email: 'backoffice@ellca2.com.br' }
+            ]
+          },
+          {
+            id: 'dados_bi',
+            setor: 'Dados e Inteligência (BI)',
+            domainClass: 'domain-suporte',
+            nome: 'Rodrigo Lopes',
+            funcao: 'Analista de Dados',
+            descricao: 'Desenvolvimento de dashboards gerenciais, automações e inteligência de indicadores.',
+            foto: 'organograma/Rodrigo_Lopes.jpeg',
+            fallbackFoto: 'https://ui-avatars.com/api/?name=Rodrigo+Lopes&background=0c4a6e&color=7dd3fc&size=128',
+            whatsapp: '5591999990013',
+            email: 'Rodrigo.lopes@ellca2.com.br',
+            equipe: [
+              { nome: 'Colaborador BI 01', funcao: 'Assistente de Dados', descricao: 'Atualização de bases operacionais, validação de registros e suporte aos painéis.', foto: 'organograma/Dados.jpg', fallbackFoto: 'https://ui-avatars.com/api/?name=Dados+01&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990110', email: 'dados@ellca2.com.br' }
+            ]
+          },
+          {
+            id: 'dp',
+            setor: 'DP',
+            domainClass: 'domain-pessoas',
+            nome: 'Vanessa Soares',
+            funcao: 'Analista Administrativo',
+            descricao: 'Gestão de departamento pessoal, ponto eletrônico, folha de pagamento e benefícios.',
+            foto: 'organograma/Vanessa.jpg',
+            fallbackFoto: 'https://ui-avatars.com/api/?name=Vanessa+Soares&background=0c4a6e&color=7dd3fc&size=128',
+            whatsapp: '5591999990006',
+            email: 'vanessa.soares@ellca2.com.br',
+            equipe: [
+              { nome: 'Colaborador DP 01', funcao: 'Assistente de Depto. Pessoal', descricao: 'Apuração de frequência, controle de férias, atestados e admissões.', foto: 'organograma/Dp.jpg', fallbackFoto: 'https://ui-avatars.com/api/?name=DP+01&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990103', email: 'dp@ellca2.com.br' }
+            ]
+          },
+          {
+            id: 'frota',
+            setor: 'Frota',
+            domainClass: 'domain-operacao',
+            nome: 'Alex Caldeira',
+            funcao: 'Supervisor de Frota',
+            descricao: 'Controle de veículos, manutenções preventivas/corretivas, abastecimento e rastreamento.',
+            foto: 'organograma/Alex.jpg',
+            fallbackFoto: 'https://ui-avatars.com/api/?name=Alex+Caldeira&background=0c4a6e&color=7dd3fc&size=128',
+            whatsapp: '5591999990010',
+            email: 'alex.caldeira@ellca2.com.br',
+            equipe: [
+              { nome: 'Colaborador Frota 01', funcao: 'Assistente de Frota', descricao: 'Checklist veicular, agendamento de oficinas e controle de combustível.', foto: 'organograma/Frota.jpg', fallbackFoto: 'https://ui-avatars.com/api/?name=Frota+01&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990107', email: 'frota@ellca2.com.br' }
+            ]
+          },
+          {
+            id: 'infraestrutura',
+            setor: 'Infraestrutura',
+            domainClass: 'domain-suporte',
+            nome: 'Jacqueline Pimentel',
+            funcao: 'Analista Administrativo',
+            descricao: 'Gestão da infraestrutura predial, manutenção de bases operacionais e suporte logístico.',
+            foto: 'organograma/Jacqueline.jpg',
+            fallbackFoto: 'https://ui-avatars.com/api/?name=Jacqueline+Pimentel&background=0c4a6e&color=7dd3fc&size=128',
+            whatsapp: '5591999990009',
+            email: 'jacqueline.pimentel@ellca2.com.br',
+            equipe: [
+              { nome: 'Colaborador Infra 01', funcao: 'Auxiliar de Infraestrutura', descricao: 'Manutenção predial, apoio operacional e controle de serviços gerais.', foto: 'organograma/Infra.jpg', fallbackFoto: 'https://ui-avatars.com/api/?name=Infra+01&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990106', email: 'infra@ellca2.com.br' }
+            ]
+          },
+          {
+            id: 'programacao',
+            setor: 'Programação',
+            domainClass: 'domain-operacao',
+            nome: 'Jadison Santos',
+            funcao: 'Técnico em Eletrotécnica',
+            descricao: 'Planejamento, roteirização e programação diária das ordens de serviço e equipes.',
+            foto: 'organograma/Jadison.jpg',
+            fallbackFoto: 'https://ui-avatars.com/api/?name=Jadison+Santos&background=0c4a6e&color=7dd3fc&size=128',
+            whatsapp: '5591999990015',
+            email: 'jadison.santos@ellca2.com.br',
+            equipe: [
+              { nome: 'Colaborador Programação 01', funcao: 'Programador de Serviços', descricao: 'Distribuição de OS, controle de prazos e acompanhamento de execução.', foto: 'organograma/Programacao.jpg', fallbackFoto: 'https://ui-avatars.com/api/?name=Programacao+01&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990112', email: 'programacao@ellca2.com.br' }
+            ]
+          },
+          {
+            id: 'projeto',
+            setor: 'Projeto',
+            domainClass: 'domain-operacao',
+            nome: 'Fabio de Lima',
+            funcao: 'Técnico em Eletrotécnica',
+            descricao: 'Elaboração, análise técnica e acompanhamento de projetos elétricos e obras.',
+            foto: 'organograma/Fabio_Lima.jpeg',
+            fallbackFoto: 'https://ui-avatars.com/api/?name=Fabio+de+Lima&background=0c4a6e&color=7dd3fc&size=128',
+            whatsapp: '5591999990014',
+            email: 'fabio.lima@ellca2.com.br',
+            equipe: [
+              { nome: 'Colaborador Projeto 01', funcao: 'Projetista / Cadista', descricao: 'Desenho técnico, levantamento em campo e atualização de croquis.', foto: 'organograma/Projeto.jpg', fallbackFoto: 'https://ui-avatars.com/api/?name=Projeto+01&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990111', email: 'projeto@ellca2.com.br' }
+            ]
+          },
+          {
+            id: 'rh',
+            setor: 'Recursos Humanos',
+            domainClass: 'domain-pessoas',
+            nome: 'Eduarda Ribeiro',
+            funcao: 'Analista de RH',
+            descricao: 'Recrutamento e seleção, integração de colaboradores, treinamentos e clima interno.',
+            foto: 'organograma/Eduarda.jpg',
+            fallbackFoto: 'https://ui-avatars.com/api/?name=Eduarda+Ribeiro&background=0c4a6e&color=7dd3fc&size=128',
+            whatsapp: '5591999990007',
+            email: 'eduarda.ribeiro@ellca2.com.br',
+            equipe: [
+              { nome: 'Colaborador RH 01', funcao: 'Assistente de RH', descricao: 'Triagem de candidatos, agendamento de entrevistas e integração.', foto: 'organograma/Rh.jpg', fallbackFoto: 'https://ui-avatars.com/api/?name=RH+01&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990104', email: 'rh@ellca2.com.br' }
+            ]
+          },
+          {
+            id: 'sesmt',
+            setor: 'SESMT',
+            domainClass: 'domain-suporte',
+            nome: 'Vinicius Alves',
+            funcao: 'Engenheiro de Segurança',
+            descricao: 'Coordenação de segurança do trabalho, prevenção de acidentes, DSC e normas regulamentadoras.',
+            foto: 'organograma/Vinicius.jpg',
+            fallbackFoto: 'https://ui-avatars.com/api/?name=Vinicius+Alves&background=0c4a6e&color=7dd3fc&size=128',
+            whatsapp: '5591999990008',
+            email: 'vinicius.alves@ellca2.com.br',
+            equipe: [
+              { nome: 'Colaborador SESMT 01', funcao: 'Técnico de Segurança do Trabalho', descricao: 'Inspeções de campo, acompanhamento de equipes e controle de APR.', foto: 'organograma/Sesmt.jpg', fallbackFoto: 'https://ui-avatars.com/api/?name=SESMT+01&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990105', email: 'sesmt@ellca2.com.br' }
+            ]
+          },
+          {
+            id: 'ti',
+            setor: 'Tecnologia da Informação',
+            domainClass: 'domain-suporte',
+            nome: 'Endel Amaral',
+            funcao: 'Analista de TI',
+            descricao: 'Gestão de infraestrutura de rede, sistemas internos, suporte técnico e hardware.',
+            foto: 'organograma/Endel.jpg',
+            fallbackFoto: 'https://ui-avatars.com/api/?name=Endel+Amaral&background=0c4a6e&color=7dd3fc&size=128',
+            whatsapp: '5591999990004',
+            email: 'endel.amaral@ellca2.com.br',
+            equipe: [
+              { nome: 'Colaborador TI 01', funcao: 'Técnico de Suporte de TI', descricao: 'Atendimento de chamados internos, manutenção de estações e redes.', foto: 'organograma/Suporte.jpg', fallbackFoto: 'https://ui-avatars.com/api/?name=Suporte+TI&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990101', email: 'ti@ellca2.com.br' }
+            ]
+          }
+        ]
+      };
+
+      const INSIGHTS_LISTA = [
+        "12 lideranças setoriais mapeadas e equipes integradas sob coordenação e gerência operacional.",
+        "Almoxarifado e EPI/EPC concentram o maior contingente de apoio logístico e controle de materiais.",
+        "Programação, Projeto e Frota sustentam o alinhamento diário das frentes em campo."
+      ];
+
+      function capitalizarPrimeira(texto) {
+        const limpo = String(texto || '').trim();
+        if (!limpo) return '';
+        return limpo.charAt(0).toUpperCase() + limpo.slice(1).toLowerCase();
+      }
+
+      function formatarNomeSobrenome(nome) {
+        const partes = String(nome || 'Rodrigo Lopes').trim().split(/\s+/).filter(Boolean);
+        if (partes.length === 0) return 'Rodrigo Lopes';
+        if (partes.length === 1) return capitalizarPrimeira(partes[0]);
+        return `${capitalizarPrimeira(partes[0])} ${capitalizarPrimeira(partes[partes.length - 1])}`;
+      }
+
+      const usuarioAtual = sessionStorage.getItem('ellca_user_name') || 'Rodrigo Lopes';
+      const nomeExibicao = formatarNomeSobrenome(usuarioAtual);
+
+      function obterIniciais(nome) {
+        const partes = String(nome || 'RL').trim().split(/\s+/);
+        if (partes.length === 1) return partes[0].slice(0, 2).toUpperCase();
+        return (partes[0][0] + partes[partes.length - 1][0]).toUpperCase();
+      }
+
+      document.getElementById('footerUserName').textContent = nomeExibicao;
+      document.getElementById('userAvatarInitials').textContent = obterIniciais(nomeExibicao);
+      document.getElementById('userAvatarInitials').title = nomeExibicao;
+
+      // ================= SAUDAÇÃO + LOCAL + TEMPERATURA + HORÁRIO =================
+      const estadoClima = {
+        cidade: 'Ananindeua - PA',
+        temperatura: '--°C',
+        icone: 'cloudSun'
+      };
+
+      function obterSaudacao(hora) {
+        if (hora >= 5 && hora < 12) return 'Bom dia';
+        if (hora >= 12 && hora < 18) return 'Boa tarde';
+        return 'Boa noite';
+      }
+
+      function mapearIconeClima(weatherCode, isDay) {
+        if (weatherCode === 0) return isDay ? 'sun' : 'moon';
+        if ([1, 2, 3].includes(weatherCode)) return isDay ? 'cloudSun' : 'moon';
+        if ([51, 53, 55, 61, 63, 65, 80, 81, 82].includes(weatherCode)) return 'rain';
+        if ([95, 96, 99].includes(weatherCode)) return 'bolt';
+        return 'cloud';
+      }
+
+      function renderizarSaudacaoCompleta() {
+        const agora = new Date();
+        const h = agora.getHours();
+        const hh = String(h).padStart(2, '0');
+        const mm = String(agora.getMinutes()).padStart(2, '0');
+        const ss = String(agora.getSeconds()).padStart(2, '0');
+        const saudacao = obterSaudacao(h);
+
+        const iconWrap = document.getElementById('orgGreetingIconWrap');
+        const textEl = document.getElementById('orgGreetingText');
+        const clockEl = document.getElementById('liveClockTxt');
+
+        if (iconWrap) iconWrap.innerHTML = svg(estadoClima.icone);
+        if (textEl) {
+          textEl.innerHTML = `
+            <span class="pill-item">Olá, ${saudacao}, ${nomeExibicao}</span>
+            <span class="pill-sep">•</span>
+            <span class="pill-item">${svg('pin')}${estadoClima.cidade}</span>
+            <span class="pill-sep">•</span>
+            <span class="pill-item pill-temp">${estadoClima.temperatura}</span>
+            <span class="pill-sep">•</span>
+            <span class="pill-item pill-clock">${hh}:${mm}:${ss}</span>
+          `;
+        }
+        if (clockEl) clockEl.textContent = `Organograma · ${hh}:${mm}`;
+      }
+
+      async function buscarClimaELocalizacao(lat, lon, cidadePadrao = null) {
+        try {
+          const meteoUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code,is_day&timezone=auto`;
+          const meteoResp = await fetch(meteoUrl);
+          if (meteoResp.ok) {
+            const meteoData = await meteoResp.json();
+            if (meteoData.current) {
+              estadoClima.temperatura = `${Math.round(meteoData.current.temperature_2m)}°C`;
+              estadoClima.icone = mapearIconeClima(meteoData.current.weather_code, meteoData.current.is_day === 1);
+            }
+          }
+
+          if (!cidadePadrao) {
+            const geoUrl = `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=pt`;
+            const geoResp = await fetch(geoUrl);
+            if (geoResp.ok) {
+              const geoData = await geoResp.json();
+              const cidadeRaw = geoData.city || geoData.locality || 'Ananindeua';
+              const cidade = capitalizarPrimeira(cidadeRaw);
+              const uf = (geoData.principalSubdivisionCode || 'BR-PA').replace('BR-', '').toUpperCase();
+              estadoClima.cidade = `${cidade} - ${uf}`;
+            }
+          } else {
+            estadoClima.cidade = cidadePadrao;
+          }
+        } catch (err) {
+          console.warn('Falha ao buscar clima/localização:', err);
+        } finally {
+          renderizarSaudacaoCompleta();
+        }
+      }
+
+      function iniciarLocalizacaoClima() {
+        const defaultLat = -1.3656;
+        const defaultLon = -48.3722;
+        if ('geolocation' in navigator) {
+          navigator.geolocation.getCurrentPosition(
+            (pos) => buscarClimaELocalizacao(pos.coords.latitude, pos.coords.longitude),
+            () => buscarClimaELocalizacao(defaultLat, defaultLon, 'Ananindeua - PA'),
+            { timeout: 6000, maximumAge: 600000 }
+          );
+        } else {
+          buscarClimaELocalizacao(defaultLat, defaultLon, 'Ananindeua - PA');
+        }
+      }
+
+      // ================= REAPLICAÇÃO PADRONIZADA DOS ÍCONES =================
+      function reaplicarTodosOsIcones() {
+        try {
+          document.querySelectorAll('[data-svg]').forEach(el => {
+            const antiga = el.querySelector('svg.ico-svg');
+            if (antiga) antiga.remove();
+            el.insertAdjacentHTML('afterbegin', svg(el.getAttribute('data-svg')));
+          });
+
+          const maxStarEl = document.getElementById('maxStarTagEl');
+          if (maxStarEl) maxStarEl.innerHTML = `${svg('starFilled')} MAX STAR 2.0`;
+          document.getElementById('btnVoltarHome').innerHTML = svg('arrowLeft');
+          const btnVoltarMobEl = document.getElementById('btnVoltarMobile');
+          if (btnVoltarMobEl) btnVoltarMobEl.innerHTML = svg('arrowLeft');
+          const iconMobBtn = document.getElementById('iconMobileMenuBtn');
+          const mobPanel = document.getElementById('mobileDropdownPanel');
+          if (iconMobBtn && mobPanel) iconMobBtn.innerHTML = svg(mobPanel.classList.contains('open') ? 'close' : 'menu');
+          document.getElementById('heroMainIconBox').innerHTML = svg('sitemap');
+          document.getElementById('execAiBadgeEl').innerHTML = `${svg('sparkles')} ELLCA IA • INSIGHT`;
+          document.getElementById('btnCycleInsight').innerHTML = svg('rotate');
+          document.getElementById('btnBriefingOrg').innerHTML = `${svg('robot')} BRIEFING IA`;
+
+          const clockEl = document.getElementById('liveClockTxt');
+          const clockText = clockEl ? clockEl.textContent : 'Organograma · --:--';
+          document.getElementById('liveBadgeEl').innerHTML = `${svg('sitemap')}<span id="liveClockTxt">${clockText}</span>`;
+
+          document.getElementById('iconFitScreenWrap').innerHTML = svg(isFitScreen ? 'expand' : 'compress');
+          const iconFitMob = document.getElementById('iconFitScreenWrapMob');
+          if (iconFitMob) iconFitMob.innerHTML = svg(isFitScreen ? 'expand' : 'compress');
+          document.getElementById('exitPureFitIco').innerHTML = svg('expand');
+          document.getElementById('favStarIcon').innerHTML = svg('starFilled');
+          document.getElementById('iconAutoPlayWrap').innerHTML = svg(autoPlayAtivo ? 'pause' : 'play');
+          const iconAutoMob = document.getElementById('iconAutoPlayWrapMob');
+          if (iconAutoMob) iconAutoMob.innerHTML = svg(autoPlayAtivo ? 'pause' : 'play');
+
+          const oculto = document.body.classList.contains('menu-hidden');
+          document.getElementById('iconToggleMenuWrap').innerHTML = svg(oculto ? 'menu' : 'eyeOff');
+
+          const oldSearch = document.querySelector('#searchBoxWrap svg.search-ico');
+          if (oldSearch) oldSearch.remove();
+          document.getElementById('searchBoxWrap').insertAdjacentHTML('afterbegin', svg('search'));
+
+          document.querySelectorAll('#footerSysText > span[data-footer-ico]').forEach(n => n.remove());
+          document.getElementById('footerSysText').insertAdjacentHTML('afterbegin', `<span data-footer-ico="1" style="color:#64748b;">${svg('shield')}</span>`);
+          document.querySelectorAll('#btnFooterSupport > span[data-footer-ico]').forEach(n => n.remove());
+          document.getElementById('btnFooterSupport').insertAdjacentHTML('afterbegin', `<span data-footer-ico="1" style="color:#38bdf8;">${svg('headset')}</span>`);
+          document.querySelectorAll('#footerUserWrap > span[data-footer-ico]').forEach(n => n.remove());
+          document.getElementById('footerUserWrap').insertAdjacentHTML('afterbegin', `<span data-footer-ico="1" style="color:#34d399;">${svg('userCheck')}</span>`);
+          document.querySelectorAll('#btnSairRodape > svg.ico-svg').forEach(n => n.remove());
+          document.getElementById('btnSairRodape').insertAdjacentHTML('afterbegin', svg('logout'));
+
+          document.getElementById('btnFecharModal').innerHTML = svg('close');
+          document.getElementById('btnFecharAiDrawer').innerHTML = svg('close');
+          document.getElementById('aiDrawerTitleIco').innerHTML = svg('robot');
+          document.getElementById('btnCopiarBriefingIA').innerHTML = `COPIAR RESUMO DA ESTRUTURA ${svg('copy')}`;
+          document.getElementById('modalWpp').innerHTML = `${svg('whatsapp')} WhatsApp`;
+          document.getElementById('modalMail').innerHTML = `${svg('mail')} E-mail`;
+          document.getElementById('btnModalVerEquipe').innerHTML = `${svg('users')} Abrir Organograma da Equipe`;
+
+          document.querySelectorAll('.ai-chip-btn').forEach(chip => {
+            const ico = chip.getAttribute('data-chip-ico') || 'sitemap';
+            const color = chip.getAttribute('data-chip-color') || '#38bdf8';
+            const label = chip.getAttribute('data-chip-label') || '';
+            chip.innerHTML = `
+              <span><span style="color:${color};">${svg(ico)}</span> ${label}</span>
+              ${svg('chevronRight')}
+            `;
+          });
+
+          renderizarSaudacaoCompleta();
+        } catch (err) {
+          console.warn('Aviso ao aplicar ícones:', err);
+        }
+      }
+
+      // ================= INSIGHTS E DRAWER BRIEFING IA =================
+      const detailsBackdrop = document.getElementById('detailsBackdrop');
+      const aiCopilotDrawer = document.getElementById('aiCopilotDrawer');
+
+      function gerarBriefingEstrutura(topico) {
+        const saudacao = obterSaudacao(new Date().getHours());
+        const totalSetores = ORGANOGRAMA_DADOS.lideres.length;
+        const totalEquipe = ORGANOGRAMA_DADOS.lideres.reduce((acc, l) => acc + (l.equipe ? l.equipe.length : 0), 0);
+        const cabecalho = `<strong>Olá, ${saudacao}, ${nomeExibicao}!</strong><br/><br/>`;
+
+        if (topico === 'contingente') {
+          const topSetores = [...ORGANOGRAMA_DADOS.lideres]
+            .sort((a, b) => b.equipe.length - a.equipe.length)
+            .slice(0, 5)
+            .map(s => `• <strong>${s.setor}:</strong> ${s.equipe.length} colaborador(es) (${s.nome})`)
+            .join('<br/>');
+          return `${cabecalho}<strong>Distribuição de Equipes (Maiores Setores):</strong><br/>${topSetores}<br/><br/>Total consolidado: <strong>${totalSetores} áreas</strong> e <strong>${totalEquipe + totalSetores + 3} integrantes</strong>.`;
+        }
+        if (topico === 'liderancas') {
+          return `${cabecalho}<strong>Alta Liderança &amp; Coordenação:</strong><br/>• <strong>Gerência de Contrato:</strong> ${ORGANOGRAMA_DADOS.gerenciaContrato.nome}<br/>• <strong>Gerência Operacional:</strong> ${ORGANOGRAMA_DADOS.gerenciaOperacional.nome}<br/>• <strong>Coordenação Operacional:</strong> ${ORGANOGRAMA_DADOS.coordenacaoOperacional.nome}<br/><br/>Clique em qualquer card para abrir WhatsApp, E-mail ou a equipe completa do setor.`;
+        }
+        return `${cabecalho}<strong>Resumo Hierárquico Geral:</strong><br/>• Estrutura organizada em <strong>4 níveis</strong> (Contrato, Gerência Operacional, Coordenação e 12 Setores).<br/>• Contingente total mapeado: <strong>${totalEquipe + totalSetores + 3} pessoas</strong>.<br/>• Use os filtros por domínio ou a barra de busca para localizar qualquer integrante.`;
+      }
+
+      function abrirBriefingIA(topico = 'geral') {
+        document.getElementById('aiBriefingOutput').innerHTML = gerarBriefingEstrutura(topico);
+        detailsBackdrop.classList.add('open');
+        aiCopilotDrawer.classList.add('open');
+      }
+
+      function fecharBriefingIA() {
+        aiCopilotDrawer.classList.remove('open');
+        detailsBackdrop.classList.remove('open');
+      }
+
+      document.getElementById('btnCycleInsight').addEventListener('click', () => {
+        insightIdx = (insightIdx + 1) % INSIGHTS_LISTA.length;
+        const el = document.getElementById('insightMessageTxt');
+        el.style.opacity = '0.25';
+        setTimeout(() => {
+          el.textContent = INSIGHTS_LISTA[insightIdx];
+          el.style.opacity = '1';
+        }, 160);
+      });
+
+      document.getElementById('btnBriefingOrg').addEventListener('click', () => abrirBriefingIA('geral'));
+      document.getElementById('btnFecharAiDrawer').addEventListener('click', fecharBriefingIA);
+      detailsBackdrop.addEventListener('click', fecharBriefingIA);
+
+      document.querySelectorAll('.ai-chip-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const topico = btn.getAttribute('data-ai-topic') || 'geral';
+          document.getElementById('aiBriefingOutput').innerHTML = gerarBriefingEstrutura(topico);
+        });
+      });
+
+      document.getElementById('btnCopiarBriefingIA').addEventListener('click', () => {
+        const textoLimpo = document.getElementById('aiBriefingOutput').innerText.trim();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(textoLimpo).then(() => {
+            const btn = document.getElementById('btnCopiarBriefingIA');
+            btn.innerHTML = `RESUMO COPIADO! ${svg('check')}`;
+            setTimeout(() => {
+              btn.innerHTML = `COPIAR RESUMO DA ESTRUTURA ${svg('copy')}`;
+            }, 2200);
+          });
+        }
+      });
+
+      // ================= FAVORITOS =================
+      function obterFavoritos() {
+        try { return JSON.parse(localStorage.getItem('ellca_org_favs') || '[]'); }
+        catch { return []; }
+      }
+
+      function salvarFavoritos(lista) {
+        localStorage.setItem('ellca_org_favs', JSON.stringify(lista));
+        document.getElementById('favCountTxt').textContent = lista.length;
+      }
+      document.getElementById('favCountTxt').textContent = obterFavoritos().length;
+
+      // ================= CONTROLES E RENDERIZAÇÃO =================
+      const container = document.getElementById('organogramaContainer');
+      const stage = document.getElementById('orgStage');
+      const headerTitle = document.getElementById('orgHeaderTitle');
+      const headerSubtitle = document.getElementById('orgHeaderSubtitle');
+      const navStatus = document.getElementById('navOrgStatus');
+      const sectorJumpSelect = document.getElementById('sectorJumpSelect');
+      const searchInput = document.getElementById('orgSearchInput');
+      const btnVoltarEquipeHeader = document.getElementById('btnVoltarEquipeHeader');
+
+      const btnToggleFitScreen = document.getElementById('btnToggleFitScreen');
+      const btnExitPureFit = document.getElementById('btnExitPureFit');
+      const textFitScreen = document.getElementById('textFitScreen');
+
+      const REGISTRO_PESSOAS = {};
+
+      const modalOverlay = document.getElementById('perfilModalOverlay');
+      const btnFecharModal = document.getElementById('btnFecharModal');
+      const modalAvatar = document.getElementById('modalAvatar');
+      const modalBadge = document.getElementById('modalBadge');
+      const modalName = document.getElementById('modalName');
+      const modalRole = document.getElementById('modalRole');
+      const modalBio = document.getElementById('modalBio');
+      const modalWpp = document.getElementById('modalWpp');
+      const modalMail = document.getElementById('modalMail');
+      const btnModalVerEquipe = document.getElementById('btnModalVerEquipe');
+
+      function preencherContadores() {
+        const totalSetores = ORGANOGRAMA_DADOS.lideres.length;
+        const totalEquipe = ORGANOGRAMA_DADOS.lideres.reduce((acc, l) => acc + (l.equipe ? l.equipe.length : 0), 0);
+        const totalGeral = 3 + totalSetores + totalEquipe;
+        document.getElementById('kpiTotalSetores').textContent = `${totalSetores} Áreas`;
+        document.getElementById('kpiTotalGeral').textContent = `${totalGeral} Pessoas`;
+
+        const ordenados = [...ORGANOGRAMA_DADOS.lideres].sort((a, b) => a.setor.localeCompare(b.setor, 'pt-BR'));
+        sectorJumpSelect.innerHTML = '<option value="">Abrir equipe do setor...</option>' + ordenados.map(l =>
+          `<option value="${l.id}">${l.setor} (${l.equipe.length})</option>`
+        ).join('');
+      }
+
+      function aplicarAjusteDeTela() {
+        const tree = container.querySelector('.org-tree');
+        if (!tree || !stage) return;
+
+        const fitClasses = ['fit-single-row', 'fit-two-rows', 'fit-three-rows'];
+        container.style.transform = 'none';
+        tree.classList.remove(...fitClasses);
+
+        if (!isFitScreen) {
+          document.body.classList.remove('fit-screen-mode');
+          return;
+        }
+
+        document.body.classList.add('fit-screen-mode');
+        const stageRect = stage.getBoundingClientRect();
+        const availW = Math.max(260, stageRect.width - 28);
+        const availH = Math.max(160, stageRect.height - 20);
+
+        let melhorLayout = 'fit-single-row';
+        let melhorScale = 0;
+
+        for (const layout of fitClasses) {
+          tree.classList.remove(...fitClasses);
+          tree.classList.add(layout);
+          const w = tree.scrollWidth || tree.getBoundingClientRect().width;
+          const h = tree.scrollHeight || tree.getBoundingClientRect().height;
+          if (!w || !h) continue;
+          const scale = Math.min(availW / w, availH / h, 1.35);
+          if (scale > melhorScale) {
+            melhorScale = scale;
+            melhorLayout = layout;
+          }
+        }
+
+        tree.classList.remove(...fitClasses);
+        tree.classList.add(melhorLayout);
+        const safeScale = melhorScale > 0 ? melhorScale : 1;
+        container.style.transform = `scale(${safeScale.toFixed(4)})`;
+      }
+
+      function definirModoAjusteTela(ativo) {
+        isFitScreen = Boolean(ativo);
+        btnToggleFitScreen.classList.toggle('active', isFitScreen);
+        const btnFitMob = document.getElementById('btnToggleFitScreenMob');
+        if (btnFitMob) btnFitMob.classList.toggle('active', isFitScreen);
+        document.getElementById('iconFitScreenWrap').innerHTML = svg(isFitScreen ? 'expand' : 'compress');
+        const iconFitMob = document.getElementById('iconFitScreenWrapMob');
+        if (iconFitMob) iconFitMob.innerHTML = svg(isFitScreen ? 'expand' : 'compress');
+        textFitScreen.textContent = isFitScreen ? 'TAMANHO ORIGINAL' : 'AJUSTAR À TELA';
+        const textFitMob = document.getElementById('textFitScreenMob');
+        if (textFitMob) textFitMob.textContent = isFitScreen ? 'TAMANHO ORIGINAL' : 'AJUSTAR À TELA';
+        if (isFitScreen) {
+          document.body.classList.add('fit-screen-mode');
+          window.scrollTo({ top: 0, behavior: 'instant' });
+          requestAnimationFrame(() => requestAnimationFrame(aplicarAjusteDeTela));
+        } else {
+          document.body.classList.remove('fit-screen-mode');
+          aplicarAjusteDeTela();
+        }
+      }
+
+      btnToggleFitScreen.addEventListener('click', () => definirModoAjusteTela(!isFitScreen));
+      btnExitPureFit.addEventListener('click', () => definirModoAjusteTela(false));
+
+      window.addEventListener('resize', () => {
+        if (isFitScreen) aplicarAjusteDeTela();
+      });
+
+      function iniciarTracoSequencial() {
+        if (animacaoSequencialId) {
+          cancelAnimationFrame(animacaoSequencialId);
+          animacaoSequencialId = null;
+        }
+        const cards = Array.from(container.querySelectorAll('.org-card'));
+        if (!cards.length || !autoPlayAtivo) return;
+
+        const rects = cards.map(c => c.querySelector('.card-border-rect'));
+        let index = 0;
+        let direction = 1;
+        let progress = 0;
+        let lastTime = null;
+        const duracaoPorCardMs = 3200;
+
+        cards.forEach((c, i) => {
+          c.classList.remove('active-trace');
+          if (rects[i]) rects[i].style.strokeDashoffset = '128';
+        });
+
+        function step(timestamp) {
+          if (!lastTime) lastTime = timestamp;
+          const delta = timestamp - lastTime;
+          lastTime = timestamp;
+          progress += delta / duracaoPorCardMs;
+
+          if (progress >= 1) {
+            cards[index].classList.remove('active-trace');
+            rects[index].style.strokeDashoffset = '128';
+            progress = 0;
+
+            if (cards.length > 1) {
+              if (index === cards.length - 1 && direction === 1) {
+                direction = -1;
+                index = cards.length - 2;
+              } else if (index === 0 && direction === -1) {
+                direction = 1;
+                index = 1;
+              } else {
+                index += direction;
+              }
+            }
+          }
+
+          const currentCard = cards[index];
+          const currentRect = rects[index];
+          if (currentCard && currentRect) {
+            currentCard.classList.add('active-trace');
+            const offset = direction === 1 ? (128 - progress * 128) : (progress * 128);
+            currentRect.style.strokeDashoffset = offset.toFixed(2);
+          }
+          animacaoSequencialId = requestAnimationFrame(step);
+        }
+        animacaoSequencialId = requestAnimationFrame(step);
+      }
+
+      function alternarAutoPlayOrg() {
+        autoPlayAtivo = !autoPlayAtivo;
+        const icone = svg(autoPlayAtivo ? 'pause' : 'play');
+        const txt = autoPlayAtivo ? 'AUTOPLAY: ON' : 'AUTOPLAY: OFF';
+        document.getElementById('iconAutoPlayWrap').innerHTML = icone;
+        document.getElementById('txtAutoPlay').textContent = txt;
+        const iconMob = document.getElementById('iconAutoPlayWrapMob');
+        const txtMob = document.getElementById('txtAutoPlayMob');
+        if (iconMob) iconMob.innerHTML = icone;
+        if (txtMob) txtMob.textContent = txt;
+        iniciarTracoSequencial();
+      }
+      document.getElementById('btnAutoPlay').addEventListener('click', alternarAutoPlayOrg);
+
+      function abrirModalPessoa(personKey) {
+        const info = REGISTRO_PESSOAS[personKey];
+        if (!info) return;
+        const { pessoa, badgeText, leaderId } = info;
+        modalAvatar.src = pessoa.foto;
+        modalAvatar.onerror = () => { modalAvatar.src = pessoa.fallbackFoto; };
+        modalBadge.textContent = badgeText;
+        modalName.textContent = pessoa.nome;
+        modalRole.textContent = pessoa.funcao;
+        modalBio.textContent = pessoa.descricao;
+        modalWpp.href = `https://wa.me/${pessoa.whatsapp}?text=${encodeURIComponent('Olá ' + pessoa.nome + ', tudo bem?')}`;
+        modalMail.href = `mailto:${pessoa.email}`;
+
+        if (leaderId) {
+          btnModalVerEquipe.style.display = 'flex';
+          btnModalVerEquipe.onclick = () => {
+            fecharModal();
+            renderizarEquipe(leaderId);
+          };
+        } else {
+          btnModalVerEquipe.style.display = 'none';
+        }
+        modalOverlay.classList.add('active');
+      }
+
+      function fecharModal() { modalOverlay.classList.remove('active'); }
+      btnFecharModal.addEventListener('click', fecharModal);
+      modalOverlay.addEventListener('click', (e) => { if (e.target === modalOverlay) fecharModal(); });
+
+      function criarCardHTML(pessoa, opcoes = {}) {
+        const { badgeText = '', tierClass = '', isLeader = false, leaderId = '', uniqueKey = '', favKey = '' } = opcoes;
+        REGISTRO_PESSOAS[uniqueKey] = { pessoa, badgeText, leaderId: isLeader ? leaderId : null };
+
+        const favs = obterFavoritos();
+        const isFav = favKey && favs.includes(favKey);
+        const wppLink = `https://wa.me/${pessoa.whatsapp}?text=${encodeURIComponent('Olá ' + pessoa.nome + ', tudo bem?')}`;
+        const mailLink = `mailto:${pessoa.email}`;
+
+        return `
+          <div class="org-card ${tierClass}" data-person-key="${uniqueKey}">
+            <svg class="card-border-svg" aria-hidden="true">
+              <rect class="card-border-rect" x="0.5" y="0.5" width="calc(100% - 1px)" height="calc(100% - 1px)" rx="16" ry="16" pathLength="100"></rect>
+            </svg>
+
+            <div class="org-card-top">
+              <div class="card-top-meta">
+                ${badgeText ? `<span class="org-badge" title="${badgeText}">${badgeText}</span>` : '<span></span>'}
+                ${favKey ? `
+                  <button type="button" class="btn-fav-mini ${isFav ? 'favorited' : ''}" data-fav-key="${favKey}" title="Favoritar" aria-label="Favoritar" onclick="event.stopPropagation()">
+                    ${isFav ? svg('starFilled') : svg('star')}
+                  </button>
+                ` : ''}
+              </div>
+              <img src="${pessoa.foto}" onerror="this.onerror=null;this.src='${pessoa.fallbackFoto}'" alt="${pessoa.nome}" class="org-avatar">
+              <h3 class="org-name">${pessoa.nome}</h3>
+              <p class="org-role">${pessoa.funcao}</p>
+              <p class="org-desc">${pessoa.descricao}</p>
+            </div>
+
+            <div class="org-card-bottom">
+              <div class="org-contact-actions">
+                <a href="${wppLink}" target="_blank" rel="noopener noreferrer" class="btn-contact wpp" onclick="event.stopPropagation()">
+                  ${svg('whatsapp')} WhatsApp
+                </a>
+                <a href="${mailLink}" class="btn-contact mail" onclick="event.stopPropagation()">
+                  ${svg('mail')} E-mail
+                </a>
+              </div>
+
+              <div class="card-footer-actions">
+                <button type="button" class="btn-card-action perfil-btn" data-person-key="${uniqueKey}">
+                  ${svg('idCard')} Perfil
+                </button>
+                ${isLeader ? `
+                  <button type="button" class="btn-card-action equipe-btn" data-leader-id="${leaderId}">
+                    ${svg('users')} Equipe (${pessoa.equipe.length})
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function vincularEventosCards() {
+        document.querySelectorAll('.org-card').forEach(card => {
+          card.addEventListener('click', () => abrirModalPessoa(card.getAttribute('data-person-key')));
+        });
+        document.querySelectorAll('.equipe-btn').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            renderizarEquipe(btn.getAttribute('data-leader-id'));
+          });
+        });
+        document.querySelectorAll('.btn-fav-mini').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const key = btn.getAttribute('data-fav-key');
+            let favs = obterFavoritos();
+            if (favs.includes(key)) favs = favs.filter(x => x !== key);
+            else favs.unshift(key);
+            salvarFavoritos(favs);
+            renderizarAtual();
+          });
+        });
+      }
+
+      function correspondeBusca(pessoa, extraSetor = '') {
+        if (!searchTerm) return true;
+        return `${pessoa.nome} ${pessoa.funcao} ${pessoa.descricao} ${extraSetor}`.toLowerCase().includes(searchTerm);
+      }
+
+      function renderizarAtual() {
+        if (viewMode === 'equipe' && activeLeaderId) renderizarEquipe(activeLeaderId, false);
+        else renderizarGeral(false);
+      }
+
+      function renderizarGeral(scrollTop = false) {
+        viewMode = 'geral';
+        activeLeaderId = null;
+        sectorJumpSelect.value = '';
+        btnVoltarEquipeHeader.style.display = 'none';
+        document.getElementById('btnVisaoGeral').classList.add('active');
+
+        headerTitle.innerHTML = 'ORGANOGRAMA <span>CORPORATIVO</span>';
+        headerSubtitle.textContent = 'Hierarquia, liderança setorial e equipes operacionais com acesso rápido a contatos e perfis da empresa.';
+        navStatus.textContent = 'REDES ONLINE • 12ms · ORGANOGRAMA GERAL';
+
+        const favs = obterFavoritos();
+        const lideresFiltrados = [...ORGANOGRAMA_DADOS.lideres]
+          .sort((a, b) => a.setor.localeCompare(b.setor, 'pt-BR'))
+          .filter(lider => {
+            const okDomain = activeDomain === 'TODOS' || lider.domainClass === activeDomain;
+            const okFav = !somenteFavoritos || favs.includes(`lider_${lider.id}`);
+            const matchLider = correspondeBusca(lider, lider.setor);
+            const matchMembro = Array.isArray(lider.equipe) && lider.equipe.some(m => correspondeBusca(m, lider.setor));
+            return okDomain && okFav && (matchLider || matchMembro);
+          });
+
+        document.getElementById('orgStatusLabel').innerHTML =
+          `${svg('sitemap')} EXIBINDO ${lideresFiltrados.length} DE ${ORGANOGRAMA_DADOS.lideres.length} SETORES · VISÃO GERAL`;
+
+        if (lideresFiltrados.length === 0) {
+          container.innerHTML = `
+            <div class="org-empty-state">
+              <span style="color:#38bdf8; font-size:24px; margin-bottom:8px; display:inline-block;">${svg('filterClear')}</span>
+              <strong style="display:block;">Nenhum setor encontrado para o filtro atual</strong>
+              <p style="font-size:11.5px; color:#94a3b8; margin-top:4px;">Limpe a busca ou altere a área selecionada.</p>
+            </div>
+          `;
+          aplicarAjusteDeTela();
+          return;
+        }
+
+        const htmlLideres = lideresFiltrados.map(lider =>
+          criarCardHTML(lider, {
+            badgeText: lider.setor,
+            isLeader: true,
+            leaderId: lider.id,
+            uniqueKey: `lider_${lider.id}`,
+            favKey: `lider_${lider.id}`
+          })
+        ).join('');
+
+        container.innerHTML = `
+          <div class="org-tree">
+            <div class="org-level">
+              ${criarCardHTML(ORGANOGRAMA_DADOS.gerenciaContrato, {
+                badgeText: ORGANOGRAMA_DADOS.gerenciaContrato.nivel,
+                tierClass: ORGANOGRAMA_DADOS.gerenciaContrato.tier,
+                uniqueKey: 'top_contrato',
+                favKey: 'top_contrato'
+              })}
+            </div>
+            <div class="org-connector-v"></div>
+            <div class="org-level">
+              ${criarCardHTML(ORGANOGRAMA_DADOS.gerenciaOperacional, {
+                badgeText: ORGANOGRAMA_DADOS.gerenciaOperacional.nivel,
+                tierClass: ORGANOGRAMA_DADOS.gerenciaOperacional.tier,
+                uniqueKey: 'top_operacional',
+                favKey: 'top_operacional'
+              })}
+            </div>
+            <div class="org-connector-v"></div>
+            <div class="org-level">
+              ${criarCardHTML(ORGANOGRAMA_DADOS.coordenacaoOperacional, {
+                badgeText: ORGANOGRAMA_DADOS.coordenacaoOperacional.nivel,
+                tierClass: ORGANOGRAMA_DADOS.coordenacaoOperacional.tier,
+                uniqueKey: 'top_coordenacao',
+                favKey: 'top_coordenacao'
+              })}
+            </div>
+            <div class="org-connector-v"></div>
+            <div class="org-connector-bar"></div>
+            <div class="org-level">${htmlLideres}</div>
+          </div>
+        `;
+
+        vincularEventosCards();
+        iniciarTracoSequencial();
+        aplicarAjusteDeTela();
+        if (scrollTop && !isFitScreen) window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function renderizarEquipe(leaderId, scrollTop = true) {
+        const lider = ORGANOGRAMA_DADOS.lideres.find(l => l.id === leaderId);
+        if (!lider) return;
+
+        viewMode = 'equipe';
+        activeLeaderId = leaderId;
+        sectorJumpSelect.value = leaderId;
+        btnVoltarEquipeHeader.style.display = 'inline-flex';
+        document.getElementById('btnVisaoGeral').classList.remove('active');
+
+        headerTitle.innerHTML = `EQUIPE <span>${lider.setor.toUpperCase()}</span>`;
+        headerSubtitle.textContent = `Liderança direta de ${lider.nome} (${lider.equipe.length} colaborador${lider.equipe.length > 1 ? 'es' : ''})`;
+        navStatus.textContent = `REDES ONLINE • 12ms · ${lider.setor.toUpperCase()}`;
+
+        const membrosFiltrados = (lider.equipe || []).filter(m => correspondeBusca(m, lider.setor));
+        document.getElementById('orgStatusLabel').innerHTML =
+          `${svg('users')} SETOR ${lider.setor.toUpperCase()} · LÍDER: ${lider.nome.toUpperCase()} (${membrosFiltrados.length})`;
+
+        const htmlMembros = membrosFiltrados.map((membro, idx) =>
+          criarCardHTML(membro, {
+            badgeText: lider.setor,
+            uniqueKey: `membro_${lider.id}_${idx}`
+          })
+        ).join('');
+
+        container.innerHTML = `
+          <div class="org-tree">
+            <div class="org-level">
+              ${criarCardHTML(lider, {
+                badgeText: `Líder • ${lider.setor}`,
+                tierClass: 'tier-bronze',
+                uniqueKey: `lider_topo_${lider.id}`,
+                favKey: `lider_${lider.id}`
+              })}
+            </div>
+            <div class="org-connector-v"></div>
+            <div class="org-connector-bar"></div>
+            <div class="org-level">
+              ${membrosFiltrados.length > 0 ? htmlMembros : `
+                <div class="org-empty-state">
+                  <span style="color:#38bdf8; font-size:24px; margin-bottom:8px; display:inline-block;">${svg('userSlash')}</span>
+                  <strong style="display:block;">Nenhum colaborador corresponde à busca</strong>
+                </div>
+              `}
+            </div>
+          </div>
+        `;
+
+        vincularEventosCards();
+        iniciarTracoSequencial();
+        aplicarAjusteDeTela();
+        if (scrollTop && !isFitScreen) window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.getElementById('btnVisaoGeral').addEventListener('click', () => renderizarGeral(true));
+      btnVoltarEquipeHeader.addEventListener('click', () => renderizarGeral(true));
+
+      document.getElementById('btnFiltroFavoritos').addEventListener('click', () => {
+        somenteFavoritos = !somenteFavoritos;
+        document.getElementById('btnFiltroFavoritos').classList.toggle('active', somenteFavoritos);
+        renderizarAtual();
+      });
+
+      document.querySelectorAll('#domainFilterGroup .cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#domainFilterGroup .cat-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeDomain = btn.getAttribute('data-domain');
+          if (viewMode === 'equipe') renderizarGeral(false);
+          else renderizarAtual();
+        });
+      });
+
+      sectorJumpSelect.addEventListener('change', () => {
+        const chosenId = sectorJumpSelect.value;
+        if (chosenId) renderizarEquipe(chosenId, true);
+        else renderizarGeral(false);
+      });
+
+      searchInput.addEventListener('input', () => {
+        searchTerm = searchInput.value.trim().toLowerCase();
+        renderizarAtual();
+      });
+
+      document.getElementById('btnResetFilters').addEventListener('click', () => {
+        searchInput.value = '';
+        searchTerm = '';
+        activeDomain = 'TODOS';
+        somenteFavoritos = false;
+        document.getElementById('btnFiltroFavoritos').classList.remove('active');
+        document.querySelectorAll('#domainFilterGroup .cat-btn').forEach(b => {
+          b.classList.toggle('active', b.getAttribute('data-domain') === 'TODOS');
+        });
+        sectorJumpSelect.value = '';
+        renderizarGeral(false);
+      });
+
+      document.getElementById('btnToggleMenu').addEventListener('click', () => {
+        const oculto = document.body.classList.toggle('menu-hidden');
+        document.getElementById('iconToggleMenuWrap').innerHTML = svg(oculto ? 'menu' : 'eyeOff');
+        document.getElementById('txtToggleMenu').textContent = oculto ? 'MOSTRAR MENU' : 'OCULTAR MENU';
+        if (isFitScreen) setTimeout(aplicarAjusteDeTela, 280);
+      });
+
+      document.getElementById('btnFooterSupport').addEventListener('click', () => {
+        alert('E-mail de suporte: Rodrigo.lopes@ellca2.com.br');
+      });
+
+      // ================= MENU SUSPENSO MOBILE E HISTÓRICO DE ABAS =================
+      const btnToggleMobileDropdown = document.getElementById('btnToggleMobileDropdown');
+      const mobileDropdownPanel = document.getElementById('mobileDropdownPanel');
+      const mobileDropdownBackdrop = document.getElementById('mobileDropdownBackdrop');
+
+      function alternarMenuSuspensoMobile(forcarEstado = null) {
+        if (!mobileDropdownPanel || !mobileDropdownBackdrop || !btnToggleMobileDropdown) return;
+        const abrir = forcarEstado !== null
+          ? forcarEstado
+          : !mobileDropdownPanel.classList.contains('open');
+
+        mobileDropdownPanel.classList.toggle('open', abrir);
+        mobileDropdownBackdrop.classList.toggle('open', abrir);
+        btnToggleMobileDropdown.classList.toggle('open', abrir);
+        btnToggleMobileDropdown.setAttribute('aria-expanded', String(abrir));
+        mobileDropdownPanel.setAttribute('aria-hidden', String(!abrir));
+        const iconBtn = document.getElementById('iconMobileMenuBtn');
+        if (iconBtn) iconBtn.innerHTML = svg(abrir ? 'close' : 'menu');
+      }
+
+      if (btnToggleMobileDropdown) btnToggleMobileDropdown.addEventListener('click', () => alternarMenuSuspensoMobile());
+      if (mobileDropdownBackdrop) mobileDropdownBackdrop.addEventListener('click', () => alternarMenuSuspensoMobile(false));
+
+      document.getElementById('btnVisaoGeralMob').addEventListener('click', () => {
+        renderizarGeral(true);
+        alternarMenuSuspensoMobile(false);
+      });
+      document.getElementById('btnToggleFitScreenMob').addEventListener('click', () => {
+        alternarMenuSuspensoMobile(false);
+        definirModoAjusteTela(!isFitScreen);
+      });
+      document.getElementById('btnAutoPlayMob').addEventListener('click', () => {
+        alternarAutoPlayOrg();
+        alternarMenuSuspensoMobile(false);
+      });
+      document.getElementById('btnBriefingOrgMob').addEventListener('click', () => {
+        alternarMenuSuspensoMobile(false);
+        abrirBriefingIA('geral');
+      });
+
+      const pilhaHistoricoAbas = ['organograma.html'];
+      function obterAbaAtual() {
+        const nome = (window.location.pathname || '').split('/').pop();
+        return nome || 'organograma.html';
+      }
+
+      try {
+        const salvo = JSON.parse(sessionStorage.getItem('ellca_tab_history') || 'null');
+        if (Array.isArray(salvo) && salvo.length > 0) {
+          pilhaHistoricoAbas.splice(0, pilhaHistoricoAbas.length, ...salvo);
+        }
+      } catch {}
+      if (pilhaHistoricoAbas[pilhaHistoricoAbas.length - 1] !== obterAbaAtual()) {
+        pilhaHistoricoAbas.push(obterAbaAtual());
+      }
+      try { sessionStorage.setItem('ellca_tab_history', JSON.stringify(pilhaHistoricoAbas)); } catch {}
+
+      document.querySelectorAll('.top-nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+          alternarMenuSuspensoMobile(false);
+          const destino = (link.getAttribute('href') || '').split('/').pop();
+          if (destino && pilhaHistoricoAbas[pilhaHistoricoAbas.length - 1] !== destino) {
+            pilhaHistoricoAbas.push(destino);
+            try { sessionStorage.setItem('ellca_tab_history', JSON.stringify(pilhaHistoricoAbas)); } catch {}
+          }
+        });
+      });
+
+      function executarVoltarAba() {
+        const atual = obterAbaAtual();
+        while (pilhaHistoricoAbas.length > 0 && pilhaHistoricoAbas[pilhaHistoricoAbas.length - 1] === atual) {
+          pilhaHistoricoAbas.pop();
+        }
+        const anterior = pilhaHistoricoAbas.pop() || 'home.html';
+        try { sessionStorage.setItem('ellca_tab_history', JSON.stringify(pilhaHistoricoAbas)); } catch {}
+        window.location.href = anterior;
+      }
+
+      document.getElementById('btnVoltarHome').addEventListener('click', executarVoltarAba);
+      const btnVoltarMobile = document.getElementById('btnVoltarMobile');
+      if (btnVoltarMobile) btnVoltarMobile.addEventListener('click', executarVoltarAba);
+
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 640 && mobileDropdownPanel && mobileDropdownPanel.classList.contains('open')) {
+          alternarMenuSuspensoMobile(false);
+        }
+      });
+
+      document.getElementById('btnSairRodape').addEventListener('click', () => {
+        sessionStorage.removeItem('ellca_auth');
+        sessionStorage.removeItem('ellca_user_name');
+        sessionStorage.removeItem('ellca_user_setores');
+        window.location.href = 'login.html';
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (mobileDropdownPanel && mobileDropdownPanel.classList.contains('open')) alternarMenuSuspensoMobile(false);
+          else if (modalOverlay.classList.contains('active')) fecharModal();
+          else if (aiCopilotDrawer.classList.contains('open')) fecharBriefingIA();
+          else if (isFitScreen) definirModoAjusteTela(false);
+        }
+      });
+
+      // ================= INICIALIZAÇÃO ORDENADA =================
+      preencherContadores();
+      reaplicarTodosOsIcones();
+      iniciarLocalizacaoClima();
+      setInterval(renderizarSaudacaoCompleta, 1000);
+      setInterval(iniciarLocalizacaoClima, 15 * 60 * 1000);
+      renderizarGeral(false);
+      tentarAtivarIconesDoSite();
+    })();
+  </script>
+</body>
+
+</html>

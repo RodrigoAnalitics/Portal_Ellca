@@ -4,9 +4,15 @@
   //    Dica: dentro de "itens", você pode usar um objeto { titulo, desc, ... }
   //    ou apenas uma string simples (ex.: "Novo Módulo") que ele gera tudo
   //    automaticamente.
-  // ------------------------------------------------------------------------
+ 
+  // ========================================================
+    // CONSTRUÇÃO DOS CARDS
+//  ========================================================
+ 
   const PAGINAS_CONFIG = {
+   // ========================================================
     // PÁGINA HOME
+//  ========================================================
     home: {
       ordenarAlfabetico: false,
       badge: "PORTAL",
@@ -99,8 +105,9 @@
         }
       ]
     },
- // ------------------------------------------------------------------------
+ // ========================================================
     // PÁGINA DASHBOARDS
+//  ========================================================    
     dashboard: {
       ordenarAlfabetico: true,
       badge: "DASHBOARD",
@@ -142,8 +149,19 @@
           classificacao: "PESSOAS",
           badge: "PESSOAL",
           icone: "idBadge",
+          imagem: "../imagens/DP.jpg",
           kpiResumo: "Ativo · Pessoas",
           recursos: ["Controle de absenteísmo e horas extras", "Cronograma de férias", "Movimentação do quadro"]
+        },
+        {
+          titulo: "DSC",
+          desc: "Indicadores de participação no Diálogo Semanal do Cliente (DSC)",
+          classificacao: "PESSOAS",
+          badge: "DSC",
+          icone: "idBadge",
+          imagem: "../imagens/DSC.jpg",
+          kpiResumo: "Formulário · Pessoas",
+          recursos: ["Controle do preenchimento do formulário do DSC."]
         },
         {
           titulo: "RH",
@@ -151,6 +169,7 @@
           classificacao: "PESSOAS",
           badge: "TALENTOS",
           icone: "users",
+          imagem: "../imagens/RH.jpg",
           kpiResumo: "Ativo · Pessoas",
           recursos: ["Funil de vagas e contratações", "Horas de capacitação", "Indicadores de retenção e turnover"]
         },
@@ -160,6 +179,7 @@
           classificacao: "OPERACIONAL",
           badge: "ESTRUTURA",
           icone: "sitemap",
+          imagem: "../imagens/infraestrutura.jpg",
           kpiResumo: "Ativo · Operacional",
           recursos: ["Chamados de manutenção", "Disponibilidade de unidades", "Cronograma preventivo"]
         },
@@ -169,6 +189,7 @@
           classificacao: "OPERACIONAL",
           badge: "PROJETOS",
           icone: "layers",
+          imagem: "../imagens/Projeto.jpg",
           kpiResumo: "Ativo · Engenharia",
           recursos: ["Curva S de avanço físico", "Marcos críticos e entregas", "Status por frente de trabalho"]
         },
@@ -179,6 +200,7 @@
           badge: "SST",
           badgeGold: true,
           icone: "shieldUser",
+          imagem: "../imagens/SESMT.jpg",
           kpiResumo: "Ativo · Segurança",
           recursos: ["Taxa de frequência e gravidade", "Controle de ASOs e NRs", "Inspeções de segurança em campo"]
         },
@@ -188,6 +210,7 @@
           classificacao: "TECNOLOGIA",
           badge: "SISTEMAS",
           icone: "sliders",
+          imagem: "../imagens/T.I.jpg",
           kpiResumo: "Ativo · Tecnologia",
           recursos: ["SLA de suporte e chamados", "Inventário de equipamentos", "Uptime de sistemas e redes"]
         },
@@ -197,12 +220,15 @@
           classificacao: "LOGÍSTICA",
           badge: "VEÍCULOS",
           icone: "rocket",
+          imagem: "../imagens/frota.jpg",
           kpiResumo: "Ativo · Logística",
           recursos: ["Custo por km rodado", "Manutenções preventivas e corretivas", "Disponibilidade da frota"]
         }
       ]
     },
-
+  // ========================================================
+    // PÁGINA PLANILHAS
+//  ========================================================
     planilha: {
       ordenarAlfabetico: true,
       badge: "PLANILHA",
@@ -291,7 +317,9 @@
         }
       ]
     },
-
+  // ========================================================
+    // PÁGINA SUPERVISOR
+//  ========================================================
     supervisor: {
       ordenarAlfabetico: true,
       badge: "SUPERVISÃO",
@@ -341,7 +369,9 @@
         }
       ]
     },
-
+  // ========================================================
+    // PÁGINA GERÊNCIA
+//  ========================================================
     gerencia: {
       ordenarAlfabetico: true,
       badge: "GERÊNCIA",

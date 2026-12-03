@@ -1,14 +1,17 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ELLCA | ORDEM DE SERVIÇO (OS) • BLACK PANTHER</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ellca — Ordem de Serviço (OS) • Black Panther</title>
 
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
     <style>
@@ -23,7 +26,8 @@
             --bp-gelo-soft: #cbd5e1;
             --bp-muted: #94a3b8;
             --bp-borda-gelo: rgba(241, 245, 249, 0.16);
-            --bp-borda-azul: rgba(56, 189, 248, 0.32);
+            --bp-borda-azul: rgba(56, 189, 248, 0.34);
+            --border-subtle: rgba(241, 245, 249, 0.12);
         }
 
         @property --border-angle {
@@ -42,251 +46,264 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Montserrat', sans-serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         }
 
-        html, body {
-            min-height: 100vh;
-            background:
-                radial-gradient(ellipse 75% 42% at 50% 0%, rgba(15, 41, 84, 0.42) 0%, transparent 65%),
-                linear-gradient(180deg, #04060c 0%, #071122 55%, #04060c 100%);
+        body {
+            background-color: var(--bp-black);
+            background-image:
+                radial-gradient(ellipse 75% 42% at 50% 0%, rgba(15, 41, 84, 0.45) 0%, transparent 65%),
+                radial-gradient(ellipse 55% 35% at 88% 8%, rgba(56, 189, 248, 0.10) 0%, transparent 60%);
             color: var(--bp-gelo);
+            min-height: 100vh;
+            padding: 14px 20px 28px;
             overflow-x: hidden;
         }
 
         .tabular { font-variant-numeric: tabular-nums; }
 
-        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: var(--bp-black); }
         ::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.34); border-radius: 999px; }
         ::-webkit-scrollbar-thumb:hover { background: var(--bp-gelo); }
 
-        .app-container {
-            max-width: 1520px;
+        .svg-duotone {
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .dashboard-container {
+            max-width: 1460px;
             margin: 0 auto;
-            padding: 16px 22px 48px;
             display: flex;
             flex-direction: column;
             gap: 16px;
         }
 
-        /* ================= NAVBAR BLACK PANTHER + BOTÃO PORTAL ================= */
-        .bp-navbar-wrap {
-            max-height: 84px;
+        /* ================= NAVBAR DO GABARITO (ESTILO BLACK PANTHER) ================= */
+        .top-navbar-collapse {
+            max-height: 76px;
             opacity: 1;
+            transform: translateY(0);
             overflow: hidden;
-            transition: max-height 0.28s ease, opacity 0.22s ease, margin 0.25s ease;
+            transition: max-height 0.28s ease, opacity 0.22s ease, transform 0.25s ease, margin 0.25s ease;
         }
 
-        body.menu-collapsed .bp-navbar-wrap {
+        body.menu-hidden .top-navbar-collapse {
             max-height: 0;
             opacity: 0;
+            transform: translateY(-8px);
             pointer-events: none;
             margin-bottom: -16px;
         }
 
-        .bp-navbar {
+        .top-navbar {
             display: flex;
             align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
-            gap: 14px;
-            padding: 10px 18px;
-            border-radius: 18px;
+            gap: 12px;
+            padding: 8px 14px;
+            border-radius: 14px;
             background: linear-gradient(90deg, rgba(4, 6, 12, 0.96) 0%, rgba(8, 24, 51, 0.92) 50%, rgba(4, 6, 12, 0.96) 100%);
             border: 1px solid var(--bp-borda-gelo);
-            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.78);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
         }
 
-        .bp-brand-link {
-            display: inline-flex;
+        .nav-brand-side {
+            display: flex;
             align-items: center;
-            gap: 12px;
-            text-decoration: none;
+            flex-wrap: wrap;
+            gap: 10px;
         }
 
-        .bp-logo-box {
-            height: 42px;
-            padding: 4px 12px;
-            border-radius: 12px;
-            background: var(--bp-gelo);
-            border: 1px solid rgba(255, 255, 255, 0.85);
+        .brand-logo {
             display: inline-flex;
             align-items: center;
-            justify-content: center;
             gap: 8px;
-            box-shadow: 0 0 18px rgba(56, 189, 248, 0.22);
+            padding: 4px 10px;
+            border-radius: 10px;
+            background: var(--bp-gelo);
+            border: 1px solid #ffffff;
+            text-decoration: none;
+            color: var(--bp-black);
+            font-weight: 900;
+            font-size: 14px;
+            letter-spacing: -0.3px;
+            box-shadow: 0 0 16px rgba(56, 189, 248, 0.2);
         }
 
-        .bp-logo-box img {
-            height: 30px;
+        .brand-logo img {
+            height: 28px;
             width: auto;
+            max-width: 135px;
             object-fit: contain;
             display: block;
         }
 
-        .bp-logo-fallback {
+        .brand-fallback {
             display: none;
             align-items: center;
             gap: 6px;
+            font-weight: 900;
+            font-size: 15px;
             color: var(--bp-black);
-            font-weight: 900;
-            font-size: 14px;
-            letter-spacing: 0.6px;
         }
 
-        .bp-brand-title {
-            display: block;
-            font-size: 13.5px;
-            font-weight: 900;
-            color: var(--bp-gelo);
-            letter-spacing: 0.6px;
-        }
-
-        .bp-brand-sub {
-            display: block;
-            font-size: 9.5px;
-            font-weight: 600;
-            color: #93c5fd;
-            letter-spacing: 0.6px;
-            text-transform: uppercase;
-            margin-top: 2px;
-        }
-
-        .bp-nav-right {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .bp-nav-links {
-            display: inline-flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 4px;
-            background: rgba(4, 6, 12, 0.75);
-            padding: 4px;
-            border-radius: 999px;
-            border: 1px solid rgba(241, 245, 249, 0.1);
-        }
-
-        .bp-nav-link {
-            text-decoration: none;
-            color: var(--bp-gelo-soft);
-            font-size: 10.5px;
-            font-weight: 700;
-            padding: 6px 12px;
-            border-radius: 999px;
+        .module-pill {
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            transition: all 0.2s ease;
-        }
-
-        .bp-nav-link:hover,
-        .bp-nav-link.active {
-            background: var(--bp-gelo);
-            color: var(--bp-black);
-        }
-
-        .btn-bp-portal {
-            text-decoration: none;
-            padding: 8px 16px;
+            padding: 4px 10px;
             border-radius: 999px;
-            background: var(--bp-gelo);
-            color: var(--bp-black);
-            border: 1px solid #ffffff;
-            font-size: 10.5px;
-            font-weight: 900;
-            letter-spacing: 0.6px;
+            background: rgba(8, 24, 51, 0.85);
+            border: 1px solid var(--bp-borda-azul);
+            color: var(--bp-gelo);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+        }
+
+        .module-pill .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--bp-azul-glow);
+            box-shadow: 0 0 8px var(--bp-azul-glow);
+        }
+
+        .nav-links-side {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .top-nav-link {
+            text-decoration: none;
+            color: var(--bp-gelo-soft);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.35px;
             text-transform: uppercase;
             display: inline-flex;
             align-items: center;
-            gap: 7px;
+            gap: 6px;
+            padding: 6px 10px;
+            border-radius: 8px;
+            border: 1px solid transparent;
+            transition: all 0.18s ease;
+        }
+
+        .top-nav-link:hover,
+        .top-nav-link.active {
+            color: var(--bp-black);
+            background: var(--bp-gelo);
+            border-color: #ffffff;
+        }
+
+        .btn-portal-menu {
+            height: 30px;
+            padding: 0 12px;
+            border-radius: 8px;
+            border: 1px solid #ffffff;
+            background: var(--bp-gelo);
+            color: var(--bp-black);
+            font-size: 10.5px;
+            font-weight: 800;
+            text-transform: uppercase;
             cursor: pointer;
-            box-shadow: 0 0 20px rgba(241, 245, 249, 0.22), 0 0 12px rgba(56, 189, 248, 0.25);
-            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 0 14px rgba(56, 189, 248, 0.25);
+            transition: all 0.18s ease;
         }
 
-        .btn-bp-portal:hover {
-            transform: translateY(-1px);
+        .btn-portal-menu:hover {
             background: #ffffff;
-            box-shadow: 0 0 26px rgba(56, 189, 248, 0.48);
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.45);
         }
 
-        .btn-bp-portal i {
-            color: var(--bp-azul-dark);
-        }
-
-        .btn-bp-circle {
-            width: 32px;
-            height: 32px;
+        .btn-back-circle {
+            width: 30px;
+            height: 30px;
             border-radius: 50%;
             border: 1px solid var(--bp-borda-gelo);
-            background: rgba(4, 6, 12, 0.85);
+            background: rgba(8, 24, 51, 0.85);
             color: var(--bp-gelo);
             display: inline-flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
             font-size: 11px;
-            transition: all 0.2s ease;
+            transition: all 0.18s ease;
         }
 
-        .btn-bp-circle:hover {
+        .btn-back-circle:hover {
             border-color: var(--bp-azul-glow);
             color: var(--bp-azul-glow);
         }
 
-        /* ================= BANNER & AÇÕES ================= */
-        .bp-banner {
-            border-radius: 18px;
-            padding: 16px 20px;
-            background: linear-gradient(125deg, rgba(8, 24, 51, 0.92) 0%, rgba(6, 9, 17, 0.96) 65%, rgba(15, 41, 84, 0.72) 100%);
+        /* ================= BANNER HERO & AÇÕES ================= */
+        .hero-banner {
+            border-radius: 16px;
+            padding: 15px 20px;
+            background: linear-gradient(125deg, rgba(8, 24, 51, 0.92) 0%, rgba(6, 9, 17, 0.96) 60%, rgba(15, 41, 84, 0.72) 100%);
             border: 1px solid var(--bp-borda-gelo);
-            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.72);
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.68);
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 11px;
         }
 
-        .bp-banner-top {
+        .hero-top-split {
             display: flex;
             align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .hero-title-row {
+            display: flex;
+            align-items: center;
             gap: 12px;
         }
 
-        .bp-banner-title {
-            font-size: 17px;
-            font-weight: 900;
+        .hero-icon-box {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: rgba(56, 189, 248, 0.14);
+            border: 1px solid var(--bp-borda-azul);
             color: var(--bp-gelo);
-            text-transform: uppercase;
-            letter-spacing: 0.3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
         }
 
-        .bp-banner-sub {
+        .hero-main-title {
+            font-size: 16.5px;
+            font-weight: 900;
+            letter-spacing: 0.2px;
+            color: var(--bp-gelo);
+            text-transform: uppercase;
+        }
+
+        .hero-subtitle {
             font-size: 11.5px;
             color: var(--bp-gelo-soft);
             margin-top: 2px;
         }
 
-        .bp-status-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            padding: 6px 12px;
-            border-radius: 999px;
-            background: rgba(4, 6, 12, 0.8);
-            border: 1px solid var(--bp-borda-azul);
-            color: var(--bp-gelo);
-            font-size: 10.5px;
-            font-weight: 700;
-        }
-
-        .bp-banner-actions {
+        .hero-actions-row {
             display: flex;
             align-items: center;
             flex-wrap: wrap;
@@ -295,52 +312,66 @@
             border-top: 1px solid rgba(241, 245, 249, 0.08);
         }
 
-        .btn-bp-action {
+        .live-badge {
             height: 31px;
-            padding: 0 13px;
-            border-radius: 9px;
-            border: 1px solid var(--bp-borda-gelo);
-            background: rgba(8, 24, 51, 0.75);
+            padding: 0 11px;
+            border-radius: 8px;
+            background: rgba(8, 24, 51, 0.85);
+            border: 1px solid var(--bp-borda-azul);
             color: var(--bp-gelo);
-            font-size: 10.5px;
-            font-weight: 800;
-            letter-spacing: 0.4px;
-            text-transform: uppercase;
-            cursor: pointer;
-            text-decoration: none;
+            font-size: 11px;
+            font-weight: 700;
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            transition: all 0.2s ease;
         }
 
-        .btn-bp-action:hover {
+        .hero-btn {
+            height: 31px;
+            padding: 0 13px;
+            border-radius: 8px;
+            border: 1px solid var(--bp-borda-gelo);
+            background: rgba(8, 24, 51, 0.78);
+            color: var(--bp-gelo);
+            font-size: 10.5px;
+            font-weight: 800;
+            letter-spacing: 0.35px;
+            text-transform: uppercase;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            transition: all 0.18s ease;
+        }
+
+        .hero-btn:hover {
             border-color: var(--bp-azul-glow);
-            background: rgba(15, 41, 84, 0.95);
+            background: var(--bp-azul-mid);
             color: #ffffff;
         }
 
-        .btn-bp-action.gelo-solid {
+        .hero-btn.gelo-solid {
             background: var(--bp-gelo);
             color: var(--bp-black);
             border-color: #ffffff;
         }
 
-        .btn-bp-action.gelo-solid:hover {
+        .hero-btn.gelo-solid:hover {
             background: #ffffff;
         }
 
-        .bp-seg-group {
+        .mode-switch-group {
             margin-left: auto;
             display: inline-flex;
-            background: rgba(4, 6, 12, 0.9);
+            background: var(--bp-black);
             border: 1px solid var(--bp-borda-gelo);
             border-radius: 9px;
             padding: 2px;
             gap: 2px;
         }
 
-        .bp-seg-btn {
+        .mode-btn {
             height: 26px;
             padding: 0 11px;
             border: none;
@@ -349,68 +380,15 @@
             color: var(--bp-muted);
             font-size: 10px;
             font-weight: 800;
+            letter-spacing: 0.35px;
             text-transform: uppercase;
             cursor: pointer;
+            transition: all 0.18s ease;
         }
 
-        .bp-seg-btn.active {
+        .mode-btn.active {
             background: var(--bp-gelo);
             color: var(--bp-black);
-        }
-
-        /* ================= CARDS 3D COM BORDA ANIMADA ================= */
-        .card-3d-wrap {
-            perspective: 1300px;
-            height: 100%;
-        }
-
-        .card-surface {
-            position: relative;
-            border-radius: 18px;
-            background: linear-gradient(165deg, rgba(8, 24, 51, 0.72) 0%, rgba(4, 6, 12, 0.97) 100%);
-            border: 1px solid var(--bp-borda-gelo);
-            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.75);
-            transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-            transition: transform 0.26s ease-out, border-color 0.24s ease;
-            height: 100%;
-            overflow: hidden;
-        }
-
-        .card-surface:hover {
-            border-color: var(--bp-borda-azul);
-        }
-
-        .card-surface::before {
-            content: "";
-            position: absolute;
-            inset: -1px;
-            border-radius: 19px;
-            padding: 1px;
-            background: conic-gradient(
-                from var(--border-angle),
-                transparent 0deg,
-                transparent 285deg,
-                var(--bp-azul-mid) 318deg,
-                var(--bp-azul-glow) 340deg,
-                var(--bp-gelo) 354deg,
-                transparent 360deg
-            );
-            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            -webkit-mask-composite: xor;
-            mask-composite: exclude;
-            animation: borderGlide 11s linear infinite;
-            opacity: 0.55;
-            pointer-events: none;
-        }
-
-        .card-body {
-            position: relative;
-            z-index: 2;
-            padding: 16px 18px;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
         }
 
         /* ================= FILTROS ================= */
@@ -421,17 +399,22 @@
             transition: max-height 0.28s ease, opacity 0.22s ease, margin 0.25s ease;
         }
 
-        body.menu-collapsed .filters-collapse {
+        body.menu-hidden .filters-collapse {
             max-height: 0;
             opacity: 0;
             pointer-events: none;
             margin-bottom: -16px;
         }
 
-        .filter-grid {
+        .filters-panel {
+            background: linear-gradient(165deg, rgba(8, 24, 51, 0.72) 0%, rgba(4, 6, 12, 0.96) 100%);
+            border: 1px solid var(--bp-borda-gelo);
+            border-radius: 15px;
+            padding: 12px 16px;
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
             gap: 10px;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
         }
 
         .filter-field {
@@ -443,43 +426,38 @@
         .filter-field label {
             font-size: 9.5px;
             font-weight: 800;
-            letter-spacing: 0.6px;
-            text-transform: uppercase;
+            letter-spacing: 0.5px;
             color: var(--bp-gelo-soft);
-            display: flex;
+            text-transform: uppercase;
+            display: inline-flex;
             align-items: center;
             gap: 5px;
         }
 
-        .filter-field label i {
-            color: var(--bp-azul-glow);
-        }
+        .filter-field label i { color: var(--bp-azul-glow); font-size: 10px; }
 
-        .filter-field select,
-        .filter-field input {
-            height: 34px;
-            padding: 0 11px;
-            border-radius: 10px;
+        .filter-control {
+            height: 33px;
+            border-radius: 8px;
             background: var(--bp-black);
             border: 1px solid var(--bp-borda-gelo);
             color: var(--bp-gelo);
             font-size: 11.5px;
             font-weight: 600;
+            padding: 0 10px;
             outline: none;
+            width: 100%;
             color-scheme: dark;
         }
 
-        .filter-field select:focus,
-        .filter-field input:focus {
-            border-color: var(--bp-azul-glow);
-        }
+        .filter-control:focus { border-color: var(--bp-azul-glow); }
 
-        .btn-reset {
-            height: 34px;
+        .btn-clear-filters {
+            height: 33px;
             padding: 0 12px;
-            border-radius: 10px;
-            border: 1px solid var(--bp-borda-gelo);
+            border-radius: 8px;
             background: rgba(8, 24, 51, 0.85);
+            border: 1px solid var(--bp-borda-gelo);
             color: var(--bp-gelo);
             font-size: 10.5px;
             font-weight: 800;
@@ -492,331 +470,195 @@
             width: 100%;
         }
 
-        .btn-reset:hover {
+        .btn-clear-filters:hover {
             border-color: var(--bp-azul-glow);
             background: var(--bp-azul-mid);
         }
 
-        /* ================= GRIDS PRINCIPAIS ================= */
-        .hero-grid {
+        /* ================= CARDS COM BORDA GLIDE ================= */
+        .card-3d-wrap {
+            perspective: 1300px;
+            height: 100%;
+        }
+
+        .card-surface {
+            position: relative;
+            border-radius: 16px;
+            background: linear-gradient(165deg, rgba(8, 24, 51, 0.72) 0%, rgba(4, 6, 12, 0.97) 100%);
+            border: 1px solid var(--bp-borda-gelo);
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.72);
+            transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+            transition: transform 0.25s ease-out, border-color 0.24s ease;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .card-surface:hover { border-color: var(--bp-borda-azul); }
+
+        .card-surface::before {
+            content: "";
+            position: absolute;
+            inset: -1px;
+            border-radius: 17px;
+            padding: 1px;
+            background: conic-gradient(
+                from var(--border-angle),
+                transparent 0deg,
+                transparent 288deg,
+                var(--bp-azul-mid) 318deg,
+                var(--bp-azul-glow) 342deg,
+                var(--bp-gelo) 355deg,
+                transparent 360deg
+            );
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            animation: borderGlide 11s linear infinite;
+            opacity: 0.52;
+            pointer-events: none;
+        }
+
+        .card-body {
+            position: relative;
+            z-index: 2;
+            padding: 15px 17px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* ================= GRIDS & KPIS ================= */
+        .top-kpis-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .kpi-label-top {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--bp-gelo-soft);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 6px;
+        }
+
+        .kpi-icon-pill {
+            width: 26px;
+            height: 26px;
+            border-radius: 8px;
+            background: rgba(56, 189, 248, 0.14);
+            border: 1px solid var(--bp-borda-azul);
+            color: var(--bp-gelo);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+        }
+
+        .kpi-val-main {
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--bp-gelo);
+            letter-spacing: -0.4px;
+        }
+
+        .kpi-footer-meta {
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            font-size: 10.5px;
+            color: var(--bp-muted);
+        }
+
+        .bp-pill {
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 9.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            background: rgba(56, 189, 248, 0.14);
+            border: 1px solid var(--bp-borda-azul);
+            color: var(--bp-gelo);
+        }
+
+        .bp-pill.solid {
+            background: var(--bp-gelo);
+            color: var(--bp-black);
+            border-color: #ffffff;
+        }
+
+        .charts-main-grid {
             display: grid;
             grid-template-columns: 1.55fr 1fr;
             gap: 16px;
         }
 
-        .bottom-three-grid {
+        .charts-sub-grid {
             display: grid;
-            grid-template-columns: 1.05fr 0.95fr 1.35fr;
+            grid-template-columns: 1.25fr 0.75fr;
             gap: 16px;
         }
 
-        .kpi-row {
+        .card-header-bar {
             display: flex;
+            align-items: center;
+            justify-content: space-between;
             flex-wrap: wrap;
-            align-items: flex-start;
-            justify-content: space-between;
-            gap: 16px;
-            margin-bottom: 12px;
-        }
-
-        .kpi-label {
-            font-size: 11.5px;
-            font-weight: 700;
-            color: var(--bp-gelo-soft);
-        }
-
-        .kpi-num-wrap {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-top: 3px;
-        }
-
-        .kpi-num {
-            font-size: 25px;
-            font-weight: 900;
-            color: var(--bp-gelo);
-            letter-spacing: -0.5px;
-        }
-
-        .kpi-badge {
-            font-size: 10px;
-            font-weight: 800;
-            padding: 3px 9px;
-            border-radius: 999px;
-            background: rgba(56, 189, 248, 0.15);
-            border: 1px solid var(--bp-borda-azul);
-            color: var(--bp-gelo);
-        }
-
-        .kpi-sub {
-            font-size: 10.5px;
-            color: var(--bp-muted);
-            margin-top: 2px;
-        }
-
-        /* CALENDÁRIO */
-        .cal-head {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 10px;
-        }
-
-        .cal-select {
-            height: 30px;
-            padding: 0 12px;
-            border-radius: 999px;
-            background: var(--bp-black);
-            border: 1px solid var(--bp-borda-gelo);
-            color: var(--bp-gelo);
-            font-size: 11px;
-            font-weight: 700;
-            outline: none;
-        }
-
-        .cal-icon-btn {
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            border: 1px solid var(--bp-borda-gelo);
-            background: var(--bp-black);
-            color: var(--bp-gelo);
-            font-size: 11px;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .cal-icon-btn:hover {
-            border-color: var(--bp-azul-glow);
-            color: var(--bp-azul-glow);
-        }
-
-        .cal-grid {
-            display: grid;
-            grid-template-columns: repeat(7, 1fr);
-            gap: 5px;
-            margin-bottom: 12px;
-        }
-
-        .cal-day {
-            aspect-ratio: 1 / 1;
-            border-radius: 9px;
-            background: var(--bp-black);
-            border: 1px solid rgba(241, 245, 249, 0.06);
-            color: var(--bp-muted);
-            font-size: 10.5px;
-            font-weight: 700;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-        }
-
-        .cal-day.has-os {
-            color: var(--bp-gelo);
-            border-color: var(--bp-borda-azul);
-        }
-
-        .cal-day.has-os::after {
-            content: "";
-            width: 4px;
-            height: 4px;
-            border-radius: 50%;
-            background: var(--bp-azul-glow);
-            margin-top: 2px;
-        }
-
-        .cal-day.active-day {
-            background: var(--bp-gelo);
-            color: var(--bp-black);
-            font-weight: 900;
-            border-color: #ffffff;
-        }
-
-        .cal-summary {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 10px 14px;
-            border-radius: 12px;
-            background: var(--bp-black);
-            border: 1px solid var(--bp-borda-gelo);
-        }
-
-        /* ENCARREGADOS */
-        .rank-list {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .rank-item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            padding: 9px 11px;
-            border-radius: 12px;
-            background: var(--bp-black);
-            border: 1px solid rgba(241, 245, 249, 0.07);
-            cursor: pointer;
-            transition: border-color 0.2s ease, background 0.2s ease;
-        }
-
-        .rank-item:hover,
-        .rank-item.selected {
-            border-color: var(--bp-azul-glow);
-            background: rgba(8, 24, 51, 0.85);
-        }
-
-        .rank-avatar {
-            width: 34px;
-            height: 34px;
-            border-radius: 10px;
-            background: var(--bp-azul-mid);
-            border: 1px solid var(--bp-borda-azul);
-            color: var(--bp-gelo);
-            font-size: 11px;
-            font-weight: 800;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .rank-name {
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--bp-gelo);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .rank-sub {
-            font-size: 10px;
-            color: var(--bp-muted);
-            margin-top: 2px;
-        }
-
-        .rank-val {
-            padding: 6px 10px;
-            border-radius: 9px;
-            background: var(--bp-azul-dark);
-            border: 1px solid var(--bp-borda-gelo);
-            font-size: 11px;
-            font-weight: 800;
-            color: var(--bp-gelo);
-            white-space: nowrap;
-        }
-
-        /* BOLHAS DE SITUAÇÃO (MONOCROMÁTICAS: GELO + AZUL DARK/GLOW) */
-        .bubbles-wrap {
-            position: relative;
-            height: 220px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .bubble {
-            position: absolute;
-            border-radius: 50%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            font-weight: 900;
-            cursor: pointer;
-            transition: transform 0.22s ease;
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
-        }
-
-        .bubble:hover {
-            transform: scale(1.05);
-        }
-
-        .bubble-1 {
-            width: 118px;
-            height: 118px;
-            left: 19%;
-            top: 24%;
-            background: var(--bp-gelo);
-            color: var(--bp-black);
-            font-size: 18px;
-            z-index: 2;
-        }
-
-        .bubble-2 {
-            width: 86px;
-            height: 86px;
-            right: 17%;
-            top: 12%;
-            background: var(--bp-azul-glow);
-            color: var(--bp-black);
-            font-size: 14px;
-            z-index: 3;
-        }
-
-        .bubble-3 {
-            width: 80px;
-            height: 80px;
-            right: 19%;
-            bottom: 10%;
-            background: var(--bp-azul-mid);
-            border: 1px solid var(--bp-borda-gelo);
-            color: var(--bp-gelo);
-            font-size: 13px;
-            z-index: 2;
-        }
-
-        .bubble small {
-            font-size: 8.5px;
-            font-weight: 800;
-            margin-top: 2px;
-            max-width: 68px;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-
-        /* MINI CARDS */
-        .mini-stats {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
             gap: 8px;
             margin-bottom: 10px;
         }
 
-        .mini-stat {
-            background: var(--bp-black);
-            border: 1px solid var(--bp-borda-gelo);
-            border-radius: 11px;
-            padding: 8px 10px;
-        }
-
-        .mini-stat small {
-            display: block;
-            font-size: 9.5px;
-            color: var(--bp-muted);
-        }
-
-        .mini-stat strong {
+        .card-title {
             font-size: 12.5px;
             font-weight: 800;
             color: var(--bp-gelo);
         }
 
-        /* TABELA */
-        .table-wrap {
+        .card-sub {
+            font-size: 10px;
+            color: var(--bp-muted);
+            font-weight: 600;
+        }
+
+        .doughnut-wrap {
+            position: relative;
+            height: 220px;
             width: 100%;
-            overflow-x: auto;
-            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .doughnut-center {
+            position: absolute;
+            text-align: center;
+            pointer-events: none;
+        }
+
+        .doughnut-center strong {
+            display: block;
+            font-size: 18px;
+            font-weight: 900;
+            color: var(--bp-gelo);
+        }
+
+        .doughnut-center span {
+            font-size: 9.5px;
+            color: var(--bp-muted);
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        /* ================= TABELA ================= */
+        .table-wrap {
+            overflow: auto;
+            max-height: 360px;
+            border-radius: 12px;
             border: 1px solid var(--bp-borda-gelo);
         }
 
@@ -827,46 +669,41 @@
             text-align: left;
         }
 
-        table.os-table thead {
-            background: var(--bp-azul-dark);
-            color: var(--bp-gelo);
-            font-size: 10px;
+        table.os-table thead th {
+            padding: 9px 11px;
+            font-size: 9.5px;
+            font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 0.6px;
+            letter-spacing: 0.5px;
+            color: var(--bp-gelo);
+            background: var(--bp-azul-dark);
+            border-bottom: 1px solid var(--bp-borda-gelo);
+            position: sticky;
+            top: 0;
+            white-space: nowrap;
         }
 
-        table.os-table th,
-        table.os-table td {
-            padding: 10px 12px;
+        table.os-table tbody td {
+            padding: 8px 11px;
             border-bottom: 1px solid rgba(241, 245, 249, 0.06);
+            color: var(--bp-gelo);
             white-space: nowrap;
         }
 
         table.os-table tbody tr {
             background: var(--bp-black);
             cursor: pointer;
-            transition: background 0.18s ease;
+            transition: background 0.16s ease;
         }
 
         table.os-table tbody tr:hover {
             background: rgba(8, 24, 51, 0.85);
         }
 
-        .bp-pill {
-            padding: 3px 9px;
-            border-radius: 999px;
-            font-size: 9.5px;
-            font-weight: 800;
-            text-transform: uppercase;
-            background: rgba(56, 189, 248, 0.14);
-            border: 1px solid var(--bp-borda-azul);
-            color: var(--bp-gelo);
-        }
-
         .btn-dl-row {
             padding: 5px 10px;
-            border-radius: 8px;
-            border: 1px solid var(--bp-borda-gelo);
+            border-radius: 7px;
+            border: 1px solid #ffffff;
             background: var(--bp-gelo);
             color: var(--bp-black);
             font-size: 10px;
@@ -881,7 +718,59 @@
             background: #ffffff;
         }
 
-        /* MODAL ESPELHO OS */
+        /* ================= DRAWER PORTAL & MODAL ESPELHO ================= */
+        .drawer-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 5, 10, 0.72);
+            backdrop-filter: blur(3px);
+            z-index: 200;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+        }
+
+        .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+
+        .side-drawer {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: min(390px, 92vw);
+            height: 100vh;
+            z-index: 210;
+            background: linear-gradient(165deg, var(--bp-azul-dark) 0%, var(--bp-black) 100%);
+            border-left: 1px solid var(--bp-borda-gelo);
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transform: translateX(100%);
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .side-drawer.open { transform: translateX(0); }
+
+        .portal-nav-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 11px 13px;
+            border-radius: 10px;
+            text-decoration: none;
+            color: var(--bp-gelo);
+            background: var(--bp-black);
+            border: 1px solid var(--bp-borda-gelo);
+            font-size: 12px;
+            font-weight: 700;
+            transition: all 0.18s ease;
+        }
+
+        .portal-nav-card:hover {
+            border-color: var(--bp-azul-glow);
+            background: rgba(15, 41, 84, 0.75);
+        }
+
         .modal-overlay {
             position: fixed;
             inset: 0;
@@ -894,43 +783,29 @@
             padding: 16px;
         }
 
-        .modal-overlay.active {
-            display: flex;
-        }
+        .modal-overlay.active { display: flex; }
 
         .modal-box {
             width: 100%;
             max-width: 820px;
             max-height: 90vh;
             overflow-y: auto;
-            border-radius: 20px;
+            border-radius: 18px;
             padding: 22px;
             background: linear-gradient(165deg, var(--bp-azul-dark) 0%, var(--bp-black) 100%);
             border: 1px solid var(--bp-borda-gelo);
-            box-shadow: 0 28px 65px rgba(0, 0, 0, 0.92);
-        }
-
-        .modal-head {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 10px;
-            padding-bottom: 12px;
-            margin-bottom: 14px;
-            border-bottom: 1px solid var(--bp-borda-gelo);
         }
 
         .modal-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
             gap: 10px;
-            margin-bottom: 16px;
+            margin: 14px 0 16px;
         }
 
         .modal-cell {
             padding: 10px 12px;
-            border-radius: 11px;
+            border-radius: 10px;
             background: var(--bp-black);
             border: 1px solid rgba(241, 245, 249, 0.08);
         }
@@ -948,187 +823,198 @@
             color: var(--bp-gelo);
         }
 
-        .bp-footer {
+        .ellca-official-footer {
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
+            justify-content: flex-end;
             gap: 10px;
-            padding: 12px 18px;
-            border-radius: 14px;
-            background: rgba(8, 24, 51, 0.65);
-            border: 1px solid var(--bp-borda-gelo);
             font-size: 11px;
-            color: var(--bp-gelo-soft);
+            color: var(--bp-muted);
         }
 
         @media (max-width: 1120px) {
-            .hero-grid,
-            .bottom-three-grid {
-                grid-template-columns: 1fr;
-            }
+            .top-kpis-grid { grid-template-columns: repeat(2, 1fr); }
+            .charts-main-grid,
+            .charts-sub-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 640px) {
+            .top-kpis-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 
 <body class="tabular">
-    <div class="app-container">
-        <!-- NAVBAR BLACK PANTHER + BOTÃO PORTAL -->
-        <div class="bp-navbar-wrap">
-            <header class="bp-navbar">
-                <a href="estrutura.html" class="bp-brand-link" title="ELLCA • Estrutura">
-                    <div class="bp-logo-box">
-                        <img src="img/logo_ellca.png" alt="Logo ELLCA"
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+    <!-- DRAWER DO PORTAL (IGUAL AO GABARITO) -->
+    <aside class="side-drawer" id="portalDrawer" aria-label="Navegação do Portal">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; padding-bottom:10px; border-bottom:1px solid var(--bp-borda-gelo);">
+            <div>
+                <div class="module-pill" style="margin-bottom:5px;"><span class="dot"></span> PORTAL ELLCA</div>
+                <h2 style="font-size:15px; font-weight:800; color:var(--bp-gelo);">Módulos &amp; Atalhos</h2>
+            </div>
+            <button type="button" class="btn-back-circle" id="btnClosePortalDrawer"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:8px;">
+            <a href="home.html" class="portal-nav-card"><span><i class="fa-solid fa-house" style="color:var(--bp-azul-glow); margin-right:8px;"></i> Home</span><i class="fa-solid fa-chevron-right" style="font-size:10px;"></i></a>
+            <a href="estrutura.html" class="portal-nav-card"><span><i class="fa-solid fa-layer-group" style="color:var(--bp-azul-glow); margin-right:8px;"></i> Estrutura Processo</span><i class="fa-solid fa-chevron-right" style="font-size:10px;"></i></a>
+            <a href="programacao.html" class="portal-nav-card"><span><i class="fa-solid fa-file-invoice" style="color:var(--bp-azul-glow); margin-right:8px;"></i> Ordem de Serviço (OS)</span><i class="fa-solid fa-chevron-right" style="font-size:10px;"></i></a>
+            <a href="dashboard.html" class="portal-nav-card"><span><i class="fa-solid fa-chart-pie" style="color:var(--bp-azul-glow); margin-right:8px;"></i> Central de Dashboards</span><i class="fa-solid fa-chevron-right" style="font-size:10px;"></i></a>
+            <a href="planilha.html" class="portal-nav-card"><span><i class="fa-solid fa-table" style="color:var(--bp-azul-glow); margin-right:8px;"></i> Planilhas Operacionais</span><i class="fa-solid fa-chevron-right" style="font-size:10px;"></i></a>
+        </div>
+    </aside>
+
+    <div class="dashboard-container">
+        <!-- 1. NAVBAR DO GABARITO -->
+        <div class="top-navbar-collapse">
+            <header class="top-navbar">
+                <div class="nav-brand-side">
+                    <a href="home.html" class="brand-logo" title="Ellca">
+                        <img src="../logo_ellca.png" alt="Logo Ellca"
                              onload="this.style.display='block'; this.nextElementSibling.style.display='none';"
-                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                        <span class="bp-logo-fallback">
-                            <i class="fa-solid fa-bolt" style="color:#081833;"></i> ELLCA
-                        </span>
-                    </div>
-                    <div>
-                        <span class="bp-brand-title">ELLCA ENGENHARIA</span>
-                        <span class="bp-brand-sub">Black Panther • Azul Dark &amp; Branco Gelo</span>
-                    </div>
-                </a>
-
-                <div class="bp-nav-right">
-                    <nav class="bp-nav-links" aria-label="Navegação">
-                        <a href="estrutura.html" class="bp-nav-link">ESTRUTURA</a>
-                        <a href="programacao.html" class="bp-nav-link active">ORDEM DE SERVIÇO</a>
-                        <a href="dashboard.html" class="bp-nav-link">DASHBOARD</a>
-                        <a href="planilha.html" class="bp-nav-link">PLANILHAS</a>
-                    </nav>
-
-                    <a href="home.html" class="btn-bp-portal" id="btnPortal">
-                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                        <span>Portal</span>
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';" />
+                        <span class="brand-fallback"><i class="fa-solid fa-bolt"></i> ELLCA</span>
                     </a>
 
-                    <button type="button" class="btn-bp-circle" onclick="history.back()" title="Voltar">
+                    <span class="module-pill">
+                        <span class="dot"></span>
+                        ORDEM DE SERVIÇO · EXECUÇÃO
+                    </span>
+                </div>
+
+                <nav class="nav-links-side" aria-label="Menu do Portal">
+                    <a href="home.html" class="top-nav-link">
+                        <svg class="svg-duotone" width="13" height="13" viewBox="0 0 24 24">
+                            <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z" />
+                        </svg>
+                        HOME
+                    </a>
+                    <a href="estrutura.html" class="top-nav-link">
+                        <svg class="svg-duotone" width="13" height="13" viewBox="0 0 24 24">
+                            <rect x="3" y="3" width="6" height="6" rx="1.5" />
+                            <rect x="15" y="3" width="6" height="6" rx="1.5" />
+                            <rect x="9" y="15" width="6" height="6" rx="1.5" />
+                            <path d="M6 9v3h12V9M12 12v3" />
+                        </svg>
+                        ESTRUTURA
+                    </a>
+                    <a href="planilha.html" class="top-nav-link">
+                        <svg class="svg-duotone" width="13" height="13" viewBox="0 0 24 24">
+                            <rect x="3" y="3" width="18" height="18" rx="2" />
+                            <path d="M3 9h18M3 15h18M9 3v18" />
+                        </svg>
+                        PLANILHAS
+                    </a>
+
+                    <button type="button" class="btn-portal-menu" id="btnAbrirPortalDrawer">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> PORTAL
+                    </button>
+
+                    <button type="button" class="btn-back-circle" id="btnVoltarNav" title="Voltar">
                         <i class="fa-solid fa-arrow-left"></i>
                     </button>
-                </div>
+                </nav>
             </header>
         </div>
 
-        <!-- BANNER & AÇÕES -->
-        <section class="bp-banner">
-            <div class="bp-banner-top">
-                <div>
-                    <h1 class="bp-banner-title">ORDEM DE SERVIÇO (OS) &amp; EXECUÇÃO</h1>
-                    <p class="bp-banner-sub">Painel operacional com emissão de espelho em PDF, filtros cruzados e estética Black Panther.</p>
+        <!-- 2. BANNER & AÇÕES -->
+        <section class="hero-banner">
+            <div class="hero-top-split">
+                <div class="hero-title-row">
+                    <div class="hero-icon-box">
+                        <i class="fa-solid fa-file-invoice"></i>
+                    </div>
+                    <div>
+                        <h1 class="hero-main-title">DASHBOARD ORDEM DE SERVIÇO (OS) &amp; EXECUÇÃO</h1>
+                        <p class="hero-subtitle" id="lblStatusFonte">Conectando à base de Ordens de Serviço...</p>
+                    </div>
                 </div>
-                <span class="bp-status-pill" id="syncBadge">
+
+                <span class="live-badge" id="syncBadge">
                     <i class="fa-solid fa-circle-notch fa-spin"></i> Sincronizando...
                 </span>
             </div>
 
-            <div class="bp-banner-actions">
-                <button type="button" class="btn-bp-action" id="btnAtualizar">
-                    <i class="fa-solid fa-rotate"></i> Atualizar
+            <div class="hero-actions-row">
+                <button type="button" class="hero-btn" id="btnAtualizar">
+                    <i class="fa-solid fa-rotate"></i> ATUALIZAR
                 </button>
-                <button type="button" class="btn-bp-action gelo-solid" id="btnBaixarOsTopo">
-                    <i class="fa-solid fa-file-pdf"></i> Baixar OS
+                <button type="button" class="hero-btn gelo-solid" id="btnBaixarOsTopo">
+                    <i class="fa-solid fa-file-pdf"></i> BAIXAR OS
                 </button>
-                <button type="button" class="btn-bp-action" id="btnCsv">
-                    <i class="fa-solid fa-file-csv"></i> CSV
+                <button type="button" class="hero-btn" id="btnCsv">
+                    <i class="fa-solid fa-file-csv"></i> EXPORTAR CSV
                 </button>
-                <button type="button" class="btn-bp-action" id="btnToggleMenu">
+                <button type="button" class="hero-btn" id="btnToggleMenu">
                     <i class="fa-solid fa-eye-slash" id="iconToggleMenu"></i>
-                    <span id="txtToggleMenu">Ocultar Barra</span>
+                    <span id="txtToggleMenu">OCULTAR MENU</span>
                 </button>
                 <a href="https://docs.google.com/spreadsheets/d/1IwjJSuEgawEpNEGdj654InZgEhM-85vS7F7I6zBK8Fs/edit?gid=1374247594#gid=1374247594"
-                   target="_blank" rel="noopener noreferrer" class="btn-bp-action">
-                    <i class="fa-solid fa-table"></i> Planilha
+                   target="_blank" rel="noopener noreferrer" class="hero-btn">
+                    <i class="fa-solid fa-table"></i> PLANILHA
                 </a>
 
-                <div class="bp-seg-group" id="modoGrafico">
-                    <button type="button" class="bp-seg-btn active" data-mode="valor">R$ Valor</button>
-                    <button type="button" class="bp-seg-btn" data-mode="os">Qtd. OS</button>
+                <div class="mode-switch-group" id="modoGrafico">
+                    <button type="button" class="mode-btn active" data-mode="valor">R$ Valor</button>
+                    <button type="button" class="mode-btn" data-mode="os">Qtd. OS</button>
                 </div>
             </div>
         </section>
 
-        <!-- FILTROS -->
+        <!-- 3. FILTROS -->
         <div class="filters-collapse">
-            <div class="card-3d-wrap">
-                <div class="card-surface">
-                    <div class="card-body">
-                        <div class="filter-grid">
-                            <div class="filter-field">
-                                <label><i class="fa-solid fa-hashtag"></i> Nº da OS</label>
-                                <select id="filterOs"><option value="">Todas as OS</option></select>
-                            </div>
-                            <div class="filter-field">
-                                <label><i class="fa-solid fa-calendar"></i> Ano</label>
-                                <select id="filterAno"><option value="">Todos</option></select>
-                            </div>
-                            <div class="filter-field">
-                                <label><i class="fa-solid fa-calendar-days"></i> Mês</label>
-                                <select id="filterMes"><option value="">Todos</option></select>
-                            </div>
-                            <div class="filter-field">
-                                <label><i class="fa-solid fa-calendar-day"></i> Data</label>
-                                <input type="date" id="filterData">
-                            </div>
-                            <div class="filter-field">
-                                <label><i class="fa-solid fa-user-helmet-safety"></i> Encarregado</label>
-                                <select id="filterEncarregado"><option value="">Todos</option></select>
-                            </div>
-                            <div class="filter-field">
-                                <label><i class="fa-solid fa-user-tie"></i> Supervisor</label>
-                                <select id="filterSupervisor"><option value="">Todos</option></select>
-                            </div>
-                            <div class="filter-field">
-                                <label><i class="fa-solid fa-truck-pickup"></i> Veículo</label>
-                                <select id="filterVeiculo"><option value="">Todos</option></select>
-                            </div>
-                            <div class="filter-field">
-                                <label><i class="fa-solid fa-clipboard-check"></i> Situação</label>
-                                <select id="filterSituacao"><option value="">Todas</option></select>
-                            </div>
-                            <div class="filter-field">
-                                <label><i class="fa-solid fa-magnifying-glass"></i> Busca</label>
-                                <input type="text" id="filterBusca" placeholder="OS, Nota, Equipe, Bairro...">
-                            </div>
-                            <div class="filter-field" style="justify-content:flex-end;">
-                                <button type="button" class="btn-reset" id="btnLimpar">
-                                    <i class="fa-solid fa-filter-circle-xmark"></i> Limpar
-                                </button>
-                            </div>
-                        </div>
-                    </div>
+            <div class="filters-panel">
+                <div class="filter-field">
+                    <label><i class="fa-solid fa-hashtag"></i> Nº da OS</label>
+                    <select id="filterOs" class="filter-control"><option value="">Todas</option></select>
+                </div>
+                <div class="filter-field">
+                    <label><i class="fa-solid fa-calendar"></i> Mês</label>
+                    <select id="filterMes" class="filter-control"><option value="">Todos</option></select>
+                </div>
+                <div class="filter-field">
+                    <label><i class="fa-solid fa-user-helmet-safety"></i> Encarregado</label>
+                    <select id="filterEncarregado" class="filter-control"><option value="">Todos</option></select>
+                </div>
+                <div class="filter-field">
+                    <label><i class="fa-solid fa-user-tie"></i> Supervisor</label>
+                    <select id="filterSupervisor" class="filter-control"><option value="">Todos</option></select>
+                </div>
+                <div class="filter-field">
+                    <label><i class="fa-solid fa-truck-pickup"></i> Veículo</label>
+                    <select id="filterVeiculo" class="filter-control"><option value="">Todos</option></select>
+                </div>
+                <div class="filter-field">
+                    <label><i class="fa-solid fa-clipboard-check"></i> Situação</label>
+                    <select id="filterSituacao" class="filter-control"><option value="">Todas</option></select>
+                </div>
+                <div class="filter-field">
+                    <label><i class="fa-solid fa-magnifying-glass"></i> Busca</label>
+                    <input type="text" id="filterBusca" class="filter-control" placeholder="OS, Nota, Equipe, Bairro..." />
+                </div>
+                <div class="filter-field" style="justify-content:flex-end;">
+                    <button type="button" class="btn-clear-filters" id="btnLimpar">
+                        <i class="fa-solid fa-filter-circle-xmark"></i> LIMPAR
+                    </button>
                 </div>
             </div>
         </div>
 
-        <!-- GRADE SUPERIOR: GRÁFICO + CALENDÁRIO -->
-        <section class="hero-grid">
+        <!-- 4. KPIS -->
+        <section class="top-kpis-grid">
             <div class="card-3d-wrap">
                 <div class="card-surface">
                     <div class="card-body">
-                        <div class="kpi-row">
-                            <div>
-                                <span class="kpi-label">Valor Total das OS</span>
-                                <div class="kpi-num-wrap">
-                                    <span class="kpi-num" id="kpiValorTotal">R$ 0,00</span>
-                                    <span class="kpi-badge" id="kpiTaxaExec">0,0% exec.</span>
-                                </div>
-                                <div class="kpi-sub" id="kpiSubValores">Executado: R$ 0,00 • Aberto: R$ 0,00</div>
-                            </div>
-
-                            <div>
-                                <span class="kpi-label">Ordens de Serviço</span>
-                                <div class="kpi-num-wrap">
-                                    <span class="kpi-num" id="kpiTotalOs">0</span>
-                                    <span class="kpi-badge" id="kpiQtdItens">0 itens</span>
-                                </div>
-                                <div class="kpi-sub" id="kpiTicketMedio">Ticket médio: R$ 0,00</div>
-                            </div>
+                        <div class="kpi-label-top">
+                            <span>Valor Total das OS</span>
+                            <span class="kpi-icon-pill"><i class="fa-solid fa-coins"></i></span>
                         </div>
-
-                        <div style="height: 215px; width: 100%;">
-                            <canvas id="chartRitmo"></canvas>
+                        <div class="kpi-val-main" id="kpiValorTotal">R$ 0,00</div>
+                        <div class="kpi-footer-meta">
+                            <span id="kpiSubTicket">Ticket médio: R$ 0,00</span>
+                            <span class="bp-pill solid" id="kpiTaxaExec">0,0% exec.</span>
                         </div>
                     </div>
                 </div>
@@ -1137,58 +1023,14 @@
             <div class="card-3d-wrap">
                 <div class="card-surface">
                     <div class="card-body">
-                        <div>
-                            <div class="cal-head">
-                                <select class="cal-select" id="calMesSelect"></select>
-                                <div style="display:flex; gap:6px;">
-                                    <button type="button" class="cal-icon-btn" id="btnLimparDia" title="Mês inteiro">
-                                        <i class="fa-solid fa-rotate-left"></i>
-                                    </button>
-                                    <button type="button" class="cal-icon-btn" id="btnAbrirEspelhoCal" title="Abrir Espelho da OS">
-                                        <i class="fa-solid fa-file-invoice"></i>
-                                    </button>
-                                </div>
-                            </div>
-                            <div class="cal-grid" id="calGrid"></div>
+                        <div class="kpi-label-top">
+                            <span>Ordens de Serviço</span>
+                            <span class="kpi-icon-pill"><i class="fa-solid fa-clipboard-list"></i></span>
                         </div>
-
-                        <div class="cal-summary">
-                            <div>
-                                <div style="font-size:16px; font-weight:900; color:var(--bp-gelo);" id="calResumoValor">R$ 0,00</div>
-                                <div class="kpi-sub" id="calResumoLegenda">0 OS no período</div>
-                            </div>
-                            <i class="fa-solid fa-file-signature" style="color:var(--bp-azul-glow); font-size:18px;"></i>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- GRADE INFERIOR: ENCARREGADOS + SITUAÇÃO + SERVIÇOS -->
-        <section class="bottom-three-grid">
-            <div class="card-3d-wrap">
-                <div class="card-surface">
-                    <div class="card-body">
-                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                            <span style="font-size:12.5px; font-weight:800;">Encarregados</span>
-                            <span class="kpi-sub">Clique p/ filtrar</span>
-                        </div>
-                        <div class="rank-list" id="encarregadosList"></div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card-3d-wrap">
-                <div class="card-surface">
-                    <div class="card-body">
-                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-                            <span style="font-size:12.5px; font-weight:800;">Situação das OS</span>
-                            <span class="kpi-sub" id="lblQtdMat">0 mat.</span>
-                        </div>
-                        <div class="bubbles-wrap">
-                            <div class="bubble bubble-1" id="bubble1"><span>0%</span><small>-</small></div>
-                            <div class="bubble bubble-2" id="bubble2"><span>0%</span><small>-</small></div>
-                            <div class="bubble bubble-3" id="bubble3"><span>0%</span><small>-</small></div>
+                        <div class="kpi-val-main" id="kpiTotalOs">0</div>
+                        <div class="kpi-footer-meta">
+                            <span id="kpiSubLinhas">0 linhas</span>
+                            <span class="bp-pill" id="kpiSubItens">0 itens</span>
                         </div>
                     </div>
                 </div>
@@ -1197,35 +1039,121 @@
             <div class="card-3d-wrap">
                 <div class="card-surface">
                     <div class="card-body">
-                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                            <span style="font-size:12.5px; font-weight:800;">Produção por Serviço</span>
-                            <span class="kpi-sub" id="lblOsMat">0 OS c/ mat.</span>
+                        <div class="kpi-label-top">
+                            <span>Executado</span>
+                            <span class="kpi-icon-pill"><i class="fa-solid fa-circle-check"></i></span>
                         </div>
-                        <div class="mini-stats">
-                            <div class="mini-stat">
-                                <small>OS Executadas</small>
-                                <strong id="miniExec">0 OS • R$ 0,00</strong>
-                            </div>
-                            <div class="mini-stat">
-                                <small>OS Programadas</small>
-                                <strong id="miniProg">0 OS • R$ 0,00</strong>
-                            </div>
+                        <div class="kpi-val-main" id="kpiValorExec">R$ 0,00</div>
+                        <div class="kpi-footer-meta">
+                            <span id="kpiQtdExec">0 OS concluídas</span>
+                            <span class="bp-pill solid" id="kpiPctExecValor">0,0%</span>
                         </div>
-                        <div style="height: 145px; width: 100%;">
-                            <canvas id="chartServico"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-3d-wrap">
+                <div class="card-surface">
+                    <div class="card-body">
+                        <div class="kpi-label-top">
+                            <span>Pendente / Programado</span>
+                            <span class="kpi-icon-pill"><i class="fa-solid fa-clock"></i></span>
+                        </div>
+                        <div class="kpi-val-main" id="kpiValorAberto">R$ 0,00</div>
+                        <div class="kpi-footer-meta">
+                            <span id="kpiQtdAberto">0 OS em aberto</span>
+                            <span class="bp-pill" id="kpiQtdMats">0 mat.</span>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- TABELA DE OS -->
+        <!-- 5. GRÁFICOS PRINCIPAIS: RITMO + ACUMULADO | EFICIÊNCIA POR ENCARREGADO -->
+        <section class="charts-main-grid">
+            <div class="card-3d-wrap">
+                <div class="card-surface">
+                    <div class="card-body">
+                        <div class="card-header-bar">
+                            <div>
+                                <div class="card-title">Ritmo Diário &amp; Acumulado de OS</div>
+                                <div class="card-sub">Comparativo entre volume diário e curva acumulada no período</div>
+                            </div>
+                            <span class="bp-pill" id="badgeRitmoResumo">0 dias</span>
+                        </div>
+                        <div style="height: 245px; width: 100%;">
+                            <canvas id="chartRitmoAcumulado"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-3d-wrap">
+                <div class="card-surface">
+                    <div class="card-body">
+                        <div class="card-header-bar">
+                            <div>
+                                <div class="card-title">Executado vs. Aberto por Encarregado</div>
+                                <div class="card-sub">Clique na barra para filtrar o encarregado</div>
+                            </div>
+                            <span class="bp-pill">Top 6</span>
+                        </div>
+                        <div style="height: 245px; width: 100%;">
+                            <canvas id="chartEncarregadoStatus"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. GRÁFICOS SECUNDÁRIOS: SERVIÇOS (HORIZONTAL) | FROTA / VEÍCULO (ROSCA) -->
+        <section class="charts-sub-grid">
+            <div class="card-3d-wrap">
+                <div class="card-surface">
+                    <div class="card-body">
+                        <div class="card-header-bar">
+                            <div>
+                                <div class="card-title">Produção por Tipo de Serviço</div>
+                                <div class="card-sub">Ranking com participação percentual no total filtrado</div>
+                            </div>
+                            <span class="bp-pill">Serviços</span>
+                        </div>
+                        <div style="height: 220px; width: 100%;">
+                            <canvas id="chartServicosRank"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-3d-wrap">
+                <div class="card-surface">
+                    <div class="card-body">
+                        <div class="card-header-bar">
+                            <div>
+                                <div class="card-title">Distribuição por Veículo</div>
+                                <div class="card-sub">Clique na fatia para filtrar</div>
+                            </div>
+                            <span class="bp-pill">Frota</span>
+                        </div>
+                        <div class="doughnut-wrap">
+                            <canvas id="chartVeiculosRosca"></canvas>
+                            <div class="doughnut-center">
+                                <strong id="roscaCentroVal">0</strong>
+                                <span>OS</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. TABELA DE OS -->
         <section class="card-3d-wrap">
             <div class="card-surface">
                 <div class="card-body">
-                    <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
-                        <span style="font-size:13px; font-weight:800; text-transform:uppercase;">Registro de Ordens de Serviço</span>
-                        <span class="kpi-sub" id="lblTabelaQtd">0 registros</span>
+                    <div class="card-header-bar">
+                        <div class="card-title">Registro de Ordens de Serviço (OS)</div>
+                        <div class="card-sub" id="lblTabelaQtd">0 registros • Clique na linha para abrir ou em Baixar OS</div>
                     </div>
 
                     <div class="table-wrap">
@@ -1254,33 +1182,30 @@
             </div>
         </section>
 
-        <footer class="bp-footer">
-            <span><i class="fa-solid fa-shield-halved" style="color:var(--bp-azul-glow);"></i> Sistema ELLCA <strong>v2.6.0</strong> • Black Panther</span>
-            <span>Branco Gelo (#F1F5F9) &amp; Azul Dark (#081833)</span>
+        <footer class="ellca-official-footer">
+            <span><i class="fa-solid fa-shield-halved" style="color:var(--bp-azul-glow);"></i> Sistema ELLCA <strong>v2.7.0</strong> • Black Panther</span>
         </footer>
     </div>
 
-    <!-- MODAL ESPELHO OS -->
+    <!-- MODAL ESPELHO DE OS -->
     <div class="modal-overlay" id="modalOverlay">
         <div class="modal-box">
-            <div class="modal-head">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding-bottom:12px; border-bottom:1px solid var(--bp-borda-gelo);">
                 <h3 style="font-size:15px; font-weight:900; color:var(--bp-gelo);" id="modalTitulo">OS #00000</h3>
                 <div style="display:flex; gap:8px; align-items:center;">
-                    <button type="button" class="btn-bp-action gelo-solid" id="btnBaixarModal">
-                        <i class="fa-solid fa-download"></i> Baixar OS (PDF)
+                    <button type="button" class="hero-btn gelo-solid" id="btnBaixarModal">
+                        <i class="fa-solid fa-download"></i> BAIXAR OS (PDF)
                     </button>
-                    <button type="button" class="cal-icon-btn" id="btnFecharModal">
-                        <i class="fa-solid fa-xmark"></i>
-                    </button>
+                    <button type="button" class="btn-back-circle" id="btnFecharModal"><i class="fa-solid fa-xmark"></i></button>
                 </div>
             </div>
             <div class="modal-grid" id="modalGrid"></div>
-            <div class="table-wrap">
+            <div class="table-wrap" style="max-height:200px;">
                 <table class="os-table">
                     <thead>
                         <tr>
                             <th>Código</th>
-                            <th>Descrição</th>
+                            <th>Descrição do Material</th>
                             <th>Un.</th>
                             <th>Qtde.</th>
                         </tr>
@@ -1293,11 +1218,13 @@
 
     <!-- ÁREA OCULTA PARA EXPORTAÇÃO PDF -->
     <div style="position: fixed; left: -9999px; top: 0;">
-        <div id="osPrintDoc" style="width: 794px; padding: 34px 38px; background: #ffffff; color: #0f172a; font-family: 'Montserrat', Arial, sans-serif;"></div>
+        <div id="osPrintDoc" style="width: 794px; padding: 34px 38px; background: #ffffff; color: #0f172a; font-family: 'Inter', Arial, sans-serif;"></div>
     </div>
 
     <script>
-        (function iniciarPainelOsBlackPanther() {
+        (function iniciarDashboardOsBlackPanther() {
+            Chart.register(ChartDataLabels);
+
             const SHEET_ID = '1IwjJSuEgawEpNEGdj654InZgEhM-85vS7F7I6zBK8Fs';
             const GID_PROGRAMACAO = '1374247594';
 
@@ -1309,11 +1236,12 @@
             };
 
             const FALLBACK_OS = [
-                { idItem: '52199-1', os: '52199', data: '2026-11-25', equipe: 'ELLCA04 LV', tipoVeiculo: 'LV', supervisor: 'AMIEL JR', encarregado: 'ANTÔNIO JOAQUIN', nota: '440235269', bairro: 'CIDADE NOVA', endereco: 'AV. INDEPENDÊNCIA', tipoServico: 'ESTRUTURAÇÃO', equipamento: '', observacoes: 'ARRUELA QUAD AC ZC 38X38X3MM', qtde: 9, valorUnit: 1850, valorTotal: 16650, situacao: 'EXECUTADO', alimentador: '', si: '', medidor: '' },
-                { idItem: '52202-1', os: '52202', data: '2026-11-25', equipe: 'ELLCA05 LV', tipoVeiculo: 'LV', supervisor: 'AMIEL JR', encarregado: 'MÁRIO SANTANA', nota: '440237070', bairro: '40 HORAS IV', endereco: 'RUA JARDIM ATLÂNTICO', tipoServico: 'ESTRUTURAÇÃO', equipamento: '', observacoes: 'Ativação de Trafo', qtde: 1, valorUnit: 1850, valorTotal: 1850, situacao: 'EXECUTADO', alimentador: 'BI - 06', si: '217084', medidor: '' },
-                { idItem: '52204-1', os: '52204', data: '2026-11-25', equipe: 'ELLCA39 MK', tipoVeiculo: 'MK', supervisor: 'JANILSON', encarregado: 'LADILSON BENTES', nota: '440237070', bairro: '40 HORAS IV', endereco: 'RUA JARDIM ATLÂNTICO', tipoServico: 'ESTRUTURAÇÃO', equipamento: '', observacoes: 'RETIRADA DE POSTE', qtde: 1, valorUnit: 1850, valorTotal: 1850, situacao: 'PROGRAMADO', alimentador: 'BI - 06', si: '217084', medidor: '' },
-                { idItem: '52206-1', os: '52206', data: '2026-11-25', equipe: 'ELLCA26 LD', tipoVeiculo: 'LD', supervisor: 'ELENILSON', encarregado: 'LEONARDO AMARAL', nota: '440250025', bairro: 'CONJ JADER BARBALHO', endereco: 'RUA GOV MARGALHÃES BARATA', tipoServico: 'INSTALAÇÃO DE CLIENTE', equipamento: '', observacoes: '', qtde: 1, valorUnit: 420, valorTotal: 420, situacao: 'PROGRAMADO', alimentador: '', si: '', medidor: '' },
-                { idItem: '52214-1', os: '52214', data: '2026-11-25', equipe: 'ELLCA34 LM', tipoVeiculo: 'LM', supervisor: 'JÚLIO MOURA', encarregado: 'JOSÉ ARNALDO', nota: '440250449', bairro: 'COQUEIRO', endereco: 'CONJUNTO JADER BARBALHO', tipoServico: 'INSTALAÇÃO DE CLIENTE', equipamento: '', observacoes: 'ALIMENTAÇÃO 6 3M', qtde: 1, valorUnit: 420, valorTotal: 420, situacao: 'PENDENTE', alimentador: '', si: '', medidor: '' }
+                { idItem: '52199-1', os: '52199', data: '2026-11-20', equipe: 'ELLCA04 LV', tipoVeiculo: 'LV', supervisor: 'AMIEL JR', encarregado: 'ANTÔNIO JOAQUIN', nota: '440235269', bairro: 'CIDADE NOVA', endereco: 'AV. INDEPENDÊNCIA', tipoServico: 'ESTRUTURAÇÃO', equipamento: '', observacoes: 'ARRUELA QUAD AC ZC 38X38X3MM', qtde: 9, valorUnit: 1850, valorTotal: 16650, situacao: 'EXECUTADO', alimentador: '', si: '', medidor: '' },
+                { idItem: '52202-1', os: '52202', data: '2026-11-21', equipe: 'ELLCA05 LV', tipoVeiculo: 'LV', supervisor: 'AMIEL JR', encarregado: 'MÁRIO SANTANA', nota: '440237070', bairro: '40 HORAS IV', endereco: 'RUA JARDIM ATLÂNTICO', tipoServico: 'ESTRUTURAÇÃO', equipamento: '', observacoes: 'Ativação de Trafo', qtde: 1, valorUnit: 1850, valorTotal: 1850, situacao: 'EXECUTADO', alimentador: 'BI - 06', si: '217084', medidor: '' },
+                { idItem: '52204-1', os: '52204', data: '2026-11-22', equipe: 'ELLCA39 MK', tipoVeiculo: 'MK', supervisor: 'JANILSON', encarregado: 'LADILSON BENTES', nota: '440237070', bairro: '40 HORAS IV', endereco: 'RUA JARDIM ATLÂNTICO', tipoServico: 'REDE COMPACTA', equipamento: '', observacoes: 'RETIRADA DE POSTE', qtde: 1, valorUnit: 2400, valorTotal: 2400, situacao: 'PROGRAMADO', alimentador: 'BI - 06', si: '217084', medidor: '' },
+                { idItem: '52206-1', os: '52206', data: '2026-11-23', equipe: 'ELLCA26 LD', tipoVeiculo: 'LD', supervisor: 'ELENILSON', encarregado: 'LEONARDO AMARAL', nota: '440250025', bairro: 'CONJ JADER BARBALHO', endereco: 'RUA GOV MARGALHÃES BARATA', tipoServico: 'INSTALAÇÃO DE CLIENTE', equipamento: '', observacoes: '', qtde: 1, valorUnit: 950, valorTotal: 950, situacao: 'PROGRAMADO', alimentador: '', si: '', medidor: '' },
+                { idItem: '52214-1', os: '52214', data: '2026-11-24', equipe: 'ELLCA34 LM', tipoVeiculo: 'LM', supervisor: 'JÚLIO MOURA', encarregado: 'JOSÉ ARNALDO', nota: '440250449', bairro: 'COQUEIRO', endereco: 'CONJUNTO JADER BARBALHO', tipoServico: 'MANUTENÇÃO DE MTR', equipamento: '', observacoes: 'ALIMENTAÇÃO 6 3M', qtde: 2, valorUnit: 1120, valorTotal: 2240, situacao: 'EXECUTADO', alimentador: '', si: '', medidor: '' },
+                { idItem: '52219-1', os: '52219', data: '2026-11-25', equipe: 'ELLCA08 LV', tipoVeiculo: 'LV', supervisor: 'AMIEL JR', encarregado: 'ANTONIO EDINEY', nota: 'CP658 MTR202', bairro: 'GUAMA', endereco: 'SAO LAZARO', tipoServico: 'MANUTENÇÃO DE MTR', equipamento: 'PG160', observacoes: 'FASE ZERADA', qtde: 1, valorUnit: 1450, valorTotal: 1450, situacao: 'PENDENTE', alimentador: 'CRE-01C7', si: '214927', medidor: '' }
             ];
 
             let dadosOs = [];
@@ -1408,10 +1336,12 @@
                     dadosOs = rows;
                     dadosMats = mats;
                     badge.innerHTML = `<i class="fa-solid fa-circle-check"></i> Ao Vivo`;
+                    document.getElementById('lblStatusFonte').textContent = `Base de Ordens de Serviço conectada • ${dadosOs.length} registros`;
                 } catch (e) {
                     dadosOs = FALLBACK_OS.map(item => ({ ...item, ...extrairData(item.data), data: extrairData(item.data).exib }));
                     dadosMats = [];
                     badge.innerHTML = `<i class="fa-solid fa-database"></i> Base Local`;
+                    document.getElementById('lblStatusFonte').textContent = `Modo demonstração • ${dadosOs.length} ordens de serviço de exemplo`;
                 }
 
                 popularFiltros();
@@ -1434,25 +1364,21 @@
                     if ([...el.options].some(o => o.value === prev)) el.value = prev;
                 };
 
-                fill('filterOs', dadosOs.map(d => d.os), 'Todas as OS', (v) => `#${v}`, true);
-                fill('filterAno', dadosOs.map(d => d.ano), 'Todos', (v) => v, true);
+                fill('filterOs', dadosOs.map(d => d.os), 'Todas', (v) => `#${v}`, true);
                 fill('filterMes', dadosOs.map(d => d.mes), 'Todos', (m) => NOMES_MESES[m] || m);
                 fill('filterEncarregado', dadosOs.map(d => d.encarregado), 'Todos');
                 fill('filterSupervisor', dadosOs.map(d => d.supervisor), 'Todos');
                 fill('filterVeiculo', dadosOs.map(d => d.tipoVeiculo), 'Todos');
                 fill('filterSituacao', dadosOs.map(d => d.situacao), 'Todas');
+            }
 
-                const calSel = document.getElementById('calMesSelect');
-                const meses = [...new Set(dadosOs.map(d => d.mes).filter(Boolean))].sort();
-                calSel.innerHTML = meses.map(m => `<option value="${m}">${NOMES_MESES[m] || m}</option>`).join('');
-                calSel.value = document.getElementById('filterMes').value || meses[meses.length - 1] || '11';
+            function isExecutada(sit) {
+                return String(sit || '').includes('EXEC') || String(sit || '').includes('CONCL');
             }
 
             function aplicarFiltros() {
                 const fOs = document.getElementById('filterOs').value;
-                const fAno = document.getElementById('filterAno').value;
                 const fMes = document.getElementById('filterMes').value;
-                const fData = document.getElementById('filterData').value;
                 const fEnc = document.getElementById('filterEncarregado').value;
                 const fSup = document.getElementById('filterSupervisor').value;
                 const fVeic = document.getElementById('filterVeiculo').value;
@@ -1461,9 +1387,7 @@
 
                 filtrados = dadosOs.filter(d => {
                     if (fOs && d.os !== fOs) return false;
-                    if (fAno && d.ano !== fAno) return false;
                     if (fMes && d.mes !== fMes) return false;
-                    if (fData && d.dataIso !== fData) return false;
                     if (fEnc && d.encarregado !== fEnc) return false;
                     if (fSup && d.supervisor !== fSup) return false;
                     if (fVeic && d.tipoVeiculo !== fVeic) return false;
@@ -1475,210 +1399,288 @@
                     return true;
                 });
 
-                renderResumo();
-                renderCalendario();
-                renderEncarregados();
-                renderBolhas();
+                renderKpis();
                 renderGraficos();
                 renderTabela();
             }
 
-            function renderResumo() {
+            function renderKpis() {
                 const totalVal = filtrados.reduce((a, b) => a + b.valorTotal, 0);
                 const osCount = new Set(filtrados.map(d => d.os)).size;
                 const itensCount = filtrados.reduce((a, b) => a + b.qtde, 0);
                 const ticket = osCount > 0 ? totalVal / osCount : 0;
 
-                const execRows = filtrados.filter(d => d.situacao.includes('EXEC') || d.situacao.includes('CONCL'));
-                const progRows = filtrados.filter(d => !d.situacao.includes('EXEC') && !d.situacao.includes('CONCL'));
+                const execRows = filtrados.filter(d => isExecutada(d.situacao));
+                const abertoRows = filtrados.filter(d => !isExecutada(d.situacao));
                 const valExec = execRows.reduce((a, b) => a + b.valorTotal, 0);
-                const valProg = progRows.reduce((a, b) => a + b.valorTotal, 0);
+                const valAberto = abertoRows.reduce((a, b) => a + b.valorTotal, 0);
                 const osExec = new Set(execRows.map(d => d.os)).size;
-                const osProg = new Set(progRows.map(d => d.os)).size;
-                const pctExec = osCount > 0 ? (osExec / osCount) * 100 : 0;
+                const osAberto = new Set(abertoRows.map(d => d.os)).size;
+
+                const pctExecOs = osCount > 0 ? (osExec / osCount) * 100 : 0;
+                const pctExecVal = totalVal > 0 ? (valExec / totalVal) * 100 : 0;
 
                 const osIds = new Set(filtrados.map(d => d.os));
-                const mats = dadosMats.filter(m => osIds.has(m.os));
+                const matsCount = dadosMats.filter(m => osIds.has(m.os)).length;
 
                 document.getElementById('kpiValorTotal').textContent = fmtBRL(totalVal);
-                document.getElementById('kpiTaxaExec').textContent = `${pctExec.toFixed(1).replace('.', ',')}% exec.`;
-                document.getElementById('kpiSubValores').textContent = `Executado: ${fmtBRL(valExec)} • Aberto: ${fmtBRL(valProg)}`;
+                document.getElementById('kpiSubTicket').textContent = `Ticket médio: ${fmtBRL(ticket)}`;
+                document.getElementById('kpiTaxaExec').textContent = `${pctExecOs.toFixed(1).replace('.', ',')}% exec.`;
 
                 document.getElementById('kpiTotalOs').textContent = osCount;
-                document.getElementById('kpiQtdItens').textContent = `${itensCount} itens`;
-                document.getElementById('kpiTicketMedio').textContent = `Ticket médio: ${fmtBRL(ticket)}`;
+                document.getElementById('kpiSubLinhas').textContent = `${filtrados.length} registros`;
+                document.getElementById('kpiSubItens').textContent = `${itensCount} itens`;
 
-                document.getElementById('miniExec').textContent = `${osExec} OS • ${fmtBRL(valExec)}`;
-                document.getElementById('miniProg').textContent = `${osProg} OS • ${fmtBRL(valProg)}`;
+                document.getElementById('kpiValorExec').textContent = fmtBRL(valExec);
+                document.getElementById('kpiQtdExec').textContent = `${osExec} OS concluídas`;
+                document.getElementById('kpiPctExecValor').textContent = `${pctExecVal.toFixed(1).replace('.', ',')}%`;
 
-                document.getElementById('lblQtdMat').textContent = `${mats.length} mat.`;
-                document.getElementById('lblOsMat').textContent = `${new Set(mats.map(m => m.os)).size} OS c/ mat.`;
-
-                document.getElementById('calResumoValor').textContent = fmtBRL(totalVal);
-                document.getElementById('calResumoLegenda').textContent = `${osCount} OS no período • ${mats.length} materiais`;
-            }
-
-            function renderCalendario() {
-                const grid = document.getElementById('calGrid');
-                const mes = document.getElementById('calMesSelect').value || '11';
-                const ano = document.getElementById('filterAno').value || '2026';
-                const ativo = document.getElementById('filterData').value;
-                const diasNoMes = new Date(parseInt(ano, 10), parseInt(mes, 10), 0).getDate();
-                const comOs = new Set(dadosOs.filter(d => d.mes === mes && (!ano || d.ano === ano)).map(d => d.dataIso));
-
-                let html = '';
-                for (let dia = 1; dia <= 31; dia++) {
-                    if (dia <= diasNoMes) {
-                        const iso = `${ano}-${mes}-${String(dia).padStart(2, '0')}`;
-                        html += `<div class="cal-day ${comOs.has(iso) ? 'has-os' : ''} ${ativo === iso ? 'active-day' : ''}" data-iso="${iso}">${dia}</div>`;
-                    } else {
-                        html += `<div class="cal-day" style="opacity:0.22; cursor:default;">${dia}</div>`;
-                    }
-                }
-                grid.innerHTML = html;
-
-                grid.querySelectorAll('.cal-day[data-iso]').forEach(el => {
-                    el.addEventListener('click', () => {
-                        const iso = el.getAttribute('data-iso');
-                        const inp = document.getElementById('filterData');
-                        inp.value = inp.value === iso ? '' : iso;
-                        aplicarFiltros();
-                    });
-                });
-            }
-
-            function renderEncarregados() {
-                const listEl = document.getElementById('encarregadosList');
-                const selEnc = document.getElementById('filterEncarregado').value;
-                const map = {};
-                filtrados.forEach(d => {
-                    const k = d.encarregado || 'NÃO DEFINIDO';
-                    if (!map[k]) map[k] = { nome: k, val: 0, os: new Set(), eq: d.equipe };
-                    map[k].val += d.valorTotal;
-                    map[k].os.add(d.os);
-                });
-
-                const top = Object.values(map).sort((a, b) => b.val - a.val).slice(0, 4);
-                if (!top.length) {
-                    listEl.innerHTML = `<div class="kpi-sub">Sem encarregados no filtro.</div>`;
-                    return;
-                }
-
-                listEl.innerHTML = top.map(e => {
-                    const ini = e.nome.split(' ').slice(0, 2).map(p => p[0]).join('');
-                    return `
-                        <div class="rank-item ${selEnc === e.nome ? 'selected' : ''}" data-enc="${e.nome}">
-                            <div style="display:flex; align-items:center; gap:10px; min-width:0;">
-                                <div class="rank-avatar">${ini}</div>
-                                <div style="min-width:0;">
-                                    <div class="rank-name">${e.nome}</div>
-                                    <div class="rank-sub">${e.eq} • ${e.os.size} OS</div>
-                                </div>
-                            </div>
-                            <div class="rank-val">${fmtBRL(e.val)}</div>
-                        </div>
-                    `;
-                }).join('');
-
-                listEl.querySelectorAll('.rank-item').forEach(el => {
-                    el.addEventListener('click', () => {
-                        const enc = el.getAttribute('data-enc');
-                        const sel = document.getElementById('filterEncarregado');
-                        sel.value = sel.value === enc ? '' : enc;
-                        aplicarFiltros();
-                    });
-                });
-            }
-
-            function renderBolhas() {
-                const map = {};
-                filtrados.forEach(d => { map[d.situacao] = (map[d.situacao] || 0) + 1; });
-                const ord = Object.entries(map).sort((a, b) => b[1] - a[1]);
-                const tot = filtrados.length || 1;
-
-                ['bubble1', 'bubble2', 'bubble3'].forEach((id, i) => {
-                    const el = document.getElementById(id);
-                    const par = ord[i];
-                    if (par) {
-                        el.innerHTML = `<span>${Math.round((par[1] / tot) * 100)}%</span><small>${par[0]}</small>`;
-                        el.style.opacity = '1';
-                        el.onclick = () => {
-                            const sel = document.getElementById('filterSituacao');
-                            sel.value = sel.value === par[0] ? '' : par[0];
-                            aplicarFiltros();
-                        };
-                    } else {
-                        el.innerHTML = `<span>0%</span><small>-</small>`;
-                        el.style.opacity = '0.4';
-                        el.onclick = null;
-                    }
-                });
+                document.getElementById('kpiValorAberto').textContent = fmtBRL(valAberto);
+                document.getElementById('kpiQtdAberto').textContent = `${osAberto} OS em aberto`;
+                document.getElementById('kpiQtdMats').textContent = `${matsCount} mat.`;
             }
 
             function renderGraficos() {
                 Chart.defaults.color = '#cbd5e1';
-                Chart.defaults.font.family = 'Montserrat, sans-serif';
+                Chart.defaults.font.family = 'Inter, sans-serif';
 
+                // 1. RITMO DIÁRIO + ACUMULADO
                 const porData = {};
                 filtrados.forEach(d => {
                     const k = d.data || 'Sem Data';
-                    if (!porData[k]) porData[k] = { tot: 0, exec: 0, osTot: new Set(), osExec: new Set() };
-                    porData[k].tot += d.valorTotal;
-                    porData[k].osTot.add(d.os);
-                    if (d.situacao.includes('EXEC') || d.situacao.includes('CONCL')) {
-                        porData[k].exec += d.valorTotal;
-                        porData[k].osExec.add(d.os);
-                    }
+                    if (!porData[k]) porData[k] = { val: 0, os: new Set() };
+                    porData[k].val += d.valorTotal;
+                    porData[k].os.add(d.os);
                 });
 
-                const labels = Object.keys(porData);
-                const s1 = labels.map(k => modoGrafico === 'os' ? porData[k].osTot.size : porData[k].tot);
-                const s2 = labels.map(k => modoGrafico === 'os' ? porData[k].osExec.size : porData[k].exec);
+                const datasOrd = Object.keys(porData);
+                document.getElementById('badgeRitmoResumo').textContent = `${datasOrd.length} ${datasOrd.length === 1 ? 'dia' : 'dias'}`;
+
+                const serieDiaria = datasOrd.map(k => modoGrafico === 'os' ? porData[k].os.size : porData[k].val);
+                let acc = 0;
+                const serieAcumulada = serieDiaria.map(v => {
+                    acc += v;
+                    return acc;
+                });
 
                 if (charts.ritmo) charts.ritmo.destroy();
-                charts.ritmo = new Chart(document.getElementById('chartRitmo'), {
+                charts.ritmo = new Chart(document.getElementById('chartRitmoAcumulado'), {
                     type: 'line',
                     data: {
-                        labels,
+                        labels: datasOrd,
                         datasets: [
-                            { label: modoGrafico === 'os' ? 'OS Emitidas' : 'Emitido (R$)', data: s1, borderColor: '#f1f5f9', backgroundColor: 'rgba(241, 245, 249, 0.12)', borderWidth: 2.3, tension: 0.4, fill: true, pointRadius: 3.5 },
-                            { label: modoGrafico === 'os' ? 'OS Executadas' : 'Executado (R$)', data: s2, borderColor: '#38bdf8', backgroundColor: 'rgba(56, 189, 248, 0.14)', borderWidth: 2.2, tension: 0.4, fill: false, pointRadius: 3.5 }
+                            {
+                                label: modoGrafico === 'os' ? 'OS no Dia' : 'Produção no Dia (R$)',
+                                data: serieDiaria,
+                                borderColor: '#38bdf8',
+                                backgroundColor: 'rgba(56, 189, 248, 0.16)',
+                                borderWidth: 2.4,
+                                tension: 0.35,
+                                fill: true,
+                                pointRadius: 3.5,
+                                pointBackgroundColor: '#f1f5f9',
+                                datalabels: {
+                                    align: 'top',
+                                    color: '#f1f5f9',
+                                    font: { size: 9, weight: '700' },
+                                    formatter: (v) => modoGrafico === 'os' ? v : (v >= 1000 ? `${(v / 1000).toFixed(1)}k` : v)
+                                }
+                            },
+                            {
+                                label: modoGrafico === 'os' ? 'Acumulado de OS' : 'Acumulado (R$)',
+                                data: serieAcumulada,
+                                borderColor: '#f1f5f9',
+                                borderDash: [5, 4],
+                                borderWidth: 1.8,
+                                tension: 0.35,
+                                fill: false,
+                                pointRadius: 2.5,
+                                datalabels: { display: false }
+                            }
                         ]
                     },
                     options: {
                         responsive: true,
                         maintainAspectRatio: false,
-                        plugins: { legend: { position: 'top', align: 'start', labels: { boxWidth: 10, font: { size: 10 } } } },
+                        layout: { padding: { top: 18, right: 10, left: 4, bottom: 0 } },
+                        plugins: {
+                            legend: { position: 'top', align: 'start', labels: { boxWidth: 10, font: { size: 10 }, color: '#f1f5f9' } },
+                            tooltip: {
+                                backgroundColor: '#081833',
+                                titleColor: '#f1f5f9',
+                                bodyColor: '#cbd5e1',
+                                borderColor: 'rgba(241, 245, 249, 0.25)',
+                                borderWidth: 1,
+                                callbacks: {
+                                    label: (ctx) => `${ctx.dataset.label}: ${modoGrafico === 'os' ? ctx.parsed.y + ' OS' : fmtBRL(ctx.parsed.y)}`
+                                }
+                            }
+                        },
                         scales: {
-                            y: { grid: { color: 'rgba(241, 245, 249, 0.06)' }, ticks: { font: { size: 10 } } },
-                            x: { grid: { display: false }, ticks: { font: { size: 10 } } }
+                            y: { beginAtZero: true, grid: { color: 'rgba(241, 245, 249, 0.06)' }, ticks: { font: { size: 9.5 } } },
+                            x: { grid: { display: false }, ticks: { font: { size: 9.5 } } }
                         }
                     }
                 });
 
-                const servMap = {};
-                filtrados.forEach(d => { const s = d.tipoServico || 'OUTROS'; servMap[s] = (servMap[s] || 0) + d.valorTotal; });
-                const servTop = Object.entries(servMap).sort((a, b) => b[1] - a[1]).slice(0, 5);
+                // 2. EXECUTADO VS ABERTO POR ENCARREGADO
+                const encMap = {};
+                filtrados.forEach(d => {
+                    const e = d.encarregado || 'NÃO DEFINIDO';
+                    if (!encMap[e]) encMap[e] = { exec: 0, aberto: 0, total: 0 };
+                    if (isExecutada(d.situacao)) encMap[e].exec += d.valorTotal;
+                    else encMap[e].aberto += d.valorTotal;
+                    encMap[e].total += d.valorTotal;
+                });
+                const encTop = Object.entries(encMap).sort((a, b) => b[1].total - a[1].total).slice(0, 6);
 
-                if (charts.serv) charts.serv.destroy();
-                charts.serv = new Chart(document.getElementById('chartServico'), {
+                if (charts.enc) charts.enc.destroy();
+                charts.enc = new Chart(document.getElementById('chartEncarregadoStatus'), {
                     type: 'bar',
                     data: {
-                        labels: servTop.map(e => e[0].slice(0, 12)),
+                        labels: encTop.map(e => e[0].split(' ').slice(0, 2).join(' ')),
+                        datasets: [
+                            {
+                                label: 'Executado',
+                                data: encTop.map(e => e[1].exec),
+                                backgroundColor: '#38bdf8',
+                                borderRadius: 6,
+                                datalabels: { display: false }
+                            },
+                            {
+                                label: 'Em Aberto',
+                                data: encTop.map(e => e[1].aberto),
+                                backgroundColor: '#0f2954',
+                                borderColor: 'rgba(241, 245, 249, 0.35)',
+                                borderWidth: 1,
+                                borderRadius: 6,
+                                datalabels: { display: false }
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        onClick: (_, els) => {
+                            if (!els.length) return;
+                            const nome = encTop[els[0].index]?.[0];
+                            if (!nome) return;
+                            const sel = document.getElementById('filterEncarregado');
+                            sel.value = sel.value === nome ? '' : nome;
+                            aplicarFiltros();
+                        },
+                        plugins: {
+                            legend: { position: 'top', align: 'start', labels: { boxWidth: 10, font: { size: 10 }, color: '#f1f5f9' } },
+                            tooltip: {
+                                backgroundColor: '#081833',
+                                callbacks: { label: (ctx) => `${ctx.dataset.label}: ${fmtBRL(ctx.parsed.y)}` }
+                            }
+                        },
+                        scales: {
+                            x: { grid: { display: false }, ticks: { font: { size: 9.5 } } },
+                            y: { beginAtZero: true, grid: { color: 'rgba(241, 245, 249, 0.06)' }, ticks: { font: { size: 9.5 } } }
+                        }
+                    }
+                });
+
+                // 3. RANKING HORIZONTAL POR SERVIÇO COM %
+                const servMap = {};
+                let somaServ = 0;
+                filtrados.forEach(d => {
+                    const s = d.tipoServico || 'OUTROS';
+                    servMap[s] = (servMap[s] || 0) + d.valorTotal;
+                    somaServ += d.valorTotal;
+                });
+                const servTop = Object.entries(servMap).sort((a, b) => b[1] - a[1]).slice(0, 6);
+
+                if (charts.serv) charts.serv.destroy();
+                charts.serv = new Chart(document.getElementById('chartServicosRank'), {
+                    type: 'bar',
+                    data: {
+                        labels: servTop.map(e => e[0]),
                         datasets: [{
-                            label: 'Produção (R$)',
+                            label: 'Valor (R$)',
                             data: servTop.map(e => e[1]),
-                            backgroundColor: ['#f1f5f9', '#38bdf8', '#1d4ed8', '#60a5fa', '#0f2954'],
-                            borderRadius: 8
+                            backgroundColor: ['#38bdf8', '#2563eb', '#1e3a8a', '#0f2954', '#172554', '#081833'],
+                            borderColor: 'rgba(241, 245, 249, 0.25)',
+                            borderWidth: 1,
+                            borderRadius: 7,
+                            datalabels: {
+                                anchor: 'end',
+                                align: 'right',
+                                color: '#f1f5f9',
+                                font: { size: 9.5, weight: '700' },
+                                formatter: (v) => {
+                                    const pct = somaServ > 0 ? ((v / somaServ) * 100).toFixed(0) : 0;
+                                    return `${pct}%`;
+                                }
+                            }
+                        }]
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        layout: { padding: { right: 42 } },
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                backgroundColor: '#081833',
+                                callbacks: { label: (ctx) => `${fmtBRL(ctx.parsed.x)}` }
+                            }
+                        },
+                        scales: {
+                            x: { beginAtZero: true, grid: { color: 'rgba(241, 245, 249, 0.06)' }, ticks: { font: { size: 9.5 } } },
+                            y: { grid: { display: false }, ticks: { font: { size: 9.5, weight: '600' }, color: '#f1f5f9' } }
+                        }
+                    }
+                });
+
+                // 4. ROSCA POR VEÍCULO
+                const veicMap = {};
+                filtrados.forEach(d => {
+                    const v = d.tipoVeiculo || 'N/A';
+                    veicMap[v] = (veicMap[v] || 0) + 1;
+                });
+                const veicEntries = Object.entries(veicMap).sort((a, b) => b[1] - a[1]);
+                document.getElementById('roscaCentroVal').textContent = filtrados.length;
+
+                if (charts.veic) charts.veic.destroy();
+                charts.veic = new Chart(document.getElementById('chartVeiculosRosca'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: veicEntries.map(e => e[0]),
+                        datasets: [{
+                            data: veicEntries.map(e => e[1]),
+                            backgroundColor: ['#f1f5f9', '#38bdf8', '#2563eb', '#0f2954', '#64748b'],
+                            borderColor: '#04060c',
+                            borderWidth: 2,
+                            datalabels: {
+                                color: (ctx) => ctx.dataIndex === 0 || ctx.dataIndex === 1 ? '#04060c' : '#f1f5f9',
+                                font: { size: 10, weight: '800' },
+                                formatter: (v, ctx) => {
+                                    const tot = ctx.dataset.data.reduce((a, b) => a + b, 0) || 1;
+                                    const p = Math.round((v / tot) * 100);
+                                    return p >= 8 ? `${p}%` : '';
+                                }
+                            }
                         }]
                     },
                     options: {
                         responsive: true,
                         maintainAspectRatio: false,
-                        plugins: { legend: { display: false } },
-                        scales: {
-                            y: { grid: { color: 'rgba(241, 245, 249, 0.06)' }, ticks: { font: { size: 9.5 } } },
-                            x: { grid: { display: false }, ticks: { font: { size: 9.5 } } }
+                        cutout: '62%',
+                        onClick: (_, els) => {
+                            if (!els.length) return;
+                            const veic = veicEntries[els[0].index]?.[0];
+                            if (!veic) return;
+                            const sel = document.getElementById('filterVeiculo');
+                            sel.value = sel.value === veic ? '' : veic;
+                            aplicarFiltros();
+                        },
+                        plugins: {
+                            legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 }, color: '#f1f5f9' } },
+                            tooltip: { backgroundColor: '#081833' }
                         }
                     }
                 });
@@ -1686,7 +1688,8 @@
 
             function renderTabela() {
                 const tbody = document.getElementById('osTableBody');
-                document.getElementById('lblTabelaQtd').textContent = `${filtrados.length} registro${filtrados.length === 1 ? '' : 's'}`;
+                document.getElementById('lblTabelaQtd').textContent =
+                    `${filtrados.length} registro${filtrados.length === 1 ? '' : 's'} • Clique na linha para abrir ou em Baixar OS`;
 
                 if (!filtrados.length) {
                     tbody.innerHTML = `<tr><td colspan="13" style="text-align:center; padding:20px; color:#94a3b8;">Nenhum registro encontrado.</td></tr>`;
@@ -1706,7 +1709,7 @@
                         <td>${item.tipoServico}</td>
                         <td>${item.qtde}</td>
                         <td><strong>${fmtBRL(item.valorTotal)}</strong></td>
-                        <td><span class="bp-pill">${item.situacao}</span></td>
+                        <td><span class="bp-pill ${isExecutada(item.situacao) ? 'solid' : ''}">${item.situacao}</span></td>
                         <td>
                             <button type="button" class="btn-dl-row" data-dl="${idx}">
                                 <i class="fa-solid fa-download"></i> Baixar OS
@@ -1817,19 +1820,25 @@
                 }
             }
 
-            // Inclinação 3D sutil nos cards
+            // Drawer & Navegação
+            const backdrop = document.getElementById('drawerBackdrop');
+            const pDrawer = document.getElementById('portalDrawer');
+            const closeDrawer = () => { backdrop.classList.remove('open'); pDrawer.classList.remove('open'); };
+            document.getElementById('btnAbrirPortalDrawer').addEventListener('click', () => { backdrop.classList.add('open'); pDrawer.classList.add('open'); });
+            document.getElementById('btnClosePortalDrawer').addEventListener('click', closeDrawer);
+            backdrop.addEventListener('click', closeDrawer);
+            document.getElementById('btnVoltarNav').addEventListener('click', () => history.length > 1 ? history.back() : (window.location.href = 'home.html'));
+
+            // Inclinação 3D sutil
             document.querySelectorAll('.card-3d-wrap').forEach(wrap => {
                 const surf = wrap.querySelector('.card-surface');
                 if (!surf) return;
                 wrap.addEventListener('mousemove', (e) => {
                     const r = wrap.getBoundingClientRect();
-                    surf.style.setProperty('--ry', `${(((e.clientX - r.left) / r.width - 0.5) * 3).toFixed(2)}deg`);
-                    surf.style.setProperty('--rx', `${(-((e.clientY - r.top) / r.height - 0.5) * 3).toFixed(2)}deg`);
+                    surf.style.setProperty('--ry', `${(((e.clientX - r.left) / r.width - 0.5) * 2.5).toFixed(2)}deg`);
+                    surf.style.setProperty('--rx', `${(-((e.clientY - r.top) / r.height - 0.5) * 2.5).toFixed(2)}deg`);
                 });
-                wrap.addEventListener('mouseleave', () => {
-                    surf.style.setProperty('--ry', '0deg');
-                    surf.style.setProperty('--rx', '0deg');
-                });
+                wrap.addEventListener('mouseleave', () => { surf.style.setProperty('--ry', '0deg'); surf.style.setProperty('--rx', '0deg'); });
             });
 
             document.getElementById('btnBaixarOsTopo').addEventListener('click', () => {
@@ -1837,43 +1846,23 @@
                 if (!alvo) return alert('Nenhuma OS disponível para baixar.');
                 baixarPdfOs(alvo);
             });
-
-            document.getElementById('btnBaixarModal').addEventListener('click', () => {
-                if (osSelecionada) baixarPdfOs(osSelecionada);
-            });
-
+            document.getElementById('btnBaixarModal').addEventListener('click', () => osSelecionada && baixarPdfOs(osSelecionada));
             document.getElementById('btnFecharModal').addEventListener('click', () => document.getElementById('modalOverlay').classList.remove('active'));
-            document.getElementById('modalOverlay').addEventListener('click', (e) => {
-                if (e.target === e.currentTarget) e.currentTarget.classList.remove('active');
-            });
+            document.getElementById('modalOverlay').addEventListener('click', (e) => { if (e.target === e.currentTarget) e.currentTarget.classList.remove('active'); });
 
-            document.querySelectorAll('#modoGrafico .bp-seg-btn').forEach(btn => {
+            document.querySelectorAll('#modoGrafico .mode-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
-                    document.querySelectorAll('#modoGrafico .bp-seg-btn').forEach(b => b.classList.remove('active'));
+                    document.querySelectorAll('#modoGrafico .mode-btn').forEach(b => b.classList.remove('active'));
                     btn.classList.add('active');
                     modoGrafico = btn.getAttribute('data-mode');
                     renderGraficos();
                 });
             });
 
-            document.getElementById('calMesSelect').addEventListener('change', (e) => {
-                document.getElementById('filterMes').value = e.target.value;
-                aplicarFiltros();
-            });
-
-            document.getElementById('btnLimparDia').addEventListener('click', () => {
-                document.getElementById('filterData').value = '';
-                aplicarFiltros();
-            });
-
-            document.getElementById('btnAbrirEspelhoCal').addEventListener('click', () => {
-                if (filtrados.length) abrirModal(filtrados[0]);
-            });
-
             document.getElementById('btnToggleMenu').addEventListener('click', () => {
-                const oculto = document.body.classList.toggle('menu-collapsed');
+                const oculto = document.body.classList.toggle('menu-hidden');
                 document.getElementById('iconToggleMenu').className = oculto ? 'fa-solid fa-eye' : 'fa-solid fa-eye-slash';
-                document.getElementById('txtToggleMenu').textContent = oculto ? 'Mostrar Barra' : 'Ocultar Barra';
+                document.getElementById('txtToggleMenu').textContent = oculto ? 'MOSTRAR MENU' : 'OCULTAR MENU';
             });
 
             document.getElementById('btnCsv').addEventListener('click', () => {
@@ -1889,13 +1878,13 @@
                 URL.revokeObjectURL(url);
             });
 
-            ['filterOs', 'filterAno', 'filterMes', 'filterData', 'filterEncarregado', 'filterSupervisor', 'filterVeiculo', 'filterSituacao'].forEach(id => {
+            ['filterOs', 'filterMes', 'filterEncarregado', 'filterSupervisor', 'filterVeiculo', 'filterSituacao'].forEach(id => {
                 document.getElementById(id).addEventListener('change', aplicarFiltros);
             });
             document.getElementById('filterBusca').addEventListener('input', aplicarFiltros);
 
             document.getElementById('btnLimpar').addEventListener('click', () => {
-                ['filterOs', 'filterAno', 'filterMes', 'filterData', 'filterEncarregado', 'filterSupervisor', 'filterVeiculo', 'filterSituacao', 'filterBusca'].forEach(id => {
+                ['filterOs', 'filterMes', 'filterEncarregado', 'filterSupervisor', 'filterVeiculo', 'filterSituacao', 'filterBusca'].forEach(id => {
                     document.getElementById(id).value = '';
                 });
                 osSelecionada = null;

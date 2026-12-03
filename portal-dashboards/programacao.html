@@ -39,7 +39,7 @@
             --fs-lg: clamp(0.8125rem, 0.75rem + 0.25vw, 0.9375rem);
             --fs-xl: clamp(0.9375rem, 0.85rem + 0.35vw, 1.125rem);
             --fs-kpi: clamp(1.05rem, 0.9rem + 0.5vw, 1.28125rem);
-            --fs-donut: clamp(1.05rem, 0.92rem + 0.45vw, 1.25rem);
+            --fs-pie: clamp(1rem, 0.88rem + 0.4vw, 1.2rem);
 
             --space-2xs: clamp(0.125rem, 0.1rem + 0.1vw, 0.1875rem);
             --space-xs: clamp(0.25rem, 0.2rem + 0.2vw, 0.375rem);
@@ -69,39 +69,6 @@
             }
         }
 
-        @keyframes cardSoloLap {
-            0% {
-                --border-angle: 0deg;
-                opacity: 1;
-            }
-            25% {
-                --border-angle: 360deg;
-                opacity: 1;
-            }
-            25.01%, 100% {
-                --border-angle: 360deg;
-                opacity: 0;
-            }
-        }
-
-        @keyframes pulseGlow {
-            0%, 100% {
-                box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
-            }
-            50% {
-                box-shadow: 0 0 22px rgba(56, 189, 248, 0.5);
-            }
-        }
-
-        @keyframes donutAuraPulse {
-            0%, 100% {
-                filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.35)) drop-shadow(0 0 22px rgba(37, 99, 235, 0.22));
-            }
-            50% {
-                filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.62)) drop-shadow(0 0 32px rgba(241, 245, 249, 0.22));
-            }
-        }
-
         * {
             box-sizing: border-box;
             margin: 0;
@@ -117,7 +84,8 @@
                 radial-gradient(ellipse 45% 32% at 12% 75%, rgba(37, 99, 235, 0.12) 0%, transparent 65%);
             color: var(--bp-gelo);
             min-height: 100vh;
-            padding: clamp(0.625rem, 0.5rem + 0.5vw, 0.875rem) clamp(0.75rem, 0.5rem + 1vw, 1.25rem) clamp(1.25rem, 1rem + 1vw, 1.875rem);
+            width: 100%;
+            padding: clamp(0.625rem, 0.5rem + 0.5vw, 0.875rem) clamp(0.75rem, 0.5rem + 1vw, 1.5rem) clamp(1.25rem, 1rem + 1vw, 1.875rem);
             font-size: var(--fs-md);
             overflow-x: hidden;
         }
@@ -140,7 +108,8 @@
         }
 
         .dashboard-container {
-            max-width: clamp(900px, 96vw, 1460px);
+            width: 100%;
+            max-width: 100%;
             margin: 0 auto;
             display: flex;
             flex-direction: column;
@@ -236,7 +205,6 @@
             height: clamp(5px, 0.45vw, 6px);
             border-radius: 50%;
             background: var(--bp-azul-glow);
-            box-shadow: 0 0 8px var(--bp-azul-glow);
         }
 
         .nav-links-side {
@@ -283,7 +251,6 @@
             display: inline-flex;
             align-items: center;
             gap: var(--space-xs);
-            animation: pulseGlow 3.6s ease-in-out infinite;
             transition: all 0.18s ease;
         }
 
@@ -345,7 +312,7 @@
             width: clamp(32px, 2.8vw, 38px);
             height: clamp(32px, 2.8vw, 38px);
             border-radius: var(--radius-md);
-            background: rgba(56, 189, 248, 0.16);
+            background: rgba(56, 189, 248, 0.14);
             border: 1px solid var(--bp-borda-azul);
             color: var(--bp-gelo);
             display: flex;
@@ -353,7 +320,6 @@
             justify-content: center;
             font-size: var(--fs-lg);
             flex-shrink: 0;
-            box-shadow: inset 0 0 14px rgba(56, 189, 248, 0.22);
         }
 
         .hero-main-title {
@@ -482,7 +448,7 @@
             border-radius: var(--radius-xl);
             padding: var(--space-md) var(--space-lg);
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(clamp(125px, 12vw, 155px), 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(clamp(125px, 11vw, 175px), 1fr));
             gap: var(--space-sm);
             box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
         }
@@ -545,30 +511,36 @@
             background: var(--bp-azul-mid);
         }
 
-        /* ================= CARDS & GRÁFICOS ================= */
+        /* ================= CARDS 3D & HOVER 3D ================= */
         .card-3d-wrap {
-            perspective: clamp(900px, 95vw, 1300px);
+            perspective: clamp(900px, 110vw, 1600px);
             height: 100%;
+            transform-style: preserve-3d;
         }
 
         .card-surface {
             position: relative;
             border-radius: var(--radius-xl);
-            background: linear-gradient(165deg, rgba(8, 24, 51, 0.78) 0%, rgba(4, 6, 12, 0.98) 100%);
+            background: linear-gradient(165deg, rgba(8, 24, 51, 0.82) 0%, rgba(4, 6, 12, 0.98) 100%);
             border: 1px solid var(--bp-borda-gelo);
-            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.78);
-            transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-            transition: transform 0.24s ease-out, border-color 0.24s ease, box-shadow 0.24s ease;
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.78);
+            transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(var(--tz, 0px)) translateY(var(--ty, 0px));
+            transform-style: preserve-3d;
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
             height: 100%;
             overflow: hidden;
         }
 
-        .card-surface:hover {
+        .card-3d-wrap:hover .card-surface {
             border-color: var(--bp-borda-azul);
-            box-shadow: 0 20px 44px rgba(0, 0, 0, 0.88), 0 0 24px rgba(56, 189, 248, 0.22);
+            box-shadow:
+                0 22px 46px rgba(0, 0, 0, 0.9),
+                0 8px 20px rgba(8, 24, 51, 0.65),
+                inset 0 1px 0 rgba(241, 245, 249, 0.16);
         }
 
-        .kpi-card::before {
+        .kpi-card::before,
+        .chart-card::before {
             content: "";
             position: absolute;
             inset: -1px;
@@ -586,44 +558,16 @@
             -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
             -webkit-mask-composite: xor;
             mask-composite: exclude;
-            animation: cardSoloLap 14s linear var(--solo-delay, 0s) infinite;
             opacity: 0;
             pointer-events: none;
             z-index: 3;
+            transition: opacity 0.22s ease;
         }
 
-        .kpi-card:hover::before {
-            animation: borderGlide 3.2s linear infinite;
+        .card-3d-wrap:hover .kpi-card::before,
+        .card-3d-wrap:hover .chart-card::before {
             opacity: 1;
-        }
-
-        .chart-card::before {
-            content: "";
-            position: absolute;
-            inset: -1px;
-            border-radius: calc(var(--radius-xl) + 1px);
-            padding: clamp(1.2px, 0.14vw, 1.8px);
-            background: conic-gradient(
-                from var(--border-angle),
-                transparent 0deg,
-                transparent 282deg,
-                rgba(56, 189, 248, 0.45) 316deg,
-                var(--bp-azul-glow) 339deg,
-                var(--bp-gelo) 354deg,
-                transparent 360deg
-            );
-            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            -webkit-mask-composite: xor;
-            mask-composite: exclude;
-            opacity: 0;
-            pointer-events: none;
-            z-index: 3;
-            transition: opacity 0.2s ease;
-        }
-
-        .chart-card:hover::before {
-            opacity: 1;
-            animation: borderGlide 3.6s linear infinite;
+            animation: borderGlide 3.4s linear infinite;
         }
 
         .card-body {
@@ -634,12 +578,13 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            transform: translateZ(10px);
         }
 
         /* ================= GRIDS & KPIS (5 CARDS NA MESMA LINHA) ================= */
         .top-kpis-grid {
             display: grid;
-            grid-template-columns: repeat(5, minmax(clamp(165px, 16vw, 210px), 1fr));
+            grid-template-columns: repeat(5, minmax(clamp(165px, 16vw, 240px), 1fr));
             gap: var(--space-md);
             overflow-x: auto;
             padding-bottom: var(--space-xs);
@@ -660,7 +605,7 @@
             width: clamp(22px, 1.9vw, 26px);
             height: clamp(22px, 1.9vw, 26px);
             border-radius: var(--radius-sm);
-            background: rgba(56, 189, 248, 0.15);
+            background: rgba(56, 189, 248, 0.14);
             border: 1px solid var(--bp-borda-azul);
             color: var(--bp-gelo);
             display: inline-flex;
@@ -668,7 +613,6 @@
             justify-content: center;
             font-size: var(--fs-sm);
             flex-shrink: 0;
-            box-shadow: 0 0 12px rgba(56, 189, 248, 0.18);
         }
 
         .kpi-icon-pill.amber {
@@ -688,7 +632,6 @@
             font-weight: 900;
             color: var(--bp-gelo);
             letter-spacing: -0.4px;
-            text-shadow: 0 0 18px rgba(56, 189, 248, 0.14);
         }
 
         .kpi-footer-meta {
@@ -874,52 +817,32 @@
             font-weight: 600;
         }
 
-        .doughnut-wrap {
+        /* ================= PIZZA 3D (SETORES / FROTA) ================= */
+        .pie-3d-wrap {
             position: relative;
             height: clamp(295px, 41vh, 375px);
             width: 100%;
             display: flex;
             align-items: center;
             justify-content: center;
-            animation: donutAuraPulse 3.4s ease-in-out infinite;
-            transition: transform 0.25s ease;
+            perspective: 900px;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        .doughnut-wrap:hover {
-            transform: scale(1.02);
-        }
-
-        .doughnut-center {
-            position: absolute;
-            text-align: center;
-            pointer-events: none;
-            margin-top: calc(var(--space-md));
-            width: clamp(72px, 8vw, 96px);
-            height: clamp(72px, 8vw, 96px);
-            border-radius: 50%;
+        .pie-3d-stage {
+            position: relative;
+            width: 100%;
+            height: 100%;
             display: flex;
-            flex-direction: column;
             align-items: center;
             justify-content: center;
-            background: radial-gradient(circle, rgba(8, 24, 51, 0.92) 0%, rgba(4, 6, 12, 0.72) 100%);
-            box-shadow: inset 0 0 14px rgba(56, 189, 248, 0.28), 0 0 18px rgba(4, 6, 12, 0.85);
+            transform: rotateX(14deg) scale(1);
+            transform-style: preserve-3d;
+            transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        .doughnut-center strong {
-            display: block;
-            font-size: var(--fs-donut);
-            font-weight: 900;
-            color: var(--bp-gelo);
-            line-height: 1.1;
-        }
-
-        .doughnut-center span {
-            font-size: var(--fs-2xs);
-            color: var(--bp-azul-glow);
-            font-weight: 800;
-            letter-spacing: 0.6px;
-            text-transform: uppercase;
-            margin-top: 2px;
+        .pie-3d-wrap:hover .pie-3d-stage {
+            transform: rotateX(18deg) translateY(-4px) scale(1.03);
         }
 
         /* ================= TABELA ZEBRADA COM MARCA D'ÁGUA CENTRALIZADA ================= */
@@ -1379,7 +1302,7 @@
         <!-- 4. KPIS (5 CARDS NA MESMA LINHA) -->
         <section class="top-kpis-grid">
             <div class="card-3d-wrap">
-                <div class="card-surface kpi-card" style="--solo-delay: 0s;">
+                <div class="card-surface kpi-card">
                     <div class="card-body">
                         <div class="kpi-label-top">
                             <span>Valor Total das OS</span>
@@ -1395,7 +1318,7 @@
             </div>
 
             <div class="card-3d-wrap">
-                <div class="card-surface kpi-card" style="--solo-delay: -11.2s;">
+                <div class="card-surface kpi-card">
                     <div class="card-body">
                         <div class="kpi-label-top">
                             <span>Ordens de Serviço</span>
@@ -1411,7 +1334,7 @@
             </div>
 
             <div class="card-3d-wrap">
-                <div class="card-surface kpi-card" style="--solo-delay: -8.4s;">
+                <div class="card-surface kpi-card">
                     <div class="card-body">
                         <div class="kpi-label-top">
                             <span>Executado</span>
@@ -1427,7 +1350,7 @@
             </div>
 
             <div class="card-3d-wrap">
-                <div class="card-surface kpi-card" style="--solo-delay: -5.6s;">
+                <div class="card-surface kpi-card">
                     <div class="card-body">
                         <div class="kpi-label-top">
                             <span>Pendente / Programado</span>
@@ -1443,7 +1366,7 @@
             </div>
 
             <div class="card-3d-wrap">
-                <div class="card-surface kpi-card" style="--solo-delay: -2.8s;">
+                <div class="card-surface kpi-card">
                     <div class="card-body">
                         <div class="kpi-label-top">
                             <span id="kpiServicoTitulo">Qtd. do Serviço</span>
@@ -1517,7 +1440,7 @@
             </div>
         </section>
 
-        <!-- 6. GRÁFICOS SECUNDÁRIOS (SERVIÇOS + BAIRROS + VEÍCULO) -->
+        <!-- 6. GRÁFICOS SECUNDÁRIOS (SERVIÇOS + BAIRROS + SETORES EM PIZZA 3D) -->
         <section class="charts-sub-grid">
             <div class="card-3d-wrap">
                 <div class="card-surface chart-card">
@@ -1558,16 +1481,14 @@
                     <div class="card-body">
                         <div class="card-header-bar">
                             <div>
-                                <div class="card-title">Distribuição por Tipo de Veículo</div>
-                                <div class="card-sub">Proporção operacional da frota</div>
+                                <div class="card-title">Distribuição por Setor / Veículo</div>
+                                <div class="card-sub">Proporção por setor operacional</div>
                             </div>
-                            <span class="bp-pill">Frota</span>
+                            <span class="bp-pill">Setores · 3D</span>
                         </div>
-                        <div class="doughnut-wrap">
-                            <canvas id="chartVeiculosRosca"></canvas>
-                            <div class="doughnut-center">
-                                <strong id="roscaCentroVal">0</strong>
-                                <span>OS</span>
+                        <div class="pie-3d-wrap">
+                            <div class="pie-3d-stage">
+                                <canvas id="chartVeiculosPizza3D"></canvas>
                             </div>
                         </div>
                     </div>
@@ -1979,8 +1900,8 @@
                         {
                             cls: 'accent-royal',
                             icon: 'fa-truck-pickup',
-                            head: 'FROTA EM DESTAQUE',
-                            text: `Veículo <strong>${topVeic ? topVeic[0] : '-'}</strong> lidera o volume com <strong>${topVeic ? topVeic[1] : 0}</strong> registros operacionais.`
+                            head: 'SETOR / VEÍCULO EM DESTAQUE',
+                            text: `Setor <strong>${topVeic ? topVeic[0] : '-'}</strong> lidera o volume com <strong>${topVeic ? topVeic[1] : 0}</strong> registros operacionais.`
                         },
                         {
                             cls: 'accent-amber',
@@ -2088,38 +2009,20 @@
                 ];
             }
 
-            const linhaBrilhoIsoladoPlugin = {
-                id: 'linhaBrilhoIsoladoPlugin',
-                beforeDatasetDraw(chart, args) {
+            // ================= EFEITO 3D SÓBRIO NO GRÁFICO DE PIZZA =================
+            const pizzaProfundidade3DPlugin = {
+                id: 'pizzaProfundidade3DPlugin',
+                beforeDatasetsDraw(chart, args) {
                     if (args.index === 0) {
                         const ctx = chart.ctx;
                         ctx.save();
-                        ctx.shadowColor = 'rgba(56, 189, 248, 0.65)';
-                        ctx.shadowBlur = 12;
+                        ctx.shadowColor = 'rgba(2, 6, 14, 0.78)';
+                        ctx.shadowBlur = 14;
                         ctx.shadowOffsetX = 0;
-                        ctx.shadowOffsetY = 3;
+                        ctx.shadowOffsetY = 10;
                     }
                 },
-                afterDatasetDraw(chart, args) {
-                    if (args.index === 0) {
-                        chart.ctx.restore();
-                    }
-                }
-            };
-
-            const roscaBrilhoAnelPlugin = {
-                id: 'roscaBrilhoAnelPlugin',
-                beforeDatasetDraw(chart, args) {
-                    if (args.index === 0) {
-                        const ctx = chart.ctx;
-                        ctx.save();
-                        ctx.shadowColor = 'rgba(56, 189, 248, 0.45)';
-                        ctx.shadowBlur = 16;
-                        ctx.shadowOffsetX = 0;
-                        ctx.shadowOffsetY = 0;
-                    }
-                },
-                afterDatasetDraw(chart, args) {
+                afterDatasetsDraw(chart, args) {
                     if (args.index === 0) {
                         chart.ctx.restore();
                     }
@@ -2130,7 +2033,7 @@
                 Chart.defaults.color = '#cbd5e1';
                 Chart.defaults.font.family = 'Inter, sans-serif';
 
-                // 1. RITMO DIÁRIO + ACUMULADO (Rótulo em R$)
+                // 1. RITMO DIÁRIO + ACUMULADO
                 const porData = {};
                 filtrados.forEach(d => {
                     const chave = d.dataIso || d.data || '9999-99-99';
@@ -2163,14 +2066,13 @@
                 const ritmoCanvas = document.getElementById('chartRitmoAcumulado');
                 const rCtx = ritmoCanvas.getContext('2d');
                 const gradArea = rCtx.createLinearGradient(0, 0, 0, 240);
-                gradArea.addColorStop(0, 'rgba(56, 189, 248, 0.34)');
-                gradArea.addColorStop(0.65, 'rgba(37, 99, 235, 0.10)');
+                gradArea.addColorStop(0, 'rgba(56, 189, 248, 0.28)');
+                gradArea.addColorStop(0.65, 'rgba(37, 99, 235, 0.08)');
                 gradArea.addColorStop(1, 'rgba(4, 6, 12, 0.0)');
 
                 if (charts.ritmo) charts.ritmo.destroy();
                 charts.ritmo = new Chart(ritmoCanvas, {
                     type: 'line',
-                    plugins: [linhaBrilhoIsoladoPlugin],
                     data: {
                         labels: datasExib,
                         datasets: [
@@ -2179,12 +2081,12 @@
                                 data: serieDiaria,
                                 borderColor: '#38bdf8',
                                 backgroundColor: gradArea,
-                                borderWidth: 3,
+                                borderWidth: 2.8,
                                 tension: 0.38,
                                 fill: true,
                                 pointRadius: 4.5,
-                                pointHoverRadius: 9,
-                                pointHoverBorderWidth: 3,
+                                pointHoverRadius: 8.5,
+                                pointHoverBorderWidth: 2.5,
                                 pointHoverBorderColor: '#ffffff',
                                 pointHoverBackgroundColor: '#38bdf8',
                                 pointBackgroundColor: '#f1f5f9',
@@ -2262,7 +2164,7 @@
                     }
                 });
 
-                // 2. EXECUTADO VS ABERTO POR ENCARREGADO (Rótulo em R$)
+                // 2. EXECUTADO VS ABERTO POR ENCARREGADO
                 const encMap = {};
                 filtrados.forEach(d => {
                     const e = d.encarregado || 'NÃO DEFINIDO';
@@ -2366,7 +2268,7 @@
                     }
                 });
 
-                // 3. RANKING HORIZONTAL POR SERVIÇO (Barras mais grossas + Rótulo em %)
+                // 3. RANKING HORIZONTAL POR SERVIÇO
                 const servMap = {};
                 let somaServVal = 0;
                 filtrados.forEach(d => {
@@ -2443,7 +2345,7 @@
                     }
                 });
 
-                // 4. PRODUÇÃO POR BAIRRO (Barras mais grossas + Rótulo em R$)
+                // 4. PRODUÇÃO POR BAIRRO
                 const bairroMap = {};
                 filtrados.forEach(d => {
                     const b = d.bairro || 'NÃO INFORMADO';
@@ -2511,37 +2413,38 @@
                     }
                 });
 
-                // 5. ROSCA / SETORES POR VEÍCULO (Maior, mais grossa e com efeito)
-                const veicMap = {};
+                // 5. GRÁFICO DE PIZZA 3D POR SETORES (VEÍCULO / SETOR OPERACIONAL)
+                const setorMap = {};
                 filtrados.forEach(d => {
                     const v = d.tipoVeiculo || 'N/A';
-                    if (!veicMap[v]) veicMap[v] = { qtdServ: 0, val: 0, os: new Set() };
-                    veicMap[v].qtdServ += (Number(d.qtde) || 0);
-                    veicMap[v].val += d.valorTotal;
-                    veicMap[v].os.add(d.os);
+                    if (!setorMap[v]) setorMap[v] = { qtdServ: 0, val: 0, os: new Set() };
+                    setorMap[v].qtdServ += (Number(d.qtde) || 0);
+                    setorMap[v].val += d.valorTotal;
+                    setorMap[v].os.add(d.os);
                 });
-                const veicEntries = Object.entries(veicMap).sort((a, b) => b[1].os.size - a[1].os.size);
-                document.getElementById('roscaCentroVal').textContent = new Set(filtrados.map(d => d.os)).size;
+                const setorEntries = Object.entries(setorMap).sort((a, b) => b[1].os.size - a[1].os.size);
 
-                if (charts.veic) charts.veic.destroy();
-                charts.veic = new Chart(document.getElementById('chartVeiculosRosca'), {
-                    type: 'doughnut',
-                    plugins: [roscaBrilhoAnelPlugin],
+                if (charts.pizzaSetores) charts.pizzaSetores.destroy();
+                charts.pizzaSetores = new Chart(document.getElementById('chartVeiculosPizza3D'), {
+                    type: 'pie',
+                    plugins: [pizzaProfundidade3DPlugin],
                     data: {
-                        labels: veicEntries.map(e => e[0]),
+                        labels: setorEntries.map(e => e[0]),
                         datasets: [{
-                            label: 'Veículos',
-                            data: veicEntries.map(e => e[1].os.size),
+                            label: 'Setores',
+                            data: setorEntries.map(e => e[1].os.size),
                             backgroundColor: ['#f1f5f9', '#38bdf8', '#2563eb', '#f59e0b', '#0f2954'],
                             hoverBackgroundColor: ['#ffffff', '#7dd3fc', '#3b82f6', '#fbbf24', '#1e3a8a'],
-                            borderColor: '#04060c',
-                            borderWidth: 2.5,
-                            hoverBorderColor: '#ffffff',
-                            hoverBorderWidth: 2,
-                            hoverOffset: 12,
+                            borderColor: 'rgba(8, 24, 51, 0.85)',
+                            borderWidth: 2,
+                            hoverBorderColor: '#f1f5f9',
+                            hoverBorderWidth: 2.5,
+                            hoverOffset: 16,
                             datalabels: {
                                 color: (ctx) => ctx.dataIndex === 0 || ctx.dataIndex === 1 || ctx.dataIndex === 3 ? '#04060c' : '#f1f5f9',
-                                font: { size: 10.5, weight: '900' },
+                                font: { size: 11, weight: '900' },
+                                textShadowColor: 'rgba(0, 0, 0, 0.25)',
+                                textShadowBlur: 4,
                                 formatter: (v, ctx) => {
                                     const tot = ctx.dataset.data.reduce((a, b) => a + b, 0) || 1;
                                     const p = Math.round((v / tot) * 100);
@@ -2553,15 +2456,14 @@
                     options: {
                         responsive: true,
                         maintainAspectRatio: false,
-                        radius: '94%',
-                        cutout: '50%',
-                        layout: { padding: { top: 6, bottom: 6, left: 6, right: 6 } },
+                        radius: '92%',
+                        layout: { padding: { top: 8, bottom: 10, left: 10, right: 10 } },
                         onClick: (_, els) => {
                             if (!els.length) return;
-                            const veic = veicEntries[els[0].index]?.[0];
-                            if (!veic) return;
+                            const setor = setorEntries[els[0].index]?.[0];
+                            if (!setor) return;
                             const sel = document.getElementById('filterVeiculo');
-                            sel.value = sel.value === veic ? '' : veic;
+                            sel.value = sel.value === setor ? '' : setor;
                             aplicarFiltros();
                         },
                         plugins: {
@@ -2570,7 +2472,7 @@
                                 ...tooltipAcimaDosRotulos,
                                 callbacks: {
                                     label: (ctx) => {
-                                        const info = veicEntries[ctx.dataIndex]?.[1];
+                                        const info = setorEntries[ctx.dataIndex]?.[1];
                                         if (!info) return '';
                                         return montarLinhasTooltipPadrao({ qtdServ: info.qtdServ, valor: info.val, qtdOs: info.os.size });
                                     }
@@ -2648,7 +2550,7 @@
                 const campos = [
                     ['Data', item.data || '-'], ['Situação', item.situacao || '-'],
                     ['Nota', item.nota || '-'], ['Supervisor', item.supervisor || '-'],
-                    ['Encarregado', item.encarregado || '-'], ['Veículo', item.tipoVeiculo || '-'],
+                    ['Encarregado', item.encarregado || '-'], ['Setor / Veículo', item.tipoVeiculo || '-'],
                     ['Bairro', item.bairro || '-'], ['Serviço', item.tipoServico || '-'],
                     ['Endereço', item.endereco || '-'], ['Valor Total', fmtBRL(item.valorTotal)]
                 ];
@@ -2915,15 +2817,25 @@
             backdrop.addEventListener('click', closeDrawer);
             document.getElementById('btnVoltarNav').addEventListener('click', () => history.length > 1 ? history.back() : (window.location.href = 'home.html'));
 
+            // Efeito Hover 3D interativo por ponteiro
             document.querySelectorAll('.card-3d-wrap').forEach(wrap => {
                 const surf = wrap.querySelector('.card-surface');
                 if (!surf) return;
                 wrap.addEventListener('mousemove', (e) => {
                     const r = wrap.getBoundingClientRect();
-                    surf.style.setProperty('--ry', `${(((e.clientX - r.left) / r.width - 0.5) * 2.8).toFixed(2)}deg`);
-                    surf.style.setProperty('--rx', `${(-((e.clientY - r.top) / r.height - 0.5) * 2.8).toFixed(2)}deg`);
+                    const px = (e.clientX - r.left) / r.width - 0.5;
+                    const py = (e.clientY - r.top) / r.height - 0.5;
+                    surf.style.setProperty('--ry', `${(px * 4.5).toFixed(2)}deg`);
+                    surf.style.setProperty('--rx', `${(-py * 4.5).toFixed(2)}deg`);
+                    surf.style.setProperty('--tz', '8px');
+                    surf.style.setProperty('--ty', '-3px');
                 });
-                wrap.addEventListener('mouseleave', () => { surf.style.setProperty('--ry', '0deg'); surf.style.setProperty('--rx', '0deg'); });
+                wrap.addEventListener('mouseleave', () => {
+                    surf.style.setProperty('--ry', '0deg');
+                    surf.style.setProperty('--rx', '0deg');
+                    surf.style.setProperty('--tz', '0px');
+                    surf.style.setProperty('--ty', '0px');
+                });
             });
 
             document.querySelectorAll('.ai-chip-btn[data-foco]').forEach(btn => {

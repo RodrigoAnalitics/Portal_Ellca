@@ -39,7 +39,7 @@
             --fs-lg: clamp(0.8125rem, 0.75rem + 0.25vw, 0.9375rem);
             --fs-xl: clamp(0.9375rem, 0.85rem + 0.35vw, 1.125rem);
             --fs-kpi: clamp(1.05rem, 0.9rem + 0.5vw, 1.28125rem);
-            --fs-donut: clamp(1rem, 0.88rem + 0.42vw, 1.1875rem);
+            --fs-donut: clamp(1.05rem, 0.92rem + 0.45vw, 1.25rem);
 
             --space-2xs: clamp(0.125rem, 0.1rem + 0.1vw, 0.1875rem);
             --space-xs: clamp(0.25rem, 0.2rem + 0.2vw, 0.375rem);
@@ -90,6 +90,15 @@
             }
             50% {
                 box-shadow: 0 0 22px rgba(56, 189, 248, 0.5);
+            }
+        }
+
+        @keyframes donutAuraPulse {
+            0%, 100% {
+                filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.35)) drop-shadow(0 0 22px rgba(37, 99, 235, 0.22));
+            }
+            50% {
+                filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.62)) drop-shadow(0 0 32px rgba(241, 245, 249, 0.22));
             }
         }
 
@@ -840,7 +849,7 @@
         }
 
         .chart-stage-sub {
-            height: clamp(195px, 27vh, 245px);
+            height: clamp(295px, 41vh, 375px);
             width: 100%;
         }
 
@@ -867,18 +876,33 @@
 
         .doughnut-wrap {
             position: relative;
-            height: clamp(190px, 26vh, 240px);
+            height: clamp(295px, 41vh, 375px);
             width: 100%;
             display: flex;
             align-items: center;
             justify-content: center;
+            animation: donutAuraPulse 3.4s ease-in-out infinite;
+            transition: transform 0.25s ease;
+        }
+
+        .doughnut-wrap:hover {
+            transform: scale(1.02);
         }
 
         .doughnut-center {
             position: absolute;
             text-align: center;
             pointer-events: none;
-            margin-top: calc(var(--space-sm));
+            margin-top: calc(var(--space-md));
+            width: clamp(72px, 8vw, 96px);
+            height: clamp(72px, 8vw, 96px);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle, rgba(8, 24, 51, 0.92) 0%, rgba(4, 6, 12, 0.72) 100%);
+            box-shadow: inset 0 0 14px rgba(56, 189, 248, 0.28), 0 0 18px rgba(4, 6, 12, 0.85);
         }
 
         .doughnut-center strong {
@@ -886,13 +910,16 @@
             font-size: var(--fs-donut);
             font-weight: 900;
             color: var(--bp-gelo);
+            line-height: 1.1;
         }
 
         .doughnut-center span {
-            font-size: var(--fs-xs);
-            color: var(--bp-muted);
-            font-weight: 700;
+            font-size: var(--fs-2xs);
+            color: var(--bp-azul-glow);
+            font-weight: 800;
+            letter-spacing: 0.6px;
             text-transform: uppercase;
+            margin-top: 2px;
         }
 
         /* ================= TABELA ZEBRADA COM MARCA D'ÁGUA CENTRALIZADA ================= */
@@ -1461,7 +1488,7 @@
                         <div class="card-header-bar">
                             <div>
                                 <div class="card-title">Ritmo Diário &amp; Acumulado de OS</div>
-                                <div class="card-sub">Clique no ponto para filtrar por mês</div>
+                                <div class="card-sub">Evolução temporal do período</div>
                             </div>
                             <span class="bp-pill" id="badgeRitmoResumo">0 dias</span>
                         </div>
@@ -1478,7 +1505,7 @@
                         <div class="card-header-bar">
                             <div>
                                 <div class="card-title">Executado vs. Aberto por Encarregado</div>
-                                <div class="card-sub">Clique na barra para filtrar</div>
+                                <div class="card-sub">Comparativo de execução e pendência</div>
                             </div>
                             <span class="bp-pill">Top 6</span>
                         </div>
@@ -1498,7 +1525,7 @@
                         <div class="card-header-bar">
                             <div>
                                 <div class="card-title">Produção por Tipo de Serviço</div>
-                                <div class="card-sub">Clique na barra para filtrar o serviço</div>
+                                <div class="card-sub">Participação percentual por operação</div>
                             </div>
                             <span class="bp-pill">Serviços</span>
                         </div>
@@ -1515,7 +1542,7 @@
                         <div class="card-header-bar">
                             <div>
                                 <div class="card-title">Produção por Bairro</div>
-                                <div class="card-sub">Clique na barra para filtrar o bairro</div>
+                                <div class="card-sub">Valor acumulado por localidade</div>
                             </div>
                             <span class="bp-pill">Bairros</span>
                         </div>
@@ -1531,8 +1558,8 @@
                     <div class="card-body">
                         <div class="card-header-bar">
                             <div>
-                                <div class="card-title">Distribuição por Veículo</div>
-                                <div class="card-sub">Clique na fatia para filtrar</div>
+                                <div class="card-title">Distribuição por Tipo de Veículo</div>
+                                <div class="card-sub">Proporção operacional da frota</div>
                             </div>
                             <span class="bp-pill">Frota</span>
                         </div>
@@ -2080,6 +2107,25 @@
                 }
             };
 
+            const roscaBrilhoAnelPlugin = {
+                id: 'roscaBrilhoAnelPlugin',
+                beforeDatasetDraw(chart, args) {
+                    if (args.index === 0) {
+                        const ctx = chart.ctx;
+                        ctx.save();
+                        ctx.shadowColor = 'rgba(56, 189, 248, 0.45)';
+                        ctx.shadowBlur = 16;
+                        ctx.shadowOffsetX = 0;
+                        ctx.shadowOffsetY = 0;
+                    }
+                },
+                afterDatasetDraw(chart, args) {
+                    if (args.index === 0) {
+                        chart.ctx.restore();
+                    }
+                }
+            };
+
             function renderGraficos() {
                 Chart.defaults.color = '#cbd5e1';
                 Chart.defaults.font.family = 'Inter, sans-serif';
@@ -2154,7 +2200,7 @@
                                     borderWidth: 1,
                                     borderRadius: 5,
                                     padding: { top: 3, bottom: 3, left: 6, right: 6 },
-                                    font: { size: 9.5, weight: '800' },
+                                    font: { size: 10, weight: '800' },
                                     textShadowBlur: 0,
                                     formatter: (_, ctx) => {
                                         const m = porData[chavesOrd[ctx.dataIndex]];
@@ -2260,7 +2306,7 @@
                                     anchor: 'end',
                                     align: 'top',
                                     color: '#f1f5f9',
-                                    font: { size: 9.5, weight: '800' },
+                                    font: { size: 10, weight: '800' },
                                     formatter: (v) => v > 0 ? fmtCurto(v) : ''
                                 }
                             },
@@ -2279,7 +2325,7 @@
                                     anchor: 'end',
                                     align: 'top',
                                     color: '#fbbf24',
-                                    font: { size: 9.5, weight: '800' },
+                                    font: { size: 10, weight: '800' },
                                     formatter: (v) => v > 0 ? fmtCurto(v) : ''
                                 }
                             }
@@ -2320,7 +2366,7 @@
                     }
                 });
 
-                // 3. RANKING HORIZONTAL POR SERVIÇO (Rótulo em %)
+                // 3. RANKING HORIZONTAL POR SERVIÇO (Barras mais grossas + Rótulo em %)
                 const servMap = {};
                 let somaServVal = 0;
                 filtrados.forEach(d => {
@@ -2348,12 +2394,14 @@
                             borderWidth: 1,
                             hoverBorderWidth: 2,
                             hoverOffset: 6,
-                            borderRadius: 7,
+                            barThickness: 22,
+                            maxBarThickness: 28,
+                            borderRadius: 8,
                             datalabels: {
                                 anchor: 'end',
                                 align: 'right',
                                 color: '#f1f5f9',
-                                font: { size: 9.5, weight: '800' },
+                                font: { size: 10.5, weight: '800' },
                                 formatter: (v) => {
                                     if (!v || somaServVal <= 0) return '';
                                     const pct = ((v / somaServVal) * 100).toFixed(1).replace('.', ',');
@@ -2389,13 +2437,13 @@
                             }
                         },
                         scales: {
-                            x: { beginAtZero: true, grid: { display: false }, ticks: { font: { size: 8.5 } } },
-                            y: { grid: { display: false }, ticks: { font: { size: 8.5, weight: '600' }, color: '#f1f5f9' } }
+                            x: { beginAtZero: true, grid: { display: false }, ticks: { font: { size: 9 } } },
+                            y: { grid: { display: false }, ticks: { font: { size: 9.5, weight: '600' }, color: '#f1f5f9' } }
                         }
                     }
                 });
 
-                // 4. PRODUÇÃO POR BAIRRO (Rótulo em R$)
+                // 4. PRODUÇÃO POR BAIRRO (Barras mais grossas + Rótulo em R$)
                 const bairroMap = {};
                 filtrados.forEach(d => {
                     const b = d.bairro || 'NÃO INFORMADO';
@@ -2418,12 +2466,14 @@
                             hoverBackgroundColor: '#3b82f6',
                             hoverBorderColor: '#f1f5f9',
                             hoverBorderWidth: 2,
-                            borderRadius: 7,
+                            barThickness: 22,
+                            maxBarThickness: 28,
+                            borderRadius: 8,
                             datalabels: {
                                 anchor: 'end',
                                 align: 'right',
                                 color: '#f1f5f9',
-                                font: { size: 9.5, weight: '800' },
+                                font: { size: 10.5, weight: '800' },
                                 formatter: (v) => v > 0 ? fmtCurto(v) : ''
                             }
                         }]
@@ -2455,13 +2505,13 @@
                             }
                         },
                         scales: {
-                            x: { beginAtZero: true, grid: { display: false }, ticks: { font: { size: 8.5 } } },
-                            y: { grid: { display: false }, ticks: { font: { size: 8.5, weight: '600' }, color: '#f1f5f9' } }
+                            x: { beginAtZero: true, grid: { display: false }, ticks: { font: { size: 9 } } },
+                            y: { grid: { display: false }, ticks: { font: { size: 9.5, weight: '600' }, color: '#f1f5f9' } }
                         }
                     }
                 });
 
-                // 5. ROSCA / SETORES POR VEÍCULO (Rótulo em %)
+                // 5. ROSCA / SETORES POR VEÍCULO (Maior, mais grossa e com efeito)
                 const veicMap = {};
                 filtrados.forEach(d => {
                     const v = d.tipoVeiculo || 'N/A';
@@ -2476,18 +2526,22 @@
                 if (charts.veic) charts.veic.destroy();
                 charts.veic = new Chart(document.getElementById('chartVeiculosRosca'), {
                     type: 'doughnut',
+                    plugins: [roscaBrilhoAnelPlugin],
                     data: {
                         labels: veicEntries.map(e => e[0]),
                         datasets: [{
                             label: 'Veículos',
                             data: veicEntries.map(e => e[1].os.size),
                             backgroundColor: ['#f1f5f9', '#38bdf8', '#2563eb', '#f59e0b', '#0f2954'],
+                            hoverBackgroundColor: ['#ffffff', '#7dd3fc', '#3b82f6', '#fbbf24', '#1e3a8a'],
                             borderColor: '#04060c',
-                            borderWidth: 2,
-                            hoverOffset: 8,
+                            borderWidth: 2.5,
+                            hoverBorderColor: '#ffffff',
+                            hoverBorderWidth: 2,
+                            hoverOffset: 12,
                             datalabels: {
                                 color: (ctx) => ctx.dataIndex === 0 || ctx.dataIndex === 1 || ctx.dataIndex === 3 ? '#04060c' : '#f1f5f9',
-                                font: { size: 9.5, weight: '900' },
+                                font: { size: 10.5, weight: '900' },
                                 formatter: (v, ctx) => {
                                     const tot = ctx.dataset.data.reduce((a, b) => a + b, 0) || 1;
                                     const p = Math.round((v / tot) * 100);
@@ -2499,7 +2553,9 @@
                     options: {
                         responsive: true,
                         maintainAspectRatio: false,
-                        cutout: '64%',
+                        radius: '94%',
+                        cutout: '50%',
+                        layout: { padding: { top: 6, bottom: 6, left: 6, right: 6 } },
                         onClick: (_, els) => {
                             if (!els.length) return;
                             const veic = veicEntries[els[0].index]?.[0];
@@ -2678,11 +2734,11 @@
 
                 return `
                     <div style="position:relative; border:1.5px solid #0f172a; padding:10px 12px; background:#ffffff; color:#0f172a; overflow:hidden;">
-                        <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; pointer-events:none; z-index:0; opacity:0.10;">
+                        <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; pointer-events:none; z-index:0; opacity:0.19;">
                             <img src="../logo_ellca.png" alt=""
-                                 style="max-width:340px; max-height:170px; width:auto; height:auto; object-fit:contain; display:block;"
+                                 style="max-width:380px; max-height:190px; width:auto; height:auto; object-fit:contain; display:block;"
                                  onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                            <span style="display:none; font-size:64px; font-weight:900; letter-spacing:8px; color:#081833;">ELLCA</span>
+                            <span style="display:none; font-size:68px; font-weight:900; letter-spacing:8px; color:#081833;">ELLCA</span>
                         </div>
 
                         <div style="position:relative; z-index:1;">

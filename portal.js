@@ -38,7 +38,7 @@
           icone: "database",
           imagem: "../imagens/base_dados.jpg",
           kpiResumo: "92% · Período",
-          url: "planilha.html",
+          url: "../planilha/planilha.html",
           recursos: [
             "Planilhas padronizadas por área",
             "Base histórica consolidada",
@@ -55,7 +55,7 @@
           icone: "crown",
           imagem: "../imagens/gerencia.jpg",
           kpiResumo: "Restrito · Diretoria",
-          url: "gerencia.html",
+          url: "../gerencia/gerencia.html",
           recursos: [
             "Resumo executivo consolidado",
             "Aderência às metas mensais",
@@ -72,7 +72,7 @@
           icone: "users",
           imagem: "../imagens/Organograma.jpg",
           kpiResumo: "Ativo · Cadastros",
-          url: "organograma.html",
+          url: "../organograma/organograma.html",
           recursos: [
             "Cadastro e status de equipes",
             "Controle de perfis e permissões",
@@ -89,7 +89,7 @@
           icone: "shieldUser",
           imagem: "../imagens/supervisor.jpg",
           kpiResumo: "93% · Turno",
-          url: "supervisor.html",
+          url: "../supervisao/supervisao.html",
           recursos: [
             "Monitoramento de produtividade diária",
             "Programação de equipes em campo",
@@ -102,7 +102,7 @@
     dashboard: {
       ordenarAlfabetico: true,
       badge: "DASHBOARD",
-      urlDestino: "../dashboard.html",
+      urlDestino: "../dashboard/dashboard.html",
       itens: [
         {
           titulo: "Almox. EPI/EPC",
@@ -201,7 +201,7 @@
     planilha: {
       ordenarAlfabetico: true,
       badge: "PLANILHA",
-      urlDestino: "planilha.html",
+      urlDestino: "../planilha/planilha.html",
       itens: [
         {
           titulo: "Almox. EPI/EPC",
@@ -266,7 +266,7 @@
           badge: "PLANILHA",
           badgeGold: true,
           icone: "shieldUser",
-          imagem: "./imagens/capa_excel.png"
+          imagem: "../imagens/capa_excel.png"
         },
         {
           titulo: "T.I",
@@ -274,7 +274,7 @@
           classificacao: "TECNOLOGIA",
           badge: "PLANILHA",
           icone: "sliders",
-          imagem: "./imagens/capa_excel.png"
+          imagem: "../imagens/capa_excel.png"
         },
         {
           titulo: "Frota",
@@ -282,7 +282,7 @@
           classificacao: "LOGÍSTICA",
           badge: "PLANILHA",
           icone: "rocket",
-          imagem: "./imagens/capa_excel.png"
+          imagem: "../imagens/capa_excel.png"
         }
       ]
     },
@@ -290,7 +290,7 @@
     supervisor: {
       ordenarAlfabetico: true,
       badge: "SUPERVISÃO",
-      urlDestino: "supervisor.html",
+      urlDestino: "../supervisao/supervisao.html",
       itens: [
         {
           titulo: "Ordem de Serviços (OS)",
@@ -340,7 +340,7 @@
     gerencia: {
       ordenarAlfabetico: true,
       badge: "GERÊNCIA",
-      urlDestino: "gerencia.html",
+      urlDestino: "../gerencia/gerencia.html",
       itens: [
         {
           titulo: "Dashboard Gerencial",
@@ -603,9 +603,10 @@
   function resolverCaminhoPaginaPortal(url) {
     const raw = String(url || "").trim();
     if (!raw || raw === "#") return "";
-    if (/^(\.\.\/|\.\/|\/)/.test(raw)) return raw;
+    if (/^(https?:\/\/|mailto:|tel:|\.\.\/|\.\/|\/)/i.test(raw)) return raw;
+
     const arquivo = obterNomeArquivoRota(raw, "");
-    if (!arquivo) return "";
+    if (!arquivo) return raw;
     if (arquivo === "index.html" || arquivo === "login.html") {
       return resolverCaminhoRelativoParaRaiz(arquivo);
     }
@@ -613,15 +614,15 @@
       return `${PAGINA_KEY}.html`;
     }
     const mapaPastas = {
-      "home.html": "..home/home.html",
-      "dashboard.html": "..dashboard/dashboard.html",
-      "planilha.html": "..planilha/planilha.html",
-      "supervisao.html": "..supervisao/supervisao.html",
-      "supervisor.html": "..supervisor/supervisor.html",
-      "gerencia.html": "..gerencia/gerencia.html",
-      "organograma.html": "..organograma/organograma.html"
+      "home.html": "../home/home.html",
+      "dashboard.html": "../dashboard/dashboard.html",
+      "planilha.html": "../planilha/planilha.html",
+      "supervisao.html": "../supervisao/supervisao.html",
+      "supervisor.html": "../supervisao/supervisao.html",
+      "gerencia.html": "../gerencia/gerencia.html",
+      "organograma.html": "../organograma/organograma.html"
     };
-    return mapaPastas[arquivo] || arquivo;
+    return mapaPastas[arquivo] || raw;
   }
 
   function voltarParaIndexSemLoop() {
@@ -1192,7 +1193,19 @@
   // ------------------------------------------------------------------------
   function navegarParaModulo(mod) {
     if (!mod) return;
-    abrirDrawerDetalhes(mod.key);
+    const destino = resolverCaminhoPaginaPortal(mod.url);
+    if (!destino || destino === "#") {
+      abrirDrawerDetalhes(mod.key);
+      return;
+    }
+
+    if (/^https?:\/\//i.test(destino)) {
+      window.open(destino, "_blank", "noopener,noreferrer");
+      return;
+    }
+
+    registrarVisitaAba(destino);
+    window.location.href = destino;
   }
 
   const STORAGE_FAVS_KEY = `ellca_${PAGINA_KEY}_favs`;
@@ -1267,6 +1280,8 @@
   function criarHtmlCard(mod, favs, slotIdx = 0, slotClass = "", duracaoVoltaSeg = 3.2) {
     const isFav = favs.includes(mod.key);
     const relayDelay = `${(slotIdx * duracaoVoltaSeg).toFixed(2)}s`;
+    const hrefCard = resolverCaminhoPaginaPortal(mod.url) || "#";
+    const isExterno = /^https?:\/\//i.test(hrefCard);
 
     return `
       <div class="card-3d-wrap ${escaparHtml(slotClass)}" data-slot-idx="${slotIdx}" data-mod-key="${escaparHtml(mod.key)}">
@@ -1293,9 +1308,14 @@
 
             <div class="card-actions-stack">
               <div class="acessar-line">
-                <button type="button" class="btn-primary-card btn-abrir-mod" data-key="${escaparHtml(mod.key)}" title="Acessar item">
+                <a href="${escaparHtml(hrefCard)}"
+                   ${isExterno ? 'target="_blank" rel="noopener noreferrer"' : ""}
+                   class="btn-primary-card btn-abrir-mod"
+                   data-key="${escaparHtml(mod.key)}"
+                   style="text-decoration: none;"
+                   title="Acessar ${escaparHtml(mod.titulo)}">
                   ACESSAR ${svg("rocket")}
-                </button>
+                </a>
                 <button type="button" class="btn-info-aba btn-detalhes-mod" data-key="${escaparHtml(mod.key)}" title="Ver detalhes na barra lateral" aria-label="Ver detalhes na barra lateral">
                   ${svg("info")}
                 </button>
@@ -1420,11 +1440,19 @@
 
   function vincularEventosCards() {
     if (!cardsWrapper) return;
-    cardsWrapper.querySelectorAll(".btn-abrir-mod").forEach(btn => {
-      btn.addEventListener("click", (e) => {
+    cardsWrapper.querySelectorAll(".btn-abrir-mod").forEach(link => {
+      link.addEventListener("click", (e) => {
         e.stopPropagation();
-        const mod = MODULOS_ATUAIS.find(m => m.key === btn.getAttribute("data-key"));
-        navegarParaModulo(mod);
+        const href = link.getAttribute("href") || "";
+        if (!href || href === "#") {
+          e.preventDefault();
+          const mod = MODULOS_ATUAIS.find(m => m.key === link.getAttribute("data-key"));
+          if (mod) abrirDrawerDetalhes(mod.key);
+          return;
+        }
+        if (!/^https?:\/\//i.test(href)) {
+          registrarVisitaAba(href);
+        }
       });
     });
 
@@ -1510,7 +1538,7 @@
       btnDrawer.disabled = false;
       btnDrawer.style.opacity = "1";
       btnDrawer.style.pointerEvents = "auto";
-      btnDrawer.innerHTML = `CONFIRMAR ITEM ${svg("rocket")}`;
+      btnDrawer.innerHTML = `ACESSAR MÓDULO ${svg("rocket")}`;
     }
 
     if (detailsBackdrop) detailsBackdrop.classList.add("open");
@@ -1534,7 +1562,11 @@
   const btnDrawerAcessar = byId("btnDrawerAcessar");
   if (btnDrawerAcessar) {
     btnDrawerAcessar.addEventListener("click", () => {
-      if (itemAtualDrawer) fecharDrawerDetalhes();
+      if (itemAtualDrawer) {
+        const mod = itemAtualDrawer;
+        fecharDrawerDetalhes();
+        navegarParaModulo(mod);
+      }
     });
   }
 

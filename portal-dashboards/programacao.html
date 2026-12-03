@@ -666,6 +666,118 @@
             border-color: #ffffff;
         }
 
+        /* ================= CAMPO DE IA ================= */
+        .ai-panel-body {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .ai-top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .ai-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 9.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            background: rgba(56, 189, 248, 0.16);
+            border: 1px solid var(--bp-borda-azul);
+            color: var(--bp-azul-glow);
+        }
+
+        .ai-insight-box {
+            padding: 10px 13px;
+            border-radius: 11px;
+            background: rgba(4, 6, 12, 0.82);
+            border: 1px solid rgba(56, 189, 248, 0.24);
+            font-size: 11.5px;
+            line-height: 1.48;
+            color: var(--bp-gelo-soft);
+        }
+
+        .ai-insight-box strong {
+            color: var(--bp-gelo);
+        }
+
+        .ai-chips-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .ai-chip-btn {
+            padding: 4px 9px;
+            border-radius: 999px;
+            border: 1px solid var(--bp-borda-gelo);
+            background: rgba(8, 24, 51, 0.72);
+            color: var(--bp-gelo-soft);
+            font-size: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.16s ease;
+        }
+
+        .ai-chip-btn:hover {
+            border-color: var(--bp-azul-glow);
+            color: #ffffff;
+            background: var(--bp-azul-mid);
+        }
+
+        .ai-input-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .ai-input {
+            flex: 1;
+            height: 34px;
+            border-radius: 8px;
+            background: var(--bp-black);
+            border: 1px solid var(--bp-borda-gelo);
+            color: var(--bp-gelo);
+            font-size: 11.5px;
+            padding: 0 12px;
+            outline: none;
+        }
+
+        .ai-input:focus {
+            border-color: var(--bp-azul-glow);
+        }
+
+        .ai-send-btn {
+            height: 34px;
+            padding: 0 14px;
+            border-radius: 8px;
+            border: 1px solid #ffffff;
+            background: var(--bp-gelo);
+            color: var(--bp-black);
+            font-size: 10.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+            transition: all 0.16s ease;
+        }
+
+        .ai-send-btn:hover {
+            background: #ffffff;
+        }
+
+        /* ================= GRÁFICOS ================= */
         .charts-main-grid {
             display: grid;
             grid-template-columns: 1.55fr 1fr;
@@ -674,7 +786,7 @@
 
         .charts-sub-grid {
             display: grid;
-            grid-template-columns: 1.25fr 0.75fr;
+            grid-template-columns: repeat(3, 1fr);
             gap: 16px;
         }
 
@@ -727,56 +839,6 @@
             color: var(--bp-muted);
             font-weight: 700;
             text-transform: uppercase;
-        }
-
-        /* Tooltip externo posicionado fora da área do gráfico */
-        .chart-external-tooltip {
-            position: fixed;
-            z-index: 1500;
-            pointer-events: none;
-            opacity: 0;
-            transform: translateY(4px);
-            transition: opacity 0.14s ease, transform 0.14s ease;
-            background: rgba(8, 24, 51, 0.96);
-            border: 1px solid rgba(56, 189, 248, 0.55);
-            border-radius: 10px;
-            padding: 8px 11px;
-            color: #f1f5f9;
-            font-size: 10.5px;
-            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.75);
-            min-width: 150px;
-            max-width: 250px;
-        }
-
-        .chart-external-tooltip.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .chart-external-tooltip .tt-title {
-            font-weight: 800;
-            font-size: 10.5px;
-            color: #ffffff;
-            margin-bottom: 5px;
-            padding-bottom: 4px;
-            border-bottom: 1px solid rgba(241, 245, 249, 0.12);
-        }
-
-        .chart-external-tooltip .tt-row {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 10px;
-            color: #cbd5e1;
-            margin-top: 3px;
-            white-space: nowrap;
-        }
-
-        .chart-external-tooltip .tt-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            flex-shrink: 0;
         }
 
         /* ================= TABELA ZEBRADA BEM ESCURA ================= */
@@ -1014,6 +1076,10 @@
             color: var(--bp-muted);
         }
 
+        @media (max-width: 1180px) {
+            .charts-sub-grid { grid-template-columns: 1fr 1fr; }
+        }
+
         @media (max-width: 1120px) {
             .top-kpis-grid { grid-template-columns: repeat(2, 1fr); }
             .charts-main-grid,
@@ -1028,7 +1094,6 @@
 
 <body class="tabular">
     <div class="drawer-backdrop" id="drawerBackdrop"></div>
-    <div class="chart-external-tooltip" id="chartExternalTooltip"></div>
 
     <!-- DRAWER DO PORTAL -->
     <aside class="side-drawer" id="portalDrawer" aria-label="Navegação do Portal">
@@ -1252,6 +1317,42 @@
             </div>
         </section>
 
+        <!-- 4B. CAMPO DE IA (RESUMO & PERGUNTAS SOBRE A BASE FILTRADA) -->
+        <section class="card-3d-wrap">
+            <div class="card-surface chart-card">
+                <div class="card-body ai-panel-body">
+                    <div class="ai-top-bar">
+                        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                            <span class="ai-badge"><i class="fa-solid fa-sparkles"></i> IA OPERACIONAL</span>
+                            <span class="card-title">Assistente de Execução &amp; OS</span>
+                        </div>
+                        <button type="button" class="hero-btn" id="btnResumoIa" style="height:26px; padding:0 10px; font-size:9.5px;">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> ATUALIZAR RESUMO
+                        </button>
+                    </div>
+
+                    <div class="ai-insight-box" id="aiRespostaBox">
+                        Calculando leitura operacional das Ordens de Serviço...
+                    </div>
+
+                    <div class="ai-chips-row">
+                        <button type="button" class="ai-chip-btn" data-pergunta="Resumo da execução">Resumo da execução</button>
+                        <button type="button" class="ai-chip-btn" data-pergunta="Quem lidera em valor e execução?">Encarregados e execução</button>
+                        <button type="button" class="ai-chip-btn" data-pergunta="Quais bairros têm maior produção?">Bairros com maior produção</button>
+                        <button type="button" class="ai-chip-btn" data-pergunta="O que está pendente ou programado?">Pendências e aberto</button>
+                    </div>
+
+                    <form class="ai-input-row" id="aiForm">
+                        <input type="text" id="aiInput" class="ai-input"
+                               placeholder="Pergunte algo sobre as OS filtradas (ex.: qual bairro tem mais valor, pendências, ticket médio...)" />
+                        <button type="submit" class="ai-send-btn">
+                            <i class="fa-solid fa-paper-plane"></i> PERGUNTAR
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
         <!-- 5. GRÁFICOS PRINCIPAIS -->
         <section class="charts-main-grid">
             <div class="card-3d-wrap">
@@ -1260,7 +1361,7 @@
                         <div class="card-header-bar">
                             <div>
                                 <div class="card-title">Ritmo Diário &amp; Acumulado de OS</div>
-                                <div class="card-sub">Tooltip exibido fora da área do gráfico • Rótulos nítidos</div>
+                                <div class="card-sub">Tooltip dentro do gráfico em camada superior aos rótulos</div>
                             </div>
                             <span class="bp-pill" id="badgeRitmoResumo">0 dias</span>
                         </div>
@@ -1277,7 +1378,7 @@
                         <div class="card-header-bar">
                             <div>
                                 <div class="card-title">Executado vs. Aberto por Encarregado</div>
-                                <div class="card-sub">Clique na barra para filtrar • Tooltip externo</div>
+                                <div class="card-sub">Clique na barra para filtrar • Tooltip em camada superior</div>
                             </div>
                             <span class="bp-pill">Top 6</span>
                         </div>
@@ -1289,7 +1390,7 @@
             </div>
         </section>
 
-        <!-- 6. GRÁFICOS SECUNDÁRIOS -->
+        <!-- 6. GRÁFICOS SECUNDÁRIOS (SERVIÇOS + BAIRROS + VEÍCULO) -->
         <section class="charts-sub-grid">
             <div class="card-3d-wrap">
                 <div class="card-surface chart-card">
@@ -1297,12 +1398,29 @@
                         <div class="card-header-bar">
                             <div>
                                 <div class="card-title">Produção por Tipo de Serviço</div>
-                                <div class="card-sub">Valor e participação percentual no total filtrado</div>
+                                <div class="card-sub">Valor e participação no total filtrado</div>
                             </div>
                             <span class="bp-pill">Serviços</span>
                         </div>
                         <div style="height: 230px; width: 100%;">
                             <canvas id="chartServicosRank"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-3d-wrap">
+                <div class="card-surface chart-card">
+                    <div class="card-body">
+                        <div class="card-header-bar">
+                            <div>
+                                <div class="card-title">Produção por Bairro</div>
+                                <div class="card-sub">Top 6 bairros por valor operacional</div>
+                            </div>
+                            <span class="bp-pill">Bairros</span>
+                        </div>
+                        <div style="height: 230px; width: 100%;">
+                            <canvas id="chartBairrosRank"></canvas>
                         </div>
                     </div>
                 </div>
@@ -1366,7 +1484,7 @@
         </section>
 
         <footer class="ellca-official-footer">
-            <span><i class="fa-solid fa-shield-halved" style="color:var(--bp-azul-glow);"></i> Sistema ELLCA <strong>v3.3.0</strong> • Black Panther</span>
+            <span><i class="fa-solid fa-shield-halved" style="color:var(--bp-azul-glow);"></i> Sistema ELLCA <strong>v3.4.0</strong> • Black Panther</span>
         </footer>
     </div>
 
@@ -1434,8 +1552,7 @@
             const fmtBRL = (v) => (Number(v) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
             const fmtCurto = (v) => {
                 const n = Number(v) || 0;
-                if (n >= 1000000) return `${(n / 1000000).toFixed(1).replace('.', ',')}M`;
-                if (n >= 1000) return `${(n / 1000).toFixed(1).replace('.', ',')}k`;
+                if (n >= 1000000) return `${(n / 1000000).toFixed(1).replace('.', ',')}M`; if (n >= 1000) return `${(n / 1000).toFixed(1).replace('.', ',')}k`;
                 return String(Math.round(n));
             };
 
@@ -1479,19 +1596,7 @@
                 if (!cell) return '';
                 const val = String(cell.v || '');
                 const m = val.match(/Date\((\d+),(\d+),(\d+)\)/);
-                if (m) return `${m[1]}-${String(parseInt(m[2], 10) + 1).padStart(2, '0')}-${String(parseInt(m[3], 10)).padStart(2, '0')}`;
-                return cell.f || val;
-            }
-
-            function fetchGviz(sheetOrGid, isGid = false) {
-                return new Promise((resolve, reject) => {
-                    const cb = 'gviz_' + Math.random().toString(36).slice(2, 10);
-                    const script = document.createElement('script');
-                    const timer = setTimeout(() => { cleanup(); reject(new Error('Timeout')); }, 7000);
-                    function cleanup() { clearTimeout(timer); delete window[cb]; script.remove(); }
-                    window[cb] = (json) => { cleanup(); json && json.table ? resolve(json.table) : reject(new Error('Sem tabela')); };
-                    const q = isGid ? `gid=${sheetOrGid}` : `sheet=${encodeURIComponent(sheetOrGid)}`;
-                    script.src = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?${q}&tqx=responseHandler:${cb}`;
+                if (m) return `${m[1]}-${String(parseInt(m[2], 10) + 1).padStart(2, '0')}-${String(parseInt(m[3], 10)).padStart(2, '0')}`; return cell.f \vert{}\vert{} val; }  function fetchGviz(sheetOrGid, isGid = false) { return new Promise((resolve, reject) => { const cb = 'gviz_' + Math.random().toString(36).slice(2, 10); const script = document.createElement('script'); const timer = setTimeout(() => { cleanup(); reject(new Error('Timeout')); }, 7000); function cleanup() { clearTimeout(timer); delete window[cb]; script.remove(); } window[cb] = (json) => { cleanup(); json && json.table ? resolve(json.table) : reject(new Error('Sem tabela')); }; const q = isGid ? `gid=${sheetOrGid}` : `sheet=${encodeURIComponent(sheetOrGid)}`; script.src = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?${q}&tqx=responseHandler:${cb}`;
                     script.onerror = () => { cleanup(); reject(new Error('Erro rede')); };
                     document.body.appendChild(script);
                 });
@@ -1570,42 +1675,14 @@
                     if ([...el.options].some(o => o.value === prev)) el.value = prev;
                 };
 
-                fill('filterOs', dadosOs.map(d => d.os), 'Todas', (v) => `#${v}`, true);
-                fill('filterMes', dadosOs.map(d => d.mes), 'Todos', (m) => NOMES_MESES[m] || m);
-                fill('filterEncarregado', dadosOs.map(d => d.encarregado), 'Todos');
-                fill('filterSupervisor', dadosOs.map(d => d.supervisor), 'Todos');
-                fill('filterVeiculo', dadosOs.map(d => d.tipoVeiculo), 'Todos');
-                fill('filterSituacao', dadosOs.map(d => d.situacao), 'Todas');
-            }
-
-            function isExecutada(sit) {
-                return String(sit || '').includes('EXEC') || String(sit || '').includes('CONCL');
-            }
-
-            function aplicarFiltros() {
-                const fOs = document.getElementById('filterOs').value;
-                const fMes = document.getElementById('filterMes').value;
-                const fEnc = document.getElementById('filterEncarregado').value;
-                const fSup = document.getElementById('filterSupervisor').value;
-                const fVeic = document.getElementById('filterVeiculo').value;
-                const fSit = document.getElementById('filterSituacao').value;
-                const q = document.getElementById('filterBusca').value.trim().toLowerCase();
-
-                filtrados = dadosOs.filter(d => {
-                    if (fOs && d.os !== fOs) return false;
-                    if (fMes && d.mes !== fMes) return false;
-                    if (fEnc && d.encarregado !== fEnc) return false;
-                    if (fSup && d.supervisor !== fSup) return false;
-                    if (fVeic && d.tipoVeiculo !== fVeic) return false;
-                    if (fSit && d.situacao !== fSit) return false;
-                    if (q) {
-                        const txt = `${d.os} ${d.nota} ${d.equipe} ${d.encarregado} ${d.supervisor} ${d.bairro} ${d.tipoServico}`.toLowerCase();
+                fill('filterOs', dadosOs.map(d => d.os), 'Todas', (v) => `#${v}`, true); fill('filterMes', dadosOs.map(d => d.mes), 'Todos', (m) => NOMES_MESES[m] \vert{}\vert{} m); fill('filterEncarregado', dadosOs.map(d => d.encarregado), 'Todos'); fill('filterSupervisor', dadosOs.map(d => d.supervisor), 'Todos'); fill('filterVeiculo', dadosOs.map(d => d.tipoVeiculo), 'Todos'); fill('filterSituacao', dadosOs.map(d => d.situacao), 'Todas'); }  function isExecutada(sit) { return String(sit \vert{}\vert{} '').includes('EXEC') \vert{}\vert{} String(sit \vert{}\vert{} '').includes('CONCL'); }  function aplicarFiltros() { const fOs = document.getElementById('filterOs').value; const fMes = document.getElementById('filterMes').value; const fEnc = document.getElementById('filterEncarregado').value; const fSup = document.getElementById('filterSupervisor').value; const fVeic = document.getElementById('filterVeiculo').value; const fSit = document.getElementById('filterSituacao').value; const q = document.getElementById('filterBusca').value.trim().toLowerCase();  filtrados = dadosOs.filter(d => { if (fOs && d.os !== fOs) return false; if (fMes && d.mes !== fMes) return false; if (fEnc && d.encarregado !== fEnc) return false; if (fSup && d.supervisor !== fSup) return false; if (fVeic && d.tipoVeiculo !== fVeic) return false; if (fSit && d.situacao !== fSit) return false; if (q) { const txt = `${d.os} ${d.nota}${d.equipe} ${d.encarregado}${d.supervisor} ${d.bairro}${d.tipoServico}`.toLowerCase();
                         if (!txt.includes(q)) return false;
                     }
                     return true;
                 });
 
                 renderKpis();
+                atualizarResumoIa();
                 renderGraficos();
                 renderTabela();
             }
@@ -1631,62 +1708,90 @@
 
                 document.getElementById('kpiValorTotal').textContent = fmtBRL(totalVal);
                 document.getElementById('kpiSubTicket').textContent = `Ticket médio: ${fmtBRL(ticket)}`;
-                document.getElementById('kpiTaxaExec').textContent = `${pctExecOs.toFixed(1).replace('.', ',')}% exec.`;
-
-                document.getElementById('kpiTotalOs').textContent = osCount;
-                document.getElementById('kpiSubLinhas').textContent = `${filtrados.length} registros`;
-                document.getElementById('kpiSubItens').textContent = `${itensCount} itens`;
-
-                document.getElementById('kpiValorExec').textContent = fmtBRL(valExec);
-                document.getElementById('kpiQtdExec').textContent = `${osExec} OS concluídas`;
-                document.getElementById('kpiPctExecValor').textContent = `${pctExecVal.toFixed(1).replace('.', ',')}%`;
-
-                document.getElementById('kpiValorAberto').textContent = fmtBRL(valAberto);
-                document.getElementById('kpiQtdAberto').textContent = `${osAberto} OS em aberto`;
-                document.getElementById('kpiQtdMats').textContent = `${matsCount} mat.`;
+                document.getElementById('kpiTaxaExec').textContent = `${pctExecOs.toFixed(1).replace('.', ',')}\% exec.`;  document.getElementById('kpiTotalOs').textContent = osCount; document.getElementById('kpiSubLinhas').textContent = `${filtrados.length} registros`;
+                document.getElementById('kpiSubItens').textContent = `${itensCount} itens`;  document.getElementById('kpiValorExec').textContent = fmtBRL(valExec); document.getElementById('kpiQtdExec').textContent = `${osExec} OS concluídas`;
+                document.getElementById('kpiPctExecValor').textContent = `${pctExecVal.toFixed(1).replace('.', ',')}\%`;  document.getElementById('kpiValorAberto').textContent = fmtBRL(valAberto); document.getElementById('kpiQtdAberto').textContent = `${osAberto} OS em aberto`;
+                document.getElementById('kpiQtdMats').textContent = `${matsCount} mat.`; }  // ================= IA OPERACIONAL LOCAL SOBRE OS DADOS FILTRADOS ================= function gerarResumoAutomatico() { if (!filtrados.length) { return 'Nenhuma OS encontrada com os filtros atuais. Limpe os filtros para analisar a base completa.'; } const totalVal = filtrados.reduce((a, b) => a + b.valorTotal, 0); const osCount = new Set(filtrados.map(d => d.os)).size; const execRows = filtrados.filter(d => isExecutada(d.situacao)); const valExec = execRows.reduce((a, b) => a + b.valorTotal, 0); const pctExec = totalVal > 0 ? ((valExec / totalVal) * 100).toFixed(1).replace('.', ',') : '0,0';  const encMap = {}; const bairroMap = {}; filtrados.forEach(d => { const e = d.encarregado \vert{}\vert{} 'NÃO DEFINIDO'; encMap[e] = (encMap[e] \vert{}\vert{} 0) + d.valorTotal; const b = d.bairro \vert{}\vert{} 'NÃO INFORMADO'; bairroMap[b] = (bairroMap[b] \vert{}\vert{} 0) + d.valorTotal; });  const topEnc = Object.entries(encMap).sort((a, b) => b[1] - a[1])[0]; const topBairro = Object.entries(bairroMap).sort((a, b) => b[1] - a[1])[0];  return `Com <strong>${osCount} OS</strong> (${filtrados.length} registros) somando <strong>${fmtBRL(totalVal)}</strong>, o executado representa <strong>${pctExec}\%</strong> (<strong>${fmtBRL(valExec)}</strong>). Destaque de produção para o encarregado <strong>${topEnc ? topEnc[0] : '-'}</strong> (${topEnc ? fmtBRL(topEnc[1]) : 'R$ 0,00'}) e para o bairro <strong>${topBairro ? topBairro[0] : '-'}</strong> (${topBairro ? fmtBRL(topBairro[1]) : 'R$ 0,00'}).`;
             }
 
-            // Tooltip externo renderizado fora do gráfico
-            const extTooltipEl = document.getElementById('chartExternalTooltip');
-            function criarTooltipExterno(formatLinha) {
-                return function(context) {
-                    const { chart, tooltip } = context;
-                    if (!tooltip || tooltip.opacity === 0) {
-                        extTooltipEl.classList.remove('visible');
-                        return;
-                    }
+            function atualizarResumoIa() {
+                document.getElementById('aiRespostaBox').innerHTML = gerarResumoAutomatico();
+            }
 
-                    const titulo = (tooltip.title || []).join(' ').replace(/\n/g, ' ');
-                    const linhas = (tooltip.dataPoints || []).map(pt => {
-                        const cor = pt.dataset.borderColor || pt.dataset.backgroundColor || '#38bdf8';
-                        const bgCor = Array.isArray(cor) ? (cor[pt.dataIndex] || '#38bdf8') : cor;
-                        const texto = formatLinha ? formatLinha(pt) : `${pt.dataset.label || ''}: ${pt.formattedValue}`;
-                        return `<div class="tt-row"><span class="tt-dot" style="background:${bgCor};"></span><span>${texto}</span></div>`;
+            function responderPerguntaIa(pergunta) {
+                const box = document.getElementById('aiRespostaBox');
+                if (!filtrados.length) {
+                    box.innerHTML = 'Não há OS no recorte atual para responder.';
+                    return;
+                }
+
+                const p = String(pergunta || '').toLowerCase();
+                const totalVal = filtrados.reduce((a, b) => a + b.valorTotal, 0);
+                const osCount = new Set(filtrados.map(d => d.os)).size;
+                const execRows = filtrados.filter(d => isExecutada(d.situacao));
+                const abertoRows = filtrados.filter(d => !isExecutada(d.situacao));
+                const valExec = execRows.reduce((a, b) => a + b.valorTotal, 0);
+                const valAberto = abertoRows.reduce((a, b) => a + b.valorTotal, 0);
+
+                if (p.includes('bairro') || p.includes('região') || p.includes('local')) {
+                    const bMap = {};
+                    filtrados.forEach(d => {
+                        const k = d.bairro || 'NÃO INFORMADO';
+                        if (!bMap[k]) bMap[k] = { val: 0, os: new Set() };
+                        bMap[k].val += d.valorTotal;
+                        bMap[k].os.add(d.os);
                     });
+                    const top3 = Object.entries(bMap).sort((a, b) => b[1].val - a[1].val).slice(0, 3);
+                    box.innerHTML = `<strong>Top bairros por valor:</strong> ` + top3.map(([nome, info], idx) =>
+                        `${idx + 1}º <strong>${nome}</strong> (${info.os.size} OS • ${fmtBRL(info.val)})`
+                    ).join(' • ') + '.';
+                    return;
+                }
 
-                    extTooltipEl.innerHTML = `${titulo ? `<div class="tt-title">${titulo}</div>` : ''}${linhas.join('')}`;
-                    extTooltipEl.classList.add('visible');
+                if (p.includes('encarregado') || p.includes('lider') || p.includes('equipe')) {
+                    const eMap = {};
+                    filtrados.forEach(d => {
+                        const k = d.encarregado || 'NÃO DEFINIDO';
+                        if (!eMap[k]) eMap[k] = { total: 0, exec: 0 };
+                        eMap[k].total += d.valorTotal;
+                        if (isExecutada(d.situacao)) eMap[k].exec += d.valorTotal;
+                    });
+                    const top3 = Object.entries(eMap).sort((a, b) => b[1].total - a[1].total).slice(0, 3);
+                    box.innerHTML = `<strong>Destaques por encarregado:</strong> ` + top3.map(([nome, info], idx) =>
+                        `${idx + 1}º <strong>${nome}</strong> — Total <strong>${fmtBRL(info.total)}</strong> (Exec.:${fmtBRL(info.exec)})`
+                    ).join(' • ') + '.';
+                    return;
+                }
 
-                    const rect = chart.canvas.getBoundingClientRect();
-                    const ttWidth = extTooltipEl.offsetWidth || 180;
-                    const ttHeight = extTooltipEl.offsetHeight || 60;
+                if (p.includes('pendente') || p.includes('aberto') || p.includes('programad')) {
+                    const osAb = new Set(abertoRows.map(d => d.os)).size;
+                    box.innerHTML = `Há <strong>${osAb} OS</strong> em aberto/programadas (${abertoRows.length} registros), somando <strong>${fmtBRL(valAberto)}</strong> contra <strong>${fmtBRL(valExec)}</strong> já executados.`;
+                    return;
+                }
 
-                    // Posiciona fora da área interna à direita (ou à esquerda se perto da borda direita da tela)
-                    let left = rect.right + 12;
-                    if (left + ttWidth > window.innerWidth - 12) {
-                        left = rect.left - ttWidth - 12;
-                    }
-                    if (left < 10) {
-                        left = Math.min(window.innerWidth - ttWidth - 10, Math.max(10, rect.left + tooltip.caretX - ttWidth / 2));
-                    }
+                if (p.includes('ticket')) {
+                    const ticket = osCount > 0 ? totalVal / osCount : 0;
+                    box.innerHTML = `O ticket médio por OS no filtro atual é de <strong>${fmtBRL(ticket)}</strong> considerando <strong>${osCount} OS</strong> e <strong>${fmtBRL(totalVal)}</strong> totais.`;
+                    return;
+                }
 
-                    let top = rect.top + (tooltip.caretY || rect.height / 2) - ttHeight / 2;
-                    top = Math.min(window.innerHeight - ttHeight - 10, Math.max(10, top));
-
-                    extTooltipEl.style.left = `${left}px`;
-                    extTooltipEl.style.top = `${top}px`;
-                };
+                box.innerHTML = gerarResumoAutomatico();
             }
+
+            // Tooltip dentro do gráfico em camada superior aos rótulos
+            const tooltipAcimaDosRotulos = {
+                enabled: true,
+                z: 999,
+                backgroundColor: 'rgba(8, 24, 51, 0.98)',
+                titleColor: '#ffffff',
+                bodyColor: '#f1f5f9',
+                borderColor: 'rgba(56, 189, 248, 0.75)',
+                borderWidth: 1.2,
+                padding: 10,
+                cornerRadius: 10,
+                boxPadding: 5,
+                usePointStyle: true
+            };
 
             const linhaBrilhoIsoladoPlugin = {
                 id: 'linhaBrilhoIsoladoPlugin',
@@ -1722,7 +1827,7 @@
 
                 const chavesOrd = Object.keys(porData).sort();
                 const datasExib = chavesOrd.map(k => porData[k].exib);
-                document.getElementById('badgeRitmoResumo').textContent = `${chavesOrd.length} ${chavesOrd.length === 1 ? 'dia' : 'dias'}`;
+                document.getElementById('badgeRitmoResumo').textContent = `${chavesOrd.length}${chavesOrd.length === 1 ? 'dia' : 'dias'}`;
 
                 const serieDiaria = chavesOrd.map(k => modoGrafico === 'os' ? porData[k].os.size : porData[k].val);
                 let acc = 0;
@@ -1775,212 +1880,7 @@
                                     padding: { top: 2, bottom: 2, left: 5, right: 5 },
                                     font: { size: 8, weight: '700' },
                                     textShadowBlur: 0,
-                                    formatter: (v) => modoGrafico === 'os' ? `${v}` : fmtCurto(v)
-                                }
-                            },
-                            {
-                                label: modoGrafico === 'os' ? 'Acumulado de OS' : 'Acumulado (R$)',
-                                data: serieAcumulada,
-                                borderColor: '#f1f5f9',
-                                borderDash: [6, 4],
-                                borderWidth: 2,
-                                tension: 0.38,
-                                fill: false,
-                                pointRadius: 3,
-                                pointHoverRadius: 8,
-                                pointHoverBorderWidth: 2.5,
-                                pointHoverBorderColor: '#38bdf8',
-                                datalabels: { display: false }
-                            }
-                        ]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        interaction: { mode: 'index', intersect: false },
-                        layout: { padding: { top: mostrarRotuloLinha ? 24 : 10, right: 16, left: 8, bottom: 0 } },
-                        plugins: {
-                            legend: { position: 'top', align: 'start', labels: { boxWidth: 8, boxHeight: 8, padding: 10, font: { size: 8.5 }, color: '#f1f5f9' } },
-                            tooltip: {
-                                enabled: false,
-                                external: criarTooltipExterno((pt) => `${pt.dataset.label}: ${modoGrafico === 'os' ? pt.parsed.y + ' OS' : fmtBRL(pt.parsed.y)}`)
-                            }
-                        },
-                        scales: {
-                            y: { beginAtZero: true, grid: { display: false }, ticks: { font: { size: 8.5 } } },
-                            x: { grid: { display: false }, ticks: { font: { size: 8.5 }, maxRotation: 0, autoSkip: true, maxTicksLimit: 12 } }
-                        }
-                    }
-                });
-
-                // 2. EXECUTADO VS ABERTO POR ENCARREGADO
-                const encMap = {};
-                filtrados.forEach(d => {
-                    const e = d.encarregado || 'NÃO DEFINIDO';
-                    if (!encMap[e]) encMap[e] = { exec: 0, aberto: 0, total: 0 };
-                    if (isExecutada(d.situacao)) encMap[e].exec += d.valorTotal;
-                    else encMap[e].aberto += d.valorTotal;
-                    encMap[e].total += d.valorTotal;
-                });
-                const encTop = Object.entries(encMap).sort((a, b) => b[1].total - a[1].total).slice(0, 6);
-
-                if (charts.enc) charts.enc.destroy();
-                charts.enc = new Chart(document.getElementById('chartEncarregadoStatus'), {
-                    type: 'bar',
-                    data: {
-                        labels: encTop.map(e => quebrarRotuloX(e[0].split(' ').slice(0, 2).join(' '), 11)),
-                        datasets: [
-                            {
-                                label: 'Executado',
-                                data: encTop.map(e => e[1].exec),
-                                backgroundColor: '#38bdf8',
-                                hoverBackgroundColor: '#7dd3fc',
-                                hoverBorderColor: '#f1f5f9',
-                                hoverBorderWidth: 2,
-                                hoverOffset: 6,
-                                borderRadius: 6,
-                                datalabels: {
-                                    anchor: 'end',
-                                    align: 'top',
-                                    color: '#f1f5f9',
-                                    font: { size: 8, weight: '700' },
-                                    formatter: (v) => v > 0 ? fmtCurto(v) : ''
-                                }
-                            },
-                            {
-                                label: 'Em Aberto',
-                                data: encTop.map(e => e[1].aberto),
-                                backgroundColor: '#0f2954',
-                                hoverBackgroundColor: '#1e40af',
-                                borderColor: 'rgba(241, 245, 249, 0.4)',
-                                hoverBorderColor: '#f1f5f9',
-                                borderWidth: 1,
-                                hoverBorderWidth: 2,
-                                hoverOffset: 6,
-                                borderRadius: 6,
-                                datalabels: {
-                                    anchor: 'end',
-                                    align: 'top',
-                                    color: '#cbd5e1',
-                                    font: { size: 8, weight: '700' },
-                                    formatter: (v) => v > 0 ? fmtCurto(v) : ''
-                                }
-                            }
-                        ]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        layout: { padding: { top: 20, right: 6, left: 2, bottom: 0 } },
-                        onClick: (_, els) => {
-                            if (!els.length) return;
-                            const nome = encTop[els[0].index]?.[0];
-                            if (!nome) return;
-                            const sel = document.getElementById('filterEncarregado');
-                            sel.value = sel.value === nome ? '' : nome;
-                            aplicarFiltros();
-                        },
-                        plugins: {
-                            legend: { position: 'top', align: 'start', labels: { boxWidth: 8, boxHeight: 8, padding: 10, font: { size: 8.5 }, color: '#f1f5f9' } },
-                            tooltip: {
-                                enabled: false,
-                                external: criarTooltipExterno((pt) => `${pt.dataset.label}: ${fmtBRL(pt.parsed.y)}`)
-                            }
-                        },
-                        scales: {
-                            x: { grid: { display: false }, ticks: { font: { size: 8.5 }, maxRotation: 0, autoSkip: false } },
-                            y: { beginAtZero: true, grid: { display: false }, ticks: { font: { size: 8.5 } } }
-                        }
-                    }
-                });
-
-                // 3. RANKING HORIZONTAL POR SERVIÇO
-                const servMap = {};
-                let somaServ = 0;
-                filtrados.forEach(d => {
-                    const s = d.tipoServico || 'OUTROS';
-                    servMap[s] = (servMap[s] || 0) + d.valorTotal;
-                    somaServ += d.valorTotal;
-                });
-                const servTop = Object.entries(servMap).sort((a, b) => b[1] - a[1]).slice(0, 6);
-
-                if (charts.serv) charts.serv.destroy();
-                charts.serv = new Chart(document.getElementById('chartServicosRank'), {
-                    type: 'bar',
-                    data: {
-                        labels: servTop.map(e => quebrarRotuloX(e[0], 18)),
-                        datasets: [{
-                            label: 'Valor (R$)',
-                            data: servTop.map(e => e[1]),
-                            backgroundColor: ['#38bdf8', '#2563eb', '#1d4ed8', '#0f2954', '#172554', '#081833'],
-                            hoverBackgroundColor: ['#7dd3fc', '#3b82f6', '#2563eb', '#1e3a8a', '#1e40af', '#0f2954'],
-                            borderColor: 'rgba(241, 245, 249, 0.3)',
-                            hoverBorderColor: '#f1f5f9',
-                            borderWidth: 1,
-                            hoverBorderWidth: 2,
-                            hoverOffset: 6,
-                            borderRadius: 7,
-                            datalabels: {
-                                anchor: 'end',
-                                align: 'right',
-                                color: '#f1f5f9',
-                                font: { size: 8.5, weight: '700' },
-                                formatter: (v) => {
-                                    const pct = somaServ > 0 ? ((v / somaServ) * 100).toFixed(0) : 0;
-                                    return `${fmtCurto(v)} (${pct}%)`;
-                                }
-                            }
-                        }]
-                    },
-                    options: {
-                        indexAxis: 'y',
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        layout: { padding: { right: 68 } },
-                        plugins: {
-                            legend: { display: false },
-                            tooltip: {
-                                enabled: false,
-                                external: criarTooltipExterno((pt) => {
-                                    const pct = somaServ > 0 ? ((pt.parsed.x / somaServ) * 100).toFixed(1) : '0.0';
-                                    return `${fmtBRL(pt.parsed.x)} (${pct}%)`;
-                                })
-                            }
-                        },
-                        scales: {
-                            x: { beginAtZero: true, grid: { display: false }, ticks: { font: { size: 8.5 } } },
-                            y: { grid: { display: false }, ticks: { font: { size: 8.5, weight: '600' }, color: '#f1f5f9' } }
-                        }
-                    }
-                });
-
-                // 4. ROSCA POR VEÍCULO
-                const veicMap = {};
-                filtrados.forEach(d => {
-                    const v = d.tipoVeiculo || 'N/A';
-                    veicMap[v] = (veicMap[v] || 0) + 1;
-                });
-                const veicEntries = Object.entries(veicMap).sort((a, b) => b[1] - a[1]);
-                document.getElementById('roscaCentroVal').textContent = filtrados.length;
-
-                if (charts.veic) charts.veic.destroy();
-                charts.veic = new Chart(document.getElementById('chartVeiculosRosca'), {
-                    type: 'doughnut',
-                    data: {
-                        labels: veicEntries.map(e => e[0]),
-                        datasets: [{
-                            data: veicEntries.map(e => e[1]),
-                            backgroundColor: ['#f1f5f9', '#38bdf8', '#2563eb', '#0f2954', '#64748b'],
-                            borderColor: '#04060c',
-                            borderWidth: 2,
-                            hoverOffset: 8,
-                            datalabels: {
-                                color: (ctx) => ctx.dataIndex === 0 || ctx.dataIndex === 1 ? '#04060c' : '#f1f5f9',
-                                font: { size: 8.5, weight: '800' },
-                                formatter: (v, ctx) => {
-                                    const tot = ctx.dataset.data.reduce((a, b) => a + b, 0) || 1;
-                                    const p = Math.round((v / tot) * 100);
-                                    return p >= 7 ? `${p}%` : '';
+                                    formatter: (v) => modoGrafico === 'os' ? `${v}` : fmtCurto(v) } }, { label: modoGrafico === 'os' ? 'Acumulado de OS' : 'Acumulado (R$)', data: serieAcumulada, borderColor: '#f1f5f9', borderDash: [6, 4], borderWidth: 2, tension: 0.38, fill: false, pointRadius: 3, pointHoverRadius: 8, pointHoverBorderWidth: 2.5, pointHoverBorderColor: '#38bdf8', datalabels: { display: false } } ] }, options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false }, layout: { padding: { top: mostrarRotuloLinha ? 24 : 10, right: 16, left: 8, bottom: 0 } }, plugins: { legend: { position: 'top', align: 'start', labels: { boxWidth: 8, boxHeight: 8, padding: 10, font: { size: 8.5 }, color: '#f1f5f9' } }, tooltip: { ...tooltipAcimaDosRotulos, callbacks: { label: (ctx) => `${ctx.dataset.label}: ${modoGrafico === 'os' ? ctx.parsed.y + ' OS' : fmtBRL(ctx.parsed.y)}` } } }, scales: { y: { beginAtZero: true, grid: { display: false }, ticks: { font: { size: 8.5 } } }, x: { grid: { display: false }, ticks: { font: { size: 8.5 }, maxRotation: 0, autoSkip: true, maxTicksLimit: 12 } } } } });  // 2. EXECUTADO VS ABERTO POR ENCARREGADO const encMap = {}; filtrados.forEach(d => { const e = d.encarregado \vert{}\vert{} 'NÃO DEFINIDO'; if (!encMap[e]) encMap[e] = { exec: 0, aberto: 0, total: 0 }; if (isExecutada(d.situacao)) encMap[e].exec += d.valorTotal; else encMap[e].aberto += d.valorTotal; encMap[e].total += d.valorTotal; }); const encTop = Object.entries(encMap).sort((a, b) => b[1].total - a[1].total).slice(0, 6);  if (charts.enc) charts.enc.destroy(); charts.enc = new Chart(document.getElementById('chartEncarregadoStatus'), { type: 'bar', data: { labels: encTop.map(e => quebrarRotuloX(e[0].split(' ').slice(0, 2).join(' '), 11)), datasets: [ { label: 'Executado', data: encTop.map(e => e[1].exec), backgroundColor: '#38bdf8', hoverBackgroundColor: '#7dd3fc', hoverBorderColor: '#f1f5f9', hoverBorderWidth: 2, hoverOffset: 6, borderRadius: 6, datalabels: { anchor: 'end', align: 'top', color: '#f1f5f9', font: { size: 8, weight: '700' }, formatter: (v) => v > 0 ? fmtCurto(v) : '' } }, { label: 'Em Aberto', data: encTop.map(e => e[1].aberto), backgroundColor: '#0f2954', hoverBackgroundColor: '#1e40af', borderColor: 'rgba(241, 245, 249, 0.4)', hoverBorderColor: '#f1f5f9', borderWidth: 1, hoverBorderWidth: 2, hoverOffset: 6, borderRadius: 6, datalabels: { anchor: 'end', align: 'top', color: '#cbd5e1', font: { size: 8, weight: '700' }, formatter: (v) => v > 0 ? fmtCurto(v) : '' } } ] }, options: { responsive: true, maintainAspectRatio: false, layout: { padding: { top: 20, right: 6, left: 2, bottom: 0 } }, onClick: (_, els) => { if (!els.length) return; const nome = encTop[els[0].index]?.[0]; if (!nome) return; const sel = document.getElementById('filterEncarregado'); sel.value = sel.value === nome ? '' : nome; aplicarFiltros(); }, plugins: { legend: { position: 'top', align: 'start', labels: { boxWidth: 8, boxHeight: 8, padding: 10, font: { size: 8.5 }, color: '#f1f5f9' } }, tooltip: { ...tooltipAcimaDosRotulos, callbacks: { label: (ctx) => `${ctx.dataset.label}: ${fmtBRL(ctx.parsed.y)}` } } }, scales: { x: { grid: { display: false }, ticks: { font: { size: 8.5 }, maxRotation: 0, autoSkip: false } }, y: { beginAtZero: true, grid: { display: false }, ticks: { font: { size: 8.5 } } } } } });  // 3. RANKING HORIZONTAL POR SERVIÇO const servMap = {}; let somaServ = 0; filtrados.forEach(d => { const s = d.tipoServico \vert{}\vert{} 'OUTROS'; servMap[s] = (servMap[s] \vert{}\vert{} 0) + d.valorTotal; somaServ += d.valorTotal; }); const servTop = Object.entries(servMap).sort((a, b) => b[1] - a[1]).slice(0, 6);  if (charts.serv) charts.serv.destroy(); charts.serv = new Chart(document.getElementById('chartServicosRank'), { type: 'bar', data: { labels: servTop.map(e => quebrarRotuloX(e[0], 15)), datasets: [{ label: 'Valor (R$)', data: servTop.map(e => e[1]), backgroundColor: ['#38bdf8', '#2563eb', '#1d4ed8', '#0f2954', '#172554', '#081833'], hoverBackgroundColor: ['#7dd3fc', '#3b82f6', '#2563eb', '#1e3a8a', '#1e40af', '#0f2954'], borderColor: 'rgba(241, 245, 249, 0.3)', hoverBorderColor: '#f1f5f9', borderWidth: 1, hoverBorderWidth: 2, hoverOffset: 6, borderRadius: 7, datalabels: { anchor: 'end', align: 'right', color: '#f1f5f9', font: { size: 8, weight: '700' }, formatter: (v) => { const pct = somaServ > 0 ? ((v / somaServ) * 100).toFixed(0) : 0; return `${fmtCurto(v)} (${pct}\%)`; } } }] }, options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, layout: { padding: { right: 62 } }, plugins: { legend: { display: false }, tooltip: { ...tooltipAcimaDosRotulos, callbacks: { label: (ctx) => { const pct = somaServ > 0 ? ((ctx.parsed.x / somaServ) * 100).toFixed(1) : '0.0'; return `${fmtBRL(ctx.parsed.x)} (${pct}\%)`; } } } }, scales: { x: { beginAtZero: true, grid: { display: false }, ticks: { font: { size: 8 } } }, y: { grid: { display: false }, ticks: { font: { size: 8, weight: '600' }, color: '#f1f5f9' } } } } });  // 4. NOVO GRÁFICO: PRODUÇÃO POR BAIRRO const bairroMap = {}; filtrados.forEach(d => { const b = d.bairro \vert{}\vert{} 'NÃO INFORMADO'; if (!bairroMap[b]) bairroMap[b] = { val: 0, os: new Set() }; bairroMap[b].val += d.valorTotal; bairroMap[b].os.add(d.os); }); const bairroTop = Object.entries(bairroMap).sort((a, b) => b[1].val - a[1].val).slice(0, 6);  if (charts.bairro) charts.bairro.destroy(); charts.bairro = new Chart(document.getElementById('chartBairrosRank'), { type: 'bar', data: { labels: bairroTop.map(e => quebrarRotuloX(e[0], 14)), datasets: [{ label: 'Produção (R$)', data: bairroTop.map(e => e[1].val), backgroundColor: '#38bdf8', hoverBackgroundColor: '#7dd3fc', hoverBorderColor: '#f1f5f9', hoverBorderWidth: 2, borderRadius: 7, datalabels: { anchor: 'end', align: 'right', color: '#f1f5f9', font: { size: 8, weight: '700' }, formatter: (v) => v > 0 ? fmtCurto(v) : '' } }] }, options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, layout: { padding: { right: 48 } }, onClick: (_, els) => { if (!els.length) return; const nomeBairro = bairroTop[els[0].index]?.[0]; if (!nomeBairro) return; const inp = document.getElementById('filterBusca'); inp.value = inp.value.toLowerCase() === nomeBairro.toLowerCase() ? '' : nomeBairro; aplicarFiltros(); }, plugins: { legend: { display: false }, tooltip: { ...tooltipAcimaDosRotulos, callbacks: { label: (ctx) => { const qtdOs = bairroTop[ctx.dataIndex]?.[1]?.os.size \vert{}\vert{} 0; return `${fmtBRL(ctx.parsed.x)} • ${qtdOs} OS`; } } } }, scales: { x: { beginAtZero: true, grid: { display: false }, ticks: { font: { size: 8 } } }, y: { grid: { display: false }, ticks: { font: { size: 8, weight: '600' }, color: '#f1f5f9' } } } } });  // 5. ROSCA POR VEÍCULO const veicMap = {}; filtrados.forEach(d => { const v = d.tipoVeiculo \vert{}\vert{} 'N/A'; veicMap[v] = (veicMap[v] \vert{}\vert{} 0) + 1; }); const veicEntries = Object.entries(veicMap).sort((a, b) => b[1] - a[1]); document.getElementById('roscaCentroVal').textContent = filtrados.length;  if (charts.veic) charts.veic.destroy(); charts.veic = new Chart(document.getElementById('chartVeiculosRosca'), { type: 'doughnut', data: { labels: veicEntries.map(e => e[0]), datasets: [{ data: veicEntries.map(e => e[1]), backgroundColor: ['#f1f5f9', '#38bdf8', '#2563eb', '#0f2954', '#64748b'], borderColor: '#04060c', borderWidth: 2, hoverOffset: 8, datalabels: { color: (ctx) => ctx.dataIndex === 0 \vert{}\vert{} ctx.dataIndex === 1 ? '#04060c' : '#f1f5f9', font: { size: 8.5, weight: '800' }, formatter: (v, ctx) => { const tot = ctx.dataset.data.reduce((a, b) => a + b, 0) \vert{}\vert{} 1; const p = Math.round((v / tot) * 100); return p >= 7 ? `${p}%` : '';
                                 }
                             }
                         }]
@@ -2000,8 +1900,10 @@
                         plugins: {
                             legend: { position: 'bottom', labels: { boxWidth: 8, boxHeight: 8, padding: 8, font: { size: 8.5 }, color: '#f1f5f9' } },
                             tooltip: {
-                                enabled: false,
-                                external: criarTooltipExterno((pt) => `${pt.label}: ${pt.parsed} OS`)
+                                ...tooltipAcimaDosRotulos,
+                                callbacks: {
+                                    label: (ctx) => `${ctx.label}:${ctx.parsed} OS`
+                                }
                             }
                         }
                     }
@@ -2070,7 +1972,7 @@
             function abrirModal(item) {
                 if (!item) return;
                 osSelecionada = item;
-                document.getElementById('modalTitulo').textContent = `OS #${item.os} • ${item.equipe}`;
+                document.getElementById('modalTitulo').textContent = `OS #${item.os} •${item.equipe}`;
 
                 const campos = [
                     ['Data', item.data || '-'], ['Situação', item.situacao || '-'],
@@ -2161,246 +2063,4 @@
 
                 return `
                     <div style="border:1.5px solid #0f172a; padding:10px 12px; background:#ffffff; color:#0f172a;">
-                        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding-bottom:6px; border-bottom:1.5px solid #0f172a; margin-bottom:8px;">
-                            <div style="display:flex; align-items:center; gap:8px;">
-                                <img src="../logo_ellca.png" alt="Logo Ellca"
-                                     style="height:28px; width:auto; object-fit:contain; display:block;"
-                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';" />
-                                <span style="display:none; font-size:12px; font-weight:900; color:#081833; border:1px solid #081833; padding:2px 6px; border-radius:4px;">ELLCA</span>
-                            </div>
-                            <div style="text-align:center; font-size:12px; font-weight:900; letter-spacing:0.25px; flex:1;">
-                                ORDEM DE SERVIÇO - EXECUÇÃO DE OBRA E MANUTENÇÃO
-                            </div>
-                            <div style="font-size:9.5px; font-weight:800; background:#081833; color:#ffffff; padding:3px 8px; border-radius:4px; white-space:nowrap;">
-                                OS #${item.os}
-                            </div>
-                        </div>
-
-                        <div style="font-size:9.5px; font-weight:800; background:#e2e8f0; padding:3px 6px; border:1px solid #1e293b;">
-                            1. DADOS DA PROGRAMAÇÃO
-                        </div>
-                        <table style="width:100%; border-collapse:collapse; font-size:8.8px; margin-bottom:8px; table-layout:fixed;">
-                            <tr>
-                                <td style="padding:4px 6px; border:1px solid #1e293b; width:16%;"><strong>DATA:</strong></td>
-                                <td style="padding:4px 6px; border:1px solid #1e293b; width:18%;">${item.dataIso || item.data || '-'}</td>
-                                <td style="padding:4px 6px; border:1px solid #1e293b; width:22%;"><strong>EQUIPE / VEÍCULO:</strong></td>
-                                <td style="padding:4px 6px; border:1px solid #1e293b; width:44%;">${item.equipe || '-'} ${item.tipoVeiculo ? '(' + item.tipoVeiculo + ')' : ''}</td>
-                            </tr>
-                            <tr>
-                                <td style="padding:4px 6px; border:1px solid #1e293b;"><strong>ALIMENTADOR:</strong></td>
-                                <td style="padding:4px 6px; border:1px solid #1e293b;">${item.alimentador || '-'}</td>
-                                <td style="padding:4px 6px; border:1px solid #1e293b;"><strong>ENCARREGADO:</strong></td>
-                                <td style="padding:4px 6px; border:1px solid #1e293b;">${item.encarregado || '-'}</td>
-                            </tr>
-                            <tr>
-                                <td style="padding:4px 6px; border:1px solid #1e293b;"><strong>SITUAÇÃO:</strong></td>
-                                <td style="padding:4px 6px; border:1px solid #1e293b;">${item.situacao || '-'}</td>
-                                <td style="padding:4px 6px; border:1px solid #1e293b;"><strong>SUPERVISOR:</strong></td>
-                                <td style="padding:4px 6px; border:1px solid #1e293b;">${item.supervisor || '-'}</td>
-                            </tr>
-                        </table>
-
-                        <div style="font-size:9.5px; font-weight:800; background:#e2e8f0; padding:3px 6px; border:1px solid #1e293b;">
-                            2. SERVIÇOS PROGRAMADOS / EXECUTADOS
-                        </div>
-                        <table style="width:100%; border-collapse:collapse; font-size:8.6px; margin-bottom:8px;">
-                            <thead>
-                                <tr style="background:#f1f5f9;">
-                                    <th style="padding:4px 5px; border:1px solid #1e293b; width:28px;">N</th>
-                                    <th style="padding:4px 6px; border:1px solid #1e293b; text-align:left;">DESCRIÇÃO DA OPERAÇÃO</th>
-                                    <th style="padding:4px 6px; border:1px solid #1e293b; width:95px;">POSTE / EQUIP.</th>
-                                    <th style="padding:4px 6px; border:1px solid #1e293b; text-align:left;">OBSERVAÇÕES</th>
-                                    <th style="padding:4px 5px; border:1px solid #1e293b; width:58px;">QTD. PLAN.</th>
-                                    <th style="padding:4px 5px; border:1px solid #1e293b; width:58px;">QTD. EXEC.</th>
-                                </tr>
-                            </thead>
-                            <tbody>${linhasServ.join('')}</tbody>
-                        </table>
-
-                        <div style="font-size:9.5px; font-weight:800; background:#e2e8f0; padding:3px 6px; border:1px solid #1e293b;">
-                            3. RELAÇÃO DE MATERIAIS (SOLICITADO / ATENDIDO/APLICADO)
-                        </div>
-                        <table style="width:100%; border-collapse:collapse; font-size:8.6px; margin-bottom:6px; table-layout:fixed;">
-                            <tr>
-                                <td style="padding:3px 6px; border:1px solid #1e293b; width:12%;"><strong>NOTA:</strong></td>
-                                <td style="padding:3px 6px; border:1px solid #1e293b; width:18%;">${item.nota || '-'}</td>
-                                <td style="padding:3px 6px; border:1px solid #1e293b; width:16%;"><strong>LOCAL / BAIRRO:</strong></td>
-                                <td style="padding:3px 6px; border:1px solid #1e293b; width:28%;">${item.bairro || '-'}</td>
-                                <td style="padding:3px 6px; border:1px solid #1e293b; width:12%;"><strong>Nº OS</strong></td>
-                                <td style="padding:3px 6px; border:1px solid #1e293b; width:14%; font-weight:800;">${item.os}</td>
-                            </tr>
-                            <tr>
-                                <td style="padding:3px 6px; border:1px solid #1e293b;"><strong>S.I.:</strong></td>
-                                <td style="padding:3px 6px; border:1px solid #1e293b;">${item.si || '-'}</td>
-                                <td style="padding:3px 6px; border:1px solid #1e293b;"><strong>ENDEREÇO:</strong></td>
-                                <td style="padding:3px 6px; border:1px solid #1e293b;">${item.endereco || '-'}</td>
-                                <td style="padding:3px 6px; border:1px solid #1e293b;"><strong>VALOR:</strong></td>
-                                <td style="padding:3px 6px; border:1px solid #1e293b; font-weight:700;">${fmtBRL(totalOs)}</td>
-                            </tr>
-                            <tr>
-                                <td style="padding:3px 6px; border:1px solid #1e293b;"><strong>INSTAL. / MEDIDOR:</strong></td>
-                                <td colspan="5" style="padding:3px 6px; border:1px solid #1e293b;">${item.medidor || '-'}</td>
-                            </tr>
-                        </table>
-
-                        <table style="width:100%; border-collapse:collapse; font-size:8.4px; margin-bottom:8px;">
-                            <thead>
-                                <tr style="background:#f1f5f9;">
-                                    <th style="padding:3px 5px; border:1px solid #1e293b; width:28px;">N</th>
-                                    <th style="padding:3px 6px; border:1px solid #1e293b; width:90px;">CÓDIGO</th>
-                                    <th style="padding:3px 6px; border:1px solid #1e293b; text-align:left;">DESCRIÇÃO DO MATERIAL</th>
-                                    <th style="padding:3px 5px; border:1px solid #1e293b; width:42px;">UN.</th>
-                                    <th style="padding:3px 5px; border:1px solid #1e293b; width:64px;">QTD. SOLIC.</th>
-                                    <th style="padding:3px 5px; border:1px solid #1e293b; width:64px;">QTD. ATEND.</th>
-                                    <th style="padding:3px 5px; border:1px solid #1e293b; width:64px;">QTD. APLIC.</th>
-                                </tr>
-                            </thead>
-                            <tbody>${linhasMat.join('')}</tbody>
-                        </table>
-
-                        <div style="border:1px solid #1e293b; padding:5px 7px; font-size:8.6px; min-height:36px; margin-bottom:16px;">
-                            <strong>OBSERVAÇÕES DE CAMPO / OCORRÊNCIAS:</strong> ${item.observacoes || ''}
-                        </div>
-
-                        <table style="width:100%; border-collapse:collapse; font-size:8.2px; text-align:center; margin-top:12px;">
-                            <tr>
-                                <td style="width:33.3%; padding:4px 6px; border-top:1px solid #1e293b;"><strong>ENCARREGADO / LÍDER DE EQUIPE</strong></td>
-                                <td style="width:33.3%; padding:4px 6px; border-top:1px solid #1e293b;"><strong>SUPERVISOR / FISCALIZAÇÃO</strong></td>
-                                <td style="width:33.3%; padding:4px 6px; border-top:1px solid #1e293b;"><strong>ALMOXARIFADO/CONFERÊNCIA</strong></td>
-                            </tr>
-                        </table>
-                    </div>
-                `;
-            }
-
-            // Função única e padronizada de impressão/PDF (tabela, modal e topo)
-            async function baixarPdfOs(item) {
-                if (!item) return;
-                const sandbox = document.getElementById('pdfSandbox');
-                const doc = document.getElementById('osPrintDoc');
-                const nome = `OS_${item.os}_${(item.equipe || 'ELLCA').replace(/\s+/g, '_')}.pdf`;
-
-                doc.innerHTML = montarHtmlEspelhoOs(item);
-
-                sandbox.style.opacity = '1';
-                sandbox.style.width = '760px';
-                sandbox.style.height = 'auto';
-                sandbox.style.zIndex = '2600';
-
-                await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-
-                try {
-                    if (typeof html2canvas !== 'undefined' && window.jspdf && window.jspdf.jsPDF) {
-                        const canvas = await html2canvas(doc, {
-                            scale: 2,
-                            useCORS: true,
-                            allowTaint: true,
-                            backgroundColor: '#ffffff',
-                            width: doc.scrollWidth,
-                            height: doc.scrollHeight,
-                            windowWidth: doc.scrollWidth
-                        });
-
-                        const { jsPDF } = window.jspdf;
-                        const pdf = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
-                        const margem = 6;
-                        const larguraUtil = pdf.internal.pageSize.getWidth() - margem * 2;
-                        const alturaUtil = (canvas.height * larguraUtil) / canvas.width;
-
-                        pdf.addImage(canvas.toDataURL('image/jpeg', 0.98), 'JPEG', margem, margem, larguraUtil, alturaUtil);
-                        pdf.save(nome);
-                    } else {
-                        throw new Error('Bibliotecas de PDF indisponíveis');
-                    }
-                } catch (err) {
-                    const w = window.open('', '_blank', 'width=820,height=900');
-                    if (w) {
-                        w.document.write(`<!DOCTYPE html><html><head><title>OS #${item.os}</title><style>@page{size:A4 portrait;margin:6mm;}body{margin:0;background:#fff;}</style></head><body>${doc.outerHTML}<script>window.onload=function(){window.print();}<\/script></body></html>`);
-                        w.document.close();
-                    }
-                } finally {
-                    sandbox.style.opacity = '0.01';
-                    sandbox.style.width = '1px';
-                    sandbox.style.height = '1px';
-                    sandbox.style.zIndex = '-1';
-                }
-            }
-
-            // Drawer & Navegação
-            const backdrop = document.getElementById('drawerBackdrop');
-            const pDrawer = document.getElementById('portalDrawer');
-            const closeDrawer = () => { backdrop.classList.remove('open'); pDrawer.classList.remove('open'); };
-            document.getElementById('btnAbrirPortalDrawer').addEventListener('click', () => { backdrop.classList.add('open'); pDrawer.classList.add('open'); });
-            document.getElementById('btnClosePortalDrawer').addEventListener('click', closeDrawer);
-            backdrop.addEventListener('click', closeDrawer);
-            document.getElementById('btnVoltarNav').addEventListener('click', () => history.length > 1 ? history.back() : (window.location.href = 'home.html'));
-
-            // Inclinação 3D sutil
-            document.querySelectorAll('.card-3d-wrap').forEach(wrap => {
-                const surf = wrap.querySelector('.card-surface');
-                if (!surf) return;
-                wrap.addEventListener('mousemove', (e) => {
-                    const r = wrap.getBoundingClientRect();
-                    surf.style.setProperty('--ry', `${(((e.clientX - r.left) / r.width - 0.5) * 2.8).toFixed(2)}deg`);
-                    surf.style.setProperty('--rx', `${(-((e.clientY - r.top) / r.height - 0.5) * 2.8).toFixed(2)}deg`);
-                });
-                wrap.addEventListener('mouseleave', () => { surf.style.setProperty('--ry', '0deg'); surf.style.setProperty('--rx', '0deg'); });
-            });
-
-            document.getElementById('btnBaixarOsTopo').addEventListener('click', () => {
-                const alvo = osSelecionada || filtrados[0];
-                if (!alvo) return alert('Nenhuma OS disponível para imprimir.');
-                baixarPdfOs(alvo);
-            });
-            document.getElementById('btnBaixarModal').addEventListener('click', () => osSelecionada && baixarPdfOs(osSelecionada));
-            document.getElementById('btnFecharModal').addEventListener('click', () => document.getElementById('modalOverlay').classList.remove('active'));
-            document.getElementById('modalOverlay').addEventListener('click', (e) => { if (e.target === e.currentTarget) e.currentTarget.classList.remove('active'); });
-
-            document.querySelectorAll('#modoGrafico .mode-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    document.querySelectorAll('#modoGrafico .mode-btn').forEach(b => b.classList.remove('active'));
-                    btn.classList.add('active');
-                    modoGrafico = btn.getAttribute('data-mode');
-                    renderGraficos();
-                });
-            });
-
-            document.getElementById('btnToggleMenu').addEventListener('click', () => {
-                const oculto = document.body.classList.toggle('menu-hidden');
-                document.getElementById('iconToggleMenu').className = oculto ? 'fa-solid fa-eye' : 'fa-solid fa-eye-slash';
-                document.getElementById('txtToggleMenu').textContent = oculto ? 'MOSTRAR MENU' : 'OCULTAR MENU';
-            });
-
-            document.getElementById('btnCsv').addEventListener('click', () => {
-                const head = ['OS', 'DATA', 'EQUIPE', 'VEICULO', 'ENCARREGADO', 'SUPERVISOR', 'NOTA', 'BAIRRO', 'SERVICO', 'QTDE', 'VALOR_TOTAL', 'SITUACAO'];
-                const rows = [head.join(';')];
-                filtrados.forEach(d => rows.push([d.os, d.data, d.equipe, d.tipoVeiculo, d.encarregado, d.supervisor, d.nota, d.bairro, d.tipoServico, d.qtde, d.valorTotal, d.situacao].map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(';')));
-                const blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = `OS_Ellca_${new Date().toISOString().slice(0, 10)}.csv`;
-                a.click();
-                URL.revokeObjectURL(url);
-            });
-
-            ['filterOs', 'filterMes', 'filterEncarregado', 'filterSupervisor', 'filterVeiculo', 'filterSituacao'].forEach(id => {
-                document.getElementById(id).addEventListener('change', aplicarFiltros);
-            });
-            document.getElementById('filterBusca').addEventListener('input', aplicarFiltros);
-
-            document.getElementById('btnLimpar').addEventListener('click', () => {
-                ['filterOs', 'filterMes', 'filterEncarregado', 'filterSupervisor', 'filterVeiculo', 'filterSituacao', 'filterBusca'].forEach(id => {
-                    document.getElementById(id).value = '';
-                });
-                osSelecionada = null;
-                aplicarFiltros();
-            });
-
-            document.getElementById('btnAtualizar').addEventListener('click', carregarDados);
-            carregarDados();
-        })();
-    </script>
-</body>
-
-</html>
+                        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding

@@ -58,12 +58,27 @@
             inherits: false;
         }
 
-        @keyframes borderGlide {
+        @property --hover-angle {
+            syntax: "<angle>";
+            initial-value: 0deg;
+            inherits: false;
+        }
+
+        @keyframes borderSpin360 {
             0% {
                 --border-angle: 0deg;
             }
             100% {
                 --border-angle: 360deg;
+            }
+        }
+
+        @keyframes hoverSpin360 {
+            0% {
+                --hover-angle: 0deg;
+            }
+            100% {
+                --hover-angle: 360deg;
             }
         }
 
@@ -509,7 +524,7 @@
             background: var(--bp-azul-mid);
         }
 
-        /* ================= CARDS & HOVER BEM LEVE ================= */
+        /* ================= CARDS, BORDA SEQUENCIAL 360° E HOVER NOS GRÁFICOS ================= */
         .card-3d-wrap {
             height: 100%;
             min-width: 0;
@@ -537,34 +552,52 @@
                 inset 0 1px 0 rgba(241, 245, 249, 0.12);
         }
 
-        .kpi-card::before,
-        .chart-card::before {
+        /* Linha fina (1px) completando 360° em um card de cada vez na sequência */
+        .card-surface.seq-active::before {
             content: "";
             position: absolute;
-            inset: -1px;
-            border-radius: calc(var(--radius-xl) + 1px);
+            inset: 0;
+            border-radius: var(--radius-xl);
             padding: 1px;
             background: conic-gradient(
                 from var(--border-angle),
                 transparent 0deg,
-                transparent 305deg,
-                rgba(56, 189, 248, 0.28) 335deg,
-                rgba(241, 245, 249, 0.45) 352deg,
-                transparent 360deg
+                transparent 312deg,
+                rgba(56, 189, 248, 0.45) 334deg,
+                rgba(241, 245, 249, 0.92) 354deg,
+                rgba(56, 189, 248, 0.35) 360deg
             );
             -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
             -webkit-mask-composite: xor;
             mask-composite: exclude;
-            opacity: 0;
+            opacity: 1;
             pointer-events: none;
-            z-index: 1;
-            transition: opacity 0.3s ease;
+            z-index: 6;
+            animation: borderSpin360 1.45s linear forwards;
         }
 
-        .card-3d-wrap:hover .kpi-card::before,
-        .card-3d-wrap:hover .chart-card::before {
-            opacity: 0.7;
-            animation: borderGlide 6s linear infinite;
+        /* Linha fina (1px) completando 360° no hover de qualquer card de gráfico */
+        .card-3d-wrap:hover .chart-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: var(--radius-xl);
+            padding: 1px;
+            background: conic-gradient(
+                from var(--hover-angle),
+                transparent 0deg,
+                transparent 304deg,
+                rgba(56, 189, 248, 0.55) 330deg,
+                #f1f5f9 354deg,
+                rgba(56, 189, 248, 0.4) 360deg
+            );
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 1;
+            pointer-events: none;
+            z-index: 7;
+            animation: hoverSpin360 1.35s linear infinite;
         }
 
         .card-body {
@@ -2960,6 +2993,28 @@
                 }
             }
 
+            // Sequência contínua de borda 360° (um card de cada vez)
+            function iniciarSequenciaBorda360() {
+                const cards = [...document.querySelectorAll('.dashboard-container > section .card-surface')];
+                if (!cards.length) return;
+
+                let atual = 0;
+                const duracaoMs = 1450;
+
+                function passo() {
+                    cards.forEach(c => c.classList.remove('seq-active'));
+                    const alvo = cards[atual];
+                    if (alvo) {
+                        void alvo.offsetWidth;
+                        alvo.classList.add('seq-active');
+                    }
+                    atual = (atual + 1) % cards.length;
+                    setTimeout(passo, duracaoMs);
+                }
+
+                passo();
+            }
+
             // Listeners globais garantidos no document
             document.addEventListener('click', (e) => {
                 // Botões de foco da IA
@@ -3077,7 +3132,7 @@
                 const rows = [head.join(';')];
                 filtrados.forEach(d => rows.push([d.os, d.data, d.equipe, d.tipoVeiculo, d.encarregado, d.supervisor, d.nota, d.bairro, d.tipoServico, d.qtde, d.valorTotal, d.situacao].map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(';')));
                 const blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
-                const url = URL.createObjectURL(url);
+                const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
                 a.href = url;
                 a.download = `OS_Ellca_${new Date().toISOString().slice(0, 10)}.csv`;
@@ -3099,6 +3154,7 @@
             });
 
             document.getElementById('btnAtualizar').addEventListener('click', carregarDados);
+            iniciarSequenciaBorda360();
             carregarDados();
         })();
     </script>

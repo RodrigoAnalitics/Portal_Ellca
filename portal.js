@@ -21,7 +21,7 @@
           icone: "chart",
           imagem: "../imagens/Dashboard.jpg",
           kpiResumo: "+18% · Mensal",
-          url: "dashboard.html",
+          url: "../dashboard/dashboard.html",
           recursos: [
             "Painéis interativos Power BI & Looker",
             "Filtro por setor e competência",

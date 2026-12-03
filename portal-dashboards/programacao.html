@@ -835,12 +835,12 @@
         }
 
         .chart-stage-main {
-            height: clamp(195px, 28vh, 255px);
+            height: clamp(205px, 29vh, 265px);
             width: 100%;
         }
 
         .chart-stage-sub {
-            height: clamp(180px, 25vh, 230px);
+            height: clamp(190px, 26vh, 240px);
             width: 100%;
         }
 
@@ -850,7 +850,7 @@
             justify-content: space-between;
             flex-wrap: wrap;
             gap: var(--space-sm);
-            margin-bottom: var(--space-sm);
+            margin-bottom: var(--space-xs);
         }
 
         .card-title {
@@ -867,7 +867,7 @@
 
         .doughnut-wrap {
             position: relative;
-            height: clamp(175px, 24vh, 225px);
+            height: clamp(185px, 25vh, 235px);
             width: 100%;
             display: flex;
             align-items: center;
@@ -878,7 +878,7 @@
             position: absolute;
             text-align: center;
             pointer-events: none;
-            margin-top: calc(-1 * var(--space-sm));
+            margin-top: calc(var(--space-sm));
         }
 
         .doughnut-center strong {
@@ -1461,7 +1461,7 @@
                         <div class="card-header-bar">
                             <div>
                                 <div class="card-title">Ritmo Diário &amp; Acumulado de OS</div>
-                                <div class="card-sub">Clique no ponto para filtrar por mês • Tooltip em camada superior</div>
+                                <div class="card-sub">Clique no ponto para filtrar por mês • Legenda fixa no topo à direita</div>
                             </div>
                             <span class="bp-pill" id="badgeRitmoResumo">0 dias</span>
                         </div>
@@ -1478,7 +1478,7 @@
                         <div class="card-header-bar">
                             <div>
                                 <div class="card-title">Executado vs. Aberto por Encarregado</div>
-                                <div class="card-sub">Clique na barra para filtrar • Tooltip em camada superior</div>
+                                <div class="card-sub">Clique na barra para filtrar • Legenda fixa no topo à direita</div>
                             </div>
                             <span class="bp-pill">Top 6</span>
                         </div>
@@ -1498,7 +1498,7 @@
                         <div class="card-header-bar">
                             <div>
                                 <div class="card-title">Produção por Tipo de Serviço</div>
-                                <div class="card-sub">Clique na barra para filtrar o serviço</div>
+                                <div class="card-sub">Clique na barra para filtrar • Legenda fixa no topo à direita</div>
                             </div>
                             <span class="bp-pill">Serviços</span>
                         </div>
@@ -1515,7 +1515,7 @@
                         <div class="card-header-bar">
                             <div>
                                 <div class="card-title">Produção por Bairro</div>
-                                <div class="card-sub">Clique na barra para filtrar o bairro</div>
+                                <div class="card-sub">Clique na barra para filtrar • Legenda fixa no topo à direita</div>
                             </div>
                             <span class="bp-pill">Bairros</span>
                         </div>
@@ -1532,7 +1532,7 @@
                         <div class="card-header-bar">
                             <div>
                                 <div class="card-title">Distribuição por Veículo</div>
-                                <div class="card-sub">Clique na fatia para filtrar</div>
+                                <div class="card-sub">Clique na fatia para filtrar • Legenda fixa no topo à direita</div>
                             </div>
                             <span class="bp-pill">Frota</span>
                         </div>
@@ -2007,6 +2007,21 @@
                 `).join('');
             }
 
+            // ================= PADRÃO GLOBAL: LEGENDA FIXA NO TOPO À DIREITA + TOOLTIP COMPLETO =================
+            const legendaTopoDireita = {
+                display: true,
+                position: 'top',
+                align: 'end',
+                labels: {
+                    boxWidth: 8,
+                    boxHeight: 8,
+                    padding: 8,
+                    font: { size: 8.5, weight: '700' },
+                    color: '#f1f5f9',
+                    usePointStyle: true
+                }
+            };
+
             const tooltipAcimaDosRotulos = {
                 enabled: true,
                 z: 999,
@@ -2020,6 +2035,17 @@
                 boxPadding: 5,
                 usePointStyle: true
             };
+
+            function montarLinhasTooltipPadrao(metrica) {
+                const qtdServ = Number(metrica?.qtdServ || 0);
+                const valor = Number(metrica?.valor || 0);
+                const qtdOs = Number(metrica?.qtdOs || 0);
+                return [
+                    `Qtd. Serviço: ${fmtNum(qtdServ)}`,
+                    `Valor: ${fmtBRL(valor)}`,
+                    `Qtd. OS: ${fmtNum(qtdOs)}`
+                ];
+            }
 
             const linhaBrilhoIsoladoPlugin = {
                 id: 'linhaBrilhoIsoladoPlugin',
@@ -2048,8 +2074,9 @@
                 const porData = {};
                 filtrados.forEach(d => {
                     const chave = d.dataIso || d.data || '9999-99-99';
-                    if (!porData[chave]) porData[chave] = { exib: d.data || 'Sem Data', mes: d.mes || '', val: 0, os: new Set() };
+                    if (!porData[chave]) porData[chave] = { exib: d.data || 'Sem Data', mes: d.mes || '', val: 0, qtdServ: 0, os: new Set() };
                     porData[chave].val += d.valorTotal;
+                    porData[chave].qtdServ += (Number(d.qtde) || 0);
                     porData[chave].os.add(d.os);
                 });
 
@@ -2058,10 +2085,17 @@
                 document.getElementById('badgeRitmoResumo').textContent = `${chavesOrd.length} ${chavesOrd.length === 1 ? 'dia' : 'dias'}`;
 
                 const serieDiaria = chavesOrd.map(k => modoGrafico === 'os' ? porData[k].os.size : porData[k].val);
-                let acc = 0;
-                const serieAcumulada = serieDiaria.map(v => {
-                    acc += v;
-                    return acc;
+                let accVal = 0, accServ = 0, accOs = 0;
+                const acumMeta = chavesOrd.map(k => {
+                    accVal += porData[k].val;
+                    accServ += porData[k].qtdServ;
+                    accOs += porData[k].os.size;
+                    return {
+                        val: accVal,
+                        qtdServ: accServ,
+                        qtdOs: accOs,
+                        serie: modoGrafico === 'os' ? accOs : accVal
+                    };
                 });
 
                 const mostrarRotuloLinha = chavesOrd.length <= 6;
@@ -2106,14 +2140,18 @@
                                     borderWidth: 1,
                                     borderRadius: 5,
                                     padding: { top: 2, bottom: 2, left: 5, right: 5 },
-                                    font: { size: 8, weight: '700' },
+                                    font: { size: 7.5, weight: '700' },
                                     textShadowBlur: 0,
-                                    formatter: (v) => modoGrafico === 'os' ? `${v}` : fmtCurto(v)
+                                    formatter: (_, ctx) => {
+                                        const m = porData[chavesOrd[ctx.dataIndex]];
+                                        const base = modoGrafico === 'os' ? `${m.os.size} OS` : fmtCurto(m.val);
+                                        return `${base} • ${fmtNum(m.qtdServ)} serv.`;
+                                    }
                                 }
                             },
                             {
                                 label: modoGrafico === 'os' ? 'Acumulado de OS' : 'Acumulado (R$)',
-                                data: serieAcumulada,
+                                data: acumMeta.map(x => x.serie),
                                 borderColor: '#f1f5f9',
                                 borderDash: [6, 4],
                                 borderWidth: 2,
@@ -2142,11 +2180,19 @@
                             aplicarFiltros();
                         },
                         plugins: {
-                            legend: { position: 'top', align: 'end', labels: { boxWidth: 8, boxHeight: 8, padding: 10, font: { size: 8.5 }, color: '#f1f5f9' } },
+                            legend: legendaTopoDireita,
                             tooltip: {
                                 ...tooltipAcimaDosRotulos,
                                 callbacks: {
-                                    label: (ctx) => `${ctx.dataset.label}: ${modoGrafico === 'os' ? ctx.parsed.y + ' OS' : fmtBRL(ctx.parsed.y)}`
+                                    label: (ctx) => {
+                                        const idx = ctx.dataIndex;
+                                        if (ctx.datasetIndex === 0) {
+                                            const m = porData[chavesOrd[idx]];
+                                            return [`[Dia] ${ctx.dataset.label}`, ...montarLinhasTooltipPadrao({ qtdServ: m.qtdServ, valor: m.val, qtdOs: m.os.size })];
+                                        }
+                                        const a = acumMeta[idx];
+                                        return [`[Acumulado] ${ctx.dataset.label}`, ...montarLinhasTooltipPadrao({ qtdServ: a.qtdServ, valor: a.val, qtdOs: a.qtdOs })];
+                                    }
                                 }
                             }
                         },
@@ -2161,12 +2207,26 @@
                 const encMap = {};
                 filtrados.forEach(d => {
                     const e = d.encarregado || 'NÃO DEFINIDO';
-                    if (!encMap[e]) encMap[e] = { exec: 0, aberto: 0, total: 0 };
-                    if (isExecutada(d.situacao)) encMap[e].exec += d.valorTotal;
-                    else encMap[e].aberto += d.valorTotal;
-                    encMap[e].total += d.valorTotal;
+                    if (!encMap[e]) {
+                        encMap[e] = {
+                            execVal: 0, execServ: 0, execOs: new Set(),
+                            abertoVal: 0, abertoServ: 0, abertoOs: new Set(),
+                            totalVal: 0
+                        };
+                    }
+                    const qtdS = Number(d.qtde) || 0;
+                    if (isExecutada(d.situacao)) {
+                        encMap[e].execVal += d.valorTotal;
+                        encMap[e].execServ += qtdS;
+                        encMap[e].execOs.add(d.os);
+                    } else {
+                        encMap[e].abertoVal += d.valorTotal;
+                        encMap[e].abertoServ += qtdS;
+                        encMap[e].abertoOs.add(d.os);
+                    }
+                    encMap[e].totalVal += d.valorTotal;
                 });
-                const encTop = Object.entries(encMap).sort((a, b) => b[1].total - a[1].total).slice(0, 6);
+                const encTop = Object.entries(encMap).sort((a, b) => b[1].totalVal - a[1].totalVal).slice(0, 6);
 
                 if (charts.enc) charts.enc.destroy();
                 charts.enc = new Chart(document.getElementById('chartEncarregadoStatus'), {
@@ -2176,7 +2236,7 @@
                         datasets: [
                             {
                                 label: 'Executado',
-                                data: encTop.map(e => e[1].exec),
+                                data: encTop.map(e => e[1].execVal),
                                 backgroundColor: '#38bdf8',
                                 hoverBackgroundColor: '#7dd3fc',
                                 hoverBorderColor: '#f1f5f9',
@@ -2187,13 +2247,17 @@
                                     anchor: 'end',
                                     align: 'top',
                                     color: '#f1f5f9',
-                                    font: { size: 8, weight: '700' },
-                                    formatter: (v) => v > 0 ? fmtCurto(v) : ''
+                                    font: { size: 7.5, weight: '700' },
+                                    formatter: (v, ctx) => {
+                                        if (!v) return '';
+                                        const serv = encTop[ctx.dataIndex]?.[1]?.execServ || 0;
+                                        return `${fmtCurto(v)} (${fmtNum(serv)})`;
+                                    }
                                 }
                             },
                             {
                                 label: 'Em Aberto',
-                                data: encTop.map(e => e[1].aberto),
+                                data: encTop.map(e => e[1].abertoVal),
                                 backgroundColor: '#f59e0b',
                                 hoverBackgroundColor: '#fbbf24',
                                 borderColor: 'rgba(241, 245, 249, 0.35)',
@@ -2206,8 +2270,12 @@
                                     anchor: 'end',
                                     align: 'top',
                                     color: '#fbbf24',
-                                    font: { size: 8, weight: '700' },
-                                    formatter: (v) => v > 0 ? fmtCurto(v) : ''
+                                    font: { size: 7.5, weight: '700' },
+                                    formatter: (v, ctx) => {
+                                        if (!v) return '';
+                                        const serv = encTop[ctx.dataIndex]?.[1]?.abertoServ || 0;
+                                        return `${fmtCurto(v)} (${fmtNum(serv)})`;
+                                    }
                                 }
                             }
                         ]
@@ -2225,11 +2293,18 @@
                             aplicarFiltros();
                         },
                         plugins: {
-                            legend: { position: 'top', align: 'end', labels: { boxWidth: 8, boxHeight: 8, padding: 10, font: { size: 8.5 }, color: '#f1f5f9' } },
+                            legend: legendaTopoDireita,
                             tooltip: {
                                 ...tooltipAcimaDosRotulos,
                                 callbacks: {
-                                    label: (ctx) => `${ctx.dataset.label}: ${fmtBRL(ctx.parsed.y)}`
+                                    label: (ctx) => {
+                                        const info = encTop[ctx.dataIndex]?.[1];
+                                        if (!info) return '';
+                                        if (ctx.datasetIndex === 0) {
+                                            return ['[Executado]', ...montarLinhasTooltipPadrao({ qtdServ: info.execServ, valor: info.execVal, qtdOs: info.execOs.size })];
+                                        }
+                                        return ['[Em Aberto]', ...montarLinhasTooltipPadrao({ qtdServ: info.abertoServ, valor: info.abertoVal, qtdOs: info.abertoOs.size })];
+                                    }
                                 }
                             }
                         },
@@ -2242,13 +2317,16 @@
 
                 // 3. RANKING HORIZONTAL POR SERVIÇO
                 const servMap = {};
-                let somaServ = 0;
+                let somaServVal = 0;
                 filtrados.forEach(d => {
                     const s = d.tipoServico || 'OUTROS';
-                    servMap[s] = (servMap[s] || 0) + d.valorTotal;
-                    somaServ += d.valorTotal;
+                    if (!servMap[s]) servMap[s] = { val: 0, qtdServ: 0, os: new Set() };
+                    servMap[s].val += d.valorTotal;
+                    servMap[s].qtdServ += (Number(d.qtde) || 0);
+                    servMap[s].os.add(d.os);
+                    somaServVal += d.valorTotal;
                 });
-                const servTop = Object.entries(servMap).sort((a, b) => b[1] - a[1]).slice(0, 6);
+                const servTop = Object.entries(servMap).sort((a, b) => b[1].val - a[1].val).slice(0, 6);
 
                 if (charts.serv) charts.serv.destroy();
                 charts.serv = new Chart(document.getElementById('chartServicosRank'), {
@@ -2256,8 +2334,8 @@
                     data: {
                         labels: servTop.map(e => quebrarRotuloX(e[0], 15)),
                         datasets: [{
-                            label: 'Valor (R$)',
-                            data: servTop.map(e => e[1]),
+                            label: 'Serviços',
+                            data: servTop.map(e => e[1].val),
                             backgroundColor: ['#38bdf8', '#2563eb', '#1d4ed8', '#0f2954', '#172554', '#081833'],
                             hoverBackgroundColor: ['#7dd3fc', '#3b82f6', '#2563eb', '#1e3a8a', '#1e40af', '#0f2954'],
                             borderColor: 'rgba(241, 245, 249, 0.3)',
@@ -2270,10 +2348,11 @@
                                 anchor: 'end',
                                 align: 'right',
                                 color: '#f1f5f9',
-                                font: { size: 8, weight: '700' },
-                                formatter: (v) => {
-                                    const pct = somaServ > 0 ? ((v / somaServ) * 100).toFixed(0) : 0;
-                                    return `${fmtCurto(v)} (${pct}%)`;
+                                font: { size: 7.5, weight: '700' },
+                                formatter: (v, ctx) => {
+                                    const info = servTop[ctx.dataIndex]?.[1];
+                                    const pct = somaServVal > 0 ? ((v / somaServVal) * 100).toFixed(0) : 0;
+                                    return `${fmtCurto(v)} (${pct}%) • ${fmtNum(info?.qtdServ || 0)}`;
                                 }
                             }
                         }]
@@ -2282,7 +2361,7 @@
                         indexAxis: 'y',
                         responsive: true,
                         maintainAspectRatio: false,
-                        layout: { padding: { right: 62 } },
+                        layout: { padding: { right: 86 } },
                         onClick: (_, els) => {
                             if (!els.length) return;
                             const servNome = servTop[els[0].index]?.[0];
@@ -2292,13 +2371,14 @@
                             aplicarFiltros();
                         },
                         plugins: {
-                            legend: { display: false },
+                            legend: legendaTopoDireita,
                             tooltip: {
                                 ...tooltipAcimaDosRotulos,
                                 callbacks: {
                                     label: (ctx) => {
-                                        const pct = somaServ > 0 ? ((ctx.parsed.x / somaServ) * 100).toFixed(1) : '0.0';
-                                        return `${fmtBRL(ctx.parsed.x)} (${pct}%)`;
+                                        const info = servTop[ctx.dataIndex]?.[1];
+                                        if (!info) return '';
+                                        return montarLinhasTooltipPadrao({ qtdServ: info.qtdServ, valor: info.val, qtdOs: info.os.size });
                                     }
                                 }
                             }
@@ -2314,8 +2394,9 @@
                 const bairroMap = {};
                 filtrados.forEach(d => {
                     const b = d.bairro || 'NÃO INFORMADO';
-                    if (!bairroMap[b]) bairroMap[b] = { val: 0, os: new Set() };
+                    if (!bairroMap[b]) bairroMap[b] = { val: 0, qtdServ: 0, os: new Set() };
                     bairroMap[b].val += d.valorTotal;
+                    bairroMap[b].qtdServ += (Number(d.qtde) || 0);
                     bairroMap[b].os.add(d.os);
                 });
                 const bairroTop = Object.entries(bairroMap).sort((a, b) => b[1].val - a[1].val).slice(0, 6);
@@ -2326,7 +2407,7 @@
                     data: {
                         labels: bairroTop.map(e => quebrarRotuloX(e[0], 14)),
                         datasets: [{
-                            label: 'Produção (R$)',
+                            label: 'Bairros',
                             data: bairroTop.map(e => e[1].val),
                             backgroundColor: '#2563eb',
                             hoverBackgroundColor: '#3b82f6',
@@ -2337,8 +2418,12 @@
                                 anchor: 'end',
                                 align: 'right',
                                 color: '#f1f5f9',
-                                font: { size: 8, weight: '700' },
-                                formatter: (v) => v > 0 ? fmtCurto(v) : ''
+                                font: { size: 7.5, weight: '700' },
+                                formatter: (v, ctx) => {
+                                    if (!v) return '';
+                                    const qtdS = bairroTop[ctx.dataIndex]?.[1]?.qtdServ || 0;
+                                    return `${fmtCurto(v)} • ${fmtNum(qtdS)}`;
+                                }
                             }
                         }]
                     },
@@ -2346,7 +2431,7 @@
                         indexAxis: 'y',
                         responsive: true,
                         maintainAspectRatio: false,
-                        layout: { padding: { right: 48 } },
+                        layout: { padding: { right: 72 } },
                         onClick: (_, els) => {
                             if (!els.length) return;
                             const nomeBairro = bairroTop[els[0].index]?.[0];
@@ -2356,13 +2441,14 @@
                             aplicarFiltros();
                         },
                         plugins: {
-                            legend: { display: false },
+                            legend: legendaTopoDireita,
                             tooltip: {
                                 ...tooltipAcimaDosRotulos,
                                 callbacks: {
                                     label: (ctx) => {
-                                        const qtdOs = bairroTop[ctx.dataIndex]?.[1]?.os.size || 0;
-                                        return `${fmtBRL(ctx.parsed.x)} • ${qtdOs} OS`;
+                                        const info = bairroTop[ctx.dataIndex]?.[1];
+                                        if (!info) return '';
+                                        return montarLinhasTooltipPadrao({ qtdServ: info.qtdServ, valor: info.val, qtdOs: info.os.size });
                                     }
                                 }
                             }
@@ -2378,10 +2464,13 @@
                 const veicMap = {};
                 filtrados.forEach(d => {
                     const v = d.tipoVeiculo || 'N/A';
-                    veicMap[v] = (veicMap[v] || 0) + 1;
+                    if (!veicMap[v]) veicMap[v] = { qtdServ: 0, val: 0, os: new Set() };
+                    veicMap[v].qtdServ += (Number(d.qtde) || 0);
+                    veicMap[v].val += d.valorTotal;
+                    veicMap[v].os.add(d.os);
                 });
-                const veicEntries = Object.entries(veicMap).sort((a, b) => b[1] - a[1]);
-                document.getElementById('roscaCentroVal').textContent = filtrados.length;
+                const veicEntries = Object.entries(veicMap).sort((a, b) => b[1].os.size - a[1].os.size);
+                document.getElementById('roscaCentroVal').textContent = new Set(filtrados.map(d => d.os)).size;
 
                 if (charts.veic) charts.veic.destroy();
                 charts.veic = new Chart(document.getElementById('chartVeiculosRosca'), {
@@ -2389,18 +2478,20 @@
                     data: {
                         labels: veicEntries.map(e => e[0]),
                         datasets: [{
-                            data: veicEntries.map(e => e[1]),
+                            label: 'Veículos',
+                            data: veicEntries.map(e => e[1].os.size),
                             backgroundColor: ['#f1f5f9', '#38bdf8', '#2563eb', '#f59e0b', '#0f2954'],
                             borderColor: '#04060c',
                             borderWidth: 2,
                             hoverOffset: 8,
                             datalabels: {
                                 color: (ctx) => ctx.dataIndex === 0 || ctx.dataIndex === 1 || ctx.dataIndex === 3 ? '#04060c' : '#f1f5f9',
-                                font: { size: 8.5, weight: '800' },
+                                font: { size: 7.5, weight: '800' },
                                 formatter: (v, ctx) => {
                                     const tot = ctx.dataset.data.reduce((a, b) => a + b, 0) || 1;
                                     const p = Math.round((v / tot) * 100);
-                                    return p >= 7 ? `${p}%` : '';
+                                    const qtdS = veicEntries[ctx.dataIndex]?.[1]?.qtdServ || 0;
+                                    return p >= 7 ? `${p}% (${fmtNum(qtdS)})` : '';
                                 }
                             }
                         }]
@@ -2418,11 +2509,15 @@
                             aplicarFiltros();
                         },
                         plugins: {
-                            legend: { position: 'bottom', labels: { boxWidth: 8, boxHeight: 8, padding: 8, font: { size: 8.5 }, color: '#f1f5f9' } },
+                            legend: legendaTopoDireita,
                             tooltip: {
                                 ...tooltipAcimaDosRotulos,
                                 callbacks: {
-                                    label: (ctx) => `${ctx.label}: ${ctx.parsed} OS`
+                                    label: (ctx) => {
+                                        const info = veicEntries[ctx.dataIndex]?.[1];
+                                        if (!info) return '';
+                                        return montarLinhasTooltipPadrao({ qtdServ: info.qtdServ, valor: info.val, qtdOs: info.os.size });
+                                    }
                                 }
                             }
                         }

@@ -12,7 +12,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
     <style>
         /* ================= BLACK PANTHER (PRETO + AZUL DARK + BRANCO GELO) ================= */
@@ -36,8 +37,27 @@
         }
 
         @keyframes borderGlide {
-            to {
+            0% {
+                --border-angle: 0deg;
+            }
+            100% {
                 --border-angle: 360deg;
+            }
+        }
+
+        /* 1 card por vez faz a volta de 360° em 3.5s dentro de um ciclo de 14s (4 cards) */
+        @keyframes cardSoloLap {
+            0% {
+                --border-angle: 0deg;
+                opacity: 1;
+            }
+            25% {
+                --border-angle: 360deg;
+                opacity: 1;
+            }
+            25.01%, 100% {
+                --border-angle: 360deg;
+                opacity: 0;
             }
         }
 
@@ -92,7 +112,7 @@
             gap: 16px;
         }
 
-        /* ================= NAVBAR DO GABARITO (LOGO TRANSPARENTE) ================= */
+        /* ================= NAVBAR (LOGO TRANSPARENTE) ================= */
         .top-navbar-collapse {
             max-height: 76px;
             opacity: 1;
@@ -259,7 +279,7 @@
             color: var(--bp-azul-glow);
         }
 
-        /* ================= BANNER HERO & AÇÕES (CONTORNO DE LUZ) ================= */
+        /* ================= BANNER HERO & AÇÕES ================= */
         .hero-banner {
             position: relative;
             border-radius: 16px;
@@ -270,28 +290,6 @@
             display: flex;
             flex-direction: column;
             gap: 11px;
-        }
-
-        .hero-banner::before {
-            content: "";
-            position: absolute;
-            inset: -1px;
-            border-radius: 17px;
-            padding: 1.5px;
-            background: conic-gradient(
-                from var(--border-angle),
-                transparent 0deg,
-                transparent 285deg,
-                rgba(56, 189, 248, 0.45) 318deg,
-                #38bdf8 340deg,
-                #f1f5f9 354deg,
-                transparent 360deg
-            );
-            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            -webkit-mask-composite: xor;
-            mask-composite: exclude;
-            animation: borderGlide 7.5s linear infinite;
-            pointer-events: none;
         }
 
         .hero-top-split {
@@ -514,7 +512,7 @@
             background: var(--bp-azul-mid);
         }
 
-        /* ================= CARDS E GRÁFICOS COM LUZ CORRENDO NO CONTORNO ================= */
+        /* ================= CARDS & GRÁFICOS ================= */
         .card-3d-wrap {
             perspective: 1300px;
             height: 100%;
@@ -537,34 +535,64 @@
             box-shadow: 0 20px 44px rgba(0, 0, 0, 0.88), 0 0 24px rgba(56, 189, 248, 0.22);
         }
 
-        /* Luz percorrendo o contorno do card / gráfico */
-        .card-surface::before {
+        /* Luz nos KPI cards: 1 de cada vez com volta completa de 360° */
+        .kpi-card::before {
             content: "";
             position: absolute;
             inset: -1px;
             border-radius: 17px;
-            padding: 1.5px;
+            padding: 1.8px;
             background: conic-gradient(
                 from var(--border-angle),
                 transparent 0deg,
-                transparent 278deg,
-                rgba(56, 189, 248, 0.35) 310deg,
-                var(--bp-azul-glow) 336deg,
-                var(--bp-gelo) 353deg,
+                transparent 285deg,
+                rgba(56, 189, 248, 0.45) 318deg,
+                var(--bp-azul-glow) 340deg,
+                var(--bp-gelo) 354deg,
                 transparent 360deg
             );
             -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
             -webkit-mask-composite: xor;
             mask-composite: exclude;
-            animation: borderGlide var(--glide-dur, 7s) linear var(--glide-delay, 0s) infinite;
-            opacity: 0.9;
+            animation: cardSoloLap 14s linear var(--solo-delay, 0s) infinite;
+            opacity: 0;
             pointer-events: none;
             z-index: 3;
         }
 
-        .card-surface:hover::before {
-            animation-duration: 3.4s;
+        .kpi-card:hover::before {
+            animation: borderGlide 3.2s linear infinite;
             opacity: 1;
+        }
+
+        /* Luz nos gráficos: aparece SOMENTE ao passar o mouse por cima */
+        .chart-card::before {
+            content: "";
+            position: absolute;
+            inset: -1px;
+            border-radius: 17px;
+            padding: 1.8px;
+            background: conic-gradient(
+                from var(--border-angle),
+                transparent 0deg,
+                transparent 282deg,
+                rgba(56, 189, 248, 0.45) 316deg,
+                var(--bp-azul-glow) 339deg,
+                var(--bp-gelo) 354deg,
+                transparent 360deg
+            );
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 3;
+            transition: opacity 0.2s ease;
+        }
+
+        .chart-card:hover::before {
+            opacity: 1;
+            animation: borderGlide 3.6s linear infinite;
         }
 
         .card-body {
@@ -706,7 +734,7 @@
             text-transform: uppercase;
         }
 
-        /* ================= TABELA ================= */
+        /* ================= TABELA ZEBRADA BEM ESCURA ================= */
         .table-wrap {
             overflow: auto;
             max-height: 360px;
@@ -728,7 +756,7 @@
             text-transform: uppercase;
             letter-spacing: 0.5px;
             color: var(--bp-gelo);
-            background: var(--bp-azul-dark);
+            background: #061022;
             border-bottom: 1px solid var(--bp-borda-gelo);
             position: sticky;
             top: 0;
@@ -737,19 +765,26 @@
 
         table.os-table tbody td {
             padding: 8px 11px;
-            border-bottom: 1px solid rgba(241, 245, 249, 0.06);
+            border-bottom: 1px solid rgba(241, 245, 249, 0.05);
             color: var(--bp-gelo);
             white-space: nowrap;
         }
 
+        table.os-table tbody tr:nth-child(odd) {
+            background: #03050a;
+        }
+
+        table.os-table tbody tr:nth-child(even) {
+            background: #070f1e;
+        }
+
         table.os-table tbody tr {
-            background: var(--bp-black);
             cursor: pointer;
             transition: background 0.16s ease;
         }
 
         table.os-table tbody tr:hover {
-            background: rgba(8, 24, 51, 0.88);
+            background: #0d2144;
         }
 
         .btn-dl-row {
@@ -875,7 +910,7 @@
             color: var(--bp-gelo);
         }
 
-        /* Sandbox ajustado para A4 sem corte lateral */
+        /* Sandbox de captura sem corte */
         .pdf-render-sandbox {
             position: fixed;
             top: 0;
@@ -889,9 +924,8 @@
         }
 
         #osPrintDoc {
-            width: 710px;
-            max-width: 710px;
-            padding: 18px 20px;
+            width: 760px;
+            padding: 24px 28px;
             background: #ffffff;
             color: #0f172a;
             font-family: 'Inter', Arial, sans-serif;
@@ -942,7 +976,7 @@
     </aside>
 
     <div class="dashboard-container">
-        <!-- 1. NAVBAR DO GABARITO (LOGO TRANSPARENTE) -->
+        <!-- 1. NAVBAR (LOGO TRANSPARENTE) -->
         <div class="top-navbar-collapse">
             <header class="top-navbar">
                 <div class="nav-brand-side">
@@ -1077,10 +1111,10 @@
             </div>
         </div>
 
-        <!-- 4. KPIS -->
+        <!-- 4. KPIS (LUZ 1 POR VEZ EM 360°) -->
         <section class="top-kpis-grid">
             <div class="card-3d-wrap">
-                <div class="card-surface" style="--glide-dur: 6.5s; --glide-delay: 0s;">
+                <div class="card-surface kpi-card" style="--solo-delay: 0s;">
                     <div class="card-body">
                         <div class="kpi-label-top">
                             <span>Valor Total das OS</span>
@@ -1096,7 +1130,7 @@
             </div>
 
             <div class="card-3d-wrap">
-                <div class="card-surface" style="--glide-dur: 7.2s; --glide-delay: 1.4s;">
+                <div class="card-surface kpi-card" style="--solo-delay: -10.5s;">
                     <div class="card-body">
                         <div class="kpi-label-top">
                             <span>Ordens de Serviço</span>
@@ -1112,7 +1146,7 @@
             </div>
 
             <div class="card-3d-wrap">
-                <div class="card-surface" style="--glide-dur: 6.9s; --glide-delay: 2.8s;">
+                <div class="card-surface kpi-card" style="--solo-delay: -7s;">
                     <div class="card-body">
                         <div class="kpi-label-top">
                             <span>Executado</span>
@@ -1128,7 +1162,7 @@
             </div>
 
             <div class="card-3d-wrap">
-                <div class="card-surface" style="--glide-dur: 7.6s; --glide-delay: 4.2s;">
+                <div class="card-surface kpi-card" style="--solo-delay: -3.5s;">
                     <div class="card-body">
                         <div class="kpi-label-top">
                             <span>Pendente / Programado</span>
@@ -1144,15 +1178,15 @@
             </div>
         </section>
 
-        <!-- 5. GRÁFICOS PRINCIPAIS -->
+        <!-- 5. GRÁFICOS PRINCIPAIS (LUZ APENAS NO HOVER) -->
         <section class="charts-main-grid">
             <div class="card-3d-wrap">
-                <div class="card-surface" style="--glide-dur: 8s; --glide-delay: 0.9s;">
+                <div class="card-surface chart-card">
                     <div class="card-body">
                         <div class="card-header-bar">
                             <div>
                                 <div class="card-title">Ritmo Diário &amp; Acumulado de OS</div>
-                                <div class="card-sub">Curva diária com rótulos de dados e linha tracejada de acumulado</div>
+                                <div class="card-sub">Curva diária com brilho, gradiente e linha tracejada de acumulado</div>
                             </div>
                             <span class="bp-pill" id="badgeRitmoResumo">0 dias</span>
                         </div>
@@ -1164,7 +1198,7 @@
             </div>
 
             <div class="card-3d-wrap">
-                <div class="card-surface" style="--glide-dur: 8.4s; --glide-delay: 2.7s;">
+                <div class="card-surface chart-card">
                     <div class="card-body">
                         <div class="card-header-bar">
                             <div>
@@ -1181,10 +1215,10 @@
             </div>
         </section>
 
-        <!-- 6. GRÁFICOS SECUNDÁRIOS -->
+        <!-- 6. GRÁFICOS SECUNDÁRIOS (LUZ APENAS NO HOVER) -->
         <section class="charts-sub-grid">
             <div class="card-3d-wrap">
-                <div class="card-surface" style="--glide-dur: 7.8s; --glide-delay: 1.8s;">
+                <div class="card-surface chart-card">
                     <div class="card-body">
                         <div class="card-header-bar">
                             <div>
@@ -1201,7 +1235,7 @@
             </div>
 
             <div class="card-3d-wrap">
-                <div class="card-surface" style="--glide-dur: 8.2s; --glide-delay: 3.9s;">
+                <div class="card-surface chart-card">
                     <div class="card-body">
                         <div class="card-header-bar">
                             <div>
@@ -1224,7 +1258,7 @@
 
         <!-- 7. TABELA DE OS -->
         <section class="card-3d-wrap">
-            <div class="card-surface" style="--glide-dur: 9s; --glide-delay: 0.5s;">
+            <div class="card-surface chart-card">
                 <div class="card-body">
                     <div class="card-header-bar">
                         <div class="card-title">Registro de Ordens de Serviço (OS)</div>
@@ -1258,7 +1292,7 @@
         </section>
 
         <footer class="ellca-official-footer">
-            <span><i class="fa-solid fa-shield-halved" style="color:var(--bp-azul-glow);"></i> Sistema ELLCA <strong>v2.9.0</strong> • Black Panther</span>
+            <span><i class="fa-solid fa-shield-halved" style="color:var(--bp-azul-glow);"></i> Sistema ELLCA <strong>v3.0.0</strong> • Black Panther</span>
         </footer>
     </div>
 
@@ -1316,7 +1350,7 @@
                 { idItem: '52204-1', os: '52204', data: '2026-11-22', equipe: 'ELLCA39 MK', tipoVeiculo: 'MK', supervisor: 'JANILSON', encarregado: 'LADILSON BENTES', nota: '440237070', bairro: '40 HORAS IV', endereco: 'RUA JARDIM ATLÂNTICO', tipoServico: 'REDE COMPACTA', equipamento: '', observacoes: 'RETIRADA DE POSTE', qtde: 1, valorUnit: 2400, valorTotal: 2400, situacao: 'PROGRAMADO', alimentador: 'BI - 06', si: '217084', medidor: '' },
                 { idItem: '52206-1', os: '52206', data: '2026-11-23', equipe: 'ELLCA26 LD', tipoVeiculo: 'LD', supervisor: 'ELENILSON', encarregado: 'LEONARDO AMARAL', nota: '440250025', bairro: 'CONJ JADER BARBALHO', endereco: 'RUA GOV MARGALHÃES BARATA', tipoServico: 'INSTALAÇÃO DE CLIENTE', equipamento: '', observacoes: '', qtde: 1, valorUnit: 950, valorTotal: 950, situacao: 'PROGRAMADO', alimentador: '', si: '', medidor: '' },
                 { idItem: '52214-1', os: '52214', data: '2026-11-24', equipe: 'ELLCA34 LM', tipoVeiculo: 'LM', supervisor: 'JÚLIO MOURA', encarregado: 'JOSÉ ARNALDO', nota: '440250449', bairro: 'COQUEIRO', endereco: 'CONJUNTO JADER BARBALHO', tipoServico: 'MANUTENÇÃO DE MTR', equipamento: '', observacoes: 'ALIMENTAÇÃO 6 3M', qtde: 2, valorUnit: 1120, valorTotal: 2240, situacao: 'EXECUTADO', alimentador: '', si: '', medidor: '' },
-                { idItem: '52219-1', os: '52219', data: '2026-11-25', equipe: 'ELLCA08 LV', tipoVeiculo: 'LV', supervisor: 'AMIEL JR', encarregado: 'ANTONIO EDINEY', nota: 'CP658 MTR202', bairro: 'GUAMA', endereco: 'SAO LAZARO', tipoServico: 'MANUTENÇÃO DE MTR', equipamento: 'PG160', observacoes: 'FASE ZERADA', qtde: 1, valorUnit: 1450, valorTotal: 1450, situacao: 'PENDENTE', alimentador: 'CRE-01C7', si: '214927', medidor: '' }
+                { idItem: '52225-1', os: '52225', data: '2026-11-25', equipe: 'ELLCA03 LV', tipoVeiculo: 'LV', supervisor: 'DEYVID', encarregado: 'CARLOS SANTOS', nota: '440237891', bairro: 'MARAMBAIA', endereco: 'RUA PRINCIPAL', tipoServico: 'MANUTENÇÃO DE MTR', equipamento: '', observacoes: 'PROGRAMADA', qtde: 1, valorUnit: 980, valorTotal: 980, situacao: 'PROGRAMADO', alimentador: '', si: '211192', medidor: '' }
             ];
 
             let dadosOs = [];
@@ -1554,11 +1588,27 @@
                 usePointStyle: true
             };
 
+            // Plugin de brilho/efeito nas linhas do gráfico de linha
+            const linhaBrilhoPlugin = {
+                id: 'linhaBrilhoPlugin',
+                beforeDatasetsDraw(chart) {
+                    const ctx = chart.ctx;
+                    ctx.save();
+                    ctx.shadowColor = 'rgba(56, 189, 248, 0.55)';
+                    ctx.shadowBlur = 12;
+                    ctx.shadowOffsetX = 0;
+                    ctx.shadowOffsetY = 3;
+                },
+                afterDatasetsDraw(chart) {
+                    chart.ctx.restore();
+                }
+            };
+
             function renderGraficos() {
                 Chart.defaults.color = '#cbd5e1';
                 Chart.defaults.font.family = 'Inter, sans-serif';
 
-                // 1. RITMO DIÁRIO + ACUMULADO (SEM LINHAS DE GRADE + QUEBRA NO EIXO X + HOVER EXPANSIVO)
+                // 1. RITMO DIÁRIO + ACUMULADO COM EFEITO DE BRILHO E GRADIENTE
                 const porData = {};
                 filtrados.forEach(d => {
                     const k = d.data || 'Sem Data';
@@ -1577,9 +1627,17 @@
                     return acc;
                 });
 
+                const ritmoCanvas = document.getElementById('chartRitmoAcumulado');
+                const rCtx = ritmoCanvas.getContext('2d');
+                const gradArea = rCtx.createLinearGradient(0, 0, 0, 240);
+                gradArea.addColorStop(0, 'rgba(56, 189, 248, 0.34)');
+                gradArea.addColorStop(0.65, 'rgba(37, 99, 235, 0.10)');
+                gradArea.addColorStop(1, 'rgba(4, 6, 12, 0.0)');
+
                 if (charts.ritmo) charts.ritmo.destroy();
-                charts.ritmo = new Chart(document.getElementById('chartRitmoAcumulado'), {
+                charts.ritmo = new Chart(ritmoCanvas, {
                     type: 'line',
+                    plugins: [linhaBrilhoPlugin],
                     data: {
                         labels: datasOrd.map(d => quebrarRotuloX(d, 10)),
                         datasets: [
@@ -1587,14 +1645,15 @@
                                 label: modoGrafico === 'os' ? 'OS no Dia' : 'Produção no Dia (R$)',
                                 data: serieDiaria,
                                 borderColor: '#38bdf8',
-                                backgroundColor: 'rgba(56, 189, 248, 0.18)',
-                                borderWidth: 2.5,
-                                tension: 0.38,
+                                backgroundColor: gradArea,
+                                borderWidth: 3,
+                                tension: 0.42,
                                 fill: true,
                                 pointRadius: 4.5,
                                 pointHoverRadius: 9,
                                 pointHoverBorderWidth: 3,
                                 pointHoverBorderColor: '#ffffff',
+                                pointHoverBackgroundColor: '#38bdf8',
                                 pointBackgroundColor: '#f1f5f9',
                                 pointBorderColor: '#081833',
                                 datalabels: {
@@ -1613,12 +1672,14 @@
                                 label: modoGrafico === 'os' ? 'Acumulado de OS' : 'Acumulado (R$)',
                                 data: serieAcumulada,
                                 borderColor: '#f1f5f9',
-                                borderDash: [5, 4],
-                                borderWidth: 1.9,
-                                tension: 0.38,
+                                borderDash: [6, 4],
+                                borderWidth: 2,
+                                tension: 0.42,
                                 fill: false,
-                                pointRadius: 2.5,
-                                pointHoverRadius: 7,
+                                pointRadius: 3,
+                                pointHoverRadius: 8,
+                                pointHoverBorderWidth: 2.5,
+                                pointHoverBorderColor: '#38bdf8',
                                 datalabels: { display: false }
                             }
                         ]
@@ -1644,7 +1705,7 @@
                     }
                 });
 
-                // 2. EXECUTADO VS ABERTO POR ENCARREGADO (SEM GRADE + QUEBRA NO EIXO X + HOVER OFFSET)
+                // 2. EXECUTADO VS ABERTO POR ENCARREGADO
                 const encMap = {};
                 filtrados.forEach(d => {
                     const e = d.encarregado || 'NÃO DEFINIDO';
@@ -1727,7 +1788,7 @@
                     }
                 });
 
-                // 3. RANKING HORIZONTAL POR SERVIÇO (SEM GRADE + HOVER OFFSET)
+                // 3. RANKING HORIZONTAL POR SERVIÇO
                 const servMap = {};
                 let somaServ = 0;
                 filtrados.forEach(d => {
@@ -1926,15 +1987,15 @@
                 return `
                     <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #081833; padding-bottom:10px; margin-bottom:12px;">
                         <div>
-                            <div style="font-size:16px; font-weight:900; color:#081833;">ELLCA ENGENHARIA</div>
+                            <div style="font-size:17px; font-weight:900; color:#081833;">ELLCA ENGENHARIA</div>
                             <div style="font-size:10px; color:#475569; font-weight:600;">ESPELHO OFICIAL DE ORDEM DE SERVIÇO (OS)</div>
                         </div>
-                        <div style="background:#081833; color:#f1f5f9; padding:7px 12px; border-radius:7px; text-align:right;">
+                        <div style="background:#081833; color:#f1f5f9; padding:7px 14px; border-radius:7px; text-align:right;">
                             <div style="font-size:8.5px; text-transform:uppercase; letter-spacing:0.6px;">ORDEM DE SERVIÇO</div>
-                            <div style="font-size:15px; font-weight:900;">#${item.os}</div>
+                            <div style="font-size:16px; font-weight:900;">#${item.os}</div>
                         </div>
                     </div>
-                    <table style="width:100%; border-collapse:collapse; font-size:9.8px; margin-bottom:12px; table-layout:fixed;">
+                    <table style="width:100%; border-collapse:collapse; font-size:10px; margin-bottom:12px; table-layout:fixed;">
                         <tr>
                             <td style="padding:6px 8px; border:1px solid #cbd5e1; word-break:break-word;"><strong>DATA:</strong> ${item.data || '-'}</td>
                             <td style="padding:6px 8px; border:1px solid #cbd5e1; word-break:break-word;"><strong>EQUIPE:</strong> ${item.equipe || '-'}</td>
@@ -1949,13 +2010,13 @@
                             <td colspan="3" style="padding:6px 8px; border:1px solid #cbd5e1; word-break:break-word;"><strong>LOCAL:</strong> ${item.bairro || '-'} — ${item.endereco || '-'}</td>
                         </tr>
                     </table>
-                    <table style="width:100%; border-collapse:collapse; font-size:9.8px; margin-bottom:12px;">
+                    <table style="width:100%; border-collapse:collapse; font-size:10px; margin-bottom:12px;">
                         <thead>
                             <tr style="background:#e2e8f0; color:#0f172a;">
                                 <th style="padding:6px 8px; border:1px solid #cbd5e1; text-align:left;">Serviço</th>
-                                <th style="padding:6px 8px; border:1px solid #cbd5e1; text-align:center; width:60px;">Qtde.</th>
-                                <th style="padding:6px 8px; border:1px solid #cbd5e1; text-align:right; width:95px;">Unit.</th>
-                                <th style="padding:6px 8px; border:1px solid #cbd5e1; text-align:right; width:105px;">Total</th>
+                                <th style="padding:6px 8px; border:1px solid #cbd5e1; text-align:center; width:58px;">Qtde.</th>
+                                <th style="padding:6px 8px; border:1px solid #cbd5e1; text-align:right; width:96px;">Unit.</th>
+                                <th style="padding:6px 8px; border:1px solid #cbd5e1; text-align:right; width:104px;">Total</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -1989,36 +2050,38 @@
                 doc.innerHTML = montarHtmlEspelhoOs(item);
 
                 sandbox.style.opacity = '1';
-                sandbox.style.width = '710px';
+                sandbox.style.width = '760px';
                 sandbox.style.height = 'auto';
                 sandbox.style.zIndex = '-1';
 
                 await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
 
                 try {
-                    if (typeof html2pdf !== 'undefined') {
-                        await html2pdf().set({
-                            margin: [6, 6, 6, 6],
-                            filename: nome,
-                            pagebreak: { mode: ['avoid-all', 'css', 'legacy'] },
-                            image: { type: 'jpeg', quality: 0.98 },
-                            html2canvas: {
-                                scale: 2,
-                                useCORS: true,
-                                backgroundColor: '#ffffff',
-                                scrollX: 0,
-                                scrollY: 0,
-                                windowWidth: 722
-                            },
-                            jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-                        }).from(doc).save();
+                    if (typeof html2canvas !== 'undefined' && window.jspdf && window.jspdf.jsPDF) {
+                        const canvas = await html2canvas(doc, {
+                            scale: 2,
+                            useCORS: true,
+                            backgroundColor: '#ffffff',
+                            width: doc.scrollWidth,
+                            height: doc.scrollHeight,
+                            windowWidth: doc.scrollWidth
+                        });
+
+                        const { jsPDF } = window.jspdf;
+                        const pdf = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
+                        const margem = 8;
+                        const larguraUtil = pdf.internal.pageSize.getWidth() - margem * 2;
+                        const alturaUtil = (canvas.height * larguraUtil) / canvas.width;
+
+                        pdf.addImage(canvas.toDataURL('image/jpeg', 0.98), 'JPEG', margem, margem, larguraUtil, alturaUtil);
+                        pdf.save(nome);
                     } else {
-                        throw new Error('html2pdf indisponível');
+                        throw new Error('Bibliotecas de PDF indisponíveis');
                     }
                 } catch (err) {
                     const w = window.open('', '_blank', 'width=820,height=900');
                     if (w) {
-                        w.document.write(`<!DOCTYPE html><html><head><title>OS #${item.os}</title></head><body style="margin:0;background:#fff;">${doc.outerHTML}<script>window.onload=function(){window.print();}<\/script></body></html>`);
+                        w.document.write(`<!DOCTYPE html><html><head><title>OS #${item.os}</title><style>@page{size:A4 portrait;margin:8mm;}body{margin:0;background:#fff;}</style></head><body>${doc.outerHTML}<script>window.onload=function(){window.print();}<\/script></body></html>`);
                         w.document.close();
                     }
                 } finally {

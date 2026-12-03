@@ -333,6 +333,7 @@
           icone: "clipboardCheck",
           imagem: "../imagens/supervisor.jpg",
           kpiResumo: "Ativo · Campo",
+          url: "../portal-dashboards/programacao.html",
           recursos: [
             "OS abertas, em andamento e concluídas",
             "Cumprimento de prazo por equipe",
@@ -347,6 +348,7 @@
           icone: "chart",
           imagem: "../imagens/supervisor.jpg",
           kpiResumo: "Ativo · Produtividade",
+          url: "../portal-dashboards/producao.html",
           recursos: [
             "Produção diária por equipe",
             "Comparativo meta x realizado",
@@ -361,6 +363,7 @@
           icone: "sitemap",
           imagem: "../imagens/supervisor.jpg",
           kpiResumo: "Ativo · Alocação",
+          url: "../portal-dashboards/estrutura.html",
           recursos: [
             "Composição e escala das equipes",
             "Alocação por frente de trabalho",

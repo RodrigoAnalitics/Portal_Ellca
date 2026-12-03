@@ -680,7 +680,7 @@
             color: #fbbf24;
         }
 
-        /* ================= ÁREA DE IA (FEEDBACKS OPERACIONAIS) ================= */
+        /* ================= ÁREA DE IA — FEEDBACKS OPERACIONAIS ================= */
         .ai-panel-body {
             display: flex;
             flex-direction: column;
@@ -849,19 +849,63 @@
             text-transform: uppercase;
         }
 
-        /* ================= TABELA ZEBRADA BEM ESCURA ================= */
+        /* ================= TABELA ZEBRADA COM MARCA D'ÁGUA ELLCA ================= */
         .table-wrap {
+            position: relative;
             overflow: auto;
             max-height: 360px;
             border-radius: 12px;
             border: 1px solid var(--bp-borda-gelo);
+            background: #03050a;
+        }
+
+        .table-watermark {
+            position: sticky;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 0;
+            pointer-events: none;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: visible;
+        }
+
+        .table-watermark-inner {
+            margin-top: 135px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            opacity: 0.055;
+            user-select: none;
+        }
+
+        .table-watermark-inner img {
+            max-height: 82px;
+            width: auto;
+            object-fit: contain;
+            filter: grayscale(100%) brightness(1.6);
+        }
+
+        .table-watermark-fallback {
+            display: none;
+            font-size: 38px;
+            font-weight: 900;
+            letter-spacing: 5px;
+            color: #f1f5f9;
         }
 
         table.os-table {
+            position: relative;
+            z-index: 2;
             width: 100%;
             border-collapse: collapse;
             font-size: 11.5px;
             text-align: left;
+            background: transparent;
         }
 
         table.os-table thead th {
@@ -871,12 +915,12 @@
             text-transform: uppercase;
             letter-spacing: 0.5px;
             color: var(--bp-gelo);
-            background: #061022;
+            background: rgba(6, 16, 34, 0.96);
             border-bottom: 1px solid var(--bp-borda-gelo);
             position: sticky;
             top: 0;
             white-space: nowrap;
-            z-index: 2;
+            z-index: 3;
         }
 
         table.os-table tbody td {
@@ -887,11 +931,11 @@
         }
 
         table.os-table tbody tr:nth-child(odd) {
-            background: #03050a;
+            background: rgba(3, 5, 10, 0.88);
         }
 
         table.os-table tbody tr:nth-child(even) {
-            background: #070f1e;
+            background: rgba(7, 15, 30, 0.88);
         }
 
         table.os-table tbody tr {
@@ -900,7 +944,7 @@
         }
 
         table.os-table tbody tr:hover {
-            background: #0d2144;
+            background: rgba(13, 33, 68, 0.96);
         }
 
         .action-btns-cell {
@@ -1148,21 +1192,21 @@
                         </svg>
                         HOME
                     </a>
-                    <a href="estrutura.html" class="top-nav-link">
+                    <a href="dashboard.html" class="top-nav-link">
                         <svg class="svg-duotone" width="13" height="13" viewBox="0 0 24 24">
-                            <rect x="3" y="3" width="6" height="6" rx="1.5" />
-                            <rect x="15" y="3" width="6" height="6" rx="1.5" />
-                            <rect x="9" y="15" width="6" height="6" rx="1.5" />
-                            <path d="M6 9v3h12V9M12 12v3" />
+                            <rect x="3" y="3" width="7" height="9" rx="1.5" />
+                            <rect x="14" y="3" width="7" height="5" rx="1.5" />
+                            <rect x="14" y="12" width="7" height="9" rx="1.5" />
+                            <rect x="3" y="16" width="7" height="5" rx="1.5" />
                         </svg>
-                        ESTRUTURA
+                        DASHBOARD
                     </a>
                     <a href="planilha.html" class="top-nav-link">
                         <svg class="svg-duotone" width="13" height="13" viewBox="0 0 24 24">
                             <rect x="3" y="3" width="18" height="18" rx="2" />
                             <path d="M3 9h18M3 15h18M9 3v18" />
                         </svg>
-                        PLANILHAS
+                        PLANILHA
                     </a>
 
                     <button type="button" class="btn-portal-menu" id="btnAbrirPortalDrawer">
@@ -1452,6 +1496,15 @@
                     </div>
 
                     <div class="table-wrap">
+                        <div class="table-watermark" aria-hidden="true">
+                            <div class="table-watermark-inner">
+                                <img src="../logo_ellca.png" alt=""
+                                     onload="this.style.display='block'; this.nextElementSibling.style.display='none';"
+                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                                <span class="table-watermark-fallback">ELLCA</span>
+                            </div>
+                        </div>
+
                         <table class="os-table">
                             <thead>
                                 <tr>
@@ -1920,7 +1973,7 @@
                 Chart.defaults.color = '#cbd5e1';
                 Chart.defaults.font.family = 'Inter, sans-serif';
 
-                // 1. RITMO DIÁRIO + ACUMULADO
+                // 1. RITMO DIÁRIO + ACUMULADO (LEGENDA NO LADO SUPERIOR DIREITO)
                 const porData = {};
                 filtrados.forEach(d => {
                     const chave = d.dataIso || d.data || '9999-99-99';
@@ -2009,7 +2062,7 @@
                         interaction: { mode: 'index', intersect: false },
                         layout: { padding: { top: mostrarRotuloLinha ? 24 : 10, right: 16, left: 8, bottom: 0 } },
                         plugins: {
-                            legend: { position: 'top', align: 'start', labels: { boxWidth: 8, boxHeight: 8, padding: 10, font: { size: 8.5 }, color: '#f1f5f9' } },
+                            legend: { position: 'top', align: 'end', labels: { boxWidth: 8, boxHeight: 8, padding: 10, font: { size: 8.5 }, color: '#f1f5f9' } },
                             tooltip: {
                                 ...tooltipAcimaDosRotulos,
                                 callbacks: {

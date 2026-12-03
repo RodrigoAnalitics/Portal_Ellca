@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ellca — Ordem de Serviço (OS) • Black Panther</title>
+    <title>Ellca — Ordem de Serviço (OS)</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,7 +16,6 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
     <style>
-        /* ================= BLACK PANTHER DARK PREMIUM (PRETO + AZUL DARK + BRANCO GELO + ACENTOS) ================= */
         :root {
             --bp-black: #04060c;
             --bp-carbon: #080d18;
@@ -39,7 +38,6 @@
             --fs-lg: clamp(0.8125rem, 0.75rem + 0.25vw, 0.9375rem);
             --fs-xl: clamp(0.9375rem, 0.85rem + 0.35vw, 1.125rem);
             --fs-kpi: clamp(1.05rem, 0.9rem + 0.5vw, 1.28125rem);
-            --fs-pie: clamp(1rem, 0.88rem + 0.4vw, 1.2rem);
 
             --space-2xs: clamp(0.125rem, 0.1rem + 0.1vw, 0.1875rem);
             --space-xs: clamp(0.25rem, 0.2rem + 0.2vw, 0.375rem);
@@ -515,6 +513,8 @@
         .card-3d-wrap {
             perspective: clamp(900px, 110vw, 1600px);
             height: 100%;
+            min-width: 0;
+            max-width: 100%;
             transform-style: preserve-3d;
         }
 
@@ -528,6 +528,8 @@
             transform-style: preserve-3d;
             transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
             height: 100%;
+            min-width: 0;
+            max-width: 100%;
             overflow: hidden;
         }
 
@@ -575,6 +577,8 @@
             z-index: 2;
             padding: var(--space-lg) var(--space-xl);
             height: 100%;
+            min-width: 0;
+            max-width: 100%;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -782,18 +786,20 @@
 
         .charts-sub-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: var(--space-lg);
         }
 
         .chart-stage-main {
             height: clamp(210px, 30vh, 270px);
             width: 100%;
+            min-width: 0;
         }
 
         .chart-stage-sub {
             height: clamp(295px, 41vh, 375px);
             width: 100%;
+            min-width: 0;
         }
 
         .card-header-bar {
@@ -803,6 +809,7 @@
             flex-wrap: wrap;
             gap: var(--space-sm);
             margin-bottom: var(--space-xs);
+            min-width: 0;
         }
 
         .card-title {
@@ -817,32 +824,65 @@
             font-weight: 600;
         }
 
-        /* ================= PIZZA 3D (SETORES / FROTA) ================= */
-        .pie-3d-wrap {
+        /* ================= ROSCA 3D REALISTA (SETORES / TIPO DE VEÍCULO) ================= */
+        .donut-3d-wrap {
             position: relative;
             height: clamp(295px, 41vh, 375px);
             width: 100%;
+            max-width: 100%;
+            min-width: 0;
             display: flex;
             align-items: center;
             justify-content: center;
-            perspective: 900px;
-            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+            overflow: hidden;
+            perspective: 950px;
         }
 
-        .pie-3d-stage {
+        .donut-3d-stage {
             position: relative;
             width: 100%;
             height: 100%;
+            max-width: 100%;
             display: flex;
             align-items: center;
             justify-content: center;
-            transform: rotateX(14deg) scale(1);
+            transform: rotateX(15deg) scale(0.96);
             transform-style: preserve-3d;
-            transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        .pie-3d-wrap:hover .pie-3d-stage {
-            transform: rotateX(18deg) translateY(-4px) scale(1.03);
+        .donut-3d-wrap:hover .donut-3d-stage {
+            transform: rotateX(18deg) translateY(-3px) scale(0.99);
+        }
+
+        .donut-center-label {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -44%);
+            text-align: center;
+            pointer-events: none;
+            z-index: 4;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .donut-center-val {
+            font-size: var(--fs-kpi);
+            font-weight: 900;
+            color: var(--bp-gelo);
+            line-height: 1.05;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+        }
+
+        .donut-center-sub {
+            font-size: var(--fs-2xs);
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            color: var(--bp-azul-glow);
         }
 
         /* ================= TABELA ZEBRADA COM MARCA D'ÁGUA CENTRALIZADA ================= */
@@ -1173,7 +1213,7 @@
 
                     <span class="module-pill">
                         <span class="dot"></span>
-                        ORDEM DE SERVIÇO · EXECUÇÃO
+                        ORDEM DE SERVIÇO · PROGRAMAÇÃO
                     </span>
                 </div>
 
@@ -1220,7 +1260,7 @@
                         <i class="fa-solid fa-file-invoice"></i>
                     </div>
                     <div>
-                        <h1 class="hero-main-title">DASHBOARD ORDEM DE SERVIÇO (OS) &amp; EXECUÇÃO</h1>
+                        <h1 class="hero-main-title">DASHBOARD ORDEM DE SERVIÇO (OS) &amp; PROGRAMAÇÃO</h1>
                         <p class="hero-subtitle" id="lblStatusFonte">Conectando à base de Ordens de Serviço...</p>
                     </div>
                 </div>
@@ -1280,7 +1320,7 @@
                     <select id="filterSupervisor" class="filter-control"><option value="">Todos</option></select>
                 </div>
                 <div class="filter-field">
-                    <label><i class="fa-solid fa-truck-pickup"></i> Veículo</label>
+                    <label><i class="fa-solid fa-truck-pickup"></i> Tipo de Veículo</label>
                     <select id="filterVeiculo" class="filter-control"><option value="">Todos</option></select>
                 </div>
                 <div class="filter-field">
@@ -1393,7 +1433,7 @@
                         </div>
                         <div class="ai-chips-row">
                             <button type="button" class="ai-chip-btn active" data-foco="geral">Visão Geral</button>
-                            <button type="button" class="ai-chip-btn" data-foco="equipes">Encarregados &amp; Frota</button>
+                            <button type="button" class="ai-chip-btn" data-foco="equipes">Encarregados &amp; Veículos</button>
                             <button type="button" class="ai-chip-btn" data-foco="territorio">Bairros &amp; Pendências</button>
                         </div>
                     </div>
@@ -1427,10 +1467,10 @@
                     <div class="card-body">
                         <div class="card-header-bar">
                             <div>
-                                <div class="card-title">Executado vs. Aberto por Encarregado</div>
-                                <div class="card-sub">Comparativo de execução e pendência</div>
+                                <div class="card-title">Valor em Aberto por Encarregado</div>
+                                <div class="card-sub">Programação pendente por responsável</div>
                             </div>
-                            <span class="bp-pill">Top 6</span>
+                            <span class="bp-pill amber">Em Aberto · Top 6</span>
                         </div>
                         <div class="chart-stage-main">
                             <canvas id="chartEncarregadoStatus"></canvas>
@@ -1440,7 +1480,7 @@
             </div>
         </section>
 
-        <!-- 6. GRÁFICOS SECUNDÁRIOS (SERVIÇOS + BAIRROS + SETORES EM PIZZA 3D) -->
+        <!-- 6. GRÁFICOS SECUNDÁRIOS (SERVIÇOS + BAIRROS + SETOR / TIPO DE VEÍCULO EM ROSCA 3D) -->
         <section class="charts-sub-grid">
             <div class="card-3d-wrap">
                 <div class="card-surface chart-card">
@@ -1481,14 +1521,18 @@
                     <div class="card-body">
                         <div class="card-header-bar">
                             <div>
-                                <div class="card-title">Distribuição por Setor / Veículo</div>
-                                <div class="card-sub">Proporção por setor operacional</div>
+                                <div class="card-title">Distribuição por Setor / Tipo de Veículo</div>
+                                <div class="card-sub">Proporção por setor e tipo de veículo</div>
                             </div>
-                            <span class="bp-pill">Setores · 3D</span>
+                            <span class="bp-pill">Rosca · 3D</span>
                         </div>
-                        <div class="pie-3d-wrap">
-                            <div class="pie-3d-stage">
-                                <canvas id="chartVeiculosPizza3D"></canvas>
+                        <div class="donut-3d-wrap">
+                            <div class="donut-3d-stage">
+                                <canvas id="chartVeiculosRosca3D"></canvas>
+                            </div>
+                            <div class="donut-center-label">
+                                <span class="donut-center-val" id="donutTotalOs">0</span>
+                                <span class="donut-center-sub">OS</span>
                             </div>
                         </div>
                     </div>
@@ -1521,7 +1565,7 @@
                                     <th>OS</th>
                                     <th>Data</th>
                                     <th>Equipe</th>
-                                    <th>Veíc.</th>
+                                    <th>Tipo Veíc.</th>
                                     <th>Encarregado</th>
                                     <th>Supervisor</th>
                                     <th>Nota</th>
@@ -1541,7 +1585,7 @@
         </section>
 
         <footer class="ellca-official-footer">
-            <span><i class="fa-solid fa-shield-halved" style="color:var(--bp-azul-glow);"></i> Sistema ELLCA <strong>v3.4.0</strong> • Black Panther</span>
+            <span><i class="fa-solid fa-shield-halved" style="color:var(--bp-azul-glow);"></i> Sistema ELLCA <strong>v3.4.0</strong></span>
         </footer>
     </div>
 
@@ -1574,13 +1618,13 @@
         </div>
     </div>
 
-    <!-- SANDBOX PARA PDF SEM CORTE (USADO TANTO PELA TABELA QUANTO PELO MODAL) -->
+    <!-- SANDBOX PARA PDF SEM CORTE -->
     <div class="pdf-render-sandbox" id="pdfSandbox">
         <div id="osPrintDoc"></div>
     </div>
 
     <script>
-        (function iniciarDashboardOsBlackPanther() {
+        (function iniciarDashboardOsEllca() {
             Chart.register(ChartDataLabels);
 
             const SHEET_ID = '1IwjJSuEgawEpNEGdj654InZgEhM-85vS7F7I6zBK8Fs';
@@ -1594,9 +1638,9 @@
             };
 
             const FALLBACK_OS = [
-                { idItem: '52199-1', os: '52199', data: '2026-11-24', equipe: 'ELLCA04 LV', tipoVeiculo: 'LV', supervisor: 'AMIEL JR', encarregado: 'ANTÔNIO JOAQUIN', nota: '440235269', bairro: 'CIDADE NOVA', endereco: 'AV. INDEPENDÊNCIA', tipoServico: 'ESTRUTURAÇÃO DE REDE', equipamento: 'P-01', observacoes: 'ARRUELA QUAD AC ZC 38X38X3MM', qtde: 1, valorUnit: 1900, valorTotal: 1900, situacao: 'EXECUTADO', alimentador: 'UTN-UN-12', si: '214001', medidor: '' },
-                { idItem: '52202-1', os: '52202', data: '2026-11-25', equipe: 'ELLCA05 LV', tipoVeiculo: 'LV', supervisor: 'AMIEL JR', encarregado: 'MÁRIO SANTANA', nota: '440237070', bairro: '40 HORAS IV', endereco: 'RUA JARDIM ATLÂNTICO', tipoServico: 'ESTRUTURAÇÃO DE REDE', equipamento: 'BT-08', observacoes: 'Ativação de Trafo', qtde: 9, valorUnit: 22666.67, valorTotal: 204000, situacao: 'EXECUTADO', alimentador: 'BI - 06', si: '217084', medidor: '' },
-                { idItem: '52225-1', os: '52225', data: '2026-11-26', equipe: 'ELLCA03 LV', tipoVeiculo: 'LV', supervisor: 'DEYVID', encarregado: 'CARLOS SANTOS', nota: '440237891', bairro: 'MARAMBAIA', endereco: 'RUA PRINCIPAL', tipoServico: 'MANUTENÇÃO DE MTR', equipamento: 'MTR-05', observacoes: 'PROGRAMADA', qtde: 2, valorUnit: 8900, valorTotal: 17800, situacao: 'PROGRAMADO', alimentador: 'UTN-UN-15', si: '211192', medidor: '' }
+                { idItem: '52199-1', os: '52199', data: '2026-11-24', equipe: 'ELLCA04 LV', tipoVeiculo: 'LV', supervisor: 'AMIEL JR', encarregado: 'ANTÔNIO JOAQUIN', nota: '440235269', bairro: 'CIDADE NOVA', endereco: 'AV. INDEPENDÊNCIA', tipoServico: 'ESTRUTURAÇÃO DE REDE', equipamento: 'P-01', observacoes: 'ARRUELA QUAD AC ZC 38X38X3MM', qtde: 1, valorUnit: 1900, valorTotal: 1900, situacao: 'PROGRAMADO', alimentador: 'UTN-UN-12', si: '214001', medidor: '' },
+                { idItem: '52202-1', os: '52202', data: '2026-11-25', equipe: 'ELLCA05 LV', tipoVeiculo: 'LV', supervisor: 'AMIEL JR', encarregado: 'MÁRIO SANTANA', nota: '440237070', bairro: '40 HORAS IV', endereco: 'RUA JARDIM ATLÂNTICO', tipoServico: 'ESTRUTURAÇÃO DE REDE', equipamento: 'BT-08', observacoes: 'Ativação de Trafo', qtde: 9, valorUnit: 22666.67, valorTotal: 204000, situacao: 'PROGRAMADO', alimentador: 'BI - 06', si: '217084', medidor: '' },
+                { idItem: '52225-1', os: '52225', data: '2026-11-26', equipe: 'ELLCA03 LM', tipoVeiculo: 'LM', supervisor: 'DEYVID', encarregado: 'CARLOS SANTOS', nota: '440237891', bairro: 'MARAMBAIA', endereco: 'RUA PRINCIPAL', tipoServico: 'MANUTENÇÃO DE MTR', equipamento: 'MTR-05', observacoes: 'PROGRAMADA', qtde: 2, valorUnit: 8900, valorTotal: 17800, situacao: 'PROGRAMADO', alimentador: 'UTN-UN-15', si: '211192', medidor: '' }
             ];
 
             let dadosOs = [];
@@ -1900,8 +1944,8 @@
                         {
                             cls: 'accent-royal',
                             icon: 'fa-truck-pickup',
-                            head: 'SETOR / VEÍCULO EM DESTAQUE',
-                            text: `Setor <strong>${topVeic ? topVeic[0] : '-'}</strong> lidera o volume com <strong>${topVeic ? topVeic[1] : 0}</strong> registros operacionais.`
+                            head: 'TIPO DE VEÍCULO EM DESTAQUE',
+                            text: `Tipo <strong>${topVeic ? topVeic[0] : '-'}</strong> lidera o volume com <strong>${topVeic ? topVeic[1] : 0}</strong> registros operacionais.`
                         },
                         {
                             cls: 'accent-amber',
@@ -1922,7 +1966,7 @@
                             cls: 'accent-amber',
                             icon: 'fa-clock',
                             head: 'CARTEIRA EM ABERTO',
-                            text: `<strong>${osAberto} OS</strong> ainda pendentes/programadas somam <strong>${fmtBRL(valAberto)}</strong>.`
+                            text: `<strong>${osAberto} OS</strong> em aberto somam <strong>${fmtBRL(valAberto)}</strong> na programação.`
                         },
                         {
                             cls: 'accent-royal',
@@ -1936,8 +1980,8 @@
                         {
                             cls: '',
                             icon: 'fa-chart-line',
-                            head: 'RITMO DE EXECUÇÃO',
-                            text: `<strong>${fmtBRL(valExec)}</strong> executados (<strong>${pctExecVal}%</strong>) de <strong>${fmtBRL(totalVal)}</strong> em <strong>${osCount} OS</strong>.`
+                            head: 'RITMO DE PROGRAMAÇÃO',
+                            text: `<strong>${fmtBRL(valAberto)}</strong> em aberto distribuídos em <strong>${osCount} OS</strong> (total de <strong>${fmtBRL(totalVal)}</strong>).`
                         },
                         {
                             cls: 'accent-royal',
@@ -1948,8 +1992,8 @@
                         {
                             cls: 'accent-amber',
                             icon: 'fa-bell',
-                            head: 'ATENÇÃO A PENDÊNCIAS',
-                            text: `<strong>${osAberto} OS</strong> em aberto totalizam <strong>${fmtBRL(valAberto)}</strong> aguardando conclusão.`
+                            head: 'PENDÊNCIAS ATIVAS',
+                            text: `<strong>${osAberto} OS</strong> pendentes/programadas somam <strong>${fmtBRL(valAberto)}</strong>.`
                         }
                     ];
                 }
@@ -1962,7 +2006,6 @@
                 `).join('');
             }
 
-            // ================= LEGENDA SOMENTE COM O TÍTULO NO TOPO À DIREITA + TOOLTIP COMPLETO =================
             const legendaTituloTopoDireita = {
                 display: true,
                 position: 'top',
@@ -2009,23 +2052,71 @@
                 ];
             }
 
-            // ================= EFEITO 3D SÓBRIO NO GRÁFICO DE PIZZA =================
-            const pizzaProfundidade3DPlugin = {
-                id: 'pizzaProfundidade3DPlugin',
+            // ================= ROSCA 3D REALISTA (CORPO INFERIOR ESCURO + SOMBRA BASE + BRILHO SUPERIOR) =================
+            const rosca3dRealistaPlugin = {
+                id: 'rosca3dRealistaPlugin',
                 beforeDatasetsDraw(chart, args) {
-                    if (args.index === 0) {
-                        const ctx = chart.ctx;
+                    if (args.index !== 0) return;
+                    const meta = chart.getDatasetMeta(0);
+                    if (!meta || !meta.data || !meta.data.length) return;
+
+                    const ctx = chart.ctx;
+                    ctx.save();
+
+                    // Sombra elíptica projetada abaixo do anel 3D
+                    const firstArc = meta.data[0];
+                    const cx = firstArc.x;
+                    const cy = firstArc.y;
+                    const outerR = firstArc.outerRadius;
+                    const innerR = firstArc.innerRadius;
+
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.ellipse(cx, cy + 16, outerR * 1.02, outerR * 0.28, 0, 0, Math.PI * 2);
+                    const gradSombra = ctx.createRadialGradient(cx, cy + 16, innerR * 0.4, cx, cy + 16, outerR * 1.05);
+                    gradSombra.addColorStop(0, 'rgba(2, 6, 14, 0.15)');
+                    gradSombra.addColorStop(0.65, 'rgba(2, 6, 14, 0.72)');
+                    gradSombra.addColorStop(1, 'rgba(2, 6, 14, 0)');
+                    ctx.fillStyle = gradSombra;
+                    ctx.fill();
+                    ctx.restore();
+
+                    // Paredes laterais / espessura 3D (deslocamento vertical de 11px escurecido)
+                    const depthY = 11;
+                    meta.data.forEach((arc, idx) => {
+                        const baseHex = chart.data.datasets[0].backgroundColor[idx] || '#38bdf8';
                         ctx.save();
-                        ctx.shadowColor = 'rgba(2, 6, 14, 0.78)';
-                        ctx.shadowBlur = 14;
-                        ctx.shadowOffsetX = 0;
-                        ctx.shadowOffsetY = 10;
-                    }
+                        ctx.beginPath();
+                        ctx.arc(arc.x, arc.y + depthY, arc.outerRadius, arc.startAngle, arc.endAngle, false);
+                        ctx.arc(arc.x, arc.y + depthY, arc.innerRadius, arc.endAngle, arc.startAngle, true);
+                        ctx.closePath();
+                        ctx.fillStyle = baseHex;
+                        ctx.fill();
+                        ctx.fillStyle = 'rgba(2, 6, 15, 0.46)';
+                        ctx.fill();
+                        ctx.restore();
+                    });
+
+                    ctx.restore();
                 },
                 afterDatasetsDraw(chart, args) {
-                    if (args.index === 0) {
-                        chart.ctx.restore();
-                    }
+                    if (args.index !== 0) return;
+                    const meta = chart.getDatasetMeta(0);
+                    if (!meta || !meta.data || !meta.data.length) return;
+
+                    const firstArc = meta.data[0];
+                    const ctx = chart.ctx;
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.arc(firstArc.x, firstArc.y, firstArc.outerRadius - 1, 0, Math.PI * 2);
+                    ctx.arc(firstArc.x, firstArc.y, firstArc.innerRadius + 1, 0, Math.PI * 2, true);
+                    const gradHighlight = ctx.createLinearGradient(0, firstArc.y - firstArc.outerRadius, 0, firstArc.y + firstArc.outerRadius);
+                    gradHighlight.addColorStop(0, 'rgba(255, 255, 255, 0.22)');
+                    gradHighlight.addColorStop(0.45, 'rgba(255, 255, 255, 0.03)');
+                    gradHighlight.addColorStop(1, 'rgba(0, 0, 0, 0.22)');
+                    ctx.fillStyle = gradHighlight;
+                    ctx.fill('evenodd');
+                    ctx.restore();
                 }
             };
 
@@ -2164,30 +2255,19 @@
                     }
                 });
 
-                // 2. EXECUTADO VS ABERTO POR ENCARREGADO
+                // 2. APENAS VALOR EM ABERTO POR ENCARREGADO
                 const encMap = {};
                 filtrados.forEach(d => {
+                    if (isExecutada(d.situacao)) return;
                     const e = d.encarregado || 'NÃO DEFINIDO';
                     if (!encMap[e]) {
-                        encMap[e] = {
-                            execVal: 0, execServ: 0, execOs: new Set(),
-                            abertoVal: 0, abertoServ: 0, abertoOs: new Set(),
-                            totalVal: 0
-                        };
+                        encMap[e] = { abertoVal: 0, abertoServ: 0, abertoOs: new Set() };
                     }
-                    const qtdS = Number(d.qtde) || 0;
-                    if (isExecutada(d.situacao)) {
-                        encMap[e].execVal += d.valorTotal;
-                        encMap[e].execServ += qtdS;
-                        encMap[e].execOs.add(d.os);
-                    } else {
-                        encMap[e].abertoVal += d.valorTotal;
-                        encMap[e].abertoServ += qtdS;
-                        encMap[e].abertoOs.add(d.os);
-                    }
-                    encMap[e].totalVal += d.valorTotal;
+                    encMap[e].abertoVal += d.valorTotal;
+                    encMap[e].abertoServ += (Number(d.qtde) || 0);
+                    encMap[e].abertoOs.add(d.os);
                 });
-                const encTop = Object.entries(encMap).sort((a, b) => b[1].totalVal - a[1].totalVal).slice(0, 6);
+                const encTop = Object.entries(encMap).sort((a, b) => b[1].abertoVal - a[1].abertoVal).slice(0, 6);
 
                 if (charts.enc) charts.enc.destroy();
                 charts.enc = new Chart(document.getElementById('chartEncarregadoStatus'), {
@@ -2195,23 +2275,6 @@
                     data: {
                         labels: encTop.map(e => quebrarRotuloX(e[0].split(' ').slice(0, 2).join(' '), 11)),
                         datasets: [
-                            {
-                                label: 'Executado',
-                                data: encTop.map(e => e[1].execVal),
-                                backgroundColor: '#38bdf8',
-                                hoverBackgroundColor: '#7dd3fc',
-                                hoverBorderColor: '#f1f5f9',
-                                hoverBorderWidth: 2,
-                                hoverOffset: 6,
-                                borderRadius: 6,
-                                datalabels: {
-                                    anchor: 'end',
-                                    align: 'top',
-                                    color: '#f1f5f9',
-                                    font: { size: 10, weight: '800' },
-                                    formatter: (v) => v > 0 ? fmtCurto(v) : ''
-                                }
-                            },
                             {
                                 label: 'Em Aberto',
                                 data: encTop.map(e => e[1].abertoVal),
@@ -2253,9 +2316,6 @@
                                     label: (ctx) => {
                                         const info = encTop[ctx.dataIndex]?.[1];
                                         if (!info) return '';
-                                        if (ctx.datasetIndex === 0) {
-                                            return [`[${ctx.dataset.label}]`, ...montarLinhasTooltipPadrao({ qtdServ: info.execServ, valor: info.execVal, qtdOs: info.execOs.size })];
-                                        }
                                         return [`[${ctx.dataset.label}]`, ...montarLinhasTooltipPadrao({ qtdServ: info.abertoServ, valor: info.abertoVal, qtdOs: info.abertoOs.size })];
                                     }
                                 }
@@ -2413,9 +2473,11 @@
                     }
                 });
 
-                // 5. GRÁFICO DE PIZZA 3D POR SETORES (VEÍCULO / SETOR OPERACIONAL)
+                // 5. ROSCA 3D REALISTA POR SETOR / TIPO DE VEÍCULO
                 const setorMap = {};
+                const osUnicasSet = new Set();
                 filtrados.forEach(d => {
+                    osUnicasSet.add(d.os);
                     const v = d.tipoVeiculo || 'N/A';
                     if (!setorMap[v]) setorMap[v] = { qtdServ: 0, val: 0, os: new Set() };
                     setorMap[v].qtdServ += (Number(d.qtde) || 0);
@@ -2423,32 +2485,31 @@
                     setorMap[v].os.add(d.os);
                 });
                 const setorEntries = Object.entries(setorMap).sort((a, b) => b[1].os.size - a[1].os.size);
+                document.getElementById('donutTotalOs').textContent = fmtNum(osUnicasSet.size);
 
-                if (charts.pizzaSetores) charts.pizzaSetores.destroy();
-                charts.pizzaSetores = new Chart(document.getElementById('chartVeiculosPizza3D'), {
-                    type: 'pie',
-                    plugins: [pizzaProfundidade3DPlugin],
+                if (charts.roscaSetores) charts.roscaSetores.destroy();
+                charts.roscaSetores = new Chart(document.getElementById('chartVeiculosRosca3D'), {
+                    type: 'doughnut',
+                    plugins: [rosca3dRealistaPlugin],
                     data: {
                         labels: setorEntries.map(e => e[0]),
                         datasets: [{
-                            label: 'Setores',
+                            label: 'Tipo Veículo',
                             data: setorEntries.map(e => e[1].os.size),
-                            backgroundColor: ['#f1f5f9', '#38bdf8', '#2563eb', '#f59e0b', '#0f2954'],
-                            hoverBackgroundColor: ['#ffffff', '#7dd3fc', '#3b82f6', '#fbbf24', '#1e3a8a'],
-                            borderColor: 'rgba(8, 24, 51, 0.85)',
+                            backgroundColor: ['#38bdf8', '#2563eb', '#f59e0b', '#f1f5f9', '#0f2954'],
+                            hoverBackgroundColor: ['#7dd3fc', '#3b82f6', '#fbbf24', '#ffffff', '#1e3a8a'],
+                            borderColor: 'rgba(4, 6, 12, 0.9)',
                             borderWidth: 2,
                             hoverBorderColor: '#f1f5f9',
                             hoverBorderWidth: 2.5,
-                            hoverOffset: 16,
+                            hoverOffset: 10,
                             datalabels: {
-                                color: (ctx) => ctx.dataIndex === 0 || ctx.dataIndex === 1 || ctx.dataIndex === 3 ? '#04060c' : '#f1f5f9',
-                                font: { size: 11, weight: '900' },
-                                textShadowColor: 'rgba(0, 0, 0, 0.25)',
-                                textShadowBlur: 4,
+                                color: (ctx) => ctx.dataIndex === 0 || ctx.dataIndex === 2 || ctx.dataIndex === 3 ? '#04060c' : '#f1f5f9',
+                                font: { size: 10, weight: '900' },
                                 formatter: (v, ctx) => {
                                     const tot = ctx.dataset.data.reduce((a, b) => a + b, 0) || 1;
                                     const p = Math.round((v / tot) * 100);
-                                    return p >= 6 ? `${p}%` : '';
+                                    return p >= 7 ? `${p}%` : '';
                                 }
                             }
                         }]
@@ -2456,8 +2517,9 @@
                     options: {
                         responsive: true,
                         maintainAspectRatio: false,
-                        radius: '92%',
-                        layout: { padding: { top: 8, bottom: 10, left: 10, right: 10 } },
+                        cutout: '56%',
+                        radius: '84%',
+                        layout: { padding: { top: 4, bottom: 14, left: 8, right: 8 } },
                         onClick: (_, els) => {
                             if (!els.length) return;
                             const setor = setorEntries[els[0].index]?.[0];
@@ -2550,7 +2612,7 @@
                 const campos = [
                     ['Data', item.data || '-'], ['Situação', item.situacao || '-'],
                     ['Nota', item.nota || '-'], ['Supervisor', item.supervisor || '-'],
-                    ['Encarregado', item.encarregado || '-'], ['Setor / Veículo', item.tipoVeiculo || '-'],
+                    ['Encarregado', item.encarregado || '-'], ['Tipo de Veículo', item.tipoVeiculo || '-'],
                     ['Bairro', item.bairro || '-'], ['Serviço', item.tipoServico || '-'],
                     ['Endereço', item.endereco || '-'], ['Valor Total', fmtBRL(item.valorTotal)]
                 ];
@@ -2817,7 +2879,6 @@
             backdrop.addEventListener('click', closeDrawer);
             document.getElementById('btnVoltarNav').addEventListener('click', () => history.length > 1 ? history.back() : (window.location.href = 'home.html'));
 
-            // Efeito Hover 3D interativo por ponteiro
             document.querySelectorAll('.card-3d-wrap').forEach(wrap => {
                 const surf = wrap.querySelector('.card-surface');
                 if (!surf) return;
@@ -2872,7 +2933,7 @@
             });
 
             document.getElementById('btnCsv').addEventListener('click', () => {
-                const head = ['OS', 'DATA', 'EQUIPE', 'VEICULO', 'ENCARREGADO', 'SUPERVISOR', 'NOTA', 'BAIRRO', 'SERVICO', 'QTDE', 'VALOR_TOTAL', 'SITUACAO'];
+                const head = ['OS', 'DATA', 'EQUIPE', 'TIPO_VEICULO', 'ENCARREGADO', 'SUPERVISOR', 'NOTA', 'BAIRRO', 'SERVICO', 'QTDE', 'VALOR_TOTAL', 'SITUACAO'];
                 const rows = [head.join(';')];
                 filtrados.forEach(d => rows.push([d.os, d.data, d.equipe, d.tipoVeiculo, d.encarregado, d.supervisor, d.nota, d.bairro, d.tipoServico, d.qtde, d.valorTotal, d.situacao].map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(';')));
                 const blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });

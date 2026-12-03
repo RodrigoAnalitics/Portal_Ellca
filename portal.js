@@ -6,6 +6,7 @@
   //    automaticamente.
   // ------------------------------------------------------------------------
   const PAGINAS_CONFIG = {
+    // PÁGINA HOME
     home: {
       ordenarAlfabetico: false,
       badge: "PORTAL",
@@ -98,7 +99,8 @@
         }
       ]
     },
-
+ // ------------------------------------------------------------------------
+    // PÁGINA DASHBOARDS
     dashboard: {
       ordenarAlfabetico: true,
       badge: "DASHBOARD",
@@ -110,6 +112,7 @@
           classificacao: "SUPRIMENTOS",
           badge: "SEGURANÇA",
           icone: "shield",
+          imagem: "../imagens/epi_epc.jpg",
           kpiResumo: "Ativo · Suprimentos",
           recursos: ["Saldo por item e tamanho", "Alertas de reposição e CA", "Histórico de entregas por colaborador"]
         },
@@ -119,6 +122,7 @@
           classificacao: "SUPRIMENTOS",
           badge: "ESTOQUE",
           icone: "cube",
+          imagem: "../imagens/almoxarifado.jpg",
           kpiResumo: "Ativo · Logística",
           recursos: ["Entradas e saídas por obra/setor", "Curva ABC de insumos", "Acuracidade e inventário"]
         },
@@ -128,6 +132,7 @@
           classificacao: "ADMINISTRATIVO",
           badge: "APOIO",
           icone: "clipboardCheck",
+          imagem: "../imagens/backoffice.jpg",
           kpiResumo: "Ativo · Administrativo",
           recursos: ["Volume de solicitações concluídas", "Tempo médio de atendimento (SLA)", "Pendências por área"]
         },

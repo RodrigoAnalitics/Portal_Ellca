@@ -511,11 +511,9 @@
 
         /* ================= CARDS & HOVER BEM LEVE ================= */
         .card-3d-wrap {
-            perspective: 1400px;
             height: 100%;
             min-width: 0;
             max-width: 100%;
-            transform-style: preserve-3d;
         }
 
         .card-surface {
@@ -524,9 +522,8 @@
             background: linear-gradient(165deg, rgba(8, 24, 51, 0.82) 0%, rgba(4, 6, 12, 0.98) 100%);
             border: 1px solid var(--bp-borda-gelo);
             box-shadow: 0 12px 28px rgba(0, 0, 0, 0.72);
-            transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(var(--tz, 0px)) translateY(var(--ty, 0px));
-            transform-style: preserve-3d;
-            transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+            transform: translateY(var(--ty, 0px));
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
             height: 100%;
             min-width: 0;
             max-width: 100%;
@@ -560,7 +557,7 @@
             mask-composite: exclude;
             opacity: 0;
             pointer-events: none;
-            z-index: 3;
+            z-index: 1;
             transition: opacity 0.3s ease;
         }
 
@@ -572,7 +569,7 @@
 
         .card-body {
             position: relative;
-            z-index: 2;
+            z-index: 5;
             padding: var(--space-lg) var(--space-xl);
             height: 100%;
             min-width: 0;
@@ -580,7 +577,6 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            transform: translateZ(4px);
         }
 
         /* ================= GRIDS & KPIS (5 CARDS NA MESMA LINHA) ================= */
@@ -675,6 +671,8 @@
             display: flex;
             flex-direction: column;
             gap: var(--space-sm);
+            position: relative;
+            z-index: 10;
         }
 
         .ai-top-bar {
@@ -683,6 +681,8 @@
             justify-content: space-between;
             flex-wrap: wrap;
             gap: var(--space-sm);
+            position: relative;
+            z-index: 15;
         }
 
         .ai-badge {
@@ -754,17 +754,22 @@
             flex-wrap: wrap;
             gap: var(--space-xs);
             align-items: center;
+            position: relative;
+            z-index: 20;
         }
 
         .ai-chip-btn {
+            position: relative;
+            z-index: 20;
             padding: var(--space-xs) var(--space-sm);
             border-radius: 999px;
             border: 1px solid var(--bp-borda-gelo);
-            background: rgba(8, 24, 51, 0.72);
+            background: rgba(8, 24, 51, 0.85);
             color: var(--bp-gelo-soft);
             font-size: var(--fs-xs);
             font-weight: 700;
             cursor: pointer;
+            pointer-events: auto;
             transition: all 0.16s ease;
         }
 
@@ -776,14 +781,17 @@
         }
 
         .ai-refresh-btn {
+            position: relative;
+            z-index: 20;
             padding: var(--space-xs) var(--space-sm);
             border-radius: 999px;
             border: 1px solid var(--bp-borda-azul);
-            background: rgba(15, 41, 84, 0.85);
+            background: rgba(15, 41, 84, 0.9);
             color: var(--bp-gelo);
             font-size: var(--fs-xs);
             font-weight: 800;
             cursor: pointer;
+            pointer-events: auto;
             display: inline-flex;
             align-items: center;
             gap: var(--space-2xs);
@@ -854,7 +862,6 @@
             align-items: center;
             justify-content: center;
             overflow: hidden;
-            perspective: 1100px;
         }
 
         .donut-3d-stage {
@@ -865,13 +872,12 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            transform: rotateX(13deg) scale(0.95);
-            transform-style: preserve-3d;
+            transform: translateY(var(--donut-ty, 0px)) scale(0.96);
             transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .donut-3d-wrap:hover .donut-3d-stage {
-            transform: rotateX(15deg) translateY(-1.5px) scale(0.97);
+            transform: translateY(-1.5px) scale(0.975);
         }
 
         .donut-center-label {
@@ -907,6 +913,7 @@
         /* ================= TABELA ZEBRADA COM MARCA D'ÁGUA CENTRALIZADA ================= */
         .table-wrap {
             position: relative;
+            z-index: 10;
             overflow: auto;
             max-height: clamp(260px, 46vh, 380px);
             border-radius: var(--radius-md);
@@ -1004,20 +1011,25 @@
         }
 
         .action-btns-cell {
+            position: relative;
+            z-index: 20;
             display: inline-flex;
             align-items: center;
             gap: var(--space-xs);
         }
 
         .btn-view-row {
+            position: relative;
+            z-index: 20;
             padding: var(--space-xs) var(--space-sm);
             border-radius: var(--radius-sm);
             border: 1px solid var(--bp-borda-azul);
-            background: rgba(15, 41, 84, 0.85);
+            background: rgba(15, 41, 84, 0.92);
             color: var(--bp-gelo);
             font-size: var(--fs-sm);
             font-weight: 800;
             cursor: pointer;
+            pointer-events: auto;
             display: inline-flex;
             align-items: center;
             gap: var(--space-2xs);
@@ -1031,6 +1043,8 @@
         }
 
         .btn-print-row {
+            position: relative;
+            z-index: 20;
             padding: var(--space-xs) var(--space-sm);
             border-radius: var(--radius-sm);
             border: 1px solid #ffffff;
@@ -1039,6 +1053,7 @@
             font-size: var(--fs-sm);
             font-weight: 800;
             cursor: pointer;
+            pointer-events: auto;
             display: inline-flex;
             align-items: center;
             gap: var(--space-2xs);
@@ -2665,29 +2680,6 @@
                 `).join('');
             }
 
-            // Delegação de eventos robusta na tabela
-            document.getElementById('osTableBody').addEventListener('click', (e) => {
-                const viewBtn = e.target.closest('.btn-view-row');
-                if (viewBtn) {
-                    const idx = parseInt(viewBtn.getAttribute('data-view'), 10);
-                    if (!Number.isNaN(idx) && filtrados[idx]) abrirModal(filtrados[idx]);
-                    return;
-                }
-
-                const printBtn = e.target.closest('.btn-print-row');
-                if (printBtn) {
-                    const idx = parseInt(printBtn.getAttribute('data-print'), 10);
-                    if (!Number.isNaN(idx) && filtrados[idx]) abrirPreviaImpressao(filtrados[idx]);
-                    return;
-                }
-
-                const tr = e.target.closest('tr[data-idx]');
-                if (tr) {
-                    const idx = parseInt(tr.getAttribute('data-idx'), 10);
-                    if (!Number.isNaN(idx) && filtrados[idx]) abrirModal(filtrados[idx]);
-                }
-            });
-
             function abrirModal(item) {
                 if (!item) return;
                 osSelecionada = item;
@@ -2989,6 +2981,54 @@
                 }
             }
 
+            // Listeners globais garantidos no document
+            document.addEventListener('click', (e) => {
+                // Botões de foco da IA
+                const chipBtn = e.target.closest('.ai-chip-btn[data-foco]');
+                if (chipBtn) {
+                    document.querySelectorAll('.ai-chip-btn[data-foco]').forEach(b => b.classList.remove('active'));
+                    chipBtn.classList.add('active');
+                    focoFeedbackIa = chipBtn.getAttribute('data-foco') || 'geral';
+                    renderFeedbacksIa(false);
+                    return;
+                }
+
+                // Botão Atualizar IA
+                const refreshIaBtn = e.target.closest('#btnAtualizarIa');
+                if (refreshIaBtn) {
+                    const icon = document.getElementById('iconAtualizarIa');
+                    if (icon) icon.classList.add('fa-spin');
+                    renderFeedbacksIa(true);
+                    setTimeout(() => { if (icon) icon.classList.remove('fa-spin'); }, 450);
+                    return;
+                }
+
+                // Botão Visualizar na tabela
+                const viewBtn = e.target.closest('.btn-view-row');
+                if (viewBtn) {
+                    e.stopPropagation();
+                    const idx = parseInt(viewBtn.getAttribute('data-view'), 10);
+                    if (!Number.isNaN(idx) && filtrados[idx]) abrirModal(filtrados[idx]);
+                    return;
+                }
+
+                // Botão Imprimir na tabela
+                const printBtn = e.target.closest('.btn-print-row');
+                if (printBtn) {
+                    e.stopPropagation();
+                    const idx = parseInt(printBtn.getAttribute('data-print'), 10);
+                    if (!Number.isNaN(idx) && filtrados[idx]) abrirPreviaImpressao(filtrados[idx]);
+                    return;
+                }
+
+                // Clique na linha da tabela
+                const tr = e.target.closest('#osTableBody tr[data-idx]');
+                if (tr) {
+                    const idx = parseInt(tr.getAttribute('data-idx'), 10);
+                    if (!Number.isNaN(idx) && filtrados[idx]) abrirModal(filtrados[idx]);
+                }
+            });
+
             const backdrop = document.getElementById('drawerBackdrop');
             const pDrawer = document.getElementById('portalDrawer');
             const closeDrawer = () => { backdrop.classList.remove('open'); pDrawer.classList.remove('open'); };
@@ -3001,39 +3041,12 @@
             document.querySelectorAll('.card-3d-wrap').forEach(wrap => {
                 const surf = wrap.querySelector('.card-surface');
                 if (!surf) return;
-                wrap.addEventListener('mousemove', (e) => {
-                    const r = wrap.getBoundingClientRect();
-                    const px = (e.clientX - r.left) / r.width - 0.5;
-                    const py = (e.clientY - r.top) / r.height - 0.5;
-                    surf.style.setProperty('--ry', `${(px * 1.6).toFixed(2)}deg`);
-                    surf.style.setProperty('--rx', `${(-py * 1.6).toFixed(2)}deg`);
-                    surf.style.setProperty('--tz', '2px');
+                wrap.addEventListener('mouseenter', () => {
                     surf.style.setProperty('--ty', '-1.5px');
                 });
                 wrap.addEventListener('mouseleave', () => {
-                    surf.style.setProperty('--ry', '0deg');
-                    surf.style.setProperty('--rx', '0deg');
-                    surf.style.setProperty('--tz', '0px');
                     surf.style.setProperty('--ty', '0px');
                 });
-            });
-
-            // Botões de foco dos feedbacks da IA
-            document.querySelectorAll('.ai-chip-btn[data-foco]').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    document.querySelectorAll('.ai-chip-btn[data-foco]').forEach(b => b.classList.remove('active'));
-                    btn.classList.add('active');
-                    focoFeedbackIa = btn.dataset.foco || 'geral';
-                    renderFeedbacksIa(false);
-                });
-            });
-
-            // Botão de atualizar análises da IA
-            document.getElementById('btnAtualizarIa').addEventListener('click', () => {
-                const icon = document.getElementById('iconAtualizarIa');
-                icon.classList.add('fa-spin');
-                renderFeedbacksIa(true);
-                setTimeout(() => icon.classList.remove('fa-spin'), 450);
             });
 
             // Pré-visualização ao clicar em Imprimir
@@ -3069,7 +3082,7 @@
                 btn.addEventListener('click', () => {
                     document.querySelectorAll('#modoGrafico .mode-btn').forEach(b => b.classList.remove('active'));
                     btn.classList.add('active');
-                    modoGrafico = btn.dataset.mode || 'valor';
+                    modoGrafico = btn.getAttribute('data-mode') || 'valor';
                     renderGraficos();
                 });
             });

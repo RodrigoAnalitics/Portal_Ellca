@@ -102,7 +102,7 @@
     dashboard: {
       ordenarAlfabetico: true,
       badge: "DASHBOARD",
-      urlDestino: "dashboard.html",
+      urlDestino: "../dashboard.html",
       itens: [
         {
           titulo: "Almox. EPI/EPC",

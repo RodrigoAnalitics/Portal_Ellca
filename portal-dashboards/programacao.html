@@ -26,8 +26,7 @@
             --bp-gelo-soft: #cbd5e1;
             --bp-muted: #94a3b8;
             --bp-borda-gelo: rgba(241, 245, 249, 0.16);
-            --bp-borda-azul: rgba(56, 189, 248, 0.34);
-            --border-subtle: rgba(241, 245, 249, 0.12);
+            --bp-borda-azul: rgba(56, 189, 248, 0.36);
         }
 
         @property --border-angle {
@@ -42,6 +41,33 @@
             }
         }
 
+        @keyframes lightFlashSweep {
+            0% {
+                transform: translateX(-145%) skewX(-22deg);
+                opacity: 0;
+            }
+            12% {
+                opacity: 0.9;
+            }
+            36% {
+                transform: translateX(245%) skewX(-22deg);
+                opacity: 0;
+            }
+            100% {
+                transform: translateX(245%) skewX(-22deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% {
+                box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
+            }
+            50% {
+                box-shadow: 0 0 24px rgba(56, 189, 248, 0.55);
+            }
+        }
+
         * {
             box-sizing: border-box;
             margin: 0;
@@ -52,11 +78,12 @@
         body {
             background-color: var(--bp-black);
             background-image:
-                radial-gradient(ellipse 75% 42% at 50% 0%, rgba(15, 41, 84, 0.45) 0%, transparent 65%),
-                radial-gradient(ellipse 55% 35% at 88% 8%, rgba(56, 189, 248, 0.10) 0%, transparent 60%);
+                radial-gradient(ellipse 80% 45% at 50% -5%, rgba(15, 41, 84, 0.55) 0%, transparent 65%),
+                radial-gradient(ellipse 55% 38% at 88% 8%, rgba(56, 189, 248, 0.14) 0%, transparent 60%),
+                radial-gradient(ellipse 45% 32% at 12% 75%, rgba(8, 24, 51, 0.55) 0%, transparent 65%);
             color: var(--bp-gelo);
             min-height: 100vh;
-            padding: 14px 20px 28px;
+            padding: 14px 20px 30px;
             overflow-x: hidden;
         }
 
@@ -64,7 +91,7 @@
 
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: var(--bp-black); }
-        ::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.34); border-radius: 999px; }
+        ::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.36); border-radius: 999px; }
         ::-webkit-scrollbar-thumb:hover { background: var(--bp-gelo); }
 
         .svg-duotone {
@@ -110,7 +137,7 @@
             border-radius: 14px;
             background: linear-gradient(90deg, rgba(4, 6, 12, 0.96) 0%, rgba(8, 24, 51, 0.92) 50%, rgba(4, 6, 12, 0.96) 100%);
             border: 1px solid var(--bp-borda-gelo);
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.72);
         }
 
         .nav-brand-side {
@@ -133,7 +160,7 @@
             font-weight: 900;
             font-size: 14px;
             letter-spacing: -0.3px;
-            box-shadow: 0 0 16px rgba(56, 189, 248, 0.2);
+            box-shadow: 0 0 18px rgba(56, 189, 248, 0.25);
         }
 
         .brand-logo img {
@@ -220,13 +247,13 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            box-shadow: 0 0 14px rgba(56, 189, 248, 0.25);
+            animation: pulseGlow 3.6s ease-in-out infinite;
             transition: all 0.18s ease;
         }
 
         .btn-portal-menu:hover {
             background: #ffffff;
-            box-shadow: 0 0 20px rgba(56, 189, 248, 0.45);
+            transform: translateY(-1px);
         }
 
         .btn-back-circle {
@@ -251,17 +278,39 @@
 
         /* ================= BANNER HERO & AÇÕES ================= */
         .hero-banner {
+            position: relative;
+            overflow: hidden;
             border-radius: 16px;
             padding: 15px 20px;
-            background: linear-gradient(125deg, rgba(8, 24, 51, 0.92) 0%, rgba(6, 9, 17, 0.96) 60%, rgba(15, 41, 84, 0.72) 100%);
+            background: linear-gradient(125deg, rgba(8, 24, 51, 0.94) 0%, rgba(6, 9, 17, 0.97) 58%, rgba(15, 41, 84, 0.78) 100%);
             border: 1px solid var(--bp-borda-gelo);
-            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.68);
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.75);
             display: flex;
             flex-direction: column;
             gap: 11px;
         }
 
+        .hero-banner::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 36%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent 0%,
+                rgba(56, 189, 248, 0.10) 35%,
+                rgba(241, 245, 249, 0.24) 55%,
+                transparent 100%
+            );
+            animation: lightFlashSweep 6.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+            pointer-events: none;
+        }
+
         .hero-top-split {
+            position: relative;
+            z-index: 2;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -279,7 +328,7 @@
             width: 38px;
             height: 38px;
             border-radius: 10px;
-            background: rgba(56, 189, 248, 0.14);
+            background: rgba(56, 189, 248, 0.16);
             border: 1px solid var(--bp-borda-azul);
             color: var(--bp-gelo);
             display: flex;
@@ -287,6 +336,7 @@
             justify-content: center;
             font-size: 16px;
             flex-shrink: 0;
+            box-shadow: inset 0 0 14px rgba(56, 189, 248, 0.22);
         }
 
         .hero-main-title {
@@ -304,6 +354,8 @@
         }
 
         .hero-actions-row {
+            position: relative;
+            z-index: 2;
             display: flex;
             align-items: center;
             flex-wrap: wrap;
@@ -316,7 +368,7 @@
             height: 31px;
             padding: 0 11px;
             border-radius: 8px;
-            background: rgba(8, 24, 51, 0.85);
+            background: rgba(8, 24, 51, 0.88);
             border: 1px solid var(--bp-borda-azul);
             color: var(--bp-gelo);
             font-size: 11px;
@@ -331,7 +383,7 @@
             padding: 0 13px;
             border-radius: 8px;
             border: 1px solid var(--bp-borda-gelo);
-            background: rgba(8, 24, 51, 0.78);
+            background: rgba(8, 24, 51, 0.82);
             color: var(--bp-gelo);
             font-size: 10.5px;
             font-weight: 800;
@@ -349,6 +401,7 @@
             border-color: var(--bp-azul-glow);
             background: var(--bp-azul-mid);
             color: #ffffff;
+            transform: translateY(-1px);
         }
 
         .hero-btn.gelo-solid {
@@ -407,7 +460,7 @@
         }
 
         .filters-panel {
-            background: linear-gradient(165deg, rgba(8, 24, 51, 0.72) 0%, rgba(4, 6, 12, 0.96) 100%);
+            background: linear-gradient(165deg, rgba(8, 24, 51, 0.75) 0%, rgba(4, 6, 12, 0.96) 100%);
             border: 1px solid var(--bp-borda-gelo);
             border-radius: 15px;
             padding: 12px 16px;
@@ -475,7 +528,7 @@
             background: var(--bp-azul-mid);
         }
 
-        /* ================= CARDS COM BORDA GLIDE ================= */
+        /* ================= CARDS COM BORDA GLIDE + FLASH DE LUZ ================= */
         .card-3d-wrap {
             perspective: 1300px;
             height: 100%;
@@ -484,17 +537,21 @@
         .card-surface {
             position: relative;
             border-radius: 16px;
-            background: linear-gradient(165deg, rgba(8, 24, 51, 0.72) 0%, rgba(4, 6, 12, 0.97) 100%);
+            background: linear-gradient(165deg, rgba(8, 24, 51, 0.78) 0%, rgba(4, 6, 12, 0.98) 100%);
             border: 1px solid var(--bp-borda-gelo);
-            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.72);
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.78);
             transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-            transition: transform 0.25s ease-out, border-color 0.24s ease;
+            transition: transform 0.24s ease-out, border-color 0.24s ease, box-shadow 0.24s ease;
             height: 100%;
             overflow: hidden;
         }
 
-        .card-surface:hover { border-color: var(--bp-borda-azul); }
+        .card-surface:hover {
+            border-color: var(--bp-borda-azul);
+            box-shadow: 0 20px 44px rgba(0, 0, 0, 0.88), 0 0 20px rgba(56, 189, 248, 0.14);
+        }
 
+        /* Borda luminosa giratória */
         .card-surface::before {
             content: "";
             position: absolute;
@@ -504,18 +561,46 @@
             background: conic-gradient(
                 from var(--border-angle),
                 transparent 0deg,
-                transparent 288deg,
-                var(--bp-azul-mid) 318deg,
-                var(--bp-azul-glow) 342deg,
-                var(--bp-gelo) 355deg,
+                transparent 275deg,
+                var(--bp-azul-mid) 312deg,
+                var(--bp-azul-glow) 338deg,
+                var(--bp-gelo) 354deg,
                 transparent 360deg
             );
             -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
             -webkit-mask-composite: xor;
             mask-composite: exclude;
-            animation: borderGlide 11s linear infinite;
-            opacity: 0.52;
+            animation: borderGlide 9s linear infinite;
+            opacity: 0.65;
             pointer-events: none;
+        }
+
+        /* Flash de luz diagonal passando pelos cards */
+        .card-surface::after {
+            content: "";
+            position: absolute;
+            top: -15%;
+            left: 0;
+            width: 44%;
+            height: 130%;
+            background: linear-gradient(
+                90deg,
+                transparent 0%,
+                rgba(56, 189, 248, 0.06) 28%,
+                rgba(56, 189, 248, 0.18) 48%,
+                rgba(241, 245, 249, 0.26) 54%,
+                rgba(56, 189, 248, 0.08) 72%,
+                transparent 100%
+            );
+            filter: blur(2px);
+            animation: lightFlashSweep var(--flash-dur, 7.5s) cubic-bezier(0.22, 1, 0.36, 1) var(--flash-delay, 0s) infinite;
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        /* Dispara flash instantâneo ao passar o mouse */
+        .card-surface:hover::after {
+            animation: lightFlashSweep 1.15s cubic-bezier(0.22, 1, 0.36, 1) 1;
         }
 
         .card-body {
@@ -546,16 +631,17 @@
         }
 
         .kpi-icon-pill {
-            width: 26px;
-            height: 26px;
+            width: 27px;
+            height: 27px;
             border-radius: 8px;
-            background: rgba(56, 189, 248, 0.14);
+            background: rgba(56, 189, 248, 0.15);
             border: 1px solid var(--bp-borda-azul);
             color: var(--bp-gelo);
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-size: 11px;
+            font-size: 11.5px;
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.18);
         }
 
         .kpi-val-main {
@@ -563,6 +649,7 @@
             font-weight: 900;
             color: var(--bp-gelo);
             letter-spacing: -0.4px;
+            text-shadow: 0 0 18px rgba(56, 189, 248, 0.14);
         }
 
         .kpi-footer-meta {
@@ -627,7 +714,7 @@
 
         .doughnut-wrap {
             position: relative;
-            height: 220px;
+            height: 225px;
             width: 100%;
             display: flex;
             align-items: center;
@@ -638,11 +725,12 @@
             position: absolute;
             text-align: center;
             pointer-events: none;
+            margin-top: -10px;
         }
 
         .doughnut-center strong {
             display: block;
-            font-size: 18px;
+            font-size: 19px;
             font-weight: 900;
             color: var(--bp-gelo);
         }
@@ -697,7 +785,7 @@
         }
 
         table.os-table tbody tr:hover {
-            background: rgba(8, 24, 51, 0.85);
+            background: rgba(8, 24, 51, 0.88);
         }
 
         .btn-dl-row {
@@ -823,6 +911,27 @@
             color: var(--bp-gelo);
         }
 
+        /* Wrapper seguro para html2canvas (evita PDF em branco) */
+        .pdf-render-sandbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            opacity: 0.01;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        #osPrintDoc {
+            width: 794px;
+            padding: 32px 36px;
+            background: #ffffff;
+            color: #0f172a;
+            font-family: 'Inter', Arial, sans-serif;
+        }
+
         .ellca-official-footer {
             display: flex;
             align-items: center;
@@ -847,7 +956,7 @@
 <body class="tabular">
     <div class="drawer-backdrop" id="drawerBackdrop"></div>
 
-    <!-- DRAWER DO PORTAL (IGUAL AO GABARITO) -->
+    <!-- DRAWER DO PORTAL -->
     <aside class="side-drawer" id="portalDrawer" aria-label="Navegação do Portal">
         <div style="display:flex; justify-content:space-between; align-items:flex-start; padding-bottom:10px; border-bottom:1px solid var(--bp-borda-gelo);">
             <div>
@@ -1005,7 +1114,7 @@
         <!-- 4. KPIS -->
         <section class="top-kpis-grid">
             <div class="card-3d-wrap">
-                <div class="card-surface">
+                <div class="card-surface" style="--flash-dur: 6.8s; --flash-delay: 0.2s;">
                     <div class="card-body">
                         <div class="kpi-label-top">
                             <span>Valor Total das OS</span>
@@ -1021,7 +1130,7 @@
             </div>
 
             <div class="card-3d-wrap">
-                <div class="card-surface">
+                <div class="card-surface" style="--flash-dur: 7.4s; --flash-delay: 1.5s;">
                     <div class="card-body">
                         <div class="kpi-label-top">
                             <span>Ordens de Serviço</span>
@@ -1029,7 +1138,7 @@
                         </div>
                         <div class="kpi-val-main" id="kpiTotalOs">0</div>
                         <div class="kpi-footer-meta">
-                            <span id="kpiSubLinhas">0 linhas</span>
+                            <span id="kpiSubLinhas">0 registros</span>
                             <span class="bp-pill" id="kpiSubItens">0 itens</span>
                         </div>
                     </div>
@@ -1037,7 +1146,7 @@
             </div>
 
             <div class="card-3d-wrap">
-                <div class="card-surface">
+                <div class="card-surface" style="--flash-dur: 7.1s; --flash-delay: 2.8s;">
                     <div class="card-body">
                         <div class="kpi-label-top">
                             <span>Executado</span>
@@ -1053,7 +1162,7 @@
             </div>
 
             <div class="card-3d-wrap">
-                <div class="card-surface">
+                <div class="card-surface" style="--flash-dur: 7.8s; --flash-delay: 4.1s;">
                     <div class="card-body">
                         <div class="kpi-label-top">
                             <span>Pendente / Programado</span>
@@ -1069,19 +1178,19 @@
             </div>
         </section>
 
-        <!-- 5. GRÁFICOS PRINCIPAIS: RITMO + ACUMULADO | EFICIÊNCIA POR ENCARREGADO -->
+        <!-- 5. GRÁFICOS PRINCIPAIS: RITMO + ACUMULADO | EXECUTADO VS ABERTO POR ENCARREGADO -->
         <section class="charts-main-grid">
             <div class="card-3d-wrap">
-                <div class="card-surface">
+                <div class="card-surface" style="--flash-dur: 8.2s; --flash-delay: 1.0s;">
                     <div class="card-body">
                         <div class="card-header-bar">
                             <div>
                                 <div class="card-title">Ritmo Diário &amp; Acumulado de OS</div>
-                                <div class="card-sub">Comparativo entre volume diário e curva acumulada no período</div>
+                                <div class="card-sub">Curva diária com rótulos de dados e linha tracejada de acumulado</div>
                             </div>
                             <span class="bp-pill" id="badgeRitmoResumo">0 dias</span>
                         </div>
-                        <div style="height: 245px; width: 100%;">
+                        <div style="height: 250px; width: 100%;">
                             <canvas id="chartRitmoAcumulado"></canvas>
                         </div>
                     </div>
@@ -1089,16 +1198,16 @@
             </div>
 
             <div class="card-3d-wrap">
-                <div class="card-surface">
+                <div class="card-surface" style="--flash-dur: 8.6s; --flash-delay: 3.3s;">
                     <div class="card-body">
                         <div class="card-header-bar">
                             <div>
                                 <div class="card-title">Executado vs. Aberto por Encarregado</div>
-                                <div class="card-sub">Clique na barra para filtrar o encarregado</div>
+                                <div class="card-sub">Clique na barra para filtrar • Rótulos no topo</div>
                             </div>
                             <span class="bp-pill">Top 6</span>
                         </div>
-                        <div style="height: 245px; width: 100%;">
+                        <div style="height: 250px; width: 100%;">
                             <canvas id="chartEncarregadoStatus"></canvas>
                         </div>
                     </div>
@@ -1109,16 +1218,16 @@
         <!-- 6. GRÁFICOS SECUNDÁRIOS: SERVIÇOS (HORIZONTAL) | FROTA / VEÍCULO (ROSCA) -->
         <section class="charts-sub-grid">
             <div class="card-3d-wrap">
-                <div class="card-surface">
+                <div class="card-surface" style="--flash-dur: 7.9s; --flash-delay: 2.1s;">
                     <div class="card-body">
                         <div class="card-header-bar">
                             <div>
                                 <div class="card-title">Produção por Tipo de Serviço</div>
-                                <div class="card-sub">Ranking com participação percentual no total filtrado</div>
+                                <div class="card-sub">Valor e participação percentual no total filtrado</div>
                             </div>
                             <span class="bp-pill">Serviços</span>
                         </div>
-                        <div style="height: 220px; width: 100%;">
+                        <div style="height: 225px; width: 100%;">
                             <canvas id="chartServicosRank"></canvas>
                         </div>
                     </div>
@@ -1126,7 +1235,7 @@
             </div>
 
             <div class="card-3d-wrap">
-                <div class="card-surface">
+                <div class="card-surface" style="--flash-dur: 8.4s; --flash-delay: 4.6s;">
                     <div class="card-body">
                         <div class="card-header-bar">
                             <div>
@@ -1149,7 +1258,7 @@
 
         <!-- 7. TABELA DE OS -->
         <section class="card-3d-wrap">
-            <div class="card-surface">
+            <div class="card-surface" style="--flash-dur: 9.2s; --flash-delay: 0.8s;">
                 <div class="card-body">
                     <div class="card-header-bar">
                         <div class="card-title">Registro de Ordens de Serviço (OS)</div>
@@ -1183,7 +1292,7 @@
         </section>
 
         <footer class="ellca-official-footer">
-            <span><i class="fa-solid fa-shield-halved" style="color:var(--bp-azul-glow);"></i> Sistema ELLCA <strong>v2.7.0</strong> • Black Panther</span>
+            <span><i class="fa-solid fa-shield-halved" style="color:var(--bp-azul-glow);"></i> Sistema ELLCA <strong>v2.8.0</strong> • Black Panther</span>
         </footer>
     </div>
 
@@ -1216,9 +1325,9 @@
         </div>
     </div>
 
-    <!-- ÁREA OCULTA PARA EXPORTAÇÃO PDF -->
-    <div style="position: fixed; left: -9999px; top: 0;">
-        <div id="osPrintDoc" style="width: 794px; padding: 34px 38px; background: #ffffff; color: #0f172a; font-family: 'Inter', Arial, sans-serif;"></div>
+    <!-- SANDBOX SEGURO PARA GERAÇÃO DE PDF (EVITA PÁGINA EM BRANCO) -->
+    <div class="pdf-render-sandbox" id="pdfSandbox">
+        <div id="osPrintDoc"></div>
     </div>
 
     <script>
@@ -1252,6 +1361,12 @@
             let charts = {};
 
             const fmtBRL = (v) => (Number(v) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+            const fmtCurto = (v) => {
+                const n = Number(v) || 0;
+                if (n >= 1000000) return `${(n / 1000000).toFixed(1).replace('.', ',')}M`;
+                if (n >= 1000) return `${(n / 1000).toFixed(1).replace('.', ',')}k`;
+                return String(Math.round(n));
+            };
 
             function parseNum(v) {
                 if (typeof v === 'number') return v;
@@ -1440,6 +1555,19 @@
                 document.getElementById('kpiQtdMats').textContent = `${matsCount} mat.`;
             }
 
+            const tooltipModerno = {
+                enabled: true,
+                backgroundColor: 'rgba(8, 24, 51, 0.96)',
+                titleColor: '#f1f5f9',
+                bodyColor: '#cbd5e1',
+                borderColor: 'rgba(56, 189, 248, 0.55)',
+                borderWidth: 1,
+                padding: 10,
+                cornerRadius: 10,
+                boxPadding: 5,
+                usePointStyle: true
+            };
+
             function renderGraficos() {
                 Chart.defaults.color = '#cbd5e1';
                 Chart.defaults.font.family = 'Inter, sans-serif';
@@ -1473,17 +1601,25 @@
                                 label: modoGrafico === 'os' ? 'OS no Dia' : 'Produção no Dia (R$)',
                                 data: serieDiaria,
                                 borderColor: '#38bdf8',
-                                backgroundColor: 'rgba(56, 189, 248, 0.16)',
-                                borderWidth: 2.4,
-                                tension: 0.35,
+                                backgroundColor: 'rgba(56, 189, 248, 0.18)',
+                                borderWidth: 2.5,
+                                tension: 0.38,
                                 fill: true,
-                                pointRadius: 3.5,
+                                pointRadius: 4,
+                                pointHoverRadius: 6,
                                 pointBackgroundColor: '#f1f5f9',
+                                pointBorderColor: '#081833',
+                                pointBorderWidth: 1.5,
                                 datalabels: {
                                     align: 'top',
+                                    anchor: 'end',
+                                    offset: 3,
                                     color: '#f1f5f9',
+                                    backgroundColor: 'rgba(8, 24, 51, 0.85)',
+                                    borderRadius: 5,
+                                    padding: { top: 2, bottom: 2, left: 5, right: 5 },
                                     font: { size: 9, weight: '700' },
-                                    formatter: (v) => modoGrafico === 'os' ? v : (v >= 1000 ? `${(v / 1000).toFixed(1)}k` : v)
+                                    formatter: (v) => modoGrafico === 'os' ? `${v}` : fmtCurto(v)
                                 }
                             },
                             {
@@ -1491,10 +1627,11 @@
                                 data: serieAcumulada,
                                 borderColor: '#f1f5f9',
                                 borderDash: [5, 4],
-                                borderWidth: 1.8,
-                                tension: 0.35,
+                                borderWidth: 1.9,
+                                tension: 0.38,
                                 fill: false,
                                 pointRadius: 2.5,
+                                pointHoverRadius: 5,
                                 datalabels: { display: false }
                             }
                         ]
@@ -1502,15 +1639,12 @@
                     options: {
                         responsive: true,
                         maintainAspectRatio: false,
-                        layout: { padding: { top: 18, right: 10, left: 4, bottom: 0 } },
+                        interaction: { mode: 'index', intersect: false },
+                        layout: { padding: { top: 24, right: 12, left: 4, bottom: 0 } },
                         plugins: {
                             legend: { position: 'top', align: 'start', labels: { boxWidth: 10, font: { size: 10 }, color: '#f1f5f9' } },
                             tooltip: {
-                                backgroundColor: '#081833',
-                                titleColor: '#f1f5f9',
-                                bodyColor: '#cbd5e1',
-                                borderColor: 'rgba(241, 245, 249, 0.25)',
-                                borderWidth: 1,
+                                ...tooltipModerno,
                                 callbacks: {
                                     label: (ctx) => `${ctx.dataset.label}: ${modoGrafico === 'os' ? ctx.parsed.y + ' OS' : fmtBRL(ctx.parsed.y)}`
                                 }
@@ -1545,22 +1679,35 @@
                                 data: encTop.map(e => e[1].exec),
                                 backgroundColor: '#38bdf8',
                                 borderRadius: 6,
-                                datalabels: { display: false }
+                                datalabels: {
+                                    anchor: 'end',
+                                    align: 'top',
+                                    color: '#f1f5f9',
+                                    font: { size: 8.5, weight: '700' },
+                                    formatter: (v) => v > 0 ? fmtCurto(v) : ''
+                                }
                             },
                             {
                                 label: 'Em Aberto',
                                 data: encTop.map(e => e[1].aberto),
                                 backgroundColor: '#0f2954',
-                                borderColor: 'rgba(241, 245, 249, 0.35)',
+                                borderColor: 'rgba(241, 245, 249, 0.4)',
                                 borderWidth: 1,
                                 borderRadius: 6,
-                                datalabels: { display: false }
+                                datalabels: {
+                                    anchor: 'end',
+                                    align: 'top',
+                                    color: '#cbd5e1',
+                                    font: { size: 8.5, weight: '700' },
+                                    formatter: (v) => v > 0 ? fmtCurto(v) : ''
+                                }
                             }
                         ]
                     },
                     options: {
                         responsive: true,
                         maintainAspectRatio: false,
+                        layout: { padding: { top: 20, right: 6, left: 2, bottom: 0 } },
                         onClick: (_, els) => {
                             if (!els.length) return;
                             const nome = encTop[els[0].index]?.[0];
@@ -1572,8 +1719,10 @@
                         plugins: {
                             legend: { position: 'top', align: 'start', labels: { boxWidth: 10, font: { size: 10 }, color: '#f1f5f9' } },
                             tooltip: {
-                                backgroundColor: '#081833',
-                                callbacks: { label: (ctx) => `${ctx.dataset.label}: ${fmtBRL(ctx.parsed.y)}` }
+                                ...tooltipModerno,
+                                callbacks: {
+                                    label: (ctx) => `${ctx.dataset.label}: ${fmtBRL(ctx.parsed.y)}`
+                                }
                             }
                         },
                         scales: {
@@ -1583,7 +1732,7 @@
                     }
                 });
 
-                // 3. RANKING HORIZONTAL POR SERVIÇO COM %
+                // 3. RANKING HORIZONTAL POR SERVIÇO COM RÓTULO VALOR + %
                 const servMap = {};
                 let somaServ = 0;
                 filtrados.forEach(d => {
@@ -1601,8 +1750,8 @@
                         datasets: [{
                             label: 'Valor (R$)',
                             data: servTop.map(e => e[1]),
-                            backgroundColor: ['#38bdf8', '#2563eb', '#1e3a8a', '#0f2954', '#172554', '#081833'],
-                            borderColor: 'rgba(241, 245, 249, 0.25)',
+                            backgroundColor: ['#38bdf8', '#2563eb', '#1d4ed8', '#0f2954', '#172554', '#081833'],
+                            borderColor: 'rgba(241, 245, 249, 0.3)',
                             borderWidth: 1,
                             borderRadius: 7,
                             datalabels: {
@@ -1612,7 +1761,7 @@
                                 font: { size: 9.5, weight: '700' },
                                 formatter: (v) => {
                                     const pct = somaServ > 0 ? ((v / somaServ) * 100).toFixed(0) : 0;
-                                    return `${pct}%`;
+                                    return `${fmtCurto(v)} (${pct}%)`;
                                 }
                             }
                         }]
@@ -1621,12 +1770,17 @@
                         indexAxis: 'y',
                         responsive: true,
                         maintainAspectRatio: false,
-                        layout: { padding: { right: 42 } },
+                        layout: { padding: { right: 68 } },
                         plugins: {
                             legend: { display: false },
                             tooltip: {
-                                backgroundColor: '#081833',
-                                callbacks: { label: (ctx) => `${fmtBRL(ctx.parsed.x)}` }
+                                ...tooltipModerno,
+                                callbacks: {
+                                    label: (ctx) => {
+                                        const pct = somaServ > 0 ? ((ctx.parsed.x / somaServ) * 100).toFixed(1) : '0.0';
+                                        return `${fmtBRL(ctx.parsed.x)} (${pct}%)`;
+                                    }
+                                }
                             }
                         },
                         scales: {
@@ -1655,13 +1809,14 @@
                             backgroundColor: ['#f1f5f9', '#38bdf8', '#2563eb', '#0f2954', '#64748b'],
                             borderColor: '#04060c',
                             borderWidth: 2,
+                            hoverOffset: 6,
                             datalabels: {
                                 color: (ctx) => ctx.dataIndex === 0 || ctx.dataIndex === 1 ? '#04060c' : '#f1f5f9',
                                 font: { size: 10, weight: '800' },
                                 formatter: (v, ctx) => {
                                     const tot = ctx.dataset.data.reduce((a, b) => a + b, 0) || 1;
                                     const p = Math.round((v / tot) * 100);
-                                    return p >= 8 ? `${p}%` : '';
+                                    return p >= 7 ? `${p}%` : '';
                                 }
                             }
                         }]
@@ -1669,7 +1824,7 @@
                     options: {
                         responsive: true,
                         maintainAspectRatio: false,
-                        cutout: '62%',
+                        cutout: '64%',
                         onClick: (_, els) => {
                             if (!els.length) return;
                             const veic = veicEntries[els[0].index]?.[0];
@@ -1680,7 +1835,12 @@
                         },
                         plugins: {
                             legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 }, color: '#f1f5f9' } },
-                            tooltip: { backgroundColor: '#081833' }
+                            tooltip: {
+                                ...tooltipModerno,
+                                callbacks: {
+                                    label: (ctx) => `${ctx.label}: ${ctx.parsed} OS`
+                                }
+                            }
                         }
                     }
                 });
@@ -1758,65 +1918,114 @@
                 document.getElementById('modalOverlay').classList.add('active');
             }
 
-            function baixarPdfOs(item) {
-                if (!item) return;
+            function montarHtmlEspelhoOs(item) {
                 const itensOs = dadosOs.filter(d => d.os === item.os);
                 const lista = itensOs.length ? itensOs : [item];
                 const totalOs = lista.reduce((a, b) => a + b.valorTotal, 0);
                 const mats = dadosMats.filter(m => m.os === item.os || (item.nota && m.nota === item.nota));
-                const doc = document.getElementById('osPrintDoc');
 
-                doc.innerHTML = `
+                return `
                     <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #081833; padding-bottom:12px; margin-bottom:14px;">
                         <div>
                             <div style="font-size:18px; font-weight:900; color:#081833;">ELLCA ENGENHARIA</div>
-                            <div style="font-size:10.5px; color:#475569;">ESPELHO DE ORDEM DE SERVIÇO (OS)</div>
+                            <div style="font-size:10.5px; color:#475569; font-weight:600;">ESPELHO OFICIAL DE ORDEM DE SERVIÇO (OS)</div>
                         </div>
                         <div style="background:#081833; color:#f1f5f9; padding:8px 14px; border-radius:8px; text-align:right;">
-                            <div style="font-size:9px; text-transform:uppercase;">OS</div>
+                            <div style="font-size:9px; text-transform:uppercase; letter-spacing:0.6px;">ORDEM DE SERVIÇO</div>
                             <div style="font-size:17px; font-weight:900;">#${item.os}</div>
                         </div>
                     </div>
                     <table style="width:100%; border-collapse:collapse; font-size:10.5px; margin-bottom:14px;">
                         <tr>
-                            <td style="padding:6px 8px; border:1px solid #cbd5e1;"><strong>DATA:</strong> ${item.data || '-'}</td>
-                            <td style="padding:6px 8px; border:1px solid #cbd5e1;"><strong>EQUIPE:</strong> ${item.equipe || '-'}</td>
-                            <td style="padding:6px 8px; border:1px solid #cbd5e1;"><strong>SITUAÇÃO:</strong> ${item.situacao || '-'}</td>
+                            <td style="padding:7px 9px; border:1px solid #cbd5e1;"><strong>DATA:</strong> ${item.data || '-'}</td>
+                            <td style="padding:7px 9px; border:1px solid #cbd5e1;"><strong>EQUIPE:</strong> ${item.equipe || '-'}</td>
+                            <td style="padding:7px 9px; border:1px solid #cbd5e1;"><strong>SITUAÇÃO:</strong> ${item.situacao || '-'}</td>
                         </tr>
                         <tr>
-                            <td style="padding:6px 8px; border:1px solid #cbd5e1;"><strong>ENCARREGADO:</strong> ${item.encarregado || '-'}</td>
-                            <td style="padding:6px 8px; border:1px solid #cbd5e1;"><strong>SUPERVISOR:</strong> ${item.supervisor || '-'}</td>
-                            <td style="padding:6px 8px; border:1px solid #cbd5e1;"><strong>NOTA:</strong> ${item.nota || '-'}</td>
+                            <td style="padding:7px 9px; border:1px solid #cbd5e1;"><strong>ENCARREGADO:</strong> ${item.encarregado || '-'}</td>
+                            <td style="padding:7px 9px; border:1px solid #cbd5e1;"><strong>SUPERVISOR:</strong> ${item.supervisor || '-'}</td>
+                            <td style="padding:7px 9px; border:1px solid #cbd5e1;"><strong>NOTA / SI:</strong> ${item.nota || '-'} ${item.si ? '/ ' + item.si : ''}</td>
                         </tr>
                         <tr>
-                            <td colspan="3" style="padding:6px 8px; border:1px solid #cbd5e1;"><strong>LOCAL:</strong> ${item.bairro || '-'} — ${item.endereco || '-'}</td>
+                            <td colspan="3" style="padding:7px 9px; border:1px solid #cbd5e1;"><strong>LOCAL:</strong> ${item.bairro || '-'} — ${item.endereco || '-'}</td>
                         </tr>
                     </table>
                     <table style="width:100%; border-collapse:collapse; font-size:10.5px; margin-bottom:14px;">
                         <thead>
-                            <tr style="background:#e2e8f0;">
-                                <th style="padding:6px 8px; border:1px solid #cbd5e1; text-align:left;">Serviço</th>
-                                <th style="padding:6px 8px; border:1px solid #cbd5e1; text-align:center;">Qtde.</th>
-                                <th style="padding:6px 8px; border:1px solid #cbd5e1; text-align:right;">Unit.</th>
-                                <th style="padding:6px 8px; border:1px solid #cbd5e1; text-align:right;">Total</th>
+                            <tr style="background:#e2e8f0; color:#0f172a;">
+                                <th style="padding:7px 9px; border:1px solid #cbd5e1; text-align:left;">Serviço</th>
+                                <th style="padding:7px 9px; border:1px solid #cbd5e1; text-align:center;">Qtde.</th>
+                                <th style="padding:7px 9px; border:1px solid #cbd5e1; text-align:right;">Unit.</th>
+                                <th style="padding:7px 9px; border:1px solid #cbd5e1; text-align:right;">Total</th>
                             </tr>
                         </thead>
                         <tbody>
-                            ${lista.map(l => `<tr><td style="padding:6px 8px; border:1px solid #cbd5e1;">${l.tipoServico}</td><td style="padding:6px 8px; border:1px solid #cbd5e1; text-align:center;">${l.qtde}</td><td style="padding:6px 8px; border:1px solid #cbd5e1; text-align:right;">${fmtBRL(l.valorUnit)}</td><td style="padding:6px 8px; border:1px solid #cbd5e1; text-align:right;"><strong>${fmtBRL(l.valorTotal)}</strong></td></tr>`).join('')}
-                            <tr style="background:#f1f5f9;"><td colspan="3" style="padding:7px 8px; border:1px solid #cbd5e1; text-align:right;"><strong>TOTAL DA OS:</strong></td><td style="padding:7px 8px; border:1px solid #cbd5e1; text-align:right;"><strong>${fmtBRL(totalOs)}</strong></td></tr>
+                            ${lista.map(l => `
+                                <tr>
+                                    <td style="padding:7px 9px; border:1px solid #cbd5e1;">${l.tipoServico || '-'}</td>
+                                    <td style="padding:7px 9px; border:1px solid #cbd5e1; text-align:center;">${l.qtde}</td>
+                                    <td style="padding:7px 9px; border:1px solid #cbd5e1; text-align:right;">${fmtBRL(l.valorUnit)}</td>
+                                    <td style="padding:7px 9px; border:1px solid #cbd5e1; text-align:right;"><strong>${fmtBRL(l.valorTotal)}</strong></td>
+                                </tr>
+                            `).join('')}
+                            <tr style="background:#f1f5f9;">
+                                <td colspan="3" style="padding:8px 9px; border:1px solid #cbd5e1; text-align:right;"><strong>TOTAL DA OS:</strong></td>
+                                <td style="padding:8px 9px; border:1px solid #cbd5e1; text-align:right;"><strong>${fmtBRL(totalOs)}</strong></td>
+                            </tr>
                         </tbody>
                     </table>
-                    <div style="font-size:10px; color:#475569;"><strong>Observações:</strong> ${item.observacoes || 'Sem observações.'}</div>
-                    ${mats.length ? `<div style="margin-top:12px; font-size:10px;"><strong>Materiais:</strong> ${mats.map(m => `${m.codigo} (${m.descricao} - ${m.qtde} ${m.un})`).join(' | ')}</div>` : ''}
+                    <div style="font-size:10px; color:#334155; padding:8px 10px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px;">
+                        <strong>Observações:</strong> ${item.observacoes || 'Sem observações registradas.'}
+                    </div>
+                    ${mats.length ? `<div style="margin-top:12px; font-size:10px; color:#0f172a;"><strong>Materiais vinculados:</strong> ${mats.map(m => `${m.codigo} (${m.descricao} — ${m.qtde} ${m.un})`).join(' | ')}</div>` : ''}
                 `;
+            }
 
+            async function baixarPdfOs(item) {
+                if (!item) return;
+                const sandbox = document.getElementById('pdfSandbox');
+                const doc = document.getElementById('osPrintDoc');
                 const nome = `OS_${item.os}_${(item.equipe || 'ELLCA').replace(/\s+/g, '_')}.pdf`;
-                if (typeof html2pdf !== 'undefined') {
-                    html2pdf().set({ margin: 8, filename: nome, html2canvas: { scale: 2 }, jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' } }).from(doc).save();
-                } else {
-                    const w = window.open('', '_blank');
-                    w.document.write(`<html><body onload="window.print()">${doc.innerHTML}</body></html>`);
-                    w.document.close();
+
+                doc.innerHTML = montarHtmlEspelhoOs(item);
+
+                // Torna o sandbox temporariamente renderizável pelo html2canvas sem estourar o layout
+                sandbox.style.opacity = '1';
+                sandbox.style.width = '794px';
+                sandbox.style.height = 'auto';
+                sandbox.style.zIndex = '-1';
+
+                await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+
+                try {
+                    if (typeof html2pdf !== 'undefined') {
+                        await html2pdf().set({
+                            margin: 8,
+                            filename: nome,
+                            image: { type: 'jpeg', quality: 0.98 },
+                            html2canvas: {
+                                scale: 2,
+                                useCORS: true,
+                                backgroundColor: '#ffffff',
+                                scrollX: 0,
+                                scrollY: 0,
+                                windowWidth: 794
+                            },
+                            jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+                        }).from(doc).save();
+                    } else {
+                        throw new Error('html2pdf indisponível');
+                    }
+                } catch (err) {
+                    const w = window.open('', '_blank', 'width=820,height=900');
+                    if (w) {
+                        w.document.write(`<!DOCTYPE html><html><head><title>OS #${item.os}</title></head><body style="margin:0;background:#fff;">${doc.outerHTML}<script>window.onload=function(){window.print();}<\/script></body></html>`);
+                        w.document.close();
+                    }
+                } finally {
+                    sandbox.style.opacity = '0.01';
+                    sandbox.style.width = '1px';
+                    sandbox.style.height = '1px';
                 }
             }
 
@@ -1835,8 +2044,8 @@
                 if (!surf) return;
                 wrap.addEventListener('mousemove', (e) => {
                     const r = wrap.getBoundingClientRect();
-                    surf.style.setProperty('--ry', `${(((e.clientX - r.left) / r.width - 0.5) * 2.5).toFixed(2)}deg`);
-                    surf.style.setProperty('--rx', `${(-((e.clientY - r.top) / r.height - 0.5) * 2.5).toFixed(2)}deg`);
+                    surf.style.setProperty('--ry', `${(((e.clientX - r.left) / r.width - 0.5) * 2.8).toFixed(2)}deg`);
+                    surf.style.setProperty('--rx', `${(-((e.clientY - r.top) / r.height - 0.5) * 2.8).toFixed(2)}deg`);
                 });
                 wrap.addEventListener('mouseleave', () => { surf.style.setProperty('--ry', '0deg'); surf.style.setProperty('--rx', '0deg'); });
             });

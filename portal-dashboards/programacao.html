@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-PT">
+<html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8" />
@@ -16,13 +16,15 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
     <style>
-        /* ================= BLACK PANTHER (PRETO + AZUL DARK + BRANCO GELO) ================= */
+        /* ================= BLACK PANTHER DARK PREMIUM (PRETO + AZUL DARK + BRANCO GELO + ACENTOS) ================= */
         :root {
             --bp-black: #04060c;
             --bp-carbon: #080d18;
             --bp-azul-dark: #081833;
             --bp-azul-mid: #0f2954;
+            --bp-royal: #2563eb;
             --bp-azul-glow: #38bdf8;
+            --bp-amber-dark: #f59e0b;
             --bp-gelo: #f1f5f9;
             --bp-gelo-soft: #cbd5e1;
             --bp-muted: #94a3b8;
@@ -79,9 +81,9 @@
         body {
             background-color: var(--bp-black);
             background-image:
-                radial-gradient(ellipse 80% 45% at 50% -5%, rgba(15, 41, 84, 0.55) 0%, transparent 65%),
+                radial-gradient(ellipse 80% 45% at 50% -5%, rgba(15, 41, 84, 0.58) 0%, transparent 65%),
                 radial-gradient(ellipse 55% 38% at 88% 8%, rgba(56, 189, 248, 0.14) 0%, transparent 60%),
-                radial-gradient(ellipse 45% 32% at 12% 75%, rgba(8, 24, 51, 0.55) 0%, transparent 65%);
+                radial-gradient(ellipse 45% 32% at 12% 75%, rgba(37, 99, 235, 0.12) 0%, transparent 65%);
             color: var(--bp-gelo);
             min-height: 100vh;
             padding: 14px 20px 30px;
@@ -631,6 +633,12 @@
             box-shadow: 0 0 12px rgba(56, 189, 248, 0.18);
         }
 
+        .kpi-icon-pill.amber {
+            background: rgba(245, 158, 11, 0.14);
+            border-color: rgba(245, 158, 11, 0.42);
+            color: #fbbf24;
+        }
+
         .kpi-val-main {
             font-size: 22px;
             font-weight: 900;
@@ -666,7 +674,13 @@
             border-color: #ffffff;
         }
 
-        /* ================= CAMPO DE IA ================= */
+        .bp-pill.amber {
+            background: rgba(245, 158, 11, 0.14);
+            border-color: rgba(245, 158, 11, 0.42);
+            color: #fbbf24;
+        }
+
+        /* ================= ÁREA DE IA (FEEDBACKS OPERACIONAIS) ================= */
         .ai-panel-body {
             display: flex;
             flex-direction: column;
@@ -695,17 +709,53 @@
             color: var(--bp-azul-glow);
         }
 
-        .ai-insight-box {
-            padding: 10px 13px;
-            border-radius: 11px;
-            background: rgba(4, 6, 12, 0.82);
-            border: 1px solid rgba(56, 189, 248, 0.24);
-            font-size: 11.5px;
-            line-height: 1.48;
-            color: var(--bp-gelo-soft);
+        .ai-feedback-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
         }
 
-        .ai-insight-box strong {
+        .ai-feedback-card {
+            padding: 10px 12px;
+            border-radius: 11px;
+            background: rgba(4, 6, 12, 0.85);
+            border: 1px solid rgba(56, 189, 248, 0.22);
+            font-size: 11.5px;
+            line-height: 1.45;
+            color: var(--bp-gelo-soft);
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .ai-feedback-card.accent-royal {
+            border-color: rgba(37, 99, 235, 0.42);
+        }
+
+        .ai-feedback-card.accent-amber {
+            border-color: rgba(245, 158, 11, 0.36);
+        }
+
+        .ai-feedback-head {
+            font-size: 9.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.45px;
+            color: var(--bp-azul-glow);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .ai-feedback-card.accent-royal .ai-feedback-head {
+            color: #60a5fa;
+        }
+
+        .ai-feedback-card.accent-amber .ai-feedback-head {
+            color: #fbbf24;
+        }
+
+        .ai-feedback-card strong {
             color: var(--bp-gelo);
         }
 
@@ -713,10 +763,11 @@
             display: flex;
             flex-wrap: wrap;
             gap: 6px;
+            align-items: center;
         }
 
         .ai-chip-btn {
-            padding: 4px 9px;
+            padding: 4px 10px;
             border-radius: 999px;
             border: 1px solid var(--bp-borda-gelo);
             background: rgba(8, 24, 51, 0.72);
@@ -727,54 +778,11 @@
             transition: all 0.16s ease;
         }
 
-        .ai-chip-btn:hover {
+        .ai-chip-btn:hover,
+        .ai-chip-btn.active {
             border-color: var(--bp-azul-glow);
-            color: #ffffff;
-            background: var(--bp-azul-mid);
-        }
-
-        .ai-input-row {
-            display: flex;
-            gap: 8px;
-            align-items: center;
-        }
-
-        .ai-input {
-            flex: 1;
-            height: 34px;
-            border-radius: 8px;
-            background: var(--bp-black);
-            border: 1px solid var(--bp-borda-gelo);
-            color: var(--bp-gelo);
-            font-size: 11.5px;
-            padding: 0 12px;
-            outline: none;
-        }
-
-        .ai-input:focus {
-            border-color: var(--bp-azul-glow);
-        }
-
-        .ai-send-btn {
-            height: 34px;
-            padding: 0 14px;
-            border-radius: 8px;
-            border: 1px solid #ffffff;
-            background: var(--bp-gelo);
-            color: var(--bp-black);
-            font-size: 10.5px;
-            font-weight: 800;
-            text-transform: uppercase;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            white-space: nowrap;
-            transition: all 0.16s ease;
-        }
-
-        .ai-send-btn:hover {
-            background: #ffffff;
+            color: #04060c;
+            background: var(--bp-azul-glow);
         }
 
         /* ================= GRÁFICOS ================= */
@@ -1078,6 +1086,7 @@
 
         @media (max-width: 1180px) {
             .charts-sub-grid { grid-template-columns: 1fr 1fr; }
+            .ai-feedback-grid { grid-template-columns: 1fr; }
         }
 
         @media (max-width: 1120px) {
@@ -1176,12 +1185,12 @@
                     </div>
                     <div>
                         <h1 class="hero-main-title">DASHBOARD ORDEM DE SERVIÇO (OS) &amp; EXECUÇÃO</h1>
-                        <p class="hero-subtitle" id="lblStatusFonte">A ligar à base de Ordens de Serviço...</p>
+                        <p class="hero-subtitle" id="lblStatusFonte">Conectando à base de Ordens de Serviço...</p>
                     </div>
                 </div>
 
                 <span class="live-badge" id="syncBadge">
-                    <i class="fa-solid fa-circle-notch fa-spin"></i> A sincronizar...
+                    <i class="fa-solid fa-circle-notch fa-spin"></i> Sincronizando...
                 </span>
             </div>
 
@@ -1239,8 +1248,8 @@
                     <select id="filterSituacao" class="filter-control"><option value="">Todas</option></select>
                 </div>
                 <div class="filter-field">
-                    <label><i class="fa-solid fa-magnifying-glass"></i> Pesquisa</label>
-                    <input type="text" id="filterBusca" class="filter-control" placeholder="OS, Nota, Equipa, Bairro..." />
+                    <label><i class="fa-solid fa-magnifying-glass"></i> Busca</label>
+                    <input type="text" id="filterBusca" class="filter-control" placeholder="OS, Nota, Equipe, Bairro..." />
                 </div>
                 <div class="filter-field" style="justify-content:flex-end;">
                     <button type="button" class="btn-clear-filters" id="btnLimpar">
@@ -1277,7 +1286,7 @@
                         </div>
                         <div class="kpi-val-main" id="kpiTotalOs">0</div>
                         <div class="kpi-footer-meta">
-                            <span id="kpiSubLinhas">0 registos</span>
+                            <span id="kpiSubLinhas">0 registros</span>
                             <span class="bp-pill" id="kpiSubItens">0 itens</span>
                         </div>
                     </div>
@@ -1305,50 +1314,35 @@
                     <div class="card-body">
                         <div class="kpi-label-top">
                             <span>Pendente / Programado</span>
-                            <span class="kpi-icon-pill"><i class="fa-solid fa-clock"></i></span>
+                            <span class="kpi-icon-pill amber"><i class="fa-solid fa-clock"></i></span>
                         </div>
                         <div class="kpi-val-main" id="kpiValorAberto">R$ 0,00</div>
                         <div class="kpi-footer-meta">
                             <span id="kpiQtdAberto">0 OS em aberto</span>
-                            <span class="bp-pill" id="kpiQtdMats">0 mat.</span>
+                            <span class="bp-pill amber" id="kpiQtdMats">0 mat.</span>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 4B. CAMPO DE IA (RESUMO & PERGUNTAS SOBRE A BASE FILTRADA) -->
+        <!-- 4B. ÁREA DE IA — FEEDBACKS OPERACIONAIS -->
         <section class="card-3d-wrap">
             <div class="card-surface chart-card">
                 <div class="card-body ai-panel-body">
                     <div class="ai-top-bar">
                         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                            <span class="ai-badge"><i class="fa-solid fa-sparkles"></i> IA OPERACIONAL</span>
-                            <span class="card-title">Assistente de Execução &amp; OS</span>
+                            <span class="ai-badge"><i class="fa-solid fa-sparkles"></i> IA · FEEDBACKS OPERACIONAIS</span>
+                            <span class="card-title">Leitura Automática do Recorte</span>
                         </div>
-                        <button type="button" class="hero-btn" id="btnResumoIa" style="height:26px; padding:0 10px; font-size:9.5px;">
-                            <i class="fa-solid fa-wand-magic-sparkles"></i> ATUALIZAR RESUMO
-                        </button>
+                        <div class="ai-chips-row">
+                            <button type="button" class="ai-chip-btn active" data-foco="geral">Visão Geral</button>
+                            <button type="button" class="ai-chip-btn" data-foco="equipes">Encarregados &amp; Frota</button>
+                            <button type="button" class="ai-chip-btn" data-foco="territorio">Bairros &amp; Pendências</button>
+                        </div>
                     </div>
 
-                    <div class="ai-insight-box" id="aiRespostaBox">
-                        A calcular leitura operacional das Ordens de Serviço...
-                    </div>
-
-                    <div class="ai-chips-row">
-                        <button type="button" class="ai-chip-btn" data-pergunta="Resumo da execução">Resumo da execução</button>
-                        <button type="button" class="ai-chip-btn" data-pergunta="Quem lidera em valor e execução?">Encarregados e execução</button>
-                        <button type="button" class="ai-chip-btn" data-pergunta="Quais bairros têm maior produção?">Bairros com maior produção</button>
-                        <button type="button" class="ai-chip-btn" data-pergunta="O que está pendente ou programado?">Pendências e aberto</button>
-                    </div>
-
-                    <form class="ai-input-row" id="aiForm">
-                        <input type="text" id="aiInput" class="ai-input"
-                               placeholder="Pergunte algo sobre as OS filtradas (ex.: qual bairro tem mais valor, pendências, ticket médio...)" />
-                        <button type="submit" class="ai-send-btn">
-                            <i class="fa-solid fa-paper-plane"></i> PERGUNTAR
-                        </button>
-                    </form>
+                    <div class="ai-feedback-grid" id="aiFeedbackGrid"></div>
                 </div>
             </div>
         </section>
@@ -1453,8 +1447,8 @@
             <div class="card-surface chart-card">
                 <div class="card-body">
                     <div class="card-header-bar">
-                        <div class="card-title">Registo de Ordens de Serviço (OS)</div>
-                        <div class="card-sub" id="lblTabelaQtd">0 registos • Use Visualizar para abrir o espelho ou Imprimir para gerar o PDF</div>
+                        <div class="card-title">Registro de Ordens de Serviço (OS)</div>
+                        <div class="card-sub" id="lblTabelaQtd">0 registros • Use Visualizar para abrir o espelho ou Imprimir para gerar o PDF</div>
                     </div>
 
                     <div class="table-wrap">
@@ -1463,7 +1457,7 @@
                                 <tr>
                                     <th>OS</th>
                                     <th>Data</th>
-                                    <th>Equipa</th>
+                                    <th>Equipe</th>
                                     <th>Veíc.</th>
                                     <th>Encarregado</th>
                                     <th>Supervisor</th>
@@ -1547,6 +1541,7 @@
             let filtrados = [];
             let osSelecionada = null;
             let modoGrafico = 'valor';
+            let focoFeedbackIa = 'geral';
             let charts = {};
 
             const fmtBRL = (v) => (Number(v) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -1617,7 +1612,7 @@
 
             async function carregarDados() {
                 const badge = document.getElementById('syncBadge');
-                badge.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> A sincronizar...';
+                badge.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Sincronizando...';
 
                 try {
                     const [tabProg, tabMat] = await Promise.all([
@@ -1660,7 +1655,7 @@
                     dadosOs = rows;
                     dadosMats = mats;
                     badge.innerHTML = `<i class="fa-solid fa-circle-check"></i> Ao Vivo`;
-                    document.getElementById('lblStatusFonte').textContent = `Base de Ordens de Serviço ligada • ${dadosOs.length} registos`;
+                    document.getElementById('lblStatusFonte').textContent = `Base de Ordens de Serviço conectada • ${dadosOs.length} registros`;
                 } catch (e) {
                     dadosOs = FALLBACK_OS.map(item => ({ ...item, ...extrairData(item.data), data: extrairData(item.data).exib }));
                     dadosMats = [];
@@ -1724,7 +1719,7 @@
                 });
 
                 renderKpis();
-                atualizarResumoIa();
+                renderFeedbacksIa();
                 renderGraficos();
                 renderTabela();
             }
@@ -1753,7 +1748,7 @@
                 document.getElementById('kpiTaxaExec').textContent = `${pctExecOs.toFixed(1).replace('.', ',')}% exec.`;
 
                 document.getElementById('kpiTotalOs').textContent = osCount;
-                document.getElementById('kpiSubLinhas').textContent = `${filtrados.length} registos`;
+                document.getElementById('kpiSubLinhas').textContent = `${filtrados.length} registros`;
                 document.getElementById('kpiSubItens').textContent = `${itensCount} itens`;
 
                 document.getElementById('kpiValorExec').textContent = fmtBRL(valExec);
@@ -1765,94 +1760,126 @@
                 document.getElementById('kpiQtdMats').textContent = `${matsCount} mat.`;
             }
 
-            // ================= IA OPERACIONAL LOCAL SOBRE OS DADOS FILTRADOS =================
-            function gerarResumoAutomatico() {
+            // ================= FEEDBACKS AUTOMÁTICOS DE IA =================
+            function renderFeedbacksIa() {
+                const grid = document.getElementById('aiFeedbackGrid');
                 if (!filtrados.length) {
-                    return 'Nenhuma OS encontrada com os filtros atuais. Limpe os filtros para analisar a base completa.';
-                }
-                const totalVal = filtrados.reduce((a, b) => a + b.valorTotal, 0);
-                const osCount = new Set(filtrados.map(d => d.os)).size;
-                const execRows = filtrados.filter(d => isExecutada(d.situacao));
-                const valExec = execRows.reduce((a, b) => a + b.valorTotal, 0);
-                const pctExec = totalVal > 0 ? ((valExec / totalVal) * 100).toFixed(1).replace('.', ',') : '0,0';
-
-                const encMap = {};
-                const bairroMap = {};
-                filtrados.forEach(d => {
-                    const e = d.encarregado || 'NÃO DEFINIDO';
-                    encMap[e] = (encMap[e] || 0) + d.valorTotal;
-                    const b = d.bairro || 'NÃO INFORMADO';
-                    bairroMap[b] = (bairroMap[b] || 0) + d.valorTotal;
-                });
-
-                const topEnc = Object.entries(encMap).sort((a, b) => b[1] - a[1])[0];
-                const topBairro = Object.entries(bairroMap).sort((a, b) => b[1] - a[1])[0];
-
-                return `Com <strong>${osCount} OS</strong> (${filtrados.length} registos) somando <strong>${fmtBRL(totalVal)}</strong>, o executado representa <strong>${pctExec}%</strong> (<strong>${fmtBRL(valExec)}</strong>). Destaque de produção para o encarregado <strong>${topEnc ? topEnc[0] : '-'}</strong> (${topEnc ? fmtBRL(topEnc[1]) : 'R$ 0,00'}) e para o bairro <strong>${topBairro ? topBairro[0] : '-'}</strong> (${topBairro ? fmtBRL(topBairro[1]) : 'R$ 0,00'}).`;
-            }
-
-            function atualizarResumoIa() {
-                document.getElementById('aiRespostaBox').innerHTML = gerarResumoAutomatico();
-            }
-
-            function responderPerguntaIa(pergunta) {
-                const box = document.getElementById('aiRespostaBox');
-                if (!filtrados.length) {
-                    box.innerHTML = 'Não há OS no recorte atual para responder.';
+                    grid.innerHTML = `
+                        <div class="ai-feedback-card" style="grid-column:1/-1;">
+                            <div class="ai-feedback-head"><i class="fa-solid fa-circle-info"></i> SEM DADOS NO FILTRO</div>
+                            <span>Nenhuma Ordem de Serviço corresponde aos filtros selecionados.</span>
+                        </div>`;
                     return;
                 }
 
-                const p = String(pergunta || '').toLowerCase();
                 const totalVal = filtrados.reduce((a, b) => a + b.valorTotal, 0);
                 const osCount = new Set(filtrados.map(d => d.os)).size;
                 const execRows = filtrados.filter(d => isExecutada(d.situacao));
                 const abertoRows = filtrados.filter(d => !isExecutada(d.situacao));
                 const valExec = execRows.reduce((a, b) => a + b.valorTotal, 0);
                 const valAberto = abertoRows.reduce((a, b) => a + b.valorTotal, 0);
+                const pctExecVal = totalVal > 0 ? ((valExec / totalVal) * 100).toFixed(1).replace('.', ',') : '0,0';
 
-                if (p.includes('bairro') || p.includes('região') || p.includes('regiao') || p.includes('local')) {
-                    const bMap = {};
-                    filtrados.forEach(d => {
-                        const k = d.bairro || 'NÃO INFORMADO';
-                        if (!bMap[k]) bMap[k] = { val: 0, os: new Set() };
-                        bMap[k].val += d.valorTotal;
-                        bMap[k].os.add(d.os);
-                    });
-                    const top3 = Object.entries(bMap).sort((a, b) => b[1].val - a[1].val).slice(0, 3);
-                    box.innerHTML = `<strong>Top bairros por valor:</strong> ` + top3.map(([nome, info], idx) =>
-                        `${idx + 1}º <strong>${nome}</strong> (${info.os.size} OS • ${fmtBRL(info.val)})`
-                    ).join(' • ') + '.';
-                    return;
+                const encMap = {};
+                const veicMap = {};
+                const bairroMap = {};
+                const servMap = {};
+
+                filtrados.forEach(d => {
+                    const e = d.encarregado || 'NÃO DEFINIDO';
+                    encMap[e] = (encMap[e] || 0) + d.valorTotal;
+
+                    const v = d.tipoVeiculo || 'N/A';
+                    veicMap[v] = (veicMap[v] || 0) + 1;
+
+                    const b = d.bairro || 'NÃO INFORMADO';
+                    if (!bairroMap[b]) bairroMap[b] = { val: 0, os: new Set() };
+                    bairroMap[b].val += d.valorTotal;
+                    bairroMap[b].os.add(d.os);
+
+                    const s = d.tipoServico || 'OUTROS';
+                    servMap[s] = (servMap[s] || 0) + d.valorTotal;
+                });
+
+                const topEnc = Object.entries(encMap).sort((a, b) => b[1] - a[1])[0];
+                const topVeic = Object.entries(veicMap).sort((a, b) => b[1] - a[1])[0];
+                const topBairro = Object.entries(bairroMap).sort((a, b) => b[1].val - a[1].val)[0];
+                const topServ = Object.entries(servMap).sort((a, b) => b[1] - a[1])[0];
+                const osAberto = new Set(abertoRows.map(d => d.os)).size;
+
+                let cards = [];
+
+                if (focoFeedbackIa === 'equipes') {
+                    cards = [
+                        {
+                            cls: '',
+                            icon: 'fa-user-helmet-safety',
+                            head: 'LÍDER POR VALOR',
+                            text: `<strong>${topEnc ? topEnc[0] : '-'}</strong> concentra <strong>${topEnc ? fmtBRL(topEnc[1]) : 'R$ 0,00'}</strong> do montante filtrado.`
+                        },
+                        {
+                            cls: 'accent-royal',
+                            icon: 'fa-truck-pickup',
+                            head: 'FROTA EM DESTAQUE',
+                            text: `Veículo <strong>${topVeic ? topVeic[0] : '-'}</strong> lidera o volume com <strong>${topVeic ? topVeic[1] : 0}</strong> registros operacionais.`
+                        },
+                        {
+                            cls: 'accent-amber',
+                            icon: 'fa-bolt',
+                            head: 'SERVIÇO PRINCIPAL',
+                            text: `<strong>${topServ ? topServ[0] : '-'}</strong> responde por <strong>${topServ ? fmtBRL(topServ[1]) : 'R$ 0,00'}</strong> do valor total.`
+                        }
+                    ];
+                } else if (focoFeedbackIa === 'territorio') {
+                    cards = [
+                        {
+                            cls: '',
+                            icon: 'fa-location-dot',
+                            head: 'BAIRRO DE MAIOR PESO',
+                            text: `<strong>${topBairro ? topBairro[0] : '-'}</strong> soma <strong>${topBairro ? fmtBRL(topBairro[1].val) : 'R$ 0,00'}</strong> em <strong>${topBairro ? topBairro[1].os.size : 0} OS</strong>.`
+                        },
+                        {
+                            cls: 'accent-amber',
+                            icon: 'fa-clock',
+                            head: 'CARTEIRA EM ABERTO',
+                            text: `<strong>${osAberto} OS</strong> ainda pendentes/programadas somam <strong>${fmtBRL(valAberto)}</strong>.`
+                        },
+                        {
+                            cls: 'accent-royal',
+                            icon: 'fa-circle-check',
+                            head: 'CONVERSÃO FINANCEIRA',
+                            text: `<strong>${pctExecVal}%</strong> do valor total já foi convertido em execução (<strong>${fmtBRL(valExec)}</strong>).`
+                        }
+                    ];
+                } else {
+                    cards = [
+                        {
+                            cls: '',
+                            icon: 'fa-chart-line',
+                            head: 'RITMO DE EXECUÇÃO',
+                            text: `<strong>${fmtBRL(valExec)}</strong> executados (<strong>${pctExecVal}%</strong>) de <strong>${fmtBRL(totalVal)}</strong> em <strong>${osCount} OS</strong>.`
+                        },
+                        {
+                            cls: 'accent-royal',
+                            icon: 'fa-award',
+                            head: 'DESTAQUE OPERACIONAL',
+                            text: `<strong>${topEnc ? topEnc[0] : '-'}</strong> lidera em valor (<strong>${topEnc ? fmtBRL(topEnc[1]) : 'R$ 0,00'}</strong>), com foco em <strong>${topBairro ? topBairro[0] : '-'}</strong>.`
+                        },
+                        {
+                            cls: 'accent-amber',
+                            icon: 'fa-bell',
+                            head: 'ATENÇÃO A PENDÊNCIAS',
+                            text: `<strong>${osAberto} OS</strong> em aberto totalizam <strong>${fmtBRL(valAberto)}</strong> aguardando conclusão.`
+                        }
+                    ];
                 }
 
-                if (p.includes('encarregado') || p.includes('lider') || p.includes('líder') || p.includes('equipa') || p.includes('equipe')) {
-                    const eMap = {};
-                    filtrados.forEach(d => {
-                        const k = d.encarregado || 'NÃO DEFINIDO';
-                        if (!eMap[k]) eMap[k] = { total: 0, exec: 0 };
-                        eMap[k].total += d.valorTotal;
-                        if (isExecutada(d.situacao)) eMap[k].exec += d.valorTotal;
-                    });
-                    const top3 = Object.entries(eMap).sort((a, b) => b[1].total - a[1].total).slice(0, 3);
-                    box.innerHTML = `<strong>Destaques por encarregado:</strong> ` + top3.map(([nome, info], idx) =>
-                        `${idx + 1}º <strong>${nome}</strong> — Total <strong>${fmtBRL(info.total)}</strong> (Exec.: ${fmtBRL(info.exec)})`
-                    ).join(' • ') + '.';
-                    return;
-                }
-
-                if (p.includes('pendente') || p.includes('aberto') || p.includes('programad')) {
-                    const osAb = new Set(abertoRows.map(d => d.os)).size;
-                    box.innerHTML = `Há <strong>${osAb} OS</strong> em aberto/programadas (${abertoRows.length} registos), somando <strong>${fmtBRL(valAberto)}</strong> contra <strong>${fmtBRL(valExec)}</strong> já executados.`;
-                    return;
-                }
-
-                if (p.includes('ticket')) {
-                    const ticket = osCount > 0 ? totalVal / osCount : 0;
-                    box.innerHTML = `O ticket médio por OS no filtro atual é de <strong>${fmtBRL(ticket)}</strong> considerando <strong>${osCount} OS</strong> e <strong>${fmtBRL(totalVal)}</strong> totais.`;
-                    return;
-                }
-
-                box.innerHTML = gerarResumoAutomatico();
+                grid.innerHTML = cards.map(c => `
+                    <div class="ai-feedback-card ${c.cls}">
+                        <div class="ai-feedback-head"><i class="fa-solid ${c.icon}"></i> ${c.head}</div>
+                        <span>${c.text}</span>
+                    </div>
+                `).join('');
             }
 
             // Tooltip dentro do gráfico em camada superior aos rótulos
@@ -2034,9 +2061,9 @@
                             {
                                 label: 'Em Aberto',
                                 data: encTop.map(e => e[1].aberto),
-                                backgroundColor: '#0f2954',
-                                hoverBackgroundColor: '#1e40af',
-                                borderColor: 'rgba(241, 245, 249, 0.4)',
+                                backgroundColor: '#f59e0b',
+                                hoverBackgroundColor: '#fbbf24',
+                                borderColor: 'rgba(241, 245, 249, 0.35)',
                                 hoverBorderColor: '#f1f5f9',
                                 borderWidth: 1,
                                 hoverBorderWidth: 2,
@@ -2045,7 +2072,7 @@
                                 datalabels: {
                                     anchor: 'end',
                                     align: 'top',
-                                    color: '#cbd5e1',
+                                    color: '#fbbf24',
                                     font: { size: 8, weight: '700' },
                                     formatter: (v) => v > 0 ? fmtCurto(v) : ''
                                 }
@@ -2160,8 +2187,8 @@
                         datasets: [{
                             label: 'Produção (R$)',
                             data: bairroTop.map(e => e[1].val),
-                            backgroundColor: '#38bdf8',
-                            hoverBackgroundColor: '#7dd3fc',
+                            backgroundColor: '#2563eb',
+                            hoverBackgroundColor: '#3b82f6',
                             hoverBorderColor: '#f1f5f9',
                             hoverBorderWidth: 2,
                             borderRadius: 7,
@@ -2222,12 +2249,12 @@
                         labels: veicEntries.map(e => e[0]),
                         datasets: [{
                             data: veicEntries.map(e => e[1]),
-                            backgroundColor: ['#f1f5f9', '#38bdf8', '#2563eb', '#0f2954', '#64748b'],
+                            backgroundColor: ['#f1f5f9', '#38bdf8', '#2563eb', '#f59e0b', '#0f2954'],
                             borderColor: '#04060c',
                             borderWidth: 2,
                             hoverOffset: 8,
                             datalabels: {
-                                color: (ctx) => ctx.dataIndex === 0 || ctx.dataIndex === 1 ? '#04060c' : '#f1f5f9',
+                                color: (ctx) => ctx.dataIndex === 0 || ctx.dataIndex === 1 || ctx.dataIndex === 3 ? '#04060c' : '#f1f5f9',
                                 font: { size: 8.5, weight: '800' },
                                 formatter: (v, ctx) => {
                                     const tot = ctx.dataset.data.reduce((a, b) => a + b, 0) || 1;
@@ -2265,10 +2292,10 @@
             function renderTabela() {
                 const tbody = document.getElementById('osTableBody');
                 document.getElementById('lblTabelaQtd').textContent =
-                    `${filtrados.length} registo${filtrados.length === 1 ? '' : 's'} • Use Visualizar para abrir o espelho ou Imprimir para gerar o PDF`;
+                    `${filtrados.length} registro${filtrados.length === 1 ? '' : 's'} • Use Visualizar para abrir o espelho ou Imprimir para gerar o PDF`;
 
                 if (!filtrados.length) {
-                    tbody.innerHTML = `<tr><td colspan="13" style="text-align:center; padding:20px; color:#94a3b8;">Nenhum registo encontrado.</td></tr>`;
+                    tbody.innerHTML = `<tr><td colspan="13" style="text-align:center; padding:20px; color:#94a3b8;">Nenhum registro encontrado.</td></tr>`;
                     return;
                 }
 
@@ -2285,7 +2312,7 @@
                         <td>${item.tipoServico}</td>
                         <td>${item.qtde}</td>
                         <td><strong>${fmtBRL(item.valorTotal)}</strong></td>
-                        <td><span class="bp-pill ${isExecutada(item.situacao) ? 'solid' : ''}">${item.situacao}</span></td>
+                        <td><span class="bp-pill ${isExecutada(item.situacao) ? 'solid' : 'amber'}">${item.situacao}</span></td>
                         <td>
                             <div class="action-btns-cell">
                                 <button type="button" class="btn-view-row" data-view="${idx}" title="Visualizar OS">
@@ -2437,7 +2464,7 @@
                             <tr>
                                 <td style="padding:4px 6px; border:1px solid #1e293b; width:16%;"><strong>DATA:</strong></td>
                                 <td style="padding:4px 6px; border:1px solid #1e293b; width:18%;">${item.dataIso || item.data || '-'}</td>
-                                <td style="padding:4px 6px; border:1px solid #1e293b; width:22%;"><strong>EQUIPA / VEÍCULO:</strong></td>
+                                <td style="padding:4px 6px; border:1px solid #1e293b; width:22%;"><strong>EQUIPE / VEÍCULO:</strong></td>
                                 <td style="padding:4px 6px; border:1px solid #1e293b; width:44%;">${item.equipe || '-'} ${item.tipoVeiculo ? '(' + item.tipoVeiculo + ')' : ''}</td>
                             </tr>
                             <tr>
@@ -2518,7 +2545,7 @@
 
                         <table style="width:100%; border-collapse:collapse; font-size:8.2px; text-align:center; margin-top:12px;">
                             <tr>
-                                <td style="width:33.3%; padding:4px 6px; border-top:1px solid #1e293b;"><strong>ENCARREGADO / LÍDER DE EQUIPA</strong></td>
+                                <td style="width:33.3%; padding:4px 6px; border-top:1px solid #1e293b;"><strong>ENCARREGADO / LÍDER DE EQUIPE</strong></td>
                                 <td style="width:33.3%; padding:4px 6px; border-top:1px solid #1e293b;"><strong>SUPERVISOR / FISCALIZAÇÃO</strong></td>
                                 <td style="width:33.3%; padding:4px 6px; border-top:1px solid #1e293b;"><strong>ALMOXARIFADO / CONFERÊNCIA</strong></td>
                             </tr>
@@ -2601,15 +2628,14 @@
                 wrap.addEventListener('mouseleave', () => { surf.style.setProperty('--ry', '0deg'); surf.style.setProperty('--rx', '0deg'); });
             });
 
-            // Eventos da IA Operacional
-            document.getElementById('btnResumoIa').addEventListener('click', atualizarResumoIa);
-            document.querySelectorAll('.ai-chip-btn').forEach(btn => {
-                btn.addEventListener('click', () => responderPerguntaIa(btn.getAttribute('data-pergunta')));
-            });
-            document.getElementById('aiForm').addEventListener('submit', (e) => {
-                e.preventDefault();
-                const val = document.getElementById('aiInput').value.trim();
-                responderPerguntaIa(val || 'Resumo da execução');
+            // Seletor de foco dos Feedbacks da IA
+            document.querySelectorAll('.ai-chip-btn[data-foco]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.ai-chip-btn[data-foco]').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    focoFeedbackIa = btn.getAttribute('data-foco');
+                    renderFeedbacksIa();
+                });
             });
 
             document.getElementById('btnBaixarOsTopo').addEventListener('click', () => {

@@ -1895,7 +1895,8 @@
             }
 
             function isExecutada(sit) {
-                return String(sit || '').includes('EXEC') || String(sit || '').includes('CONCL');
+                const s = String(sit || '').toUpperCase();
+                return s.includes('EXEC') || s.includes('CONCL') || s.includes('CONSTR') || s.includes('FINAL') || s.includes('REALIZ');
             }
 
             function aplicarFiltros() {
@@ -1957,6 +1958,7 @@
                 document.getElementById('kpiSubLinhas').textContent = `${fmtNum(filtrados.length)} registros`;
                 document.getElementById('kpiSubItens').textContent = `${fmtNum(itensCount)} itens`;
 
+                // Card Executado: exibe o valor financeiro executado (já construído/concluído)
                 document.getElementById('kpiValorExec').textContent = fmtBRL(valExec);
                 document.getElementById('kpiQtdExec').textContent = `${fmtNum(osExec)} OS concluídas`;
                 document.getElementById('kpiPctExecValor').textContent = `${pctExecVal.toFixed(1).replace('.', ',')}%`;

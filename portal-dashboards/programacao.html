@@ -41,30 +41,12 @@
             }
         }
 
-        @keyframes lightFlashSweep {
-            0% {
-                transform: translateX(-145%) skewX(-22deg);
-                opacity: 0;
-            }
-            12% {
-                opacity: 0.9;
-            }
-            36% {
-                transform: translateX(245%) skewX(-22deg);
-                opacity: 0;
-            }
-            100% {
-                transform: translateX(245%) skewX(-22deg);
-                opacity: 0;
-            }
-        }
-
         @keyframes pulseGlow {
             0%, 100% {
                 box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
             }
             50% {
-                box-shadow: 0 0 24px rgba(56, 189, 248, 0.55);
+                box-shadow: 0 0 22px rgba(56, 189, 248, 0.5);
             }
         }
 
@@ -110,7 +92,7 @@
             gap: 16px;
         }
 
-        /* ================= NAVBAR DO GABARITO (ESTILO BLACK PANTHER) ================= */
+        /* ================= NAVBAR DO GABARITO (LOGO TRANSPARENTE) ================= */
         .top-navbar-collapse {
             max-height: 76px;
             opacity: 1;
@@ -151,24 +133,24 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            padding: 4px 10px;
-            border-radius: 10px;
-            background: var(--bp-gelo);
-            border: 1px solid #ffffff;
+            padding: 2px 6px;
+            background: transparent;
+            border: none;
+            box-shadow: none;
             text-decoration: none;
-            color: var(--bp-black);
+            color: var(--bp-gelo);
             font-weight: 900;
             font-size: 14px;
             letter-spacing: -0.3px;
-            box-shadow: 0 0 18px rgba(56, 189, 248, 0.25);
         }
 
         .brand-logo img {
-            height: 28px;
+            height: 30px;
             width: auto;
-            max-width: 135px;
+            max-width: 140px;
             object-fit: contain;
             display: block;
+            background: transparent;
         }
 
         .brand-fallback {
@@ -177,7 +159,8 @@
             gap: 6px;
             font-weight: 900;
             font-size: 15px;
-            color: var(--bp-black);
+            color: var(--bp-gelo);
+            background: transparent;
         }
 
         .module-pill {
@@ -276,10 +259,9 @@
             color: var(--bp-azul-glow);
         }
 
-        /* ================= BANNER HERO & AÇÕES ================= */
+        /* ================= BANNER HERO & AÇÕES (CONTORNO DE LUZ) ================= */
         .hero-banner {
             position: relative;
-            overflow: hidden;
             border-radius: 16px;
             padding: 15px 20px;
             background: linear-gradient(125deg, rgba(8, 24, 51, 0.94) 0%, rgba(6, 9, 17, 0.97) 58%, rgba(15, 41, 84, 0.78) 100%);
@@ -290,21 +272,25 @@
             gap: 11px;
         }
 
-        .hero-banner::after {
+        .hero-banner::before {
             content: "";
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 36%;
-            height: 100%;
-            background: linear-gradient(
-                90deg,
-                transparent 0%,
-                rgba(56, 189, 248, 0.10) 35%,
-                rgba(241, 245, 249, 0.24) 55%,
-                transparent 100%
+            inset: -1px;
+            border-radius: 17px;
+            padding: 1.5px;
+            background: conic-gradient(
+                from var(--border-angle),
+                transparent 0deg,
+                transparent 285deg,
+                rgba(56, 189, 248, 0.45) 318deg,
+                #38bdf8 340deg,
+                #f1f5f9 354deg,
+                transparent 360deg
             );
-            animation: lightFlashSweep 6.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            animation: borderGlide 7.5s linear infinite;
             pointer-events: none;
         }
 
@@ -528,7 +514,7 @@
             background: var(--bp-azul-mid);
         }
 
-        /* ================= CARDS COM BORDA GLIDE + FLASH DE LUZ ================= */
+        /* ================= CARDS E GRÁFICOS COM LUZ CORRENDO NO CONTORNO ================= */
         .card-3d-wrap {
             perspective: 1300px;
             height: 100%;
@@ -548,59 +534,37 @@
 
         .card-surface:hover {
             border-color: var(--bp-borda-azul);
-            box-shadow: 0 20px 44px rgba(0, 0, 0, 0.88), 0 0 20px rgba(56, 189, 248, 0.14);
+            box-shadow: 0 20px 44px rgba(0, 0, 0, 0.88), 0 0 24px rgba(56, 189, 248, 0.22);
         }
 
-        /* Borda luminosa giratória */
+        /* Luz percorrendo o contorno do card / gráfico */
         .card-surface::before {
             content: "";
             position: absolute;
             inset: -1px;
             border-radius: 17px;
-            padding: 1px;
+            padding: 1.5px;
             background: conic-gradient(
                 from var(--border-angle),
                 transparent 0deg,
-                transparent 275deg,
-                var(--bp-azul-mid) 312deg,
-                var(--bp-azul-glow) 338deg,
-                var(--bp-gelo) 354deg,
+                transparent 278deg,
+                rgba(56, 189, 248, 0.35) 310deg,
+                var(--bp-azul-glow) 336deg,
+                var(--bp-gelo) 353deg,
                 transparent 360deg
             );
             -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
             -webkit-mask-composite: xor;
             mask-composite: exclude;
-            animation: borderGlide 9s linear infinite;
-            opacity: 0.65;
-            pointer-events: none;
-        }
-
-        /* Flash de luz diagonal passando pelos cards */
-        .card-surface::after {
-            content: "";
-            position: absolute;
-            top: -15%;
-            left: 0;
-            width: 44%;
-            height: 130%;
-            background: linear-gradient(
-                90deg,
-                transparent 0%,
-                rgba(56, 189, 248, 0.06) 28%,
-                rgba(56, 189, 248, 0.18) 48%,
-                rgba(241, 245, 249, 0.26) 54%,
-                rgba(56, 189, 248, 0.08) 72%,
-                transparent 100%
-            );
-            filter: blur(2px);
-            animation: lightFlashSweep var(--flash-dur, 7.5s) cubic-bezier(0.22, 1, 0.36, 1) var(--flash-delay, 0s) infinite;
+            animation: borderGlide var(--glide-dur, 7s) linear var(--glide-delay, 0s) infinite;
+            opacity: 0.9;
             pointer-events: none;
             z-index: 3;
         }
 
-        /* Dispara flash instantâneo ao passar o mouse */
-        .card-surface:hover::after {
-            animation: lightFlashSweep 1.15s cubic-bezier(0.22, 1, 0.36, 1) 1;
+        .card-surface:hover::before {
+            animation-duration: 3.4s;
+            opacity: 1;
         }
 
         .card-body {
@@ -911,7 +875,7 @@
             color: var(--bp-gelo);
         }
 
-        /* Wrapper seguro para html2canvas (evita PDF em branco) */
+        /* Sandbox ajustado para A4 sem corte lateral */
         .pdf-render-sandbox {
             position: fixed;
             top: 0;
@@ -925,11 +889,13 @@
         }
 
         #osPrintDoc {
-            width: 794px;
-            padding: 32px 36px;
+            width: 710px;
+            max-width: 710px;
+            padding: 18px 20px;
             background: #ffffff;
             color: #0f172a;
             font-family: 'Inter', Arial, sans-serif;
+            box-sizing: border-box;
         }
 
         .ellca-official-footer {
@@ -976,7 +942,7 @@
     </aside>
 
     <div class="dashboard-container">
-        <!-- 1. NAVBAR DO GABARITO -->
+        <!-- 1. NAVBAR DO GABARITO (LOGO TRANSPARENTE) -->
         <div class="top-navbar-collapse">
             <header class="top-navbar">
                 <div class="nav-brand-side">
@@ -984,7 +950,7 @@
                         <img src="../logo_ellca.png" alt="Logo Ellca"
                              onload="this.style.display='block'; this.nextElementSibling.style.display='none';"
                              onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';" />
-                        <span class="brand-fallback"><i class="fa-solid fa-bolt"></i> ELLCA</span>
+                        <span class="brand-fallback"><i class="fa-solid fa-bolt" style="color:var(--bp-azul-glow);"></i> ELLCA</span>
                     </a>
 
                     <span class="module-pill">
@@ -1114,7 +1080,7 @@
         <!-- 4. KPIS -->
         <section class="top-kpis-grid">
             <div class="card-3d-wrap">
-                <div class="card-surface" style="--flash-dur: 6.8s; --flash-delay: 0.2s;">
+                <div class="card-surface" style="--glide-dur: 6.5s; --glide-delay: 0s;">
                     <div class="card-body">
                         <div class="kpi-label-top">
                             <span>Valor Total das OS</span>
@@ -1130,7 +1096,7 @@
             </div>
 
             <div class="card-3d-wrap">
-                <div class="card-surface" style="--flash-dur: 7.4s; --flash-delay: 1.5s;">
+                <div class="card-surface" style="--glide-dur: 7.2s; --glide-delay: 1.4s;">
                     <div class="card-body">
                         <div class="kpi-label-top">
                             <span>Ordens de Serviço</span>
@@ -1146,7 +1112,7 @@
             </div>
 
             <div class="card-3d-wrap">
-                <div class="card-surface" style="--flash-dur: 7.1s; --flash-delay: 2.8s;">
+                <div class="card-surface" style="--glide-dur: 6.9s; --glide-delay: 2.8s;">
                     <div class="card-body">
                         <div class="kpi-label-top">
                             <span>Executado</span>
@@ -1162,7 +1128,7 @@
             </div>
 
             <div class="card-3d-wrap">
-                <div class="card-surface" style="--flash-dur: 7.8s; --flash-delay: 4.1s;">
+                <div class="card-surface" style="--glide-dur: 7.6s; --glide-delay: 4.2s;">
                     <div class="card-body">
                         <div class="kpi-label-top">
                             <span>Pendente / Programado</span>
@@ -1178,10 +1144,10 @@
             </div>
         </section>
 
-        <!-- 5. GRÁFICOS PRINCIPAIS: RITMO + ACUMULADO | EXECUTADO VS ABERTO POR ENCARREGADO -->
+        <!-- 5. GRÁFICOS PRINCIPAIS -->
         <section class="charts-main-grid">
             <div class="card-3d-wrap">
-                <div class="card-surface" style="--flash-dur: 8.2s; --flash-delay: 1.0s;">
+                <div class="card-surface" style="--glide-dur: 8s; --glide-delay: 0.9s;">
                     <div class="card-body">
                         <div class="card-header-bar">
                             <div>
@@ -1190,7 +1156,7 @@
                             </div>
                             <span class="bp-pill" id="badgeRitmoResumo">0 dias</span>
                         </div>
-                        <div style="height: 250px; width: 100%;">
+                        <div style="height: 255px; width: 100%;">
                             <canvas id="chartRitmoAcumulado"></canvas>
                         </div>
                     </div>
@@ -1198,7 +1164,7 @@
             </div>
 
             <div class="card-3d-wrap">
-                <div class="card-surface" style="--flash-dur: 8.6s; --flash-delay: 3.3s;">
+                <div class="card-surface" style="--glide-dur: 8.4s; --glide-delay: 2.7s;">
                     <div class="card-body">
                         <div class="card-header-bar">
                             <div>
@@ -1207,7 +1173,7 @@
                             </div>
                             <span class="bp-pill">Top 6</span>
                         </div>
-                        <div style="height: 250px; width: 100%;">
+                        <div style="height: 255px; width: 100%;">
                             <canvas id="chartEncarregadoStatus"></canvas>
                         </div>
                     </div>
@@ -1215,10 +1181,10 @@
             </div>
         </section>
 
-        <!-- 6. GRÁFICOS SECUNDÁRIOS: SERVIÇOS (HORIZONTAL) | FROTA / VEÍCULO (ROSCA) -->
+        <!-- 6. GRÁFICOS SECUNDÁRIOS -->
         <section class="charts-sub-grid">
             <div class="card-3d-wrap">
-                <div class="card-surface" style="--flash-dur: 7.9s; --flash-delay: 2.1s;">
+                <div class="card-surface" style="--glide-dur: 7.8s; --glide-delay: 1.8s;">
                     <div class="card-body">
                         <div class="card-header-bar">
                             <div>
@@ -1227,7 +1193,7 @@
                             </div>
                             <span class="bp-pill">Serviços</span>
                         </div>
-                        <div style="height: 225px; width: 100%;">
+                        <div style="height: 230px; width: 100%;">
                             <canvas id="chartServicosRank"></canvas>
                         </div>
                     </div>
@@ -1235,7 +1201,7 @@
             </div>
 
             <div class="card-3d-wrap">
-                <div class="card-surface" style="--flash-dur: 8.4s; --flash-delay: 4.6s;">
+                <div class="card-surface" style="--glide-dur: 8.2s; --glide-delay: 3.9s;">
                     <div class="card-body">
                         <div class="card-header-bar">
                             <div>
@@ -1258,7 +1224,7 @@
 
         <!-- 7. TABELA DE OS -->
         <section class="card-3d-wrap">
-            <div class="card-surface" style="--flash-dur: 9.2s; --flash-delay: 0.8s;">
+            <div class="card-surface" style="--glide-dur: 9s; --glide-delay: 0.5s;">
                 <div class="card-body">
                     <div class="card-header-bar">
                         <div class="card-title">Registro de Ordens de Serviço (OS)</div>
@@ -1292,7 +1258,7 @@
         </section>
 
         <footer class="ellca-official-footer">
-            <span><i class="fa-solid fa-shield-halved" style="color:var(--bp-azul-glow);"></i> Sistema ELLCA <strong>v2.8.0</strong> • Black Panther</span>
+            <span><i class="fa-solid fa-shield-halved" style="color:var(--bp-azul-glow);"></i> Sistema ELLCA <strong>v2.9.0</strong> • Black Panther</span>
         </footer>
     </div>
 
@@ -1325,7 +1291,7 @@
         </div>
     </div>
 
-    <!-- SANDBOX SEGURO PARA GERAÇÃO DE PDF (EVITA PÁGINA EM BRANCO) -->
+    <!-- SANDBOX PARA PDF SEM CORTE -->
     <div class="pdf-render-sandbox" id="pdfSandbox">
         <div id="osPrintDoc"></div>
     </div>
@@ -1345,8 +1311,8 @@
             };
 
             const FALLBACK_OS = [
-                { idItem: '52199-1', os: '52199', data: '2026-11-20', equipe: 'ELLCA04 LV', tipoVeiculo: 'LV', supervisor: 'AMIEL JR', encarregado: 'ANTÔNIO JOAQUIN', nota: '440235269', bairro: 'CIDADE NOVA', endereco: 'AV. INDEPENDÊNCIA', tipoServico: 'ESTRUTURAÇÃO', equipamento: '', observacoes: 'ARRUELA QUAD AC ZC 38X38X3MM', qtde: 9, valorUnit: 1850, valorTotal: 16650, situacao: 'EXECUTADO', alimentador: '', si: '', medidor: '' },
-                { idItem: '52202-1', os: '52202', data: '2026-11-21', equipe: 'ELLCA05 LV', tipoVeiculo: 'LV', supervisor: 'AMIEL JR', encarregado: 'MÁRIO SANTANA', nota: '440237070', bairro: '40 HORAS IV', endereco: 'RUA JARDIM ATLÂNTICO', tipoServico: 'ESTRUTURAÇÃO', equipamento: '', observacoes: 'Ativação de Trafo', qtde: 1, valorUnit: 1850, valorTotal: 1850, situacao: 'EXECUTADO', alimentador: 'BI - 06', si: '217084', medidor: '' },
+                { idItem: '52199-1', os: '52199', data: '2026-11-20', equipe: 'ELLCA04 LV', tipoVeiculo: 'LV', supervisor: 'AMIEL JR', encarregado: 'ANTÔNIO JOAQUIN', nota: '440235269', bairro: 'CIDADE NOVA', endereco: 'AV. INDEPENDÊNCIA', tipoServico: 'ESTRUTURAÇÃO DE REDE', equipamento: '', observacoes: 'ARRUELA QUAD AC ZC 38X38X3MM', qtde: 9, valorUnit: 1850, valorTotal: 16650, situacao: 'EXECUTADO', alimentador: '', si: '', medidor: '' },
+                { idItem: '52202-1', os: '52202', data: '2026-11-21', equipe: 'ELLCA05 LV', tipoVeiculo: 'LV', supervisor: 'AMIEL JR', encarregado: 'MÁRIO SANTANA', nota: '440237070', bairro: '40 HORAS IV', endereco: 'RUA JARDIM ATLÂNTICO', tipoServico: 'ESTRUTURAÇÃO DE REDE', equipamento: '', observacoes: 'Ativação de Trafo', qtde: 1, valorUnit: 1850, valorTotal: 1850, situacao: 'EXECUTADO', alimentador: 'BI - 06', si: '217084', medidor: '' },
                 { idItem: '52204-1', os: '52204', data: '2026-11-22', equipe: 'ELLCA39 MK', tipoVeiculo: 'MK', supervisor: 'JANILSON', encarregado: 'LADILSON BENTES', nota: '440237070', bairro: '40 HORAS IV', endereco: 'RUA JARDIM ATLÂNTICO', tipoServico: 'REDE COMPACTA', equipamento: '', observacoes: 'RETIRADA DE POSTE', qtde: 1, valorUnit: 2400, valorTotal: 2400, situacao: 'PROGRAMADO', alimentador: 'BI - 06', si: '217084', medidor: '' },
                 { idItem: '52206-1', os: '52206', data: '2026-11-23', equipe: 'ELLCA26 LD', tipoVeiculo: 'LD', supervisor: 'ELENILSON', encarregado: 'LEONARDO AMARAL', nota: '440250025', bairro: 'CONJ JADER BARBALHO', endereco: 'RUA GOV MARGALHÃES BARATA', tipoServico: 'INSTALAÇÃO DE CLIENTE', equipamento: '', observacoes: '', qtde: 1, valorUnit: 950, valorTotal: 950, situacao: 'PROGRAMADO', alimentador: '', si: '', medidor: '' },
                 { idItem: '52214-1', os: '52214', data: '2026-11-24', equipe: 'ELLCA34 LM', tipoVeiculo: 'LM', supervisor: 'JÚLIO MOURA', encarregado: 'JOSÉ ARNALDO', nota: '440250449', bairro: 'COQUEIRO', endereco: 'CONJUNTO JADER BARBALHO', tipoServico: 'MANUTENÇÃO DE MTR', equipamento: '', observacoes: 'ALIMENTAÇÃO 6 3M', qtde: 2, valorUnit: 1120, valorTotal: 2240, situacao: 'EXECUTADO', alimentador: '', si: '', medidor: '' },
@@ -1367,6 +1333,26 @@
                 if (n >= 1000) return `${(n / 1000).toFixed(1).replace('.', ',')}k`;
                 return String(Math.round(n));
             };
+
+            function quebrarRotuloX(texto, maxChars = 11) {
+                const s = String(texto || '').trim();
+                if (s.length <= maxChars) return s;
+                const palavras = s.split(/\s+/);
+                if (palavras.length > 1) {
+                    const linhas = [];
+                    let atual = '';
+                    palavras.forEach(p => {
+                        if (!atual) atual = p;
+                        else if ((atual + ' ' + p).length <= maxChars) atual += ' ' + p;
+                        else { linhas.push(atual); atual = p; }
+                    });
+                    if (atual) linhas.push(atual);
+                    return linhas;
+                }
+                const partes = [];
+                for (let i = 0; i < s.length; i += maxChars) partes.push(s.slice(i, i + maxChars));
+                return partes;
+            }
 
             function parseNum(v) {
                 if (typeof v === 'number') return v;
@@ -1572,7 +1558,7 @@
                 Chart.defaults.color = '#cbd5e1';
                 Chart.defaults.font.family = 'Inter, sans-serif';
 
-                // 1. RITMO DIÁRIO + ACUMULADO
+                // 1. RITMO DIÁRIO + ACUMULADO (SEM LINHAS DE GRADE + QUEBRA NO EIXO X + HOVER EXPANSIVO)
                 const porData = {};
                 filtrados.forEach(d => {
                     const k = d.data || 'Sem Data';
@@ -1595,7 +1581,7 @@
                 charts.ritmo = new Chart(document.getElementById('chartRitmoAcumulado'), {
                     type: 'line',
                     data: {
-                        labels: datasOrd,
+                        labels: datasOrd.map(d => quebrarRotuloX(d, 10)),
                         datasets: [
                             {
                                 label: modoGrafico === 'os' ? 'OS no Dia' : 'Produção no Dia (R$)',
@@ -1605,11 +1591,12 @@
                                 borderWidth: 2.5,
                                 tension: 0.38,
                                 fill: true,
-                                pointRadius: 4,
-                                pointHoverRadius: 6,
+                                pointRadius: 4.5,
+                                pointHoverRadius: 9,
+                                pointHoverBorderWidth: 3,
+                                pointHoverBorderColor: '#ffffff',
                                 pointBackgroundColor: '#f1f5f9',
                                 pointBorderColor: '#081833',
-                                pointBorderWidth: 1.5,
                                 datalabels: {
                                     align: 'top',
                                     anchor: 'end',
@@ -1631,7 +1618,7 @@
                                 tension: 0.38,
                                 fill: false,
                                 pointRadius: 2.5,
-                                pointHoverRadius: 5,
+                                pointHoverRadius: 7,
                                 datalabels: { display: false }
                             }
                         ]
@@ -1651,13 +1638,13 @@
                             }
                         },
                         scales: {
-                            y: { beginAtZero: true, grid: { color: 'rgba(241, 245, 249, 0.06)' }, ticks: { font: { size: 9.5 } } },
-                            x: { grid: { display: false }, ticks: { font: { size: 9.5 } } }
+                            y: { beginAtZero: true, grid: { display: false }, ticks: { font: { size: 9.5 } } },
+                            x: { grid: { display: false }, ticks: { font: { size: 9.5 }, maxRotation: 0, autoSkip: false } }
                         }
                     }
                 });
 
-                // 2. EXECUTADO VS ABERTO POR ENCARREGADO
+                // 2. EXECUTADO VS ABERTO POR ENCARREGADO (SEM GRADE + QUEBRA NO EIXO X + HOVER OFFSET)
                 const encMap = {};
                 filtrados.forEach(d => {
                     const e = d.encarregado || 'NÃO DEFINIDO';
@@ -1672,12 +1659,16 @@
                 charts.enc = new Chart(document.getElementById('chartEncarregadoStatus'), {
                     type: 'bar',
                     data: {
-                        labels: encTop.map(e => e[0].split(' ').slice(0, 2).join(' ')),
+                        labels: encTop.map(e => quebrarRotuloX(e[0].split(' ').slice(0, 2).join(' '), 11)),
                         datasets: [
                             {
                                 label: 'Executado',
                                 data: encTop.map(e => e[1].exec),
                                 backgroundColor: '#38bdf8',
+                                hoverBackgroundColor: '#7dd3fc',
+                                hoverBorderColor: '#f1f5f9',
+                                hoverBorderWidth: 2,
+                                hoverOffset: 6,
                                 borderRadius: 6,
                                 datalabels: {
                                     anchor: 'end',
@@ -1691,8 +1682,12 @@
                                 label: 'Em Aberto',
                                 data: encTop.map(e => e[1].aberto),
                                 backgroundColor: '#0f2954',
+                                hoverBackgroundColor: '#1e40af',
                                 borderColor: 'rgba(241, 245, 249, 0.4)',
+                                hoverBorderColor: '#f1f5f9',
                                 borderWidth: 1,
+                                hoverBorderWidth: 2,
+                                hoverOffset: 6,
                                 borderRadius: 6,
                                 datalabels: {
                                     anchor: 'end',
@@ -1726,13 +1721,13 @@
                             }
                         },
                         scales: {
-                            x: { grid: { display: false }, ticks: { font: { size: 9.5 } } },
-                            y: { beginAtZero: true, grid: { color: 'rgba(241, 245, 249, 0.06)' }, ticks: { font: { size: 9.5 } } }
+                            x: { grid: { display: false }, ticks: { font: { size: 9 }, maxRotation: 0, autoSkip: false } },
+                            y: { beginAtZero: true, grid: { display: false }, ticks: { font: { size: 9.5 } } }
                         }
                     }
                 });
 
-                // 3. RANKING HORIZONTAL POR SERVIÇO COM RÓTULO VALOR + %
+                // 3. RANKING HORIZONTAL POR SERVIÇO (SEM GRADE + HOVER OFFSET)
                 const servMap = {};
                 let somaServ = 0;
                 filtrados.forEach(d => {
@@ -1746,13 +1741,17 @@
                 charts.serv = new Chart(document.getElementById('chartServicosRank'), {
                     type: 'bar',
                     data: {
-                        labels: servTop.map(e => e[0]),
+                        labels: servTop.map(e => quebrarRotuloX(e[0], 18)),
                         datasets: [{
                             label: 'Valor (R$)',
                             data: servTop.map(e => e[1]),
                             backgroundColor: ['#38bdf8', '#2563eb', '#1d4ed8', '#0f2954', '#172554', '#081833'],
+                            hoverBackgroundColor: ['#7dd3fc', '#3b82f6', '#2563eb', '#1e3a8a', '#1e40af', '#0f2954'],
                             borderColor: 'rgba(241, 245, 249, 0.3)',
+                            hoverBorderColor: '#f1f5f9',
                             borderWidth: 1,
+                            hoverBorderWidth: 2,
+                            hoverOffset: 6,
                             borderRadius: 7,
                             datalabels: {
                                 anchor: 'end',
@@ -1784,7 +1783,7 @@
                             }
                         },
                         scales: {
-                            x: { beginAtZero: true, grid: { color: 'rgba(241, 245, 249, 0.06)' }, ticks: { font: { size: 9.5 } } },
+                            x: { beginAtZero: true, grid: { display: false }, ticks: { font: { size: 9.5 } } },
                             y: { grid: { display: false }, ticks: { font: { size: 9.5, weight: '600' }, color: '#f1f5f9' } }
                         }
                     }
@@ -1809,7 +1808,7 @@
                             backgroundColor: ['#f1f5f9', '#38bdf8', '#2563eb', '#0f2954', '#64748b'],
                             borderColor: '#04060c',
                             borderWidth: 2,
-                            hoverOffset: 6,
+                            hoverOffset: 8,
                             datalabels: {
                                 color: (ctx) => ctx.dataIndex === 0 || ctx.dataIndex === 1 ? '#04060c' : '#f1f5f9',
                                 font: { size: 10, weight: '800' },
@@ -1925,59 +1924,59 @@
                 const mats = dadosMats.filter(m => m.os === item.os || (item.nota && m.nota === item.nota));
 
                 return `
-                    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #081833; padding-bottom:12px; margin-bottom:14px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #081833; padding-bottom:10px; margin-bottom:12px;">
                         <div>
-                            <div style="font-size:18px; font-weight:900; color:#081833;">ELLCA ENGENHARIA</div>
-                            <div style="font-size:10.5px; color:#475569; font-weight:600;">ESPELHO OFICIAL DE ORDEM DE SERVIÇO (OS)</div>
+                            <div style="font-size:16px; font-weight:900; color:#081833;">ELLCA ENGENHARIA</div>
+                            <div style="font-size:10px; color:#475569; font-weight:600;">ESPELHO OFICIAL DE ORDEM DE SERVIÇO (OS)</div>
                         </div>
-                        <div style="background:#081833; color:#f1f5f9; padding:8px 14px; border-radius:8px; text-align:right;">
-                            <div style="font-size:9px; text-transform:uppercase; letter-spacing:0.6px;">ORDEM DE SERVIÇO</div>
-                            <div style="font-size:17px; font-weight:900;">#${item.os}</div>
+                        <div style="background:#081833; color:#f1f5f9; padding:7px 12px; border-radius:7px; text-align:right;">
+                            <div style="font-size:8.5px; text-transform:uppercase; letter-spacing:0.6px;">ORDEM DE SERVIÇO</div>
+                            <div style="font-size:15px; font-weight:900;">#${item.os}</div>
                         </div>
                     </div>
-                    <table style="width:100%; border-collapse:collapse; font-size:10.5px; margin-bottom:14px;">
+                    <table style="width:100%; border-collapse:collapse; font-size:9.8px; margin-bottom:12px; table-layout:fixed;">
                         <tr>
-                            <td style="padding:7px 9px; border:1px solid #cbd5e1;"><strong>DATA:</strong> ${item.data || '-'}</td>
-                            <td style="padding:7px 9px; border:1px solid #cbd5e1;"><strong>EQUIPE:</strong> ${item.equipe || '-'}</td>
-                            <td style="padding:7px 9px; border:1px solid #cbd5e1;"><strong>SITUAÇÃO:</strong> ${item.situacao || '-'}</td>
+                            <td style="padding:6px 8px; border:1px solid #cbd5e1; word-break:break-word;"><strong>DATA:</strong> ${item.data || '-'}</td>
+                            <td style="padding:6px 8px; border:1px solid #cbd5e1; word-break:break-word;"><strong>EQUIPE:</strong> ${item.equipe || '-'}</td>
+                            <td style="padding:6px 8px; border:1px solid #cbd5e1; word-break:break-word;"><strong>SITUAÇÃO:</strong> ${item.situacao || '-'}</td>
                         </tr>
                         <tr>
-                            <td style="padding:7px 9px; border:1px solid #cbd5e1;"><strong>ENCARREGADO:</strong> ${item.encarregado || '-'}</td>
-                            <td style="padding:7px 9px; border:1px solid #cbd5e1;"><strong>SUPERVISOR:</strong> ${item.supervisor || '-'}</td>
-                            <td style="padding:7px 9px; border:1px solid #cbd5e1;"><strong>NOTA / SI:</strong> ${item.nota || '-'} ${item.si ? '/ ' + item.si : ''}</td>
+                            <td style="padding:6px 8px; border:1px solid #cbd5e1; word-break:break-word;"><strong>ENCARREGADO:</strong> ${item.encarregado || '-'}</td>
+                            <td style="padding:6px 8px; border:1px solid #cbd5e1; word-break:break-word;"><strong>SUPERVISOR:</strong> ${item.supervisor || '-'}</td>
+                            <td style="padding:6px 8px; border:1px solid #cbd5e1; word-break:break-word;"><strong>NOTA / SI:</strong> ${item.nota || '-'} ${item.si ? '/ ' + item.si : ''}</td>
                         </tr>
                         <tr>
-                            <td colspan="3" style="padding:7px 9px; border:1px solid #cbd5e1;"><strong>LOCAL:</strong> ${item.bairro || '-'} — ${item.endereco || '-'}</td>
+                            <td colspan="3" style="padding:6px 8px; border:1px solid #cbd5e1; word-break:break-word;"><strong>LOCAL:</strong> ${item.bairro || '-'} — ${item.endereco || '-'}</td>
                         </tr>
                     </table>
-                    <table style="width:100%; border-collapse:collapse; font-size:10.5px; margin-bottom:14px;">
+                    <table style="width:100%; border-collapse:collapse; font-size:9.8px; margin-bottom:12px;">
                         <thead>
                             <tr style="background:#e2e8f0; color:#0f172a;">
-                                <th style="padding:7px 9px; border:1px solid #cbd5e1; text-align:left;">Serviço</th>
-                                <th style="padding:7px 9px; border:1px solid #cbd5e1; text-align:center;">Qtde.</th>
-                                <th style="padding:7px 9px; border:1px solid #cbd5e1; text-align:right;">Unit.</th>
-                                <th style="padding:7px 9px; border:1px solid #cbd5e1; text-align:right;">Total</th>
+                                <th style="padding:6px 8px; border:1px solid #cbd5e1; text-align:left;">Serviço</th>
+                                <th style="padding:6px 8px; border:1px solid #cbd5e1; text-align:center; width:60px;">Qtde.</th>
+                                <th style="padding:6px 8px; border:1px solid #cbd5e1; text-align:right; width:95px;">Unit.</th>
+                                <th style="padding:6px 8px; border:1px solid #cbd5e1; text-align:right; width:105px;">Total</th>
                             </tr>
                         </thead>
                         <tbody>
                             ${lista.map(l => `
                                 <tr>
-                                    <td style="padding:7px 9px; border:1px solid #cbd5e1;">${l.tipoServico || '-'}</td>
-                                    <td style="padding:7px 9px; border:1px solid #cbd5e1; text-align:center;">${l.qtde}</td>
-                                    <td style="padding:7px 9px; border:1px solid #cbd5e1; text-align:right;">${fmtBRL(l.valorUnit)}</td>
-                                    <td style="padding:7px 9px; border:1px solid #cbd5e1; text-align:right;"><strong>${fmtBRL(l.valorTotal)}</strong></td>
+                                    <td style="padding:6px 8px; border:1px solid #cbd5e1; word-break:break-word;">${l.tipoServico || '-'}</td>
+                                    <td style="padding:6px 8px; border:1px solid #cbd5e1; text-align:center;">${l.qtde}</td>
+                                    <td style="padding:6px 8px; border:1px solid #cbd5e1; text-align:right;">${fmtBRL(l.valorUnit)}</td>
+                                    <td style="padding:6px 8px; border:1px solid #cbd5e1; text-align:right;"><strong>${fmtBRL(l.valorTotal)}</strong></td>
                                 </tr>
                             `).join('')}
                             <tr style="background:#f1f5f9;">
-                                <td colspan="3" style="padding:8px 9px; border:1px solid #cbd5e1; text-align:right;"><strong>TOTAL DA OS:</strong></td>
-                                <td style="padding:8px 9px; border:1px solid #cbd5e1; text-align:right;"><strong>${fmtBRL(totalOs)}</strong></td>
+                                <td colspan="3" style="padding:7px 8px; border:1px solid #cbd5e1; text-align:right;"><strong>TOTAL DA OS:</strong></td>
+                                <td style="padding:7px 8px; border:1px solid #cbd5e1; text-align:right;"><strong>${fmtBRL(totalOs)}</strong></td>
                             </tr>
                         </tbody>
                     </table>
-                    <div style="font-size:10px; color:#334155; padding:8px 10px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px;">
+                    <div style="font-size:9.5px; color:#334155; padding:7px 9px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; word-break:break-word;">
                         <strong>Observações:</strong> ${item.observacoes || 'Sem observações registradas.'}
                     </div>
-                    ${mats.length ? `<div style="margin-top:12px; font-size:10px; color:#0f172a;"><strong>Materiais vinculados:</strong> ${mats.map(m => `${m.codigo} (${m.descricao} — ${m.qtde} ${m.un})`).join(' | ')}</div>` : ''}
+                    ${mats.length ? `<div style="margin-top:10px; font-size:9.5px; color:#0f172a; word-break:break-word;"><strong>Materiais vinculados:</strong> ${mats.map(m => `${m.codigo} (${m.descricao} — ${m.qtde} ${m.un})`).join(' | ')}</div>` : ''}
                 `;
             }
 
@@ -1989,9 +1988,8 @@
 
                 doc.innerHTML = montarHtmlEspelhoOs(item);
 
-                // Torna o sandbox temporariamente renderizável pelo html2canvas sem estourar o layout
                 sandbox.style.opacity = '1';
-                sandbox.style.width = '794px';
+                sandbox.style.width = '710px';
                 sandbox.style.height = 'auto';
                 sandbox.style.zIndex = '-1';
 
@@ -2000,8 +1998,9 @@
                 try {
                     if (typeof html2pdf !== 'undefined') {
                         await html2pdf().set({
-                            margin: 8,
+                            margin: [6, 6, 6, 6],
                             filename: nome,
+                            pagebreak: { mode: ['avoid-all', 'css', 'legacy'] },
                             image: { type: 'jpeg', quality: 0.98 },
                             html2canvas: {
                                 scale: 2,
@@ -2009,7 +2008,7 @@
                                 backgroundColor: '#ffffff',
                                 scrollX: 0,
                                 scrollY: 0,
-                                windowWidth: 794
+                                windowWidth: 722
                             },
                             jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
                         }).from(doc).save();

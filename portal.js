@@ -94,7 +94,7 @@
           badge: "CAMPO",
           badgeGold: false,
           icone: "shieldUser",
-          imagem: "../imagens/supervisor.jpg",
+          imagem: "../imagens/supervisor2.jpg",
           kpiResumo: "93% · Turno",
           url: "../supervisao/supervisao.html",
           recursos: [

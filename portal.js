@@ -4,15 +4,14 @@
   //    Dica: dentro de "itens", você pode usar um objeto { titulo, desc, ... }
   //    ou apenas uma string simples (ex.: "Novo Módulo") que ele gera tudo
   //    automaticamente.
- 
   // ========================================================
-    // CONSTRUÇÃO DOS CARDS
-//  ========================================================
- 
+  // CONSTRUÇÃO DOS CARDS
+  // ========================================================
+
   const PAGINAS_CONFIG = {
-   // ========================================================
+    // ========================================================
     // PÁGINA HOME
-//  ========================================================
+    // ========================================================
     home: {
       ordenarAlfabetico: false,
       badge: "PORTAL",
@@ -105,9 +104,10 @@
         }
       ]
     },
- // ========================================================
+
+    // ========================================================
     // PÁGINA DASHBOARDS
-//  ========================================================    
+    // ========================================================
     dashboard: {
       ordenarAlfabetico: true,
       badge: "DASHBOARD",
@@ -226,9 +226,10 @@
         }
       ]
     },
-  // ========================================================
+
+    // ========================================================
     // PÁGINA PLANILHAS
-//  ========================================================
+    // ========================================================
     planilha: {
       ordenarAlfabetico: true,
       badge: "PLANILHA",
@@ -317,9 +318,13 @@
         }
       ]
     },
-  // ========================================================
+
+    // ========================================================
     // PÁGINA SUPERVISOR
-//  ========================================================
+    // IMPORTANTE: Confira se a pasta "../portal-dashboards/" existe exatamente
+    // com esse nome (minúsculo e com hífen) no repositório GitHub.
+    // Se os arquivos estiverem dentro de "../dashboard/", ajuste o caminho.
+    // ========================================================
     supervisor: {
       ordenarAlfabetico: true,
       badge: "SUPERVISÃO",
@@ -372,9 +377,10 @@
         }
       ]
     },
-  // ========================================================
+
+    // ========================================================
     // PÁGINA GERÊNCIA
-//  ========================================================
+    // ========================================================
     gerencia: {
       ordenarAlfabetico: true,
       badge: "GERÊNCIA",
@@ -471,6 +477,7 @@
     }
   };
 
+  // Detecta qual chave de PAGINAS_CONFIG corresponde à página aberta
   function detectarPaginaAtual() {
     const attrBody = (document.body.dataset.clone || document.body.dataset.pagina || "").trim().toLowerCase();
     if (PAGINAS_CONFIG[attrBody]) return attrBody;
@@ -512,6 +519,7 @@
     return `${PAGINA_KEY}_${base || "item"}_${idx + 1}`;
   }
 
+  // Monta e ordena (se configurado) a lista final de cards da página atual
   function montarListaCardsDaPagina() {
     const listaBruta = Array.isArray(CFG_PAGINA.itens) ? [...CFG_PAGINA.itens] : [];
     if (CFG_PAGINA.ordenarAlfabetico) {
@@ -556,7 +564,6 @@
     });
   }
 
-  // Sempre conta a quantidade real de cards a partir do array da página
   const MODULOS_ATUAIS = montarListaCardsDaPagina();
   const TOTAL_CARDS_PAGINA = MODULOS_ATUAIS.length;
 
@@ -575,6 +582,7 @@
   let duracaoVoltaCacheSeg = 3.2;
   const pilhaHistoricoAbas = [`${PAGINA_KEY}.html`];
 
+  // Rotas reconhecidas pelo histórico e pelo botão Voltar
   const ROTAS_PORTAL = new Set([
     "index.html",
     "home.html",
@@ -584,7 +592,10 @@
     "supervisor.html",
     "gerencia.html",
     "organograma.html",
-    "login.html"
+    "login.html",
+    "programacao.html",
+    "producao.html",
+    "estrutura.html"
   ]);
 
   let modoIconeAtivo = "nativo";
@@ -638,6 +649,8 @@
     return "../" + nomeArquivo;
   }
 
+  // Mantém caminhos relativos (ex.: "../portal-dashboards/programacao.html") intactos
+  // e resolve apenas nomes de arquivo soltos do portal
   function resolverCaminhoPaginaPortal(url) {
     const raw = String(url || "").trim();
     if (!raw || raw === "#") return "";
@@ -1478,8 +1491,16 @@
 
   function vincularEventosCards() {
     if (!cardsWrapper) return;
+
+    // Botão/link ACESSAR: se estiver no modo 3D e não for o card central,
+    // cancela a navegação para deixar o clique centralizar o card primeiro
     cardsWrapper.querySelectorAll(".btn-abrir-mod").forEach(link => {
       link.addEventListener("click", (e) => {
+        const wrap = link.closest(".card-3d-wrap");
+        if (modoVisualizacao === "3d" && wrap && !wrap.classList.contains("slot-center")) {
+          e.preventDefault();
+          return;
+        }
         e.stopPropagation();
         const href = link.getAttribute("href") || "";
         if (!href || href === "#") {
@@ -1513,6 +1534,7 @@
       });
     });
 
+    // No modo 3D, clicar em um card lateral traz ele para o centro
     cardsWrapper.querySelectorAll(".card-3d-wrap").forEach(wrap => {
       wrap.addEventListener("click", () => {
         if (modoVisualizacao !== "3d") return;

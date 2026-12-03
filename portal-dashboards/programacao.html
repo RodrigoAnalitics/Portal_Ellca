@@ -45,7 +45,6 @@
             }
         }
 
-        /* 1 card por vez faz a volta de 360° em 3.5s dentro de um ciclo de 14s (4 cards) */
         @keyframes cardSoloLap {
             0% {
                 --border-angle: 0deg;
@@ -112,7 +111,7 @@
             gap: 16px;
         }
 
-        /* ================= NAVBAR (LOGO TRANSPARENTE) ================= */
+        /* ================= NAVBAR ================= */
         .top-navbar-collapse {
             max-height: 76px;
             opacity: 1;
@@ -156,7 +155,6 @@
             padding: 2px 6px;
             background: transparent;
             border: none;
-            box-shadow: none;
             text-decoration: none;
             color: var(--bp-gelo);
             font-weight: 900;
@@ -180,7 +178,6 @@
             font-weight: 900;
             font-size: 15px;
             color: var(--bp-gelo);
-            background: transparent;
         }
 
         .module-pill {
@@ -535,7 +532,6 @@
             box-shadow: 0 20px 44px rgba(0, 0, 0, 0.88), 0 0 24px rgba(56, 189, 248, 0.22);
         }
 
-        /* Luz nos KPI cards: 1 de cada vez com volta completa de 360° */
         .kpi-card::before {
             content: "";
             position: absolute;
@@ -565,7 +561,6 @@
             opacity: 1;
         }
 
-        /* Luz nos gráficos: aparece SOMENTE ao passar o mouse por cima */
         .chart-card::before {
             content: "";
             position: absolute;
@@ -761,6 +756,7 @@
             position: sticky;
             top: 0;
             white-space: nowrap;
+            z-index: 2;
         }
 
         table.os-table tbody td {
@@ -787,8 +783,35 @@
             background: #0d2144;
         }
 
-        .btn-dl-row {
-            padding: 5px 10px;
+        .action-btns-cell {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-view-row {
+            padding: 5px 9px;
+            border-radius: 7px;
+            border: 1px solid var(--bp-borda-azul);
+            background: rgba(15, 41, 84, 0.85);
+            color: var(--bp-gelo);
+            font-size: 10px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: all 0.16s ease;
+        }
+
+        .btn-view-row:hover {
+            border-color: var(--bp-azul-glow);
+            background: #1d4ed8;
+            color: #ffffff;
+        }
+
+        .btn-print-row {
+            padding: 5px 9px;
             border-radius: 7px;
             border: 1px solid #ffffff;
             background: var(--bp-gelo);
@@ -798,10 +821,11 @@
             cursor: pointer;
             display: inline-flex;
             align-items: center;
-            gap: 5px;
+            gap: 4px;
+            transition: all 0.16s ease;
         }
 
-        .btn-dl-row:hover {
+        .btn-print-row:hover {
             background: #ffffff;
         }
 
@@ -910,7 +934,6 @@
             color: var(--bp-gelo);
         }
 
-        /* Sandbox de captura sem corte */
         .pdf-render-sandbox {
             position: fixed;
             top: 0;
@@ -925,7 +948,7 @@
 
         #osPrintDoc {
             width: 760px;
-            padding: 22px 26px;
+            padding: 20px 24px;
             background: #ffffff;
             color: #0f172a;
             font-family: 'Inter', Arial, sans-serif;
@@ -976,7 +999,7 @@
     </aside>
 
     <div class="dashboard-container">
-        <!-- 1. NAVBAR (LOGO TRANSPARENTE) -->
+        <!-- 1. NAVBAR -->
         <div class="top-navbar-collapse">
             <header class="top-navbar">
                 <div class="nav-brand-side">
@@ -1051,7 +1074,7 @@
                     <i class="fa-solid fa-rotate"></i> ATUALIZAR
                 </button>
                 <button type="button" class="hero-btn gelo-solid" id="btnBaixarOsTopo">
-                    <i class="fa-solid fa-file-pdf"></i> BAIXAR OS
+                    <i class="fa-solid fa-print"></i> IMPRIMIR OS
                 </button>
                 <button type="button" class="hero-btn" id="btnCsv">
                     <i class="fa-solid fa-file-csv"></i> EXPORTAR CSV
@@ -1111,7 +1134,7 @@
             </div>
         </div>
 
-        <!-- 4. KPIS (LUZ 1 POR VEZ EM 360°) -->
+        <!-- 4. KPIS -->
         <section class="top-kpis-grid">
             <div class="card-3d-wrap">
                 <div class="card-surface kpi-card" style="--solo-delay: 0s;">
@@ -1178,7 +1201,7 @@
             </div>
         </section>
 
-        <!-- 5. GRÁFICOS PRINCIPAIS (LUZ APENAS NO HOVER) -->
+        <!-- 5. GRÁFICOS PRINCIPAIS -->
         <section class="charts-main-grid">
             <div class="card-3d-wrap">
                 <div class="card-surface chart-card">
@@ -1186,7 +1209,7 @@
                         <div class="card-header-bar">
                             <div>
                                 <div class="card-title">Ritmo Diário &amp; Acumulado de OS</div>
-                                <div class="card-sub">Passe o mouse nos pontos para ver o detalhe exato sem sobreposição</div>
+                                <div class="card-sub">Datas em ordem cronológica • Rótulos nítidos sem sombra duplicada</div>
                             </div>
                             <span class="bp-pill" id="badgeRitmoResumo">0 dias</span>
                         </div>
@@ -1215,7 +1238,7 @@
             </div>
         </section>
 
-        <!-- 6. GRÁFICOS SECUNDÁRIOS (LUZ APENAS NO HOVER) -->
+        <!-- 6. GRÁFICOS SECUNDÁRIOS -->
         <section class="charts-sub-grid">
             <div class="card-3d-wrap">
                 <div class="card-surface chart-card">
@@ -1262,7 +1285,7 @@
                 <div class="card-body">
                     <div class="card-header-bar">
                         <div class="card-title">Registro de Ordens de Serviço (OS)</div>
-                        <div class="card-sub" id="lblTabelaQtd">0 registros • Clique na linha para abrir ou em Baixar OS</div>
+                        <div class="card-sub" id="lblTabelaQtd">0 registros • Use Visualizar para abrir o espelho ou Imprimir para gerar o PDF</div>
                     </div>
 
                     <div class="table-wrap">
@@ -1281,7 +1304,7 @@
                                     <th>Qtde.</th>
                                     <th>Valor Total</th>
                                     <th>Situação</th>
-                                    <th>Ação</th>
+                                    <th>Ações</th>
                                 </tr>
                             </thead>
                             <tbody id="osTableBody"></tbody>
@@ -1292,7 +1315,7 @@
         </section>
 
         <footer class="ellca-official-footer">
-            <span><i class="fa-solid fa-shield-halved" style="color:var(--bp-azul-glow);"></i> Sistema ELLCA <strong>v3.1.0</strong> • Black Panther</span>
+            <span><i class="fa-solid fa-shield-halved" style="color:var(--bp-azul-glow);"></i> Sistema ELLCA <strong>v3.2.0</strong> • Black Panther</span>
         </footer>
     </div>
 
@@ -1303,7 +1326,7 @@
                 <h3 style="font-size:15px; font-weight:900; color:var(--bp-gelo);" id="modalTitulo">OS #00000</h3>
                 <div style="display:flex; gap:8px; align-items:center;">
                     <button type="button" class="hero-btn gelo-solid" id="btnBaixarModal">
-                        <i class="fa-solid fa-download"></i> BAIXAR OS (PDF)
+                        <i class="fa-solid fa-print"></i> IMPRIMIR / PDF
                     </button>
                     <button type="button" class="btn-back-circle" id="btnFecharModal"><i class="fa-solid fa-xmark"></i></button>
                 </div>
@@ -1345,12 +1368,9 @@
             };
 
             const FALLBACK_OS = [
-                { idItem: '52199-1', os: '52199', data: '2026-11-20', equipe: 'ELLCA04 LV', tipoVeiculo: 'LV', supervisor: 'AMIEL JR', encarregado: 'ANTÔNIO JOAQUIN', nota: '440235269', bairro: 'CIDADE NOVA', endereco: 'AV. INDEPENDÊNCIA', tipoServico: 'ESTRUTURAÇÃO DE REDE', equipamento: 'P-01', observacoes: 'ARRUELA QUAD AC ZC 38X38X3MM', qtde: 9, valorUnit: 1850, valorTotal: 16650, situacao: 'EXECUTADO', alimentador: 'UTN-UN-12', si: '214001', medidor: '' },
-                { idItem: '52202-1', os: '52202', data: '2026-11-21', equipe: 'ELLCA05 LV', tipoVeiculo: 'LV', supervisor: 'AMIEL JR', encarregado: 'MÁRIO SANTANA', nota: '440237070', bairro: '40 HORAS IV', endereco: 'RUA JARDIM ATLÂNTICO', tipoServico: 'ESTRUTURAÇÃO DE REDE', equipamento: 'BT-08', observacoes: 'Ativação de Trafo', qtde: 1, valorUnit: 1850, valorTotal: 1850, situacao: 'EXECUTADO', alimentador: 'BI - 06', si: '217084', medidor: '' },
-                { idItem: '52204-1', os: '52204', data: '2026-11-22', equipe: 'ELLCA39 MK', tipoVeiculo: 'MK', supervisor: 'JANILSON', encarregado: 'LADILSON BENTES', nota: '440237070', bairro: '40 HORAS IV', endereco: 'RUA JARDIM ATLÂNTICO', tipoServico: 'REDE COMPACTA', equipamento: 'P-14', observacoes: 'RETIRADA DE POSTE', qtde: 1, valorUnit: 2400, valorTotal: 2400, situacao: 'PROGRAMADO', alimentador: 'BI - 06', si: '217084', medidor: '' },
-                { idItem: '52206-1', os: '52206', data: '2026-11-23', equipe: 'ELLCA26 LD', tipoVeiculo: 'LD', supervisor: 'ELENILSON', encarregado: 'LEONARDO AMARAL', nota: '440250025', bairro: 'CONJ JADER BARBALHO', endereco: 'RUA GOV MARGALHÃES BARATA', tipoServico: 'INSTALAÇÃO DE CLIENTE', equipamento: 'M-102', observacoes: '', qtde: 1, valorUnit: 950, valorTotal: 950, situacao: 'PROGRAMADO', alimentador: 'UTN-UN-09', si: '', medidor: 'MED-9921' },
-                { idItem: '52214-1', os: '52214', data: '2026-11-24', equipe: 'ELLCA34 LM', tipoVeiculo: 'LM', supervisor: 'JÚLIO MOURA', encarregado: 'JOSÉ ARNALDO', nota: '440250449', bairro: 'COQUEIRO', endereco: 'CONJUNTO JADER BARBALHO', tipoServico: 'MANUTENÇÃO DE MTR', equipamento: 'MTR-14', observacoes: 'ALIMENTAÇÃO 6 3M', qtde: 2, valorUnit: 1120, valorTotal: 2240, situacao: 'EXECUTADO', alimentador: 'UTN-UN-11', si: '215120', medidor: '' },
-                { idItem: '52225-1', os: '52225', data: '2026-11-25', equipe: 'ELLCA03 LV', tipoVeiculo: 'LV', supervisor: 'DEYVID', encarregado: 'CARLOS SANTOS', nota: '440237891', bairro: 'MARAMBAIA', endereco: 'RUA PRINCIPAL', tipoServico: 'MANUTENÇÃO DE MTR', equipamento: 'MTR-05', observacoes: 'PROGRAMADA', qtde: 1, valorUnit: 980, valorTotal: 980, situacao: 'PROGRAMADO', alimentador: 'UTN-UN-15', si: '211192', medidor: '' }
+                { idItem: '52199-1', os: '52199', data: '2026-11-24', equipe: 'ELLCA04 LV', tipoVeiculo: 'LV', supervisor: 'AMIEL JR', encarregado: 'ANTÔNIO JOAQUIN', nota: '440235269', bairro: 'CIDADE NOVA', endereco: 'AV. INDEPENDÊNCIA', tipoServico: 'ESTRUTURAÇÃO DE REDE', equipamento: 'P-01', observacoes: 'ARRUELA QUAD AC ZC 38X38X3MM', qtde: 1, valorUnit: 1900, valorTotal: 1900, situacao: 'EXECUTADO', alimentador: 'UTN-UN-12', si: '214001', medidor: '' },
+                { idItem: '52202-1', os: '52202', data: '2026-11-25', equipe: 'ELLCA05 LV', tipoVeiculo: 'LV', supervisor: 'AMIEL JR', encarregado: 'MÁRIO SANTANA', nota: '440237070', bairro: '40 HORAS IV', endereco: 'RUA JARDIM ATLÂNTICO', tipoServico: 'ESTRUTURAÇÃO DE REDE', equipamento: 'BT-08', observacoes: 'Ativação de Trafo', qtde: 9, valorUnit: 22666.67, valorTotal: 204000, situacao: 'EXECUTADO', alimentador: 'BI - 06', si: '217084', medidor: '' },
+                { idItem: '52225-1', os: '52225', data: '2026-11-26', equipe: 'ELLCA03 LV', tipoVeiculo: 'LV', supervisor: 'DEYVID', encarregado: 'CARLOS SANTOS', nota: '440237891', bairro: 'MARAMBAIA', endereco: 'RUA PRINCIPAL', tipoServico: 'MANUTENÇÃO DE MTR', equipamento: 'MTR-05', observacoes: 'PROGRAMADA', qtde: 2, valorUnit: 8900, valorTotal: 17800, situacao: 'PROGRAMADO', alimentador: 'UTN-UN-15', si: '211192', medidor: '' }
             ];
 
             let dadosOs = [];
@@ -1588,18 +1608,23 @@
                 usePointStyle: true
             };
 
-            const linhaBrilhoPlugin = {
-                id: 'linhaBrilhoPlugin',
-                beforeDatasetsDraw(chart) {
-                    const ctx = chart.ctx;
-                    ctx.save();
-                    ctx.shadowColor = 'rgba(56, 189, 248, 0.55)';
-                    ctx.shadowBlur = 12;
-                    ctx.shadowOffsetX = 0;
-                    ctx.shadowOffsetY = 3;
+            // Brilho isolado somente no traçado da linha (não afeta o texto do rótulo)
+            const linhaBrilhoIsoladoPlugin = {
+                id: 'linhaBrilhoIsoladoPlugin',
+                beforeDatasetDraw(chart, args) {
+                    if (args.index === 0) {
+                        const ctx = chart.ctx;
+                        ctx.save();
+                        ctx.shadowColor = 'rgba(56, 189, 248, 0.65)';
+                        ctx.shadowBlur = 12;
+                        ctx.shadowOffsetX = 0;
+                        ctx.shadowOffsetY = 3;
+                    }
                 },
-                afterDatasetsDraw(chart) {
-                    chart.ctx.restore();
+                afterDatasetDraw(chart, args) {
+                    if (args.index === 0) {
+                        chart.ctx.restore();
+                    }
                 }
             };
 
@@ -1607,26 +1632,27 @@
                 Chart.defaults.color = '#cbd5e1';
                 Chart.defaults.font.family = 'Inter, sans-serif';
 
-                // 1. RITMO DIÁRIO + ACUMULADO (SEM SOBREPOSIÇÃO DE RÓTULOS + LEGENDA COMPACTA)
+                // 1. RITMO DIÁRIO + ACUMULADO (ORDENADO POR DATA ISO + RÓTULOS SEM SHADOW DUPLICADO)
                 const porData = {};
                 filtrados.forEach(d => {
-                    const k = d.data || 'Sem Data';
-                    if (!porData[k]) porData[k] = { val: 0, os: new Set() };
-                    porData[k].val += d.valorTotal;
-                    porData[k].os.add(d.os);
+                    const chave = d.dataIso || d.data || '9999-99-99';
+                    if (!porData[chave]) porData[chave] = { exib: d.data || 'Sem Data', val: 0, os: new Set() };
+                    porData[chave].val += d.valorTotal;
+                    porData[chave].os.add(d.os);
                 });
 
-                const datasOrd = Object.keys(porData);
-                document.getElementById('badgeRitmoResumo').textContent = `${datasOrd.length} ${datasOrd.length === 1 ? 'dia' : 'dias'}`;
+                const chavesOrd = Object.keys(porData).sort();
+                const datasExib = chavesOrd.map(k => porData[k].exib);
+                document.getElementById('badgeRitmoResumo').textContent = `${chavesOrd.length} ${chavesOrd.length === 1 ? 'dia' : 'dias'}`;
 
-                const serieDiaria = datasOrd.map(k => modoGrafico === 'os' ? porData[k].os.size : porData[k].val);
+                const serieDiaria = chavesOrd.map(k => modoGrafico === 'os' ? porData[k].os.size : porData[k].val);
                 let acc = 0;
                 const serieAcumulada = serieDiaria.map(v => {
                     acc += v;
                     return acc;
                 });
 
-                const mostrarRotuloLinha = datasOrd.length <= 5;
+                const mostrarRotuloLinha = chavesOrd.length <= 6;
 
                 const ritmoCanvas = document.getElementById('chartRitmoAcumulado');
                 const rCtx = ritmoCanvas.getContext('2d');
@@ -1638,9 +1664,9 @@
                 if (charts.ritmo) charts.ritmo.destroy();
                 charts.ritmo = new Chart(ritmoCanvas, {
                     type: 'line',
-                    plugins: [linhaBrilhoPlugin],
+                    plugins: [linhaBrilhoIsoladoPlugin],
                     data: {
-                        labels: datasOrd.map(d => quebrarRotuloX(d, 10)),
+                        labels: datasExib,
                         datasets: [
                             {
                                 label: modoGrafico === 'os' ? 'OS no Dia' : 'Produção no Dia (R$)',
@@ -1648,9 +1674,9 @@
                                 borderColor: '#38bdf8',
                                 backgroundColor: gradArea,
                                 borderWidth: 3,
-                                tension: 0.42,
+                                tension: 0.38,
                                 fill: true,
-                                pointRadius: 4,
+                                pointRadius: 4.5,
                                 pointHoverRadius: 9,
                                 pointHoverBorderWidth: 3,
                                 pointHoverBorderColor: '#ffffff',
@@ -1661,12 +1687,15 @@
                                     display: mostrarRotuloLinha,
                                     align: 'top',
                                     anchor: 'end',
-                                    offset: 4,
+                                    offset: 5,
                                     color: '#f1f5f9',
-                                    backgroundColor: 'rgba(8, 24, 51, 0.88)',
+                                    backgroundColor: 'rgba(8, 24, 51, 0.92)',
+                                    borderColor: 'rgba(56, 189, 248, 0.35)',
+                                    borderWidth: 1,
                                     borderRadius: 5,
-                                    padding: { top: 2, bottom: 2, left: 4, right: 4 },
+                                    padding: { top: 2, bottom: 2, left: 5, right: 5 },
                                     font: { size: 8, weight: '700' },
+                                    textShadowBlur: 0,
                                     formatter: (v) => modoGrafico === 'os' ? `${v}` : fmtCurto(v)
                                 }
                             },
@@ -1676,9 +1705,9 @@
                                 borderColor: '#f1f5f9',
                                 borderDash: [6, 4],
                                 borderWidth: 2,
-                                tension: 0.42,
+                                tension: 0.38,
                                 fill: false,
-                                pointRadius: 2.5,
+                                pointRadius: 3,
                                 pointHoverRadius: 8,
                                 pointHoverBorderWidth: 2.5,
                                 pointHoverBorderColor: '#38bdf8',
@@ -1690,7 +1719,7 @@
                         responsive: true,
                         maintainAspectRatio: false,
                         interaction: { mode: 'index', intersect: false },
-                        layout: { padding: { top: mostrarRotuloLinha ? 22 : 10, right: 12, left: 4, bottom: 0 } },
+                        layout: { padding: { top: mostrarRotuloLinha ? 24 : 10, right: 16, left: 8, bottom: 0 } },
                         plugins: {
                             legend: { position: 'top', align: 'start', labels: { boxWidth: 8, boxHeight: 8, padding: 10, font: { size: 8.5 }, color: '#f1f5f9' } },
                             tooltip: {
@@ -1911,7 +1940,7 @@
             function renderTabela() {
                 const tbody = document.getElementById('osTableBody');
                 document.getElementById('lblTabelaQtd').textContent =
-                    `${filtrados.length} registro${filtrados.length === 1 ? '' : 's'} • Clique na linha para abrir ou em Baixar OS`;
+                    `${filtrados.length} registro${filtrados.length === 1 ? '' : 's'} • Use Visualizar para abrir o espelho ou Imprimir para gerar o PDF`;
 
                 if (!filtrados.length) {
                     tbody.innerHTML = `<tr><td colspan="13" style="text-align:center; padding:20px; color:#94a3b8;">Nenhum registro encontrado.</td></tr>`;
@@ -1933,24 +1962,36 @@
                         <td><strong>${fmtBRL(item.valorTotal)}</strong></td>
                         <td><span class="bp-pill ${isExecutada(item.situacao) ? 'solid' : ''}">${item.situacao}</span></td>
                         <td>
-                            <button type="button" class="btn-dl-row" data-dl="${idx}">
-                                <i class="fa-solid fa-download"></i> Baixar OS
-                            </button>
+                            <div class="action-btns-cell">
+                                <button type="button" class="btn-view-row" data-view="${idx}" title="Visualizar OS">
+                                    <i class="fa-solid fa-eye"></i> Visualizar
+                                </button>
+                                <button type="button" class="btn-print-row" data-print="${idx}" title="Imprimir / Baixar PDF da OS">
+                                    <i class="fa-solid fa-print"></i> Imprimir
+                                </button>
+                            </div>
                         </td>
                     </tr>
                 `).join('');
 
                 tbody.querySelectorAll('tr[data-idx]').forEach(tr => {
                     tr.addEventListener('click', (e) => {
-                        if (e.target.closest('.btn-dl-row')) return;
+                        if (e.target.closest('.btn-view-row') || e.target.closest('.btn-print-row')) return;
                         abrirModal(filtrados[parseInt(tr.getAttribute('data-idx'), 10)]);
                     });
                 });
 
-                tbody.querySelectorAll('.btn-dl-row').forEach(btn => {
+                tbody.querySelectorAll('.btn-view-row').forEach(btn => {
                     btn.addEventListener('click', (e) => {
                         e.stopPropagation();
-                        baixarPdfOs(filtrados[parseInt(btn.getAttribute('data-dl'), 10)]);
+                        abrirModal(filtrados[parseInt(btn.getAttribute('data-view'), 10)]);
+                    });
+                });
+
+                tbody.querySelectorAll('.btn-print-row').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        baixarPdfOs(filtrados[parseInt(btn.getAttribute('data-print'), 10)]);
                     });
                 });
             }
@@ -1980,7 +2021,7 @@
                 document.getElementById('modalOverlay').classList.add('active');
             }
 
-            // Espelho fiel ao modelo da planilha: ORDEM DE SERVIÇO - EXECUÇÃO DE OBRA E MANUTENÇÃO
+            // Espelho oficial: mínimo 12 linhas de materiais e cresce dinamicamente se houver mais
             function montarHtmlEspelhoOs(item) {
                 const itensOs = dadosOs.filter(d => d.os === item.os);
                 const listaServ = itensOs.length ? itensOs : [item];
@@ -2223,7 +2264,7 @@
 
             document.getElementById('btnBaixarOsTopo').addEventListener('click', () => {
                 const alvo = osSelecionada || filtrados[0];
-                if (!alvo) return alert('Nenhuma OS disponível para baixar.');
+                if (!alvo) return alert('Nenhuma OS disponível para imprimir.');
                 baixarPdfOs(alvo);
             });
             document.getElementById('btnBaixarModal').addEventListener('click', () => osSelecionada && baixarPdfOs(osSelecionada));

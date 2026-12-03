@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-PT">
 
 <head>
     <meta charset="UTF-8" />
@@ -1176,12 +1176,12 @@
                     </div>
                     <div>
                         <h1 class="hero-main-title">DASHBOARD ORDEM DE SERVIÇO (OS) &amp; EXECUÇÃO</h1>
-                        <p class="hero-subtitle" id="lblStatusFonte">Conectando à base de Ordens de Serviço...</p>
+                        <p class="hero-subtitle" id="lblStatusFonte">A ligar à base de Ordens de Serviço...</p>
                     </div>
                 </div>
 
                 <span class="live-badge" id="syncBadge">
-                    <i class="fa-solid fa-circle-notch fa-spin"></i> Sincronizando...
+                    <i class="fa-solid fa-circle-notch fa-spin"></i> A sincronizar...
                 </span>
             </div>
 
@@ -1239,8 +1239,8 @@
                     <select id="filterSituacao" class="filter-control"><option value="">Todas</option></select>
                 </div>
                 <div class="filter-field">
-                    <label><i class="fa-solid fa-magnifying-glass"></i> Busca</label>
-                    <input type="text" id="filterBusca" class="filter-control" placeholder="OS, Nota, Equipe, Bairro..." />
+                    <label><i class="fa-solid fa-magnifying-glass"></i> Pesquisa</label>
+                    <input type="text" id="filterBusca" class="filter-control" placeholder="OS, Nota, Equipa, Bairro..." />
                 </div>
                 <div class="filter-field" style="justify-content:flex-end;">
                     <button type="button" class="btn-clear-filters" id="btnLimpar">
@@ -1277,7 +1277,7 @@
                         </div>
                         <div class="kpi-val-main" id="kpiTotalOs">0</div>
                         <div class="kpi-footer-meta">
-                            <span id="kpiSubLinhas">0 registros</span>
+                            <span id="kpiSubLinhas">0 registos</span>
                             <span class="bp-pill" id="kpiSubItens">0 itens</span>
                         </div>
                     </div>
@@ -1332,7 +1332,7 @@
                     </div>
 
                     <div class="ai-insight-box" id="aiRespostaBox">
-                        Calculando leitura operacional das Ordens de Serviço...
+                        A calcular leitura operacional das Ordens de Serviço...
                     </div>
 
                     <div class="ai-chips-row">
@@ -1453,8 +1453,8 @@
             <div class="card-surface chart-card">
                 <div class="card-body">
                     <div class="card-header-bar">
-                        <div class="card-title">Registro de Ordens de Serviço (OS)</div>
-                        <div class="card-sub" id="lblTabelaQtd">0 registros • Use Visualizar para abrir o espelho ou Imprimir para gerar o PDF</div>
+                        <div class="card-title">Registo de Ordens de Serviço (OS)</div>
+                        <div class="card-sub" id="lblTabelaQtd">0 registos • Use Visualizar para abrir o espelho ou Imprimir para gerar o PDF</div>
                     </div>
 
                     <div class="table-wrap">
@@ -1463,7 +1463,7 @@
                                 <tr>
                                     <th>OS</th>
                                     <th>Data</th>
-                                    <th>Equipe</th>
+                                    <th>Equipa</th>
                                     <th>Veíc.</th>
                                     <th>Encarregado</th>
                                     <th>Supervisor</th>
@@ -1552,7 +1552,8 @@
             const fmtBRL = (v) => (Number(v) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
             const fmtCurto = (v) => {
                 const n = Number(v) || 0;
-                if (n >= 1000000) return `${(n / 1000000).toFixed(1).replace('.', ',')}M`; if (n >= 1000) return `${(n / 1000).toFixed(1).replace('.', ',')}k`;
+                if (n >= 1000000) return `${(n / 1000000).toFixed(1).replace('.', ',')}M`;
+                if (n >= 1000) return `${(n / 1000).toFixed(1).replace('.', ',')}k`;
                 return String(Math.round(n));
             };
 
@@ -1596,7 +1597,19 @@
                 if (!cell) return '';
                 const val = String(cell.v || '');
                 const m = val.match(/Date\((\d+),(\d+),(\d+)\)/);
-                if (m) return `${m[1]}-${String(parseInt(m[2], 10) + 1).padStart(2, '0')}-${String(parseInt(m[3], 10)).padStart(2, '0')}`; return cell.f \vert{}\vert{} val; }  function fetchGviz(sheetOrGid, isGid = false) { return new Promise((resolve, reject) => { const cb = 'gviz_' + Math.random().toString(36).slice(2, 10); const script = document.createElement('script'); const timer = setTimeout(() => { cleanup(); reject(new Error('Timeout')); }, 7000); function cleanup() { clearTimeout(timer); delete window[cb]; script.remove(); } window[cb] = (json) => { cleanup(); json && json.table ? resolve(json.table) : reject(new Error('Sem tabela')); }; const q = isGid ? `gid=${sheetOrGid}` : `sheet=${encodeURIComponent(sheetOrGid)}`; script.src = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?${q}&tqx=responseHandler:${cb}`;
+                if (m) return `${m[1]}-${String(parseInt(m[2], 10) + 1).padStart(2, '0')}-${String(parseInt(m[3], 10)).padStart(2, '0')}`;
+                return cell.f || val;
+            }
+
+            function fetchGviz(sheetOrGid, isGid = false) {
+                return new Promise((resolve, reject) => {
+                    const cb = 'gviz_' + Math.random().toString(36).slice(2, 10);
+                    const script = document.createElement('script');
+                    const timer = setTimeout(() => { cleanup(); reject(new Error('Timeout')); }, 7000);
+                    function cleanup() { clearTimeout(timer); delete window[cb]; script.remove(); }
+                    window[cb] = (json) => { cleanup(); json && json.table ? resolve(json.table) : reject(new Error('Sem tabela')); };
+                    const q = isGid ? `gid=${sheetOrGid}` : `sheet=${encodeURIComponent(sheetOrGid)}`;
+                    script.src = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?${q}&tqx=responseHandler:${cb}`;
                     script.onerror = () => { cleanup(); reject(new Error('Erro rede')); };
                     document.body.appendChild(script);
                 });
@@ -1604,7 +1617,7 @@
 
             async function carregarDados() {
                 const badge = document.getElementById('syncBadge');
-                badge.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Sincronizando...';
+                badge.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> A sincronizar...';
 
                 try {
                     const [tabProg, tabMat] = await Promise.all([
@@ -1647,7 +1660,7 @@
                     dadosOs = rows;
                     dadosMats = mats;
                     badge.innerHTML = `<i class="fa-solid fa-circle-check"></i> Ao Vivo`;
-                    document.getElementById('lblStatusFonte').textContent = `Base de Ordens de Serviço conectada • ${dadosOs.length} registros`;
+                    document.getElementById('lblStatusFonte').textContent = `Base de Ordens de Serviço ligada • ${dadosOs.length} registos`;
                 } catch (e) {
                     dadosOs = FALLBACK_OS.map(item => ({ ...item, ...extrairData(item.data), data: extrairData(item.data).exib }));
                     dadosMats = [];
@@ -1675,7 +1688,36 @@
                     if ([...el.options].some(o => o.value === prev)) el.value = prev;
                 };
 
-                fill('filterOs', dadosOs.map(d => d.os), 'Todas', (v) => `#${v}`, true); fill('filterMes', dadosOs.map(d => d.mes), 'Todos', (m) => NOMES_MESES[m] \vert{}\vert{} m); fill('filterEncarregado', dadosOs.map(d => d.encarregado), 'Todos'); fill('filterSupervisor', dadosOs.map(d => d.supervisor), 'Todos'); fill('filterVeiculo', dadosOs.map(d => d.tipoVeiculo), 'Todos'); fill('filterSituacao', dadosOs.map(d => d.situacao), 'Todas'); }  function isExecutada(sit) { return String(sit \vert{}\vert{} '').includes('EXEC') \vert{}\vert{} String(sit \vert{}\vert{} '').includes('CONCL'); }  function aplicarFiltros() { const fOs = document.getElementById('filterOs').value; const fMes = document.getElementById('filterMes').value; const fEnc = document.getElementById('filterEncarregado').value; const fSup = document.getElementById('filterSupervisor').value; const fVeic = document.getElementById('filterVeiculo').value; const fSit = document.getElementById('filterSituacao').value; const q = document.getElementById('filterBusca').value.trim().toLowerCase();  filtrados = dadosOs.filter(d => { if (fOs && d.os !== fOs) return false; if (fMes && d.mes !== fMes) return false; if (fEnc && d.encarregado !== fEnc) return false; if (fSup && d.supervisor !== fSup) return false; if (fVeic && d.tipoVeiculo !== fVeic) return false; if (fSit && d.situacao !== fSit) return false; if (q) { const txt = `${d.os} ${d.nota}${d.equipe} ${d.encarregado}${d.supervisor} ${d.bairro}${d.tipoServico}`.toLowerCase();
+                fill('filterOs', dadosOs.map(d => d.os), 'Todas', (v) => `#${v}`, true);
+                fill('filterMes', dadosOs.map(d => d.mes), 'Todos', (m) => NOMES_MESES[m] || m);
+                fill('filterEncarregado', dadosOs.map(d => d.encarregado), 'Todos');
+                fill('filterSupervisor', dadosOs.map(d => d.supervisor), 'Todos');
+                fill('filterVeiculo', dadosOs.map(d => d.tipoVeiculo), 'Todos');
+                fill('filterSituacao', dadosOs.map(d => d.situacao), 'Todas');
+            }
+
+            function isExecutada(sit) {
+                return String(sit || '').includes('EXEC') || String(sit || '').includes('CONCL');
+            }
+
+            function aplicarFiltros() {
+                const fOs = document.getElementById('filterOs').value;
+                const fMes = document.getElementById('filterMes').value;
+                const fEnc = document.getElementById('filterEncarregado').value;
+                const fSup = document.getElementById('filterSupervisor').value;
+                const fVeic = document.getElementById('filterVeiculo').value;
+                const fSit = document.getElementById('filterSituacao').value;
+                const q = document.getElementById('filterBusca').value.trim().toLowerCase();
+
+                filtrados = dadosOs.filter(d => {
+                    if (fOs && d.os !== fOs) return false;
+                    if (fMes && d.mes !== fMes) return false;
+                    if (fEnc && d.encarregado !== fEnc) return false;
+                    if (fSup && d.supervisor !== fSup) return false;
+                    if (fVeic && d.tipoVeiculo !== fVeic) return false;
+                    if (fSit && d.situacao !== fSit) return false;
+                    if (q) {
+                        const txt = `${d.os} ${d.nota} ${d.equipe} ${d.encarregado} ${d.supervisor} ${d.bairro} ${d.tipoServico}`.toLowerCase();
                         if (!txt.includes(q)) return false;
                     }
                     return true;
@@ -1708,10 +1750,45 @@
 
                 document.getElementById('kpiValorTotal').textContent = fmtBRL(totalVal);
                 document.getElementById('kpiSubTicket').textContent = `Ticket médio: ${fmtBRL(ticket)}`;
-                document.getElementById('kpiTaxaExec').textContent = `${pctExecOs.toFixed(1).replace('.', ',')}\% exec.`;  document.getElementById('kpiTotalOs').textContent = osCount; document.getElementById('kpiSubLinhas').textContent = `${filtrados.length} registros`;
-                document.getElementById('kpiSubItens').textContent = `${itensCount} itens`;  document.getElementById('kpiValorExec').textContent = fmtBRL(valExec); document.getElementById('kpiQtdExec').textContent = `${osExec} OS concluídas`;
-                document.getElementById('kpiPctExecValor').textContent = `${pctExecVal.toFixed(1).replace('.', ',')}\%`;  document.getElementById('kpiValorAberto').textContent = fmtBRL(valAberto); document.getElementById('kpiQtdAberto').textContent = `${osAberto} OS em aberto`;
-                document.getElementById('kpiQtdMats').textContent = `${matsCount} mat.`; }  // ================= IA OPERACIONAL LOCAL SOBRE OS DADOS FILTRADOS ================= function gerarResumoAutomatico() { if (!filtrados.length) { return 'Nenhuma OS encontrada com os filtros atuais. Limpe os filtros para analisar a base completa.'; } const totalVal = filtrados.reduce((a, b) => a + b.valorTotal, 0); const osCount = new Set(filtrados.map(d => d.os)).size; const execRows = filtrados.filter(d => isExecutada(d.situacao)); const valExec = execRows.reduce((a, b) => a + b.valorTotal, 0); const pctExec = totalVal > 0 ? ((valExec / totalVal) * 100).toFixed(1).replace('.', ',') : '0,0';  const encMap = {}; const bairroMap = {}; filtrados.forEach(d => { const e = d.encarregado \vert{}\vert{} 'NÃO DEFINIDO'; encMap[e] = (encMap[e] \vert{}\vert{} 0) + d.valorTotal; const b = d.bairro \vert{}\vert{} 'NÃO INFORMADO'; bairroMap[b] = (bairroMap[b] \vert{}\vert{} 0) + d.valorTotal; });  const topEnc = Object.entries(encMap).sort((a, b) => b[1] - a[1])[0]; const topBairro = Object.entries(bairroMap).sort((a, b) => b[1] - a[1])[0];  return `Com <strong>${osCount} OS</strong> (${filtrados.length} registros) somando <strong>${fmtBRL(totalVal)}</strong>, o executado representa <strong>${pctExec}\%</strong> (<strong>${fmtBRL(valExec)}</strong>). Destaque de produção para o encarregado <strong>${topEnc ? topEnc[0] : '-'}</strong> (${topEnc ? fmtBRL(topEnc[1]) : 'R$ 0,00'}) e para o bairro <strong>${topBairro ? topBairro[0] : '-'}</strong> (${topBairro ? fmtBRL(topBairro[1]) : 'R$ 0,00'}).`;
+                document.getElementById('kpiTaxaExec').textContent = `${pctExecOs.toFixed(1).replace('.', ',')}% exec.`;
+
+                document.getElementById('kpiTotalOs').textContent = osCount;
+                document.getElementById('kpiSubLinhas').textContent = `${filtrados.length} registos`;
+                document.getElementById('kpiSubItens').textContent = `${itensCount} itens`;
+
+                document.getElementById('kpiValorExec').textContent = fmtBRL(valExec);
+                document.getElementById('kpiQtdExec').textContent = `${osExec} OS concluídas`;
+                document.getElementById('kpiPctExecValor').textContent = `${pctExecVal.toFixed(1).replace('.', ',')}%`;
+
+                document.getElementById('kpiValorAberto').textContent = fmtBRL(valAberto);
+                document.getElementById('kpiQtdAberto').textContent = `${osAberto} OS em aberto`;
+                document.getElementById('kpiQtdMats').textContent = `${matsCount} mat.`;
+            }
+
+            // ================= IA OPERACIONAL LOCAL SOBRE OS DADOS FILTRADOS =================
+            function gerarResumoAutomatico() {
+                if (!filtrados.length) {
+                    return 'Nenhuma OS encontrada com os filtros atuais. Limpe os filtros para analisar a base completa.';
+                }
+                const totalVal = filtrados.reduce((a, b) => a + b.valorTotal, 0);
+                const osCount = new Set(filtrados.map(d => d.os)).size;
+                const execRows = filtrados.filter(d => isExecutada(d.situacao));
+                const valExec = execRows.reduce((a, b) => a + b.valorTotal, 0);
+                const pctExec = totalVal > 0 ? ((valExec / totalVal) * 100).toFixed(1).replace('.', ',') : '0,0';
+
+                const encMap = {};
+                const bairroMap = {};
+                filtrados.forEach(d => {
+                    const e = d.encarregado || 'NÃO DEFINIDO';
+                    encMap[e] = (encMap[e] || 0) + d.valorTotal;
+                    const b = d.bairro || 'NÃO INFORMADO';
+                    bairroMap[b] = (bairroMap[b] || 0) + d.valorTotal;
+                });
+
+                const topEnc = Object.entries(encMap).sort((a, b) => b[1] - a[1])[0];
+                const topBairro = Object.entries(bairroMap).sort((a, b) => b[1] - a[1])[0];
+
+                return `Com <strong>${osCount} OS</strong> (${filtrados.length} registos) somando <strong>${fmtBRL(totalVal)}</strong>, o executado representa <strong>${pctExec}%</strong> (<strong>${fmtBRL(valExec)}</strong>). Destaque de produção para o encarregado <strong>${topEnc ? topEnc[0] : '-'}</strong> (${topEnc ? fmtBRL(topEnc[1]) : 'R$ 0,00'}) e para o bairro <strong>${topBairro ? topBairro[0] : '-'}</strong> (${topBairro ? fmtBRL(topBairro[1]) : 'R$ 0,00'}).`;
             }
 
             function atualizarResumoIa() {
@@ -1733,7 +1810,7 @@
                 const valExec = execRows.reduce((a, b) => a + b.valorTotal, 0);
                 const valAberto = abertoRows.reduce((a, b) => a + b.valorTotal, 0);
 
-                if (p.includes('bairro') || p.includes('região') || p.includes('local')) {
+                if (p.includes('bairro') || p.includes('região') || p.includes('regiao') || p.includes('local')) {
                     const bMap = {};
                     filtrados.forEach(d => {
                         const k = d.bairro || 'NÃO INFORMADO';
@@ -1748,7 +1825,7 @@
                     return;
                 }
 
-                if (p.includes('encarregado') || p.includes('lider') || p.includes('equipe')) {
+                if (p.includes('encarregado') || p.includes('lider') || p.includes('líder') || p.includes('equipa') || p.includes('equipe')) {
                     const eMap = {};
                     filtrados.forEach(d => {
                         const k = d.encarregado || 'NÃO DEFINIDO';
@@ -1758,14 +1835,14 @@
                     });
                     const top3 = Object.entries(eMap).sort((a, b) => b[1].total - a[1].total).slice(0, 3);
                     box.innerHTML = `<strong>Destaques por encarregado:</strong> ` + top3.map(([nome, info], idx) =>
-                        `${idx + 1}º <strong>${nome}</strong> — Total <strong>${fmtBRL(info.total)}</strong> (Exec.:${fmtBRL(info.exec)})`
+                        `${idx + 1}º <strong>${nome}</strong> — Total <strong>${fmtBRL(info.total)}</strong> (Exec.: ${fmtBRL(info.exec)})`
                     ).join(' • ') + '.';
                     return;
                 }
 
                 if (p.includes('pendente') || p.includes('aberto') || p.includes('programad')) {
                     const osAb = new Set(abertoRows.map(d => d.os)).size;
-                    box.innerHTML = `Há <strong>${osAb} OS</strong> em aberto/programadas (${abertoRows.length} registros), somando <strong>${fmtBRL(valAberto)}</strong> contra <strong>${fmtBRL(valExec)}</strong> já executados.`;
+                    box.innerHTML = `Há <strong>${osAb} OS</strong> em aberto/programadas (${abertoRows.length} registos), somando <strong>${fmtBRL(valAberto)}</strong> contra <strong>${fmtBRL(valExec)}</strong> já executados.`;
                     return;
                 }
 
@@ -1827,7 +1904,7 @@
 
                 const chavesOrd = Object.keys(porData).sort();
                 const datasExib = chavesOrd.map(k => porData[k].exib);
-                document.getElementById('badgeRitmoResumo').textContent = `${chavesOrd.length}${chavesOrd.length === 1 ? 'dia' : 'dias'}`;
+                document.getElementById('badgeRitmoResumo').textContent = `${chavesOrd.length} ${chavesOrd.length === 1 ? 'dia' : 'dias'}`;
 
                 const serieDiaria = chavesOrd.map(k => modoGrafico === 'os' ? porData[k].os.size : porData[k].val);
                 let acc = 0;
@@ -1880,7 +1957,282 @@
                                     padding: { top: 2, bottom: 2, left: 5, right: 5 },
                                     font: { size: 8, weight: '700' },
                                     textShadowBlur: 0,
-                                    formatter: (v) => modoGrafico === 'os' ? `${v}` : fmtCurto(v) } }, { label: modoGrafico === 'os' ? 'Acumulado de OS' : 'Acumulado (R$)', data: serieAcumulada, borderColor: '#f1f5f9', borderDash: [6, 4], borderWidth: 2, tension: 0.38, fill: false, pointRadius: 3, pointHoverRadius: 8, pointHoverBorderWidth: 2.5, pointHoverBorderColor: '#38bdf8', datalabels: { display: false } } ] }, options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false }, layout: { padding: { top: mostrarRotuloLinha ? 24 : 10, right: 16, left: 8, bottom: 0 } }, plugins: { legend: { position: 'top', align: 'start', labels: { boxWidth: 8, boxHeight: 8, padding: 10, font: { size: 8.5 }, color: '#f1f5f9' } }, tooltip: { ...tooltipAcimaDosRotulos, callbacks: { label: (ctx) => `${ctx.dataset.label}: ${modoGrafico === 'os' ? ctx.parsed.y + ' OS' : fmtBRL(ctx.parsed.y)}` } } }, scales: { y: { beginAtZero: true, grid: { display: false }, ticks: { font: { size: 8.5 } } }, x: { grid: { display: false }, ticks: { font: { size: 8.5 }, maxRotation: 0, autoSkip: true, maxTicksLimit: 12 } } } } });  // 2. EXECUTADO VS ABERTO POR ENCARREGADO const encMap = {}; filtrados.forEach(d => { const e = d.encarregado \vert{}\vert{} 'NÃO DEFINIDO'; if (!encMap[e]) encMap[e] = { exec: 0, aberto: 0, total: 0 }; if (isExecutada(d.situacao)) encMap[e].exec += d.valorTotal; else encMap[e].aberto += d.valorTotal; encMap[e].total += d.valorTotal; }); const encTop = Object.entries(encMap).sort((a, b) => b[1].total - a[1].total).slice(0, 6);  if (charts.enc) charts.enc.destroy(); charts.enc = new Chart(document.getElementById('chartEncarregadoStatus'), { type: 'bar', data: { labels: encTop.map(e => quebrarRotuloX(e[0].split(' ').slice(0, 2).join(' '), 11)), datasets: [ { label: 'Executado', data: encTop.map(e => e[1].exec), backgroundColor: '#38bdf8', hoverBackgroundColor: '#7dd3fc', hoverBorderColor: '#f1f5f9', hoverBorderWidth: 2, hoverOffset: 6, borderRadius: 6, datalabels: { anchor: 'end', align: 'top', color: '#f1f5f9', font: { size: 8, weight: '700' }, formatter: (v) => v > 0 ? fmtCurto(v) : '' } }, { label: 'Em Aberto', data: encTop.map(e => e[1].aberto), backgroundColor: '#0f2954', hoverBackgroundColor: '#1e40af', borderColor: 'rgba(241, 245, 249, 0.4)', hoverBorderColor: '#f1f5f9', borderWidth: 1, hoverBorderWidth: 2, hoverOffset: 6, borderRadius: 6, datalabels: { anchor: 'end', align: 'top', color: '#cbd5e1', font: { size: 8, weight: '700' }, formatter: (v) => v > 0 ? fmtCurto(v) : '' } } ] }, options: { responsive: true, maintainAspectRatio: false, layout: { padding: { top: 20, right: 6, left: 2, bottom: 0 } }, onClick: (_, els) => { if (!els.length) return; const nome = encTop[els[0].index]?.[0]; if (!nome) return; const sel = document.getElementById('filterEncarregado'); sel.value = sel.value === nome ? '' : nome; aplicarFiltros(); }, plugins: { legend: { position: 'top', align: 'start', labels: { boxWidth: 8, boxHeight: 8, padding: 10, font: { size: 8.5 }, color: '#f1f5f9' } }, tooltip: { ...tooltipAcimaDosRotulos, callbacks: { label: (ctx) => `${ctx.dataset.label}: ${fmtBRL(ctx.parsed.y)}` } } }, scales: { x: { grid: { display: false }, ticks: { font: { size: 8.5 }, maxRotation: 0, autoSkip: false } }, y: { beginAtZero: true, grid: { display: false }, ticks: { font: { size: 8.5 } } } } } });  // 3. RANKING HORIZONTAL POR SERVIÇO const servMap = {}; let somaServ = 0; filtrados.forEach(d => { const s = d.tipoServico \vert{}\vert{} 'OUTROS'; servMap[s] = (servMap[s] \vert{}\vert{} 0) + d.valorTotal; somaServ += d.valorTotal; }); const servTop = Object.entries(servMap).sort((a, b) => b[1] - a[1]).slice(0, 6);  if (charts.serv) charts.serv.destroy(); charts.serv = new Chart(document.getElementById('chartServicosRank'), { type: 'bar', data: { labels: servTop.map(e => quebrarRotuloX(e[0], 15)), datasets: [{ label: 'Valor (R$)', data: servTop.map(e => e[1]), backgroundColor: ['#38bdf8', '#2563eb', '#1d4ed8', '#0f2954', '#172554', '#081833'], hoverBackgroundColor: ['#7dd3fc', '#3b82f6', '#2563eb', '#1e3a8a', '#1e40af', '#0f2954'], borderColor: 'rgba(241, 245, 249, 0.3)', hoverBorderColor: '#f1f5f9', borderWidth: 1, hoverBorderWidth: 2, hoverOffset: 6, borderRadius: 7, datalabels: { anchor: 'end', align: 'right', color: '#f1f5f9', font: { size: 8, weight: '700' }, formatter: (v) => { const pct = somaServ > 0 ? ((v / somaServ) * 100).toFixed(0) : 0; return `${fmtCurto(v)} (${pct}\%)`; } } }] }, options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, layout: { padding: { right: 62 } }, plugins: { legend: { display: false }, tooltip: { ...tooltipAcimaDosRotulos, callbacks: { label: (ctx) => { const pct = somaServ > 0 ? ((ctx.parsed.x / somaServ) * 100).toFixed(1) : '0.0'; return `${fmtBRL(ctx.parsed.x)} (${pct}\%)`; } } } }, scales: { x: { beginAtZero: true, grid: { display: false }, ticks: { font: { size: 8 } } }, y: { grid: { display: false }, ticks: { font: { size: 8, weight: '600' }, color: '#f1f5f9' } } } } });  // 4. NOVO GRÁFICO: PRODUÇÃO POR BAIRRO const bairroMap = {}; filtrados.forEach(d => { const b = d.bairro \vert{}\vert{} 'NÃO INFORMADO'; if (!bairroMap[b]) bairroMap[b] = { val: 0, os: new Set() }; bairroMap[b].val += d.valorTotal; bairroMap[b].os.add(d.os); }); const bairroTop = Object.entries(bairroMap).sort((a, b) => b[1].val - a[1].val).slice(0, 6);  if (charts.bairro) charts.bairro.destroy(); charts.bairro = new Chart(document.getElementById('chartBairrosRank'), { type: 'bar', data: { labels: bairroTop.map(e => quebrarRotuloX(e[0], 14)), datasets: [{ label: 'Produção (R$)', data: bairroTop.map(e => e[1].val), backgroundColor: '#38bdf8', hoverBackgroundColor: '#7dd3fc', hoverBorderColor: '#f1f5f9', hoverBorderWidth: 2, borderRadius: 7, datalabels: { anchor: 'end', align: 'right', color: '#f1f5f9', font: { size: 8, weight: '700' }, formatter: (v) => v > 0 ? fmtCurto(v) : '' } }] }, options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, layout: { padding: { right: 48 } }, onClick: (_, els) => { if (!els.length) return; const nomeBairro = bairroTop[els[0].index]?.[0]; if (!nomeBairro) return; const inp = document.getElementById('filterBusca'); inp.value = inp.value.toLowerCase() === nomeBairro.toLowerCase() ? '' : nomeBairro; aplicarFiltros(); }, plugins: { legend: { display: false }, tooltip: { ...tooltipAcimaDosRotulos, callbacks: { label: (ctx) => { const qtdOs = bairroTop[ctx.dataIndex]?.[1]?.os.size \vert{}\vert{} 0; return `${fmtBRL(ctx.parsed.x)} • ${qtdOs} OS`; } } } }, scales: { x: { beginAtZero: true, grid: { display: false }, ticks: { font: { size: 8 } } }, y: { grid: { display: false }, ticks: { font: { size: 8, weight: '600' }, color: '#f1f5f9' } } } } });  // 5. ROSCA POR VEÍCULO const veicMap = {}; filtrados.forEach(d => { const v = d.tipoVeiculo \vert{}\vert{} 'N/A'; veicMap[v] = (veicMap[v] \vert{}\vert{} 0) + 1; }); const veicEntries = Object.entries(veicMap).sort((a, b) => b[1] - a[1]); document.getElementById('roscaCentroVal').textContent = filtrados.length;  if (charts.veic) charts.veic.destroy(); charts.veic = new Chart(document.getElementById('chartVeiculosRosca'), { type: 'doughnut', data: { labels: veicEntries.map(e => e[0]), datasets: [{ data: veicEntries.map(e => e[1]), backgroundColor: ['#f1f5f9', '#38bdf8', '#2563eb', '#0f2954', '#64748b'], borderColor: '#04060c', borderWidth: 2, hoverOffset: 8, datalabels: { color: (ctx) => ctx.dataIndex === 0 \vert{}\vert{} ctx.dataIndex === 1 ? '#04060c' : '#f1f5f9', font: { size: 8.5, weight: '800' }, formatter: (v, ctx) => { const tot = ctx.dataset.data.reduce((a, b) => a + b, 0) \vert{}\vert{} 1; const p = Math.round((v / tot) * 100); return p >= 7 ? `${p}%` : '';
+                                    formatter: (v) => modoGrafico === 'os' ? `${v}` : fmtCurto(v)
+                                }
+                            },
+                            {
+                                label: modoGrafico === 'os' ? 'Acumulado de OS' : 'Acumulado (R$)',
+                                data: serieAcumulada,
+                                borderColor: '#f1f5f9',
+                                borderDash: [6, 4],
+                                borderWidth: 2,
+                                tension: 0.38,
+                                fill: false,
+                                pointRadius: 3,
+                                pointHoverRadius: 8,
+                                pointHoverBorderWidth: 2.5,
+                                pointHoverBorderColor: '#38bdf8',
+                                datalabels: { display: false }
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        interaction: { mode: 'index', intersect: false },
+                        layout: { padding: { top: mostrarRotuloLinha ? 24 : 10, right: 16, left: 8, bottom: 0 } },
+                        plugins: {
+                            legend: { position: 'top', align: 'start', labels: { boxWidth: 8, boxHeight: 8, padding: 10, font: { size: 8.5 }, color: '#f1f5f9' } },
+                            tooltip: {
+                                ...tooltipAcimaDosRotulos,
+                                callbacks: {
+                                    label: (ctx) => `${ctx.dataset.label}: ${modoGrafico === 'os' ? ctx.parsed.y + ' OS' : fmtBRL(ctx.parsed.y)}`
+                                }
+                            }
+                        },
+                        scales: {
+                            y: { beginAtZero: true, grid: { display: false }, ticks: { font: { size: 8.5 } } },
+                            x: { grid: { display: false }, ticks: { font: { size: 8.5 }, maxRotation: 0, autoSkip: true, maxTicksLimit: 12 } }
+                        }
+                    }
+                });
+
+                // 2. EXECUTADO VS ABERTO POR ENCARREGADO
+                const encMap = {};
+                filtrados.forEach(d => {
+                    const e = d.encarregado || 'NÃO DEFINIDO';
+                    if (!encMap[e]) encMap[e] = { exec: 0, aberto: 0, total: 0 };
+                    if (isExecutada(d.situacao)) encMap[e].exec += d.valorTotal;
+                    else encMap[e].aberto += d.valorTotal;
+                    encMap[e].total += d.valorTotal;
+                });
+                const encTop = Object.entries(encMap).sort((a, b) => b[1].total - a[1].total).slice(0, 6);
+
+                if (charts.enc) charts.enc.destroy();
+                charts.enc = new Chart(document.getElementById('chartEncarregadoStatus'), {
+                    type: 'bar',
+                    data: {
+                        labels: encTop.map(e => quebrarRotuloX(e[0].split(' ').slice(0, 2).join(' '), 11)),
+                        datasets: [
+                            {
+                                label: 'Executado',
+                                data: encTop.map(e => e[1].exec),
+                                backgroundColor: '#38bdf8',
+                                hoverBackgroundColor: '#7dd3fc',
+                                hoverBorderColor: '#f1f5f9',
+                                hoverBorderWidth: 2,
+                                hoverOffset: 6,
+                                borderRadius: 6,
+                                datalabels: {
+                                    anchor: 'end',
+                                    align: 'top',
+                                    color: '#f1f5f9',
+                                    font: { size: 8, weight: '700' },
+                                    formatter: (v) => v > 0 ? fmtCurto(v) : ''
+                                }
+                            },
+                            {
+                                label: 'Em Aberto',
+                                data: encTop.map(e => e[1].aberto),
+                                backgroundColor: '#0f2954',
+                                hoverBackgroundColor: '#1e40af',
+                                borderColor: 'rgba(241, 245, 249, 0.4)',
+                                hoverBorderColor: '#f1f5f9',
+                                borderWidth: 1,
+                                hoverBorderWidth: 2,
+                                hoverOffset: 6,
+                                borderRadius: 6,
+                                datalabels: {
+                                    anchor: 'end',
+                                    align: 'top',
+                                    color: '#cbd5e1',
+                                    font: { size: 8, weight: '700' },
+                                    formatter: (v) => v > 0 ? fmtCurto(v) : ''
+                                }
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        layout: { padding: { top: 20, right: 6, left: 2, bottom: 0 } },
+                        onClick: (_, els) => {
+                            if (!els.length) return;
+                            const nome = encTop[els[0].index]?.[0];
+                            if (!nome) return;
+                            const sel = document.getElementById('filterEncarregado');
+                            sel.value = sel.value === nome ? '' : nome;
+                            aplicarFiltros();
+                        },
+                        plugins: {
+                            legend: { position: 'top', align: 'start', labels: { boxWidth: 8, boxHeight: 8, padding: 10, font: { size: 8.5 }, color: '#f1f5f9' } },
+                            tooltip: {
+                                ...tooltipAcimaDosRotulos,
+                                callbacks: {
+                                    label: (ctx) => `${ctx.dataset.label}: ${fmtBRL(ctx.parsed.y)}`
+                                }
+                            }
+                        },
+                        scales: {
+                            x: { grid: { display: false }, ticks: { font: { size: 8.5 }, maxRotation: 0, autoSkip: false } },
+                            y: { beginAtZero: true, grid: { display: false }, ticks: { font: { size: 8.5 } } }
+                        }
+                    }
+                });
+
+                // 3. RANKING HORIZONTAL POR SERVIÇO
+                const servMap = {};
+                let somaServ = 0;
+                filtrados.forEach(d => {
+                    const s = d.tipoServico || 'OUTROS';
+                    servMap[s] = (servMap[s] || 0) + d.valorTotal;
+                    somaServ += d.valorTotal;
+                });
+                const servTop = Object.entries(servMap).sort((a, b) => b[1] - a[1]).slice(0, 6);
+
+                if (charts.serv) charts.serv.destroy();
+                charts.serv = new Chart(document.getElementById('chartServicosRank'), {
+                    type: 'bar',
+                    data: {
+                        labels: servTop.map(e => quebrarRotuloX(e[0], 15)),
+                        datasets: [{
+                            label: 'Valor (R$)',
+                            data: servTop.map(e => e[1]),
+                            backgroundColor: ['#38bdf8', '#2563eb', '#1d4ed8', '#0f2954', '#172554', '#081833'],
+                            hoverBackgroundColor: ['#7dd3fc', '#3b82f6', '#2563eb', '#1e3a8a', '#1e40af', '#0f2954'],
+                            borderColor: 'rgba(241, 245, 249, 0.3)',
+                            hoverBorderColor: '#f1f5f9',
+                            borderWidth: 1,
+                            hoverBorderWidth: 2,
+                            hoverOffset: 6,
+                            borderRadius: 7,
+                            datalabels: {
+                                anchor: 'end',
+                                align: 'right',
+                                color: '#f1f5f9',
+                                font: { size: 8, weight: '700' },
+                                formatter: (v) => {
+                                    const pct = somaServ > 0 ? ((v / somaServ) * 100).toFixed(0) : 0;
+                                    return `${fmtCurto(v)} (${pct}%)`;
+                                }
+                            }
+                        }]
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        layout: { padding: { right: 62 } },
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                ...tooltipAcimaDosRotulos,
+                                callbacks: {
+                                    label: (ctx) => {
+                                        const pct = somaServ > 0 ? ((ctx.parsed.x / somaServ) * 100).toFixed(1) : '0.0';
+                                        return `${fmtBRL(ctx.parsed.x)} (${pct}%)`;
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            x: { beginAtZero: true, grid: { display: false }, ticks: { font: { size: 8 } } },
+                            y: { grid: { display: false }, ticks: { font: { size: 8, weight: '600' }, color: '#f1f5f9' } }
+                        }
+                    }
+                });
+
+                // 4. PRODUÇÃO POR BAIRRO
+                const bairroMap = {};
+                filtrados.forEach(d => {
+                    const b = d.bairro || 'NÃO INFORMADO';
+                    if (!bairroMap[b]) bairroMap[b] = { val: 0, os: new Set() };
+                    bairroMap[b].val += d.valorTotal;
+                    bairroMap[b].os.add(d.os);
+                });
+                const bairroTop = Object.entries(bairroMap).sort((a, b) => b[1].val - a[1].val).slice(0, 6);
+
+                if (charts.bairro) charts.bairro.destroy();
+                charts.bairro = new Chart(document.getElementById('chartBairrosRank'), {
+                    type: 'bar',
+                    data: {
+                        labels: bairroTop.map(e => quebrarRotuloX(e[0], 14)),
+                        datasets: [{
+                            label: 'Produção (R$)',
+                            data: bairroTop.map(e => e[1].val),
+                            backgroundColor: '#38bdf8',
+                            hoverBackgroundColor: '#7dd3fc',
+                            hoverBorderColor: '#f1f5f9',
+                            hoverBorderWidth: 2,
+                            borderRadius: 7,
+                            datalabels: {
+                                anchor: 'end',
+                                align: 'right',
+                                color: '#f1f5f9',
+                                font: { size: 8, weight: '700' },
+                                formatter: (v) => v > 0 ? fmtCurto(v) : ''
+                            }
+                        }]
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        layout: { padding: { right: 48 } },
+                        onClick: (_, els) => {
+                            if (!els.length) return;
+                            const nomeBairro = bairroTop[els[0].index]?.[0];
+                            if (!nomeBairro) return;
+                            const inp = document.getElementById('filterBusca');
+                            inp.value = inp.value.toLowerCase() === nomeBairro.toLowerCase() ? '' : nomeBairro;
+                            aplicarFiltros();
+                        },
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                ...tooltipAcimaDosRotulos,
+                                callbacks: {
+                                    label: (ctx) => {
+                                        const qtdOs = bairroTop[ctx.dataIndex]?.[1]?.os.size || 0;
+                                        return `${fmtBRL(ctx.parsed.x)} • ${qtdOs} OS`;
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            x: { beginAtZero: true, grid: { display: false }, ticks: { font: { size: 8 } } },
+                            y: { grid: { display: false }, ticks: { font: { size: 8, weight: '600' }, color: '#f1f5f9' } }
+                        }
+                    }
+                });
+
+                // 5. ROSCA POR VEÍCULO
+                const veicMap = {};
+                filtrados.forEach(d => {
+                    const v = d.tipoVeiculo || 'N/A';
+                    veicMap[v] = (veicMap[v] || 0) + 1;
+                });
+                const veicEntries = Object.entries(veicMap).sort((a, b) => b[1] - a[1]);
+                document.getElementById('roscaCentroVal').textContent = filtrados.length;
+
+                if (charts.veic) charts.veic.destroy();
+                charts.veic = new Chart(document.getElementById('chartVeiculosRosca'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: veicEntries.map(e => e[0]),
+                        datasets: [{
+                            data: veicEntries.map(e => e[1]),
+                            backgroundColor: ['#f1f5f9', '#38bdf8', '#2563eb', '#0f2954', '#64748b'],
+                            borderColor: '#04060c',
+                            borderWidth: 2,
+                            hoverOffset: 8,
+                            datalabels: {
+                                color: (ctx) => ctx.dataIndex === 0 || ctx.dataIndex === 1 ? '#04060c' : '#f1f5f9',
+                                font: { size: 8.5, weight: '800' },
+                                formatter: (v, ctx) => {
+                                    const tot = ctx.dataset.data.reduce((a, b) => a + b, 0) || 1;
+                                    const p = Math.round((v / tot) * 100);
+                                    return p >= 7 ? `${p}%` : '';
                                 }
                             }
                         }]
@@ -1902,7 +2254,7 @@
                             tooltip: {
                                 ...tooltipAcimaDosRotulos,
                                 callbacks: {
-                                    label: (ctx) => `${ctx.label}:${ctx.parsed} OS`
+                                    label: (ctx) => `${ctx.label}: ${ctx.parsed} OS`
                                 }
                             }
                         }
@@ -1913,10 +2265,10 @@
             function renderTabela() {
                 const tbody = document.getElementById('osTableBody');
                 document.getElementById('lblTabelaQtd').textContent =
-                    `${filtrados.length} registro${filtrados.length === 1 ? '' : 's'} • Use Visualizar para abrir o espelho ou Imprimir para gerar o PDF`;
+                    `${filtrados.length} registo${filtrados.length === 1 ? '' : 's'} • Use Visualizar para abrir o espelho ou Imprimir para gerar o PDF`;
 
                 if (!filtrados.length) {
-                    tbody.innerHTML = `<tr><td colspan="13" style="text-align:center; padding:20px; color:#94a3b8;">Nenhum registro encontrado.</td></tr>`;
+                    tbody.innerHTML = `<tr><td colspan="13" style="text-align:center; padding:20px; color:#94a3b8;">Nenhum registo encontrado.</td></tr>`;
                     return;
                 }
 
@@ -1972,7 +2324,7 @@
             function abrirModal(item) {
                 if (!item) return;
                 osSelecionada = item;
-                document.getElementById('modalTitulo').textContent = `OS #${item.os} •${item.equipe}`;
+                document.getElementById('modalTitulo').textContent = `OS #${item.os} • ${item.equipe}`;
 
                 const campos = [
                     ['Data', item.data || '-'], ['Situação', item.situacao || '-'],
@@ -2063,4 +2415,257 @@
 
                 return `
                     <div style="border:1.5px solid #0f172a; padding:10px 12px; background:#ffffff; color:#0f172a;">
-                        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding
+                        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding-bottom:6px; border-bottom:1.5px solid #0f172a; margin-bottom:8px;">
+                            <div style="display:flex; align-items:center; gap:8px;">
+                                <img src="../logo_ellca.png" alt="Logo Ellca"
+                                     style="height:28px; width:auto; object-fit:contain; display:block;"
+                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';" />
+                                <span style="display:none; font-size:12px; font-weight:900; color:#081833; border:1px solid #081833; padding:2px 6px; border-radius:4px;">ELLCA</span>
+                            </div>
+                            <div style="text-align:center; font-size:12px; font-weight:900; letter-spacing:0.25px; flex:1;">
+                                ORDEM DE SERVIÇO - EXECUÇÃO DE OBRA E MANUTENÇÃO
+                            </div>
+                            <div style="font-size:9.5px; font-weight:800; background:#081833; color:#ffffff; padding:3px 8px; border-radius:4px; white-space:nowrap;">
+                                OS #${item.os}
+                            </div>
+                        </div>
+
+                        <div style="font-size:9.5px; font-weight:800; background:#e2e8f0; padding:3px 6px; border:1px solid #1e293b;">
+                            1. DADOS DA PROGRAMAÇÃO
+                        </div>
+                        <table style="width:100%; border-collapse:collapse; font-size:8.8px; margin-bottom:8px; table-layout:fixed;">
+                            <tr>
+                                <td style="padding:4px 6px; border:1px solid #1e293b; width:16%;"><strong>DATA:</strong></td>
+                                <td style="padding:4px 6px; border:1px solid #1e293b; width:18%;">${item.dataIso || item.data || '-'}</td>
+                                <td style="padding:4px 6px; border:1px solid #1e293b; width:22%;"><strong>EQUIPA / VEÍCULO:</strong></td>
+                                <td style="padding:4px 6px; border:1px solid #1e293b; width:44%;">${item.equipe || '-'} ${item.tipoVeiculo ? '(' + item.tipoVeiculo + ')' : ''}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding:4px 6px; border:1px solid #1e293b;"><strong>ALIMENTADOR:</strong></td>
+                                <td style="padding:4px 6px; border:1px solid #1e293b;">${item.alimentador || '-'}</td>
+                                <td style="padding:4px 6px; border:1px solid #1e293b;"><strong>ENCARREGADO:</strong></td>
+                                <td style="padding:4px 6px; border:1px solid #1e293b;">${item.encarregado || '-'}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding:4px 6px; border:1px solid #1e293b;"><strong>SITUAÇÃO:</strong></td>
+                                <td style="padding:4px 6px; border:1px solid #1e293b;">${item.situacao || '-'}</td>
+                                <td style="padding:4px 6px; border:1px solid #1e293b;"><strong>SUPERVISOR:</strong></td>
+                                <td style="padding:4px 6px; border:1px solid #1e293b;">${item.supervisor || '-'}</td>
+                            </tr>
+                        </table>
+
+                        <div style="font-size:9.5px; font-weight:800; background:#e2e8f0; padding:3px 6px; border:1px solid #1e293b;">
+                            2. SERVIÇOS PROGRAMADOS / EXECUTADOS
+                        </div>
+                        <table style="width:100%; border-collapse:collapse; font-size:8.6px; margin-bottom:8px;">
+                            <thead>
+                                <tr style="background:#f1f5f9;">
+                                    <th style="padding:4px 5px; border:1px solid #1e293b; width:28px;">N</th>
+                                    <th style="padding:4px 6px; border:1px solid #1e293b; text-align:left;">DESCRIÇÃO DA OPERAÇÃO</th>
+                                    <th style="padding:4px 6px; border:1px solid #1e293b; width:95px;">POSTE / EQUIP.</th>
+                                    <th style="padding:4px 6px; border:1px solid #1e293b; text-align:left;">OBSERVAÇÕES</th>
+                                    <th style="padding:4px 5px; border:1px solid #1e293b; width:58px;">QTD. PLAN.</th>
+                                    <th style="padding:4px 5px; border:1px solid #1e293b; width:58px;">QTD. EXEC.</th>
+                                </tr>
+                            </thead>
+                            <tbody>${linhasServ.join('')}</tbody>
+                        </table>
+
+                        <div style="font-size:9.5px; font-weight:800; background:#e2e8f0; padding:3px 6px; border:1px solid #1e293b;">
+                            3. RELAÇÃO DE MATERIAIS (SOLICITADO / ATENDIDO/APLICADO)
+                        </div>
+                        <table style="width:100%; border-collapse:collapse; font-size:8.6px; margin-bottom:6px; table-layout:fixed;">
+                            <tr>
+                                <td style="padding:3px 6px; border:1px solid #1e293b; width:12%;"><strong>NOTA:</strong></td>
+                                <td style="padding:3px 6px; border:1px solid #1e293b; width:18%;">${item.nota || '-'}</td>
+                                <td style="padding:3px 6px; border:1px solid #1e293b; width:16%;"><strong>LOCAL / BAIRRO:</strong></td>
+                                <td style="padding:3px 6px; border:1px solid #1e293b; width:28%;">${item.bairro || '-'}</td>
+                                <td style="padding:3px 6px; border:1px solid #1e293b; width:12%;"><strong>Nº OS</strong></td>
+                                <td style="padding:3px 6px; border:1px solid #1e293b; width:14%; font-weight:800;">${item.os}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding:3px 6px; border:1px solid #1e293b;"><strong>S.I.:</strong></td>
+                                <td style="padding:3px 6px; border:1px solid #1e293b;">${item.si || '-'}</td>
+                                <td style="padding:3px 6px; border:1px solid #1e293b;"><strong>ENDEREÇO:</strong></td>
+                                <td style="padding:3px 6px; border:1px solid #1e293b;">${item.endereco || '-'}</td>
+                                <td style="padding:3px 6px; border:1px solid #1e293b;"><strong>VALOR:</strong></td>
+                                <td style="padding:3px 6px; border:1px solid #1e293b; font-weight:700;">${fmtBRL(totalOs)}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding:3px 6px; border:1px solid #1e293b;"><strong>INSTAL. / MEDIDOR:</strong></td>
+                                <td colspan="5" style="padding:3px 6px; border:1px solid #1e293b;">${item.medidor || '-'}</td>
+                            </tr>
+                        </table>
+
+                        <table style="width:100%; border-collapse:collapse; font-size:8.4px; margin-bottom:8px;">
+                            <thead>
+                                <tr style="background:#f1f5f9;">
+                                    <th style="padding:3px 5px; border:1px solid #1e293b; width:28px;">N</th>
+                                    <th style="padding:3px 6px; border:1px solid #1e293b; width:90px;">CÓDIGO</th>
+                                    <th style="padding:3px 6px; border:1px solid #1e293b; text-align:left;">DESCRIÇÃO DO MATERIAL</th>
+                                    <th style="padding:3px 5px; border:1px solid #1e293b; width:42px;">UN.</th>
+                                    <th style="padding:3px 5px; border:1px solid #1e293b; width:64px;">QTD. SOLIC.</th>
+                                    <th style="padding:3px 5px; border:1px solid #1e293b; width:64px;">QTD. ATEND.</th>
+                                    <th style="padding:3px 5px; border:1px solid #1e293b; width:64px;">QTD. APLIC.</th>
+                                </tr>
+                            </thead>
+                            <tbody>${linhasMat.join('')}</tbody>
+                        </table>
+
+                        <div style="border:1px solid #1e293b; padding:5px 7px; font-size:8.6px; min-height:36px; margin-bottom:16px;">
+                            <strong>OBSERVAÇÕES DE CAMPO / OCORRÊNCIAS:</strong> ${item.observacoes || ''}
+                        </div>
+
+                        <table style="width:100%; border-collapse:collapse; font-size:8.2px; text-align:center; margin-top:12px;">
+                            <tr>
+                                <td style="width:33.3%; padding:4px 6px; border-top:1px solid #1e293b;"><strong>ENCARREGADO / LÍDER DE EQUIPA</strong></td>
+                                <td style="width:33.3%; padding:4px 6px; border-top:1px solid #1e293b;"><strong>SUPERVISOR / FISCALIZAÇÃO</strong></td>
+                                <td style="width:33.3%; padding:4px 6px; border-top:1px solid #1e293b;"><strong>ALMOXARIFADO / CONFERÊNCIA</strong></td>
+                            </tr>
+                        </table>
+                    </div>
+                `;
+            }
+
+            // Função única e padronizada de impressão/PDF (tabela, modal e topo)
+            async function baixarPdfOs(item) {
+                if (!item) return;
+                const sandbox = document.getElementById('pdfSandbox');
+                const doc = document.getElementById('osPrintDoc');
+                const nome = `OS_${item.os}_${(item.equipe || 'ELLCA').replace(/\s+/g, '_')}.pdf`;
+
+                doc.innerHTML = montarHtmlEspelhoOs(item);
+
+                sandbox.style.opacity = '1';
+                sandbox.style.width = '760px';
+                sandbox.style.height = 'auto';
+                sandbox.style.zIndex = '2600';
+
+                await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+
+                try {
+                    if (typeof html2canvas !== 'undefined' && window.jspdf && window.jspdf.jsPDF) {
+                        const canvas = await html2canvas(doc, {
+                            scale: 2,
+                            useCORS: true,
+                            allowTaint: true,
+                            backgroundColor: '#ffffff',
+                            width: doc.scrollWidth,
+                            height: doc.scrollHeight,
+                            windowWidth: doc.scrollWidth
+                        });
+
+                        const { jsPDF } = window.jspdf;
+                        const pdf = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
+                        const margem = 6;
+                        const larguraUtil = pdf.internal.pageSize.getWidth() - margem * 2;
+                        const alturaUtil = (canvas.height * larguraUtil) / canvas.width;
+
+                        pdf.addImage(canvas.toDataURL('image/jpeg', 0.98), 'JPEG', margem, margem, larguraUtil, alturaUtil);
+                        pdf.save(nome);
+                    } else {
+                        throw new Error('Bibliotecas de PDF indisponíveis');
+                    }
+                } catch (err) {
+                    const w = window.open('', '_blank', 'width=820,height=900');
+                    if (w) {
+                        w.document.write(`<!DOCTYPE html><html><head><title>OS #${item.os}</title><style>@page{size:A4 portrait;margin:6mm;}body{margin:0;background:#fff;}</style></head><body>${doc.outerHTML}<script>window.onload=function(){window.print();}<\/script></body></html>`);
+                        w.document.close();
+                    }
+                } finally {
+                    sandbox.style.opacity = '0.01';
+                    sandbox.style.width = '1px';
+                    sandbox.style.height = '1px';
+                    sandbox.style.zIndex = '-1';
+                }
+            }
+
+            // Drawer & Navegação
+            const backdrop = document.getElementById('drawerBackdrop');
+            const pDrawer = document.getElementById('portalDrawer');
+            const closeDrawer = () => { backdrop.classList.remove('open'); pDrawer.classList.remove('open'); };
+            document.getElementById('btnAbrirPortalDrawer').addEventListener('click', () => { backdrop.classList.add('open'); pDrawer.classList.add('open'); });
+            document.getElementById('btnClosePortalDrawer').addEventListener('click', closeDrawer);
+            backdrop.addEventListener('click', closeDrawer);
+            document.getElementById('btnVoltarNav').addEventListener('click', () => history.length > 1 ? history.back() : (window.location.href = 'home.html'));
+
+            // Inclinação 3D sutil
+            document.querySelectorAll('.card-3d-wrap').forEach(wrap => {
+                const surf = wrap.querySelector('.card-surface');
+                if (!surf) return;
+                wrap.addEventListener('mousemove', (e) => {
+                    const r = wrap.getBoundingClientRect();
+                    surf.style.setProperty('--ry', `${(((e.clientX - r.left) / r.width - 0.5) * 2.8).toFixed(2)}deg`);
+                    surf.style.setProperty('--rx', `${(-((e.clientY - r.top) / r.height - 0.5) * 2.8).toFixed(2)}deg`);
+                });
+                wrap.addEventListener('mouseleave', () => { surf.style.setProperty('--ry', '0deg'); surf.style.setProperty('--rx', '0deg'); });
+            });
+
+            // Eventos da IA Operacional
+            document.getElementById('btnResumoIa').addEventListener('click', atualizarResumoIa);
+            document.querySelectorAll('.ai-chip-btn').forEach(btn => {
+                btn.addEventListener('click', () => responderPerguntaIa(btn.getAttribute('data-pergunta')));
+            });
+            document.getElementById('aiForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const val = document.getElementById('aiInput').value.trim();
+                responderPerguntaIa(val || 'Resumo da execução');
+            });
+
+            document.getElementById('btnBaixarOsTopo').addEventListener('click', () => {
+                const alvo = osSelecionada || filtrados[0];
+                if (!alvo) return alert('Nenhuma OS disponível para imprimir.');
+                baixarPdfOs(alvo);
+            });
+            document.getElementById('btnBaixarModal').addEventListener('click', () => osSelecionada && baixarPdfOs(osSelecionada));
+            document.getElementById('btnFecharModal').addEventListener('click', () => document.getElementById('modalOverlay').classList.remove('active'));
+            document.getElementById('modalOverlay').addEventListener('click', (e) => { if (e.target === e.currentTarget) e.currentTarget.classList.remove('active'); });
+
+            document.querySelectorAll('#modoGrafico .mode-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('#modoGrafico .mode-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    modoGrafico = btn.getAttribute('data-mode');
+                    renderGraficos();
+                });
+            });
+
+            document.getElementById('btnToggleMenu').addEventListener('click', () => {
+                const oculto = document.body.classList.toggle('menu-hidden');
+                document.getElementById('iconToggleMenu').className = oculto ? 'fa-solid fa-eye' : 'fa-solid fa-eye-slash';
+                document.getElementById('txtToggleMenu').textContent = oculto ? 'MOSTRAR MENU' : 'OCULTAR MENU';
+            });
+
+            document.getElementById('btnCsv').addEventListener('click', () => {
+                const head = ['OS', 'DATA', 'EQUIPE', 'VEICULO', 'ENCARREGADO', 'SUPERVISOR', 'NOTA', 'BAIRRO', 'SERVICO', 'QTDE', 'VALOR_TOTAL', 'SITUACAO'];
+                const rows = [head.join(';')];
+                filtrados.forEach(d => rows.push([d.os, d.data, d.equipe, d.tipoVeiculo, d.encarregado, d.supervisor, d.nota, d.bairro, d.tipoServico, d.qtde, d.valorTotal, d.situacao].map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(';')));
+                const blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `OS_Ellca_${new Date().toISOString().slice(0, 10)}.csv`;
+                a.click();
+                URL.revokeObjectURL(url);
+            });
+
+            ['filterOs', 'filterMes', 'filterEncarregado', 'filterSupervisor', 'filterVeiculo', 'filterSituacao'].forEach(id => {
+                document.getElementById(id).addEventListener('change', aplicarFiltros);
+            });
+            document.getElementById('filterBusca').addEventListener('input', aplicarFiltros);
+
+            document.getElementById('btnLimpar').addEventListener('click', () => {
+                ['filterOs', 'filterMes', 'filterEncarregado', 'filterSupervisor', 'filterVeiculo', 'filterSituacao', 'filterBusca'].forEach(id => {
+                    document.getElementById(id).value = '';
+                });
+                osSelecionada = null;
+                aplicarFiltros();
+            });
+
+            document.getElementById('btnAtualizar').addEventListener('click', carregarDados);
+            carregarDados();
+        })();
+    </script>
+</body>
+
+</html>

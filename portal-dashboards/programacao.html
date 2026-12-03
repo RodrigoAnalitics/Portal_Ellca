@@ -729,6 +729,56 @@
             text-transform: uppercase;
         }
 
+        /* Tooltip externo posicionado fora da área do gráfico */
+        .chart-external-tooltip {
+            position: fixed;
+            z-index: 1500;
+            pointer-events: none;
+            opacity: 0;
+            transform: translateY(4px);
+            transition: opacity 0.14s ease, transform 0.14s ease;
+            background: rgba(8, 24, 51, 0.96);
+            border: 1px solid rgba(56, 189, 248, 0.55);
+            border-radius: 10px;
+            padding: 8px 11px;
+            color: #f1f5f9;
+            font-size: 10.5px;
+            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.75);
+            min-width: 150px;
+            max-width: 250px;
+        }
+
+        .chart-external-tooltip.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .chart-external-tooltip .tt-title {
+            font-weight: 800;
+            font-size: 10.5px;
+            color: #ffffff;
+            margin-bottom: 5px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid rgba(241, 245, 249, 0.12);
+        }
+
+        .chart-external-tooltip .tt-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 10px;
+            color: #cbd5e1;
+            margin-top: 3px;
+            white-space: nowrap;
+        }
+
+        .chart-external-tooltip .tt-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
         /* ================= TABELA ZEBRADA BEM ESCURA ================= */
         .table-wrap {
             overflow: auto;
@@ -978,6 +1028,7 @@
 
 <body class="tabular">
     <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <div class="chart-external-tooltip" id="chartExternalTooltip"></div>
 
     <!-- DRAWER DO PORTAL -->
     <aside class="side-drawer" id="portalDrawer" aria-label="Navegação do Portal">
@@ -1209,7 +1260,7 @@
                         <div class="card-header-bar">
                             <div>
                                 <div class="card-title">Ritmo Diário &amp; Acumulado de OS</div>
-                                <div class="card-sub">Datas em ordem cronológica • Rótulos nítidos sem sombra duplicada</div>
+                                <div class="card-sub">Tooltip exibido fora da área do gráfico • Rótulos nítidos</div>
                             </div>
                             <span class="bp-pill" id="badgeRitmoResumo">0 dias</span>
                         </div>
@@ -1226,7 +1277,7 @@
                         <div class="card-header-bar">
                             <div>
                                 <div class="card-title">Executado vs. Aberto por Encarregado</div>
-                                <div class="card-sub">Clique na barra para filtrar • Rótulos no topo</div>
+                                <div class="card-sub">Clique na barra para filtrar • Tooltip externo</div>
                             </div>
                             <span class="bp-pill">Top 6</span>
                         </div>
@@ -1315,7 +1366,7 @@
         </section>
 
         <footer class="ellca-official-footer">
-            <span><i class="fa-solid fa-shield-halved" style="color:var(--bp-azul-glow);"></i> Sistema ELLCA <strong>v3.2.0</strong> • Black Panther</span>
+            <span><i class="fa-solid fa-shield-halved" style="color:var(--bp-azul-glow);"></i> Sistema ELLCA <strong>v3.3.0</strong> • Black Panther</span>
         </footer>
     </div>
 
@@ -1348,7 +1399,7 @@
         </div>
     </div>
 
-    <!-- SANDBOX PARA PDF SEM CORTE -->
+    <!-- SANDBOX PARA PDF SEM CORTE (USADO TANTO PELA TABELA QUANTO PELO MODAL) -->
     <div class="pdf-render-sandbox" id="pdfSandbox">
         <div id="osPrintDoc"></div>
     </div>
@@ -1595,20 +1646,48 @@
                 document.getElementById('kpiQtdMats').textContent = `${matsCount} mat.`;
             }
 
-            const tooltipModerno = {
-                enabled: true,
-                backgroundColor: 'rgba(8, 24, 51, 0.96)',
-                titleColor: '#f1f5f9',
-                bodyColor: '#cbd5e1',
-                borderColor: 'rgba(56, 189, 248, 0.55)',
-                borderWidth: 1,
-                padding: 10,
-                cornerRadius: 10,
-                boxPadding: 5,
-                usePointStyle: true
-            };
+            // Tooltip externo renderizado fora do gráfico
+            const extTooltipEl = document.getElementById('chartExternalTooltip');
+            function criarTooltipExterno(formatLinha) {
+                return function(context) {
+                    const { chart, tooltip } = context;
+                    if (!tooltip || tooltip.opacity === 0) {
+                        extTooltipEl.classList.remove('visible');
+                        return;
+                    }
 
-            // Brilho isolado somente no traçado da linha (não afeta o texto do rótulo)
+                    const titulo = (tooltip.title || []).join(' ').replace(/\n/g, ' ');
+                    const linhas = (tooltip.dataPoints || []).map(pt => {
+                        const cor = pt.dataset.borderColor || pt.dataset.backgroundColor || '#38bdf8';
+                        const bgCor = Array.isArray(cor) ? (cor[pt.dataIndex] || '#38bdf8') : cor;
+                        const texto = formatLinha ? formatLinha(pt) : `${pt.dataset.label || ''}: ${pt.formattedValue}`;
+                        return `<div class="tt-row"><span class="tt-dot" style="background:${bgCor};"></span><span>${texto}</span></div>`;
+                    });
+
+                    extTooltipEl.innerHTML = `${titulo ? `<div class="tt-title">${titulo}</div>` : ''}${linhas.join('')}`;
+                    extTooltipEl.classList.add('visible');
+
+                    const rect = chart.canvas.getBoundingClientRect();
+                    const ttWidth = extTooltipEl.offsetWidth || 180;
+                    const ttHeight = extTooltipEl.offsetHeight || 60;
+
+                    // Posiciona fora da área interna à direita (ou à esquerda se perto da borda direita da tela)
+                    let left = rect.right + 12;
+                    if (left + ttWidth > window.innerWidth - 12) {
+                        left = rect.left - ttWidth - 12;
+                    }
+                    if (left < 10) {
+                        left = Math.min(window.innerWidth - ttWidth - 10, Math.max(10, rect.left + tooltip.caretX - ttWidth / 2));
+                    }
+
+                    let top = rect.top + (tooltip.caretY || rect.height / 2) - ttHeight / 2;
+                    top = Math.min(window.innerHeight - ttHeight - 10, Math.max(10, top));
+
+                    extTooltipEl.style.left = `${left}px`;
+                    extTooltipEl.style.top = `${top}px`;
+                };
+            }
+
             const linhaBrilhoIsoladoPlugin = {
                 id: 'linhaBrilhoIsoladoPlugin',
                 beforeDatasetDraw(chart, args) {
@@ -1632,7 +1711,7 @@
                 Chart.defaults.color = '#cbd5e1';
                 Chart.defaults.font.family = 'Inter, sans-serif';
 
-                // 1. RITMO DIÁRIO + ACUMULADO (ORDENADO POR DATA ISO + RÓTULOS SEM SHADOW DUPLICADO)
+                // 1. RITMO DIÁRIO + ACUMULADO
                 const porData = {};
                 filtrados.forEach(d => {
                     const chave = d.dataIso || d.data || '9999-99-99';
@@ -1723,10 +1802,8 @@
                         plugins: {
                             legend: { position: 'top', align: 'start', labels: { boxWidth: 8, boxHeight: 8, padding: 10, font: { size: 8.5 }, color: '#f1f5f9' } },
                             tooltip: {
-                                ...tooltipModerno,
-                                callbacks: {
-                                    label: (ctx) => `${ctx.dataset.label}: ${modoGrafico === 'os' ? ctx.parsed.y + ' OS' : fmtBRL(ctx.parsed.y)}`
-                                }
+                                enabled: false,
+                                external: criarTooltipExterno((pt) => `${pt.dataset.label}: ${modoGrafico === 'os' ? pt.parsed.y + ' OS' : fmtBRL(pt.parsed.y)}`)
                             }
                         },
                         scales: {
@@ -1806,10 +1883,8 @@
                         plugins: {
                             legend: { position: 'top', align: 'start', labels: { boxWidth: 8, boxHeight: 8, padding: 10, font: { size: 8.5 }, color: '#f1f5f9' } },
                             tooltip: {
-                                ...tooltipModerno,
-                                callbacks: {
-                                    label: (ctx) => `${ctx.dataset.label}: ${fmtBRL(ctx.parsed.y)}`
-                                }
+                                enabled: false,
+                                external: criarTooltipExterno((pt) => `${pt.dataset.label}: ${fmtBRL(pt.parsed.y)}`)
                             }
                         },
                         scales: {
@@ -1865,13 +1940,11 @@
                         plugins: {
                             legend: { display: false },
                             tooltip: {
-                                ...tooltipModerno,
-                                callbacks: {
-                                    label: (ctx) => {
-                                        const pct = somaServ > 0 ? ((ctx.parsed.x / somaServ) * 100).toFixed(1) : '0.0';
-                                        return `${fmtBRL(ctx.parsed.x)} (${pct}%)`;
-                                    }
-                                }
+                                enabled: false,
+                                external: criarTooltipExterno((pt) => {
+                                    const pct = somaServ > 0 ? ((pt.parsed.x / somaServ) * 100).toFixed(1) : '0.0';
+                                    return `${fmtBRL(pt.parsed.x)} (${pct}%)`;
+                                })
                             }
                         },
                         scales: {
@@ -1927,10 +2000,8 @@
                         plugins: {
                             legend: { position: 'bottom', labels: { boxWidth: 8, boxHeight: 8, padding: 8, font: { size: 8.5 }, color: '#f1f5f9' } },
                             tooltip: {
-                                ...tooltipModerno,
-                                callbacks: {
-                                    label: (ctx) => `${ctx.label}: ${ctx.parsed} OS`
-                                }
+                                enabled: false,
+                                external: criarTooltipExterno((pt) => `${pt.label}: ${pt.parsed} OS`)
                             }
                         }
                     }
@@ -2021,7 +2092,7 @@
                 document.getElementById('modalOverlay').classList.add('active');
             }
 
-            // Espelho oficial: mínimo 12 linhas de materiais e cresce dinamicamente se houver mais
+            // Espelho oficial com logo da Ellca e no mínimo 12 linhas de materiais (crescendo conforme necessário)
             function montarHtmlEspelhoOs(item) {
                 const itensOs = dadosOs.filter(d => d.os === item.os);
                 const listaServ = itensOs.length ? itensOs : [item];
@@ -2090,8 +2161,19 @@
 
                 return `
                     <div style="border:1.5px solid #0f172a; padding:10px 12px; background:#ffffff; color:#0f172a;">
-                        <div style="text-align:center; font-size:13px; font-weight:900; letter-spacing:0.3px; padding-bottom:6px; border-bottom:1.5px solid #0f172a; margin-bottom:8px;">
-                            ORDEM DE SERVIÇO - EXECUÇÃO DE OBRA E MANUTENÇÃO
+                        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding-bottom:6px; border-bottom:1.5px solid #0f172a; margin-bottom:8px;">
+                            <div style="display:flex; align-items:center; gap:8px;">
+                                <img src="../logo_ellca.png" alt="Logo Ellca"
+                                     style="height:28px; width:auto; object-fit:contain; display:block;"
+                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';" />
+                                <span style="display:none; font-size:12px; font-weight:900; color:#081833; border:1px solid #081833; padding:2px 6px; border-radius:4px;">ELLCA</span>
+                            </div>
+                            <div style="text-align:center; font-size:12px; font-weight:900; letter-spacing:0.25px; flex:1;">
+                                ORDEM DE SERVIÇO - EXECUÇÃO DE OBRA E MANUTENÇÃO
+                            </div>
+                            <div style="font-size:9.5px; font-weight:800; background:#081833; color:#ffffff; padding:3px 8px; border-radius:4px; white-space:nowrap;">
+                                OS #${item.os}
+                            </div>
                         </div>
 
                         <div style="font-size:9.5px; font-weight:800; background:#e2e8f0; padding:3px 6px; border:1px solid #1e293b;">
@@ -2191,6 +2273,7 @@
                 `;
             }
 
+            // Função única e padronizada de impressão/PDF (tabela, modal e topo)
             async function baixarPdfOs(item) {
                 if (!item) return;
                 const sandbox = document.getElementById('pdfSandbox');
@@ -2202,7 +2285,7 @@
                 sandbox.style.opacity = '1';
                 sandbox.style.width = '760px';
                 sandbox.style.height = 'auto';
-                sandbox.style.zIndex = '-1';
+                sandbox.style.zIndex = '2600';
 
                 await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
 
@@ -2211,6 +2294,7 @@
                         const canvas = await html2canvas(doc, {
                             scale: 2,
                             useCORS: true,
+                            allowTaint: true,
                             backgroundColor: '#ffffff',
                             width: doc.scrollWidth,
                             height: doc.scrollHeight,
@@ -2238,6 +2322,7 @@
                     sandbox.style.opacity = '0.01';
                     sandbox.style.width = '1px';
                     sandbox.style.height = '1px';
+                    sandbox.style.zIndex = '-1';
                 }
             }
 

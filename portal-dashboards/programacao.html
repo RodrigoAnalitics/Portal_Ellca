@@ -602,11 +602,13 @@
             justify-content: space-between;
         }
 
-        /* ================= GRIDS & KPIS (5 CARDS) ================= */
+        /* ================= GRIDS & KPIS (5 CARDS NA MESMA LINHA) ================= */
         .top-kpis-grid {
             display: grid;
-            grid-template-columns: repeat(5, 1fr);
+            grid-template-columns: repeat(5, minmax(210px, 1fr));
             gap: 14px;
+            overflow-x: auto;
+            padding-bottom: 4px;
         }
 
         .kpi-label-top {
@@ -1138,10 +1140,6 @@
             color: var(--bp-muted);
         }
 
-        @media (max-width: 1280px) {
-            .top-kpis-grid { grid-template-columns: repeat(3, 1fr); }
-        }
-
         @media (max-width: 1180px) {
             .charts-sub-grid { grid-template-columns: 1fr 1fr; }
             .ai-feedback-grid { grid-template-columns: 1fr; }
@@ -1150,10 +1148,6 @@
         @media (max-width: 1120px) {
             .charts-main-grid,
             .charts-sub-grid { grid-template-columns: 1fr; }
-        }
-
-        @media (max-width: 680px) {
-            .top-kpis-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -1320,7 +1314,7 @@
             </div>
         </div>
 
-        <!-- 4. KPIS (5 CARDS) -->
+        <!-- 4. KPIS (5 CARDS NA MESMA LINHA) -->
         <section class="top-kpis-grid">
             <div class="card-3d-wrap">
                 <div class="card-surface kpi-card" style="--solo-delay: 0s;">
@@ -1850,7 +1844,6 @@
                 document.getElementById('kpiQtdAberto').textContent = `${fmtNum(osAberto)} OS em aberto`;
                 document.getElementById('kpiQtdMats').textContent = `${fmtNum(matsCount)} mat.`;
 
-                // 5º Card: Quantidade do Serviço selecionado (ou total do recorte)
                 document.getElementById('kpiServicoTitulo').textContent = fServ ? `Qtd. • ${fServ}` : 'Qtd. do Serviço';
                 document.getElementById('kpiQtdServico').textContent = fmtNum(itensCount);
                 document.getElementById('kpiServicoDetalhe').textContent = fServ ? `${fmtNum(filtrados.length)} lanc. no serviço` : 'Todos os serviços filtrados';
@@ -2016,7 +2009,7 @@
                 Chart.defaults.color = '#cbd5e1';
                 Chart.defaults.font.family = 'Inter, sans-serif';
 
-                // 1. RITMO DIÁRIO + ACUMULADO (LEGENDA SUPERIOR DIREITA + INTERATIVO POR MÊS)
+                // 1. RITMO DIÁRIO + ACUMULADO
                 const porData = {};
                 filtrados.forEach(d => {
                     const chave = d.dataIso || d.data || '9999-99-99';
@@ -2129,7 +2122,7 @@
                     }
                 });
 
-                // 2. EXECUTADO VS ABERTO POR ENCARREGADO (LEGENDA SUPERIOR DIREITA + INTERATIVO)
+                // 2. EXECUTADO VS ABERTO POR ENCARREGADO
                 const encMap = {};
                 filtrados.forEach(d => {
                     const e = d.encarregado || 'NÃO DEFINIDO';
@@ -2212,7 +2205,7 @@
                     }
                 });
 
-                // 3. RANKING HORIZONTAL POR SERVIÇO (INTERATIVO -> FILTRA TIPO DE SERVIÇO)
+                // 3. RANKING HORIZONTAL POR SERVIÇO
                 const servMap = {};
                 let somaServ = 0;
                 filtrados.forEach(d => {
@@ -2282,7 +2275,7 @@
                     }
                 });
 
-                // 4. PRODUÇÃO POR BAIRRO (INTERATIVO)
+                // 4. PRODUÇÃO POR BAIRRO
                 const bairroMap = {};
                 filtrados.forEach(d => {
                     const b = d.bairro || 'NÃO INFORMADO';
@@ -2346,7 +2339,7 @@
                     }
                 });
 
-                // 5. ROSCA POR VEÍCULO (INTERATIVO)
+                // 5. ROSCA POR VEÍCULO
                 const veicMap = {};
                 filtrados.forEach(d => {
                     const v = d.tipoVeiculo || 'N/A';
@@ -2553,7 +2546,15 @@
                 }
 
                 return `
-                    <div style="border:1.5px solid #0f172a; padding:10px 12px; background:#ffffff; color:#0f172a;">
+                    <div style="position:relative; border:1.5px solid #0f172a; padding:10px 12px; background:#ffffff; color:#0f172a; overflow:hidden;">
+                        <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; pointer-events:none; z-index:0; opacity:0.10;">
+                            <img src="../logo_ellca.png" alt=""
+                                 style="max-width:340px; max-height:170px; width:auto; height:auto; object-fit:contain; display:block;"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                            <span style="display:none; font-size:64px; font-weight:900; letter-spacing:8px; color:#081833;">ELLCA</span>
+                        </div>
+
+                        <div style="position:relative; z-index:1;">
                         <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding-bottom:6px; border-bottom:1.5px solid #0f172a; margin-bottom:8px;">
                             <div style="display:flex; align-items:center; gap:8px;">
                                 <img src="../logo_ellca.png" alt="Logo Ellca"
@@ -2662,6 +2663,7 @@
                                 <td style="width:33.3%; padding:4px 6px; border-top:1px solid #1e293b;"><strong>ALMOXARIFADO / CONFERÊNCIA</strong></td>
                             </tr>
                         </table>
+                        </div>
                     </div>
                 `;
             }

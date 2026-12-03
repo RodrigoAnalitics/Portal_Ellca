@@ -19,7 +19,7 @@
           badge: "BI",
           badgeGold: false,
           icone: "chart",
-          imagem: "../imagens/Dashboard.jpg",
+          imagem: "../imagens/dashboards.jpg",
           kpiResumo: "+18% · Mensal",
           url: "../dashboard/dashboard.html",
           recursos: [
@@ -36,7 +36,7 @@
           badge: "PLANILHA",
           badgeGold: true,
           icone: "database",
-          imagem: "../imagens/base_dados.jpg",
+          imagem: "../imagens/banco_de_dados.jpg",
           kpiResumo: "92% · Período",
           url: "../planilha/planilha.html",
           recursos: [

@@ -4,12 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ELLCA | PROGRAMAÇÃO &amp; OPERAÇÕES AO VIVO</title>
+    <title>ELLCA | ORDEM DE SERVIÇO (OS) &amp; EXECUÇÃO</title>
 
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="styles_index.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
     <style>
         @property --border-angle {
@@ -183,7 +184,7 @@
             height: 100%;
         }
 
-        /* ================= TOPBAR ESTILO FITONIST ================= */
+        /* ================= TOPBAR ================= */
         .fit-topbar {
             display: flex;
             align-items: center;
@@ -207,14 +208,14 @@
             width: 36px;
             height: 36px;
             border-radius: 12px;
-            background: linear-gradient(135deg, #c4b5fd, #38bdf8);
+            background: linear-gradient(135deg, #10b981, #38bdf8);
             color: #05070d;
             font-weight: 900;
             font-size: 16px;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 0 18px rgba(196, 181, 253, 0.35);
+            box-shadow: 0 0 18px rgba(16, 185, 129, 0.35);
         }
 
         .fit-brand h1 {
@@ -336,6 +337,18 @@
             color: #05070d;
         }
 
+        .btn-exec.emerald {
+            border-color: rgba(16, 185, 129, 0.45);
+            background: rgba(16, 185, 129, 0.16);
+            color: #6ee7b7;
+        }
+
+        .btn-exec.emerald:hover {
+            background: #10b981;
+            color: #05070d;
+            border-color: #10b981;
+        }
+
         /* ================= BARRA DE FILTROS ================= */
         .filter-panel {
             display: grid;
@@ -361,7 +374,7 @@
         }
 
         .filter-field label i {
-            color: #c4b5fd;
+            color: #38bdf8;
         }
 
         .filter-field select,
@@ -382,8 +395,8 @@
 
         .filter-field select:focus,
         .filter-field input:focus {
-            border-color: #c4b5fd;
-            box-shadow: 0 0 0 2px rgba(196, 181, 253, 0.16);
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.16);
         }
 
         .filter-actions-cell {
@@ -415,7 +428,7 @@
             color: #fff;
         }
 
-        /* ================= GRID PRINCIPAL INSPIRADO NA FOTO ================= */
+        /* ================= GRID SUPERIOR ================= */
         .fit-hero-grid {
             display: grid;
             grid-template-columns: 1.55fr 1fr;
@@ -496,7 +509,7 @@
             color: #05070d;
         }
 
-        /* CALENDÁRIO MENSAL INSPIRADO NA FOTO */
+        /* CALENDÁRIO MENSAL */
         .fit-calendar-box {
             display: flex;
             flex-direction: column;
@@ -539,7 +552,7 @@
         }
 
         .fit-cal-circle-btn:hover {
-            border-color: #c4b5fd;
+            border-color: #38bdf8;
             color: #ffffff;
         }
 
@@ -568,7 +581,7 @@
 
         .fit-cal-day.has-os {
             color: #e2e8f0;
-            border-color: rgba(196, 181, 253, 0.22);
+            border-color: rgba(56, 189, 248, 0.28);
         }
 
         .fit-cal-day.has-os::after {
@@ -576,16 +589,16 @@
             width: 4px;
             height: 4px;
             border-radius: 50%;
-            background: #fde047;
+            background: #10b981;
             margin-top: 2px;
         }
 
         .fit-cal-day.active-day {
-            background: #c4b5fd;
+            background: #38bdf8;
             color: #070910;
             font-weight: 800;
-            border-color: #c4b5fd;
-            box-shadow: 0 0 14px rgba(196, 181, 253, 0.45);
+            border-color: #38bdf8;
+            box-shadow: 0 0 14px rgba(56, 189, 248, 0.45);
         }
 
         .fit-cal-day.active-day::after {
@@ -612,15 +625,15 @@
             width: 34px;
             height: 34px;
             border-radius: 10px;
-            background: rgba(196, 181, 253, 0.14);
-            color: #c4b5fd;
+            background: rgba(16, 185, 129, 0.14);
+            color: #34d399;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 14px;
         }
 
-        /* ================= LINHA INFERIOR (3 COLUNAS DA FOTO) ================= */
+        /* ================= LINHA INFERIOR (3 COLUNAS) ================= */
         .fit-bottom-three {
             display: grid;
             grid-template-columns: 1.05fr 0.95fr 1.35fr;
@@ -648,8 +661,8 @@
 
         .fit-rank-item:hover,
         .fit-rank-item.selected {
-            border-color: #c4b5fd;
-            background: rgba(196, 181, 253, 0.08);
+            border-color: #38bdf8;
+            background: rgba(56, 189, 248, 0.08);
         }
 
         .fit-rank-left {
@@ -663,8 +676,8 @@
             width: 34px;
             height: 34px;
             border-radius: 10px;
-            background: linear-gradient(135deg, rgba(196, 181, 253, 0.22), rgba(56, 189, 248, 0.18));
-            border: 1px solid rgba(196, 181, 253, 0.35);
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(56, 189, 248, 0.18));
+            border: 1px solid rgba(56, 189, 248, 0.35);
             color: #ffffff;
             font-size: 11px;
             font-weight: 800;
@@ -706,8 +719,8 @@
             font-weight: 700;
             padding: 1px 6px;
             border-radius: 6px;
-            background: rgba(253, 224, 71, 0.18);
-            color: #fef08a;
+            background: rgba(16, 185, 129, 0.18);
+            color: #6ee7b7;
         }
 
         .fit-rank-badge {
@@ -721,7 +734,7 @@
             white-space: nowrap;
         }
 
-        /* BOLHAS DE DISTRIBUIÇÃO (ESTILO AGE RANGE DA FOTO) */
+        /* BOLHAS DE DISTRIBUIÇÃO DE SITUAÇÃO DAS OS */
         .fit-bubbles-wrap {
             position: relative;
             height: 225px;
@@ -742,6 +755,7 @@
             font-weight: 800;
             box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
             transition: transform 0.25s ease;
+            cursor: pointer;
         }
 
         .bubble-node:hover {
@@ -751,17 +765,17 @@
         .bubble-main {
             width: 118px;
             height: 118px;
-            left: 22%;
+            left: 20%;
             top: 24%;
-            background: #c4b5fd;
+            background: #34d399;
             font-size: 18px;
             z-index: 2;
         }
 
         .bubble-sec {
-            width: 82px;
-            height: 82px;
-            right: 18%;
+            width: 84px;
+            height: 84px;
+            right: 17%;
             top: 12%;
             background: #38bdf8;
             font-size: 14px;
@@ -771,7 +785,7 @@
         .bubble-ter {
             width: 78px;
             height: 78px;
-            right: 20%;
+            right: 19%;
             bottom: 10%;
             background: #fde047;
             font-size: 13px;
@@ -779,20 +793,17 @@
         }
 
         .bubble-node small {
-            font-size: 9px;
-            font-weight: 700;
-            opacity: 0.85;
+            font-size: 8.5px;
+            font-weight: 800;
+            opacity: 0.9;
             margin-top: 2px;
+            max-width: 70px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
 
-        /* FROTA & MATRIZES LADO A LADO */
-        .fit-fleet-split {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 14px;
-            align-items: center;
-        }
-
+        /* MINI CARDS */
         .fit-mini-stat-cards {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -836,7 +847,7 @@
 
         table.os-table thead {
             background: #0d121d;
-            color: #c4b5fd;
+            color: #38bdf8;
             text-transform: uppercase;
             font-size: 10px;
             letter-spacing: 0.7px;
@@ -856,7 +867,7 @@
         }
 
         table.os-table tbody tr:hover {
-            background: rgba(196, 181, 253, 0.1);
+            background: rgba(56, 189, 248, 0.1);
         }
 
         .status-pill {
@@ -896,6 +907,27 @@
             border: 1px solid rgba(196, 181, 253, 0.32);
         }
 
+        .btn-download-row {
+            padding: 5px 10px;
+            border-radius: 8px;
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            background: rgba(16, 185, 129, 0.14);
+            color: #6ee7b7;
+            font-size: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-download-row:hover {
+            background: #10b981;
+            color: #05070d;
+            border-color: #10b981;
+        }
+
         /* MODAL ESPELHO DE OS */
         .os-modal-overlay {
             position: fixed;
@@ -915,13 +947,13 @@
 
         .os-modal-box {
             width: 100%;
-            max-width: 780px;
+            max-width: 820px;
             max-height: 90vh;
             overflow-y: auto;
             border-radius: 20px;
             padding: 24px;
             background: #080c14;
-            border: 1px solid rgba(196, 181, 253, 0.4);
+            border: 1px solid rgba(56, 189, 248, 0.4);
             box-shadow: 0 28px 65px rgba(0, 0, 0, 0.92);
             color: #fff;
             position: relative;
@@ -931,6 +963,8 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
             padding-bottom: 14px;
             margin-bottom: 16px;
@@ -939,7 +973,8 @@
         .os-modal-header h3 {
             font-size: 16px;
             font-weight: 800;
-            color: #c4b5fd;
+            color: #38bdf8;
+            margin: 0;
         }
 
         .modal-close {
@@ -960,7 +995,7 @@
 
         .os-detail-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
             gap: 10px;
             margin-bottom: 18px;
         }
@@ -987,8 +1022,7 @@
 
         @media (max-width: 1120px) {
             .fit-hero-grid,
-            .fit-bottom-three,
-            .fit-fleet-split {
+            .fit-bottom-three {
                 grid-template-columns: 1fr;
             }
         }
@@ -1032,7 +1066,7 @@
             <div class="nav-content">
                 <div class="nav-status">
                     <span class="pulse-dot"></span>
-                    <span class="status-text" id="navProgStatus">PROGRAMAÇÃO • ONLINE</span>
+                    <span class="status-text" id="navOsStatus">ORDEM DE SERVIÇO • ONLINE</span>
                 </div>
 
                 <div class="nav-links">
@@ -1055,21 +1089,21 @@
             <div class="item active" style="background-image: linear-gradient(rgba(4,6,11,0.92), rgba(4,6,11,0.94)), url('img/Programacao.jpg');">
                 <div class="prog-wrapper">
 
-                    <!-- TOPBAR ESTILO FITONIST + LIGAÇÕES -->
+                    <!-- TOPBAR -->
                     <div class="fit-topbar">
                         <div class="fit-brand">
-                            <div class="fit-brand-mark">🌀</div>
+                            <div class="fit-brand-mark">📋</div>
                             <div>
-                                <h1>ELLCA • Programação</h1>
-                                <span>Cockpit Operacional &amp; Supervisão</span>
+                                <h1>ELLCA • Ordem de Serviço (OS)</h1>
+                                <span>Controle de Execução, Medição &amp; Emissão de Espelho</span>
                             </div>
                         </div>
 
                         <div class="fit-nav-pills">
                             <button type="button" class="fit-pill-btn active" data-scroll="secResumo">Visão Geral</button>
-                            <button type="button" class="fit-pill-btn" data-scroll="secSupervisores">Supervisores</button>
-                            <button type="button" class="fit-pill-btn" data-scroll="secFrotaServicos">Frota &amp; Serviços</button>
-                            <button type="button" class="fit-pill-btn" data-scroll="secTabelaOs">Ordens de Serviço</button>
+                            <button type="button" class="fit-pill-btn" data-scroll="secEncarregados">Encarregados</button>
+                            <button type="button" class="fit-pill-btn" data-scroll="secStatusServicos">Status &amp; Serviços</button>
+                            <button type="button" class="fit-pill-btn" data-scroll="secTabelaOs">Lista de OS</button>
                         </div>
 
                         <div class="cockpit-actions">
@@ -1078,6 +1112,9 @@
                             </span>
                             <button type="button" class="btn-exec" id="btnRefreshData">
                                 <i class="fa-solid fa-rotate"></i> Atualizar
+                            </button>
+                            <button type="button" class="btn-exec emerald" id="btnBaixarOsRapido" title="Baixar PDF da OS selecionada ou filtrada">
+                                <i class="fa-solid fa-file-pdf"></i> Baixar OS
                             </button>
                             <button type="button" class="btn-exec" id="btnExportCsv">
                                 <i class="fa-solid fa-file-csv"></i> CSV
@@ -1092,11 +1129,15 @@
                         </div>
                     </div>
 
-                    <!-- FILTROS EM CARD 3D COM LINHA NA BORDA -->
+                    <!-- FILTROS EM CARD 3D -->
                     <div class="hud-3d-shell">
-                        <div class="hud-border-runner lilac">
+                        <div class="hud-border-runner">
                             <div class="hud-inner">
                                 <div class="filter-panel">
+                                    <div class="filter-field">
+                                        <label><i class="fa-solid fa-hashtag"></i> Nº da OS</label>
+                                        <select id="filterOs"><option value="">Todas as OS</option></select>
+                                    </div>
                                     <div class="filter-field">
                                         <label><i class="fa-solid fa-calendar"></i> Ano</label>
                                         <select id="filterAno"><option value="">Todos os Anos</option></select>
@@ -1110,16 +1151,16 @@
                                         <input type="date" id="filterData">
                                     </div>
                                     <div class="filter-field">
+                                        <label><i class="fa-solid fa-user-helmet-safety"></i> Encarregado</label>
+                                        <select id="filterEncarregado"><option value="">Todos</option></select>
+                                    </div>
+                                    <div class="filter-field">
                                         <label><i class="fa-solid fa-user-tie"></i> Supervisor</label>
                                         <select id="filterSupervisor"><option value="">Todos</option></select>
                                     </div>
                                     <div class="filter-field">
                                         <label><i class="fa-solid fa-truck-pickup"></i> Veículo</label>
-                                        <select id="filterVeiculo"><option value="">Todos (MK, LV, LD, LM)</option></select>
-                                    </div>
-                                    <div class="filter-field">
-                                        <label><i class="fa-solid fa-screwdriver-wrench"></i> Serviço</label>
-                                        <select id="filterServico"><option value="">Todos</option></select>
+                                        <select id="filterVeiculo"><option value="">Todos</option></select>
                                     </div>
                                     <div class="filter-field">
                                         <label><i class="fa-solid fa-clipboard-check"></i> Situação</label>
@@ -1139,29 +1180,29 @@
                         </div>
                     </div>
 
-                    <!-- GRID SUPERIOR (INSPIRADO NA FOTO: GRÁFICO DE ONDAS + CALENDÁRIO DE DIAS) -->
+                    <!-- GRID SUPERIOR -->
                     <section id="secResumo" class="fit-hero-grid">
-                        <!-- BLOCO ESQUERDO: PRODUÇÃO PROGRAMADA & RITMO -->
+                        <!-- BLOCO ESQUERDO: FATURAMENTO / EXECUÇÃO DE OS -->
                         <div class="hud-3d-shell">
-                            <div class="hud-border-runner">
+                            <div class="hud-border-runner emerald">
                                 <div class="hud-inner">
                                     <div class="fit-top-metrics">
                                         <div class="fit-metric-block">
-                                            <span class="fit-metric-label">Produção Programada</span>
+                                            <span class="fit-metric-label">Valor Total das OS</span>
                                             <div class="fit-metric-num-row">
-                                                <span class="fit-big-num" id="kpiProducaoTotal">R$ 0,00</span>
-                                                <span class="fit-trend-pill" id="kpiMetaPercent">0,0%</span>
+                                                <span class="fit-big-num" id="kpiValorTotalOs">R$ 0,00</span>
+                                                <span class="fit-trend-pill" id="kpiTaxaExecucao">0,0% exec.</span>
                                             </div>
-                                            <span class="fit-sub-caption" id="kpiMetaLegenda">Capacidade mensal: R$ 4,13M</span>
+                                            <span class="fit-sub-caption" id="kpiExecutadoLegenda">Executado: R$ 0,00 • Pendente: R$ 0,00</span>
                                         </div>
 
                                         <div class="fit-metric-block">
-                                            <span class="fit-metric-label">Ordens de Serviço (OS)</span>
+                                            <span class="fit-metric-label">Ordens de Serviço Emitidas</span>
                                             <div class="fit-metric-num-row">
                                                 <span class="fit-big-num" id="kpiTotalOs">0</span>
                                                 <span class="fit-trend-pill" id="kpiQtdItens">0 itens</span>
                                             </div>
-                                            <span class="fit-sub-caption" id="kpiTicketMedio">Ticket médio: R$ 0,00</span>
+                                            <span class="fit-sub-caption" id="kpiTicketMedio">Ticket médio por OS: R$ 0,00</span>
                                         </div>
 
                                         <div class="fit-seg-group" id="modoVisaoGrafico">
@@ -1177,7 +1218,7 @@
                             </div>
                         </div>
 
-                        <!-- BLOCO DIREITO: CALENDÁRIO DE DIAS DO MÊS + FROTA/MATERIAIS -->
+                        <!-- BLOCO DIREITO: CALENDÁRIO DE DIAS DO MÊS + RESUMO -->
                         <div class="hud-3d-shell">
                             <div class="hud-border-runner gold">
                                 <div class="hud-inner">
@@ -1188,8 +1229,8 @@
                                                 <button type="button" class="fit-cal-circle-btn" id="btnLimparDiaCal" title="Ver mês inteiro">
                                                     <i class="fa-solid fa-rotate-left"></i>
                                                 </button>
-                                                <button type="button" class="fit-cal-circle-btn" id="btnAbrirOsDiaCal" title="Ver OS do dia">
-                                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                                <button type="button" class="fit-cal-circle-btn" id="btnAbrirOsDiaCal" title="Abrir Espelho da OS">
+                                                    <i class="fa-solid fa-file-invoice"></i>
                                                 </button>
                                             </div>
                                         </div>
@@ -1199,10 +1240,10 @@
                                         <div class="fit-cal-total-bar">
                                             <div>
                                                 <div class="fit-cal-total-val" id="calResumoValor">R$ 0,00</div>
-                                                <div class="fit-sub-caption" id="calResumoLegenda">Frota alocada: R$ 0,00 • 0 eq.</div>
+                                                <div class="fit-sub-caption" id="calResumoLegenda">0 OS no período • 0 materiais vinculados</div>
                                             </div>
                                             <div class="fit-cal-total-icon">
-                                                <i class="fa-solid fa-truck-monster"></i>
+                                                <i class="fa-solid fa-file-signature"></i>
                                             </div>
                                         </div>
                                     </div>
@@ -1211,64 +1252,64 @@
                         </div>
                     </section>
 
-                    <!-- LINHA INFERIOR (3 BLOCOS DA FOTO: SUPERVISORES + DISTRIBUIÇÃO + FROTA/SERVIÇOS) -->
-                    <section id="secFrotaServicos" class="fit-bottom-three">
-                        <!-- COLUNA 1: RANKING SUPERVISORES (ESTILO POPULAR WORKOUTS DA FOTO) -->
-                        <div class="hud-3d-shell" id="secSupervisores">
+                    <!-- LINHA INFERIOR (3 BLOCOS: ENCARREGADOS + STATUS DAS OS + SERVIÇOS) -->
+                    <section id="secStatusServicos" class="fit-bottom-three">
+                        <!-- COLUNA 1: RANKING ENCARREGADOS -->
+                        <div class="hud-3d-shell" id="secEncarregados">
                             <div class="hud-border-runner lilac">
                                 <div class="hud-inner">
                                     <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
-                                        <span style="font-size:13px; font-weight:700;">Supervisores</span>
+                                        <span style="font-size:13px; font-weight:700;">Encarregados (Campo)</span>
                                         <span class="fit-sub-caption">Clique para filtrar</span>
                                     </div>
-                                    <div class="fit-rank-list" id="supervisoresGrid"></div>
+                                    <div class="fit-rank-list" id="encarregadosGrid"></div>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- COLUNA 2: BOLHAS DE DISTRIBUIÇÃO POR TIPO DE VEÍCULO -->
+                        <!-- COLUNA 2: BOLHAS DE DISTRIBUIÇÃO POR SITUAÇÃO DA OS -->
                         <div class="hud-3d-shell">
                             <div class="hud-border-runner emerald">
                                 <div class="hud-inner">
                                     <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
-                                        <span style="font-size:13px; font-weight:700;">Frota &amp; Veículos</span>
+                                        <span style="font-size:13px; font-weight:700;">Situação das OS</span>
                                         <span class="fit-sub-caption" id="kpiTotalMateriais">0 mat.</span>
                                     </div>
-                                    <div class="fit-bubbles-wrap" id="veiculosBubblesWrap">
+                                    <div class="fit-bubbles-wrap" id="situacaoBubblesWrap">
                                         <div class="bubble-node bubble-main" id="bubble1">
                                             <span>0%</span>
-                                            <small>LV</small>
+                                            <small>PROGRAMADO</small>
                                         </div>
                                         <div class="bubble-node bubble-sec" id="bubble2">
                                             <span>0%</span>
-                                            <small>MK</small>
+                                            <small>EXECUTADO</small>
                                         </div>
                                         <div class="bubble-node bubble-ter" id="bubble3">
                                             <span>0%</span>
-                                            <small>LD</small>
+                                            <small>PENDENTE</small>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- COLUNA 3: BARRAS EM PÍLULA + SERVIÇOS (ESTILO INSTALLS DA FOTO) -->
+                        <!-- COLUNA 3: RECEITA POR TIPO DE SERVIÇO -->
                         <div class="hud-3d-shell">
                             <div class="hud-border-runner">
                                 <div class="hud-inner">
                                     <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
-                                        <span style="font-size:13px; font-weight:700;">Receita por Serviço</span>
+                                        <span style="font-size:13px; font-weight:700;">Produção por Serviço</span>
                                         <span class="fit-sub-caption" id="kpiOsComMaterial">0 OS c/ mat.</span>
                                     </div>
 
                                     <div class="fit-mini-stat-cards">
                                         <div class="fit-mini-stat">
-                                            <small><i class="fa-solid fa-truck-monster" style="color:#c4b5fd;"></i> Custo Frota</small>
-                                            <strong id="kpiCustoFrota">R$ 0,00</strong>
+                                            <small><i class="fa-solid fa-check-double" style="color:#34d399;"></i> OS Executadas</small>
+                                            <strong id="kpiOsExecutadas">0 OS • R$ 0,00</strong>
                                         </div>
                                         <div class="fit-mini-stat">
-                                            <small><i class="fa-solid fa-users" style="color:#fde047;"></i> Equipes / Cob.</small>
-                                            <strong id="kpiQtdEquipes">0 eq. • 0%</strong>
+                                            <small><i class="fa-solid fa-clock" style="color:#fde047;"></i> OS Programadas</small>
+                                            <strong id="kpiOsProgramadas">0 OS • R$ 0,00</strong>
                                         </div>
                                     </div>
 
@@ -1280,16 +1321,16 @@
                         </div>
                     </section>
 
-                    <!-- TABELA DE OS EM CARD 3D COM LINHA NA BORDA -->
+                    <!-- TABELA DE OS -->
                     <section id="secTabelaOs" class="hud-3d-shell">
                         <div class="hud-border-runner emerald">
                             <div class="hud-inner">
                                 <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
                                     <div style="display:flex; align-items:center; gap:9px;">
-                                        <i class="fa-solid fa-table-list" style="color:#34d399;"></i>
-                                        <span style="font-size:13.5px; font-weight:800; text-transform:uppercase; letter-spacing:0.6px;">Programação Operacional Detalhada</span>
+                                        <i class="fa-solid fa-file-invoice" style="color:#34d399;"></i>
+                                        <span style="font-size:13.5px; font-weight:800; text-transform:uppercase; letter-spacing:0.6px;">Registro Geral de Ordens de Serviço (OS)</span>
                                     </div>
-                                    <span class="fit-sub-caption" id="tableCountLabel">Exibindo 0 registros • Clique na linha para abrir o Espelho da OS</span>
+                                    <span class="fit-sub-caption" id="tableCountLabel">Exibindo 0 registros • Clique na linha para visualizar ou baixar a OS</span>
                                 </div>
 
                                 <div class="table-responsive">
@@ -1300,14 +1341,15 @@
                                                 <th>Data</th>
                                                 <th>Equipe</th>
                                                 <th>Veíc.</th>
-                                                <th>Supervisor</th>
                                                 <th>Encarregado</th>
+                                                <th>Supervisor</th>
                                                 <th>Nota</th>
                                                 <th>Bairro</th>
                                                 <th>Tipo de Serviço</th>
                                                 <th>Qtde.</th>
                                                 <th>Valor Total</th>
                                                 <th>Situação</th>
+                                                <th>Ação</th>
                                             </tr>
                                         </thead>
                                         <tbody id="osTableBody"></tbody>
@@ -1325,7 +1367,7 @@
                 <div class="footer-info">
                     <span><i class="fa-solid fa-shield-halved"></i> Sistema ELLCA <strong>v2.6.0</strong></span>
                     <span class="separator">•</span>
-                    <span>Módulo: <strong>Programação &amp; Operações Ao Vivo</strong></span>
+                    <span>Módulo: <strong>Ordem de Serviço (OS) &amp; Execução</strong></span>
                 </div>
                 <div class="footer-actions">
                     <button class="footer-btn" title="Rodrigo.lopes@ellca2.com.br" onclick="alert('E-mail de suporte: Rodrigo.lopes@ellca2.com.br')">
@@ -1336,12 +1378,15 @@
         </div>
     </div>
 
-    <!-- MODAL ESPELHO DE ORDEM DE SERVIÇO + MATERIAIS -->
+    <!-- MODAL ESPELHO DE ORDEM DE SERVIÇO + BOTÃO BAIXAR OS -->
     <div class="os-modal-overlay" id="osModalOverlay">
         <div class="os-modal-box">
             <div class="os-modal-header">
                 <h3 id="modalOsTitulo"><i class="fa-solid fa-file-invoice"></i> Ordem de Serviço #00000</h3>
-                <div style="display:flex; gap:8px; align-items:center;">
+                <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                    <button type="button" class="btn-exec emerald" id="btnDownloadOsModal">
+                        <i class="fa-solid fa-download"></i> Baixar OS (PDF)
+                    </button>
                     <button type="button" class="btn-exec" onclick="window.print()">
                         <i class="fa-solid fa-print"></i> Imprimir
                     </button>
@@ -1354,8 +1399,8 @@
             <div class="os-detail-grid" id="modalOsGrid"></div>
 
             <div style="margin-bottom: 16px;">
-                <h4 style="font-size: 11px; text-transform: uppercase; color: #c4b5fd; margin-bottom: 8px; letter-spacing: 0.7px;">
-                    <i class="fa-solid fa-boxes-stacked"></i> Materiais Solicitados para esta OS / Nota
+                <h4 style="font-size: 11px; text-transform: uppercase; color: #38bdf8; margin-bottom: 8px; letter-spacing: 0.7px;">
+                    <i class="fa-solid fa-boxes-stacked"></i> Materiais Vinculados a esta OS / Nota
                 </h4>
                 <div class="table-responsive">
                     <table class="os-table">
@@ -1374,8 +1419,15 @@
         </div>
     </div>
 
+    <!-- ÁREA OCULTA FORMATADA PARA EXPORTAÇÃO PDF DA OS (A4 LIMPO E PROFISSIONAL) -->
+    <div style="position: fixed; left: -9999px; top: 0;">
+        <div id="osPrintDocument" style="width: 794px; padding: 34px 38px; background: #ffffff; color: #0f172a; font-family: 'Montserrat', Arial, sans-serif; box-sizing: border-box;">
+            <!-- Conteúdo preenchido dinamicamente antes de gerar o PDF -->
+        </div>
+    </div>
+
     <script>
-        (function iniciarCockpitProgramacao() {
+        (function iniciarDashboardOs() {
             const SHEET_ID = '1IwjJSuEgawEpNEGdj654InZgEhM-85vS7F7I6zBK8Fs';
             const GID_PROGRAMACAO = '1374247594';
 
@@ -1392,21 +1444,20 @@
                 LD: { descricao: 'Linha Desenergizada', valorMensal: 140000, qtdFrota: 5 },
                 LM: { descricao: 'Linha Morta', valorMensal: 120000, qtdFrota: 7 }
             };
-            const CAPACIDADE_MENSAL_TOTAL = 4135000;
 
             const FALLBACK_PROGRAMACAO = [
-                { idItem: '52199-1', os: '52199', data: '2026-11-25', equipe: 'ELLCA04 LV', tipoVeiculo: 'LV', supervisor: 'AMIEL JR', encarregado: 'ANTÔNIO JOAQUIN', nota: '440235269', bairro: 'CIDADE NOVA', endereco: 'AV. INDEPENDÊNCIA', tipoServico: 'ESTRUTURAÇÃO', equipamento: '', observacoes: 'ARRUELA QUAD AC ZC 38X38X3MM F 18MM PDE', qtde: 9, valorUnit: 1850, valorTotal: 16650, situacao: 'PROGRAMADO', alimentador: '', si: '', medidor: '' },
-                { idItem: '52200-1', os: '52200', data: '2026-11-25', equipe: 'ELLCA04 LV', tipoVeiculo: 'LV', supervisor: 'AMIEL JR', encarregado: 'ANTÔNIO JOAQUIN', nota: '440222163', bairro: 'CIDADE NOVA', endereco: 'AV. INDEPENDÊNCIA', tipoServico: 'ESTRUTURAÇÃO', equipamento: '', observacoes: 'MATERIAL', qtde: 6, valorUnit: 1850, valorTotal: 11100, situacao: 'PROGRAMADO', alimentador: '', si: '', medidor: '' },
+                { idItem: '52199-1', os: '52199', data: '2026-11-25', equipe: 'ELLCA04 LV', tipoVeiculo: 'LV', supervisor: 'AMIEL JR', encarregado: 'ANTÔNIO JOAQUIN', nota: '440235269', bairro: 'CIDADE NOVA', endereco: 'AV. INDEPENDÊNCIA', tipoServico: 'ESTRUTURAÇÃO', equipamento: '', observacoes: 'ARRUELA QUAD AC ZC 38X38X3MM F 18MM PDE', qtde: 9, valorUnit: 1850, valorTotal: 16650, situacao: 'EXECUTADO', alimentador: '', si: '', medidor: '' },
+                { idItem: '52200-1', os: '52200', data: '2026-11-25', equipe: 'ELLCA04 LV', tipoVeiculo: 'LV', supervisor: 'AMIEL JR', encarregado: 'ANTÔNIO JOAQUIN', nota: '440222163', bairro: 'CIDADE NOVA', endereco: 'AV. INDEPENDÊNCIA', tipoServico: 'ESTRUTURAÇÃO', equipamento: '', observacoes: 'MATERIAL', qtde: 6, valorUnit: 1850, valorTotal: 11100, situacao: 'EXECUTADO', alimentador: '', si: '', medidor: '' },
                 { idItem: '52201-1', os: '52201', data: '2026-11-25', equipe: 'ELLCA04 LV', tipoVeiculo: 'LV', supervisor: 'AMIEL JR', encarregado: 'ANTÔNIO JOAQUIN', nota: '440241514', bairro: 'CIDADE NOVA', endereco: 'AV. INDEPENDÊNCIA', tipoServico: 'ESTRUTURAÇÃO', equipamento: '', observacoes: 'SUPORTE MET CONCEN MED 63X260X360MM ACO', qtde: 1, valorUnit: 1850, valorTotal: 1850, situacao: 'PROGRAMADO', alimentador: '', si: '', medidor: '' },
-                { idItem: '52202-1', os: '52202', data: '2026-11-25', equipe: 'ELLCA05 LV', tipoVeiculo: 'LV', supervisor: 'AMIEL JR', encarregado: 'MÁRIO SANTANA', nota: '440237070', bairro: '40 HORAS IV', endereco: 'RUA JARDIM ATLÂNTICO', tipoServico: 'ESTRUTURAÇÃO', equipamento: '', observacoes: 'Ativação de Trafo U OU L / Retirada de cabo Desativado', qtde: 1, valorUnit: 1850, valorTotal: 1850, situacao: 'PROGRAMADO', alimentador: 'BI - 06', si: '217084', medidor: '' },
+                { idItem: '52202-1', os: '52202', data: '2026-11-25', equipe: 'ELLCA05 LV', tipoVeiculo: 'LV', supervisor: 'AMIEL JR', encarregado: 'MÁRIO SANTANA', nota: '440237070', bairro: '40 HORAS IV', endereco: 'RUA JARDIM ATLÂNTICO', tipoServico: 'ESTRUTURAÇÃO', equipamento: '', observacoes: 'Ativação de Trafo U OU L / Retirada de cabo Desativado', qtde: 1, valorUnit: 1850, valorTotal: 1850, situacao: 'EXECUTADO', alimentador: 'BI - 06', si: '217084', medidor: '' },
                 { idItem: '52203-1', os: '52203', data: '2026-11-25', equipe: 'ELLCA05 LV', tipoVeiculo: 'LV', supervisor: 'AMIEL JR', encarregado: 'MÁRIO SANTANA', nota: '440236635', bairro: '40 HORAS IV', endereco: 'RUA JARDIM ATLÂNTICO', tipoServico: 'ESTRUTURAÇÃO', equipamento: '', observacoes: 'Ativação de Trafo U OU L / Retirada de cabo Desativado', qtde: 1, valorUnit: 1850, valorTotal: 1850, situacao: 'PROGRAMADO', alimentador: 'BI - 06', si: '217084', medidor: '' },
-                { idItem: '52204-1', os: '52204', data: '2026-11-25', equipe: 'ELLCA39 MK', tipoVeiculo: 'MK', supervisor: 'JANILSON', encarregado: 'LADILSON BENTES', nota: '440237070', bairro: '40 HORAS IV', endereco: 'RUA JARDIM ATLÂNTICO', tipoServico: 'ESTRUTURAÇÃO', equipamento: '', observacoes: 'RETIRADA DE POSTE', qtde: 1, valorUnit: 1850, valorTotal: 1850, situacao: 'PROGRAMADO', alimentador: 'BI - 06', si: '217084', medidor: '' },
-                { idItem: '52205-1', os: '52205', data: '2026-11-24', equipe: 'ELLCA39 MK', tipoVeiculo: 'MK', supervisor: 'JANILSON', encarregado: 'LADILSON BENTES', nota: '440238506', bairro: '40 HORAS IV', endereco: 'QUADRA L', tipoServico: 'ESTRUTURAÇÃO', equipamento: '', observacoes: '', qtde: 1, valorUnit: 1850, valorTotal: 1850, situacao: 'PROGRAMADO', alimentador: '', si: '', medidor: '' },
+                { idItem: '52204-1', os: '52204', data: '2026-11-25', equipe: 'ELLCA39 MK', tipoVeiculo: 'MK', supervisor: 'JANILSON', encarregado: 'LADILSON BENTES', nota: '440237070', bairro: '40 HORAS IV', endereco: 'RUA JARDIM ATLÂNTICO', tipoServico: 'ESTRUTURAÇÃO', equipamento: '', observacoes: 'RETIRADA DE POSTE', qtde: 1, valorUnit: 1850, valorTotal: 1850, situacao: 'EXECUTADO', alimentador: 'BI - 06', si: '217084', medidor: '' },
+                { idItem: '52205-1', os: '52205', data: '2026-11-24', equipe: 'ELLCA39 MK', tipoVeiculo: 'MK', supervisor: 'JANILSON', encarregado: 'LADILSON BENTES', nota: '440238506', bairro: '40 HORAS IV', endereco: 'QUADRA L', tipoServico: 'ESTRUTURAÇÃO', equipamento: '', observacoes: '', qtde: 1, valorUnit: 1850, valorTotal: 1850, situacao: 'PENDENTE', alimentador: '', si: '', medidor: '' },
                 { idItem: '52206-1', os: '52206', data: '2026-11-25', equipe: 'ELLCA26 LD', tipoVeiculo: 'LD', supervisor: 'ELENILSON', encarregado: 'LEONARDO AMARAL', nota: '440250025', bairro: 'CONJ JADER BARBALHO', endereco: 'RUA GOV MARGALHÃES BARATA', tipoServico: 'INSTALAÇÃO DE CLIENTE', equipamento: '', observacoes: '', qtde: 1, valorUnit: 420, valorTotal: 420, situacao: 'PROGRAMADO', alimentador: '', si: '', medidor: '' },
-                { idItem: '52207-1', os: '52207', data: '2026-11-25', equipe: 'ELLCA27 LD', tipoVeiculo: 'LD', supervisor: 'ELENILSON', encarregado: 'JOSÉ ANDERSON', nota: '440246506', bairro: '40 HORAS', endereco: 'PASS MARGARIDA ALVES', tipoServico: 'INSTALAÇÃO DE CLIENTE', equipamento: '', observacoes: 'ALIMENTAÇÃO 6 3M', qtde: 1, valorUnit: 420, valorTotal: 420, situacao: 'PROGRAMADO', alimentador: '', si: '', medidor: '' },
+                { idItem: '52207-1', os: '52207', data: '2026-11-25', equipe: 'ELLCA27 LD', tipoVeiculo: 'LD', supervisor: 'ELENILSON', encarregado: 'JOSÉ ANDERSON', nota: '440246506', bairro: '40 HORAS', endereco: 'PASS MARGARIDA ALVES', tipoServico: 'INSTALAÇÃO DE CLIENTE', equipamento: '', observacoes: 'ALIMENTAÇÃO 6 3M', qtde: 1, valorUnit: 420, valorTotal: 420, situacao: 'EXECUTADO', alimentador: '', si: '', medidor: '' },
                 { idItem: '52213-1', os: '52213', data: '2026-11-25', equipe: 'ELLCA11 LD', tipoVeiculo: 'LD', supervisor: 'JÚLIO MOURA', encarregado: 'FRANCISCO NETO', nota: '440250449', bairro: 'COQUEIRO', endereco: 'CONJUNTO JADER BARBALHO', tipoServico: 'INSTALAÇÃO DE CLIENTE', equipamento: '', observacoes: '', qtde: 1, valorUnit: 420, valorTotal: 420, situacao: 'PROGRAMADO', alimentador: '', si: '', medidor: '' },
-                { idItem: '52214-1', os: '52214', data: '2026-11-25', equipe: 'ELLCA34 LM', tipoVeiculo: 'LM', supervisor: 'JÚLIO MOURA', encarregado: 'JOSÉ ARNALDO', nota: '440250449', bairro: 'COQUEIRO', endereco: 'CONJUNTO JADER BARBALHO', tipoServico: 'INSTALAÇÃO DE CLIENTE', equipamento: '', observacoes: 'ALIMENTAÇÃO 6 3M', qtde: 1, valorUnit: 420, valorTotal: 420, situacao: 'PROGRAMADO', alimentador: '', si: '', medidor: '' },
-                { idItem: '52219-1', os: '52219', data: '2026-11-25', equipe: 'ELLCA08 LV', tipoVeiculo: 'LV', supervisor: 'AMIEL JR', encarregado: 'ANTONIO EDINEY', nota: 'CP658 MTR202', bairro: 'GUAMA', endereco: 'SAO LAZARO', tipoServico: 'MANUTENÇÃO DE MTR', equipamento: 'PG160', observacoes: 'FASE ZERADA', qtde: 1, valorUnit: 1450, valorTotal: 1450, situacao: 'PROGRAMADO', alimentador: 'CRE-01C7', si: '214927', medidor: '2000484345-31050020978' }
+                { idItem: '52214-1', os: '52214', data: '2026-11-25', equipe: 'ELLCA34 LM', tipoVeiculo: 'LM', supervisor: 'JÚLIO MOURA', encarregado: 'JOSÉ ARNALDO', nota: '440250449', bairro: 'COQUEIRO', endereco: 'CONJUNTO JADER BARBALHO', tipoServico: 'INSTALAÇÃO DE CLIENTE', equipamento: '', observacoes: 'ALIMENTAÇÃO 6 3M', qtde: 1, valorUnit: 420, valorTotal: 420, situacao: 'EXECUTADO', alimentador: '', si: '', medidor: '' },
+                { idItem: '52219-1', os: '52219', data: '2026-11-25', equipe: 'ELLCA08 LV', tipoVeiculo: 'LV', supervisor: 'AMIEL JR', encarregado: 'ANTONIO EDINEY', nota: 'CP658 MTR202', bairro: 'GUAMA', endereco: 'SAO LAZARO', tipoServico: 'MANUTENÇÃO DE MTR', equipamento: 'PG160', observacoes: 'FASE ZERADA', qtde: 1, valorUnit: 1450, valorTotal: 1450, situacao: 'PENDENTE', alimentador: 'CRE-01C7', si: '214927', medidor: '2000484345-31050020978' }
             ];
 
             const FALLBACK_MATERIAIS = [
@@ -1418,8 +1469,8 @@
 
             let dadosProgramacao = [];
             let dadosMateriais = [];
-            let frotaPorEquipe = [];
             let dadosFiltrados = [];
+            let osSelecionadaAtual = null;
             let modoGraficoOndas = 'valor';
             let charts = {};
 
@@ -1560,7 +1611,6 @@
                     ]);
 
                     const progRows = [];
-                    const frotaRows = [];
 
                     (tabProg.rows || []).forEach((r) => {
                         const c = r.c || [];
@@ -1582,7 +1632,7 @@
                                 equipe: equipeVal,
                                 tipoVeiculo: getStr(4).toUpperCase(),
                                 supervisor: getStr(5).toUpperCase(),
-                                encarregado: getStr(6),
+                                encarregado: getStr(6).toUpperCase(),
                                 nota: getStr(7),
                                 bairro: getStr(8),
                                 endereco: getStr(9),
@@ -1596,19 +1646,6 @@
                                 alimentador: getStr(17),
                                 si: getStr(18),
                                 medidor: getStr(19)
-                            });
-                        }
-
-                        const eqFrota = getStr(22);
-                        const tvFrota = getStr(23).toUpperCase();
-                        const supFrota = getStr(24).toUpperCase();
-                        if (eqFrota && eqFrota.startsWith('ELLCA') && ['MK', 'LV', 'LD', 'LM'].includes(tvFrota)) {
-                            frotaRows.push({
-                                equipe: eqFrota,
-                                tipoVeiculo: tvFrota,
-                                supervisor: supFrota,
-                                valorVeiculo: getNum(25),
-                                producaoProg: getNum(26)
                             });
                         }
                     });
@@ -1636,7 +1673,6 @@
                     if (progRows.length > 0) {
                         dadosProgramacao = progRows;
                         dadosMateriais = matRows;
-                        frotaPorEquipe = frotaRows;
                         const hora = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
                         badge.className = 'sync-badge';
                         badge.innerHTML = `<i class="fa-solid fa-circle-check"></i> Ao Vivo • ${hora}`;
@@ -1656,7 +1692,6 @@
                         };
                     });
                     dadosMateriais = FALLBACK_MATERIAIS;
-                    frotaPorEquipe = [];
                     badge.className = 'sync-badge fallback';
                     badge.innerHTML = '<i class="fa-solid fa-database"></i> Demonstração';
                 }
@@ -1681,14 +1716,14 @@
                     if ([...sel.options].some(o => o.value === atual)) sel.value = atual;
                 };
 
+                preencherSelect('filterOs', dadosProgramacao.map(d => d.os), 'Todas as OS', (v) => `#${v}`, true);
                 preencherSelect('filterAno', dadosProgramacao.map(d => d.ano), 'Todos os Anos', (v) => v, true);
                 preencherSelect('filterMes', dadosProgramacao.map(d => d.mes), 'Todos os Meses', (m) => NOMES_MESES[m] || m);
+                preencherSelect('filterEncarregado', dadosProgramacao.map(d => d.encarregado), 'Todos');
                 preencherSelect('filterSupervisor', dadosProgramacao.map(d => d.supervisor), 'Todos');
-                preencherSelect('filterVeiculo', dadosProgramacao.map(d => d.tipoVeiculo), 'Todos (MK, LV, LD, LM)');
-                preencherSelect('filterServico', dadosProgramacao.map(d => d.tipoServico), 'Todos');
+                preencherSelect('filterVeiculo', dadosProgramacao.map(d => d.tipoVeiculo), 'Todos');
                 preencherSelect('filterSituacao', dadosProgramacao.map(d => d.situacao), 'Todas');
 
-                // Sincroniza seletor de mês do mini-calendário
                 const calMesSel = document.getElementById('calMesSelect');
                 const mesesDisp = [...new Set(dadosProgramacao.map(d => d.mes).filter(Boolean))].sort();
                 calMesSel.innerHTML = mesesDisp.map(m => `<option value="${m}">${NOMES_MESES[m] || m}</option>`).join('');
@@ -1697,22 +1732,24 @@
             }
 
             function aplicarFiltros() {
+                const osFiltro = document.getElementById('filterOs').value;
                 const ano = document.getElementById('filterAno').value;
                 const mes = document.getElementById('filterMes').value;
                 const dataFiltro = document.getElementById('filterData').value;
+                const enc = document.getElementById('filterEncarregado').value;
                 const sup = document.getElementById('filterSupervisor').value;
                 const veic = document.getElementById('filterVeiculo').value;
-                const serv = document.getElementById('filterServico').value;
                 const sit = document.getElementById('filterSituacao').value;
                 const busca = document.getElementById('filterBusca').value.trim().toLowerCase();
 
                 dadosFiltrados = dadosProgramacao.filter(item => {
+                    if (osFiltro && item.os !== osFiltro) return false;
                     if (ano && item.ano !== ano) return false;
                     if (mes && item.mes !== mes) return false;
                     if (dataFiltro && item.dataIso !== dataFiltro) return false;
+                    if (enc && item.encarregado !== enc) return false;
                     if (sup && item.supervisor !== sup) return false;
                     if (veic && item.tipoVeiculo !== veic) return false;
-                    if (serv && item.tipoServico !== serv) return false;
                     if (sit && item.situacao !== sit) return false;
                     if (busca) {
                         const alvo = `${item.os} ${item.nota} ${item.equipe} ${item.supervisor} ${item.encarregado} ${item.bairro} ${item.endereco} ${item.tipoServico} ${item.alimentador}`.toLowerCase();
@@ -1723,51 +1760,47 @@
 
                 atualizarMetricasEResumo();
                 renderizarCalendario();
-                renderizarSupervisores();
-                renderizarBolhasVeiculos();
+                renderizarEncarregados();
+                renderizarBolhasSituacao();
                 atualizarGraficos();
                 renderizarTabela();
             }
 
             function atualizarMetricasEResumo() {
-                const producaoTotal = dadosFiltrados.reduce((acc, d) => acc + d.valorTotal, 0);
+                const valorTotal = dadosFiltrados.reduce((acc, d) => acc + d.valorTotal, 0);
                 const totalOs = new Set(dadosFiltrados.map(d => d.os)).size;
                 const totalUnidades = dadosFiltrados.reduce((acc, d) => acc + d.qtde, 0);
-                const ticketMedio = totalOs > 0 ? producaoTotal / totalOs : 0;
+                const ticketMedio = totalOs > 0 ? valorTotal / totalOs : 0;
 
-                const equipesMap = {};
-                dadosFiltrados.forEach(d => {
-                    if (!equipesMap[d.equipe]) {
-                        const custo = TABELA_VEICULOS[d.tipoVeiculo]?.valorMensal || 0;
-                        equipesMap[d.equipe] = { tipo: d.tipoVeiculo, custo };
-                    }
-                });
+                const execRows = dadosFiltrados.filter(d => d.situacao.includes('EXEC') || d.situacao.includes('CONCL'));
+                const progRows = dadosFiltrados.filter(d => !d.situacao.includes('EXEC') && !d.situacao.includes('CONCL'));
 
-                const qtdEquipes = Object.keys(equipesMap).length;
-                const custoFrotaAlocada = Object.values(equipesMap).reduce((acc, e) => acc + e.custo, 0);
-                const pctMeta = (producaoTotal / CAPACIDADE_MENSAL_TOTAL) * 100;
-                const pctCobertura = custoFrotaAlocada > 0 ? (producaoTotal / custoFrotaAlocada) * 100 : 0;
+                const valorExec = execRows.reduce((acc, d) => acc + d.valorTotal, 0);
+                const valorProg = progRows.reduce((acc, d) => acc + d.valorTotal, 0);
+                const osExecCount = new Set(execRows.map(d => d.os)).size;
+                const osProgCount = new Set(progRows.map(d => d.os)).size;
+                const taxaExecPct = totalOs > 0 ? (osExecCount / totalOs) * 100 : 0;
 
                 const osSet = new Set(dadosFiltrados.map(d => d.os));
                 const matsVinculados = dadosMateriais.filter(m => osSet.has(m.os));
                 const osComMat = new Set(matsVinculados.map(m => m.os)).size;
 
-                document.getElementById('kpiProducaoTotal').textContent = fmtBRL(producaoTotal);
-                document.getElementById('kpiMetaPercent').textContent = `+${pctMeta.toFixed(1).replace('.', ',')}%`;
-                document.getElementById('kpiMetaLegenda').textContent = `Capacidade mensal: R$ 4,13M • Cobertura: ${pctCobertura.toFixed(1).replace('.', ',')}%`;
+                document.getElementById('kpiValorTotalOs').textContent = fmtBRL(valorTotal);
+                document.getElementById('kpiTaxaExecucao').textContent = `${taxaExecPct.toFixed(1).replace('.', ',')}% exec.`;
+                document.getElementById('kpiExecutadoLegenda').textContent = `Executado: ${fmtBRL(valorExec)} • Aberto: ${fmtBRL(valorProg)}`;
 
                 document.getElementById('kpiTotalOs').textContent = totalOs;
-                document.getElementById('kpiQtdItens').textContent = `${totalUnidades} unid.`;
-                document.getElementById('kpiTicketMedio').textContent = `Ticket médio: ${fmtBRL(ticketMedio)}`;
+                document.getElementById('kpiQtdItens').textContent = `${totalUnidades} itens`;
+                document.getElementById('kpiTicketMedio').textContent = `Ticket médio por OS: ${fmtBRL(ticketMedio)}`;
 
-                document.getElementById('kpiCustoFrota').textContent = fmtBRL(custoFrotaAlocada);
-                document.getElementById('kpiQtdEquipes').textContent = `${qtdEquipes} eq. • ${pctCobertura.toFixed(0)}%`;
+                document.getElementById('kpiOsExecutadas').textContent = `${osExecCount} OS • ${fmtBRL(valorExec)}`;
+                document.getElementById('kpiOsProgramadas').textContent = `${osProgCount} OS • ${fmtBRL(valorProg)}`;
 
                 document.getElementById('kpiTotalMateriais').textContent = `${matsVinculados.length} mat.`;
                 document.getElementById('kpiOsComMaterial').textContent = `${osComMat} OS c/ mat.`;
 
-                document.getElementById('calResumoValor').textContent = fmtBRL(producaoTotal);
-                document.getElementById('calResumoLegenda').textContent = `Frota alocada: ${fmtBRL(custoFrotaAlocada)} • ${qtdEquipes} eq.`;
+                document.getElementById('calResumoValor').textContent = fmtBRL(valorTotal);
+                document.getElementById('calResumoLegenda').textContent = `${totalOs} OS no período • ${matsVinculados.length} materiais vinculados`;
             }
 
             function renderizarCalendario() {
@@ -1811,80 +1844,85 @@
                 });
             }
 
-            function renderizarSupervisores() {
-                const grid = document.getElementById('supervisoresGrid');
-                const supSelecionado = document.getElementById('filterSupervisor').value;
+            function renderizarEncarregados() {
+                const grid = document.getElementById('encarregadosGrid');
+                const encSelecionado = document.getElementById('filterEncarregado').value;
 
-                const mapaSup = {};
+                const mapaEnc = {};
                 dadosFiltrados.forEach(d => {
-                    const s = d.supervisor || 'NÃO DEFINIDO';
-                    if (!mapaSup[s]) {
-                        mapaSup[s] = { nome: s, producao: 0, osSet: new Set(), equipes: new Set() };
+                    const e = d.encarregado || 'NÃO DEFINIDO';
+                    if (!mapaEnc[e]) {
+                        mapaEnc[e] = { nome: e, producao: 0, osSet: new Set(), equipe: d.equipe };
                     }
-                    mapaSup[s].producao += d.valorTotal;
-                    mapaSup[s].osSet.add(d.os);
-                    mapaSup[s].equipes.add(d.equipe);
+                    mapaEnc[e].producao += d.valorTotal;
+                    mapaEnc[e].osSet.add(d.os);
                 });
 
-                const lista = Object.values(mapaSup).sort((a, b) => b.producao - a.producao).slice(0, 4);
+                const lista = Object.values(mapaEnc).sort((a, b) => b.producao - a.producao).slice(0, 4);
 
                 if (lista.length === 0) {
-                    grid.innerHTML = `<div style="font-size:11px; color:#94a3b8; padding:12px;">Sem supervisores para o filtro atual.</div>`;
+                    grid.innerHTML = `<div style="font-size:11px; color:#94a3b8; padding:12px;">Sem encarregados para o filtro atual.</div>`;
                     return;
                 }
 
-                grid.innerHTML = lista.map(sup => {
-                    const iniciais = sup.nome.split(' ').slice(0, 2).map(p => p[0]).join('');
-                    const isSelected = supSelecionado === sup.nome;
+                grid.innerHTML = lista.map(enc => {
+                    const iniciais = enc.nome.split(' ').slice(0, 2).map(p => p[0]).join('');
+                    const isSelected = encSelecionado === enc.nome;
                     return `
-                        <div class="fit-rank-item ${isSelected ? 'selected' : ''}" data-sup="${sup.nome}">
+                        <div class="fit-rank-item ${isSelected ? 'selected' : ''}" data-enc="${enc.nome}">
                             <div class="fit-rank-left">
                                 <div class="fit-rank-avatar">${iniciais}</div>
                                 <div style="min-width:0;">
-                                    <div class="fit-rank-name">${sup.nome}</div>
+                                    <div class="fit-rank-name">${enc.nome}</div>
                                     <div class="fit-rank-sub">
-                                        <span class="fit-tag-lilac">${sup.equipes.size} eq.</span>
-                                        <span class="fit-tag-yellow">${sup.osSet.size} OS</span>
+                                        <span class="fit-tag-lilac">${enc.equipe}</span>
+                                        <span class="fit-tag-yellow">${enc.osSet.size} OS</span>
                                     </div>
                                 </div>
                             </div>
-                            <div class="fit-rank-badge">${fmtBRL(sup.producao)}</div>
+                            <div class="fit-rank-badge">${fmtBRL(enc.producao)}</div>
                         </div>
                     `;
                 }).join('');
 
                 grid.querySelectorAll('.fit-rank-item').forEach(item => {
                     item.addEventListener('click', () => {
-                        const s = item.getAttribute('data-sup');
-                        const sel = document.getElementById('filterSupervisor');
-                        sel.value = (sel.value === s) ? '' : s;
+                        const e = item.getAttribute('data-enc');
+                        const sel = document.getElementById('filterEncarregado');
+                        sel.value = (sel.value === e) ? '' : e;
                         aplicarFiltros();
                     });
                 });
             }
 
-            function renderizarBolhasVeiculos() {
-                const veicMap = {};
-                let somaTotal = 0;
+            function renderizarBolhasSituacao() {
+                const sitMap = {};
+                let totalRegistros = 0;
                 dadosFiltrados.forEach(d => {
-                    const tv = d.tipoVeiculo || 'OUTROS';
-                    veicMap[tv] = (veicMap[tv] || 0) + d.valorTotal;
-                    somaTotal += d.valorTotal;
+                    const s = d.situacao || 'PROGRAMADO';
+                    sitMap[s] = (sitMap[s] || 0) + 1;
+                    totalRegistros++;
                 });
 
-                const ordenados = Object.entries(veicMap).sort((a, b) => b[1] - a[1]);
+                const ordenados = Object.entries(sitMap).sort((a, b) => b[1] - a[1]);
                 const ids = ['bubble1', 'bubble2', 'bubble3'];
 
                 ids.forEach((id, idx) => {
                     const el = document.getElementById(id);
                     const par = ordenados[idx];
-                    if (par && somaTotal > 0) {
-                        const pct = Math.round((par[1] / somaTotal) * 100);
+                    if (par && totalRegistros > 0) {
+                        const pct = Math.round((par[1] / totalRegistros) * 100);
                         el.innerHTML = `<span>${pct}%</span><small>${par[0]}</small>`;
                         el.style.opacity = '1';
+                        el.onclick = () => {
+                            const sel = document.getElementById('filterSituacao');
+                            sel.value = (sel.value === par[0]) ? '' : par[0];
+                            aplicarFiltros();
+                        };
                     } else {
                         el.innerHTML = `<span>0%</span><small>-</small>`;
                         el.style.opacity = '0.45';
+                        el.onclick = null;
                     }
                 });
             }
@@ -1893,21 +1931,21 @@
                 Chart.defaults.color = '#94a3b8';
                 Chart.defaults.font.family = 'Montserrat, sans-serif';
 
-                // Agrupa por data para gráfico de ondas/barras estilo foto
                 const porData = {};
                 dadosFiltrados.forEach(d => {
                     const chave = d.data || 'Sem Data';
-                    if (!porData[chave]) porData[chave] = { valor: 0, osSet: new Set() };
-                    porData[chave].valor += d.valorTotal;
-                    porData[chave].osSet.add(d.os);
+                    if (!porData[chave]) porData[chave] = { total: 0, exec: 0, osTotal: new Set(), osExec: new Set() };
+                    porData[chave].total += d.valorTotal;
+                    porData[chave].osTotal.add(d.os);
+                    if (d.situacao.includes('EXEC') || d.situacao.includes('CONCL')) {
+                        porData[chave].exec += d.valorTotal;
+                        porData[chave].osExec.add(d.os);
+                    }
                 });
 
                 const labelsData = Object.keys(porData);
-                const seriePrincipal = labelsData.map(k => modoGraficoOndas === 'os' ? porData[k].osSet.size : porData[k].valor);
-                const serieComparativa = labelsData.map((_, i) => {
-                    const base = seriePrincipal[i] || 0;
-                    return Number((base * 0.78).toFixed(2));
-                });
+                const serieTotal = labelsData.map(k => modoGraficoOndas === 'os' ? porData[k].osTotal.size : porData[k].total);
+                const serieExec = labelsData.map(k => modoGraficoOndas === 'os' ? porData[k].osExec.size : porData[k].exec);
 
                 if (charts.ondas) charts.ondas.destroy();
                 charts.ondas = new Chart(document.getElementById('chartRitmoOndas'), {
@@ -1916,10 +1954,10 @@
                         labels: labelsData,
                         datasets: [
                             {
-                                label: modoGraficoOndas === 'os' ? 'Qtd. OS' : 'Produção (R$)',
-                                data: seriePrincipal,
-                                borderColor: '#c4b5fd',
-                                backgroundColor: 'rgba(196, 181, 253, 0.14)',
+                                label: modoGraficoOndas === 'os' ? 'OS Emitidas' : 'Total Emitido (R$)',
+                                data: serieTotal,
+                                borderColor: '#38bdf8',
+                                backgroundColor: 'rgba(56, 189, 248, 0.14)',
                                 borderWidth: 2.5,
                                 tension: 0.42,
                                 fill: true,
@@ -1927,14 +1965,14 @@
                                 pointBackgroundColor: '#ffffff'
                             },
                             {
-                                label: 'Ritmo Base',
-                                data: serieComparativa,
-                                borderColor: '#fde047',
-                                borderWidth: 2,
+                                label: modoGraficoOndas === 'os' ? 'OS Executadas' : 'Executado (R$)',
+                                data: serieExec,
+                                borderColor: '#34d399',
+                                borderWidth: 2.2,
                                 tension: 0.42,
                                 fill: false,
-                                pointRadius: 3,
-                                pointBackgroundColor: '#fde047'
+                                pointRadius: 3.5,
+                                pointBackgroundColor: '#34d399'
                             }
                         ]
                     },
@@ -1951,7 +1989,6 @@
                     }
                 });
 
-                // Gráfico de barras por serviço (estilo Installs da foto)
                 const servMap = {};
                 dadosFiltrados.forEach(d => {
                     const s = d.tipoServico || 'OUTROS';
@@ -1965,9 +2002,9 @@
                     data: {
                         labels: servEntries.map(e => e[0].slice(0, 12)),
                         datasets: [{
-                            label: 'Receita (R$)',
+                            label: 'Produção (R$)',
                             data: servEntries.map(e => e[1]),
-                            backgroundColor: ['#c4b5fd', '#fde047', '#38bdf8', '#34d399', '#818cf8', '#f472b6'],
+                            backgroundColor: ['#34d399', '#38bdf8', '#c4b5fd', '#fde047', '#818cf8', '#f472b6'],
                             borderRadius: 10,
                             borderSkipped: false
                         }]
@@ -1987,10 +2024,10 @@
             function renderizarTabela() {
                 const tbody = document.getElementById('osTableBody');
                 document.getElementById('tableCountLabel').textContent =
-                    `Exibindo ${dadosFiltrados.length} registro${dadosFiltrados.length === 1 ? '' : 's'} • Clique na linha para abrir o Espelho da OS`;
+                    `Exibindo ${dadosFiltrados.length} registro${dadosFiltrados.length === 1 ? '' : 's'} • Clique na linha para abrir o Espelho ou no botão para baixar a OS`;
 
                 if (dadosFiltrados.length === 0) {
-                    tbody.innerHTML = `<tr><td colspan="12" style="text-align:center; padding:24px; color:#94a3b8;">Nenhum registro encontrado para os filtros selecionados.</td></tr>`;
+                    tbody.innerHTML = `<tr><td colspan="13" style="text-align:center; padding:24px; color:#94a3b8;">Nenhuma Ordem de Serviço encontrada para os filtros selecionados.</td></tr>`;
                     return;
                 }
 
@@ -2005,33 +2042,49 @@
                             <td>${item.data}</td>
                             <td><strong>${item.equipe}</strong></td>
                             <td><span class="veh-tag">${item.tipoVeiculo}</span></td>
-                            <td>${item.supervisor}</td>
                             <td>${item.encarregado}</td>
+                            <td>${item.supervisor}</td>
                             <td>${item.nota}</td>
                             <td>${item.bairro}</td>
                             <td>${item.tipoServico}</td>
                             <td>${item.qtde}</td>
-                            <td><strong style="color:#c4b5fd;">${fmtBRL(item.valorTotal)}</strong></td>
+                            <td><strong style="color:#38bdf8;">${fmtBRL(item.valorTotal)}</strong></td>
                             <td><span class="status-pill ${sitClass}">${item.situacao}</span></td>
+                            <td>
+                                <button type="button" class="btn-download-row" data-download-idx="${idx}" title="Baixar PDF da OS #${item.os}">
+                                    <i class="fa-solid fa-download"></i> Baixar OS
+                                </button>
+                            </td>
                         </tr>
                     `;
                 }).join('');
 
                 tbody.querySelectorAll('tr[data-row-idx]').forEach(tr => {
-                    tr.addEventListener('click', () => {
+                    tr.addEventListener('click', (e) => {
+                        if (e.target.closest('.btn-download-row')) return;
                         const idx = parseInt(tr.getAttribute('data-row-idx'), 10);
                         abrirModalOs(dadosFiltrados[idx]);
+                    });
+                });
+
+                tbody.querySelectorAll('.btn-download-row').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const idx = parseInt(btn.getAttribute('data-download-idx'), 10);
+                        baixarPdfOs(dadosFiltrados[idx]);
                     });
                 });
             }
 
             function abrirModalOs(item) {
                 if (!item) return;
+                osSelecionadaAtual = item;
                 document.getElementById('modalOsTitulo').innerHTML =
                     `<i class="fa-solid fa-file-invoice"></i> Ordem de Serviço #${item.os} • ${item.equipe}`;
 
                 const campos = [
                     { label: 'Data Programada', val: item.data || '-' },
+                    { label: 'Situação Atual', val: item.situacao || '-' },
                     { label: 'Nota / Projeto', val: item.nota || '-' },
                     { label: 'Supervisor', val: item.supervisor || '-' },
                     { label: 'Encarregado', val: item.encarregado || '-' },
@@ -2040,9 +2093,8 @@
                     { label: 'Bairro', val: item.bairro || '-' },
                     { label: 'Endereço', val: item.endereco || '-' },
                     { label: 'Tipo de Serviço', val: item.tipoServico || '-' },
-                    { label: 'Equipamento / Poste', val: item.equipamento || '-' },
-                    { label: 'Qtde × Valor Unit.', val: `${item.qtde} × ${fmtBRL(item.valorUnit)}` },
-                    { label: 'Valor Total', val: fmtBRL(item.valorTotal) }
+                    { label: 'Equipamento / Medidor', val: `${item.equipamento || '-'} / ${item.medidor || '-'}` },
+                    { label: 'Valor Total OS', val: `${item.qtde} × ${fmtBRL(item.valorUnit)} = ${fmtBRL(item.valorTotal)}` }
                 ];
 
                 document.getElementById('modalOsGrid').innerHTML = campos.map(c => `
@@ -2074,6 +2126,168 @@
 
                 document.getElementById('osModalOverlay').classList.add('active');
             }
+
+            // ================= GERADOR DE PDF DA ORDEM DE SERVIÇO =================
+            function baixarPdfOs(item) {
+                if (!item) return;
+
+                // Agrupa todos os itens da mesma OS caso haja múltiplas linhas
+                const itensMesmaOs = dadosProgramacao.filter(d => d.os === item.os);
+                const listaItens = itensMesmaOs.length > 0 ? itensMesmaOs : [item];
+                const valorTotalOs = listaItens.reduce((acc, d) => acc + d.valorTotal, 0);
+
+                const mats = dadosMateriais.filter(m => m.os === item.os || (item.nota && m.nota === item.nota));
+                const docContainer = document.getElementById('osPrintDocument');
+
+                const linhasServicosHtml = listaItens.map((it, i) => `
+                    <tr>
+                        <td style="padding:7px 8px; border:1px solid #cbd5e1;">${i + 1}</td>
+                        <td style="padding:7px 8px; border:1px solid #cbd5e1;"><strong>${it.tipoServico || '-'}</strong></td>
+                        <td style="padding:7px 8px; border:1px solid #cbd5e1;">${it.equipamento || '-'}</td>
+                        <td style="padding:7px 8px; border:1px solid #cbd5e1; text-align:center;">${it.qtde}</td>
+                        <td style="padding:7px 8px; border:1px solid #cbd5e1; text-align:right;">${fmtBRL(it.valorUnit)}</td>
+                        <td style="padding:7px 8px; border:1px solid #cbd5e1; text-align:right;"><strong>${fmtBRL(it.valorTotal)}</strong></td>
+                    </tr>
+                `).join('');
+
+                const linhasMateriaisHtml = mats.length > 0
+                    ? mats.map(m => `
+                        <tr>
+                            <td style="padding:6px 8px; border:1px solid #cbd5e1;"><strong>${m.codigo}</strong></td>
+                            <td style="padding:6px 8px; border:1px solid #cbd5e1;">${m.descricao}</td>
+                            <td style="padding:6px 8px; border:1px solid #cbd5e1; text-align:center;">${m.un}</td>
+                            <td style="padding:6px 8px; border:1px solid #cbd5e1; text-align:center;"><strong>${m.qtde}</strong></td>
+                        </tr>
+                    `).join('')
+                    : `<tr><td colspan="4" style="padding:10px; border:1px solid #cbd5e1; text-align:center; color:#64748b;">Nenhum material específico vinculado a esta Ordem de Serviço.</td></tr>`;
+
+                docContainer.innerHTML = `
+                    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:3px solid #0f172a; padding-bottom:14px; margin-bottom:16px;">
+                        <div>
+                            <div style="font-size:20px; font-weight:900; letter-spacing:0.6px; color:#0f172a;">ELLCA ENGENHARIA &amp; SERVIÇOS</div>
+                            <div style="font-size:11px; color:#475569; margin-top:2px;">ESPELHO OFICIAL DE ORDEM DE SERVIÇO (OS) • OPERAÇÕES DE CAMPO</div>
+                        </div>
+                        <div style="text-align:right; background:#0f172a; color:#ffffff; padding:10px 16px; border-radius:8px;">
+                            <div style="font-size:10px; text-transform:uppercase; letter-spacing:0.8px; color:#94a3b8;">ORDEM DE SERVIÇO</div>
+                            <div style="font-size:19px; font-weight:900;">#${item.os}</div>
+                        </div>
+                    </div>
+
+                    <table style="width:100%; border-collapse:collapse; font-size:11px; margin-bottom:16px;">
+                        <tr>
+                            <td style="padding:7px 9px; border:1px solid #cbd5e1; background:#f8fafc; width:25%;"><strong>DATA PROGRAMADA:</strong><br>${item.data || '-'}</td>
+                            <td style="padding:7px 9px; border:1px solid #cbd5e1; background:#f8fafc; width:25%;"><strong>NOTA / PROJETO:</strong><br>${item.nota || '-'}</td>
+                            <td style="padding:7px 9px; border:1px solid #cbd5e1; background:#f8fafc; width:25%;"><strong>SITUAÇÃO:</strong><br>${item.situacao || '-'}</td>
+                            <td style="padding:7px 9px; border:1px solid #cbd5e1; background:#f8fafc; width:25%;"><strong>ALIMENTADOR / S.I.:</strong><br>${item.alimentador || '-'} / ${item.si || '-'}</td>
+                        </tr>
+                        <tr>
+                            <td style="padding:7px 9px; border:1px solid #cbd5e1;"><strong>EQUIPE:</strong><br>${item.equipe || '-'}</td>
+                            <td style="padding:7px 9px; border:1px solid #cbd5e1;"><strong>VEÍCULO:</strong><br>${item.tipoVeiculo} (${TABELA_VEICULOS[item.tipoVeiculo]?.descricao || '-'})</td>
+                            <td style="padding:7px 9px; border:1px solid #cbd5e1;"><strong>ENCARREGADO:</strong><br>${item.encarregado || '-'}</td>
+                            <td style="padding:7px 9px; border:1px solid #cbd5e1;"><strong>SUPERVISOR:</strong><br>${item.supervisor || '-'}</td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" style="padding:7px 9px; border:1px solid #cbd5e1;"><strong>BAIRRO:</strong> ${item.bairro || '-'}</td>
+                            <td colspan="2" style="padding:7px 9px; border:1px solid #cbd5e1;"><strong>MEDIDOR / POSTE:</strong> ${item.medidor || '-'}</td>
+                        </tr>
+                        <tr>
+                            <td colspan="4" style="padding:7px 9px; border:1px solid #cbd5e1;"><strong>ENDEREÇO / LOCALIZAÇÃO:</strong> ${item.endereco || '-'}</td>
+                        </tr>
+                    </table>
+
+                    <div style="font-size:11px; font-weight:800; text-transform:uppercase; color:#0f172a; margin-bottom:6px; letter-spacing:0.5px;">1. Detalhamento dos Serviços Programados / Executados</div>
+                    <table style="width:100%; border-collapse:collapse; font-size:10.5px; margin-bottom:16px;">
+                        <thead>
+                            <tr style="background:#e2e8f0; color:#0f172a;">
+                                <th style="padding:7px 8px; border:1px solid #cbd5e1; text-align:left;">Item</th>
+                                <th style="padding:7px 8px; border:1px solid #cbd5e1; text-align:left;">Tipo de Serviço</th>
+                                <th style="padding:7px 8px; border:1px solid #cbd5e1; text-align:left;">Equipamento</th>
+                                <th style="padding:7px 8px; border:1px solid #cbd5e1; text-align:center;">Qtde.</th>
+                                <th style="padding:7px 8px; border:1px solid #cbd5e1; text-align:right;">Valor Unit.</th>
+                                <th style="padding:7px 8px; border:1px solid #cbd5e1; text-align:right;">Valor Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${linhasServicosHtml}
+                            <tr style="background:#f1f5f9;">
+                                <td colspan="5" style="padding:8px; border:1px solid #cbd5e1; text-align:right;"><strong>VALOR TOTAL DA ORDEM DE SERVIÇO:</strong></td>
+                                <td style="padding:8px; border:1px solid #cbd5e1; text-align:right; font-size:12px;"><strong>${fmtBRL(valorTotalOs)}</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div style="font-size:11px; font-weight:800; text-transform:uppercase; color:#0f172a; margin-bottom:6px; letter-spacing:0.5px;">2. Materiais Solicitados / Aplicados</div>
+                    <table style="width:100%; border-collapse:collapse; font-size:10.5px; margin-bottom:16px;">
+                        <thead>
+                            <tr style="background:#e2e8f0; color:#0f172a;">
+                                <th style="padding:6px 8px; border:1px solid #cbd5e1; text-align:left; width:18%;">Código</th>
+                                <th style="padding:6px 8px; border:1px solid #cbd5e1; text-align:left;">Descrição do Material</th>
+                                <th style="padding:6px 8px; border:1px solid #cbd5e1; text-align:center; width:10%;">Un.</th>
+                                <th style="padding:6px 8px; border:1px solid #cbd5e1; text-align:center; width:14%;">Qtde.</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${linhasMateriaisHtml}
+                        </tbody>
+                    </table>
+
+                    <div style="border:1px solid #cbd5e1; border-radius:6px; padding:10px 12px; background:#f8fafc; font-size:10.5px; margin-bottom:28px;">
+                        <strong>OBSERVAÇÕES OPERACIONAIS:</strong><br>
+                        <span style="color:#334155;">${item.observacoes || 'Sem observações adicionais registradas.'}</span>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:32px; margin-top:34px; font-size:10px; text-align:center; color:#334155;">
+                        <div>
+                            <div style="border-top:1px solid #0f172a; padding-top:6px;">
+                                <strong>${item.encarregado || 'ENCARREGADO DE CAMPO'}</strong><br>
+                                Responsável pela Execução (${item.equipe})
+                            </div>
+                        </div>
+                        <div>
+                            <div style="border-top:1px solid #0f172a; padding-top:6px;">
+                                <strong>${item.supervisor || 'SUPERVISÃO OPERACIONAL'}</strong><br>
+                                Visto / Conferência Técnica ELLCA
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top:22px; padding-top:8px; border-top:1px dashed #cbd5e1; font-size:9px; color:#64748b; display:flex; justify-content:space-between;">
+                        <span>Documento gerado eletronicamente pelo Portal Operacional ELLCA</span>
+                        <span>Emissão: ${new Date().toLocaleString('pt-BR')}</span>
+                    </div>
+                `;
+
+                const nomeArquivo = `OS_${item.os}_${(item.equipe || 'ELLCA').replace(/\s+/g, '_')}.pdf`;
+
+                if (typeof html2pdf !== 'undefined') {
+                    html2pdf().set({
+                        margin: 8,
+                        filename: nomeArquivo,
+                        image: { type: 'jpeg', quality: 0.98 },
+                        html2canvas: { scale: 2, useCORS: true },
+                        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+                    }).from(docContainer).save();
+                } else {
+                    const win = window.open('', '_blank', 'width=850,height=950');
+                    win.document.write(`<html><head><title>${nomeArquivo}</title></head><body onload="window.print()">${docContainer.innerHTML}</body></html>`);
+                    win.document.close();
+                }
+            }
+
+            // Botão "Baixar OS" na topbar (baixa a OS selecionada no filtro, no modal ou a primeira listada)
+            document.getElementById('btnBaixarOsRapido').addEventListener('click', () => {
+                const alvo = osSelecionadaAtual || dadosFiltrados[0];
+                if (!alvo) {
+                    alert('Nenhuma Ordem de Serviço disponível nos filtros atuais para baixar.');
+                    return;
+                }
+                baixarPdfOs(alvo);
+            });
+
+            // Botão "Baixar OS (PDF)" dentro do modal do Espelho
+            document.getElementById('btnDownloadOsModal').addEventListener('click', () => {
+                if (osSelecionadaAtual) baixarPdfOs(osSelecionadaAtual);
+            });
 
             // Alternar R$ Valor vs Qtd. OS no gráfico principal
             document.querySelectorAll('#modoVisaoGrafico .fit-seg-btn').forEach(btn => {
@@ -2115,26 +2329,28 @@
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
                 a.href = url;
-                a.download = `Programacao_Ellca_${new Date().toISOString().slice(0, 10)}.csv`;
+                a.download = `Ordens_Servico_Ellca_${new Date().toISOString().slice(0, 10)}.csv`;
                 a.click();
                 URL.revokeObjectURL(url);
             });
 
             // Eventos UI dos Filtros
-            ['filterAno', 'filterMes', 'filterData', 'filterSupervisor', 'filterVeiculo', 'filterServico', 'filterSituacao'].forEach(id => {
+            ['filterOs', 'filterAno', 'filterMes', 'filterData', 'filterEncarregado', 'filterSupervisor', 'filterVeiculo', 'filterSituacao'].forEach(id => {
                 document.getElementById(id).addEventListener('change', aplicarFiltros);
             });
             document.getElementById('filterBusca').addEventListener('input', aplicarFiltros);
 
             document.getElementById('btnLimparFiltros').addEventListener('click', () => {
+                document.getElementById('filterOs').value = '';
                 document.getElementById('filterAno').value = '';
                 document.getElementById('filterMes').value = '';
                 document.getElementById('filterData').value = '';
+                document.getElementById('filterEncarregado').value = '';
                 document.getElementById('filterSupervisor').value = '';
                 document.getElementById('filterVeiculo').value = '';
-                document.getElementById('filterServico').value = '';
                 document.getElementById('filterSituacao').value = '';
                 document.getElementById('filterBusca').value = '';
+                osSelecionadaAtual = null;
                 aplicarFiltros();
             });
 

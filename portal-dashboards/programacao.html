@@ -579,10 +579,10 @@
             justify-content: space-between;
         }
 
-        /* ================= GRIDS & KPIS (5 CARDS NA MESMA LINHA) ================= */
+        /* ================= GRIDS & KPIS (4 CARDS NA MESMA LINHA) ================= */
         .top-kpis-grid {
             display: grid;
-            grid-template-columns: repeat(5, minmax(clamp(165px, 16vw, 240px), 1fr));
+            grid-template-columns: repeat(4, minmax(clamp(180px, 20vw, 300px), 1fr));
             gap: var(--space-md);
             overflow-x: auto;
             padding-bottom: var(--space-xs);
@@ -1394,7 +1394,7 @@
             </div>
         </div>
 
-        <!-- 4. KPIS (5 CARDS NA MESMA LINHA) -->
+        <!-- 4. KPIS (4 CARDS NA MESMA LINHA) -->
         <section class="top-kpis-grid">
             <div class="card-3d-wrap">
                 <div class="card-surface kpi-card">
@@ -1423,22 +1423,6 @@
                         <div class="kpi-footer-meta">
                             <span id="kpiSubLinhas">0 registros</span>
                             <span class="bp-pill" id="kpiSubItens">0 itens</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card-3d-wrap">
-                <div class="card-surface kpi-card">
-                    <div class="card-body">
-                        <div class="kpi-label-top">
-                            <span>Executado</span>
-                            <span class="kpi-icon-pill"><i class="fa-solid fa-circle-check"></i></span>
-                        </div>
-                        <div class="kpi-val-main" id="kpiValorExec">R$ 0,00</div>
-                        <div class="kpi-footer-meta">
-                            <span id="kpiQtdExec">0 OS concluídas</span>
-                            <span class="bp-pill solid" id="kpiPctExecValor">0,0%</span>
                         </div>
                     </div>
                 </div>
@@ -1939,13 +1923,11 @@
 
                 const execRows = filtrados.filter(d => isExecutada(d.situacao));
                 const abertoRows = filtrados.filter(d => !isExecutada(d.situacao));
-                const valExec = execRows.reduce((a, b) => a + b.valorTotal, 0);
                 const valAberto = abertoRows.reduce((a, b) => a + b.valorTotal, 0);
                 const osExec = new Set(execRows.map(d => d.os)).size;
                 const osAberto = new Set(abertoRows.map(d => d.os)).size;
 
                 const pctExecOs = osCount > 0 ? (osExec / osCount) * 100 : 0;
-                const pctExecVal = totalVal > 0 ? (valExec / totalVal) * 100 : 0;
 
                 const osIds = new Set(filtrados.map(d => d.os));
                 const matsCount = dadosMats.filter(m => osIds.has(m.os)).length;
@@ -1957,11 +1939,6 @@
                 document.getElementById('kpiTotalOs').textContent = fmtNum(osCount);
                 document.getElementById('kpiSubLinhas').textContent = `${fmtNum(filtrados.length)} registros`;
                 document.getElementById('kpiSubItens').textContent = `${fmtNum(itensCount)} itens`;
-
-                // Card Executado: exibe o valor financeiro executado (já construído/concluído)
-                document.getElementById('kpiValorExec').textContent = fmtBRL(valExec);
-                document.getElementById('kpiQtdExec').textContent = `${fmtNum(osExec)} OS concluídas`;
-                document.getElementById('kpiPctExecValor').textContent = `${pctExecVal.toFixed(1).replace('.', ',')}%`;
 
                 document.getElementById('kpiValorAberto').textContent = fmtBRL(valAberto);
                 document.getElementById('kpiQtdAberto').textContent = `${fmtNum(osAberto)} OS em aberto`;
@@ -3100,7 +3077,7 @@
                 const rows = [head.join(';')];
                 filtrados.forEach(d => rows.push([d.os, d.data, d.equipe, d.tipoVeiculo, d.encarregado, d.supervisor, d.nota, d.bairro, d.tipoServico, d.qtde, d.valorTotal, d.situacao].map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(';')));
                 const blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
-                const url = URL.createObjectURL(blob);
+                const url = URL.createObjectURL(url);
                 const a = document.createElement('a');
                 a.href = url;
                 a.download = `OS_Ellca_${new Date().toISOString().slice(0, 10)}.csv`;

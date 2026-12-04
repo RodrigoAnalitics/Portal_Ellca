@@ -452,6 +452,7 @@
           icone: "pie",
           imagem: "../imagens/gerencia.jpg",
           kpiResumo: "Restrito · Financeiro",
+          url: "../portal-dashboards/faturamento.html",
           recursos: [
             "Faturamento realizado x previsto",
             "Receita por contrato e cliente",

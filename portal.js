@@ -460,20 +460,20 @@
             "Análise de margem e crescimento"
           ]
         },
-                {
-          titulo: "Instalação de Clientes",
-          desc: "Controle diário de instalações CS e UC por equipe, processo e polígono.",
-          classificacao: "OPERACIONAL",
-          badge: "CS / UC",
+   {
+          titulo: "Inspeções",
+          desc: "Acompanhamento de inspeções de campo e base, metas, aderência e saldo por supervisor.",
+          classificacao: "GERENCIAL",
+          badge: "CAMPO / BASE",
           badgeGold: true,
-          icone: "bolt",
-          imagem: "../imagens/Projeto.jpg",
-          kpiResumo: "Ativo · Ligações",
-          url: "../portal-dashboards/instalacao.html",
+          icone: "clipboard-check",
+          imagem: "../imagens/Inspecoes.jpg",
+          kpiResumo: "Ativo · Campo & Base",
+          url: "../portal-dashboards/inspecoes.html",
           recursos: [
-            "Produção diária de CS e UC",
-            "Cálculo automático por tarifa",
-            "Filtro por equipe, processo e polígono"
+            "Metas e realizados de Campo e Base",
+            "Aderência (%) e saldo por supervisor",
+            "Filtros por ano, mês, modalidade e status"
           ]
         },
         {

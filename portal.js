@@ -459,6 +459,22 @@
             "Análise de margem e crescimento"
           ]
         },
+                {
+          titulo: "Instalação de Clientes",
+          desc: "Controle diário de instalações CS e UC por equipe, processo e polígono.",
+          classificacao: "OPERACIONAL",
+          badge: "CS / UC",
+          badgeGold: true,
+          icone: "bolt",
+          imagem: "../imagens/Projeto.jpg",
+          kpiResumo: "Ativo · Ligações",
+          url: "../portal-dashboards/instalacao.html",
+          recursos: [
+            "Produção diária de CS e UC",
+            "Cálculo automático por tarifa",
+            "Filtro por equipe, processo e polígono"
+          ]
+        },
         {
           titulo: "Medição",
           desc: "Controle de boletins de medição, aprovação de serviços executados e status de faturamento.",

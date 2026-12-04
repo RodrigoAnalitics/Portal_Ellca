@@ -612,7 +612,8 @@
     "login.html",
     "programacao.html",
     "producao.html",
-    "estrutura.html"
+    "estrutura.html",
+    "instalacao.html"
   ]);
 
   let modoIconeAtivo = "nativo";

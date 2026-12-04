@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ellca — Dashboard Estrutura Processo</title>
+  <title>Ellca — Executive Suite · Estrutura & Frota</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
@@ -21,77 +21,114 @@
       to { --border-angle: 360deg; }
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
 
+    /* ================= VARIÁVEIS DE TEMA (DARK OBSIDIAN & LIGHT EXECUTIVE) ================= */
     :root {
-      --sweep-angle: 135deg;
-      --bg-black: #04070e;
-      --surface-black: rgba(8, 12, 22, 0.88);
-      --surface-elevated: rgba(12, 18, 32, 0.92);
+      --bg-canvas: #03060c;
+      --bg-glow-1: rgba(37, 99, 235, 0.16);
+      --bg-glow-2: rgba(14, 165, 233, 0.09);
+      --surface-primary: rgba(9, 14, 26, 0.90);
+      --surface-secondary: rgba(14, 21, 38, 0.94);
+      --surface-input: #050914;
+      --surface-hover: rgba(56, 189, 248, 0.10);
       --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(56, 189, 248, 0.32);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
       --accent-primary: #38bdf8;
       --accent-secondary: #2563eb;
+      --accent-emerald: #34d399;
+      --accent-amber: #fbbf24;
+      --accent-rose: #f87171;
+      --accent-indigo: #818cf8;
+      --shadow-card: 0 14px 32px rgba(0, 0, 0, 0.65);
+      --shadow-floating: 0 18px 40px rgba(0, 0, 0, 0.85);
+      --chart-grid: rgba(255, 255, 255, 0.05);
+      --chart-tick: #94a3b8;
+      --ring-track: rgba(15, 23, 42, 0.78);
+      --logo-filter: none;
+    }
+
+    body.theme-light {
+      --bg-canvas: #f1f5f9;
+      --bg-glow-1: rgba(37, 99, 235, 0.06);
+      --bg-glow-2: rgba(14, 165, 233, 0.05);
+      --surface-primary: rgba(255, 255, 255, 0.96);
+      --surface-secondary: #f8fafc;
+      --surface-input: #f8fafc;
+      --surface-hover: rgba(37, 99, 235, 0.06);
+      --border-subtle: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(37, 99, 235, 0.28);
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent-primary: #0284c7;
+      --accent-secondary: #1d4ed8;
+      --accent-emerald: #059669;
+      --accent-amber: #d97706;
+      --accent-rose: #dc2626;
+      --accent-indigo: #4f46e5;
+      --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --shadow-floating: 0 16px 36px rgba(15, 23, 42, 0.14);
+      --chart-grid: rgba(15, 23, 42, 0.06);
+      --chart-tick: #64748b;
+      --ring-track: rgba(226, 232, 240, 0.85);
+      --logo-filter: drop-shadow(0 1px 2px rgba(15, 23, 42, 0.15));
     }
 
     body {
-      background-color: var(--bg-black);
+      background-color: var(--bg-canvas);
       background-image:
-        radial-gradient(ellipse 75% 42% at 50% 0%, rgba(37, 99, 235, 0.16) 0%, transparent 65%),
-        radial-gradient(ellipse 55% 35% at 88% 8%, rgba(56, 189, 248, 0.09) 0%, transparent 60%);
-      color: #f8fafc;
+        radial-gradient(ellipse 80% 45% at 50% -5%, var(--bg-glow-1) 0%, transparent 65%),
+        radial-gradient(ellipse 60% 35% at 90% 10%, var(--bg-glow-2) 0%, transparent 60%);
+      color: var(--text-primary);
       min-height: 100vh;
-      padding: 14px 20px 20px;
+      padding: 14px 20px 24px;
       overflow-x: hidden;
+      transition: background-color 0.28s ease, color 0.28s ease;
     }
 
     .tabular { font-variant-numeric: tabular-nums; }
+    .font-display { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
 
     ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #04070e; }
-    ::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.28); border-radius: 999px; }
-
-    .svg-duotone {
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 1.5;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .svg-duotone-bold { stroke-width: 1.7; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.35); border-radius: 999px; }
 
     .dashboard-container {
-      max-width: 1440px;
+      max-width: 1480px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
       gap: 16px;
     }
 
-    /* ================= TOOLTIP MODERNO FLUTUANTE ================= */
+    /* ================= TOOLTIP FLUTUANTE GERENCIAL ================= */
     #ellcaModernTooltip {
       position: fixed;
       pointer-events: none;
       z-index: 9999;
-      min-width: 190px;
-      max-width: 265px;
-      padding: 10px 13px;
+      min-width: 205px;
+      max-width: 280px;
+      padding: 11px 14px;
       border-radius: 12px;
-      background: linear-gradient(155deg, rgba(10, 16, 30, 0.95) 0%, rgba(4, 7, 15, 0.98) 100%);
+      background: var(--surface-secondary);
       backdrop-filter: blur(18px) saturate(150%);
       -webkit-backdrop-filter: blur(18px) saturate(150%);
-      border: 1px solid rgba(56, 189, 248, 0.42);
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.78), 0 0 16px rgba(56, 189, 248, 0.15);
-      color: #f8fafc;
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-floating);
+      color: var(--text-primary);
       font-size: 11.5px;
       opacity: 0;
       transform: translateY(6px) scale(0.97);
-      transition: opacity 0.16s ease, transform 0.16s ease;
+      transition: opacity 0.15s ease, transform 0.15s ease;
     }
 
     #ellcaModernTooltip.visible {
@@ -102,12 +139,12 @@
     .tt-header {
       font-size: 10px;
       font-weight: 800;
-      letter-spacing: 0.45px;
+      letter-spacing: 0.5px;
       text-transform: uppercase;
-      color: #7dd3fc;
-      padding-bottom: 5px;
+      color: var(--accent-primary);
+      padding-bottom: 6px;
       margin-bottom: 6px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid var(--border-subtle);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -119,47 +156,36 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-top: 3px;
+      margin-top: 4px;
     }
 
     .tt-label-wrap {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      color: #cbd5e1;
+      color: var(--text-secondary);
       font-weight: 600;
       font-size: 11px;
     }
 
-    .tt-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-
-    .tt-val {
-      font-weight: 800;
-      color: #ffffff;
-      font-variant-numeric: tabular-nums;
-      font-size: 11.5px;
-    }
+    .tt-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .tt-val { font-weight: 800; color: var(--text-primary); font-variant-numeric: tabular-nums; font-size: 11.5px; }
 
     .tt-footer-pill {
-      margin-top: 6px;
-      padding-top: 5px;
-      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      margin-top: 7px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border-subtle);
       display: flex;
       align-items: center;
       justify-content: space-between;
       font-size: 10px;
-      color: #94a3b8;
-      font-weight: 600;
+      color: var(--text-muted);
+      font-weight: 700;
     }
 
-    /* ================= NAVBAR DO PORTAL ================= */
+    /* ================= NAVBAR DO PORTAL COM LOGO NO CANTO SUPERIOR ESQUERDO ================= */
     .top-navbar-collapse {
-      max-height: 76px;
+      max-height: 84px;
       opacity: 1;
       transform: translateY(0);
       overflow: hidden;
@@ -180,18 +206,18 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
-      padding: 8px 14px;
-      border-radius: 14px;
-      background: rgba(8, 12, 22, 0.90);
+      padding: 9px 16px;
+      border-radius: 15px;
+      background: var(--surface-primary);
       border: 1px solid var(--border-subtle);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+      box-shadow: var(--shadow-card);
     }
 
     .nav-brand-side {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
     }
 
     .brand-logo {
@@ -199,18 +225,23 @@
       align-items: center;
       gap: 8px;
       text-decoration: none;
-      color: #ffffff;
+      color: var(--text-primary);
       font-weight: 800;
       font-size: 16px;
-      letter-spacing: -0.4px;
+      padding: 2px 4px;
+      border-radius: 8px;
+      transition: transform 0.18s ease;
     }
 
+    .brand-logo:hover { transform: scale(1.02); }
+
     .brand-logo img {
-      height: 32px;
+      height: 36px;
       width: auto;
-      max-width: 140px;
+      max-width: 155px;
       object-fit: contain;
       display: block;
+      filter: var(--logo-filter);
     }
 
     .brand-fallback {
@@ -219,21 +250,27 @@
       gap: 6px;
       font-weight: 800;
       font-size: 18px;
-      color: #60a5fa;
+      color: var(--accent-primary);
+    }
+
+    .nav-divider {
+      width: 1px;
+      height: 22px;
+      background: var(--border-subtle);
     }
 
     .module-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 4px 10px;
+      padding: 4px 11px;
       border-radius: 999px;
-      background: rgba(14, 165, 233, 0.11);
-      border: 1px solid rgba(56, 189, 248, 0.30);
-      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.11);
+      border: 1px solid var(--border-strong);
+      color: var(--accent-primary);
       font-size: 10px;
       font-weight: 800;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.5px;
       text-transform: uppercase;
     }
 
@@ -241,8 +278,8 @@
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: #38bdf8;
-      box-shadow: 0 0 8px #38bdf8;
+      background: var(--accent-primary);
+      box-shadow: 0 0 8px var(--accent-primary);
     }
 
     .nav-links-side {
@@ -254,7 +291,7 @@
 
     .top-nav-link {
       text-decoration: none;
-      color: #cbd5e1;
+      color: var(--text-secondary);
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.35px;
@@ -268,20 +305,42 @@
       transition: all 0.18s ease;
     }
 
-    .top-nav-link:hover,
-    .top-nav-link.active {
-      color: #38bdf8;
-      background: rgba(56, 189, 248, 0.10);
-      border-color: rgba(56, 189, 248, 0.24);
+    .top-nav-link:hover, .top-nav-link.active {
+      color: var(--accent-primary);
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    .btn-theme-toggle {
+      height: 31px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-secondary);
+      color: var(--text-primary);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.35px;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+
+    .btn-theme-toggle:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
     }
 
     .btn-portal-menu {
-      height: 30px;
+      height: 31px;
       padding: 0 11px;
       border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(15, 23, 42, 0.85);
-      color: #e2e8f0;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-secondary);
+      color: var(--text-primary);
       font-size: 10.5px;
       font-weight: 700;
       text-transform: uppercase;
@@ -292,18 +351,15 @@
       transition: all 0.18s ease;
     }
 
-    .btn-portal-menu:hover {
-      border-color: #38bdf8;
-      color: #38bdf8;
-    }
+    .btn-portal-menu:hover { border-color: var(--accent-primary); color: var(--accent-primary); }
 
     .btn-back-circle {
-      width: 30px;
-      height: 30px;
+      width: 31px;
+      height: 31px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(15, 23, 42, 0.85);
-      color: #e2e8f0;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-secondary);
+      color: var(--text-primary);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -312,22 +368,19 @@
       transition: all 0.18s ease;
     }
 
-    .btn-back-circle:hover {
-      border-color: #38bdf8;
-      background: rgba(56, 189, 248, 0.16);
-    }
+    .btn-back-circle:hover { border-color: var(--accent-primary); color: var(--accent-primary); }
 
-    /* ================= BANNER HERO COMPACTO BLACK ================= */
+    /* ================= BANNER EXECUTIVO (HERO) ================= */
     .hero-banner {
       position: relative;
       border-radius: 16px;
-      padding: 15px 20px;
-      background: linear-gradient(var(--sweep-angle), rgba(13, 22, 42, 0.92) 0%, rgba(7, 11, 20, 0.96) 60%, rgba(10, 17, 32, 0.92) 100%);
-      border: 1px solid rgba(56, 189, 248, 0.24);
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      padding: 16px 20px;
+      background: var(--surface-primary);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-card);
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 12px;
     }
 
     .hero-top-split {
@@ -341,34 +394,79 @@
     .hero-title-row {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 13px;
     }
 
-    .hero-icon-box {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: rgba(37, 99, 235, 0.20);
-      border: 1px solid rgba(56, 189, 248, 0.36);
-      color: #38bdf8;
+    .hero-logo-box {
+      height: 44px;
+      padding: 0 12px;
+      border-radius: 11px;
+      background: var(--surface-secondary);
+      border: 1px solid var(--border-strong);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
 
+    .hero-logo-box img {
+      height: 28px;
+      width: auto;
+      object-fit: contain;
+      filter: var(--logo-filter);
+    }
+
     .hero-main-title {
       font-size: 17px;
       font-weight: 800;
-      letter-spacing: 0.2px;
-      color: #ffffff;
+      letter-spacing: -0.2px;
+      color: var(--text-primary);
       text-transform: uppercase;
     }
 
     .hero-subtitle {
       font-size: 11.5px;
-      color: #94a3b8;
+      color: var(--text-muted);
       margin-top: 2px;
+      font-weight: 500;
+    }
+
+    /* HEALTH SCORE EXECUTIVO NO HERO */
+    .exec-health-pill {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 7px 14px;
+      border-radius: 12px;
+      background: var(--surface-secondary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .exec-health-score {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--accent-emerald);
+      line-height: 1;
+    }
+
+    .exec-health-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .exec-health-label {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.45px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .exec-health-sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-primary);
     }
 
     .hero-actions-row {
@@ -376,8 +474,8 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
-      padding-top: 10px;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding-top: 11px;
+      border-top: 1px solid var(--border-subtle);
     }
 
     .live-badge {
@@ -385,8 +483,8 @@
       padding: 0 11px;
       border-radius: 8px;
       background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(52, 211, 153, 0.32);
-      color: #34d399;
+      border: 1px solid rgba(52, 211, 153, 0.34);
+      color: var(--accent-emerald);
       font-size: 11px;
       font-weight: 700;
       display: inline-flex;
@@ -411,54 +509,45 @@
     }
 
     .hero-btn-blue {
-      background: rgba(37, 99, 235, 0.18);
-      border: 1px solid rgba(96, 165, 250, 0.38);
-      color: #93c5fd;
+      background: rgba(37, 99, 235, 0.14);
+      border: 1px solid rgba(59, 130, 246, 0.36);
+      color: var(--accent-primary);
     }
 
-    .hero-btn-blue:hover {
-      background: rgba(37, 99, 235, 0.34);
-      color: #ffffff;
-    }
+    .hero-btn-blue:hover { background: var(--accent-secondary); color: #ffffff; }
 
     .hero-btn-cyan {
-      background: rgba(14, 165, 233, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.36);
-      color: #bae6fd;
+      background: rgba(14, 165, 233, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--accent-primary);
     }
 
-    .hero-btn-cyan:hover {
-      background: rgba(14, 165, 233, 0.28);
-      color: #ffffff;
-    }
+    .hero-btn-cyan:hover { background: var(--accent-primary); color: #ffffff; }
 
     .hero-btn-menu-toggle {
-      background: #34d399;
-      border: 1px solid #6ee7b7;
-      color: #042f2e;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(52, 211, 153, 0.40);
+      color: var(--accent-emerald);
     }
 
     body.menu-hidden .hero-btn-menu-toggle {
-      background: rgba(30, 58, 138, 0.42);
-      border: 1px solid rgba(96, 165, 250, 0.40);
-      color: #e0f2fe;
+      background: rgba(37, 99, 235, 0.18);
+      border-color: rgba(59, 130, 246, 0.40);
+      color: var(--accent-primary);
     }
 
     .hero-btn-gold {
-      background: rgba(234, 179, 8, 0.13);
-      border: 1px solid rgba(250, 204, 21, 0.42);
-      color: #fde047;
+      background: rgba(245, 158, 11, 0.13);
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      color: var(--accent-amber);
     }
 
-    .hero-btn-gold:hover {
-      background: rgba(234, 179, 8, 0.25);
-      color: #fef08a;
-    }
+    .hero-btn-gold:hover { background: var(--accent-amber); color: #0f172a; }
 
     .mode-switch-group {
       margin-left: auto;
       display: inline-flex;
-      background: rgba(4, 7, 15, 0.9);
+      background: var(--surface-input);
       border: 1px solid var(--border-subtle);
       border-radius: 9px;
       padding: 2px;
@@ -471,7 +560,7 @@
       border: none;
       border-radius: 7px;
       background: transparent;
-      color: #94a3b8;
+      color: var(--text-muted);
       font-size: 10px;
       font-weight: 800;
       letter-spacing: 0.35px;
@@ -484,8 +573,8 @@
     }
 
     .mode-btn.active {
-      background: linear-gradient(90deg, #2563eb, #38bdf8);
-      color: #040d1e;
+      background: linear-gradient(90deg, var(--accent-secondary), var(--accent-primary));
+      color: #ffffff;
     }
 
     .btn-chart-label {
@@ -493,8 +582,8 @@
       padding: 0 8px;
       border-radius: 6px;
       background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.32);
-      color: #7dd3fc;
+      border: 1px solid var(--border-strong);
+      color: var(--accent-primary);
       font-size: 9.5px;
       font-weight: 700;
       cursor: pointer;
@@ -505,9 +594,9 @@
     }
 
     .btn-chart-label.off {
-      background: rgba(15, 23, 42, 0.55);
-      border-color: rgba(148, 163, 184, 0.20);
-      color: #64748b;
+      background: transparent;
+      border-color: var(--border-subtle);
+      color: var(--text-muted);
     }
 
     /* ================= PAINEL DE FILTROS ================= */
@@ -529,14 +618,14 @@
     }
 
     .filters-panel {
-      background: var(--surface-black);
+      background: var(--surface-primary);
       border: 1px solid var(--border-subtle);
       border-radius: 15px;
-      padding: 12px 16px;
+      padding: 13px 16px;
       display: flex;
       flex-direction: column;
       gap: 10px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+      box-shadow: var(--shadow-card);
     }
 
     .filters-grid-top {
@@ -563,21 +652,21 @@
       font-size: 9.5px;
       font-weight: 800;
       letter-spacing: 0.5px;
-      color: #94a3b8;
+      color: var(--text-muted);
       text-transform: uppercase;
       display: inline-flex;
       align-items: center;
       gap: 5px;
     }
 
-    .filter-field label i { color: #38bdf8; font-size: 10px; }
+    .filter-field label i { color: var(--accent-primary); font-size: 10px; }
 
     .filter-control {
-      height: 33px;
+      height: 34px;
       border-radius: 8px;
-      background: #050811;
-      border: 1px solid rgba(255, 255, 255, 0.10);
-      color: #f8fafc;
+      background: var(--surface-input);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
       font-size: 11.5px;
       font-weight: 600;
       padding: 0 10px;
@@ -585,14 +674,14 @@
       width: 100%;
     }
 
-    .filter-control:focus { border-color: #38bdf8; }
+    .filter-control:focus { border-color: var(--accent-primary); }
 
     .multi-select-trigger {
-      height: 33px;
+      height: 34px;
       border-radius: 8px;
-      background: #050811;
-      border: 1px solid rgba(255, 255, 255, 0.10);
-      color: #f8fafc;
+      background: var(--surface-input);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
       font-size: 11.5px;
       font-weight: 600;
       padding: 0 10px;
@@ -606,26 +695,20 @@
       transition: border-color 0.18s ease;
     }
 
-    .multi-select-trigger:hover,
-    .multi-select-trigger.open { border-color: #38bdf8; }
-
-    .multi-select-trigger span {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .multi-select-trigger:hover, .multi-select-trigger.open { border-color: var(--accent-primary); }
+    .multi-select-trigger span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .multi-select-dropdown {
       position: absolute;
       top: calc(100% + 5px);
       left: 0;
-      min-width: 225px;
+      min-width: 230px;
       width: 100%;
-      max-height: 250px;
+      max-height: 255px;
       border-radius: 11px;
-      background: #070b14;
-      border: 1px solid rgba(56, 189, 248, 0.36);
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.82);
+      background: var(--surface-secondary);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-floating);
       padding: 7px;
       z-index: 120;
       display: none;
@@ -639,25 +722,25 @@
       display: flex;
       gap: 6px;
       padding-bottom: 5px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid var(--border-subtle);
     }
 
     .multi-select-mini-btn {
       flex: 1;
       height: 24px;
       border-radius: 6px;
-      border: 1px solid rgba(56, 189, 248, 0.30);
+      border: 1px solid var(--border-strong);
       background: rgba(56, 189, 248, 0.12);
-      color: #7dd3fc;
+      color: var(--accent-primary);
       font-size: 10px;
       font-weight: 700;
       cursor: pointer;
     }
 
     .multi-select-mini-btn.uncheck {
-      border-color: rgba(96, 165, 250, 0.25);
-      background: rgba(30, 58, 138, 0.22);
-      color: #93c5fd;
+      border-color: var(--border-subtle);
+      background: transparent;
+      color: var(--text-muted);
     }
 
     .multi-select-list {
@@ -676,26 +759,26 @@
       border-radius: 6px;
       font-size: 11px;
       font-weight: 600;
-      color: #e2e8f0;
+      color: var(--text-secondary);
       cursor: pointer;
     }
 
-    .multi-select-option:hover { background: rgba(56, 189, 248, 0.12); }
+    .multi-select-option:hover { background: var(--surface-hover); color: var(--text-primary); }
 
     .multi-select-option input[type="checkbox"] {
-      accent-color: #38bdf8;
+      accent-color: var(--accent-primary);
       width: 13px;
       height: 13px;
       cursor: pointer;
     }
 
     .btn-clear-filters {
-      height: 33px;
+      height: 34px;
       padding: 0 14px;
       border-radius: 8px;
       background: rgba(239, 68, 68, 0.12);
-      border: 1px solid rgba(248, 113, 113, 0.32);
-      color: #fca5a5;
+      border: 1px solid rgba(248, 113, 113, 0.34);
+      color: var(--accent-rose);
       font-size: 10.5px;
       font-weight: 800;
       text-transform: uppercase;
@@ -705,10 +788,7 @@
       gap: 6px;
     }
 
-    .btn-clear-filters:hover {
-      background: rgba(239, 68, 68, 0.24);
-      color: #ffffff;
-    }
+    .btn-clear-filters:hover { background: var(--accent-rose); color: #ffffff; }
 
     .dias-badges-group {
       margin-left: auto;
@@ -719,12 +799,12 @@
     }
 
     .dias-badge-item {
-      height: 33px;
+      height: 34px;
       padding: 0 12px;
       border-radius: 8px;
-      background: rgba(37, 99, 235, 0.14);
+      background: rgba(37, 99, 235, 0.12);
       border: 1px solid rgba(59, 130, 246, 0.30);
-      color: #93c5fd;
+      color: var(--accent-primary);
       font-size: 11px;
       font-weight: 700;
       display: inline-flex;
@@ -735,55 +815,28 @@
     .dias-badge-item.worked {
       background: rgba(16, 185, 129, 0.12);
       border-color: rgba(52, 211, 153, 0.30);
-      color: #6ee7b7;
+      color: var(--accent-emerald);
     }
 
-    /* ================= CARDS BLACK COM BORDA ANIMADA ================= */
-    .card-3d-wrap {
-      perspective: 1400px;
-      height: 100%;
-    }
+    /* ================= CARDS COM BORDA SUTIL E SUPORTE DUAL-THEME ================= */
+    .card-3d-wrap { perspective: 1400px; height: 100%; }
 
     .card-surface {
       --border-glow: #38bdf8;
       --border-soft: #1d4ed8;
       position: relative;
       border-radius: 16px;
-      background: linear-gradient(165deg, rgba(11, 17, 30, 0.92) 0%, rgba(5, 8, 16, 0.96) 100%);
+      background: var(--surface-primary);
       border: 1px solid var(--border-subtle);
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      box-shadow: var(--shadow-card);
       transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-      transition: transform 0.32s ease-out, border-color 0.25s ease;
+      transition: transform 0.3s ease-out, border-color 0.25s ease, background 0.28s ease;
       height: 100%;
     }
 
-    .card-surface:hover { border-color: rgba(56, 189, 248, 0.28); }
+    .card-surface:hover { border-color: var(--border-strong); }
 
-    .card-surface.kpi-tint-total {
-      --border-glow: #38bdf8;
-      --border-soft: #0284c7;
-      background: linear-gradient(155deg, rgba(14, 116, 144, 0.14) 0%, rgba(7, 11, 20, 0.96) 65%);
-    }
-
-    .card-surface.kpi-tint-ativo {
-      --border-glow: #34d399;
-      --border-soft: #059669;
-      background: linear-gradient(155deg, rgba(6, 95, 70, 0.15) 0%, rgba(7, 11, 20, 0.96) 65%);
-    }
-
-    .card-surface.kpi-tint-oficina {
-      --border-glow: #fbbf24;
-      --border-soft: #d97706;
-      background: linear-gradient(155deg, rgba(146, 64, 14, 0.14) 0%, rgba(7, 11, 20, 0.96) 65%);
-    }
-
-    .card-surface.kpi-tint-ferias {
-      --border-glow: #818cf8;
-      --border-soft: #4f46e5;
-      background: linear-gradient(155deg, rgba(49, 46, 129, 0.15) 0%, rgba(7, 11, 20, 0.96) 65%);
-    }
-
-    .card-surface::before {
+    body:not(.theme-light) .card-surface::before {
       content: "";
       position: absolute;
       inset: -1px;
@@ -792,26 +845,31 @@
       background: conic-gradient(
         from var(--border-angle),
         transparent 0deg,
-        transparent 292deg,
-        var(--border-soft) 320deg,
-        var(--border-glow) 344deg,
-        rgba(147, 197, 253, 0.72) 355deg,
+        transparent 295deg,
+        var(--border-soft) 322deg,
+        var(--border-glow) 346deg,
         transparent 360deg
       );
       -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       -webkit-mask-composite: xor;
       mask-composite: exclude;
-      animation: borderGlide 13s linear infinite;
-      opacity: 0.42;
+      animation: borderGlide 14s linear infinite;
+      opacity: 0.40;
       pointer-events: none;
     }
 
-    .card-surface:hover::before { opacity: 0.80; }
+    body:not(.theme-light) .card-surface:hover::before { opacity: 0.78; }
+
+    .card-surface.kpi-tint-total { --border-glow: #38bdf8; --border-soft: #0284c7; border-top: 2px solid var(--accent-primary); }
+    .card-surface.kpi-tint-ativo { --border-glow: #34d399; --border-soft: #059669; border-top: 2px solid var(--accent-emerald); }
+    .card-surface.kpi-tint-oficina { --border-glow: #fbbf24; --border-soft: #d97706; border-top: 2px solid var(--accent-amber); }
+    .card-surface.kpi-tint-ferias { --border-glow: #818cf8; --border-soft: #4f46e5; border-top: 2px solid var(--accent-indigo); }
+    .card-surface.kpi-tint-headcount { --border-glow: #2dd4bf; --border-soft: #0d9488; border-top: 2px solid #14b8a6; }
 
     .card-body {
       position: relative;
       z-index: 2;
-      padding: 13px 16px;
+      padding: 14px 16px;
       border-radius: 15px;
       height: 100%;
       display: flex;
@@ -819,22 +877,21 @@
       justify-content: space-between;
     }
 
-    /* ================= GRIDS E ALTURAS COMPACTAS ================= */
+    /* ================= LAYOUT GERENCIAL (5 KPIS + MATRIZ + GRÁFICOS) ================= */
     .top-kpis-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
     }
 
     .main-grid {
       display: grid;
-      grid-template-columns: 1.62fr 1fr;
+      grid-template-columns: 1.58fr 1fr;
       gap: 16px;
       align-items: stretch;
     }
 
-    .left-column,
-    .right-column {
+    .left-column, .right-column {
       display: flex;
       flex-direction: column;
       gap: 16px;
@@ -854,23 +911,14 @@
       gap: 16px;
     }
 
-    .card-header-title {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #f8fafc;
-    }
-
-    .card-header-sub {
-      font-size: 10px;
-      font-weight: 600;
-      color: #94a3b8;
-    }
+    .card-header-title { font-size: 12.5px; font-weight: 700; color: var(--text-primary); }
+    .card-header-sub { font-size: 10px; font-weight: 600; color: var(--text-muted); }
 
     .kpi-label-top {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: #cbd5e1;
-      margin-bottom: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -886,10 +934,11 @@
       font-size: 11px;
     }
 
-    .kpi-icon-pill.total { background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.28); color: #7dd3fc; }
-    .kpi-icon-pill.ativo { background: rgba(52, 211, 153, 0.14); border: 1px solid rgba(52, 211, 153, 0.28); color: #6ee7b7; }
-    .kpi-icon-pill.oficina { background: rgba(251, 191, 36, 0.14); border: 1px solid rgba(251, 191, 36, 0.28); color: #fcd34d; }
-    .kpi-icon-pill.ferias { background: rgba(129, 140, 248, 0.14); border: 1px solid rgba(129, 140, 248, 0.28); color: #a5b4fc; }
+    .kpi-icon-pill.total { background: rgba(56, 189, 248, 0.14); color: var(--accent-primary); }
+    .kpi-icon-pill.ativo { background: rgba(52, 211, 153, 0.14); color: var(--accent-emerald); }
+    .kpi-icon-pill.oficina { background: rgba(251, 191, 36, 0.14); color: var(--accent-amber); }
+    .kpi-icon-pill.ferias { background: rgba(129, 140, 248, 0.14); color: var(--accent-indigo); }
+    .kpi-icon-pill.headcount { background: rgba(20, 184, 166, 0.14); color: #14b8a6; }
 
     .kpi-middle-row {
       display: flex;
@@ -899,33 +948,30 @@
     }
 
     .kpi-val-main {
-      font-size: 23px;
+      font-size: 22px;
       font-weight: 800;
       letter-spacing: -0.4px;
-      color: #ffffff;
+      color: var(--text-primary);
     }
 
-    .kpi-sparkline-box {
-      width: 64px;
-      height: 22px;
-      flex-shrink: 0;
-    }
+    .kpi-sparkline-box { width: 62px; height: 22px; flex-shrink: 0; }
 
     .kpi-footer-meta {
-      margin-top: 6px;
+      margin-top: 7px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 6px;
-      font-size: 10.5px;
-      color: #94a3b8;
+      gap: 5px;
+      font-size: 10px;
+      color: var(--text-muted);
+      font-weight: 600;
     }
 
-    .pill-up { color: #34d399; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(52, 211, 153, 0.24); padding: 2px 7px; border-radius: 999px; font-weight: 700; font-size: 10px; }
-    .pill-warn { color: #fcd34d; background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(251, 191, 36, 0.26); padding: 2px 7px; border-radius: 999px; font-weight: 700; font-size: 10px; }
-    .pill-down { color: #f87171; background: rgba(248, 113, 113, 0.14); border: 1px solid rgba(248, 113, 113, 0.24); padding: 2px 7px; border-radius: 999px; font-weight: 700; font-size: 10px; }
-    .pill-info { color: #93c5fd; background: rgba(59, 130, 246, 0.14); border: 1px solid rgba(96, 165, 250, 0.26); padding: 2px 7px; border-radius: 999px; font-weight: 700; font-size: 10px; }
+    .pill-up { color: var(--accent-emerald); background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(52, 211, 153, 0.28); padding: 2px 7px; border-radius: 999px; font-weight: 700; font-size: 9.5px; }
+    .pill-warn { color: var(--accent-amber); background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(251, 191, 36, 0.28); padding: 2px 7px; border-radius: 999px; font-weight: 700; font-size: 9.5px; }
+    .pill-down { color: var(--accent-rose); background: rgba(248, 113, 113, 0.14); border: 1px solid rgba(248, 113, 113, 0.28); padding: 2px 7px; border-radius: 999px; font-weight: 700; font-size: 9.5px; }
+    .pill-info { color: var(--accent-primary); background: rgba(59, 130, 246, 0.14); border: 1px solid rgba(96, 165, 250, 0.28); padding: 2px 7px; border-radius: 999px; font-weight: 700; font-size: 9.5px; }
 
     .line-legend-inline {
       display: inline-flex;
@@ -933,13 +979,13 @@
       gap: 12px;
       margin-top: 4px;
       font-size: 10.5px;
-      color: #94a3b8;
+      color: var(--text-muted);
       font-weight: 600;
     }
 
     .line-legend-inline span { display: inline-flex; align-items: center; gap: 5px; }
-    .dot-blue { width: 7px; height: 7px; border-radius: 50%; background: #38bdf8; box-shadow: 0 0 8px #38bdf8; }
-    .dot-amber { width: 7px; height: 7px; border-radius: 50%; background: #fbbf24; box-shadow: 0 0 7px #fbbf24; }
+    .dot-blue { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-primary); }
+    .dot-amber { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-amber); }
 
     .chart-header-bar {
       display: flex;
@@ -948,6 +994,53 @@
       flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 4px;
+    }
+
+    /* MATRIZ GERENCIAL POR PROCESSO (NOVO BLOCO EXECUTIVO) */
+    .exec-matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+    }
+
+    .exec-matrix-table th {
+      text-align: left;
+      padding: 6px 8px;
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.45px;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .exec-matrix-table td {
+      padding: 7px 8px;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .exec-matrix-table tr:hover {
+      background: var(--surface-hover);
+      cursor: pointer;
+    }
+
+    .sla-bar-bg {
+      width: 78px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--ring-track);
+      overflow: hidden;
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+
+    .sla-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.4s ease;
     }
 
     /* SUPERVISORES */
@@ -959,23 +1052,18 @@
       padding: 8px 10px;
       margin-bottom: 8px;
       border-radius: 11px;
-      background: rgba(14, 165, 233, 0.08);
-      border: 1px solid rgba(56, 189, 248, 0.26);
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid var(--border-strong);
     }
 
-    .sup-profile-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
+    .sup-profile-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
 
     .sup-photo-frame {
       width: 40px;
       height: 40px;
       border-radius: 10px;
-      border: 1.5px solid #38bdf8;
-      background: #060a14;
+      border: 1.5px solid var(--accent-primary);
+      background: var(--surface-input);
       overflow: hidden;
       flex-shrink: 0;
       display: flex;
@@ -985,12 +1073,12 @@
 
     .sup-photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .sup-photo-initials { font-size: 12.5px; font-weight: 800; color: #ffffff; width: 100%; height: 100%; display: inline-flex; align-items: center; justify-content: center; }
-    .sup-profile-name { font-size: 12px; font-weight: 700; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .sup-profile-role { font-size: 10px; color: #7dd3fc; font-weight: 600; margin-top: 1px; }
-    .sup-profile-meta { font-size: 9.5px; color: #94a3b8; margin-top: 1px; }
+    .sup-profile-name { font-size: 12px; font-weight: 700; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sup-profile-role { font-size: 10px; color: var(--accent-primary); font-weight: 600; margin-top: 1px; }
+    .sup-profile-meta { font-size: 9.5px; color: var(--text-muted); margin-top: 1px; }
     .sup-profile-right { text-align: right; flex-shrink: 0; }
-    .sup-profile-val { font-size: 12.5px; font-weight: 800; color: #ffffff; }
-    .sup-profile-badge { display: inline-block; margin-top: 2px; padding: 2px 6px; border-radius: 999px; font-size: 9px; font-weight: 700; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(52, 211, 153, 0.28); color: #34d399; }
+    .sup-profile-val { font-size: 12.5px; font-weight: 800; color: var(--text-primary); }
+    .sup-profile-badge { display: inline-block; margin-top: 2px; padding: 2px 6px; border-radius: 999px; font-size: 9px; font-weight: 700; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(52, 211, 153, 0.28); color: var(--accent-emerald); }
 
     .sup-item {
       display: flex;
@@ -1004,10 +1092,9 @@
       transition: background 0.16s ease, border-color 0.16s ease;
     }
 
-    .sup-item:hover,
-    .sup-item.active {
-      background: rgba(56, 189, 248, 0.12);
-      border-color: rgba(56, 189, 248, 0.28);
+    .sup-item:hover, .sup-item.active {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
     }
 
     .sup-avatar {
@@ -1045,9 +1132,9 @@
       justify-content: center;
     }
 
-    .rings-center-label { position: absolute; text-align: center; pointer-events: none; max-width: 68px; line-height: 1.15; }
-    .rings-center-val { font-size: 14px; font-weight: 800; color: #ffffff; }
-    .rings-center-sub { font-size: 8px; color: #94a3b8; font-weight: 600; margin-top: 2px; }
+    .rings-center-label { position: absolute; text-align: center; pointer-events: none; max-width: 72px; line-height: 1.15; }
+    .rings-center-val { font-size: 14px; font-weight: 800; color: var(--text-primary); }
+    .rings-center-sub { font-size: 8px; color: var(--text-muted); font-weight: 600; margin-top: 2px; }
 
     .rings-bottom-legend {
       width: 100%;
@@ -1055,11 +1142,11 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
       padding-top: 5px;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      border-top: 1px solid var(--border-subtle);
     }
 
-    .ring-leg-val { font-size: 11px; font-weight: 700; color: #ffffff; }
-    .ring-leg-name { font-size: 9.5px; color: #94a3b8; display: flex; align-items: center; gap: 4px; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ring-leg-val { font-size: 11px; font-weight: 700; color: var(--text-primary); }
+    .ring-leg-name { font-size: 9.5px; color: var(--text-muted); display: flex; align-items: center; gap: 4px; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .ring-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
 
     .gauge-box {
@@ -1081,8 +1168,8 @@
     }
 
     .gauge-center-txt { position: absolute; bottom: 4px; text-align: center; }
-    .gauge-pct { font-size: 24px; font-weight: 800; color: #ffffff; letter-spacing: -0.4px; }
-    .gauge-sub { font-size: 10px; color: #94a3b8; font-weight: 600; }
+    .gauge-pct { font-size: 24px; font-weight: 800; color: var(--text-primary); letter-spacing: -0.4px; }
+    .gauge-sub { font-size: 10px; color: var(--text-muted); font-weight: 600; }
 
     .gauge-bottom-pair {
       width: 100%;
@@ -1090,7 +1177,7 @@
       grid-template-columns: 1fr 1fr;
       gap: 8px;
       padding-top: 6px;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      border-top: 1px solid var(--border-subtle);
       text-align: center;
       font-size: 10.5px;
     }
@@ -1099,11 +1186,11 @@
       margin-top: 8px;
       padding: 10px 12px;
       border-radius: 10px;
-      background: #050811;
-      border: 1px solid rgba(56, 189, 248, 0.22);
+      background: var(--surface-input);
+      border: 1px solid var(--border-strong);
       font-size: 11px;
-      line-height: 1.48;
-      color: #cbd5e1;
+      line-height: 1.5;
+      color: var(--text-secondary);
     }
 
     .btn-ai-refresh {
@@ -1111,9 +1198,9 @@
       width: 100%;
       padding: 7px 12px;
       border-radius: 9px;
-      border: 1px solid rgba(56, 189, 248, 0.38);
-      background: rgba(37, 99, 235, 0.18);
-      color: #eff6ff;
+      border: 1px solid var(--border-strong);
+      background: rgba(37, 99, 235, 0.14);
+      color: var(--accent-primary);
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
@@ -1121,10 +1208,10 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      transition: background 0.18s ease;
+      transition: all 0.18s ease;
     }
 
-    .btn-ai-refresh:hover { background: #2563eb; color: #ffffff; }
+    .btn-ai-refresh:hover { background: var(--accent-secondary); color: #ffffff; }
 
     /* TABELA */
     .table-toolbar {
@@ -1141,49 +1228,48 @@
     .quick-pill-btn {
       padding: 3px 9px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.10);
-      background: #050811;
-      color: #94a3b8;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-input);
+      color: var(--text-muted);
       font-size: 10px;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .quick-pill-btn:hover,
-    .quick-pill-btn.active {
-      border-color: #38bdf8;
-      background: rgba(56, 189, 248, 0.16);
-      color: #ffffff;
+    .quick-pill-btn:hover, .quick-pill-btn.active {
+      border-color: var(--accent-primary);
+      background: var(--surface-hover);
+      color: var(--accent-primary);
     }
 
-    .table-wrap { overflow: auto; max-height: 310px; }
-    table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+    .table-wrap { overflow: auto; max-height: 320px; }
+    table.detail-table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
 
-    thead th {
+    table.detail-table thead th {
       text-align: left;
-      padding: 7px 9px;
+      padding: 8px 9px;
       font-size: 9.5px;
       text-transform: uppercase;
       letter-spacing: 0.5px;
-      color: #94a3b8;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border-subtle);
       position: sticky;
       top: 0;
-      background: #070b14;
+      background: var(--surface-secondary);
       cursor: pointer;
       user-select: none;
     }
 
-    thead th:hover { color: #38bdf8; }
-    tbody td { padding: 7px 9px; border-bottom: 1px solid rgba(255, 255, 255, 0.04); color: #e2e8f0; }
-    tbody tr { cursor: pointer; }
-    tbody tr:hover { background: rgba(56, 189, 248, 0.09); }
+    table.detail-table thead th:hover { color: var(--accent-primary); }
+    table.detail-table tbody td { padding: 7px 9px; border-bottom: 1px solid var(--border-subtle); color: var(--text-secondary); }
+    table.detail-table tbody tr { cursor: pointer; }
+    table.detail-table tbody tr:hover { background: var(--surface-hover); }
 
-    /* DRAWERS (EQUIPE + NAVEGAÇÃO DO PORTAL) */
+    /* DRAWERS */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(1, 3, 8, 0.72);
+      background: rgba(2, 6, 23, 0.65);
       backdrop-filter: blur(3px);
       z-index: 200;
       opacity: 0;
@@ -1200,9 +1286,9 @@
       width: min(410px, 92vw);
       height: 100vh;
       z-index: 210;
-      background: linear-gradient(165deg, #0b1220 0%, #04070e 100%);
-      border-left: 1px solid rgba(56, 189, 248, 0.30);
-      box-shadow: -16px 0 44px rgba(0, 0, 0, 0.8);
+      background: var(--surface-secondary);
+      border-left: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-floating);
       padding: 18px;
       display: flex;
       flex-direction: column;
@@ -1220,16 +1306,16 @@
       justify-content: space-between;
       gap: 10px;
       padding-bottom: 10px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid var(--border-subtle);
     }
 
     .btn-drawer-close {
       width: 30px;
       height: 30px;
       border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: #070b14;
-      color: #e2e8f0;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-input);
+      color: var(--text-primary);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -1237,9 +1323,9 @@
     }
 
     .drawer-meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .drawer-meta-box { padding: 9px 11px; border-radius: 10px; background: #070b14; border: 1px solid rgba(255, 255, 255, 0.07); }
-    .drawer-meta-label { font-size: 9px; text-transform: uppercase; letter-spacing: 0.45px; color: #94a3b8; font-weight: 700; }
-    .drawer-meta-val { font-size: 11.5px; font-weight: 700; color: #f8fafc; margin-top: 2px; }
+    .drawer-meta-box { padding: 9px 11px; border-radius: 10px; background: var(--surface-input); border: 1px solid var(--border-subtle); }
+    .drawer-meta-label { font-size: 9px; text-transform: uppercase; letter-spacing: 0.45px; color: var(--text-muted); font-weight: 700; }
+    .drawer-meta-val { font-size: 11.5px; font-weight: 700; color: var(--text-primary); margin-top: 2px; }
 
     .drawer-history-item {
       display: flex;
@@ -1247,8 +1333,8 @@
       justify-content: space-between;
       padding: 8px 10px;
       border-radius: 9px;
-      background: #070b14;
-      border: 1px solid rgba(255, 255, 255, 0.05);
+      background: var(--surface-input);
+      border: 1px solid var(--border-subtle);
       font-size: 11px;
     }
 
@@ -1259,18 +1345,18 @@
       padding: 11px 13px;
       border-radius: 10px;
       text-decoration: none;
-      color: #f8fafc;
-      background: #070b14;
-      border: 1px solid rgba(255, 255, 255, 0.07);
+      color: var(--text-primary);
+      background: var(--surface-input);
+      border: 1px solid var(--border-subtle);
       font-size: 12px;
       font-weight: 700;
       transition: all 0.18s ease;
     }
 
     .portal-nav-card:hover {
-      border-color: #38bdf8;
-      background: rgba(56, 189, 248, 0.09);
-      color: #7dd3fc;
+      border-color: var(--accent-primary);
+      background: var(--surface-hover);
+      color: var(--accent-primary);
     }
 
     /* LOOKER STUDIO */
@@ -1281,14 +1367,14 @@
       min-height: 460px;
       border-radius: 11px;
       overflow: hidden;
-      border: 1px solid rgba(56, 189, 248, 0.24);
-      background: #04070e;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-input);
     }
 
     .looker-frame-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
     .hidden-section { display: none !important; }
-    .c-blue { color: #38bdf8 !important; }
-    .c-emerald { color: #34d399 !important; }
+    .c-blue { color: var(--accent-primary) !important; }
+    .c-emerald { color: var(--accent-emerald) !important; }
 
     /* RODAPÉ */
     .ellca-official-footer {
@@ -1299,18 +1385,18 @@
       flex-wrap: wrap;
       gap: 10px;
       font-size: 11.5px;
-      color: #94a3b8;
+      color: var(--text-muted);
     }
 
-    .footer-system-text strong { color: #f8fafc; font-weight: 700; }
+    .footer-system-text strong { color: var(--text-primary); font-weight: 700; }
 
     .btn-footer-support {
       height: 28px;
       padding: 0 12px;
       border-radius: 999px;
-      background: #080c16;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: #cbd5e1;
+      background: var(--surface-primary);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
       font-size: 11px;
       font-weight: 600;
       text-decoration: none;
@@ -1319,17 +1405,15 @@
       gap: 6px;
     }
 
-    .btn-footer-support:hover { border-color: #38bdf8; color: #ffffff; }
+    .btn-footer-support:hover { border-color: var(--accent-primary); color: var(--accent-primary); }
 
-    @media (max-width: 1180px) {
-      .filters-grid-top { grid-template-columns: repeat(3, 1fr); }
-      .top-kpis-grid { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 1240px) {
+      .top-kpis-grid { grid-template-columns: repeat(3, 1fr); }
     }
 
     @media (max-width: 1120px) {
-      .main-grid,
-      .mid-charts-grid,
-      .bottom-two-grid { grid-template-columns: 1fr !important; }
+      .filters-grid-top { grid-template-columns: repeat(3, 1fr); }
+      .main-grid, .mid-charts-grid, .bottom-two-grid { grid-template-columns: 1fr !important; }
     }
 
     @media (max-width: 680px) {
@@ -1376,7 +1460,7 @@
         <div class="module-pill" style="margin-bottom:5px;">
           <span class="dot"></span> PORTAL ELLCA
         </div>
-        <h2 style="font-size:16px; font-weight:800; color:#fff;">Módulos & Atalhos</h2>
+        <h2 style="font-size:16px; font-weight:800; color:var(--text-primary);">Módulos & Atalhos</h2>
       </div>
       <button type="button" class="btn-drawer-close" id="btnClosePortalDrawer" title="Fechar">
         <i class="fa-solid fa-xmark"></i>
@@ -1385,24 +1469,24 @@
 
     <div style="display:flex; flex-direction:column; gap:8px;">
       <a href="../home/home.html" class="portal-nav-card">
-        <span><i class="fa-solid fa-house" style="color:#38bdf8; margin-right:8px;"></i> Home</span>
-        <i class="fa-solid fa-chevron-right" style="font-size:10px; color:#64748b;"></i>
+        <span><i class="fa-solid fa-house" style="color:var(--accent-primary); margin-right:8px;"></i> Home</span>
+        <i class="fa-solid fa-chevron-right" style="font-size:10px; color:var(--text-muted);"></i>
       </a>
       <a href="../dashboard/dashboard.html" class="portal-nav-card">
-        <span><i class="fa-solid fa-chart-pie" style="color:#38bdf8; margin-right:8px;"></i> Central de Dashboards</span>
-        <i class="fa-solid fa-chevron-right" style="font-size:10px; color:#64748b;"></i>
+        <span><i class="fa-solid fa-chart-pie" style="color:var(--accent-primary); margin-right:8px;"></i> Central de Dashboards</span>
+        <i class="fa-solid fa-chevron-right" style="font-size:10px; color:var(--text-muted);"></i>
       </a>
       <a href="../planilha/planilha.html" class="portal-nav-card">
-        <span><i class="fa-solid fa-table" style="color:#34d399; margin-right:8px;"></i> Planilhas Operacionais</span>
-        <i class="fa-solid fa-chevron-right" style="font-size:10px; color:#64748b;"></i>
+        <span><i class="fa-solid fa-table" style="color:var(--accent-emerald); margin-right:8px;"></i> Planilhas Operacionais</span>
+        <i class="fa-solid fa-chevron-right" style="font-size:10px; color:var(--text-muted);"></i>
       </a>
       <a href="../supervisao/supervisao.html" class="portal-nav-card">
-        <span><i class="fa-solid fa-user-tie" style="color:#fbbf24; margin-right:8px;"></i> Supervisão</span>
-        <i class="fa-solid fa-chevron-right" style="font-size:10px; color:#64748b;"></i>
+        <span><i class="fa-solid fa-user-tie" style="color:var(--accent-amber); margin-right:8px;"></i> Supervisão</span>
+        <i class="fa-solid fa-chevron-right" style="font-size:10px; color:var(--text-muted);"></i>
       </a>
       <a href="../gerencia/gerencia.html" class="portal-nav-card">
-        <span><i class="fa-solid fa-briefcase" style="color:#818cf8; margin-right:8px;"></i> Gerência</span>
-        <i class="fa-solid fa-chevron-right" style="font-size:10px; color:#64748b;"></i>
+        <span><i class="fa-solid fa-briefcase" style="color:var(--accent-indigo); margin-right:8px;"></i> Gerência</span>
+        <i class="fa-solid fa-chevron-right" style="font-size:10px; color:var(--text-muted);"></i>
       </a>
     </div>
   </aside>
@@ -1414,8 +1498,8 @@
         <div class="module-pill" style="margin-bottom:5px;">
           <span class="dot"></span> RAIO-X DA EQUIPE
         </div>
-        <h2 style="font-size:17px; font-weight:800; color:#fff;" id="drawerEqTitle">Equipe</h2>
-        <p style="font-size:11px; color:#94a3b8; margin-top:2px;" id="drawerEqSubtitle">Processo · Supervisor</p>
+        <h2 style="font-size:17px; font-weight:800; color:var(--text-primary);" id="drawerEqTitle">Equipe</h2>
+        <p style="font-size:11px; color:var(--text-muted); margin-top:2px;" id="drawerEqSubtitle">Processo · Supervisor</p>
       </div>
       <button type="button" class="btn-drawer-close" id="btnCloseTeamDrawer" title="Fechar">
         <i class="fa-solid fa-xmark"></i>
@@ -1443,7 +1527,7 @@
 
     <div>
       <div class="card-header-title" style="margin-bottom:7px;">
-        <i class="fa-solid fa-clock-rotate-left" style="color:#38bdf8;"></i> Histórico Recente nas Datas
+        <i class="fa-solid fa-clock-rotate-left" style="color:var(--accent-primary);"></i> Histórico Recente nas Datas
       </div>
       <div id="drawerHistoryList" style="display:flex; flex-direction:column; gap:5px;"></div>
     </div>
@@ -1451,46 +1535,42 @@
 
   <div class="dashboard-container">
 
-    <!-- 1. NAVBAR DO PORTAL -->
+    <!-- 1. NAVBAR DO PORTAL COM LOGO NO CANTO SUPERIOR ESQUERDO -->
     <div class="top-navbar-collapse">
       <header class="top-navbar">
         <div class="nav-brand-side">
-          <a href="../home/home.html" class="brand-logo" title="Ellca">
+          <a href="../home/home.html" class="brand-logo" title="Ellca — Página Inicial">
             <img src="../logo_ellca.png" alt="Logo Ellca"
                  onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='inline-flex';" />
             <span id="logoFallback" class="brand-fallback">🌀Ellca</span>
           </a>
 
+          <span class="nav-divider"></span>
+
           <span class="module-pill">
             <span class="dot"></span>
-            ESTRUTURA · PROCESSO & FROTA
+            EXECUTIVE SUITE · ESTRUTURA & FROTA
           </span>
         </div>
 
         <nav class="nav-links-side" aria-label="Menu do Portal">
           <a href="../home/home.html" class="top-nav-link">
-            <svg class="svg-duotone" width="13" height="13" viewBox="0 0 24 24">
-              <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z" />
-            </svg>
-            HOME
+            <i class="fa-solid fa-house" style="font-size:11px;"></i> HOME
           </a>
           <a href="../dashboard/dashboard.html" class="top-nav-link">
-            <svg class="svg-duotone" width="13" height="13" viewBox="0 0 24 24">
-              <path d="M21.21 15.89A10 10 0 1 1 8.11 2.99" />
-              <path d="M22 12A10 10 0 0 0 12 2v10z" />
-            </svg>
-            DASHBOARDS
+            <i class="fa-solid fa-chart-pie" style="font-size:11px;"></i> DASHBOARDS
           </a>
           <a href="../planilha/planilha.html" class="top-nav-link">
-            <svg class="svg-duotone" width="13" height="13" viewBox="0 0 24 24">
-              <rect x="3" y="3" width="18" height="18" rx="2" />
-              <path d="M3 9h18M3 15h18M9 3v18" />
-            </svg>
-            PLANILHAS
+            <i class="fa-solid fa-table" style="font-size:11px;"></i> PLANILHAS
           </a>
 
+          <button type="button" class="btn-theme-toggle" id="btnToggleTheme" title="Alternar entre Dark Obsidian e Light Executive">
+            <i class="fa-solid fa-sun" id="iconThemeToggle" style="color:var(--accent-amber);"></i>
+            <span id="txtThemeToggle">TEMA CLARO</span>
+          </button>
+
           <button type="button" class="btn-portal-menu" id="btnAbrirPortalDrawer" title="Menu do Portal">
-            <i class="fa-solid fa-bars" style="color:#38bdf8;"></i> PORTAL
+            <i class="fa-solid fa-bars" style="color:var(--accent-primary);"></i> PORTAL
           </button>
 
           <button type="button" class="btn-back-circle" id="btnVoltarNav" title="Voltar">
@@ -1500,21 +1580,26 @@
       </header>
     </div>
 
-    <!-- 2. BANNER HERO COMPACTO -->
+    <!-- 2. BANNER HERO EXECUTIVO -->
     <section class="hero-banner">
       <div class="hero-top-split">
         <div class="hero-title-row">
-          <div class="hero-icon-box">
-            <svg class="svg-duotone svg-duotone-bold" width="19" height="19" viewBox="0 0 24 24">
-              <rect x="3" y="3" width="6" height="6" rx="1.5" />
-              <rect x="15" y="3" width="6" height="6" rx="1.5" />
-              <rect x="9" y="15" width="6" height="6" rx="1.5" />
-              <path d="M6 9v3h12V9M12 12v3" />
-            </svg>
+          <div class="hero-logo-box" title="Ellca">
+            <img src="../logo_ellca.png" alt="Logo Ellca"
+                 onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-weight:800;color:var(--accent-primary);\'>🌀Ellca</span>';" />
           </div>
           <div>
-            <h1 class="hero-main-title">DASHBOARD ESTRUTURA — PROCESSOS, EQUIPES & FROTA</h1>
+            <h1 class="hero-main-title font-display">PAINEL GERENCIAL — ESTRUTURA OPERACIONAL & FROTA</h1>
             <p class="hero-subtitle" id="lblStatusPlanilha">Conectando via Apps Script à aba Estrutura Processo...</p>
+          </div>
+        </div>
+
+        <!-- SCORE EXECUTIVO DE PRONTIDÃO -->
+        <div class="exec-health-pill tabular">
+          <div class="exec-health-score" id="heroReadinessScore">0%</div>
+          <div class="exec-health-meta">
+            <span class="exec-health-label">Prontidão da Frota</span>
+            <span class="exec-health-sub" id="heroReadinessDetail">0 ativas · 0 indisponíveis</span>
           </div>
         </div>
       </div>
@@ -1548,7 +1633,7 @@
             <i class="fa-solid fa-layer-group"></i> Tudo
           </button>
           <button type="button" class="mode-btn" data-mode="resumo">
-            <i class="fa-solid fa-chart-simple"></i> Resumo
+            <i class="fa-solid fa-chart-simple"></i> Executivo
           </button>
           <button type="button" class="mode-btn" data-mode="looker">
             <i class="fa-solid fa-chart-pie"></i> Looker
@@ -1565,7 +1650,7 @@
             <label><i class="fa-solid fa-calendar-day"></i> DATA / PERÍODOS</label>
             <button type="button" class="multi-select-trigger" id="msTrigger_data">
               <span id="msLabel_data">Todas as Datas</span>
-              <i class="fa-solid fa-chevron-down" style="font-size:9.5px; color:#94a3b8;"></i>
+              <i class="fa-solid fa-chevron-down" style="font-size:9.5px; color:var(--text-muted);"></i>
             </button>
             <div class="multi-select-dropdown" id="msDropdown_data">
               <div class="multi-select-actions">
@@ -1580,7 +1665,7 @@
             <label><i class="fa-solid fa-layer-group"></i> PROCESSO</label>
             <button type="button" class="multi-select-trigger" id="msTrigger_processo">
               <span id="msLabel_processo">Todos os Processos</span>
-              <i class="fa-solid fa-chevron-down" style="font-size:9.5px; color:#94a3b8;"></i>
+              <i class="fa-solid fa-chevron-down" style="font-size:9.5px; color:var(--text-muted);"></i>
             </button>
             <div class="multi-select-dropdown" id="msDropdown_processo">
               <div class="multi-select-actions">
@@ -1595,7 +1680,7 @@
             <label><i class="fa-solid fa-user-tie"></i> SUPERVISOR</label>
             <button type="button" class="multi-select-trigger" id="msTrigger_supervisor">
               <span id="msLabel_supervisor">Todos os Supervisores</span>
-              <i class="fa-solid fa-chevron-down" style="font-size:9.5px; color:#94a3b8;"></i>
+              <i class="fa-solid fa-chevron-down" style="font-size:9.5px; color:var(--text-muted);"></i>
             </button>
             <div class="multi-select-dropdown" id="msDropdown_supervisor">
               <div class="multi-select-actions">
@@ -1610,7 +1695,7 @@
             <label><i class="fa-solid fa-truck-pickup"></i> VEÍCULO</label>
             <button type="button" class="multi-select-trigger" id="msTrigger_veiculo">
               <span id="msLabel_veiculo">Todos os Veículos</span>
-              <i class="fa-solid fa-chevron-down" style="font-size:9.5px; color:#94a3b8;"></i>
+              <i class="fa-solid fa-chevron-down" style="font-size:9.5px; color:var(--text-muted);"></i>
             </button>
             <div class="multi-select-dropdown" id="msDropdown_veiculo">
               <div class="multi-select-actions">
@@ -1625,7 +1710,7 @@
             <label><i class="fa-solid fa-signal"></i> STATUS</label>
             <button type="button" class="multi-select-trigger" id="msTrigger_status">
               <span id="msLabel_status">Todos os Status</span>
-              <i class="fa-solid fa-chevron-down" style="font-size:9.5px; color:#94a3b8;"></i>
+              <i class="fa-solid fa-chevron-down" style="font-size:9.5px; color:var(--text-muted);"></i>
             </button>
             <div class="multi-select-dropdown" id="msDropdown_status">
               <div class="multi-select-actions">
@@ -1660,11 +1745,11 @@
     </div>
 
     <!-- ===========================================================
-         SEÇÃO 1 — RESUMO ESTRUTURA PROCESSO
+         SEÇÃO 1 — RESUMO GERENCIAL ESTRUTURA PROCESSO
          =========================================================== -->
     <div id="blocoResumo" style="display:flex; flex-direction:column; gap:16px;">
 
-      <!-- 4 KPIS -->
+      <!-- 5 KPIS GERENCIAIS (INCLUINDO EFETIVO HUMANO ESTIMADO) -->
       <div class="top-kpis-grid tabular">
         <div class="card-3d-wrap">
           <div class="card-surface kpi-tint-total">
@@ -1674,7 +1759,7 @@
                 <span class="kpi-icon-pill total"><i class="fa-solid fa-truck-pickup"></i></span>
               </div>
               <div class="kpi-middle-row">
-                <div class="kpi-val-main" id="kpiTotal">0</div>
+                <div class="kpi-val-main font-display" id="kpiTotal">0</div>
                 <div class="kpi-sparkline-box" id="sparkTotal"></div>
               </div>
               <div class="kpi-footer-meta" id="pillsTotal">
@@ -1693,7 +1778,7 @@
                 <span class="kpi-icon-pill ativo"><i class="fa-solid fa-circle-check"></i></span>
               </div>
               <div class="kpi-middle-row">
-                <div class="kpi-val-main" id="kpiAtivo">0</div>
+                <div class="kpi-val-main font-display" id="kpiAtivo">0</div>
                 <div class="kpi-sparkline-box" id="sparkAtivo"></div>
               </div>
               <div class="kpi-footer-meta" id="pillsAtivo">
@@ -1712,11 +1797,11 @@
                 <span class="kpi-icon-pill oficina"><i class="fa-solid fa-screwdriver-wrench"></i></span>
               </div>
               <div class="kpi-middle-row">
-                <div class="kpi-val-main" id="kpiOficina">0</div>
+                <div class="kpi-val-main font-display" id="kpiOficina">0</div>
                 <div class="kpi-sparkline-box" id="sparkOficina"></div>
               </div>
               <div class="kpi-footer-meta">
-                <span>Manutenção / Frota</span>
+                <span>Impacto Frota</span>
                 <span class="pill-warn" id="badgePctOficina">0,0%</span>
               </div>
             </div>
@@ -1731,7 +1816,7 @@
                 <span class="kpi-icon-pill ferias"><i class="fa-solid fa-calendar-days"></i></span>
               </div>
               <div class="kpi-middle-row">
-                <div class="kpi-val-main" id="kpiFeriasMob">0</div>
+                <div class="kpi-val-main font-display" id="kpiFeriasMob">0</div>
                 <div class="kpi-sparkline-box" id="sparkFeriasMob"></div>
               </div>
               <div class="kpi-footer-meta" id="pillsFeriasMob">
@@ -1741,19 +1826,39 @@
             </div>
           </div>
         </div>
+
+        <div class="card-3d-wrap">
+          <div class="card-surface kpi-tint-headcount">
+            <div class="card-body">
+              <div class="kpi-label-top">
+                <span>Efetivo Campo (Est.)</span>
+                <span class="kpi-icon-pill headcount"><i class="fa-solid fa-users-gear"></i></span>
+              </div>
+              <div class="kpi-middle-row">
+                <div class="kpi-val-main font-display" id="kpiHeadcount">0</div>
+                <span class="pill-info" id="badgeMediaColab">0,0 / eq.</span>
+              </div>
+              <div class="kpi-footer-meta">
+                <span>Colaboradores Ativos</span>
+                <span class="pill-up" id="badgeHeadcountTotal">de 0 prev.</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <!-- GRADE PRINCIPAL: EVOLUÇÃO + IA + SUPERVISORES -->
+      <!-- GRADE PRINCIPAL: EVOLUÇÃO + MATRIZ GERENCIAL + IA + SUPERVISORES -->
       <div class="main-grid">
         <div class="left-column">
-          <div class="card-3d-wrap" style="flex:1;">
+          <!-- GRÁFICO DE EVOLUÇÃO -->
+          <div class="card-3d-wrap">
             <div class="card-surface">
               <div class="card-body">
                 <div class="chart-header-bar tabular">
                   <div>
                     <div class="card-header-sub">Evolução Histórica da Estrutura por Data</div>
                     <div style="display:flex; align-items:center; gap:10px; margin-top:3px;">
-                      <span style="font-size:21px; font-weight:800; letter-spacing:-0.4px;" id="valorDestaqueCurva">0 equipes</span>
+                      <span style="font-size:20px; font-weight:800; letter-spacing:-0.4px;" id="valorDestaqueCurva">0 equipes</span>
                       <span class="pill-up" id="badgeDispCurva">0,0% ativas</span>
                     </div>
                     <div class="line-legend-inline">
@@ -1767,8 +1872,39 @@
                   </button>
                 </div>
 
-                <div style="height: 245px; width: 100%;">
+                <div style="height: 205px; width: 100%;">
                   <canvas id="chartEstruturaEvolucao"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- MATRIZ EXECUTIVA DE SLA POR PROCESSO -->
+          <div class="card-3d-wrap" style="flex:1;">
+            <div class="card-surface">
+              <div class="card-body tabular">
+                <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+                  <div>
+                    <span class="card-header-title">Matriz Gerencial de Prontidão por Processo</span>
+                    <span class="card-header-sub" style="margin-left:6px;">(Clique na linha p/ filtrar)</span>
+                  </div>
+                  <span class="pill-info">Meta SLA: 85%</span>
+                </div>
+
+                <div style="overflow-x:auto;">
+                  <table class="exec-matrix-table">
+                    <thead>
+                      <tr>
+                        <th>Processo</th>
+                        <th>Total</th>
+                        <th>Ativas</th>
+                        <th>Oficina</th>
+                        <th>Férias/Mob.</th>
+                        <th>Prontidão (SLA)</th>
+                      </tr>
+                    </thead>
+                    <tbody id="corpoMatrizProcessos"></tbody>
+                  </table>
                 </div>
               </div>
             </div>
@@ -1776,28 +1912,28 @@
         </div>
 
         <div class="right-column">
-          <!-- ANÁLISE INTELIGENTE (IA) -->
+          <!-- BRIEFING EXECUTIVO (IA) -->
           <div class="card-3d-wrap">
             <div class="card-surface">
               <div class="card-body tabular">
                 <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:5px;">
-                  <span class="card-header-title" style="color:#7dd3fc;">
-                    <i class="fa-solid fa-microchip"></i> Análise Inteligente (IA)
+                  <span class="card-header-title c-blue">
+                    <i class="fa-solid fa-microchip"></i> Briefing Executivo (IA)
                   </span>
                   <span class="pill-up" id="pctDispBadge">0% disp.</span>
                 </div>
 
                 <div style="display:flex; align-items:baseline; gap:8px;">
                   <span style="font-size:20px; font-weight:800;" id="kpiAtivoSide">0 ativas</span>
-                  <span style="font-size:10.5px; color:#94a3b8;" id="statusFrotaTxt">de 0 equipes mapeadas</span>
+                  <span style="font-size:10.5px; color:var(--text-muted);" id="statusFrotaTxt">de 0 equipes mapeadas</span>
                 </div>
 
                 <div class="ai-box" id="textoInsightIA">
-                  Carregando leitura automática da estrutura operacional...
+                  Carregando leitura executiva da estrutura operacional...
                 </div>
 
                 <button type="button" class="btn-ai-refresh" id="btnGerarInsightIA">
-                  <i class="fa-solid fa-wand-magic-sparkles"></i> Gerar Nova Leitura IA
+                  <i class="fa-solid fa-wand-magic-sparkles"></i> Alternar Diagnóstico Gerencial
                 </button>
               </div>
             </div>
@@ -1808,7 +1944,7 @@
             <div class="card-surface">
               <div class="card-body tabular">
                 <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
-                  <span class="card-header-title">Supervisores</span>
+                  <span class="card-header-title">Supervisores & Span of Control</span>
                   <span class="card-header-sub">Clique p/ filtrar</span>
                 </div>
 
@@ -1830,7 +1966,7 @@
                   </div>
                 </div>
 
-                <div id="listaSupervisoresRight" style="display:flex; flex-direction:column; gap:3px; max-height:142px; overflow-y:auto;"></div>
+                <div id="listaSupervisoresRight" style="display:flex; flex-direction:column; gap:3px; max-height:175px; overflow-y:auto;"></div>
               </div>
             </div>
           </div>
@@ -1844,7 +1980,7 @@
             <div class="card-body">
               <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:2px;">
                 <span class="card-header-title">Índice de Disponibilidade</span>
-                <span class="card-header-sub" style="color:#38bdf8;">Frota & Equipes</span>
+                <span class="card-header-sub c-blue">Frota & Equipes</span>
               </div>
 
               <div class="gauge-box">
@@ -1852,33 +1988,32 @@
                   <svg viewBox="0 0 240 140" width="212" height="120">
                     <defs>
                       <linearGradient id="blueGaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stop-color="#091326" />
-                        <stop offset="32%" stop-color="#1d4ed8" />
-                        <stop offset="72%" stop-color="#38bdf8" />
+                        <stop offset="0%" stop-color="#1d4ed8" />
+                        <stop offset="55%" stop-color="#38bdf8" />
                         <stop offset="100%" stop-color="#34d399" />
                       </linearGradient>
                     </defs>
                     <path d="M 20 120 A 100 100 0 0 1 220 120"
-                          fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="16" stroke-linecap="round" />
+                          fill="none" stroke="rgba(148,163,184,0.18)" stroke-width="16" stroke-linecap="round" />
                     <path id="gaugeArcPath" d="M 20 120 A 100 100 0 0 1 220 120"
                           fill="none" stroke="url(#blueGaugeGrad)" stroke-width="16"
                           stroke-dasharray="314" stroke-dashoffset="314" stroke-linecap="round"
                           style="transition: stroke-dashoffset 0.55s cubic-bezier(0.22, 1, 0.36, 1);" />
                   </svg>
                   <div class="gauge-center-txt">
-                    <div class="gauge-pct" id="gaugePctValue">0%</div>
+                    <div class="gauge-pct font-display" id="gaugePctValue">0%</div>
                     <div class="gauge-sub">Equipes Ativas</div>
                   </div>
                 </div>
 
                 <div class="gauge-bottom-pair">
                   <div>
-                    <strong style="color:#fff;" id="gaugeIndispTxt">0 equipes.</strong>
-                    <div style="font-size:9.5px; color:#94a3b8;">Indisponíveis</div>
+                    <strong style="color:var(--text-primary);" id="gaugeIndispTxt">0 equipes.</strong>
+                    <div style="font-size:9.5px; color:var(--text-muted);">Indisponíveis</div>
                   </div>
                   <div>
                     <strong class="c-emerald" id="gaugeAtivoRatioTxt">0 / 0</strong>
-                    <div style="font-size:9.5px; color:#94a3b8;">Ativas / Total</div>
+                    <div style="font-size:9.5px; color:var(--text-muted);">Ativas / Total</div>
                   </div>
                 </div>
               </div>
@@ -1891,14 +2026,14 @@
             <div class="card-body">
               <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:2px;">
                 <span class="card-header-title">Distribuição por Status</span>
-                <span class="card-header-sub" style="background:#050811; border:1px solid rgba(255,255,255,0.08); padding:2px 8px; border-radius:6px;">Operacional</span>
+                <span class="card-header-sub" style="background:var(--surface-input); border:1px solid var(--border-subtle); padding:2px 8px; border-radius:6px;">Operacional</span>
               </div>
 
               <div class="rings-widget-wrap">
                 <div class="rings-canvas-box">
                   <canvas id="chartAneisStatus"></canvas>
                   <div class="rings-center-label">
-                    <div class="rings-center-val" id="ringsTotalCenter">0</div>
+                    <div class="rings-center-val font-display" id="ringsTotalCenter">0</div>
                     <div class="rings-center-sub">Total Equipes.</div>
                   </div>
                 </div>
@@ -1985,7 +2120,7 @@
               <span class="card-header-sub" id="lblQtdLinhas">0 linhas · Clique p/ inspecionar</span>
             </div>
             <div class="table-wrap">
-              <table>
+              <table class="detail-table">
                 <thead>
                   <tr>
                     <th data-sort="dt">Data <i class="fa-solid fa-sort" style="font-size:9px; opacity:0.6;"></i></th>
@@ -1999,7 +2134,7 @@
                   </tr>
                 </thead>
                 <tbody id="corpoTabela">
-                  <tr><td colspan="8" style="text-align:center; padding:16px; color:#94a3b8;">Carregando dados da planilha...</td></tr>
+                  <tr><td colspan="8" style="text-align:center; padding:16px; color:var(--text-muted);">Carregando dados da planilha...</td></tr>
                 </tbody>
               </table>
             </div>
@@ -2017,7 +2152,7 @@
         <div class="card-body">
           <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
             <span class="card-header-title" style="display:flex; align-items:center; gap:7px;">
-              <i class="fa-solid fa-chart-line" style="color:#38bdf8;"></i> Painel Looker Studio — Estrutura Processo
+              <i class="fa-solid fa-chart-line c-blue"></i> Painel Looker Studio — Estrutura Processo
             </span>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <button type="button" class="hero-btn hero-btn-blue" id="btnTelaCheia">
@@ -2044,11 +2179,11 @@
     <!-- RODAPÉ OFICIAL -->
     <footer class="ellca-official-footer">
       <span class="footer-system-text">
-        <i class="fa-solid fa-shield-halved" style="color:#64748b;"></i>
-        Sistema ELLCA <strong>v2.7.0</strong> · Módulo: <strong>Estrutura Processo</strong>
+        <i class="fa-solid fa-shield-halved" style="color:var(--text-muted);"></i>
+        Sistema ELLCA <strong>v2.8.0 Executive</strong> · Módulo: <strong>Estrutura Processo</strong>
       </span>
       <a href="#suporte" id="btnSuporteFooter" class="btn-footer-support">
-        <i class="fa-solid fa-headset" style="color:#38bdf8;"></i> Suporte
+        <i class="fa-solid fa-headset c-blue"></i> Suporte
       </a>
     </footer>
 
@@ -2058,7 +2193,7 @@
   const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzHybDzDjWlikLTZuehRMGzKYiWjPzydHXJ0yLprFA0t17WZCt40tkqhm78XMmuFyk/exec";
   const PLANILHA_EDIT_URL = "https://docs.google.com/spreadsheets/d/1RrdaiA8uhiflOJ9Eag0sv0Oa6hoM-D28knNZRYbjtTo/edit?gid=369952144#gid=369952144";
   const CACHE_KEY = "ellca_estrutura_processo_cache_v1";
-  const PREFS_KEY = "ellca_estrutura_prefs_v1";
+  const PREFS_KEY = "ellca_estrutura_prefs_v2";
 
   const FOTOS_SUPERVISORES = {};
 
@@ -2085,7 +2220,8 @@
   let filtrosInicializados = false;
   let quickStatusFiltro = "ALL";
   let sortColuna = { campo: "eq", asc: true };
-  const valoresKpiAnteriores = { kpiTotal: 0, kpiAtivo: 0, kpiOficina: 0, kpiFeriasMob: 0 };
+  let temaAtual = "dark";
+  const valoresKpiAnteriores = { kpiTotal: 0, kpiAtivo: 0, kpiOficina: 0, kpiFeriasMob: 0, kpiHeadcount: 0 };
 
   const multiFiltros = {
     data:       { disponiveis: [], selecionados: new Set(), nomeTodos: "Todas as Datas" },
@@ -2107,17 +2243,36 @@
   const neonGlowPlugin = {
     id: "neonGlowPlugin",
     beforeDatasetDraw(chart, args) {
+      if (temaAtual === "light") return;
       const { ctx } = chart;
       if (chart.config.type === "doughnut") return;
       if (args.index === 0 || (chart.config.type === "bar" && args.index === chart.data.datasets.length - 1)) {
         ctx.save();
-        ctx.shadowColor = "rgba(56, 189, 248, 0.32)";
+        ctx.shadowColor = "rgba(56, 189, 248, 0.28)";
         ctx.shadowBlur = 10;
       }
     },
     afterDatasetDraw(chart) { chart.ctx.restore(); }
   };
   Chart.register(neonGlowPlugin);
+
+  function aplicarTema(tema, salvar = true) {
+    temaAtual = tema === "light" ? "light" : "dark";
+    document.body.classList.toggle("theme-light", temaAtual === "light");
+    const ico = document.getElementById("iconThemeToggle");
+    const txt = document.getElementById("txtThemeToggle");
+    if (temaAtual === "light") {
+      ico.className = "fa-solid fa-moon";
+      ico.style.color = "#1d4ed8";
+      txt.textContent = "TEMA ESCURO";
+    } else {
+      ico.className = "fa-solid fa-sun";
+      ico.style.color = "#fbbf24";
+      txt.textContent = "TEMA CLARO";
+    }
+    if (salvar) salvarPreferencias({ theme: temaAtual });
+    if (ultimoEstado) atualizarDashboard();
+  }
 
   function carregarPreferencias() {
     try {
@@ -2131,6 +2286,7 @@
         document.getElementById("txtToggleMenu").textContent = "MOSTRAR MENU";
       }
       if (p.viewMode) aplicarModoVisualizacao(p.viewMode);
+      if (p.theme) aplicarTema(p.theme, false);
     } catch (e) {}
   }
 
@@ -2143,6 +2299,7 @@
         rotulos: rotulosAtivos,
         menuHidden: document.body.classList.contains("menu-hidden"),
         viewMode: modeAtivo,
+        theme: temaAtual,
         ...extra
       }));
     } catch (e) {}
@@ -2157,6 +2314,7 @@
   }
 
   function animarNumero(el, alvo, sufixo = "") {
+    if (!el) return;
     const inicio = valoresKpiAnteriores[el.id] ?? 0;
     const fim = Number(alvo) || 0;
     valoresKpiAnteriores[el.id] = fim;
@@ -2187,7 +2345,7 @@
       if (el) el.innerHTML = "";
       return;
     }
-    const w = 64, h = 22, pad = 3;
+    const w = 62, h = 22, pad = 3;
     const min = Math.min(...serie);
     const max = Math.max(...serie);
     const span = max - min || 1;
@@ -2225,7 +2383,7 @@
 
       totalItem += Number(rawVal || 0);
       const isWarn = label.toLowerCase().includes("indisp") || label.toLowerCase().includes("oficina");
-      const dotColor = isWarn ? "#fbbf24" : "#38bdf8";
+      const dotColor = isWarn ? "#f59e0b" : "#0ea5e9";
 
       rowsHtml += `
         <div class="tt-row">
@@ -2233,19 +2391,19 @@
             <span class="tt-dot" style="background:${dotColor};"></span>
             <span>${label}</span>
           </span>
-          <span class="tt-val">${rawVal} equipes.</span>
+          <span class="tt-val">${rawVal} equipes</span>
         </div>
       `;
     });
 
     const footerHtml = (dataPoints.length > 1 && totalItem > 0)
-      ? `<div class="tt-footer-pill"><span>Total no Grupo</span><strong style="color:#38bdf8;">${totalItem} equipes</strong></div>`
+      ? `<div class="tt-footer-pill"><span>Total no Grupo</span><strong class="c-blue">${totalItem} equipes</strong></div>`
       : "";
 
-    el.innerHTML = `<div class="tt-header"><span>${title || "Detalhe"}</span><i class="fa-solid fa-sitemap" style="color:#38bdf8; font-size:9.5px;"></i></div>${rowsHtml}${footerHtml}`;
+    el.innerHTML = `<div class="tt-header"><span>${title || "Detalhe"}</span><i class="fa-solid fa-sitemap"></i></div>${rowsHtml}${footerHtml}`;
 
     const rect = chart.canvas.getBoundingClientRect();
-    const ttWidth = el.offsetWidth || 200;
+    const ttWidth = el.offsetWidth || 205;
     const ttHeight = el.offsetHeight || 90;
 
     let left = rect.left + tooltip.caretX + 14;
@@ -2305,7 +2463,7 @@
       if (h.statusKey === "OFICINA") badge = `<span class="pill-warn">OFICINA</span>`;
       else if (h.statusKey === "FERIAS") badge = `<span class="pill-info">FÉRIAS</span>`;
       else if (h.statusKey === "MOBILIZAR") badge = `<span class="pill-down">MOBILIZAR</span>`;
-      return `<div class="drawer-history-item"><div><strong style="color:#fff;">${h.dt}</strong><span style="color:#94a3b8; margin-left:6px;">${h.sup || ""}</span></div>${badge}</div>`;
+      return `<div class="drawer-history-item"><div><strong style="color:var(--text-primary);">${h.dt}</strong><span style="color:var(--text-muted); margin-left:6px;">${h.sup || ""}</span></div>${badge}</div>`;
     }).join("") || `<div class="card-header-sub">Sem histórico adicional.</div>`;
 
     document.getElementById("drawerBackdrop").classList.add("open");
@@ -2314,6 +2472,9 @@
 
   function configurarAcoesGlobais() {
     document.getElementById("linkEditarPlanilha").href = PLANILHA_EDIT_URL;
+    document.getElementById("btnToggleTheme").addEventListener("click", () => {
+      aplicarTema(temaAtual === "dark" ? "light" : "dark", true);
+    });
     document.getElementById("btnAbrirPortalDrawer").addEventListener("click", abrirPortalDrawer);
     document.getElementById("btnClosePortalDrawer").addEventListener("click", fecharDrawers);
     document.getElementById("btnCloseTeamDrawer").addEventListener("click", fecharDrawers);
@@ -2360,7 +2521,7 @@
       if (wrap.requestFullscreen) wrap.requestFullscreen();
     });
 
-    document.querySelectorAll("thead th[data-sort]").forEach(th => {
+    document.querySelectorAll("table.detail-table thead th[data-sort]").forEach(th => {
       th.addEventListener("click", () => {
         const campo = th.getAttribute("data-sort");
         if (sortColuna.campo === campo) sortColuna.asc = !sortColuna.asc;
@@ -2386,8 +2547,8 @@
       const rect = wrap.getBoundingClientRect();
       const nx = (e.clientX - rect.left) / rect.width - 0.5;
       const ny = (e.clientY - rect.top) / rect.height - 0.5;
-      surface.style.setProperty("--ry", `${(nx * 2.0).toFixed(2)}deg`);
-      surface.style.setProperty("--rx", `${(-ny * 2.0).toFixed(2)}deg`);
+      surface.style.setProperty("--ry", `${(nx * 1.8).toFixed(2)}deg`);
+      surface.style.setProperty("--rx", `${(-ny * 1.8).toFixed(2)}deg`);
     });
     wrap.addEventListener("mouseleave", () => {
       surface.style.setProperty("--ry", "0deg");
@@ -2400,6 +2561,17 @@
     if (!v) return 0;
     return parseFloat(String(v).replace(/[^\d.-]/g, "")) || 0;
   };
+
+  function estimarColaboradoresEquipe(estEqStr) {
+    if (!estEqStr) return 2;
+    const nums = String(estEqStr).match(/\d+/g);
+    if (nums && nums.length) {
+      const soma = nums.reduce((acc, n) => acc + parseInt(n, 10), 0);
+      if (soma > 0 && soma <= 15) return soma;
+    }
+    const partes = String(estEqStr).split(/[+,;/|-]+/).map(s => s.trim()).filter(Boolean);
+    return partes.length > 0 ? partes.length : 2;
+  }
 
   const chaveDataIso = (dtStr) => {
     const m = String(dtStr || "").match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
@@ -2552,7 +2724,9 @@
       else if (ferias > 0) statusKey = "FERIAS";
       else if (mob > 0) statusKey = "MOBILIZAR";
 
-      return { dt, proc, sup, eq, veic, equip, estEq, ativo, mob, oficina, ferias, statusKey };
+      const qtdColab = estimarColaboradoresEquipe(estEq);
+
+      return { dt, proc, sup, eq, veic, equip, estEq, ativo, mob, oficina, ferias, statusKey, qtdColab };
     }).filter(x => x.eq && x.eq !== "EQUIPE");
 
     document.getElementById("lblStatusPlanilha").textContent = ultimaAtt
@@ -2641,6 +2815,10 @@
     const mob = filtrados.reduce((a, b) => a + b.mob, 0);
     const indisp = oficina + ferias + mob;
 
+    const colabAtivos = filtrados.reduce((acc, r) => acc + (r.ativo > 0 ? r.qtdColab : 0), 0);
+    const colabTotal = filtrados.reduce((acc, r) => acc + r.qtdColab, 0);
+    const mediaColab = ativo > 0 ? (colabAtivos / ativo) : 0;
+
     const dispNum = total > 0 ? (ativo / total) * 100 : 0;
     const oficinaPct = total > 0 ? (oficina / total) * 100 : 0;
     const datasUnicasFiltradas = [...new Set(filtrados.map(r => r.dt).filter(Boolean))];
@@ -2648,15 +2826,24 @@
     document.getElementById("badgeDatasRef").innerHTML = `<i class="fa-regular fa-calendar-check"></i> ${datasUnicasFiltradas.length} ${datasUnicasFiltradas.length === 1 ? "Data Filtrada" : "Datas Filtradas"}`;
     document.getElementById("badgeEquipesAtivas").innerHTML = `<i class="fa-solid fa-truck-pickup"></i> ${ativo} Equipes Ativas`;
 
+    // Score Executivo no Hero
+    const heroScoreEl = document.getElementById("heroReadinessScore");
+    heroScoreEl.textContent = `${dispNum.toFixed(1).replace(".", ",")}%`;
+    heroScoreEl.style.color = dispNum >= 85 ? "var(--accent-emerald)" : (dispNum >= 70 ? "var(--accent-amber)" : "var(--accent-rose)");
+    document.getElementById("heroReadinessDetail").textContent = `${ativo} ativas · ${indisp} indisponíveis`;
+
     animarNumero(document.getElementById("kpiTotal"), total);
     animarNumero(document.getElementById("kpiAtivo"), ativo);
     animarNumero(document.getElementById("kpiOficina"), oficina);
     animarNumero(document.getElementById("kpiFeriasMob"), ferias + mob);
+    animarNumero(document.getElementById("kpiHeadcount"), colabAtivos);
 
     document.getElementById("pillsTotal").innerHTML = `<span class="pill-up">Ativo: ${ativo}</span><span class="pill-warn">Mobilizar: ${mob}</span>`;
     document.getElementById("pillsAtivo").innerHTML = `<span>Disponibilidade</span><span class="pill-up">${dispNum.toFixed(1).replace(".", ",")}%</span>`;
     document.getElementById("badgePctOficina").textContent = `${oficinaPct.toFixed(1).replace(".", ",")}%`;
     document.getElementById("pillsFeriasMob").innerHTML = `<span class="pill-info">Férias: ${ferias}</span><span class="pill-down">Mobilizar: ${mob}</span>`;
+    document.getElementById("badgeMediaColab").textContent = `${mediaColab.toFixed(1).replace(".", ",")} / eq.`;
+    document.getElementById("badgeHeadcountTotal").textContent = `de ${colabTotal} prev.`;
 
     const baseHistorica = registros.filter(r =>
       procsAtivos.has(r.proc) &&
@@ -2678,10 +2865,10 @@
     });
 
     const datasOrd = Object.keys(porData).sort((a, b) => chaveDataIso(a).localeCompare(chaveDataIso(b)));
-    renderizarSparkline("sparkTotal", datasOrd.map(d => porData[d].total), "#38bdf8");
-    renderizarSparkline("sparkAtivo", datasOrd.map(d => porData[d].ativas), "#34d399");
-    renderizarSparkline("sparkOficina", datasOrd.map(d => porData[d].oficina), "#fbbf24");
-    renderizarSparkline("sparkFeriasMob", datasOrd.map(d => porData[d].feriasMob), "#818cf8");
+    renderizarSparkline("sparkTotal", datasOrd.map(d => porData[d].total), "#0ea5e9");
+    renderizarSparkline("sparkAtivo", datasOrd.map(d => porData[d].ativas), "#10b981");
+    renderizarSparkline("sparkOficina", datasOrd.map(d => porData[d].oficina), "#f59e0b");
+    renderizarSparkline("sparkFeriasMob", datasOrd.map(d => porData[d].feriasMob), "#6366f1");
 
     document.getElementById("pctDispBadge").textContent = `${dispNum.toFixed(0)}% disp.`;
     document.getElementById("kpiAtivoSide").textContent = `${ativo} ativas`;
@@ -2694,9 +2881,10 @@
     document.getElementById("gaugeIndispTxt").textContent = `${indisp} equipes.`;
     document.getElementById("gaugeAtivoRatioTxt").textContent = `${ativo} / ${total}`;
 
-    ultimoEstado = { filtrados, total, ativo, oficina, ferias, mob, indisp, dispNum };
+    ultimoEstado = { filtrados, total, ativo, oficina, ferias, mob, indisp, dispNum, colabAtivos, colabTotal };
 
     atualizarTextoIA();
+    renderizarMatrizProcessos(filtrados);
     renderizarGraficoEvolucao(datasOrd, porData, total, dispNum);
     renderizarAneisStatus(total, ativo, oficina, ferias, mob);
     renderizarBarrasProcessos(filtrados);
@@ -2706,9 +2894,51 @@
     renderizarTabela(filtrados);
   }
 
+  function renderizarMatrizProcessos(filtrados) {
+    const mapa = {};
+    filtrados.forEach(r => {
+      const p = r.proc || "OUTROS";
+      if (!mapa[p]) mapa[p] = { total: 0, ativas: 0, oficina: 0, feriasMob: 0 };
+      mapa[p].total += 1;
+      mapa[p].ativas += r.ativo;
+      mapa[p].oficina += r.oficina;
+      mapa[p].feriasMob += (r.ferias + r.mob);
+    });
+
+    const linhas = Object.entries(mapa).sort((a, b) => b[1].total - a[1].total);
+    const tbody = document.getElementById("corpoMatrizProcessos");
+
+    if (!linhas.length) {
+      tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:12px; color:var(--text-muted);">Sem processos no filtro atual.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = linhas.map(([proc, d]) => {
+      const pct = d.total > 0 ? (d.ativas / d.total) * 100 : 0;
+      const corBarra = pct >= 85 ? "#10b981" : (pct >= 70 ? "#f59e0b" : "#ef4444");
+      return `
+        <tr data-matrix-proc="${proc}">
+          <td style="font-weight:800; color:var(--text-primary);">${proc}</td>
+          <td>${d.total}</td>
+          <td class="c-emerald" style="font-weight:700;">${d.ativas}</td>
+          <td style="color:var(--accent-amber);">${d.oficina}</td>
+          <td>${d.feriasMob}</td>
+          <td>
+            <span class="sla-bar-bg"><span class="sla-bar-fill" style="width:${pct.toFixed(0)}%; background:${corBarra};"></span></span>
+            <strong style="color:${corBarra};">${pct.toFixed(0)}%</strong>
+          </td>
+        </tr>
+      `;
+    }).join("");
+
+    tbody.querySelectorAll("tr[data-matrix-proc]").forEach(tr => {
+      tr.addEventListener("click", () => alternarFiltroCross("processo", tr.getAttribute("data-matrix-proc")));
+    });
+  }
+
   function atualizarTextoIA() {
     if (!ultimoEstado) return;
-    const { filtrados, total, ativo, oficina, ferias, mob, dispNum } = ultimoEstado;
+    const { filtrados, total, ativo, oficina, ferias, mob, dispNum, colabAtivos } = ultimoEstado;
     const porProc = {};
     filtrados.forEach(r => { if (r.proc) porProc[r.proc] = (porProc[r.proc] || 0) + 1; });
     const topProc = Object.entries(porProc).sort((a, b) => b[1] - a[1])[0];
@@ -2716,15 +2946,13 @@
     const qtdTopProc = topProc ? topProc[1] : 0;
 
     const leituras = [
-      `<strong>IA • Disponibilidade Operacional:</strong> De <strong>${total} equipes</strong> na estrutura filtrada, <strong>${ativo} estão ativas</strong> (${dispNum.toFixed(1).replace(".", ",")}% de prontidão). O processo com maior efetivo é <strong>${nomeTopProc}</strong> (${qtdTopProc} equipes).`,
-      `<strong>IA • Indisponibilidade & Frota:</strong> Há <strong>${oficina} equipes em oficina</strong>, <strong>${ferias} em férias</strong> e <strong>${mob} aguardando mobilização</strong>. Priorizar o retorno da oficina recupera imediatamente a capacidade de campo.`,
-      `<strong>IA • Cobertura de Supervisão:</strong> A estrutura atual mantém <strong>${ativo} frentes produtivas</strong>. Clique em um supervisor para filtrar ou em uma linha da tabela para abrir o raio-x.`
+      `<strong>Síntese Executiva:</strong> Capacidade ativa de <strong>${ativo} equipes</strong> (~<strong>${colabAtivos} colaboradores</strong> em campo), atingindo <strong>${dispNum.toFixed(1).replace(".", ",")}%</strong> de prontidão sobre ${total} mapeadas. O processo <strong>${nomeTopProc}</strong> concentra ${qtdTopProc} frentes.`,
+      `<strong>Gargalos de Frota & Mobilização:</strong> Existem <strong>${oficina} veículos em oficina</strong>, <strong>${ferias} equipes em férias</strong> e <strong>${mob} em mobilização</strong>. Liberar a fila de oficina eleva imediatamente o SLA operacional.`,
+      `<strong>Governança & Supervisão:</strong> Clique em qualquer linha da <em>Matriz por Processo</em> ou em um <em>Supervisor</em> para isolar o desempenho da carteira e inspecionar cada equipe.`
     ];
 
     document.getElementById("textoInsightIA").innerHTML = leituras[variacaoIA % leituras.length];
   }
-
-  const corEixo = "#94a3b8";
 
   function criarDegradeNeonVertical(ctx) {
     const { chart } = ctx;
@@ -2751,10 +2979,9 @@
   function criarDegradeAreaNeon(ctx) {
     const { chart } = ctx;
     const { ctx: c, chartArea } = chart;
-    if (!chartArea) return "rgba(37, 99, 235, 0.34)";
+    if (!chartArea) return "rgba(37, 99, 235, 0.28)";
     const g = c.createLinearGradient(0, chartArea.top, 0, chartArea.bottom);
-    g.addColorStop(0, "rgba(56, 189, 248, 0.40)");
-    g.addColorStop(0.55, "rgba(37, 99, 235, 0.14)");
+    g.addColorStop(0, temaAtual === "light" ? "rgba(2, 132, 199, 0.25)" : "rgba(56, 189, 248, 0.36)");
     g.addColorStop(1, "rgba(4, 7, 15, 0.0)");
     return g;
   }
@@ -2764,8 +2991,7 @@
     const { ctx: c, chartArea } = chart;
     if (!chartArea) return "#d97706";
     const g = c.createLinearGradient(0, chartArea.bottom, 0, chartArea.top);
-    g.addColorStop(0, "#78350f");
-    g.addColorStop(0.55, "#d97706");
+    g.addColorStop(0, "#b45309");
     g.addColorStop(1, "#fbbf24");
     return g;
   }
@@ -2773,10 +2999,9 @@
   function criarDegradeAreaAmber(ctx) {
     const { chart } = ctx;
     const { ctx: c, chartArea } = chart;
-    if (!chartArea) return "rgba(251, 191, 36, 0.18)";
+    if (!chartArea) return "rgba(251, 191, 36, 0.16)";
     const g = c.createLinearGradient(0, chartArea.top, 0, chartArea.bottom);
-    g.addColorStop(0, "rgba(251, 191, 36, 0.24)");
-    g.addColorStop(0.65, "rgba(180, 83, 9, 0.10)");
+    g.addColorStop(0, "rgba(245, 158, 11, 0.22)");
     g.addColorStop(1, "rgba(4, 7, 15, 0.0)");
     return g;
   }
@@ -2794,6 +3019,11 @@
   }
 
   function renderizarGraficoEvolucao(datasOrd, porData, total, dispNum) {
+    const isLight = temaAtual === "light";
+    const tickColor = isLight ? "#64748b" : "#94a3b8";
+    const gridColor = isLight ? "rgba(15, 23, 42, 0.06)" : "rgba(255, 255, 255, 0.05)";
+    const labelColor = isLight ? "#0f172a" : "#e0f2fe";
+
     const labels = datasOrd.map(d => d.slice(0, 5));
     const serieAtivas = datasOrd.map(d => porData[d].ativas);
     const serieIndisp = datasOrd.map(d => porData[d].indisp);
@@ -2801,7 +3031,7 @@
     document.getElementById("valorDestaqueCurva").textContent = `${total} ${total === 1 ? "equipe" : "equipes"}`;
     const badgeDisp = document.getElementById("badgeDispCurva");
     badgeDisp.textContent = `${dispNum.toFixed(1).replace(".", ",")}% ativas`;
-    badgeDisp.className = (dispNum >= 80 ? "pill-up" : "pill-warn") + " tabular";
+    badgeDisp.className = (dispNum >= 85 ? "pill-up" : "pill-warn") + " tabular";
 
     const maxVal = Math.max(0, ...serieAtivas, ...serieIndisp);
 
@@ -2814,29 +3044,29 @@
           {
             label: "Equipes Ativas",
             data: serieAtivas,
-            borderColor: "#38bdf8",
+            borderColor: isLight ? "#0284c7" : "#38bdf8",
             backgroundColor: (c) => criarDegradeAreaNeon(c),
             fill: true,
             borderWidth: 2.3,
-            tension: 0.4,
+            tension: 0.38,
             pointRadius: datasOrd.length <= 15 ? 3 : 0,
             pointHoverRadius: 5,
-            pointBackgroundColor: "#38bdf8",
-            pointBorderColor: "#04070e",
+            pointBackgroundColor: isLight ? "#0284c7" : "#38bdf8",
+            pointBorderColor: isLight ? "#ffffff" : "#04070e",
             pointBorderWidth: 1.5
           },
           {
             label: "Indisponíveis",
             data: serieIndisp,
-            borderColor: "#fbbf24",
+            borderColor: "#f59e0b",
             backgroundColor: (c) => criarDegradeAreaAmber(c),
             fill: true,
-            borderWidth: 1.7,
-            tension: 0.4,
+            borderWidth: 1.8,
+            tension: 0.38,
             pointRadius: datasOrd.length <= 15 ? 2.5 : 0,
             pointHoverRadius: 4.5,
-            pointBackgroundColor: "#fbbf24",
-            pointBorderColor: "#04070e",
+            pointBackgroundColor: "#f59e0b",
+            pointBorderColor: isLight ? "#ffffff" : "#04070e",
             pointBorderWidth: 1.2
           }
         ]
@@ -2852,36 +3082,39 @@
             display: (c) => rotulosAtivos.principal && c.datasetIndex === 0 && serieAtivas.length <= 16,
             align: "top",
             offset: 5,
-            color: "#e0f2fe",
+            color: labelColor,
             font: { size: 9, weight: "700" },
             formatter: v => v > 0 ? v : ""
           },
           tooltip: { enabled: false, external: externalModernTooltip }
         },
         scales: {
-          x: { border: { display: false }, ticks: { color: corEixo, font: { size: 10 }, padding: 5 }, grid: { display: false } },
-          y: { border: { display: false }, beginAtZero: true, suggestedMax: maxVal * 1.24 || 10, ticks: { color: corEixo, font: { size: 10 }, padding: 6, precision: 0 }, grid: { display: false } }
+          x: { border: { display: false }, ticks: { color: tickColor, font: { size: 10 }, padding: 5 }, grid: { display: false } },
+          y: { border: { display: false }, beginAtZero: true, suggestedMax: maxVal * 1.24 || 10, ticks: { color: tickColor, font: { size: 10 }, padding: 6, precision: 0 }, grid: { color: gridColor } }
         }
       }
     });
   }
 
   function renderizarAneisStatus(total, ativo, oficina, ferias, mob) {
+    const isLight = temaAtual === "light";
     const totalBase = total || 1;
     document.getElementById("ringsTotalCenter").textContent = total;
 
     const itens = [
-      { nome: "ATIVO", val: ativo, cor: "#34d399", borda: "rgba(110, 231, 183, 0.55)" },
-      { nome: "OFICINA", val: oficina, cor: "#fbbf24", borda: "rgba(253, 224, 71, 0.50)" },
-      { nome: "FÉRIAS / MOB.", val: ferias + mob, cor: "#38bdf8", borda: "rgba(125, 211, 252, 0.50)" }
+      { nome: "ATIVO", val: ativo, cor: "#10b981", borda: "rgba(16, 185, 129, 0.55)" },
+      { nome: "OFICINA", val: oficina, cor: "#f59e0b", borda: "rgba(245, 158, 11, 0.50)" },
+      { nome: "FÉRIAS / MOB.", val: ferias + mob, cor: "#0ea5e9", borda: "rgba(14, 165, 233, 0.50)" }
     ];
 
-    const trilhaFundo = "rgba(8, 14, 28, 0.72)";
+    const trilhaFundo = isLight ? "rgba(226, 232, 240, 0.85)" : "rgba(8, 14, 28, 0.72)";
+    const trilhaBorda = isLight ? "rgba(203, 213, 225, 0.9)" : "rgba(12, 18, 32, 0.85)";
+
     const datasets = itens.map(it => ({
       label: it.nome,
       data: [it.val, Math.max(totalBase - it.val, 0) || (it.val === 0 ? 1 : 0)],
       backgroundColor: [it.cor, trilhaFundo],
-      borderColor: [it.borda, "rgba(12, 18, 32, 0.85)"],
+      borderColor: [it.borda, trilhaBorda],
       borderWidth: 1,
       borderRadius: [12, 0]
     }));
@@ -2911,6 +3144,11 @@
   }
 
   function renderizarBarrasProcessos(filtrados) {
+    const isLight = temaAtual === "light";
+    const tickColor = isLight ? "#64748b" : "#94a3b8";
+    const yTickColor = isLight ? "#0f172a" : "#f8fafc";
+    const labelColor = isLight ? "#0f172a" : "#e0f2fe";
+
     const porProc = {};
     filtrados.forEach(r => { if (r.proc) porProc[r.proc] = (porProc[r.proc] || 0) + 1; });
     const top = Object.entries(porProc).sort((a, b) => b[1] - a[1]).slice(0, 6);
@@ -2943,18 +3181,22 @@
         layout: { padding: { top: 6, right: 34, left: 4, bottom: 2 } },
         plugins: {
           legend: { display: false },
-          datalabels: { display: () => rotulosAtivos.barrasProc, anchor: "end", align: "right", offset: 5, color: "#e0f2fe", font: { size: 9, weight: "700" }, formatter: v => v },
+          datalabels: { display: () => rotulosAtivos.barrasProc, anchor: "end", align: "right", offset: 5, color: labelColor, font: { size: 9, weight: "700" }, formatter: v => v },
           tooltip: { enabled: false, external: externalModernTooltip }
         },
         scales: {
-          x: { border: { display: false }, beginAtZero: true, suggestedMax: maxVal * 1.25 || 5, ticks: { color: corEixo, font: { size: 9 }, padding: 4, precision: 0 }, grid: { display: false } },
-          y: { border: { display: false }, ticks: { color: "#f8fafc", font: { size: 9.5, weight: "600" }, padding: 5 }, grid: { display: false } }
+          x: { border: { display: false }, beginAtZero: true, suggestedMax: maxVal * 1.25 || 5, ticks: { color: tickColor, font: { size: 9 }, padding: 4, precision: 0 }, grid: { display: false } },
+          y: { border: { display: false }, ticks: { color: yTickColor, font: { size: 9.5, weight: "600" }, padding: 5 }, grid: { display: false } }
         }
       }
     });
   }
 
   function renderizarBarrasVeiculos(filtrados) {
+    const isLight = temaAtual === "light";
+    const tickColor = isLight ? "#64748b" : "#94a3b8";
+    const labelColor = isLight ? "#0f172a" : "#e0f2fe";
+
     const porVeic = {};
     filtrados.forEach(r => { if (r.veic) porVeic[r.veic] = (porVeic[r.veic] || 0) + 1; });
     const entries = Object.entries(porVeic).sort((a, b) => b[1] - a[1]).slice(0, 7);
@@ -2986,18 +3228,23 @@
         layout: { padding: { top: 20, right: 10, left: 4, bottom: 2 } },
         plugins: {
           legend: { display: false },
-          datalabels: { display: () => rotulosAtivos.barrasVeic, anchor: "end", align: "top", offset: 4, color: "#e0f2fe", font: { size: 9, weight: "700" }, formatter: v => v > 0 ? v : "" },
+          datalabels: { display: () => rotulosAtivos.barrasVeic, anchor: "end", align: "top", offset: 4, color: labelColor, font: { size: 9, weight: "700" }, formatter: v => v > 0 ? v : "" },
           tooltip: { enabled: false, external: externalModernTooltip }
         },
         scales: {
-          x: { border: { display: false }, ticks: { color: corEixo, font: { size: 9.5 }, padding: 5 }, grid: { display: false } },
-          y: { border: { display: false }, beginAtZero: true, suggestedMax: maxVal * 1.24 || 5, ticks: { color: corEixo, font: { size: 9.5 }, padding: 6, precision: 0 }, grid: { display: false } }
+          x: { border: { display: false }, ticks: { color: tickColor, font: { size: 9.5 }, padding: 5 }, grid: { display: false } },
+          y: { border: { display: false }, beginAtZero: true, suggestedMax: maxVal * 1.24 || 5, ticks: { color: tickColor, font: { size: 9.5 }, padding: 6, precision: 0 }, grid: { display: false } }
         }
       }
     });
   }
 
   function renderizarSupComparativo(filtrados) {
+    const isLight = temaAtual === "light";
+    const tickColor = isLight ? "#64748b" : "#94a3b8";
+    const legendColor = isLight ? "#334155" : "#cbd5e1";
+    const labelColor = isLight ? "#0f172a" : "#e0f2fe";
+
     const porSup = {};
     filtrados.forEach(r => {
       const s = (r.sup || "SUP").split(" ")[0];
@@ -3040,13 +3287,13 @@
         interaction: { mode: "index", intersect: false },
         layout: { padding: { top: 18, right: 10, left: 4, bottom: 2 } },
         plugins: {
-          legend: { labels: { color: "#cbd5e1", font: { size: 9.5 }, padding: 10 } },
-          datalabels: { display: (c) => rotulosAtivos.supComp && c.datasetIndex === 1, anchor: "end", align: "top", offset: 3, color: "#e0f2fe", font: { size: 8.5, weight: "700" }, formatter: v => v > 0 ? v : "" },
+          legend: { labels: { color: legendColor, font: { size: 9.5 }, padding: 10 } },
+          datalabels: { display: (c) => rotulosAtivos.supComp && c.datasetIndex === 1, anchor: "end", align: "top", offset: 3, color: labelColor, font: { size: 8.5, weight: "700" }, formatter: v => v > 0 ? v : "" },
           tooltip: { enabled: false, external: externalModernTooltip }
         },
         scales: {
-          x: { border: { display: false }, ticks: { color: corEixo, font: { size: 9.5 }, padding: 5 }, grid: { display: false } },
-          y: { border: { display: false }, beginAtZero: true, suggestedMax: maxVal * 1.24 || 5, ticks: { color: corEixo, font: { size: 9.5 }, padding: 6, precision: 0 }, grid: { display: false } }
+          x: { border: { display: false }, ticks: { color: tickColor, font: { size: 9.5 }, padding: 5 }, grid: { display: false } },
+          y: { border: { display: false }, beginAtZero: true, suggestedMax: maxVal * 1.24 || 5, ticks: { color: tickColor, font: { size: 9.5 }, padding: 6, precision: 0 }, grid: { display: false } }
         }
       }
     });
@@ -3078,7 +3325,7 @@
       const procsTxt = [...dadosDest.processos].join(" · ") || "Operação Ellca";
 
       document.getElementById("supSpotlightName").textContent = nomeDestaque;
-      document.getElementById("supSpotlightRole").textContent = supUnico ? `Supervisor Selecionado · ${procsTxt}` : `Maior Efetivo · ${procsTxt}`;
+      document.getElementById("supSpotlightRole").textContent = supUnico ? `Supervisor Selecionado · ${procsTxt}` : `Maior Carteira · ${procsTxt}`;
       document.getElementById("supSpotlightMeta").textContent = `${dadosDest.ativas} ativas de ${dadosDest.total} equipes`;
       document.getElementById("supSpotlightVal").textContent = `${dadosDest.total} equipes.`;
       document.getElementById("supSpotlightBadge").textContent = `${pctDest}% ativas`;
@@ -3107,13 +3354,13 @@
               <span style="display:none;">${iniciais}</span>
             </div>
             <div style="min-width:0;">
-              <div style="font-size:11.5px; font-weight:600; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${sup}</div>
-              <div style="font-size:9.5px; color:#94a3b8;">${v.ativas} ativas · Total: ${v.total} equipes</div>
+              <div style="font-size:11.5px; font-weight:600; color:var(--text-primary); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${sup}</div>
+              <div style="font-size:9.5px; color:var(--text-muted);">${v.ativas} ativas · Total: ${v.total} equipes</div>
             </div>
           </div>
           <div style="text-align:right; flex-shrink:0;">
-            <div style="font-size:11.5px; font-weight:700; color:#fff;">${v.total} equipes</div>
-            <div style="font-size:9.5px; color:#38bdf8; font-weight:600;">${pct}% ativas</div>
+            <div style="font-size:11.5px; font-weight:700; color:var(--text-primary);">${v.total} equipes</div>
+            <div style="font-size:9.5px; color:var(--accent-primary); font-weight:600;">${pct}% ativas</div>
           </div>
         </div>
       `;
@@ -3135,7 +3382,7 @@
     document.getElementById("lblQtdLinhas").textContent = `${lista.length} registros · Clique p/ inspecionar`;
     const tbody = document.getElementById("corpoTabela");
     if (!lista.length) {
-      tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:16px; color:#94a3b8;">Nenhum registro encontrado para os filtros selecionados.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:16px; color:var(--text-muted);">Nenhum registro encontrado para os filtros selecionados.</td></tr>`;
       return;
     }
 
@@ -3148,7 +3395,7 @@
       return `
         <tr data-row-idx="${idx}" title="Clique para ver o raio-x e histórico desta equipe">
           <td>${r.dt}</td>
-          <td><strong>${r.proc}</strong></td>
+          <td><strong style="color:var(--text-primary);">${r.proc}</strong></td>
           <td>${r.sup}</td>
           <td class="c-blue" style="font-weight:800;">${r.eq}</td>
           <td>${r.veic}</td>

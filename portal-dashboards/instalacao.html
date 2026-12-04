@@ -203,17 +203,29 @@
     }
 
     .exec-emblem {
-      width: 44px;
-      height: 44px;
+      height: 46px;
+      padding: 0 13px;
       border-radius: 12px;
-      background: linear-gradient(135deg, #1e3a8a, #2563eb);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      display: flex;
+      background: linear-gradient(135deg, #172554 0%, #1e3a8a 55%, #2563eb 100%);
+      border: 1px solid rgba(56, 189, 248, 0.50);
+      display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 7px;
       color: #ffffff;
-      font-size: 19px;
-      box-shadow: 0 6px 16px rgba(29, 78, 216, 0.35);
+      box-shadow: 0 6px 18px rgba(29, 78, 216, 0.35);
+      flex-shrink: 0;
+    }
+    .ellca-logo-mark {
+      font-size: 20px;
+      line-height: 1;
+      filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.55));
+    }
+    .ellca-logo-text {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      color: #ffffff;
     }
 
     .exec-title-group h1 {
@@ -960,8 +972,9 @@
     <!-- Top Command Bar -->
     <header class="command-bar">
       <div class="brand-cluster">
-        <div class="exec-emblem">
-          <i class="fa-solid fa-bolt"></i>
+        <div class="exec-emblem" title="Ellca">
+          <span class="ellca-logo-mark" aria-label="Logo Ellca">🌀</span>
+          <span class="ellca-logo-text">ELLCA</span>
         </div>
         <div class="exec-title-group">
           <h1>
@@ -2030,27 +2043,17 @@
     const dias = Object.keys(porDia).sort();
     const labelsDias = dias.map(d => d.includes("-") ? `${d.split("-")[2]}/${d.split("-")[1]}` : d);
 
-    const diasProjCount = Math.min(6, Math.max(3, diasRestantes));
-    const projLabels = Array.from({ length: diasProjCount }, (_, i) => `Proj +${i + 1}d`);
-    const allLabels = [...labelsDias, ...projLabels];
-
-    const csSeries = dias.map(d => isEvolFin ? porDia[d].csFin : porDia[d].csQtd)
-      .concat(Array(diasProjCount).fill(isEvolFin ? mediaDiaValCS : mediaDiaCS));
-
-    const ucSeries = dias.map(d => isEvolFin ? porDia[d].ucFin : porDia[d].ucQtd)
-      .concat(Array(diasProjCount).fill(isEvolFin ? mediaDiaValUC : mediaDiaUC));
-
-    const bgCS = dias.map(() => colorCS).concat(Array(diasProjCount).fill(colorProjCS));
-    const bgUC = dias.map(() => colorUC).concat(Array(diasProjCount).fill(colorProjUC));
+    const csSeries = dias.map(d => isEvolFin ? porDia[d].csFin : porDia[d].csQtd);
+    const ucSeries = dias.map(d => isEvolFin ? porDia[d].ucFin : porDia[d].ucQtd);
 
     if (charts.evol) charts.evol.destroy();
     charts.evol = new Chart(document.getElementById("chartEvolucao"), {
       type: "bar",
       data: {
-        labels: allLabels,
+        labels: labelsDias,
         datasets: [
-          { label: "CS (Realizado / Proj.)", data: csSeries, backgroundColor: bgCS, borderColor: colorCS, borderWidth: 1, borderRadius: 4 },
-          { label: "UC (Realizado / Proj.)", data: ucSeries, backgroundColor: bgUC, borderColor: colorUC, borderWidth: 1, borderRadius: 4 }
+          { label: "CS", data: csSeries, backgroundColor: colorCS, borderRadius: 4 },
+          { label: "UC", data: ucSeries, backgroundColor: colorUC, borderRadius: 4 }
         ]
       },
       options: {
@@ -2063,7 +2066,7 @@
         },
         scales: {
           x: { ticks: { color: tickColor, font: { size: 10.5 } }, grid: { display: false } },
-          y: { beginAtZero: true, ticks: { color: tickColor, callback: v => isEvolFin ? fmtCompactBRL(v) : fmtInt(v) }, grid: { color: gridColor } }
+          y: { beginAtZero: true, ticks: { color: tickColor, callback: v => isEvolFin ? fmtCompactBRL(v) : fmtInt(v) }, grid: { display: false } }
         }
       }
     });
@@ -2101,7 +2104,7 @@
         },
         scales: {
           x: { ticks: { color: tickColor, font: { size: 11 } }, grid: { display: false } },
-          y: { beginAtZero: true, ticks: { color: tickColor, callback: v => isProcFin ? fmtCompactBRL(v) : fmtInt(v) }, grid: { color: gridColor } }
+          y: { beginAtZero: true, ticks: { color: tickColor, callback: v => isProcFin ? fmtCompactBRL(v) : fmtInt(v) }, grid: { display: false } }
         }
       }
     });
@@ -2136,7 +2139,7 @@
           tooltip: { enabled: false, external: (ctx) => execTooltip(ctx, isEqFin) }
         },
         scales: {
-          x: { beginAtZero: true, ticks: { color: tickColor, callback: v => isEqFin ? fmtCompactBRL(v) : fmtInt(v) }, grid: { color: gridColor } },
+          x: { beginAtZero: true, ticks: { color: tickColor, callback: v => isEqFin ? fmtCompactBRL(v) : fmtInt(v) }, grid: { display: false } },
           y: { ticks: { color: labelColor, font: { size: 11 } }, grid: { display: false } }
         }
       }
@@ -2178,7 +2181,7 @@
         },
         scales: {
           x: { ticks: { color: tickColor }, grid: { display: false } },
-          y: { beginAtZero: true, ticks: { color: tickColor, callback: v => isPoliFin ? fmtCompactBRL(v) : fmtInt(v) }, grid: { color: gridColor } }
+          y: { beginAtZero: true, ticks: { color: tickColor, callback: v => isPoliFin ? fmtCompactBRL(v) : fmtInt(v) }, grid: { display: false } }
         }
       }
     });

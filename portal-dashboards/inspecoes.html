@@ -1,0 +1,3539 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="obsidian">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ellca — Inspeções Gerencial (Campo &amp; Base) • Dark &amp; Light</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+
+  <style>
+    /* ================= TEMA 1: BLACK PANTHER OBSIDIAN (DARK) ================= */
+    :root,
+    [data-theme="obsidian"] {
+      --bp-black: #04060c;
+      --bp-carbon: #080d18;
+      --bp-surface: rgba(8, 24, 51, 0.78);
+      --bp-surface-solid: #071124;
+      --bp-azul-dark: #081833;
+      --bp-azul-mid: #0f2954;
+      --bp-royal: #2563eb;
+      --bp-azul-glow: #38bdf8;
+      --bp-amber-dark: #f59e0b;
+      --bp-emerald: #34d399;
+      --bp-rose: #f87171;
+      --bp-gelo: #f1f5f9;
+      --bp-gelo-soft: #cbd5e1;
+      --bp-muted: #94a3b8;
+      --bp-borda-gelo: rgba(241, 245, 249, 0.16);
+      --bp-borda-azul: rgba(56, 189, 248, 0.36);
+      --bp-shadow-card: 0 16px 36px rgba(0, 0, 0, 0.78);
+      --bp-shadow-hover: 0 20px 44px rgba(0, 0, 0, 0.88), 0 0 24px rgba(56, 189, 248, 0.22);
+      --bp-bg-image:
+        radial-gradient(ellipse 80% 45% at 50% -5%, rgba(15, 41, 84, 0.58) 0%, transparent 65%),
+        radial-gradient(ellipse 55% 38% at 88% 8%, rgba(56, 189, 248, 0.14) 0%, transparent 60%),
+        radial-gradient(ellipse 45% 32% at 12% 75%, rgba(37, 99, 235, 0.12) 0%, transparent 65%);
+      --bp-row-odd: rgba(3, 5, 10, 0.72);
+      --bp-row-even: rgba(7, 15, 30, 0.72);
+      --bp-row-hover: rgba(13, 33, 68, 0.94);
+      --bp-thead-bg: rgba(6, 16, 34, 0.96);
+      --bp-tfoot-bg: rgba(8, 24, 51, 0.95);
+      --bp-table-wrap-bg: #040812;
+      --bp-tooltip-bg: linear-gradient(155deg, rgba(8, 24, 51, 0.96) 0%, rgba(4, 6, 12, 0.98) 100%);
+      --bp-accent-contrast: #04060c;
+      --bp-gauge-track: rgba(241, 245, 249, 0.08);
+      --bp-gauge-stop-0: #081833;
+      --bp-gauge-stop-1: #2563eb;
+      --bp-gauge-stop-2: #38bdf8;
+      --bp-gauge-stop-3: #f1f5f9;
+      --bp-ring-track: rgba(8, 24, 51, 0.65);
+    }
+
+    /* ================= TEMA 2: EXECUTIVE GLACIER & COBALT (LIGHT) ================= */
+    [data-theme="glacier"] {
+      --bp-black: #f2f5fa;
+      --bp-carbon: #e8eef7;
+      --bp-surface: rgba(255, 255, 255, 0.92);
+      --bp-surface-solid: #ffffff;
+      --bp-azul-dark: #e6eefb;
+      --bp-azul-mid: #dbeafe;
+      --bp-royal: #1d4ed8;
+      --bp-azul-glow: #0284c7;
+      --bp-amber-dark: #d97706;
+      --bp-emerald: #059669;
+      --bp-rose: #dc2626;
+      --bp-gelo: #0f172a;
+      --bp-gelo-soft: #334155;
+      --bp-muted: #64748b;
+      --bp-borda-gelo: rgba(15, 23, 42, 0.12);
+      --bp-borda-azul: rgba(2, 132, 199, 0.34);
+      --bp-shadow-card: 0 10px 26px rgba(15, 23, 42, 0.07);
+      --bp-shadow-hover: 0 16px 34px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(2, 132, 199, 0.22);
+      --bp-bg-image:
+        radial-gradient(ellipse 85% 45% at 50% -6%, rgba(2, 132, 199, 0.11) 0%, transparent 65%),
+        radial-gradient(ellipse 55% 40% at 90% 6%, rgba(29, 78, 216, 0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 35% at 10% 80%, rgba(14, 165, 233, 0.07) 0%, transparent 65%);
+      --bp-row-odd: rgba(255, 255, 255, 0.86);
+      --bp-row-even: rgba(248, 250, 252, 0.86);
+      --bp-row-hover: rgba(224, 242, 254, 0.92);
+      --bp-thead-bg: #eef4fb;
+      --bp-tfoot-bg: #e2ecf9;
+      --bp-table-wrap-bg: #f8fafc;
+      --bp-tooltip-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.98) 0%, rgba(241, 245, 249, 0.99) 100%);
+      --bp-accent-contrast: #ffffff;
+      --bp-gauge-track: rgba(15, 23, 42, 0.09);
+      --bp-gauge-stop-0: #1e3a8a;
+      --bp-gauge-stop-1: #2563eb;
+      --bp-gauge-stop-2: #0284c7;
+      --bp-gauge-stop-3: #059669;
+      --bp-ring-track: rgba(226, 232, 240, 0.78);
+    }
+
+    :root {
+      --fs-2xs: clamp(0.5rem, 0.45rem + 0.15vw, 0.5625rem);
+      --fs-xs: clamp(0.59375rem, 0.54rem + 0.18vw, 0.65625rem);
+      --fs-sm: clamp(0.65625rem, 0.6rem + 0.2vw, 0.71875rem);
+      --fs-md: clamp(0.71875rem, 0.66rem + 0.22vw, 0.78125rem);
+      --fs-lg: clamp(0.8125rem, 0.75rem + 0.25vw, 0.9375rem);
+      --fs-xl: clamp(0.9375rem, 0.85rem + 0.35vw, 1.125rem);
+      --fs-kpi: clamp(1.08rem, 0.92rem + 0.52vw, 1.38rem);
+
+      --space-2xs: clamp(0.125rem, 0.1rem + 0.1vw, 0.1875rem);
+      --space-xs: clamp(0.25rem, 0.2rem + 0.2vw, 0.375rem);
+      --space-sm: clamp(0.375rem, 0.3rem + 0.3vw, 0.625rem);
+      --space-md: clamp(0.625rem, 0.5rem + 0.45vw, 0.875rem);
+      --space-lg: clamp(0.75rem, 0.62rem + 0.55vw, 1.125rem);
+      --space-xl: clamp(0.875rem, 0.72rem + 0.65vw, 1.25rem);
+
+      --radius-sm: clamp(0.375rem, 0.32rem + 0.2vw, 0.5rem);
+      --radius-md: clamp(0.5rem, 0.44rem + 0.25vw, 0.6875rem);
+      --radius-lg: clamp(0.75rem, 0.65rem + 0.35vw, 1rem);
+      --radius-xl: clamp(0.875rem, 0.75rem + 0.45vw, 1.125rem);
+    }
+
+    @property --border-angle {
+      syntax: "<angle>";
+      initial-value: 0deg;
+      inherits: false;
+    }
+
+    @keyframes borderSpin360 {
+      0% { --border-angle: 0deg; }
+      100% { --border-angle: 360deg; }
+    }
+
+    @keyframes cardSeqLap {
+      0% { --border-angle: 0deg; opacity: 1; }
+      24% { --border-angle: 360deg; opacity: 1; }
+      24.01%, 100% { --border-angle: 360deg; opacity: 0; }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 12px rgba(56, 189, 248, 0.22); }
+      50% { box-shadow: 0 0 20px rgba(56, 189, 248, 0.42); }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bp-black);
+      background-image: var(--bp-bg-image);
+      color: var(--bp-gelo);
+      min-height: 100vh;
+      padding: clamp(0.625rem, 0.5rem + 0.5vw, 0.875rem) clamp(0.75rem, 0.5rem + 1vw, 1.25rem) clamp(1.25rem, 1rem + 1vw, 1.875rem);
+      font-size: var(--fs-md);
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    ::-webkit-scrollbar { width: clamp(4px, 0.4vw, 6px); height: clamp(4px, 0.4vw, 6px); }
+    ::-webkit-scrollbar-track { background: var(--bp-black); }
+    ::-webkit-scrollbar-thumb { background: var(--bp-borda-azul); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--bp-azul-glow); }
+
+    .dashboard-container {
+      max-width: clamp(920px, 96vw, 1520px);
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    /* ================= TOOLTIP FLUTUANTE ================= */
+    #ellcaModernTooltip {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      min-width: 210px;
+      max-width: 285px;
+      padding: 11px 14px;
+      border-radius: 13px;
+      background: var(--bp-tooltip-bg);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid var(--bp-borda-azul);
+      box-shadow: var(--bp-shadow-card);
+      color: var(--bp-gelo);
+      font-size: 11.5px;
+      opacity: 0;
+      transform: translateY(6px) scale(0.97);
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+
+    #ellcaModernTooltip.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .tt-header {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.45px;
+      text-transform: uppercase;
+      color: var(--bp-azul-glow);
+      padding-bottom: 6px;
+      margin-bottom: 7px;
+      border-bottom: 1px solid var(--bp-borda-gelo);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tt-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 4px;
+    }
+
+    .tt-label-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--bp-gelo-soft);
+      font-weight: 600;
+      font-size: 11px;
+    }
+
+    .tt-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .tt-val {
+      font-weight: 800;
+      color: var(--bp-gelo);
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+    }
+
+    .tt-footer-pill {
+      margin-top: 7px;
+      padding-top: 6px;
+      border-top: 1px solid var(--bp-borda-gelo);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
+      color: var(--bp-muted);
+      font-weight: 600;
+    }
+
+    /* ================= NAVBAR ================= */
+    .top-navbar-collapse {
+      max-height: clamp(64px, 12vh, 84px);
+      opacity: 1;
+      transform: translateY(0);
+      overflow: hidden;
+      transition: max-height 0.28s ease, opacity 0.22s ease, transform 0.25s ease, margin 0.25s ease;
+    }
+
+    body.menu-hidden .top-navbar-collapse {
+      max-height: 0;
+      opacity: 0;
+      transform: translateY(-8px);
+      pointer-events: none;
+      margin-bottom: calc(-1 * var(--space-lg));
+    }
+
+    .top-navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--radius-lg);
+      background: var(--bp-surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--bp-borda-gelo);
+      box-shadow: var(--bp-shadow-card);
+    }
+
+    .nav-brand-side {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-2xs) var(--space-xs);
+      background: transparent;
+      border: none;
+      text-decoration: none;
+      color: var(--bp-gelo);
+      font-weight: 900;
+      font-size: var(--fs-lg);
+      letter-spacing: -0.3px;
+    }
+
+    .brand-logo img {
+      height: clamp(22px, 2vw, 30px);
+      width: auto;
+      max-width: clamp(90px, 10vw, 140px);
+      object-fit: contain;
+      display: block;
+    }
+
+    [data-theme="glacier"] .brand-logo img {
+      filter: invert(1) hue-rotate(180deg) contrast(1.1);
+    }
+
+    .brand-fallback {
+      display: none;
+      align-items: center;
+      gap: var(--space-xs);
+      font-weight: 900;
+      font-size: var(--fs-lg);
+      color: var(--bp-gelo);
+    }
+
+    .module-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-2xs) var(--space-sm);
+      border-radius: 999px;
+      background: var(--bp-azul-dark);
+      border: 1px solid var(--bp-borda-azul);
+      color: var(--bp-gelo);
+      font-size: var(--fs-xs);
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .module-pill .dot {
+      width: clamp(5px, 0.45vw, 6px);
+      height: clamp(5px, 0.45vw, 6px);
+      border-radius: 50%;
+      background: var(--bp-azul-glow);
+      box-shadow: 0 0 8px var(--bp-azul-glow);
+    }
+
+    .user-avatar-ring {
+      width: clamp(26px, 2.2vw, 30px);
+      height: clamp(26px, 2.2vw, 30px);
+      border-radius: 50%;
+      border: 1px solid var(--bp-azul-glow);
+      background: var(--bp-azul-dark);
+      color: var(--bp-gelo);
+      font-size: var(--fs-xs);
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-links-side {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .top-nav-link {
+      text-decoration: none;
+      color: var(--bp-gelo-soft);
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      letter-spacing: 0.35px;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      transition: all 0.18s ease;
+    }
+
+    .top-nav-link:hover,
+    .top-nav-link.active {
+      color: var(--bp-accent-contrast);
+      background: var(--bp-gelo);
+      border-color: var(--bp-borda-gelo);
+    }
+
+    .btn-portal-menu {
+      height: clamp(26px, 2.2vw, 30px);
+      padding: 0 var(--space-md);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--bp-borda-azul);
+      background: var(--bp-gelo);
+      color: var(--bp-accent-contrast);
+      font-size: var(--fs-sm);
+      font-weight: 800;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      animation: pulseGlow 3.6s ease-in-out infinite;
+      transition: all 0.18s ease;
+    }
+
+    .btn-portal-menu:hover {
+      background: var(--bp-azul-glow);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .btn-back-circle {
+      width: clamp(26px, 2.2vw, 30px);
+      height: clamp(26px, 2.2vw, 30px);
+      border-radius: 50%;
+      border: 1px solid var(--bp-borda-gelo);
+      background: var(--bp-surface-solid);
+      color: var(--bp-gelo);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      cursor: pointer;
+      font-size: var(--fs-sm);
+      transition: all 0.18s ease;
+    }
+
+    .btn-back-circle:hover {
+      border-color: var(--bp-azul-glow);
+      color: var(--bp-azul-glow);
+    }
+
+    /* ================= BANNER HERO & AÇÕES ================= */
+    .hero-banner {
+      position: relative;
+      border-radius: var(--radius-xl);
+      padding: var(--space-lg) var(--space-xl);
+      background: var(--bp-surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--bp-borda-gelo);
+      box-shadow: var(--bp-shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      overflow: hidden;
+    }
+
+    .hero-top-split {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+
+    .hero-title-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .hero-icon-box {
+      width: clamp(34px, 2.8vw, 40px);
+      height: clamp(34px, 2.8vw, 40px);
+      border-radius: var(--radius-md);
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid var(--bp-borda-azul);
+      color: var(--bp-azul-glow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--fs-lg);
+      flex-shrink: 0;
+    }
+
+    .hero-main-title {
+      font-size: var(--fs-xl);
+      font-weight: 900;
+      letter-spacing: 0.2px;
+      color: var(--bp-gelo);
+      text-transform: uppercase;
+    }
+
+    .hero-subtitle {
+      font-size: var(--fs-md);
+      color: var(--bp-gelo-soft);
+      margin-top: var(--space-2xs);
+    }
+
+    .hero-actions-row {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--bp-borda-gelo);
+    }
+
+    .live-badge {
+      height: clamp(28px, 2.3vw, 32px);
+      padding: 0 var(--space-md);
+      border-radius: var(--radius-sm);
+      background: var(--bp-azul-dark);
+      border: 1px solid var(--bp-borda-azul);
+      color: var(--bp-gelo);
+      font-size: var(--fs-md);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .live-badge i { color: var(--bp-emerald); }
+
+    .hero-btn {
+      height: clamp(28px, 2.3vw, 32px);
+      padding: 0 var(--space-md);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--bp-borda-gelo);
+      background: var(--bp-surface-solid);
+      color: var(--bp-gelo);
+      font-size: var(--fs-sm);
+      font-weight: 800;
+      letter-spacing: 0.35px;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      text-decoration: none;
+      transition: all 0.18s ease;
+    }
+
+    .hero-btn:hover {
+      border-color: var(--bp-azul-glow);
+      background: var(--bp-azul-mid);
+      color: var(--bp-gelo);
+      transform: translateY(-1px);
+    }
+
+    .hero-btn.gelo-solid {
+      background: var(--bp-azul-glow);
+      color: #ffffff;
+      border-color: var(--bp-azul-glow);
+    }
+
+    .hero-btn.gelo-solid:hover {
+      background: var(--bp-royal);
+      border-color: var(--bp-royal);
+      color: #ffffff;
+    }
+
+    .hero-btn.theme-switch-btn {
+      background: linear-gradient(135deg, var(--bp-azul-mid), var(--bp-azul-dark));
+      border-color: var(--bp-borda-azul);
+      color: var(--bp-gelo);
+    }
+
+    .hero-btn.amber-outline {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: var(--bp-amber-dark);
+    }
+
+    .hero-btn.amber-outline:hover {
+      background: rgba(245, 158, 11, 0.24);
+    }
+
+    .btn-chart-label {
+      height: 24px;
+      padding: 0 9px;
+      border-radius: 7px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid var(--bp-borda-azul);
+      color: var(--bp-azul-glow);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.18s ease;
+    }
+
+    .btn-chart-label:hover { background: rgba(56, 189, 248, 0.26); }
+
+    .btn-chart-label.off {
+      background: transparent;
+      border-color: var(--bp-borda-gelo);
+      color: var(--bp-muted);
+    }
+
+    /* ================= FILTROS MULTI-SELEÇÃO ================= */
+    .filters-collapse {
+      max-height: 460px;
+      opacity: 1;
+      overflow: visible;
+      transition: max-height 0.34s ease, opacity 0.26s ease, margin 0.28s ease;
+      position: relative;
+      z-index: 40;
+    }
+
+    body.menu-hidden .filters-collapse {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      pointer-events: none;
+      margin-bottom: calc(-1 * var(--space-lg));
+    }
+
+    .filters-panel {
+      background: var(--bp-surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--bp-borda-gelo);
+      border-radius: var(--radius-xl);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      box-shadow: var(--bp-shadow-card);
+    }
+
+    .filters-grid-top {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .filters-grid-bottom {
+      display: flex;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .filter-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      position: relative;
+    }
+
+    .filter-field label {
+      font-size: var(--fs-xs);
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: var(--bp-gelo-soft);
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .filter-field label i { color: var(--bp-azul-glow); font-size: var(--fs-xs); }
+
+    .filter-control,
+    .multi-select-trigger {
+      height: clamp(30px, 2.4vw, 35px);
+      border-radius: var(--radius-sm);
+      background: var(--bp-surface-solid);
+      border: 1px solid var(--bp-borda-gelo);
+      color: var(--bp-gelo);
+      font-size: var(--fs-md);
+      font-weight: 600;
+      padding: 0 var(--space-sm);
+      outline: none;
+      width: 100%;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .filter-control:focus { border-color: var(--bp-azul-glow); }
+
+    .multi-select-trigger {
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+    }
+
+    .multi-select-trigger:hover,
+    .multi-select-trigger.open {
+      border-color: var(--bp-azul-glow);
+      background: var(--bp-azul-dark);
+    }
+
+    .multi-select-trigger span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .multi-select-dropdown {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      min-width: 225px;
+      width: 100%;
+      max-height: 270px;
+      border-radius: var(--radius-md);
+      background: var(--bp-surface-solid);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--bp-borda-azul);
+      box-shadow: var(--bp-shadow-hover);
+      padding: 8px;
+      z-index: 120;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .multi-select-dropdown.open { display: flex; }
+
+    .multi-select-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--bp-borda-gelo);
+    }
+
+    .multi-select-mini-btn {
+      flex: 1;
+      height: 25px;
+      border-radius: 6px;
+      border: 1px solid var(--bp-borda-azul);
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--bp-azul-glow);
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .multi-select-mini-btn:hover { background: rgba(56, 189, 248, 0.28); }
+
+    .multi-select-mini-btn.uncheck {
+      border-color: var(--bp-borda-gelo);
+      background: var(--bp-azul-dark);
+      color: var(--bp-gelo-soft);
+    }
+
+    .multi-select-list {
+      overflow-y: auto;
+      max-height: 200px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .multi-select-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--bp-gelo);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .multi-select-option:hover { background: var(--bp-row-hover); }
+
+    .multi-select-option input[type="checkbox"] {
+      accent-color: var(--bp-azul-glow);
+      width: 14px;
+      height: 14px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-clear-filters {
+      height: clamp(30px, 2.4vw, 35px);
+      padding: 0 var(--space-md);
+      border-radius: var(--radius-sm);
+      background: var(--bp-surface-solid);
+      border: 1px solid var(--bp-borda-gelo);
+      color: var(--bp-gelo);
+      font-size: var(--fs-sm);
+      font-weight: 800;
+      letter-spacing: 0.35px;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: all 0.18s ease;
+    }
+
+    .btn-clear-filters:hover {
+      border-color: var(--bp-azul-glow);
+      background: var(--bp-azul-mid);
+    }
+
+    .dias-badges-group {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .dias-badge-item {
+      height: clamp(30px, 2.4vw, 35px);
+      padding: 0 var(--space-md);
+      border-radius: var(--radius-sm);
+      background: var(--bp-surface-solid);
+      border: 1px solid var(--bp-borda-azul);
+      color: var(--bp-gelo);
+      font-size: var(--fs-md);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .dias-badge-item i { color: var(--bp-azul-glow); }
+    .dias-badge-item.worked i { color: var(--bp-emerald); }
+
+    /* ================= CARDS & BORDA ANIMADA 360° ================= */
+    .card-3d-wrap {
+      perspective: clamp(900px, 95vw, 1300px);
+      height: 100%;
+    }
+
+    .card-surface {
+      --ty: 0px;
+      position: relative;
+      border-radius: var(--radius-xl);
+      background: var(--bp-surface);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--bp-borda-gelo);
+      box-shadow: var(--bp-shadow-card);
+      transform: translateY(var(--ty)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+      transition: transform 0.22s ease-out, border-color 0.24s ease, box-shadow 0.24s ease, background 0.25s ease;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .card-surface:hover {
+      --ty: -1.5px;
+      border-color: var(--bp-borda-azul);
+      box-shadow: var(--bp-shadow-hover);
+    }
+
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: calc(var(--radius-xl) + 1px);
+      padding: clamp(1.2px, 0.14vw, 1.8px);
+      background: conic-gradient(
+        from var(--border-angle),
+        transparent 0deg,
+        transparent 285deg,
+        rgba(56, 189, 248, 0.45) 318deg,
+        var(--bp-azul-glow) 340deg,
+        var(--bp-royal) 354deg,
+        transparent 360deg
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: cardSeqLap 14s linear var(--seq-delay, 0s) infinite;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .kpi-card:hover::before {
+      animation: borderSpin360 3.2s linear infinite;
+      opacity: 1;
+    }
+
+    .chart-card::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: calc(var(--radius-xl) + 1px);
+      padding: clamp(1.2px, 0.14vw, 1.8px);
+      background: conic-gradient(
+        from var(--border-angle),
+        transparent 0deg,
+        transparent 282deg,
+        rgba(56, 189, 248, 0.45) 316deg,
+        var(--bp-azul-glow) 339deg,
+        var(--bp-royal) 354deg,
+        transparent 360deg
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 3;
+      transition: opacity 0.2s ease;
+    }
+
+    .chart-card:hover::before {
+      opacity: 1;
+      animation: borderSpin360 3.6s linear infinite;
+    }
+
+    .card-body {
+      position: relative;
+      z-index: 2;
+      padding: var(--space-lg) var(--space-xl);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* ================= LAYOUT PRINCIPAL GERENCIAL ================= */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.68fr 1fr;
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+
+    .left-column,
+    .right-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      height: 100%;
+    }
+
+    .top-kpis-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-md);
+    }
+
+    .exec-strip-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-md);
+    }
+
+    .card-header-title {
+      font-size: var(--fs-lg);
+      font-weight: 800;
+      color: var(--bp-gelo);
+    }
+
+    .card-header-sub {
+      font-size: var(--fs-xs);
+      font-weight: 600;
+      color: var(--bp-muted);
+    }
+
+    .kpi-label-top {
+      font-size: var(--fs-md);
+      font-weight: 700;
+      color: var(--bp-gelo-soft);
+      margin-bottom: var(--space-xs);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    .kpi-icon-pill {
+      width: clamp(24px, 2vw, 28px);
+      height: clamp(24px, 2vw, 28px);
+      border-radius: var(--radius-sm);
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid var(--bp-borda-azul);
+      color: var(--bp-azul-glow);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--fs-sm);
+    }
+
+    .kpi-icon-pill.royal {
+      background: rgba(37, 99, 235, 0.16);
+      border-color: rgba(37, 99, 235, 0.35);
+      color: var(--bp-royal);
+    }
+
+    .kpi-icon-pill.amber {
+      background: rgba(245, 158, 11, 0.15);
+      border-color: rgba(245, 158, 11, 0.38);
+      color: var(--bp-amber-dark);
+    }
+
+    .kpi-icon-pill.emerald {
+      background: rgba(16, 185, 129, 0.15);
+      border-color: rgba(16, 185, 129, 0.38);
+      color: var(--bp-emerald);
+    }
+
+    .kpi-val-main {
+      font-size: var(--fs-kpi);
+      font-weight: 900;
+      letter-spacing: -0.4px;
+      color: var(--bp-gelo);
+    }
+
+    .kpi-footer-meta {
+      margin-top: var(--space-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: var(--fs-xs);
+      color: var(--bp-muted);
+    }
+
+    .pill-up {
+      color: var(--bp-emerald);
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: var(--fs-xs);
+    }
+
+    .pill-down {
+      color: var(--bp-rose);
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: var(--fs-xs);
+    }
+
+    .line-legend-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--bp-gelo-soft);
+      font-weight: 600;
+    }
+
+    .line-legend-inline span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot-blue { width: 7px; height: 7px; border-radius: 50%; background: var(--bp-azul-glow); }
+    .dot-prev { width: 7px; height: 7px; border-radius: 50%; background: var(--bp-gelo-soft); }
+
+    .chart-header-bar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      background: var(--bp-surface-solid);
+      border: 1px solid var(--bp-borda-gelo);
+      border-radius: var(--radius-md);
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--bp-muted);
+      font-size: var(--fs-xs);
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--bp-azul-glow);
+      color: #ffffff;
+    }
+
+    /* ================= SUPERVISORES ================= */
+    .sup-profile-spotlight {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      border-radius: var(--radius-md);
+      background: var(--bp-azul-dark);
+      border: 1px solid var(--bp-borda-azul);
+    }
+
+    .sup-profile-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .sup-photo-frame {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1.5px solid var(--bp-azul-glow);
+      background: var(--bp-surface-solid);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sup-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .sup-photo-initials {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--bp-gelo);
+    }
+
+    .sup-profile-name {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--bp-gelo);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sup-profile-role {
+      font-size: 10.5px;
+      color: var(--bp-azul-glow);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .sup-profile-meta {
+      font-size: 10px;
+      color: var(--bp-muted);
+      margin-top: 2px;
+    }
+
+    .sup-profile-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .sup-profile-val {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--bp-gelo);
+    }
+
+    .sup-profile-badge {
+      display: inline-block;
+      margin-top: 3px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 9.5px;
+      font-weight: 800;
+      background: var(--bp-azul-glow);
+      color: #ffffff;
+    }
+
+    .sup-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 10px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .sup-item:hover,
+    .sup-item.active {
+      background: var(--bp-row-hover);
+      border-color: var(--bp-borda-azul);
+    }
+
+    .sup-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--bp-azul-dark);
+      border: 1px solid var(--bp-borda-azul);
+      color: var(--bp-gelo);
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .sup-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ANÉIS CONCÊNTRICOS */
+    .rings-widget-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      height: 245px;
+    }
+
+    .rings-canvas-box {
+      position: relative;
+      width: 184px;
+      height: 184px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .rings-center-label {
+      position: absolute;
+      text-align: center;
+      pointer-events: none;
+      max-width: 82px;
+      line-height: 1.15;
+    }
+
+    .rings-center-val {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--bp-gelo);
+    }
+
+    .rings-center-sub {
+      font-size: 8.5px;
+      color: var(--bp-azul-glow);
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .rings-bottom-legend {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      padding-top: 6px;
+      border-top: 1px solid var(--bp-borda-gelo);
+      text-align: left;
+    }
+
+    .ring-leg-val {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--bp-gelo);
+    }
+
+    .ring-leg-name {
+      font-size: 10px;
+      color: var(--bp-muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ring-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .mid-charts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+
+    /* VELOCÍMETRO */
+    .gauge-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      height: 245px;
+    }
+
+    .gauge-svg-wrap {
+      position: relative;
+      width: 240px;
+      height: 142px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      margin-top: 6px;
+    }
+
+    .gauge-center-txt {
+      position: absolute;
+      bottom: 6px;
+      text-align: center;
+    }
+
+    .gauge-pct {
+      font-size: 27px;
+      font-weight: 900;
+      color: var(--bp-gelo);
+      letter-spacing: -0.5px;
+    }
+
+    .gauge-sub {
+      font-size: 10.5px;
+      color: var(--bp-azul-glow);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .gauge-bottom-pair {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--bp-borda-gelo);
+      text-align: center;
+      font-size: 11px;
+    }
+
+    .ai-box {
+      margin-top: 10px;
+      padding: 12px 13px;
+      border-radius: var(--radius-md);
+      background: var(--bp-surface-solid);
+      border: 1px solid var(--bp-borda-azul);
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: var(--bp-gelo-soft);
+    }
+
+    .ai-box strong { color: var(--bp-gelo); }
+
+    .btn-ai-refresh {
+      margin-top: 10px;
+      width: 100%;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--bp-borda-azul);
+      background: var(--bp-azul-dark);
+      color: var(--bp-gelo);
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.18s ease;
+    }
+
+    .btn-ai-refresh:hover {
+      background: var(--bp-azul-glow);
+      color: #ffffff;
+      border-color: var(--bp-azul-glow);
+    }
+
+    /* ================= TABELA ZEBRADA GERENCIAL ================= */
+    .table-wrap {
+      position: relative;
+      overflow: auto;
+      max-height: 410px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--bp-borda-gelo);
+      background: var(--bp-table-wrap-bg);
+    }
+
+    .table-watermark {
+      position: sticky;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 408px;
+      pointer-events: none;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: -408px;
+    }
+
+    .table-watermark-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.11;
+      user-select: none;
+    }
+
+    .table-watermark-inner img {
+      max-height: 140px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .table-watermark-fallback {
+      display: none;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 900;
+      letter-spacing: 8px;
+      color: var(--bp-gelo);
+    }
+
+    table {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--fs-md);
+      background: transparent;
+    }
+
+    thead th {
+      text-align: left;
+      padding: var(--space-sm);
+      font-size: var(--fs-xs);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.45px;
+      color: var(--bp-gelo);
+      border-bottom: 1px solid var(--bp-borda-gelo);
+      position: sticky;
+      top: 0;
+      background: var(--bp-thead-bg);
+      z-index: 3;
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    thead th:hover { color: var(--bp-azul-glow); }
+
+    thead th.num, tbody td.num, tfoot td.num { text-align: right; }
+    thead th.center, tbody td.center, tfoot td.center { text-align: center; }
+
+    tbody td {
+      padding: var(--space-xs) var(--space-sm);
+      border-bottom: 1px solid var(--bp-borda-gelo);
+      color: var(--bp-gelo);
+    }
+
+    tbody tr:nth-child(odd) { background: var(--bp-row-odd); }
+    tbody tr:nth-child(even) { background: var(--bp-row-even); }
+    tbody tr:hover { background: var(--bp-row-hover); }
+
+    tfoot td {
+      padding: var(--space-sm);
+      font-weight: 800;
+      color: var(--bp-gelo);
+      border-top: 1px solid var(--bp-borda-azul);
+      background: var(--bp-tfoot-bg);
+    }
+
+    .c-blue    { color: var(--bp-azul-glow) !important; }
+    .c-emerald { color: var(--bp-emerald) !important; }
+    .c-amber   { color: var(--bp-amber-dark) !important; }
+    .c-rose    { color: var(--bp-rose) !important; }
+
+    .status-chip {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .status-atingida {
+      color: var(--bp-emerald);
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .status-parcial {
+      color: var(--bp-amber-dark);
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.32);
+    }
+
+    .status-nao-atingida {
+      color: var(--bp-rose);
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.32);
+    }
+
+    /* ================= DRAWER PORTAL ================= */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 5, 10, 0.65);
+      backdrop-filter: blur(3px);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .side-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: clamp(280px, 88vw, 390px);
+      height: 100vh;
+      z-index: 210;
+      background: var(--bp-surface-solid);
+      border-left: 1px solid var(--bp-borda-gelo);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      transform: translateX(100%);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .side-drawer.open { transform: translateX(0); }
+
+    .portal-nav-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-md);
+      border-radius: var(--radius-md);
+      text-decoration: none;
+      color: var(--bp-gelo);
+      background: var(--bp-black);
+      border: 1px solid var(--bp-borda-gelo);
+      font-size: var(--fs-lg);
+      font-weight: 700;
+      transition: all 0.18s ease;
+    }
+
+    .portal-nav-card:hover {
+      border-color: var(--bp-azul-glow);
+      background: var(--bp-azul-mid);
+    }
+
+    /* ================= RODAPÉ OFICIAL ================= */
+    .ellca-official-footer {
+      padding: var(--space-xs) 4px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: var(--fs-md);
+      color: var(--bp-muted);
+    }
+
+    .footer-system-text {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .footer-system-text strong {
+      color: var(--bp-gelo);
+      font-weight: 700;
+    }
+
+    .btn-footer-support {
+      height: 28px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: var(--bp-surface-solid);
+      border: 1px solid var(--bp-borda-gelo);
+      color: var(--bp-gelo-soft);
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+
+    .btn-footer-support:hover {
+      border-color: var(--bp-azul-glow);
+      color: var(--bp-azul-glow);
+    }
+
+    @media (max-width: 1180px) {
+      .filters-grid-top { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 1120px) {
+      .main-grid,
+      .mid-charts-grid,
+      .bottom-two-grid,
+      .exec-strip-grid { grid-template-columns: 1fr !important; }
+      .top-kpis-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 680px) {
+      .filters-grid-top { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- TOOLTIP FLUTUANTE -->
+  <div id="ellcaModernTooltip"></div>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+  <!-- DRAWER DO PORTAL -->
+  <aside class="side-drawer" id="portalDrawer" aria-label="Navegação do Portal">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; padding-bottom:var(--space-sm); border-bottom:1px solid var(--bp-borda-gelo);">
+      <div>
+        <div class="module-pill" style="margin-bottom:var(--space-xs);"><span class="dot"></span> PORTAL ELLCA</div>
+        <h2 style="font-size:var(--fs-lg); font-weight:800; color:var(--bp-gelo);">Módulos &amp; Atalhos</h2>
+      </div>
+      <button type="button" class="btn-back-circle" id="btnClosePortalDrawer"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:var(--space-xs);">
+      <a href="home.html" class="portal-nav-card"><span><i class="fa-solid fa-house" style="color:var(--bp-azul-glow); margin-right:var(--space-xs);"></i> Home</span><i class="fa-solid fa-chevron-right" style="font-size:var(--fs-xs);"></i></a>
+      <a href="programacao.html" class="portal-nav-card"><span><i class="fa-solid fa-calendar-check" style="color:var(--bp-azul-glow); margin-right:var(--space-xs);"></i> Programação</span><i class="fa-solid fa-chevron-right" style="font-size:var(--fs-xs);"></i></a>
+      <a href="producao.html" class="portal-nav-card"><span><i class="fa-solid fa-file-invoice" style="color:var(--bp-azul-glow); margin-right:var(--space-xs);"></i> Ordem de Serviço (OS)</span><i class="fa-solid fa-chevron-right" style="font-size:var(--fs-xs);"></i></a>
+      <a href="faturamento.html" class="portal-nav-card"><span><i class="fa-solid fa-coins" style="color:var(--bp-azul-glow); margin-right:var(--space-xs);"></i> Faturamento</span><i class="fa-solid fa-chevron-right" style="font-size:var(--fs-xs);"></i></a>
+      <a href="inspecoes.html" class="portal-nav-card"><span><i class="fa-solid fa-clipboard-check" style="color:var(--bp-azul-glow); margin-right:var(--space-xs);"></i> Inspeções</span><i class="fa-solid fa-chevron-right" style="font-size:var(--fs-xs);"></i></a>
+      <a href="gerencial.html" class="portal-nav-card"><span><i class="fa-solid fa-crown" style="color:var(--bp-azul-glow); margin-right:var(--space-xs);"></i> Gerencial</span><i class="fa-solid fa-chevron-right" style="font-size:var(--fs-xs);"></i></a>
+    </div>
+  </aside>
+
+  <div class="dashboard-container">
+
+    <!-- 1. BARRA SUPERIOR -->
+    <div class="top-navbar-collapse">
+      <header class="top-navbar">
+        <div class="nav-brand-side">
+          <a href="home.html" class="brand-logo" title="Ellca">
+            <img src="img/logo_ellca.png" alt="Logo Ellca"
+                 onload="this.style.display='block'; document.getElementById('logoFallback').style.display='none';"
+                 onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='inline-flex';" />
+            <span id="logoFallback" class="brand-fallback">
+              <i class="fa-solid fa-bolt" style="color:var(--bp-azul-glow);"></i> ELLCA
+            </span>
+          </a>
+
+          <span class="module-pill">
+            <span class="dot"></span>
+            INSPEÇÕES GERENCIAL · CAMPO &amp; BASE
+          </span>
+
+          <span class="user-avatar-ring" title="Rodrigo Lopes">RL</span>
+        </div>
+
+        <nav class="nav-links-side" aria-label="Menu do Portal">
+          <a href="home.html" class="top-nav-link"><i class="fa-solid fa-house"></i> HOME</a>
+          <a href="faturamento.html" class="top-nav-link"><i class="fa-solid fa-coins"></i> FATURAMENTO</a>
+          <a href="inspecoes.html" class="top-nav-link active"><i class="fa-solid fa-clipboard-check"></i> INSPEÇÕES</a>
+          <a href="gerencial.html" class="top-nav-link"><i class="fa-solid fa-crown"></i> GERENCIAL</a>
+
+          <button type="button" class="btn-portal-menu" id="btnAbrirPortalDrawer">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> PORTAL
+          </button>
+
+          <a href="home.html" class="btn-back-circle" title="Voltar"><i class="fa-solid fa-arrow-left"></i></a>
+        </nav>
+      </header>
+    </div>
+
+    <!-- 2. BANNER HERO & AÇÕES -->
+    <section class="hero-banner">
+      <div class="hero-top-split">
+        <div class="hero-title-row">
+          <div class="hero-icon-box">
+            <i class="fa-solid fa-clipboard-check"></i>
+          </div>
+          <div>
+            <h1 class="hero-main-title">INSPEÇÕES GERENCIAL — CAMPO &amp; BASE</h1>
+            <p class="hero-subtitle">Acompanhamento executivo de metas, aderência por modalidade, saldo operacional e ranking por supervisor</p>
+          </div>
+        </div>
+
+        <span class="live-badge tabular" id="liveClockBadge">
+          <i class="fa-solid fa-circle-check"></i>
+          <span id="liveClockTxt">Base 2026 · --:--</span>
+        </span>
+      </div>
+
+      <div class="hero-actions-row">
+        <button type="button" class="hero-btn theme-switch-btn" id="btnToggleTheme" title="Alternar entre Dark e Light">
+          <i class="fa-solid fa-sun" id="iconToggleTheme"></i>
+          <span id="txtToggleTheme">TEMA LIGHT</span>
+        </button>
+
+        <button type="button" class="hero-btn" id="btnAtualizarDados">
+          <i class="fa-solid fa-rotate"></i> ATUALIZAR
+        </button>
+
+        <button type="button" class="hero-btn gelo-solid" id="btnExportarCSV">
+          <i class="fa-solid fa-file-csv"></i> EXPORTAR CSV
+        </button>
+
+        <button type="button" class="hero-btn" id="btnToggleMenu">
+          <i class="fa-solid fa-eye-slash" id="iconToggleMenu"></i>
+          <span id="txtToggleMenu">OCULTAR MENU</span>
+        </button>
+
+        <a href="https://docs.google.com/spreadsheets/d/1vsnDtGcfutoT_UJB0YLcj6FbF5snPhak2i3Qfjed9V8/edit?gid=0#gid=0"
+           id="linkEditarPlanilha" target="_blank" rel="noopener noreferrer" class="hero-btn amber-outline">
+          <i class="fa-solid fa-pen-to-square"></i> ABRIR PLANILHA
+        </a>
+      </div>
+    </section>
+
+    <!-- 3. PAINEL DE FILTROS -->
+    <div class="filters-collapse">
+      <div class="filters-panel">
+        <div class="filters-grid-top">
+
+          <div class="filter-field" data-ms-field="ano">
+            <label><i class="fa-regular fa-calendar"></i> ANO</label>
+            <button type="button" class="multi-select-trigger" id="msTrigger_ano">
+              <span id="msLabel_ano">Todos os Anos</span>
+              <i class="fa-solid fa-chevron-down" style="font-size:10px; color:var(--bp-muted);"></i>
+            </button>
+            <div class="multi-select-dropdown" id="msDropdown_ano">
+              <div class="multi-select-actions">
+                <button type="button" class="multi-select-mini-btn" data-ms-all="ano">Todos</button>
+                <button type="button" class="multi-select-mini-btn uncheck" data-ms-none="ano">Desmarcar</button>
+              </div>
+              <div class="multi-select-list" id="msList_ano"></div>
+            </div>
+          </div>
+
+          <div class="filter-field" data-ms-field="mes">
+            <label><i class="fa-regular fa-calendar-check"></i> MÊS</label>
+            <button type="button" class="multi-select-trigger" id="msTrigger_mes">
+              <span id="msLabel_mes">Todos os Meses</span>
+              <i class="fa-solid fa-chevron-down" style="font-size:10px; color:var(--bp-muted);"></i>
+            </button>
+            <div class="multi-select-dropdown" id="msDropdown_mes">
+              <div class="multi-select-actions">
+                <button type="button" class="multi-select-mini-btn" data-ms-all="mes">Todos</button>
+                <button type="button" class="multi-select-mini-btn uncheck" data-ms-none="mes">Desmarcar</button>
+              </div>
+              <div class="multi-select-list" id="msList_mes"></div>
+            </div>
+          </div>
+
+          <div class="filter-field" data-ms-field="supervisor">
+            <label><i class="fa-solid fa-user-tie"></i> SUPERVISOR</label>
+            <button type="button" class="multi-select-trigger" id="msTrigger_supervisor">
+              <span id="msLabel_supervisor">Todos os Supervisores</span>
+              <i class="fa-solid fa-chevron-down" style="font-size:10px; color:var(--bp-muted);"></i>
+            </button>
+            <div class="multi-select-dropdown" id="msDropdown_supervisor">
+              <div class="multi-select-actions">
+                <button type="button" class="multi-select-mini-btn" data-ms-all="supervisor">Todos</button>
+                <button type="button" class="multi-select-mini-btn uncheck" data-ms-none="supervisor">Desmarcar</button>
+              </div>
+              <div class="multi-select-list" id="msList_supervisor"></div>
+            </div>
+          </div>
+
+          <div class="filter-field">
+            <label><i class="fa-solid fa-sliders"></i> MODALIDADE</label>
+            <select id="filtroModalidade" class="filter-control">
+              <option value="TODOS">Campo + Base (Consolidado)</option>
+              <option value="CAMPO">Apenas Inspeções de Campo</option>
+              <option value="BASE">Apenas Inspeções de Base</option>
+            </select>
+          </div>
+
+          <div class="filter-field">
+            <label><i class="fa-solid fa-flag-checkered"></i> STATUS</label>
+            <select id="filtroStatus" class="filter-control">
+              <option value="TODOS">Todos os Status</option>
+              <option value="Atingida">Atingida (≥ 100%)</option>
+              <option value="Parcial">Parcial (80% – 99,9%)</option>
+              <option value="Não Atingida">Não Atingida (&lt; 80%)</option>
+            </select>
+          </div>
+
+        </div>
+
+        <div class="filters-grid-bottom">
+          <div class="filter-field" style="min-width: 240px;">
+            <label><i class="fa-solid fa-magnifying-glass"></i> BUSCA RÁPIDA</label>
+            <input type="text" id="buscaRapida" class="filter-control" placeholder="Supervisor, mês ou status..." />
+          </div>
+
+          <button type="button" class="btn-clear-filters" id="btnLimparFiltros">
+            <i class="fa-solid fa-filter-circle-xmark"></i> LIMPAR FILTROS
+          </button>
+
+          <div class="dias-badges-group tabular">
+            <div class="dias-badge-item" id="badgeCampoResumo">
+              <i class="fa-solid fa-compass"></i> Campo: 159/158 (100,6%)
+            </div>
+            <div class="dias-badge-item worked" id="badgeBaseResumo">
+              <i class="fa-solid fa-building"></i> Base: 88/102 (86,3%)
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. GRADE PRINCIPAL GERENCIAL -->
+    <div class="main-grid">
+      <div class="left-column">
+        <div class="top-kpis-grid tabular">
+          <div class="card-3d-wrap">
+            <div class="card-surface kpi-card" style="--seq-delay: 0s;">
+              <div class="card-body">
+                <div class="kpi-label-top">
+                  <span>Meta de Inspeções</span>
+                  <span class="kpi-icon-pill royal"><i class="fa-solid fa-bullseye"></i></span>
+                </div>
+                <div class="kpi-val-main" id="kpiMeta">260</div>
+                <div class="kpi-footer-meta">
+                  <span id="subMetaDetalhe">158 Campo · 102 Base</span>
+                  <span id="subQtdRegistros">14 registros</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-3d-wrap">
+            <div class="card-surface kpi-card" style="--seq-delay: -9.3s;">
+              <div class="card-body">
+                <div class="kpi-label-top">
+                  <span>Realizado Total</span>
+                  <span class="kpi-icon-pill"><i class="fa-solid fa-check-double"></i></span>
+                </div>
+                <div class="kpi-val-main" id="kpiRealizado">247</div>
+                <div class="kpi-footer-meta">
+                  <span id="subRealDetalhe">159 Campo · 88 Base</span>
+                  <span class="pill-down tabular" id="badgeAderenciaKpi">95,0%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-3d-wrap">
+            <div class="card-surface kpi-card" style="--seq-delay: -4.6s;">
+              <div class="card-body">
+                <div class="kpi-label-top">
+                  <span>Saldo (Realizado − Meta)</span>
+                  <span class="kpi-icon-pill emerald"><i class="fa-solid fa-scale-balanced"></i></span>
+                </div>
+                <div class="kpi-val-main c-rose" id="kpiSaldo">-13</div>
+                <div class="kpi-footer-meta">
+                  <span id="subSaldoDetalhe">Campo +1 · Base -14</span>
+                  <span class="pill-down tabular" id="badgeStatusKpi">PARCIAL</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAIXA GERENCIAL: CAMPO VS. BASE -->
+        <div class="exec-strip-grid tabular">
+          <div class="card-3d-wrap">
+            <div class="card-surface kpi-card" style="--seq-delay: -2.2s;">
+              <div class="card-body">
+                <div class="kpi-label-top">
+                  <span>Aderência Inspeções de Campo</span>
+                  <span class="kpi-icon-pill emerald"><i class="fa-solid fa-location-dot"></i></span>
+                </div>
+                <div class="kpi-val-main c-emerald" id="kpiPctCampo">100,6%</div>
+                <div class="kpi-footer-meta">
+                  <span id="subCampoMetaReal">159 realizados de 158 meta</span>
+                  <span class="pill-up" id="badgeCampoStatus">+1 SALDO</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-3d-wrap">
+            <div class="card-surface kpi-card" style="--seq-delay: -7.1s;">
+              <div class="card-body">
+                <div class="kpi-label-top">
+                  <span>Aderência Inspeções de Base</span>
+                  <span class="kpi-icon-pill amber"><i class="fa-solid fa-briefcase"></i></span>
+                </div>
+                <div class="kpi-val-main c-amber" id="kpiPctBase">86,3%</div>
+                <div class="kpi-footer-meta">
+                  <span id="subBaseMetaReal">88 realizados de 102 meta</span>
+                  <span class="pill-down" id="badgeBaseStatus">-14 GAP</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- GRÁFICO PRINCIPAL -->
+        <div class="card-3d-wrap" style="flex:1;">
+          <div class="card-surface chart-card">
+            <div class="card-body">
+              <div class="chart-header-bar tabular">
+                <div>
+                  <div class="card-header-sub" id="tituloCurva">Comparativo Meta vs. Realizado por Supervisor</div>
+                  <div style="display:flex; align-items:center; gap:10px; margin-top:4px;">
+                    <span style="font-size:22px; font-weight:900; letter-spacing:-0.4px;" id="valorDestaqueCurva">247 insp.</span>
+                    <span class="pill-down" id="badgeDeltaCurva">95,0%</span>
+                  </div>
+                  <div class="line-legend-inline">
+                    <span><i class="dot-blue"></i> Realizado</span>
+                    <span><i class="dot-prev"></i> Meta</span>
+                  </div>
+                </div>
+
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <button type="button" class="btn-chart-label" data-chart-label="principal" title="Mostrar ou ocultar rótulos deste gráfico">
+                    <i class="fa-solid fa-tag"></i> <span>Rótulos</span>
+                  </button>
+
+                  <div class="seg-group" id="seletorSerie">
+                    <button type="button" class="seg-btn active" data-serie="supervisor">Por Supervisor</button>
+                    <button type="button" class="seg-btn" data-serie="mes">Por Mês</button>
+                    <button type="button" class="seg-btn" data-serie="saldo">Saldo Líquido</button>
+                  </div>
+                </div>
+              </div>
+
+              <div style="height: 255px; width: 100%;">
+                <canvas id="chartInspecoesPrincipal"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="right-column">
+        <!-- LEITURA GERENCIAL -->
+        <div class="card-3d-wrap">
+          <div class="card-surface chart-card">
+            <div class="card-body tabular">
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+                <span class="card-header-title" style="color:var(--bp-azul-glow);">
+                  <i class="fa-solid fa-microchip"></i> Leitura Gerencial (IA)
+                </span>
+                <span class="pill-down" id="pctGlobalSideTxt">95,0% global</span>
+              </div>
+
+              <div style="display:flex; align-items:baseline; gap:10px;">
+                <span style="font-size:22px; font-weight:900; letter-spacing:-0.4px;" id="kpiRealizadoSide">247</span>
+                <span style="font-size:11px; color:var(--bp-muted);" id="statusRitmoTxt">Campo superado · Base com gap</span>
+              </div>
+
+              <div class="ai-box" id="textoInsightIA">
+                Carregando leitura gerencial das inspeções de Campo e Base...
+              </div>
+
+              <button type="button" class="btn-ai-refresh" id="btnGerarInsightIA">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Alternar Ângulo Gerencial
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD SUPERVISORES -->
+        <div class="card-3d-wrap" style="flex:1;">
+          <div class="card-surface chart-card">
+            <div class="card-body tabular">
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+                <span class="card-header-title">Supervisores</span>
+                <span class="card-header-sub">Clique p/ filtrar</span>
+              </div>
+
+              <div class="sup-profile-spotlight" id="supSpotlightCard">
+                <div class="sup-profile-left">
+                  <div class="sup-photo-frame" id="supPhotoFrame">
+                    <img id="supPhotoImg" src="" alt="Foto Supervisor" style="display:none;" />
+                    <span class="sup-photo-initials" id="supPhotoInitials">SP</span>
+                  </div>
+                  <div style="min-width:0;">
+                    <div class="sup-profile-name" id="supSpotlightName">Visão Geral · Supervisão</div>
+                    <div class="sup-profile-role" id="supSpotlightRole">Inspeções Campo &amp; Base · Ellca</div>
+                    <div class="sup-profile-meta" id="supSpotlightMeta">Selecione um supervisor abaixo</div>
+                  </div>
+                </div>
+                <div class="sup-profile-right">
+                  <div class="sup-profile-val" id="supSpotlightVal">247</div>
+                  <span class="sup-profile-badge" id="supSpotlightBadge">95,0%</span>
+                </div>
+              </div>
+
+              <div id="listaSupervisoresRight" style="display:flex; flex-direction:column; gap:4px; max-height:205px; overflow-y:auto;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. GRADE MÉDIA -->
+    <div class="mid-charts-grid tabular">
+      <div class="card-3d-wrap">
+        <div class="card-surface chart-card">
+          <div class="card-body">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
+              <span class="card-header-title">Velocímetro de Aderência</span>
+              <span class="card-header-sub" style="color:var(--bp-azul-glow);">Consolidado</span>
+            </div>
+
+            <div class="gauge-box">
+              <div class="gauge-svg-wrap">
+                <svg viewBox="0 0 240 140" width="236" height="138">
+                  <defs>
+                    <linearGradient id="blueGaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="var(--bp-gauge-stop-0)" />
+                      <stop offset="32%" stop-color="var(--bp-gauge-stop-1)" />
+                      <stop offset="72%" stop-color="var(--bp-gauge-stop-2)" />
+                      <stop offset="100%" stop-color="var(--bp-gauge-stop-3)" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M 20 120 A 100 100 0 0 1 220 120"
+                        fill="none" stroke="var(--bp-gauge-track)" stroke-width="16" stroke-linecap="round" />
+                  <path id="gaugeArcPath" d="M 20 120 A 100 100 0 0 1 220 120"
+                        fill="none" stroke="url(#blueGaugeGrad)" stroke-width="16"
+                        stroke-dasharray="314" stroke-dashoffset="314" stroke-linecap="round" />
+                </svg>
+                <div class="gauge-center-txt">
+                  <div class="gauge-pct" id="gaugePctValue">95,0%</div>
+                  <div class="gauge-sub">Aderência Meta</div>
+                </div>
+              </div>
+
+              <div class="gauge-bottom-pair">
+                <div>
+                  <strong class="c-rose" id="gaugeSaldoTxt">-13</strong>
+                  <div style="font-size:10px; color:var(--bp-muted);">Saldo Geral</div>
+                </div>
+                <div>
+                  <strong class="c-emerald" id="gaugeCampoPctTxt">100,6%</strong>
+                  <div style="font-size:10px; color:var(--bp-muted);">Aderência Campo</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-3d-wrap">
+        <div class="card-surface chart-card">
+          <div class="card-body">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
+              <span class="card-header-title">Participação Campo vs. Base</span>
+              <span class="card-header-sub" style="background:var(--bp-surface-solid); border:1px solid var(--bp-borda-gelo); padding:3px 9px; border-radius:7px;">Realizado</span>
+            </div>
+
+            <div class="rings-widget-wrap">
+              <div class="rings-canvas-box">
+                <canvas id="chartAneisModalidade"></canvas>
+                <div class="rings-center-label">
+                  <div class="rings-center-val" id="ringsTotalCenter">247</div>
+                  <div class="rings-center-sub">Realizadas</div>
+                </div>
+              </div>
+
+              <div class="rings-bottom-legend" id="ringsLegendBottom"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-3d-wrap">
+        <div class="card-surface chart-card">
+          <div class="card-body">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+              <span class="card-header-title">Ranking Supervisores (Realizado)</span>
+              <button type="button" class="btn-chart-label" data-chart-label="barrasSup" title="Mostrar ou ocultar rótulos deste gráfico">
+                <i class="fa-solid fa-tag"></i> <span>Rótulos</span>
+              </button>
+            </div>
+            <div style="height: 245px; width: 100%;">
+              <canvas id="chartBarrasSupervisores"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. GRADE INFERIOR -->
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:var(--space-lg);" class="bottom-two-grid">
+      <div class="card-3d-wrap">
+        <div class="card-surface chart-card">
+          <div class="card-body">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+              <span class="card-header-title">Evolução Mensal: Campo vs. Base</span>
+              <button type="button" class="btn-chart-label" data-chart-label="evolMensal" title="Mostrar ou ocultar rótulos deste gráfico">
+                <i class="fa-solid fa-tag"></i> <span>Rótulos</span>
+              </button>
+            </div>
+            <div style="height: 225px; width: 100%;">
+              <canvas id="chartEvolucaoMensal"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-3d-wrap">
+        <div class="card-surface chart-card">
+          <div class="card-body">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+              <span class="card-header-title">Aderência (%) por Supervisor</span>
+              <button type="button" class="btn-chart-label" data-chart-label="aderSup" title="Mostrar ou ocultar rótulos deste gráfico">
+                <i class="fa-solid fa-tag"></i> <span>Rótulos</span>
+              </button>
+            </div>
+            <div style="height: 225px; width: 100%;">
+              <canvas id="chartAderenciaSupervisor"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. TABELA GERENCIAL CONSOLIDADA -->
+    <div class="card-3d-wrap">
+      <div class="card-surface chart-card">
+        <div class="card-body tabular">
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <div>
+              <span class="card-header-title">Detalhamento Gerencial de Inspeções</span>
+              <div class="card-header-sub">Clique nos títulos das colunas para ordenar</div>
+            </div>
+            <span class="card-header-sub" id="qtdLinhasTabela">0 registros</span>
+          </div>
+
+          <div class="table-wrap">
+            <div class="table-watermark" aria-hidden="true">
+              <div class="table-watermark-inner">
+                <img src="img/logo_ellca.png" alt=""
+                     onload="this.style.display='block'; this.nextElementSibling.style.display='none';"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                <span class="table-watermark-fallback">ELLCA</span>
+              </div>
+            </div>
+
+            <table>
+              <thead>
+                <tr>
+                  <th data-sort="mes">Mês</th>
+                  <th data-sort="supervisor">Supervisor</th>
+                  <th class="num" data-sort="metaCampo">Meta Campo</th>
+                  <th class="num" data-sort="realCampo">Real Campo</th>
+                  <th class="num" data-sort="pctCampo">% Campo</th>
+                  <th class="num" data-sort="metaBase">Meta Base</th>
+                  <th class="num" data-sort="realBase">Real Base</th>
+                  <th class="num" data-sort="pctBase">% Base</th>
+                  <th class="num" data-sort="metaTotal">Meta Total</th>
+                  <th class="num" data-sort="realTotal">Real Total</th>
+                  <th class="num" data-sort="pctTotal">% Total</th>
+                  <th class="num" data-sort="saldoTotal">Saldo</th>
+                  <th class="center" data-sort="status">Status</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyInspecoes"></tbody>
+              <tfoot id="tfootInspecoes"></tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8. RODAPÉ OFICIAL -->
+    <footer class="ellca-official-footer">
+      <span class="footer-system-text">
+        <i class="fa-solid fa-shield-halved" style="color:var(--bp-azul-glow);"></i>
+        Sistema ELLCA <strong>v3.4.0</strong> • Módulo Gerencial: <strong>Inspeções (Campo &amp; Base)</strong>
+      </span>
+      <a href="#suporte" id="btnSuporteFooter" class="btn-footer-support">
+        <i class="fa-solid fa-headset" style="color:var(--bp-azul-glow);"></i> Suporte
+      </a>
+    </footer>
+
+  </div>
+
+<script>
+  // Opcional: informe um endpoint JSON do Apps Script caso queira sincronização remota automática
+  const API_URL = "";
+  const PLANILHA_URL = "https://docs.google.com/spreadsheets/d/1vsnDtGcfutoT_UJB0YLcj6FbF5snPhak2i3Qfjed9V8/edit?gid=0#gid=0";
+
+  const FOTOS_SUPERVISORES = {};
+
+  const DADOS_INICIAIS_INSPECOES = [
+    { ano: 2026, mes: "NOVEMBRO", supervisor: "AMIEL",         metaCampo: 7,  realCampo: 7,  metaBase: 7, realBase: 7 },
+    { ano: 2026, mes: "NOVEMBRO", supervisor: "ADRIANO",       metaCampo: 8,  realCampo: 9,  metaBase: 8, realBase: 8 },
+    { ano: 2026, mes: "NOVEMBRO", supervisor: "JULIO",         metaCampo: 8,  realCampo: 8,  metaBase: 8, realBase: 4 },
+    { ano: 2026, mes: "NOVEMBRO", supervisor: "ELENILSON",     metaCampo: 7,  realCampo: 5,  metaBase: 7, realBase: 6 },
+    { ano: 2026, mes: "NOVEMBRO", supervisor: "JANILSON",      metaCampo: 5,  realCampo: 4,  metaBase: 5, realBase: 6 },
+    { ano: 2026, mes: "NOVEMBRO", supervisor: "WALBER NOVAIS", metaCampo: 22, realCampo: 22, metaBase: 8, realBase: 7 },
+    { ano: 2026, mes: "NOVEMBRO", supervisor: "JOSE CARLOS",   metaCampo: 22, realCampo: 25, metaBase: 8, realBase: 9 },
+    { ano: 2026, mes: "DEZEMBRO", supervisor: "AMIEL",         metaCampo: 7,  realCampo: 10, metaBase: 7, realBase: 7 },
+    { ano: 2026, mes: "DEZEMBRO", supervisor: "ADRIANO",       metaCampo: 8,  realCampo: 5,  metaBase: 8, realBase: 8 },
+    { ano: 2026, mes: "DEZEMBRO", supervisor: "JULIO",         metaCampo: 8,  realCampo: 6,  metaBase: 8, realBase: 8 },
+    { ano: 2026, mes: "DEZEMBRO", supervisor: "ELENILSON",     metaCampo: 7,  realCampo: 9,  metaBase: 7, realBase: 6 },
+    { ano: 2026, mes: "DEZEMBRO", supervisor: "JANILSON",      metaCampo: 5,  realCampo: 4,  metaBase: 5, realBase: 6 },
+    { ano: 2026, mes: "DEZEMBRO", supervisor: "WALBER NOVAIS", metaCampo: 22, realCampo: 23, metaBase: 8, realBase: 4 },
+    { ano: 2026, mes: "DEZEMBRO", supervisor: "JOSE CARLOS",   metaCampo: 22, realCampo: 22, metaBase: 8, realBase: 2 }
+  ];
+
+  const ORDEM_MESES = ["JANEIRO", "FEVEREIRO", "MARÇO", "ABRIL", "MAIO", "JUNHO", "JULHO", "AGOSTO", "SETEMBRO", "OUTUBRO", "NOVEMBRO", "DEZEMBRO"];
+
+  let rawInspecoes = [];
+  let serieAtiva = "supervisor";
+  let variacaoIA = 0;
+  let charts = {};
+  let ultimoEstado = null;
+  let sortColuna = "realTotal";
+  let sortAsc = false;
+
+  const multiFiltros = {
+    ano:        { disponiveis: [], selecionados: new Set(), nomeTodos: "Todos os Anos" },
+    mes:        { disponiveis: [], selecionados: new Set(), nomeTodos: "Todos os Meses" },
+    supervisor: { disponiveis: [], selecionados: new Set(), nomeTodos: "Todos os Supervisores" }
+  };
+
+  const rotulosAtivos = {
+    principal: true,
+    barrasSup: true,
+    evolMensal: true,
+    aderSup: true
+  };
+
+  function getTemaAtual() {
+    return document.documentElement.getAttribute("data-theme") || "obsidian";
+  }
+
+  function getPalette() {
+    const isLight = getTemaAtual() === "glacier";
+    return {
+      isLight,
+      glow: isLight ? "#0284c7" : "#38bdf8",
+      royal: isLight ? "#1d4ed8" : "#2563eb",
+      midBlue: isLight ? "#3b82f6" : "#1d4ed8",
+      emerald: isLight ? "#059669" : "#34d399",
+      amber: isLight ? "#d97706" : "#f59e0b",
+      textPrimary: isLight ? "#0f172a" : "#f1f5f9",
+      textMuted: isLight ? "#475569" : "#94a3b8",
+      metaBar0: isLight ? "#cbd5e1" : "#04060c",
+      metaBar1: isLight ? "#94a3b8" : "#081833",
+      metaBar2: isLight ? "#64748b" : "#0f2954",
+      ringColors: isLight ? ["#0284c7", "#1d4ed8"] : ["#38bdf8", "#2563eb"],
+      ringBorders: isLight ? ["rgba(2,132,199,0.45)", "rgba(29,78,216,0.45)"] : ["rgba(125,211,252,0.65)", "rgba(96,165,250,0.5)"],
+      ringTrack: isLight ? "rgba(226, 232, 240, 0.8)" : "rgba(8, 24, 51, 0.65)",
+      ringSliceBorder: isLight ? "rgba(255, 255, 255, 0.9)" : "rgba(12, 18, 32, 0.85)"
+    };
+  }
+
+  function aplicarTema(tema, reRenderizar = false) {
+    document.documentElement.setAttribute("data-theme", tema);
+    try { localStorage.setItem("ellca_inspecoes_theme", tema); } catch (e) {}
+
+    const ico = document.getElementById("iconToggleTheme");
+    const txt = document.getElementById("txtToggleTheme");
+    if (tema === "glacier") {
+      ico.className = "fa-solid fa-moon";
+      txt.textContent = "TEMA DARK";
+    } else {
+      ico.className = "fa-solid fa-sun";
+      txt.textContent = "TEMA LIGHT";
+    }
+
+    if (reRenderizar && ultimoEstado) {
+      atualizarDashboard();
+    }
+  }
+
+  (function initTemaSalvo() {
+    let salvo = "obsidian";
+    try { salvo = localStorage.getItem("ellca_inspecoes_theme") || "obsidian"; } catch (e) {}
+    aplicarTema(salvo === "glacier" ? "glacier" : "obsidian", false);
+  })();
+
+  document.getElementById("btnToggleTheme").addEventListener("click", () => {
+    const proximo = getTemaAtual() === "obsidian" ? "glacier" : "obsidian";
+    aplicarTema(proximo, true);
+  });
+
+  Chart.register(ChartDataLabels);
+
+  const neonGlowPlugin = {
+    id: "neonGlowPlugin",
+    beforeDatasetDraw(chart, args) {
+      const { ctx } = chart;
+      const pal = getPalette();
+      if (chart.config.type === "doughnut" || pal.isLight) return;
+      if (args.index === 1 || (chart.config.type === "bar" && chart.data.datasets.length === 1)) {
+        ctx.save();
+        ctx.shadowColor = "rgba(56, 189, 248, 0.34)";
+        ctx.shadowBlur = 12;
+      }
+    },
+    afterDatasetDraw(chart) {
+      if (!getPalette().isLight && chart.config.type !== "doughnut") {
+        chart.ctx.restore();
+      }
+    }
+  };
+  Chart.register(neonGlowPlugin);
+
+  const fmtInt = (v) => Number(v || 0).toLocaleString("pt-BR");
+  const fmtPct = (v) => `${Number(v || 0).toFixed(1).replace(".", ",")}%`;
+  const fmtSaldo = (v) => `${Number(v) > 0 ? "+" : ""}${Number(v || 0).toLocaleString("pt-BR")}`;
+
+  function classificarStatus(pct) {
+    if (pct >= 100) return "Atingida";
+    if (pct >= 80) return "Parcial";
+    return "Não Atingida";
+  }
+
+  function externalModernTooltip(context) {
+    const { chart, tooltip } = context;
+    const el = document.getElementById("ellcaModernTooltip");
+    const pal = getPalette();
+
+    if (tooltip.opacity === 0) {
+      el.classList.remove("visible");
+      return;
+    }
+
+    const title = (tooltip.title && tooltip.title[0]) || "";
+    const dataPoints = tooltip.dataPoints || [];
+    if (!dataPoints.length) return;
+
+    let rowsHtml = "";
+    let valReal = null;
+    let valMeta = null;
+
+    dataPoints.forEach(dp => {
+      if (chart.config.type === "doughnut" && dp.dataIndex === 1) return;
+      const label = dp.dataset.label || dp.label || "";
+      const rawVal = typeof dp.parsed === "object" && dp.parsed !== null
+        ? (chart.options.indexAxis === "y" ? dp.parsed.x : dp.parsed.y)
+        : dp.parsed;
+
+      const isMeta = label.toLowerCase().includes("meta");
+      const isPct = label.toLowerCase().includes("%") || label.toLowerCase().includes("aderência");
+      const dotColor = isMeta ? pal.textMuted : pal.glow;
+
+      if (isMeta) valMeta = rawVal;
+      else if (!isPct) valReal = rawVal;
+
+      const formatted = isPct ? fmtPct(rawVal) : `${fmtInt(rawVal)} insp.`;
+      rowsHtml += `
+        <div class="tt-row">
+          <span class="tt-label-wrap">
+            <span class="tt-dot" style="background:${dotColor};"></span>
+            <span>${label}</span>
+          </span>
+          <span class="tt-val">${formatted}</span>
+        </div>
+      `;
+    });
+
+    let footerHtml = "";
+    if (valReal !== null && valMeta !== null && valMeta > 0) {
+      const pct = ((valReal / valMeta) * 100).toFixed(1).replace(".", ",");
+      const saldo = valReal - valMeta;
+      const corPct = valReal >= valMeta ? "var(--bp-emerald)" : "var(--bp-rose)";
+      footerHtml = `
+        <div class="tt-footer-pill">
+          <span>Aderência · Saldo ${fmtSaldo(saldo)}</span>
+          <strong style="color:${corPct};">${pct}%</strong>
+        </div>
+      `;
+    }
+
+    el.innerHTML = `
+      <div class="tt-header">
+        <span>${title || "Detalhe"}</span>
+        <i class="fa-solid fa-clipboard-check" style="color:var(--bp-azul-glow); font-size:10px;"></i>
+      </div>
+      ${rowsHtml}
+      ${footerHtml}
+    `;
+
+    const rect = chart.canvas.getBoundingClientRect();
+    const ttWidth = el.offsetWidth || 220;
+    const ttHeight = el.offsetHeight || 95;
+
+    let left = rect.left + tooltip.caretX + 14;
+    let top = rect.top + tooltip.caretY - ttHeight / 2;
+
+    if (left + ttWidth > window.innerWidth - 14) {
+      left = rect.left + tooltip.caretX - ttWidth - 14;
+    }
+    if (top < 12) top = 12;
+    if (top + ttHeight > window.innerHeight - 12) {
+      top = window.innerHeight - ttHeight - 12;
+    }
+
+    el.style.left = `${left}px`;
+    el.style.top = `${top}px`;
+    el.classList.add("visible");
+  }
+
+  function obterCaminhoFotoSupervisor(nome) {
+    if (!nome) return "";
+    if (FOTOS_SUPERVISORES[nome]) return FOTOS_SUPERVISORES[nome];
+    const slug = nome
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase().trim().replace(/[^a-z0-9]+/g, "_");
+    return `img/supervisores/${slug}.jpg`;
+  }
+
+  function atualizarRelogioAoVivo() {
+    const agora = new Date();
+    const hh = String(agora.getHours()).padStart(2, "0");
+    const mm = String(agora.getMinutes()).padStart(2, "0");
+    document.getElementById("liveClockTxt").textContent = `Base 2026 · ${hh}:${mm}`;
+  }
+  atualizarRelogioAoVivo();
+  setInterval(atualizarRelogioAoVivo, 30000);
+
+  const backdrop = document.getElementById("drawerBackdrop");
+  const pDrawer = document.getElementById("portalDrawer");
+  const closeDrawer = () => { backdrop.classList.remove("open"); pDrawer.classList.remove("open"); };
+  document.getElementById("btnAbrirPortalDrawer").addEventListener("click", () => { backdrop.classList.add("open"); pDrawer.classList.add("open"); });
+  document.getElementById("btnClosePortalDrawer").addEventListener("click", closeDrawer);
+  backdrop.addEventListener("click", closeDrawer);
+
+  document.querySelectorAll(".card-3d-wrap").forEach(wrap => {
+    const surface = wrap.querySelector(".card-surface");
+    if (!surface) return;
+    wrap.addEventListener("mousemove", (e) => {
+      const rect = wrap.getBoundingClientRect();
+      const nx = (e.clientX - rect.left) / rect.width - 0.5;
+      const ny = (e.clientY - rect.top) / rect.height - 0.5;
+      surface.style.setProperty("--ry", `${(nx * 2.2).toFixed(2)}deg`);
+      surface.style.setProperty("--rx", `${(-ny * 2.2).toFixed(2)}deg`);
+    });
+    wrap.addEventListener("mouseleave", () => {
+      surface.style.setProperty("--ry", "0deg");
+      surface.style.setProperty("--rx", "0deg");
+    });
+  });
+
+  function configurarDropdownsMultiSelect() {
+    Object.keys(multiFiltros).forEach(campo => {
+      const trigger = document.getElementById(`msTrigger_${campo}`);
+      const dropdown = document.getElementById(`msDropdown_${campo}`);
+
+      trigger.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const jaAberto = dropdown.classList.contains("open");
+        fecharTodosDropdownsMulti();
+        if (!jaAberto) {
+          dropdown.classList.add("open");
+          trigger.classList.add("open");
+        }
+      });
+
+      dropdown.addEventListener("click", (e) => e.stopPropagation());
+    });
+
+    document.addEventListener("click", fecharTodosDropdownsMulti);
+
+    document.querySelectorAll("[data-ms-all]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const campo = btn.getAttribute("data-ms-all");
+        const st = multiFiltros[campo];
+        st.selecionados = new Set(st.disponiveis.map(item => String(item.valor)));
+        sincronizarCheckboxesMulti(campo);
+        atualizarDashboard();
+      });
+    });
+
+    document.querySelectorAll("[data-ms-none]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const campo = btn.getAttribute("data-ms-none");
+        multiFiltros[campo].selecionados.clear();
+        sincronizarCheckboxesMulti(campo);
+        atualizarDashboard();
+      });
+    });
+  }
+
+  function fecharTodosDropdownsMulti() {
+    document.querySelectorAll(".multi-select-dropdown").forEach(d => d.classList.remove("open"));
+    document.querySelectorAll(".multi-select-trigger").forEach(t => t.classList.remove("open"));
+  }
+
+  function renderizarOpcoesMulti(campo, opcoes) {
+    const st = multiFiltros[campo];
+    st.disponiveis = opcoes;
+    st.selecionados = new Set(opcoes.map(o => String(o.valor)));
+
+    const listEl = document.getElementById(`msList_${campo}`);
+    listEl.innerHTML = opcoes.map(op => {
+      const valStr = String(op.valor);
+      return `
+        <label class="multi-select-option">
+          <input type="checkbox" value="${valStr}" checked />
+          <span title="${op.rotulo}">${op.rotulo}</span>
+        </label>
+      `;
+    }).join("");
+
+    listEl.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+      cb.addEventListener("change", () => {
+        if (cb.checked) st.selecionados.add(cb.value);
+        else st.selecionados.delete(cb.value);
+        atualizarTextoTriggerMulti(campo);
+        atualizarDashboard();
+      });
+    });
+
+    atualizarTextoTriggerMulti(campo);
+  }
+
+  function sincronizarCheckboxesMulti(campo) {
+    const st = multiFiltros[campo];
+    const listEl = document.getElementById(`msList_${campo}`);
+    listEl.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+      cb.checked = st.selecionados.has(cb.value);
+    });
+    atualizarTextoTriggerMulti(campo);
+  }
+
+  function atualizarTextoTriggerMulti(campo) {
+    const st = multiFiltros[campo];
+    const labelEl = document.getElementById(`msLabel_${campo}`);
+    const total = st.disponiveis.length;
+    const qtdSel = st.selecionados.size;
+
+    if (total === 0) {
+      labelEl.textContent = "Sem opções";
+      return;
+    }
+
+    if (qtdSel === 0 || qtdSel === total) {
+      labelEl.textContent = `${st.nomeTodos} (${total})`;
+      return;
+    }
+
+    const selecionadosOrdenados = st.disponiveis.filter(o => st.selecionados.has(String(o.valor)));
+    if (qtdSel === 1) {
+      labelEl.textContent = selecionadosOrdenados[0].rotulo;
+    } else if (qtdSel === 2) {
+      labelEl.textContent = `${selecionadosOrdenados[0].rotulo}, ${selecionadosOrdenados[1].rotulo}`;
+    } else {
+      labelEl.textContent = `${qtdSel} selecionados`;
+    }
+  }
+
+  function obterValoresAtivosMulti(campo) {
+    const st = multiFiltros[campo];
+    if (st.selecionados.size === 0 || st.selecionados.size === st.disponiveis.length) {
+      return new Set(st.disponiveis.map(o => String(o.valor)));
+    }
+    return st.selecionados;
+  }
+
+  function normalizarRegistros(lista) {
+    return (lista || []).map(r => {
+      const metaCampo = Number(r.metaCampo ?? r["META CAMPO"] ?? 0) || 0;
+      const realCampo = Number(r.realCampo ?? r["REALIZADO CAMPO"] ?? r["REAL CAMPO"] ?? 0) || 0;
+      const metaBase  = Number(r.metaBase ?? r["META BASE"] ?? 0) || 0;
+      const realBase  = Number(r.realBase ?? r["REALIZADO BASE"] ?? r["REAL BASE"] ?? 0) || 0;
+      const metaTotal = metaCampo + metaBase;
+      const realTotal = realCampo + realBase;
+      const pctCampo  = metaCampo > 0 ? (realCampo / metaCampo) * 100 : 0;
+      const pctBase   = metaBase > 0 ? (realBase / metaBase) * 100 : 0;
+      const pctTotal  = metaTotal > 0 ? (realTotal / metaTotal) * 100 : 0;
+      return {
+        ano: Number(r.ano ?? r["ANO"] ?? 2026),
+        mes: String(r.mes ?? r["MÊS"] ?? r["MES"] ?? "").trim().toUpperCase(),
+        supervisor: String(r.supervisor ?? r["SUPERVISOR"] ?? "").trim().toUpperCase(),
+        metaCampo,
+        realCampo,
+        pctCampo,
+        saldoCampo: realCampo - metaCampo,
+        metaBase,
+        realBase,
+        pctBase,
+        saldoBase: realBase - metaBase,
+        metaTotal,
+        realTotal,
+        pctTotal,
+        saldoTotal: realTotal - metaTotal,
+        status: classificarStatus(pctTotal)
+      };
+    }).filter(r => r.supervisor && r.mes);
+  }
+
+  async function carregarDados() {
+    const btnAtualizar = document.getElementById("btnAtualizarDados");
+    btnAtualizar.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i> ATUALIZANDO...`;
+
+    try {
+      if (API_URL) {
+        const resp = await fetch(API_URL);
+        const json = await resp.json();
+        const fonte = Array.isArray(json) ? json : (json.inspecoes || json.dados || []);
+        rawInspecoes = normalizarRegistros(fonte.length ? fonte : DADOS_INICIAIS_INSPECOES);
+      } else {
+        rawInspecoes = normalizarRegistros(DADOS_INICIAIS_INSPECOES);
+      }
+
+      popularFiltros();
+      atualizarDashboard();
+      atualizarRelogioAoVivo();
+    } catch (err) {
+      console.warn("Usando base gerencial consolidada:", err);
+      rawInspecoes = normalizarRegistros(DADOS_INICIAIS_INSPECOES);
+      popularFiltros();
+      atualizarDashboard();
+    } finally {
+      btnAtualizar.innerHTML = `<i class="fa-solid fa-rotate"></i> ATUALIZAR`;
+    }
+  }
+
+  function popularFiltros() {
+    const anos = [...new Set(rawInspecoes.map(r => r.ano))].sort((a, b) => b - a);
+    const meses = [...new Set(rawInspecoes.map(r => r.mes))].sort((a, b) => {
+      const ia = ORDEM_MESES.indexOf(a);
+      const ib = ORDEM_MESES.indexOf(b);
+      return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+    });
+    const supervisores = [...new Set(rawInspecoes.map(r => r.supervisor))].sort();
+
+    configurarDropdownsMultiSelect();
+    renderizarOpcoesMulti("ano", anos.map(a => ({ valor: a, rotulo: String(a) })));
+    renderizarOpcoesMulti("mes", meses.map(m => ({ valor: m, rotulo: m })));
+    renderizarOpcoesMulti("supervisor", supervisores.map(s => ({ valor: s, rotulo: s })));
+
+    document.getElementById("filtroModalidade").addEventListener("change", atualizarDashboard);
+    document.getElementById("filtroStatus").addEventListener("change", atualizarDashboard);
+    document.getElementById("buscaRapida").addEventListener("input", atualizarDashboard);
+
+    document.getElementById("btnLimparFiltros").addEventListener("click", () => {
+      renderizarOpcoesMulti("ano", anos.map(a => ({ valor: a, rotulo: String(a) })));
+      renderizarOpcoesMulti("mes", meses.map(m => ({ valor: m, rotulo: m })));
+      renderizarOpcoesMulti("supervisor", supervisores.map(s => ({ valor: s, rotulo: s })));
+      document.getElementById("filtroModalidade").value = "TODOS";
+      document.getElementById("filtroStatus").value = "TODOS";
+      document.getElementById("buscaRapida").value = "";
+      atualizarDashboard();
+    });
+  }
+
+  function atualizarDashboard() {
+    const anosAtivos = obterValoresAtivosMulti("ano");
+    const mesesAtivos = obterValoresAtivosMulti("mes");
+    const supsAtivos = obterValoresAtivosMulti("supervisor");
+    const modalidade = document.getElementById("filtroModalidade").value;
+    const statusFiltro = document.getElementById("filtroStatus").value;
+    const termo = document.getElementById("buscaRapida").value.trim().toLowerCase();
+
+    const filtrados = rawInspecoes.filter(r => {
+      const matchBase =
+        anosAtivos.has(String(r.ano)) &&
+        mesesAtivos.has(r.mes) &&
+        supsAtivos.has(r.supervisor) &&
+        (!termo || `${r.supervisor} ${r.mes} ${r.status}`.toLowerCase().includes(termo));
+
+      if (!matchBase) return false;
+      if (statusFiltro === "TODOS") return true;
+
+      if (modalidade === "CAMPO") return classificarStatus(r.pctCampo) === statusFiltro;
+      if (modalidade === "BASE") return classificarStatus(r.pctBase) === statusFiltro;
+      return r.status === statusFiltro;
+    });
+
+    const sumMetaCampo = filtrados.reduce((s, r) => s + r.metaCampo, 0);
+    const sumRealCampo = filtrados.reduce((s, r) => s + r.realCampo, 0);
+    const sumMetaBase  = filtrados.reduce((s, r) => s + r.metaBase, 0);
+    const sumRealBase  = filtrados.reduce((s, r) => s + r.realBase, 0);
+
+    const pctCampoGlobal = sumMetaCampo > 0 ? (sumRealCampo / sumMetaCampo) * 100 : 0;
+    const pctBaseGlobal  = sumMetaBase > 0 ? (sumRealBase / sumMetaBase) * 100 : 0;
+    const saldoCampo     = sumRealCampo - sumMetaCampo;
+    const saldoBase      = sumRealBase - sumMetaBase;
+
+    let metaExibida, realizadoExibido, aderenciaExibida, saldoExibido;
+    if (modalidade === "CAMPO") {
+      metaExibida = sumMetaCampo;
+      realizadoExibido = sumRealCampo;
+      aderenciaExibida = pctCampoGlobal;
+      saldoExibido = saldoCampo;
+    } else if (modalidade === "BASE") {
+      metaExibida = sumMetaBase;
+      realizadoExibido = sumRealBase;
+      aderenciaExibida = pctBaseGlobal;
+      saldoExibido = saldoBase;
+    } else {
+      metaExibida = sumMetaCampo + sumMetaBase;
+      realizadoExibido = sumRealCampo + sumRealBase;
+      aderenciaExibida = metaExibida > 0 ? (realizadoExibido / metaExibida) * 100 : 0;
+      saldoExibido = realizadoExibido - metaExibida;
+    }
+
+    const statusGeral = classificarStatus(aderenciaExibida);
+
+    document.getElementById("badgeCampoResumo").innerHTML =
+      `<i class="fa-solid fa-compass"></i> Campo: ${fmtInt(sumRealCampo)}/${fmtInt(sumMetaCampo)} (${fmtPct(pctCampoGlobal)})`;
+    document.getElementById("badgeBaseResumo").innerHTML =
+      `<i class="fa-solid fa-building"></i> Base: ${fmtInt(sumRealBase)}/${fmtInt(sumMetaBase)} (${fmtPct(pctBaseGlobal)})`;
+
+    document.getElementById("kpiMeta").textContent = fmtInt(metaExibida);
+    document.getElementById("subMetaDetalhe").textContent = `${fmtInt(sumMetaCampo)} Campo · ${fmtInt(sumMetaBase)} Base`;
+    document.getElementById("subQtdRegistros").textContent = `${filtrados.length} registros`;
+
+    document.getElementById("kpiRealizado").textContent = fmtInt(realizadoExibido);
+    document.getElementById("kpiRealizadoSide").textContent = fmtInt(realizadoExibido);
+    document.getElementById("subRealDetalhe").textContent = `${fmtInt(sumRealCampo)} Campo · ${fmtInt(sumRealBase)} Base`;
+
+    const badgeAder = document.getElementById("badgeAderenciaKpi");
+    badgeAder.textContent = fmtPct(aderenciaExibida);
+    badgeAder.className = (aderenciaExibida >= 100 ? "pill-up" : "pill-down") + " tabular";
+
+    const kpiSaldoEl = document.getElementById("kpiSaldo");
+    kpiSaldoEl.textContent = fmtSaldo(saldoExibido);
+    kpiSaldoEl.className = `kpi-val-main ${saldoExibido >= 0 ? "c-emerald" : "c-rose"}`;
+    document.getElementById("subSaldoDetalhe").textContent = `Campo ${fmtSaldo(saldoCampo)} · Base ${fmtSaldo(saldoBase)}`;
+
+    const badgeStatusEl = document.getElementById("badgeStatusKpi");
+    badgeStatusEl.textContent = statusGeral.toUpperCase();
+    badgeStatusEl.className = (aderenciaExibida >= 100 ? "pill-up" : "pill-down") + " tabular";
+
+    // Cards Campo vs. Base
+    const kpiPctCampoEl = document.getElementById("kpiPctCampo");
+    kpiPctCampoEl.textContent = fmtPct(pctCampoGlobal);
+    kpiPctCampoEl.className = `kpi-val-main ${pctCampoGlobal >= 100 ? "c-emerald" : "c-amber"}`;
+    document.getElementById("subCampoMetaReal").textContent = `${fmtInt(sumRealCampo)} realizados de ${fmtInt(sumMetaCampo)} meta`;
+    const bCampo = document.getElementById("badgeCampoStatus");
+    bCampo.textContent = `${fmtSaldo(saldoCampo)} SALDO`;
+    bCampo.className = (saldoCampo >= 0 ? "pill-up" : "pill-down") + " tabular";
+
+    const kpiPctBaseEl = document.getElementById("kpiPctBase");
+    kpiPctBaseEl.textContent = fmtPct(pctBaseGlobal);
+    kpiPctBaseEl.className = `kpi-val-main ${pctBaseGlobal >= 100 ? "c-emerald" : "c-amber"}`;
+    document.getElementById("subBaseMetaReal").textContent = `${fmtInt(sumRealBase)} realizados de ${fmtInt(sumMetaBase)} meta`;
+    const bBase = document.getElementById("badgeBaseStatus");
+    bBase.textContent = `${fmtSaldo(saldoBase)} GAP`;
+    bBase.className = (saldoBase >= 0 ? "pill-up" : "pill-down") + " tabular";
+
+    document.getElementById("pctGlobalSideTxt").textContent = `${fmtPct(aderenciaExibida)} global`;
+    document.getElementById("pctGlobalSideTxt").className = (aderenciaExibida >= 100 ? "pill-up" : "pill-down") + " tabular";
+    document.getElementById("statusRitmoTxt").textContent =
+      `Campo ${fmtPct(pctCampoGlobal)} · Base ${fmtPct(pctBaseGlobal)}`;
+
+    // Velocímetro
+    const arcoLen = 314;
+    const fracAder = Math.min(Math.max(aderenciaExibida / 100, 0), 1);
+    document.getElementById("gaugeArcPath").style.strokeDashoffset = (arcoLen * (1 - fracAder)).toFixed(1);
+    document.getElementById("gaugePctValue").textContent = fmtPct(aderenciaExibida);
+    const gSaldo = document.getElementById("gaugeSaldoTxt");
+    gSaldo.textContent = fmtSaldo(saldoExibido);
+    gSaldo.className = saldoExibido >= 0 ? "c-emerald" : "c-rose";
+    document.getElementById("gaugeCampoPctTxt").textContent = fmtPct(pctCampoGlobal);
+
+    // Agregar por supervisor
+    const porSupMap = new Map();
+    filtrados.forEach(r => {
+      if (!porSupMap.has(r.supervisor)) {
+        porSupMap.set(r.supervisor, {
+          supervisor: r.supervisor,
+          metaCampo: 0, realCampo: 0,
+          metaBase: 0, realBase: 0,
+          metaTotal: 0, realTotal: 0,
+          meses: new Set()
+        });
+      }
+      const s = porSupMap.get(r.supervisor);
+      s.metaCampo += r.metaCampo;
+      s.realCampo += r.realCampo;
+      s.metaBase  += r.metaBase;
+      s.realBase  += r.realBase;
+      s.metaTotal += r.metaTotal;
+      s.realTotal += r.realTotal;
+      s.meses.add(r.mes);
+    });
+
+    const listaSupervisores = Array.from(porSupMap.values()).map(s => {
+      const pctCampo = s.metaCampo > 0 ? (s.realCampo / s.metaCampo) * 100 : 0;
+      const pctBase  = s.metaBase > 0 ? (s.realBase / s.metaBase) * 100 : 0;
+      const pctTotal = s.metaTotal > 0 ? (s.realTotal / s.metaTotal) * 100 : 0;
+      const saldoCampo = s.realCampo - s.metaCampo;
+      const saldoBase  = s.realBase - s.metaBase;
+      const saldoTotal = s.realTotal - s.metaTotal;
+
+      let metaMod = s.metaTotal, realMod = s.realTotal, pctMod = pctTotal, saldoMod = saldoTotal;
+      if (modalidade === "CAMPO") {
+        metaMod = s.metaCampo; realMod = s.realCampo; pctMod = pctCampo; saldoMod = saldoCampo;
+      } else if (modalidade === "BASE") {
+        metaMod = s.metaBase; realMod = s.realBase; pctMod = pctBase; saldoMod = saldoBase;
+      }
+
+      return {
+        ...s,
+        pctCampo, pctBase, pctTotal,
+        saldoCampo, saldoBase, saldoTotal,
+        metaMod, realMod, pctMod, saldoMod,
+        status: classificarStatus(pctMod)
+      };
+    });
+
+    ultimoEstado = {
+      filtrados,
+      listaSupervisores,
+      modalidade,
+      sumMetaCampo, sumRealCampo, pctCampoGlobal, saldoCampo,
+      sumMetaBase, sumRealBase, pctBaseGlobal, saldoBase,
+      metaExibida, realizadoExibido, aderenciaExibida, saldoExibido
+    };
+
+    atualizarTextoIA();
+    renderizarGraficoPrincipal(filtrados, listaSupervisores, modalidade, realizadoExibido, aderenciaExibida);
+    renderizarAneisModalidade(sumRealCampo, sumRealBase);
+    renderizarBarrasSupervisores(listaSupervisores);
+    renderizarEvolucaoMensal(filtrados);
+    renderizarAderenciaSupervisor(listaSupervisores);
+    renderizarListaSupervisores(listaSupervisores);
+    renderizarTabelaInspecoes(filtrados, modalidade);
+  }
+
+  function atualizarTextoIA() {
+    if (!ultimoEstado) return;
+    const {
+      listaSupervisores, sumMetaCampo, sumRealCampo, pctCampoGlobal,
+      sumMetaBase, sumRealBase, pctBaseGlobal, aderenciaExibida, saldoExibido
+    } = ultimoEstado;
+
+    const topSup = [...listaSupervisores].sort((a, b) => b.realMod - a.realMod)[0];
+    const menorAder = [...listaSupervisores].filter(s => s.metaMod > 0).sort((a, b) => a.pctMod - b.pctMod)[0];
+
+    const topTxt = topSup ? `${topSup.supervisor} (${fmtInt(topSup.realMod)} insp., ${fmtPct(topSup.pctMod)})` : "sem dados";
+    const focoTxt = menorAder ? `${menorAder.supervisor} (${fmtPct(menorAder.pctMod)})` : "sem gargalos";
+
+    const leituras = [
+      `<strong>Executivo • Campo vs. Base:</strong> As inspeções de <strong>Campo</strong> superaram a meta em <strong>${fmtPct(pctCampoGlobal)}</strong> (${fmtInt(sumRealCampo)}/${fmtInt(sumMetaCampo)}), enquanto <strong>Base</strong> está em <strong>${fmtPct(pctBaseGlobal)}</strong> (${fmtInt(sumRealBase)}/${fmtInt(sumMetaBase)}). O gargalo atual está na execução de Base.`,
+      `<strong>Executivo • Liderança &amp; Foco:</strong> Maior volume realizado com <strong>${topTxt}</strong>. Ponto de atenção para plano de ação em <strong>${focoTxt}</strong>, onde a aderência está mais distante do patamar de 100%.`,
+      `<strong>Executivo • Aderência &amp; Saldo:</strong> Aderência consolidada em <strong>${fmtPct(aderenciaExibida)}</strong> com saldo de <strong>${fmtSaldo(saldoExibido)}</strong> inspeções. Priorizar rotinas de Base e fechamento mensal eleva o índice geral para a faixa de meta atingida.`
+    ];
+
+    document.getElementById("textoInsightIA").innerHTML = leituras[variacaoIA % leituras.length];
+  }
+
+  function criarDegradeNeonVertical(ctx) {
+    const pal = getPalette();
+    const { ctx: c, chartArea } = ctx.chart;
+    if (!chartArea) return pal.royal;
+    const g = c.createLinearGradient(0, chartArea.bottom, 0, chartArea.top);
+    g.addColorStop(0, pal.midBlue);
+    g.addColorStop(0.55, pal.royal);
+    g.addColorStop(1, pal.glow);
+    return g;
+  }
+
+  function criarDegradeNeonHorizontal(ctx) {
+    const pal = getPalette();
+    const { ctx: c, chartArea } = ctx.chart;
+    if (!chartArea) return pal.royal;
+    const g = c.createLinearGradient(chartArea.left, 0, chartArea.right, 0);
+    g.addColorStop(0, pal.midBlue);
+    g.addColorStop(0.55, pal.royal);
+    g.addColorStop(1, pal.glow);
+    return g;
+  }
+
+  function criarDegradeMetaVertical(ctx) {
+    const pal = getPalette();
+    const { ctx: c, chartArea } = ctx.chart;
+    if (!chartArea) return pal.metaBar1;
+    const g = c.createLinearGradient(0, chartArea.bottom, 0, chartArea.top);
+    g.addColorStop(0, pal.metaBar0);
+    g.addColorStop(0.55, pal.metaBar1);
+    g.addColorStop(1, pal.metaBar2);
+    return g;
+  }
+
+  function renderizarGraficoPrincipal(filtrados, listaSupervisores, modalidade, realizadoExibido, aderenciaExibida) {
+    const ctx = document.getElementById("chartInspecoesPrincipal");
+    const pal = getPalette();
+
+    document.getElementById("valorDestaqueCurva").textContent = `${fmtInt(realizadoExibido)} insp.`;
+    const badgeDelta = document.getElementById("badgeDeltaCurva");
+    badgeDelta.textContent = fmtPct(aderenciaExibida);
+    badgeDelta.className = (aderenciaExibida >= 100 ? "pill-up" : "pill-down") + " tabular";
+
+    if (charts.principal) charts.principal.destroy();
+
+    if (serieAtiva === "saldo") {
+      const ordenados = [...listaSupervisores].sort((a, b) => b.saldoMod - a.saldoMod);
+      document.getElementById("tituloCurva").textContent = "Saldo Líquido (Realizado − Meta) por Supervisor";
+      const vals = ordenados.map(s => s.saldoMod);
+
+      charts.principal = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels: ordenados.map(s => s.supervisor.split(" ")[0]),
+          datasets: [{
+            label: "Saldo",
+            data: vals,
+            backgroundColor: vals.map(v => v >= 0 ? pal.emerald : pal.glow),
+            borderRadius: 8,
+            borderSkipped: false
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          layout: { padding: { top: 24, right: 12, left: 6, bottom: 4 } },
+          plugins: {
+            legend: { display: false },
+            datalabels: {
+              display: () => rotulosAtivos.principal,
+              anchor: "end",
+              align: "top",
+              offset: 4,
+              color: pal.textPrimary,
+              font: { size: 9.5, weight: "700" },
+              formatter: v => fmtSaldo(v)
+            },
+            tooltip: { enabled: false, external: externalModernTooltip }
+          },
+          scales: {
+            x: { ticks: { color: pal.textMuted, font: { size: 10 } }, grid: { display: false }, border: { display: false } },
+            y: { ticks: { color: pal.textMuted, font: { size: 10 } }, grid: { display: false }, border: { display: false } }
+          }
+        }
+      });
+      return;
+    }
+
+    let labels = [], metas = [], realizados = [];
+    if (serieAtiva === "mes") {
+      document.getElementById("tituloCurva").textContent = "Meta vs. Realizado por Mês";
+      const porMes = {};
+      filtrados.forEach(r => {
+        if (!porMes[r.mes]) porMes[r.mes] = { meta: 0, real: 0 };
+        const m = modalidade === "CAMPO" ? r.metaCampo : (modalidade === "BASE" ? r.metaBase : r.metaTotal);
+        const rl = modalidade === "CAMPO" ? r.realCampo : (modalidade === "BASE" ? r.realBase : r.realTotal);
+        porMes[r.mes].meta += m;
+        porMes[r.mes].real += rl;
+      });
+      const mesesOrdenados = Object.keys(porMes).sort((a, b) => ORDEM_MESES.indexOf(a) - ORDEM_MESES.indexOf(b));
+      labels = mesesOrdenados;
+      metas = mesesOrdenados.map(m => porMes[m].meta);
+      realizados = mesesOrdenados.map(m => porMes[m].real);
+    } else {
+      document.getElementById("tituloCurva").textContent = "Meta vs. Realizado por Supervisor";
+      const ordenados = [...listaSupervisores].sort((a, b) => b.realMod - a.realMod);
+      labels = ordenados.map(s => s.supervisor.split(" ")[0]);
+      metas = ordenados.map(s => s.metaMod);
+      realizados = ordenados.map(s => s.realMod);
+    }
+
+    const maxVal = Math.max(0, ...metas, ...realizados);
+
+    charts.principal = new Chart(ctx, {
+      type: "bar",
+      data: {
+        labels,
+        datasets: [
+          {
+            label: "Meta",
+            data: metas,
+            backgroundColor: (c) => criarDegradeMetaVertical(c),
+            borderColor: pal.textMuted,
+            borderWidth: 0.7,
+            borderRadius: 7,
+            borderSkipped: false
+          },
+          {
+            label: "Realizado",
+            data: realizados,
+            backgroundColor: (c) => criarDegradeNeonVertical(c),
+            borderColor: pal.glow,
+            borderWidth: 0.6,
+            borderRadius: 7,
+            borderSkipped: false
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: "index", intersect: false },
+        layout: { padding: { top: 24, right: 12, left: 6, bottom: 4 } },
+        plugins: {
+          legend: { display: false },
+          datalabels: {
+            display: (c) => rotulosAtivos.principal && c.datasetIndex === 1,
+            anchor: "end",
+            align: "top",
+            offset: 4,
+            color: pal.textPrimary,
+            font: { size: 9.5, weight: "700" },
+            formatter: v => fmtInt(v)
+          },
+          tooltip: { enabled: false, external: externalModernTooltip }
+        },
+        scales: {
+          x: {
+            border: { display: false },
+            ticks: { color: pal.textMuted, font: { size: 10.5 }, padding: 6 },
+            grid: { display: false }
+          },
+          y: {
+            border: { display: false },
+            beginAtZero: true,
+            suggestedMax: maxVal * 1.24 || 20,
+            ticks: { color: pal.textMuted, font: { size: 10.5 }, padding: 8 },
+            grid: { display: false }
+          }
+        }
+      }
+    });
+  }
+
+  function renderizarAneisModalidade(realCampo, realBase) {
+    const pal = getPalette();
+    const total = realCampo + realBase || 1;
+    document.getElementById("ringsTotalCenter").textContent = fmtInt(realCampo + realBase);
+
+    const itens = [
+      { nome: "Campo", val: realCampo, cor: pal.ringColors[0], borda: pal.ringBorders[0] },
+      { nome: "Base",  val: realBase,  cor: pal.ringColors[1], borda: pal.ringBorders[1] }
+    ];
+
+    const datasets = itens.map(it => ({
+      label: it.nome,
+      data: [it.val, Math.max(total - it.val, 0)],
+      backgroundColor: [it.cor, pal.ringTrack],
+      borderColor: [it.borda, pal.ringSliceBorder],
+      borderWidth: 1,
+      borderRadius: [12, 0]
+    }));
+
+    document.getElementById("ringsLegendBottom").innerHTML = itens.map(it => {
+      const pctShare = total > 0 ? ((it.val / total) * 100).toFixed(1).replace(".", ",") : "0,0";
+      return `
+        <div>
+          <div class="ring-leg-val">${fmtInt(it.val)} <span style="font-size:10px; color:var(--bp-muted);">(${pctShare}%)</span></div>
+          <div class="ring-leg-name">
+            <span class="ring-dot" style="background:${it.cor};"></span>
+            <span>${it.nome}</span>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    if (charts.pizza) charts.pizza.destroy();
+    charts.pizza = new Chart(document.getElementById("chartAneisModalidade"), {
+      type: "doughnut",
+      data: {
+        labels: ["Realizado", "Restante"],
+        datasets
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        rotation: -90,
+        cutout: "52%",
+        plugins: {
+          legend: { display: false },
+          datalabels: { display: false },
+          tooltip: { enabled: false, external: externalModernTooltip }
+        }
+      }
+    });
+  }
+
+  function renderizarBarrasSupervisores(listaSupervisores) {
+    const pal = getPalette();
+    const top = [...listaSupervisores].sort((a, b) => b.realMod - a.realMod).slice(0, 7);
+    const maxVal = Math.max(0, ...top.map(s => s.realMod));
+
+    if (charts.barrasSup) charts.barrasSup.destroy();
+    charts.barrasSup = new Chart(document.getElementById("chartBarrasSupervisores"), {
+      type: "bar",
+      data: {
+        labels: top.map(s => s.supervisor),
+        datasets: [{
+          label: "Realizado",
+          data: top.map(s => s.realMod),
+          backgroundColor: (c) => criarDegradeNeonHorizontal(c),
+          borderColor: pal.glow,
+          borderWidth: 0.6,
+          borderRadius: 8,
+          borderSkipped: false
+        }]
+      },
+      options: {
+        indexAxis: "y",
+        responsive: true,
+        maintainAspectRatio: false,
+        layout: { padding: { top: 6, right: 42, left: 6, bottom: 4 } },
+        plugins: {
+          legend: { display: false },
+          datalabels: {
+            display: () => rotulosAtivos.barrasSup,
+            anchor: "end",
+            align: "right",
+            offset: 6,
+            color: pal.textPrimary,
+            font: { size: 9.5, weight: "700" },
+            formatter: v => fmtInt(v)
+          },
+          tooltip: { enabled: false, external: externalModernTooltip }
+        },
+        scales: {
+          x: {
+            border: { display: false },
+            beginAtZero: true,
+            suggestedMax: maxVal * 1.2 || 10,
+            ticks: { color: pal.textMuted, font: { size: 9.5 } },
+            grid: { display: false }
+          },
+          y: {
+            border: { display: false },
+            ticks: { color: pal.textPrimary, font: { size: 10, weight: "600" } },
+            grid: { display: false }
+          }
+        }
+      }
+    });
+  }
+
+  function renderizarEvolucaoMensal(filtrados) {
+    const pal = getPalette();
+    const porMes = {};
+    filtrados.forEach(r => {
+      if (!porMes[r.mes]) porMes[r.mes] = { campo: 0, base: 0 };
+      porMes[r.mes].campo += r.realCampo;
+      porMes[r.mes].base += r.realBase;
+    });
+    const meses = Object.keys(porMes).sort((a, b) => ORDEM_MESES.indexOf(a) - ORDEM_MESES.indexOf(b));
+    const valsCampo = meses.map(m => porMes[m].campo);
+    const valsBase = meses.map(m => porMes[m].base);
+    const maxVal = Math.max(0, ...valsCampo, ...valsBase);
+
+    if (charts.evolMensal) charts.evolMensal.destroy();
+    charts.evolMensal = new Chart(document.getElementById("chartEvolucaoMensal"), {
+      type: "bar",
+      data: {
+        labels: meses,
+        datasets: [
+          {
+            label: "Campo Realizado",
+            data: valsCampo,
+            backgroundColor: (c) => criarDegradeNeonVertical(c),
+            borderColor: pal.glow,
+            borderWidth: 0.6,
+            borderRadius: 7,
+            borderSkipped: false
+          },
+          {
+            label: "Base Realizado",
+            data: valsBase,
+            backgroundColor: (c) => criarDegradeMetaVertical(c),
+            borderColor: pal.textMuted,
+            borderWidth: 0.7,
+            borderRadius: 7,
+            borderSkipped: false
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        layout: { padding: { top: 22, right: 12, left: 6, bottom: 4 } },
+        plugins: {
+          legend: { labels: { color: pal.textPrimary, font: { size: 10 }, padding: 12 } },
+          datalabels: {
+            display: () => rotulosAtivos.evolMensal,
+            anchor: "end",
+            align: "top",
+            offset: 4,
+            color: pal.textPrimary,
+            font: { size: 9.5, weight: "700" },
+            formatter: v => fmtInt(v)
+          },
+          tooltip: { enabled: false, external: externalModernTooltip }
+        },
+        scales: {
+          x: {
+            border: { display: false },
+            ticks: { color: pal.textMuted, font: { size: 10 } },
+            grid: { display: false }
+          },
+          y: {
+            border: { display: false },
+            beginAtZero: true,
+            suggestedMax: maxVal * 1.24 || 20,
+            ticks: { color: pal.textMuted, font: { size: 10 } },
+            grid: { display: false }
+          }
+        }
+      }
+    });
+  }
+
+  function renderizarAderenciaSupervisor(listaSupervisores) {
+    const pal = getPalette();
+    const ordenados = [...listaSupervisores].sort((a, b) => b.pctMod - a.pctMod);
+    const valsPct = ordenados.map(s => Number(s.pctMod.toFixed(1)));
+    const maxVal = Math.max(115, ...valsPct);
+
+    if (charts.aderSup) charts.aderSup.destroy();
+    charts.aderSup = new Chart(document.getElementById("chartAderenciaSupervisor"), {
+      type: "line",
+      data: {
+        labels: ordenados.map(s => s.supervisor.split(" ")[0]),
+        datasets: [{
+          label: "% Aderência",
+          data: valsPct,
+          borderColor: pal.glow,
+          backgroundColor: pal.isLight ? "rgba(2, 132, 199, 0.14)" : "rgba(56, 189, 248, 0.22)",
+          fill: true,
+          borderWidth: 2.4,
+          tension: 0.35,
+          pointRadius: 4,
+          pointHoverRadius: 6,
+          pointBackgroundColor: pal.glow,
+          pointBorderColor: pal.textPrimary,
+          pointBorderWidth: 1.5
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        layout: { padding: { top: 24, right: 14, left: 6, bottom: 4 } },
+        plugins: {
+          legend: { display: false },
+          datalabels: {
+            display: () => rotulosAtivos.aderSup,
+            anchor: "end",
+            align: "top",
+            offset: 5,
+            color: pal.textPrimary,
+            font: { size: 9, weight: "700" },
+            formatter: v => `${String(v).replace(".", ",")}%`
+          },
+          tooltip: { enabled: false, external: externalModernTooltip }
+        },
+        scales: {
+          x: {
+            border: { display: false },
+            ticks: { color: pal.textMuted, font: { size: 10 } },
+            grid: { display: false }
+          },
+          y: {
+            border: { display: false },
+            beginAtZero: true,
+            suggestedMax: maxVal * 1.15,
+            ticks: { color: pal.textMuted, font: { size: 10 }, callback: v => `${v}%` },
+            grid: { display: false }
+          }
+        }
+      }
+    });
+  }
+
+  function renderizarListaSupervisores(listaSupervisores) {
+    const stSup = multiFiltros.supervisor;
+    const isUnicoSup = stSup.selecionados.size === 1;
+    const supUnico = isUnicoSup ? [...stSup.selecionados][0] : null;
+    const linhas = [...listaSupervisores].sort((a, b) => b.realMod - a.realMod);
+
+    const destaque = supUnico
+      ? linhas.find(x => x.supervisor === supUnico) || linhas[0]
+      : linhas[0];
+
+    const imgEl = document.getElementById("supPhotoImg");
+    const initEl = document.getElementById("supPhotoInitials");
+
+    if (destaque) {
+      const iniciais = destaque.supervisor.split(" ").slice(0, 2).map(p => p[0]).join("") || "SP";
+      document.getElementById("supSpotlightName").textContent = destaque.supervisor;
+      document.getElementById("supSpotlightRole").textContent = supUnico
+        ? `Supervisor Selecionado · ${destaque.status}`
+        : `Líder em Realizado · ${destaque.status}`;
+      document.getElementById("supSpotlightMeta").textContent =
+        `Campo ${fmtInt(destaque.realCampo)}/${fmtInt(destaque.metaCampo)} · Base ${fmtInt(destaque.realBase)}/${fmtInt(destaque.metaBase)}`;
+      document.getElementById("supSpotlightVal").textContent = fmtInt(destaque.realMod);
+      document.getElementById("supSpotlightBadge").textContent = fmtPct(destaque.pctMod);
+
+      initEl.textContent = iniciais;
+      initEl.style.display = "inline";
+      imgEl.style.display = "none";
+      imgEl.onload = () => { imgEl.style.display = "block"; initEl.style.display = "none"; };
+      imgEl.onerror = () => { imgEl.style.display = "none"; initEl.style.display = "inline"; };
+      imgEl.src = obterCaminhoFotoSupervisor(destaque.supervisor);
+    }
+
+    const wrap = document.getElementById("listaSupervisoresRight");
+    wrap.innerHTML = linhas.map(s => {
+      const iniciais = s.supervisor.split(" ").slice(0, 2).map(p => p[0]).join("") || "SP";
+      const fotoSrc = obterCaminhoFotoSupervisor(s.supervisor);
+      const isAtivo = stSup.selecionados.size < stSup.disponiveis.length && stSup.selecionados.has(s.supervisor);
+      return `
+        <div class="sup-item ${isAtivo ? "active" : ""}" data-sup="${s.supervisor}">
+          <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+            <div class="sup-avatar">
+              <img src="${fotoSrc}" alt="${s.supervisor}" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
+              <span style="display:none;">${iniciais}</span>
+            </div>
+            <div style="min-width:0;">
+              <div style="font-size:12px; font-weight:700; color:var(--bp-gelo); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${s.supervisor}</div>
+              <div style="font-size:10px; color:var(--bp-muted);">Meta: ${fmtInt(s.metaMod)} · Saldo: ${fmtSaldo(s.saldoMod)}</div>
+            </div>
+          </div>
+          <div style="text-align:right; flex-shrink:0;">
+            <div style="font-size:12px; font-weight:800; color:var(--bp-gelo);">${fmtInt(s.realMod)}</div>
+            <div style="font-size:10px; color:${s.pctMod >= 100 ? "var(--bp-emerald)" : "var(--bp-azul-glow)"}; font-weight:700;">${fmtPct(s.pctMod)}</div>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    wrap.querySelectorAll(".sup-item").forEach(row => {
+      row.addEventListener("click", () => {
+        const sup = row.getAttribute("data-sup");
+        if (stSup.selecionados.size === 1 && stSup.selecionados.has(sup)) {
+          stSup.selecionados = new Set(stSup.disponiveis.map(o => String(o.valor)));
+        } else {
+          stSup.selecionados = new Set([sup]);
+        }
+        sincronizarCheckboxesMulti("supervisor");
+        atualizarDashboard();
+      });
+    });
+  }
+
+  document.querySelectorAll("thead th[data-sort]").forEach(th => {
+    th.addEventListener("click", () => {
+      const col = th.getAttribute("data-sort");
+      if (sortColuna === col) {
+        sortAsc = !sortAsc;
+      } else {
+        sortColuna = col;
+        sortAsc = ["mes", "supervisor", "status"].includes(col);
+      }
+      if (ultimoEstado && ultimoEstado.filtrados) {
+        renderizarTabelaInspecoes(ultimoEstado.filtrados, ultimoEstado.modalidade);
+      }
+    });
+  });
+
+  function badgeStatusHtml(status) {
+    if (status === "Atingida") return `<span class="status-chip status-atingida">Atingida</span>`;
+    if (status === "Parcial") return `<span class="status-chip status-parcial">Parcial</span>`;
+    return `<span class="status-chip status-nao-atingida">Não Atingida</span>`;
+  }
+
+  function renderizarTabelaInspecoes(filtrados, modalidade) {
+    const ordenadas = [...filtrados].sort((a, b) => {
+      const va = a[sortColuna];
+      const vb = b[sortColuna];
+      if (typeof va === "number" && typeof vb === "number") {
+        return sortAsc ? va - vb : vb - va;
+      }
+      return sortAsc
+        ? String(va || "").localeCompare(String(vb || ""))
+        : String(vb || "").localeCompare(String(va || ""));
+    });
+
+    document.getElementById("qtdLinhasTabela").textContent = `${ordenadas.length} registros`;
+
+    let tMC = 0, tRC = 0, tMB = 0, tRB = 0, tMT = 0, tRT = 0, tST = 0;
+
+    document.getElementById("tbodyInspecoes").innerHTML = ordenadas.map(r => {
+      tMC += r.metaCampo; tRC += r.realCampo;
+      tMB += r.metaBase;  tRB += r.realBase;
+      tMT += r.metaTotal; tRT += r.realTotal;
+      tST += r.saldoTotal;
+
+      const statusLinha = modalidade === "CAMPO"
+        ? classificarStatus(r.pctCampo)
+        : (modalidade === "BASE" ? classificarStatus(r.pctBase) : r.status);
+
+      return `
+        <tr>
+          <td>${r.mes}</td>
+          <td><strong>${r.supervisor}</strong></td>
+          <td class="num">${fmtInt(r.metaCampo)}</td>
+          <td class="num c-blue">${fmtInt(r.realCampo)}</td>
+          <td class="num ${r.pctCampo >= 100 ? "c-emerald" : "c-amber"}" style="font-weight:700;">${fmtPct(r.pctCampo)}</td>
+          <td class="num">${fmtInt(r.metaBase)}</td>
+          <td class="num c-blue">${fmtInt(r.realBase)}</td>
+          <td class="num ${r.pctBase >= 100 ? "c-emerald" : "c-amber"}" style="font-weight:700;">${fmtPct(r.pctBase)}</td>
+          <td class="num">${fmtInt(r.metaTotal)}</td>
+          <td class="num c-blue" style="font-weight:800;">${fmtInt(r.realTotal)}</td>
+          <td class="num ${r.pctTotal >= 100 ? "c-emerald" : "c-rose"}" style="font-weight:700;">${fmtPct(r.pctTotal)}</td>
+          <td class="num ${r.saldoTotal >= 0 ? "c-emerald" : "c-rose"}" style="font-weight:800;">${fmtSaldo(r.saldoTotal)}</td>
+          <td class="center">${badgeStatusHtml(statusLinha)}</td>
+        </tr>
+      `;
+    }).join("");
+
+    const pC = tMC > 0 ? (tRC / tMC) * 100 : 0;
+    const pB = tMB > 0 ? (tRB / tMB) * 100 : 0;
+    const pT = tMT > 0 ? (tRT / tMT) * 100 : 0;
+
+    document.getElementById("tfootInspecoes").innerHTML = `
+      <tr>
+        <td colspan="2">TOTAL CONSOLIDADO</td>
+        <td class="num">${fmtInt(tMC)}</td>
+        <td class="num c-blue">${fmtInt(tRC)}</td>
+        <td class="num ${pC >= 100 ? "c-emerald" : "c-amber"}">${fmtPct(pC)}</td>
+        <td class="num">${fmtInt(tMB)}</td>
+        <td class="num c-blue">${fmtInt(tRB)}</td>
+        <td class="num ${pB >= 100 ? "c-emerald" : "c-amber"}">${fmtPct(pB)}</td>
+        <td class="num">${fmtInt(tMT)}</td>
+        <td class="num c-blue">${fmtInt(tRT)}</td>
+        <td class="num ${pT >= 100 ? "c-emerald" : "c-rose"}">${fmtPct(pT)}</td>
+        <td class="num ${tST >= 0 ? "c-emerald" : "c-rose"}">${fmtSaldo(tST)}</td>
+        <td class="center">${badgeStatusHtml(classificarStatus(pT))}</td>
+      </tr>
+    `;
+  }
+
+  document.getElementById("btnExportarCSV").addEventListener("click", () => {
+    const linhasDados = (ultimoEstado && ultimoEstado.filtrados) || [];
+    if (!linhasDados.length) {
+      alert("Não há registros filtrados para exportar.");
+      return;
+    }
+    const cabecalho = [
+      "ANO", "MES", "SUPERVISOR",
+      "META_CAMPO", "REALIZADO_CAMPO", "PCT_CAMPO", "SALDO_CAMPO",
+      "META_BASE", "REALIZADO_BASE", "PCT_BASE", "SALDO_BASE",
+      "META_TOTAL", "REALIZADO_TOTAL", "PCT_TOTAL", "SALDO_TOTAL", "STATUS"
+    ];
+    const csvRows = linhasDados.map(r => [
+      r.ano, r.mes, r.supervisor,
+      r.metaCampo, r.realCampo, r.pctCampo.toFixed(1).replace(".", ","), r.saldoCampo,
+      r.metaBase, r.realBase, r.pctBase.toFixed(1).replace(".", ","), r.saldoBase,
+      r.metaTotal, r.realTotal, r.pctTotal.toFixed(1).replace(".", ","), r.saldoTotal, r.status
+    ].map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(";"));
+
+    const csv = "\uFEFF" + [cabecalho.join(";"), ...csvRows].join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `inspecoes_gerencial_ellca_${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  document.getElementById("btnSuporteFooter").addEventListener("click", (e) => {
+    e.preventDefault();
+    alert("Suporte TI / BI Ellca — Portal Gerencial v3.4.0");
+  });
+
+  document.querySelectorAll("[data-chart-label]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const chave = btn.getAttribute("data-chart-label");
+      rotulosAtivos[chave] = !rotulosAtivos[chave];
+      btn.classList.toggle("off", !rotulosAtivos[chave]);
+      if (charts[chave]) charts[chave].update();
+    });
+  });
+
+  document.getElementById("btnToggleMenu").addEventListener("click", () => {
+    const oculto = document.body.classList.toggle("menu-hidden");
+    const ico = document.getElementById("iconToggleMenu");
+    const txt = document.getElementById("txtToggleMenu");
+    if (oculto) {
+      ico.className = "fa-solid fa-eye";
+      txt.textContent = "MOSTRAR MENU";
+    } else {
+      ico.className = "fa-solid fa-eye-slash";
+      txt.textContent = "OCULTAR MENU";
+    }
+  });
+
+  document.querySelectorAll("#seletorSerie .seg-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#seletorSerie .seg-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      serieAtiva = btn.getAttribute("data-serie");
+      atualizarDashboard();
+    });
+  });
+
+  document.getElementById("btnGerarInsightIA").addEventListener("click", () => {
+    variacaoIA += 1;
+    atualizarTextoIA();
+  });
+
+  document.getElementById("btnAtualizarDados").addEventListener("click", carregarDados);
+
+  carregarDados();
+</script>
+</body>
+
+</html>

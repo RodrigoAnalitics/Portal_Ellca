@@ -14,12 +14,6 @@
   <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
 
   <style>
-    /* ========================================================================
-       BLACK PANTHER DARK PREMIUM — GABARITO COMPLETO ELLCA
-       Paleta: Preto Absoluto (#04060c), Carbono (#080d18), Azul Noturno (#081833),
-               Azul Marinho (#0f2954), Royal (#2563eb), Ciano Elétrico (#38bdf8),
-               Âmbar (#f59e0b), Esmeralda (#34d399), Coral (#f87171), Gelo (#f1f5f9)
-       ======================================================================== */
     :root {
       --bp-black: #04060c;
       --bp-carbon: #080d18;
@@ -61,11 +55,6 @@
       syntax: "<angle>";
       initial-value: 0deg;
       inherits: false;
-    }
-
-    @keyframes borderSpin360 {
-      0% { --border-angle: 0deg; }
-      100% { --border-angle: 360deg; }
     }
 
     @keyframes cardSeqLap {
@@ -115,7 +104,6 @@
       gap: var(--space-lg);
     }
 
-    /* ================= TOOLTIP MODERNO FLUTUANTE ================= */
     #ellcaModernTooltip {
       position: fixed;
       pointer-events: none;
@@ -164,7 +152,6 @@
     .tt-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
     .tt-val { font-weight: 800; color: #ffffff; font-size: 12px; }
 
-    /* ================= NAVBAR SUPERIOR ================= */
     .top-navbar-collapse { max-height: 84px; opacity: 1; overflow: hidden; transition: max-height 0.32s ease, opacity 0.25s ease; }
     body.menu-hidden .top-navbar-collapse { max-height: 0; opacity: 0; pointer-events: none; margin-bottom: calc(-1 * var(--space-lg)); }
 
@@ -243,7 +230,6 @@
       text-decoration: none; cursor: pointer; font-size: var(--fs-sm);
     }
 
-    /* ================= HERO BANNER ================= */
     .hero-banner {
       border-radius: var(--radius-xl);
       padding: var(--space-lg) var(--space-xl);
@@ -296,7 +282,6 @@
     .hero-btn.amber-outline { background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.45); color: #fbbf24; }
     .hero-btn.emerald-outline { background: rgba(16, 185, 129, 0.14); border-color: rgba(52, 211, 153, 0.42); color: #34d399; }
 
-    /* ================= FILTROS ================= */
     .filters-collapse { max-height: 460px; opacity: 1; transition: all 0.3s ease; position: relative; z-index: 40; }
     body.menu-hidden .filters-collapse { max-height: 0; opacity: 0; overflow: hidden; pointer-events: none; margin-bottom: calc(-1 * var(--space-lg)); }
 
@@ -360,7 +345,6 @@
       display: inline-flex; align-items: center; gap: 7px;
     }
 
-    /* ================= CARDS, KPIS E PROGRESSOS ================= */
     .card-surface {
       position: relative;
       border-radius: var(--radius-xl);
@@ -404,7 +388,6 @@
     .card-header-title { font-size: var(--fs-lg); font-weight: 800; color: var(--bp-gelo); }
     .card-header-sub { font-size: var(--fs-xs); font-weight: 600; color: var(--bp-muted); }
 
-    /* ================= RESUMO POR EQUIPE / POLÍGONO ================= */
     .summary-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-md); }
     .mini-stat-box {
       padding: var(--space-md);
@@ -419,7 +402,6 @@
     .mini-stat-value { font-size: var(--fs-lg); font-weight: 900; color: var(--bp-gelo); }
     .mini-stat-sub { font-size: var(--fs-xs); color: var(--bp-azul-glow); font-weight: 600; }
 
-    /* ================= TABELA ================= */
     .table-controls-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: 10px; }
     .table-wrap { position: relative; overflow: auto; max-height: 430px; border-radius: var(--radius-md); border: 1px solid var(--bp-borda-gelo); background: #040812; }
     table { width: 100%; border-collapse: collapse; font-size: var(--fs-md); }
@@ -436,7 +418,6 @@
     .c-emerald { color: var(--bp-emerald) !important; }
     .c-amber { color: var(--bp-amber-dark) !important; }
 
-    /* ================= DRAWER, MODAL & FOOTER ================= */
     .drawer-backdrop { position: fixed; inset: 0; background: rgba(2, 5, 10, 0.75); z-index: 200; opacity: 0; pointer-events: none; transition: opacity 0.2s ease; }
     .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
     .side-drawer { position: fixed; top: 0; right: 0; width: 350px; height: 100vh; z-index: 210; background: linear-gradient(165deg, var(--bp-azul-dark) 0%, var(--bp-black) 100%); border-left: 1px solid var(--bp-borda-gelo); padding: var(--space-xl); display: flex; flex-direction: column; gap: var(--space-md); transform: translateX(100%); transition: transform 0.25s ease; }
@@ -471,7 +452,6 @@
   <div id="ellcaModernTooltip"></div>
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
 
-  <!-- MODAL DE AUDITORIA CONSOLIDADA POR EQUIPE -->
   <div class="modal-box tabular" id="modalAuditoriaEquipes" role="dialog" aria-modal="true" aria-labelledby="tituloModalAuditoria">
     <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:var(--space-sm); border-bottom:1px solid var(--bp-borda-gelo); margin-bottom:var(--space-md);">
       <div>
@@ -499,7 +479,6 @@
     </div>
   </div>
 
-  <!-- DRAWER DO PORTAL -->
   <aside class="side-drawer" id="portalDrawer" aria-label="Navegação do Portal">
     <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:var(--space-sm); border-bottom:1px solid var(--bp-borda-gelo);">
       <div>
@@ -528,7 +507,6 @@
 
   <div class="dashboard-container">
 
-    <!-- 1. NAVBAR SUPERIOR -->
     <div class="top-navbar-collapse">
       <header class="top-navbar">
         <div class="nav-brand-side">
@@ -564,7 +542,6 @@
       </header>
     </div>
 
-    <!-- 2. HERO BANNER -->
     <section class="hero-banner">
       <div class="hero-top-split">
         <div class="hero-title-row">
@@ -608,11 +585,9 @@
       </div>
     </section>
 
-    <!-- 3. PAINEL DE FILTROS -->
     <div class="filters-collapse">
       <div class="filters-panel">
         <div class="filters-grid-top">
-          <!-- ANO -->
           <div class="filter-field">
             <label><i class="fa-regular fa-calendar"></i> ANO</label>
             <button type="button" class="multi-select-trigger" id="msTrigger_ano">
@@ -628,7 +603,6 @@
             </div>
           </div>
 
-          <!-- MÊS -->
           <div class="filter-field">
             <label><i class="fa-regular fa-calendar-check"></i> MÊS</label>
             <button type="button" class="multi-select-trigger" id="msTrigger_mes">
@@ -644,7 +618,6 @@
             </div>
           </div>
 
-          <!-- PROCESSO -->
           <div class="filter-field">
             <label><i class="fa-solid fa-layer-group"></i> PROCESSO</label>
             <button type="button" class="multi-select-trigger" id="msTrigger_processo">
@@ -660,7 +633,6 @@
             </div>
           </div>
 
-          <!-- POLÍGONO -->
           <div class="filter-field">
             <label><i class="fa-solid fa-draw-polygon"></i> POLÍGONO</label>
             <button type="button" class="multi-select-trigger" id="msTrigger_poligono">
@@ -676,7 +648,6 @@
             </div>
           </div>
 
-          <!-- EQUIPE -->
           <div class="filter-field">
             <label><i class="fa-solid fa-users-gear"></i> EQUIPE</label>
             <button type="button" class="multi-select-trigger" id="msTrigger_equipe">
@@ -692,7 +663,6 @@
             </div>
           </div>
 
-          <!-- DATA -->
           <div class="filter-field">
             <label><i class="fa-solid fa-calendar-day"></i> DATA</label>
             <button type="button" class="multi-select-trigger" id="msTrigger_data">
@@ -731,7 +701,6 @@
       </div>
     </div>
 
-    <!-- 4. KPIS PRINCIPAIS COM BARRAS DE PARTICIPAÇÃO -->
     <div class="kpis-four-grid tabular">
       <div class="card-surface kpi-card" style="--seq-delay: 0s;">
         <div class="card-body">
@@ -802,7 +771,6 @@
       </div>
     </div>
 
-    <!-- 5. FAIXA DE DESTAQUES OPERACIONAIS -->
     <div class="card-surface">
       <div class="card-body tabular">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -837,7 +805,6 @@
       </div>
     </div>
 
-    <!-- 6. GRÁFICOS SUPERIORES -->
     <div class="charts-two-grid">
       <div class="card-surface">
         <div class="card-body">
@@ -868,7 +835,6 @@
       </div>
     </div>
 
-    <!-- 7. GRÁFICOS INFERIORES -->
     <div class="charts-equal-grid">
       <div class="card-surface">
         <div class="card-body">
@@ -899,7 +865,6 @@
       </div>
     </div>
 
-    <!-- 8. TABELA DETALHADA -->
     <div class="card-surface">
       <div class="card-body tabular">
         <div class="table-controls-bar">
@@ -945,10 +910,9 @@
   </div>
 
 <script>
-  // Endpoint oficial do Google Apps Script conectado à planilha Instalação de Clientes
   const API_URL = "https://script.google.com/macros/s/AKfycbzO7bfHTr5omLJAK-ywk25iqlD9t0upcvsK5DLlMYJexdLY6SS4TeznDTGkirSpmfkLBw/exec";
   const SHEET_ID = "1lMxGq08yHqJBVQS6zU0rs-DPgW4P4RkXSoN0NCYKzkU";
-  const AUTO_REFRESH_MS = 5 * 60 * 1000; // Atualização automática a cada 5 minutos
+  const AUTO_REFRESH_MS = 5 * 60 * 1000;
 
   let rawGeral = [];
   let rawCadastro = [];
@@ -965,7 +929,9 @@
     data:     { disponiveis: [], selecionados: new Set(), nomeTodos: "Todas as Datas" }
   };
 
-  Chart.register(ChartDataLabels);
+  if (typeof Chart !== "undefined" && typeof ChartDataLabels !== "undefined") {
+    Chart.register(ChartDataLabels);
+  }
 
   const fmtBRL = (v) => Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
   const fmtInt = (v) => Number(v || 0).toLocaleString("pt-BR");
@@ -993,40 +959,59 @@
   }
   atualizarRelogio("Conectando");
 
-  // Drawer, Modal e Menu
-  const backdrop = document.getElementById("drawerBackdrop");
-  const pDrawer = document.getElementById("portalDrawer");
-  const mAuditoria = document.getElementById("modalAuditoriaEquipes");
+  // Registra todos os eventos dos botões imediatamente
+  function registrarEventosUI() {
+    const backdrop = document.getElementById("drawerBackdrop");
+    const pDrawer = document.getElementById("portalDrawer");
+    const mAuditoria = document.getElementById("modalAuditoriaEquipes");
 
-  const fecharTudo = () => {
-    backdrop.classList.remove("open");
-    pDrawer.classList.remove("open");
-    mAuditoria.classList.remove("open");
-  };
+    const fecharTudo = () => {
+      backdrop.classList.remove("open");
+      pDrawer.classList.remove("open");
+      mAuditoria.classList.remove("open");
+    };
 
-  document.getElementById("btnAbrirPortalDrawer").addEventListener("click", () => {
-    backdrop.classList.add("open");
-    pDrawer.classList.add("open");
-  });
-  document.getElementById("btnClosePortalDrawer").addEventListener("click", fecharTudo);
+    document.getElementById("btnAbrirPortalDrawer").addEventListener("click", () => {
+      backdrop.classList.add("open");
+      pDrawer.classList.add("open");
+    });
+    document.getElementById("btnClosePortalDrawer").addEventListener("click", fecharTudo);
 
-  document.getElementById("btnAbrirAuditoria").addEventListener("click", () => {
-    renderizarModalAuditoria(ultimoFiltrado);
-    backdrop.classList.add("open");
-    mAuditoria.classList.add("open");
-  });
-  document.getElementById("btnFecharModalAuditoria").addEventListener("click", fecharTudo);
+    document.getElementById("btnAbrirAuditoria").addEventListener("click", () => {
+      renderizarModalAuditoria(ultimoFiltrado);
+      backdrop.classList.add("open");
+      mAuditoria.classList.add("open");
+    });
+    document.getElementById("btnFecharModalAuditoria").addEventListener("click", fecharTudo);
 
-  backdrop.addEventListener("click", fecharTudo);
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") fecharTudo(); });
+    backdrop.addEventListener("click", fecharTudo);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") fecharTudo(); });
 
-  document.getElementById("btnToggleMenu").addEventListener("click", () => {
-    const oculto = document.body.classList.toggle("menu-hidden");
-    document.getElementById("iconToggleMenu").className = oculto ? "fa-solid fa-eye" : "fa-solid fa-eye-slash";
-    document.getElementById("txtToggleMenu").textContent = oculto ? "MOSTRAR MENU" : "OCULTAR MENU";
-  });
+    document.getElementById("btnToggleMenu").addEventListener("click", () => {
+      const oculto = document.body.classList.toggle("menu-hidden");
+      document.getElementById("iconToggleMenu").className = oculto ? "fa-solid fa-eye" : "fa-solid fa-eye-slash";
+      document.getElementById("txtToggleMenu").textContent = oculto ? "MOSTRAR MENU" : "OCULTAR MENU";
+    });
 
-  // Tooltip moderno
+    document.getElementById("btnAtualizarDados").addEventListener("click", carregarDados);
+
+    document.getElementById("btnExportarCsv").addEventListener("click", () => {
+      if (!ultimoFiltrado.length) return;
+      const header = ["DATA", "MES", "ANO", "POLIGONO", "PROCESSO", "EQUIPE", "CS", "UC", "VALOR_CS", "VALOR_UC", "TOTAL"];
+      const rows = ultimoFiltrado.map(r => [
+        r.data, r.mes, r.ano, r.poligono, r.processo, r.equipe, r.cs, r.uc,
+        r.valorCs.toFixed(2).replace(".", ","),
+        r.valorUc.toFixed(2).replace(".", ","),
+        r.total.toFixed(2).replace(".", ",")
+      ].join(";"));
+      const blob = new Blob(["\uFEFF" + [header.join(";"), ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `instalacao_clientes_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+    });
+  }
+
   function externalModernTooltip(context) {
     const { chart, tooltip } = context;
     const el = document.getElementById("ellcaModernTooltip");
@@ -1062,11 +1047,8 @@
     el.classList.add("visible");
   }
 
-  // Parser CSV de fallback
   function parseCsvRows(csvText) {
-    const lines = csvText.split(/
-?
-/).filter(l => l.trim().length > 0);
+    const lines = csvText.split(/\r?\n/).filter(l => l.trim().length > 0);
     if (lines.length < 2) return [];
     const splitLine = (line) => {
       const res = []; let cur = ""; let inQ = false;
@@ -1099,7 +1081,7 @@
 
       if (API_URL) {
         const sep = API_URL.includes("?") ? "&" : "?";
-        const resp = await fetch(`${API_URL}${sep}_t=${Date.now()}`, { cache: "no-store" });
+        const resp = await fetch(`${API_URL}${sep}_t=${Date.now()}`, { cache: "no-store", redirect: "follow" });
         if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
         const json = await resp.json();
         if (json.ok === false) throw new Error(json.erro || "Erro no Apps Script");
@@ -1172,8 +1154,7 @@
       atualizarRelogio(origem);
     } catch (err) {
       console.error("Erro ao ler planilha:", err);
-      atualizarRelogio("Erro de Conexão");
-      alert("Não foi possível carregar os dados da API do Apps Script. Verifique se a implantação está publicada com acesso 'Qualquer pessoa'.");
+      atualizarRelogio("Erro CORS/Conexão");
     } finally {
       btn.innerHTML = `<i class="fa-solid fa-rotate"></i> ATUALIZAR`;
     }
@@ -1385,6 +1366,7 @@
   }
 
   function renderizarGraficoDiario(dados) {
+    if (typeof Chart === "undefined") return;
     const porData = {};
     dados.forEach(r => {
       const k = r.data || "SEM DATA";
@@ -1447,6 +1429,7 @@
   }
 
   function renderizarGraficoProcesso(dados) {
+    if (typeof Chart === "undefined") return;
     const porProc = {};
     dados.forEach(r => { porProc[r.processo] = (porProc[r.processo] || 0) + r.total; });
     const labels = Object.keys(porProc);
@@ -1479,6 +1462,7 @@
   }
 
   function renderizarGraficoTopEquipes(dados) {
+    if (typeof Chart === "undefined") return;
     const porEq = {};
     dados.forEach(r => { porEq[r.equipe] = (porEq[r.equipe] || 0) + r.total; });
     const top10 = Object.entries(porEq).sort((a, b) => b[1] - a[1]).slice(0, 10);
@@ -1515,6 +1499,7 @@
   }
 
   function renderizarGraficoPoligonos(dados) {
+    if (typeof Chart === "undefined") return;
     const porPoli = {};
     dados.forEach(r => {
       if (!porPoli[r.poligono]) porPoli[r.poligono] = { cs: 0, uc: 0 };
@@ -1612,26 +1597,7 @@
     `;
   }
 
-  document.getElementById("btnExportarCsv").addEventListener("click", () => {
-    if (!ultimoFiltrado.length) return;
-    const header = ["DATA", "MES", "ANO", "POLIGONO", "PROCESSO", "EQUIPE", "CS", "UC", "VALOR_CS", "VALOR_UC", "TOTAL"];
-    const rows = ultimoFiltrado.map(r => [
-      r.data, r.mes, r.ano, r.poligono, r.processo, r.equipe, r.cs, r.uc,
-      r.valorCs.toFixed(2).replace(".", ","),
-      r.valorUc.toFixed(2).replace(".", ","),
-      r.total.toFixed(2).replace(".", ",")
-    ].join(";"));
-    const blob = new Blob(["﻿" + [header.join(";"), ...rows].join("
-")], { type: "text/csv;charset=utf-8;" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = `instalacao_clientes_${new Date().toISOString().slice(0, 10)}.csv`;
-    a.click();
-  });
-
-  document.getElementById("btnAtualizarDados").addEventListener("click", carregarDados);
-
-  // Carga inicial e atualização automática periódica
+  registrarEventosUI();
   carregarDados();
   if (AUTO_REFRESH_MS > 0) {
     setInterval(carregarDados, AUTO_REFRESH_MS);

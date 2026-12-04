@@ -329,9 +329,9 @@
     }
 
     .brand-logo img {
-      height: clamp(22px, 2vw, 30px);
+      height: clamp(24px, 2.2vw, 32px);
       width: auto;
-      max-width: clamp(90px, 10vw, 140px);
+      max-width: clamp(95px, 11vw, 145px);
       object-fit: contain;
       display: block;
     }
@@ -588,6 +588,18 @@
     .hero-btn.gelo-solid:hover {
       background: var(--bp-royal);
       border-color: var(--bp-royal);
+      color: #ffffff;
+    }
+
+    .hero-btn.emerald-solid {
+      background: var(--bp-emerald);
+      color: #ffffff;
+      border-color: var(--bp-emerald-bright);
+    }
+
+    .hero-btn.emerald-solid:hover {
+      background: #047857;
+      border-color: var(--bp-emerald-bright);
       color: #ffffff;
     }
 
@@ -900,7 +912,6 @@
       box-shadow: var(--bp-shadow-hover);
     }
 
-    /* Estados Gerenciais dos Cards KPI */
     .card-surface.state-surplus {
       background: var(--bp-emerald-surface);
       border-color: var(--bp-emerald-border);
@@ -1716,6 +1727,253 @@
       color: var(--bp-azul-glow);
     }
 
+    /* =========================================================================
+       DOCUMENTO DE IMPRESSÃO / PDF RESUMO EXECUTIVO (ESTILO ORDEM DE SERVIÇO)
+       ========================================================================= */
+    #printOsReport {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm 12mm;
+      }
+
+      html, body {
+        background: #ffffff !important;
+        background-image: none !important;
+        color: #0f172a !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        font-size: 11px !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      /* Oculta completamente o dashboard interativo e overlays */
+      .dashboard-container,
+      #ellcaModernTooltip,
+      .drawer-backdrop,
+      .side-drawer {
+        display: none !important;
+      }
+
+      /* Exibe apenas o relatório técnico estilo Ordem de Serviço */
+      #printOsReport {
+        display: block !important;
+        width: 100%;
+        color: #0f172a;
+        background: #ffffff;
+      }
+
+      .os-doc-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border: 1.5px solid #0f172a;
+        padding: 8px 12px;
+        margin-bottom: 10px;
+        background: #f8fafc;
+      }
+
+      .os-doc-logo {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 115px;
+      }
+
+      .os-doc-logo img {
+        max-height: 44px;
+        width: auto;
+        object-fit: contain;
+        filter: invert(1) hue-rotate(180deg) contrast(1.15);
+      }
+
+      .os-doc-title-block {
+        text-align: center;
+        flex: 1;
+        padding: 0 10px;
+        border-left: 1px solid #cbd5e1;
+        border-right: 1px solid #cbd5e1;
+      }
+
+      .os-doc-title-block h1 {
+        font-size: 14px;
+        font-weight: 900;
+        letter-spacing: 0.4px;
+        color: #0f172a;
+        text-transform: uppercase;
+        margin-bottom: 2px;
+      }
+
+      .os-doc-title-block p {
+        font-size: 10px;
+        font-weight: 600;
+        color: #334155;
+      }
+
+      .os-doc-meta {
+        min-width: 145px;
+        text-align: right;
+        font-size: 9.5px;
+        line-height: 1.45;
+        color: #1e293b;
+      }
+
+      .os-box {
+        border: 1.2px solid #0f172a;
+        margin-bottom: 9px;
+        page-break-inside: avoid;
+      }
+
+      .os-box-title {
+        background: #0f2954;
+        color: #ffffff;
+        font-size: 9.5px;
+        font-weight: 800;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        padding: 4px 8px;
+        border-bottom: 1.2px solid #0f172a;
+      }
+
+      .os-filter-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        font-size: 9.5px;
+      }
+
+      .os-filter-cell {
+        padding: 5px 8px;
+        border-right: 1px solid #cbd5e1;
+        border-bottom: 1px solid #cbd5e1;
+      }
+
+      .os-filter-cell:nth-child(3n) {
+        border-right: none;
+      }
+
+      .os-kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+      }
+
+      .os-kpi-cell {
+        padding: 6px 6px;
+        text-align: center;
+        border-right: 1px solid #cbd5e1;
+      }
+
+      .os-kpi-cell:last-child {
+        border-right: none;
+      }
+
+      .os-kpi-lbl {
+        display: block;
+        font-size: 8px;
+        font-weight: 800;
+        text-transform: uppercase;
+        color: #475569;
+        margin-bottom: 2px;
+      }
+
+      .os-kpi-num {
+        display: block;
+        font-size: 12.5px;
+        font-weight: 900;
+        color: #0f172a;
+      }
+
+      .os-kpi-sub {
+        display: block;
+        font-size: 8px;
+        font-weight: 700;
+        margin-top: 1px;
+      }
+
+      .os-txt-green { color: #047857 !important; }
+      .os-txt-red   { color: #b91c1c !important; }
+
+      .os-parecer-body {
+        padding: 7px 9px;
+        font-size: 9.5px;
+        line-height: 1.45;
+        color: #1e293b;
+        background: #f8fafc;
+      }
+
+      .os-table-wrap {
+        border: 1.2px solid #0f172a;
+        margin-bottom: 9px;
+      }
+
+      .os-print-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 8.5px;
+      }
+
+      .os-print-table th {
+        background: #e2e8f0;
+        color: #0f172a;
+        font-weight: 800;
+        text-transform: uppercase;
+        padding: 4px 5px;
+        border: 1px solid #94a3b8;
+        text-align: left;
+      }
+
+      .os-print-table td {
+        padding: 3.5px 5px;
+        border: 1px solid #cbd5e1;
+        color: #0f172a;
+      }
+
+      .os-print-table tr:nth-child(even) td {
+        background: #f8fafc;
+      }
+
+      .os-print-table tfoot td {
+        background: #e2e8f0 !important;
+        font-weight: 900;
+        border-top: 1.5px solid #0f172a;
+      }
+
+      .os-num { text-align: right !important; font-variant-numeric: tabular-nums; }
+      .os-center { text-align: center !important; }
+
+      .os-signatures {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 36px;
+        margin-top: 26px;
+        page-break-inside: avoid;
+      }
+
+      .os-sign-box {
+        text-align: center;
+        font-size: 9px;
+        color: #334155;
+      }
+
+      .os-sign-line {
+        border-top: 1px solid #0f172a;
+        margin-bottom: 4px;
+      }
+
+      .os-doc-footer {
+        margin-top: 10px;
+        padding-top: 5px;
+        border-top: 1px solid #cbd5e1;
+        display: flex;
+        justify-content: space-between;
+        font-size: 8px;
+        color: #64748b;
+      }
+    }
+
     @media (max-width: 1180px) {
       .filters-grid-top { grid-template-columns: repeat(3, 1fr); }
     }
@@ -1792,6 +2050,156 @@
     </div>
   </aside>
 
+  <!-- =========================================================================
+       RELATÓRIO RESUMO PARA IMPRESSÃO / PDF (ESTILO ORDEM DE SERVIÇO ELLCA)
+       ========================================================================= -->
+  <section id="printOsReport" aria-hidden="true">
+    <div class="os-doc-header">
+      <div class="os-doc-logo">
+        <img src="../logo_ellca.png" alt="Logo Ellca"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+        <strong style="display:none; font-size:16px; letter-spacing:1px;">ELLCA</strong>
+      </div>
+      <div class="os-doc-title-block">
+        <h1>RELATÓRIO GERENCIAL DE INSPEÇÕES</h1>
+        <p>RESUMO EXECUTIVO CONSOLIDADO — CAMPO &amp; BASE · ELLCA-PA</p>
+      </div>
+      <div class="os-doc-meta">
+        <div><strong>DOC Nº:</strong> <span id="osDocNumero">INSP-2026</span></div>
+        <div><strong>EMISSÃO:</strong> <span id="osDocDataHora">--/--/---- --:--</span></div>
+        <div><strong>SISTEMA:</strong> Portal Ellca v3.5.0</div>
+      </div>
+    </div>
+
+    <!-- 1. PARÂMETROS E FILTROS APLICADOS -->
+    <div class="os-box">
+      <div class="os-box-title">1. Parâmetros e Escopo do Relatório</div>
+      <div class="os-filter-grid">
+        <div class="os-filter-cell"><strong>ANO(S):</strong> <span id="osFiltroAno">Todos</span></div>
+        <div class="os-filter-cell"><strong>MÊS(ES):</strong> <span id="osFiltroMes">Todos</span></div>
+        <div class="os-filter-cell"><strong>MODALIDADE:</strong> <span id="osFiltroMod">Campo + Base</span></div>
+        <div class="os-filter-cell"><strong>SUPERVISOR(ES):</strong> <span id="osFiltroSup">Todos</span></div>
+        <div class="os-filter-cell"><strong>STATUS:</strong> <span id="osFiltroStatus">Todos</span></div>
+        <div class="os-filter-cell"><strong>REGISTROS:</strong> <span id="osFiltroQtd">0</span></div>
+      </div>
+    </div>
+
+    <!-- 2. RESUMO EXECUTIVO DE INDICADORES -->
+    <div class="os-box">
+      <div class="os-box-title">2. Indicadores Consolidados de Desempenho</div>
+      <div class="os-kpi-grid">
+        <div class="os-kpi-cell">
+          <span class="os-kpi-lbl">Meta Total</span>
+          <span class="os-kpi-num" id="osKpiMeta">0</span>
+          <span class="os-kpi-sub" id="osKpiMetaSub">0 C · 0 B</span>
+        </div>
+        <div class="os-kpi-cell">
+          <span class="os-kpi-lbl">Realizado Total</span>
+          <span class="os-kpi-num" id="osKpiReal">0</span>
+          <span class="os-kpi-sub" id="osKpiRealSub">0 C · 0 B</span>
+        </div>
+        <div class="os-kpi-cell">
+          <span class="os-kpi-lbl">Aderência Global</span>
+          <span class="os-kpi-num" id="osKpiPct">0,0%</span>
+          <span class="os-kpi-sub" id="osKpiSit">SITUACAO</span>
+        </div>
+        <div class="os-kpi-cell">
+          <span class="os-kpi-lbl">Saldo Líquido</span>
+          <span class="os-kpi-num" id="osKpiSaldo">0</span>
+          <span class="os-kpi-sub">Realizado − Meta</span>
+        </div>
+        <div class="os-kpi-cell">
+          <span class="os-kpi-lbl">Inspeções Campo</span>
+          <span class="os-kpi-num" id="osKpiCampoPct">0,0%</span>
+          <span class="os-kpi-sub" id="osKpiCampoSub">0/0 (0)</span>
+        </div>
+        <div class="os-kpi-cell">
+          <span class="os-kpi-lbl">Inspeções Base</span>
+          <span class="os-kpi-num" id="osKpiBasePct">0,0%</span>
+          <span class="os-kpi-sub" id="osKpiBaseSub">0/0 (0)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. PARECER GERENCIAL -->
+    <div class="os-box">
+      <div class="os-box-title">3. Síntese e Diagnóstico Gerencial</div>
+      <div class="os-parecer-body" id="osParecerTexto"></div>
+    </div>
+
+    <!-- 4. RESUMO POR SUPERVISOR -->
+    <div class="os-table-wrap">
+      <div class="os-box-title">4. Consolidado por Supervisor (Ranking de Execução)</div>
+      <table class="os-print-table">
+        <thead>
+          <tr>
+            <th>Supervisor</th>
+            <th class="os-num">Meta Campo</th>
+            <th class="os-num">Real Campo</th>
+            <th class="os-num">% Campo</th>
+            <th class="os-num">Meta Base</th>
+            <th class="os-num">Real Base</th>
+            <th class="os-num">% Base</th>
+            <th class="os-num">Meta Total</th>
+            <th class="os-num">Real Total</th>
+            <th class="os-num">% Total</th>
+            <th class="os-num">Saldo</th>
+            <th class="os-center">Situação</th>
+          </tr>
+        </thead>
+        <tbody id="osTbodySupervisores"></tbody>
+      </table>
+    </div>
+
+    <!-- 5. DETALHAMENTO ANALÍTICO POR PERÍODO E SUPERVISOR -->
+    <div class="os-table-wrap">
+      <div class="os-box-title">5. Detalhamento Analítico dos Registros</div>
+      <table class="os-print-table">
+        <thead>
+          <tr>
+            <th>Mês</th>
+            <th>Supervisor</th>
+            <th class="os-num">Meta Campo</th>
+            <th class="os-num">Real Campo</th>
+            <th class="os-num">% Campo</th>
+            <th class="os-num">Meta Base</th>
+            <th class="os-num">Real Base</th>
+            <th class="os-num">% Base</th>
+            <th class="os-num">Meta Total</th>
+            <th class="os-num">Real Total</th>
+            <th class="os-num">% Total</th>
+            <th class="os-num">Saldo</th>
+            <th class="os-center">Status</th>
+          </tr>
+        </thead>
+        <tbody id="osTbodyDetalhe"></tbody>
+        <tfoot id="osTfootDetalhe"></tfoot>
+      </table>
+    </div>
+
+    <!-- 6. ASSINATURAS E CONFERÊNCIA (PADRÃO ORDEM DE SERVIÇO) -->
+    <div class="os-signatures">
+      <div class="os-sign-box">
+        <div class="os-sign-line"></div>
+        <strong>Coordenação / Supervisão de Campo</strong><br />
+        <span>ELLCA Locações e Serviços</span>
+      </div>
+      <div class="os-sign-box">
+        <div class="os-sign-line"></div>
+        <strong>Gerência Operacional / SESMT</strong><br />
+        <span>Conferência e Validação Gerencial</span>
+      </div>
+    </div>
+
+    <div class="os-doc-footer">
+      <span>Documento gerado eletronicamente pelo Sistema ELLCA v3.5.0</span>
+      <span>Ananindeua / Belém — PA</span>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       DASHBOARD INTERATIVO PRINCIPAL
+       ========================================================================= -->
   <div class="dashboard-container">
 
     <!-- 1. BARRA SUPERIOR -->
@@ -1799,7 +2207,7 @@
       <header class="top-navbar">
         <div class="nav-brand-side">
           <a href="home.html" class="brand-logo" title="Ellca">
-            <img src="img/logo_ellca.png" alt="Logo Ellca"
+            <img src="../logo_ellca.png" alt="Logo Ellca"
                  onload="this.style.display='block'; document.getElementById('logoFallback').style.display='none';"
                  onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='inline-flex';" />
             <span id="logoFallback" class="brand-fallback">
@@ -1873,6 +2281,11 @@
         <button type="button" class="hero-btn" id="btnAtualizarDados">
           <svg class="ui-ico" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8M21 3v5h-5"/></svg>
           <span>ATUALIZAR</span>
+        </button>
+
+        <button type="button" class="hero-btn emerald-solid" id="btnGerarPdfResumo" title="Gerar relatório resumo em PDF no padrão Ordem de Serviço">
+          <svg class="ui-ico" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span>GERAR PDF (OS)</span>
         </button>
 
         <button type="button" class="hero-btn gelo-solid" id="btnExportarCSV">
@@ -2339,7 +2752,7 @@
           <div class="table-wrap">
             <div class="table-watermark" aria-hidden="true">
               <div class="table-watermark-inner">
-                <img src="img/logo_ellca.png" alt=""
+                <img src="../logo_ellca.png" alt=""
                      onload="this.style.display='block'; this.nextElementSibling.style.display='none';"
                      onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
                 <span class="table-watermark-fallback">ELLCA</span>
@@ -2926,7 +3339,7 @@
     badgeAder.textContent = fmtPct(aderenciaExibida);
     badgeAder.className = (isSuperavitGeral ? "pill-up" : "pill-down") + " tabular";
 
-    // Card Saldo (Muda cor do card inteiro: Verde Superávit / Vermelho Gap)
+    // Card Saldo
     const cardSaldo = document.getElementById("cardKpiSaldo");
     cardSaldo.classList.remove("state-surplus", "state-gap");
     cardSaldo.classList.add(isSuperavitGeral ? "state-surplus" : "state-gap");
@@ -2944,7 +3357,7 @@
     badgeStatusEl.textContent = isSuperavitGeral ? "SUPERÁVIT" : "GAP NEGATIVO";
     badgeStatusEl.className = (isSuperavitGeral ? "pill-up" : "pill-down") + " tabular";
 
-    // Card Campo (Muda cor do card conforme superávit/gap)
+    // Card Campo
     const cardCampo = document.getElementById("cardKpiCampo");
     cardCampo.classList.remove("state-surplus", "state-gap");
     cardCampo.classList.add(isSuperavitCampo ? "state-surplus" : "state-gap");
@@ -2960,7 +3373,7 @@
     bCampo.textContent = `${fmtSaldo(saldoCampo)} ${isSuperavitCampo ? "SUPERÁVIT" : "GAP"}`;
     bCampo.className = (isSuperavitCampo ? "pill-up" : "pill-down") + " tabular";
 
-    // Card Base (Muda cor do card conforme superávit/gap)
+    // Card Base
     const cardBase = document.getElementById("cardKpiBase");
     cardBase.classList.remove("state-surplus", "state-gap");
     cardBase.classList.add(isSuperavitBase ? "state-surplus" : "state-gap");
@@ -2982,7 +3395,7 @@
     document.getElementById("statusRitmoTxt").textContent =
       `Campo ${fmtSaldo(saldoCampo)} · Base ${fmtSaldo(saldoBase)}`;
 
-    // Velocímetro (arco verde se >= 100%, vermelho se < 100%)
+    // Velocímetro
     const arcoLen = 314;
     const fracAder = Math.min(Math.max(aderenciaExibida / 100, 0), 1);
     const arcEl = document.getElementById("gaugeArcPath");
@@ -3088,6 +3501,171 @@
 
     document.getElementById("textoInsightIA").innerHTML = leituras[variacaoIA % leituras.length];
   }
+
+  /* =========================================================================
+     FUNÇÃO DE GERAÇÃO DE PDF RESUMO EXECUTIVO (ESTILO ORDEM DE SERVIÇO)
+     ========================================================================= */
+  function gerarRelatorioResumoPDF() {
+    if (!ultimoEstado || !ultimoEstado.filtrados.length) {
+      alert("Não há dados filtrados para gerar o relatório PDF.");
+      return;
+    }
+
+    const {
+      filtrados, listaSupervisores, modalidade,
+      sumMetaCampo, sumRealCampo, pctCampoGlobal, saldoCampo,
+      sumMetaBase, sumRealBase, pctBaseGlobal, saldoBase,
+      metaExibida, realizadoExibido, aderenciaExibida, saldoExibido
+    } = ultimoEstado;
+
+    const agora = new Date();
+    const dataHoraStr = `${agora.toLocaleDateString("pt-BR")} às ${agora.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}`;
+    const docCode = `INSP-${agora.getFullYear()}${String(agora.getMonth() + 1).padStart(2, "0")}${String(agora.getDate()).padStart(2, "0")}-${String(agora.getHours()).padStart(2, "0")}${String(agora.getMinutes()).padStart(2, "0")}`;
+
+    document.getElementById("osDocNumero").textContent = docCode;
+    document.getElementById("osDocDataHora").textContent = dataHoraStr;
+
+    // Filtros ativos no cabeçalho da OS
+    const txtAno = document.getElementById("msLabel_ano").textContent;
+    const txtMes = document.getElementById("msLabel_mes").textContent;
+    const txtSup = document.getElementById("msLabel_supervisor").textContent;
+    const selMod = document.getElementById("filtroModalidade");
+    const selSta = document.getElementById("filtroStatus");
+
+    document.getElementById("osFiltroAno").textContent = txtAno;
+    document.getElementById("osFiltroMes").textContent = txtMes;
+    document.getElementById("osFiltroSup").textContent = txtSup;
+    document.getElementById("osFiltroMod").textContent = selMod.options[selMod.selectedIndex].text;
+    document.getElementById("osFiltroStatus").textContent = selSta.options[selSta.selectedIndex].text;
+    document.getElementById("osFiltroQtd").textContent = `${filtrados.length} registro(s)`;
+
+    // KPIs consolidados
+    const isSurplusGeral = saldoExibido >= 0;
+    const isSurplusCampo = saldoCampo >= 0;
+    const isSurplusBase  = saldoBase >= 0;
+
+    document.getElementById("osKpiMeta").textContent = fmtInt(metaExibida);
+    document.getElementById("osKpiMetaSub").textContent = `${fmtInt(sumMetaCampo)} Campo · ${fmtInt(sumMetaBase)} Base`;
+
+    document.getElementById("osKpiReal").textContent = fmtInt(realizadoExibido);
+    document.getElementById("osKpiRealSub").textContent = `${fmtInt(sumRealCampo)} Campo · ${fmtInt(sumRealBase)} Base`;
+
+    const elPct = document.getElementById("osKpiPct");
+    elPct.textContent = fmtPct(aderenciaExibida);
+    elPct.className = `os-kpi-num ${isSurplusGeral ? "os-txt-green" : "os-txt-red"}`;
+
+    const elSit = document.getElementById("osKpiSit");
+    elSit.textContent = isSurplusGeral ? "SUPERÁVIT" : "GAP NEGATIVO";
+    elSit.className = `os-kpi-sub ${isSurplusGeral ? "os-txt-green" : "os-txt-red"}`;
+
+    const elSaldo = document.getElementById("osKpiSaldo");
+    elSaldo.textContent = fmtSaldo(saldoExibido);
+    elSaldo.className = `os-kpi-num ${isSurplusGeral ? "os-txt-green" : "os-txt-red"}`;
+
+    const elCampoPct = document.getElementById("osKpiCampoPct");
+    elCampoPct.textContent = fmtPct(pctCampoGlobal);
+    elCampoPct.className = `os-kpi-num ${isSurplusCampo ? "os-txt-green" : "os-txt-red"}`;
+    document.getElementById("osKpiCampoSub").textContent = `${fmtInt(sumRealCampo)}/${fmtInt(sumMetaCampo)} (${fmtSaldo(saldoCampo)})`;
+
+    const elBasePct = document.getElementById("osKpiBasePct");
+    elBasePct.textContent = fmtPct(pctBaseGlobal);
+    elBasePct.className = `os-kpi-num ${isSurplusBase ? "os-txt-green" : "os-txt-red"}`;
+    document.getElementById("osKpiBaseSub").textContent = `${fmtInt(sumRealBase)}/${fmtInt(sumMetaBase)} (${fmtSaldo(saldoBase)})`;
+
+    // Parecer gerencial completo
+    const topSup = [...listaSupervisores].sort((a, b) => b.saldoMod - a.saldoMod)[0];
+    const piorGap = [...listaSupervisores].sort((a, b) => a.saldoMod - b.saldoMod)[0];
+    const topTxt = topSup ? `${topSup.supervisor} (${fmtSaldo(topSup.saldoMod)} · ${fmtPct(topSup.pctMod)})` : "N/A";
+    const gapTxt = piorGap ? `${piorGap.supervisor} (${fmtSaldo(piorGap.saldoMod)} · ${fmtPct(piorGap.pctMod)})` : "N/A";
+
+    document.getElementById("osParecerTexto").innerHTML = `
+      <strong>1. Balanço Modalidades:</strong> As inspeções de <strong>Campo</strong> atingiram <strong>${fmtPct(pctCampoGlobal)}</strong> (${fmtInt(sumRealCampo)} realizadas de ${fmtInt(sumMetaCampo)} previstas, saldo de <strong>${fmtSaldo(saldoCampo)}</strong>). As inspeções de <strong>Base</strong> registraram <strong>${fmtPct(pctBaseGlobal)}</strong> (${fmtInt(sumRealBase)} realizadas de ${fmtInt(sumMetaBase)} previstas, saldo de <strong>${fmtSaldo(saldoBase)}</strong>).<br/>
+      <strong>2. Destaques da Supervisão:</strong> Maior desempenho líquido com <strong>${topTxt}</strong>; maior atenção operacional concentrada em <strong>${gapTxt}</strong>. Consolidado geral em <strong>${fmtPct(aderenciaExibida)}</strong> (${fmtSaldo(saldoExibido)} inspeções).
+    `;
+
+    // Tabela 4: Ranking Consolidado por Supervisor
+    const supsOrdenados = [...listaSupervisores].sort((a, b) => b.realMod - a.realMod);
+    document.getElementById("osTbodySupervisores").innerHTML = supsOrdenados.map(s => {
+      const ok = s.saldoMod >= 0;
+      return `
+        <tr>
+          <td><strong>${s.supervisor}</strong></td>
+          <td class="os-num">${fmtInt(s.metaCampo)}</td>
+          <td class="os-num">${fmtInt(s.realCampo)}</td>
+          <td class="os-num ${s.saldoCampo >= 0 ? "os-txt-green" : "os-txt-red"}"><strong>${fmtPct(s.pctCampo)}</strong></td>
+          <td class="os-num">${fmtInt(s.metaBase)}</td>
+          <td class="os-num">${fmtInt(s.realBase)}</td>
+          <td class="os-num ${s.saldoBase >= 0 ? "os-txt-green" : "os-txt-red"}"><strong>${fmtPct(s.pctBase)}</strong></td>
+          <td class="os-num">${fmtInt(s.metaTotal)}</td>
+          <td class="os-num"><strong>${fmtInt(s.realTotal)}</strong></td>
+          <td class="os-num ${s.saldoTotal >= 0 ? "os-txt-green" : "os-txt-red"}"><strong>${fmtPct(s.pctTotal)}</strong></td>
+          <td class="os-num ${s.saldoTotal >= 0 ? "os-txt-green" : "os-txt-red"}"><strong>${fmtSaldo(s.saldoTotal)}</strong></td>
+          <td class="os-center ${ok ? "os-txt-green" : "os-txt-red"}"><strong>${ok ? "SUPERÁVIT" : "GAP"}</strong></td>
+        </tr>
+      `;
+    }).join("");
+
+    // Tabela 5: Detalhamento Analítico
+    const detalhados = [...filtrados].sort((a, b) => {
+      const mDiff = ORDEM_MESES.indexOf(a.mes) - ORDEM_MESES.indexOf(b.mes);
+      return mDiff !== 0 ? mDiff : a.supervisor.localeCompare(b.supervisor);
+    });
+
+    let tMC = 0, tRC = 0, tMB = 0, tRB = 0, tMT = 0, tRT = 0, tST = 0;
+    document.getElementById("osTbodyDetalhe").innerHTML = detalhados.map(r => {
+      tMC += r.metaCampo; tRC += r.realCampo;
+      tMB += r.metaBase;  tRB += r.realBase;
+      tMT += r.metaTotal; tRT += r.realTotal;
+      tST += r.saldoTotal;
+      const saldoLinha = modalidade === "CAMPO" ? r.saldoCampo : (modalidade === "BASE" ? r.saldoBase : r.saldoTotal);
+      const ok = saldoLinha >= 0;
+      return `
+        <tr>
+          <td>${r.mes}</td>
+          <td><strong>${r.supervisor}</strong></td>
+          <td class="os-num">${fmtInt(r.metaCampo)}</td>
+          <td class="os-num">${fmtInt(r.realCampo)}</td>
+          <td class="os-num ${r.saldoCampo >= 0 ? "os-txt-green" : "os-txt-red"}">${fmtPct(r.pctCampo)}</td>
+          <td class="os-num">${fmtInt(r.metaBase)}</td>
+          <td class="os-num">${fmtInt(r.realBase)}</td>
+          <td class="os-num ${r.saldoBase >= 0 ? "os-txt-green" : "os-txt-red"}">${fmtPct(r.pctBase)}</td>
+          <td class="os-num">${fmtInt(r.metaTotal)}</td>
+          <td class="os-num"><strong>${fmtInt(r.realTotal)}</strong></td>
+          <td class="os-num ${r.saldoTotal >= 0 ? "os-txt-green" : "os-txt-red"}">${fmtPct(r.pctTotal)}</td>
+          <td class="os-num ${r.saldoTotal >= 0 ? "os-txt-green" : "os-txt-red"}"><strong>${fmtSaldo(r.saldoTotal)}</strong></td>
+          <td class="os-center ${ok ? "os-txt-green" : "os-txt-red"}"><strong>${ok ? "Superávit" : "Gap"}</strong></td>
+        </tr>
+      `;
+    }).join("");
+
+    const pC = tMC > 0 ? (tRC / tMC) * 100 : 0;
+    const pB = tMB > 0 ? (tRB / tMB) * 100 : 0;
+    const pT = tMT > 0 ? (tRT / tMT) * 100 : 0;
+
+    document.getElementById("osTfootDetalhe").innerHTML = `
+      <tr>
+        <td colspan="2">TOTAL CONSOLIDADO</td>
+        <td class="os-num">${fmtInt(tMC)}</td>
+        <td class="os-num">${fmtInt(tRC)}</td>
+        <td class="os-num ${tRC >= tMC ? "os-txt-green" : "os-txt-red"}">${fmtPct(pC)}</td>
+        <td class="os-num">${fmtInt(tMB)}</td>
+        <td class="os-num">${fmtInt(tRB)}</td>
+        <td class="os-num ${tRB >= tMB ? "os-txt-green" : "os-txt-red"}">${fmtPct(pB)}</td>
+        <td class="os-num">${fmtInt(tMT)}</td>
+        <td class="os-num">${fmtInt(tRT)}</td>
+        <td class="os-num ${tST >= 0 ? "os-txt-green" : "os-txt-red"}">${fmtPct(pT)}</td>
+        <td class="os-num ${tST >= 0 ? "os-txt-green" : "os-txt-red"}">${fmtSaldo(tST)}</td>
+        <td class="os-center ${tST >= 0 ? "os-txt-green" : "os-txt-red"}">${tST >= 0 ? "SUPERÁVIT" : "GAP"}</td>
+      </tr>
+    `;
+
+    const tituloOriginal = document.title;
+    document.title = `Relatorio_Inspecoes_Ellca_${agora.toISOString().slice(0, 10)}`;
+    window.print();
+    document.title = tituloOriginal;
+  }
+
+  document.getElementById("btnGerarPdfResumo").addEventListener("click", gerarRelatorioResumoPDF);
 
   function gradienteBarraVertical(ctx, isPositivo) {
     const pal = getPalette();

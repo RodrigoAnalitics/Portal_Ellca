@@ -437,6 +437,7 @@
           icone: "sitemap",
           imagem: "../imagens/gerencia.jpg",
           kpiResumo: "Ativo · Governança",
+           url: "../portal-dashboards/estrutura.html",
           recursos: [
             "Dimensionamento por contrato",
             "Custo e estrutura de equipes",

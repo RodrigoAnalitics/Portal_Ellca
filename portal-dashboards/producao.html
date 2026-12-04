@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ellca — Ordem de Serviço (OS) • Black Panther</title>
+    <title>Ellca — Ordem de Serviço (OS) &amp; Produção • Black Panther</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,7 +16,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
     <style>
-        /* ================= BLACK PANTHER DARK PREMIUM (PRETO + AZUL DARK + BRANCO GELO + ACENTOS) ================= */
+        /* ================= BLACK PANTHER DARK PREMIUM (GABARITO ELLCA) ================= */
         :root {
             --bp-black: #04060c;
             --bp-carbon: #080d18;
@@ -31,7 +31,6 @@
             --bp-borda-gelo: rgba(241, 245, 249, 0.16);
             --bp-borda-azul: rgba(56, 189, 248, 0.36);
 
-            /* Escalas fluidas com clamp() */
             --fs-2xs: clamp(0.5rem, 0.45rem + 0.15vw, 0.5625rem);
             --fs-xs: clamp(0.59375rem, 0.54rem + 0.18vw, 0.65625rem);
             --fs-sm: clamp(0.65625rem, 0.6rem + 0.2vw, 0.71875rem);
@@ -60,37 +59,20 @@
             inherits: false;
         }
 
-        @keyframes borderGlide {
-            0% {
-                --border-angle: 0deg;
-            }
-            100% {
-                --border-angle: 360deg;
-            }
+        @keyframes borderSpin360 {
+            0% { --border-angle: 0deg; }
+            100% { --border-angle: 360deg; }
         }
 
-        @keyframes cardSoloLap {
-            0% {
-                --border-angle: 0deg;
-                opacity: 1;
-            }
-            25% {
-                --border-angle: 360deg;
-                opacity: 1;
-            }
-            25.01%, 100% {
-                --border-angle: 360deg;
-                opacity: 0;
-            }
+        @keyframes cardSeqLap {
+            0% { --border-angle: 0deg; opacity: 1; }
+            18% { --border-angle: 360deg; opacity: 1; }
+            18.01%, 100% { --border-angle: 360deg; opacity: 0; }
         }
 
         @keyframes pulseGlow {
-            0%, 100% {
-                box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
-            }
-            50% {
-                box-shadow: 0 0 22px rgba(56, 189, 248, 0.5);
-            }
+            0%, 100% { box-shadow: 0 0 12px rgba(56, 189, 248, 0.25); }
+            50% { box-shadow: 0 0 22px rgba(56, 189, 248, 0.5); }
         }
 
         @keyframes donutAuraPulse {
@@ -463,7 +445,7 @@
 
         /* ================= FILTROS ================= */
         .filters-collapse {
-            max-height: clamp(180px, 32vh, 280px);
+            max-height: clamp(190px, 34vh, 300px);
             opacity: 1;
             overflow: hidden;
             transition: max-height 0.28s ease, opacity 0.22s ease, margin 0.25s ease;
@@ -545,25 +527,27 @@
             background: var(--bp-azul-mid);
         }
 
-        /* ================= CARDS & GRÁFICOS ================= */
+        /* ================= CARDS & BORDA ANIMADA 360° ================= */
         .card-3d-wrap {
             perspective: clamp(900px, 95vw, 1300px);
             height: 100%;
         }
 
         .card-surface {
+            --ty: 0px;
             position: relative;
             border-radius: var(--radius-xl);
             background: linear-gradient(165deg, rgba(8, 24, 51, 0.78) 0%, rgba(4, 6, 12, 0.98) 100%);
             border: 1px solid var(--bp-borda-gelo);
             box-shadow: 0 16px 36px rgba(0, 0, 0, 0.78);
-            transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-            transition: transform 0.24s ease-out, border-color 0.24s ease, box-shadow 0.24s ease;
+            transform: translateY(var(--ty)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+            transition: transform 0.22s ease-out, border-color 0.24s ease, box-shadow 0.24s ease;
             height: 100%;
             overflow: hidden;
         }
 
         .card-surface:hover {
+            --ty: -1.5px;
             border-color: var(--bp-borda-azul);
             box-shadow: 0 20px 44px rgba(0, 0, 0, 0.88), 0 0 24px rgba(56, 189, 248, 0.22);
         }
@@ -586,14 +570,14 @@
             -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
             -webkit-mask-composite: xor;
             mask-composite: exclude;
-            animation: cardSoloLap 14s linear var(--solo-delay, 0s) infinite;
+            animation: cardSeqLap 16s linear var(--seq-delay, 0s) infinite;
             opacity: 0;
             pointer-events: none;
             z-index: 3;
         }
 
         .kpi-card:hover::before {
-            animation: borderGlide 3.2s linear infinite;
+            animation: borderSpin360 3.2s linear infinite;
             opacity: 1;
         }
 
@@ -623,7 +607,7 @@
 
         .chart-card:hover::before {
             opacity: 1;
-            animation: borderGlide 3.6s linear infinite;
+            animation: borderSpin360 3.6s linear infinite;
         }
 
         .card-body {
@@ -636,7 +620,7 @@
             justify-content: space-between;
         }
 
-        /* ================= GRIDS & KPIS (5 CARDS NA MESMA LINHA) ================= */
+        /* ================= KPIS (5 CARDS NA MESMA LINHA) ================= */
         .top-kpis-grid {
             display: grid;
             grid-template-columns: repeat(5, minmax(clamp(165px, 16vw, 210px), 1fr));
@@ -725,7 +709,7 @@
             color: #fbbf24;
         }
 
-        /* ================= ÁREA DE IA — FEEDBACKS OPERACIONAIS ================= */
+        /* ================= ÁREA DE IA — DIAGNÓSTICO GERENCIAL ================= */
         .ai-panel-body {
             display: flex;
             flex-direction: column;
@@ -773,13 +757,8 @@
             gap: var(--space-2xs);
         }
 
-        .ai-feedback-card.accent-royal {
-            border-color: rgba(37, 99, 235, 0.42);
-        }
-
-        .ai-feedback-card.accent-amber {
-            border-color: rgba(245, 158, 11, 0.36);
-        }
+        .ai-feedback-card.accent-royal { border-color: rgba(37, 99, 235, 0.42); }
+        .ai-feedback-card.accent-amber { border-color: rgba(245, 158, 11, 0.36); }
 
         .ai-feedback-head {
             font-size: var(--fs-xs);
@@ -792,16 +771,16 @@
             gap: var(--space-xs);
         }
 
-        .ai-feedback-card.accent-royal .ai-feedback-head {
-            color: #60a5fa;
-        }
+        .ai-feedback-card.accent-royal .ai-feedback-head { color: #60a5fa; }
+        .ai-feedback-card.accent-amber .ai-feedback-head { color: #fbbf24; }
+        .ai-feedback-card strong { color: var(--bp-gelo); }
 
-        .ai-feedback-card.accent-amber .ai-feedback-head {
-            color: #fbbf24;
-        }
-
-        .ai-feedback-card strong {
-            color: var(--bp-gelo);
+        .ai-controls-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-xs);
+            align-items: center;
+            justify-content: space-between;
         }
 
         .ai-chips-row {
@@ -829,6 +808,45 @@
             color: #04060c;
             background: var(--bp-azul-glow);
         }
+
+        .ai-prompt-bar {
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+            flex: 1;
+            min-width: clamp(220px, 32vw, 380px);
+        }
+
+        .ai-prompt-input {
+            height: clamp(27px, 2.3vw, 31px);
+            flex: 1;
+            border-radius: var(--radius-sm);
+            background: var(--bp-black);
+            border: 1px solid var(--bp-borda-gelo);
+            color: var(--bp-gelo);
+            font-size: var(--fs-md);
+            padding: 0 var(--space-sm);
+            outline: none;
+        }
+
+        .ai-prompt-input:focus { border-color: var(--bp-azul-glow); }
+
+        .ai-answer-box {
+            padding: var(--space-sm) var(--space-md);
+            border-radius: var(--radius-md);
+            background: rgba(8, 24, 51, 0.52);
+            border: 1px dashed rgba(56, 189, 248, 0.35);
+            font-size: var(--fs-md);
+            line-height: 1.45;
+            color: var(--bp-gelo-soft);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--space-sm);
+            flex-wrap: wrap;
+        }
+
+        .ai-answer-box strong { color: var(--bp-gelo); }
 
         /* ================= GRÁFICOS ================= */
         .charts-main-grid {
@@ -885,15 +903,13 @@
             transition: transform 0.25s ease;
         }
 
-        .doughnut-wrap:hover {
-            transform: scale(1.02);
-        }
+        .doughnut-wrap:hover { transform: scale(1.02); }
 
         .doughnut-center {
             position: absolute;
             text-align: center;
             pointer-events: none;
-            margin-top: calc(var(--space-md));
+            margin-top: var(--space-md);
             width: clamp(72px, 8vw, 96px);
             height: clamp(72px, 8vw, 96px);
             border-radius: 50%;
@@ -983,7 +999,7 @@
         }
 
         table.os-table thead th {
-            padding: var(--space-sm) var(--space-sm);
+            padding: var(--space-sm);
             font-size: var(--fs-xs);
             font-weight: 800;
             text-transform: uppercase;
@@ -1004,28 +1020,12 @@
             white-space: nowrap;
         }
 
-        table.os-table tbody tr:nth-child(odd) {
-            background: rgba(3, 5, 10, 0.72);
-        }
+        table.os-table tbody tr:nth-child(odd) { background: rgba(3, 5, 10, 0.72); }
+        table.os-table tbody tr:nth-child(even) { background: rgba(7, 15, 30, 0.72); }
+        table.os-table tbody tr { cursor: pointer; transition: background 0.16s ease; }
+        table.os-table tbody tr:hover { background: rgba(13, 33, 68, 0.94); }
 
-        table.os-table tbody tr:nth-child(even) {
-            background: rgba(7, 15, 30, 0.72);
-        }
-
-        table.os-table tbody tr {
-            cursor: pointer;
-            transition: background 0.16s ease;
-        }
-
-        table.os-table tbody tr:hover {
-            background: rgba(13, 33, 68, 0.94);
-        }
-
-        .action-btns-cell {
-            display: inline-flex;
-            align-items: center;
-            gap: var(--space-xs);
-        }
+        .action-btns-cell { display: inline-flex; align-items: center; gap: var(--space-xs); }
 
         .btn-view-row {
             padding: var(--space-xs) var(--space-sm);
@@ -1063,9 +1063,7 @@
             transition: all 0.16s ease;
         }
 
-        .btn-print-row:hover {
-            background: #ffffff;
-        }
+        .btn-print-row:hover { background: #ffffff; }
 
         /* ================= DRAWER PORTAL & MODAL ESPELHO ================= */
         .drawer-backdrop {
@@ -1104,7 +1102,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: var(--space-md) var(--space-md);
+            padding: var(--space-md);
             border-radius: var(--radius-md);
             text-decoration: none;
             color: var(--bp-gelo);
@@ -1167,10 +1165,7 @@
             margin-bottom: var(--space-2xs);
         }
 
-        .modal-cell strong {
-            font-size: var(--fs-lg);
-            color: var(--bp-gelo);
-        }
+        .modal-cell strong { font-size: var(--fs-lg); color: var(--bp-gelo); }
 
         .pdf-render-sandbox {
             position: fixed;
@@ -1230,7 +1225,8 @@
         <div style="display:flex; flex-direction:column; gap:var(--space-xs);">
             <a href="home.html" class="portal-nav-card"><span><i class="fa-solid fa-house" style="color:var(--bp-azul-glow); margin-right:var(--space-xs);"></i> Home</span><i class="fa-solid fa-chevron-right" style="font-size:var(--fs-xs);"></i></a>
             <a href="estrutura.html" class="portal-nav-card"><span><i class="fa-solid fa-layer-group" style="color:var(--bp-azul-glow); margin-right:var(--space-xs);"></i> Estrutura Processo</span><i class="fa-solid fa-chevron-right" style="font-size:var(--fs-xs);"></i></a>
-            <a href="programacao.html" class="portal-nav-card"><span><i class="fa-solid fa-file-invoice" style="color:var(--bp-azul-glow); margin-right:var(--space-xs);"></i> Ordem de Serviço (OS)</span><i class="fa-solid fa-chevron-right" style="font-size:var(--fs-xs);"></i></a>
+            <a href="programacao.html" class="portal-nav-card"><span><i class="fa-solid fa-calendar-check" style="color:var(--bp-azul-glow); margin-right:var(--space-xs);"></i> Programação</span><i class="fa-solid fa-chevron-right" style="font-size:var(--fs-xs);"></i></a>
+            <a href="producao.html" class="portal-nav-card"><span><i class="fa-solid fa-file-invoice" style="color:var(--bp-azul-glow); margin-right:var(--space-xs);"></i> Ordem de Serviço (OS)</span><i class="fa-solid fa-chevron-right" style="font-size:var(--fs-xs);"></i></a>
             <a href="dashboard.html" class="portal-nav-card"><span><i class="fa-solid fa-chart-pie" style="color:var(--bp-azul-glow); margin-right:var(--space-xs);"></i> Central de Dashboards</span><i class="fa-solid fa-chevron-right" style="font-size:var(--fs-xs);"></i></a>
             <a href="planilha.html" class="portal-nav-card"><span><i class="fa-solid fa-table" style="color:var(--bp-azul-glow); margin-right:var(--space-xs);"></i> Planilhas Operacionais</span><i class="fa-solid fa-chevron-right" style="font-size:var(--fs-xs);"></i></a>
         </div>
@@ -1250,7 +1246,7 @@
 
                     <span class="module-pill">
                         <span class="dot"></span>
-                        ORDEM DE SERVIÇO · EXECUÇÃO
+                        ORDEM DE SERVIÇO · PRODUÇÃO
                     </span>
                 </div>
 
@@ -1260,6 +1256,13 @@
                             <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z" />
                         </svg>
                         HOME
+                    </a>
+                    <a href="programacao.html" class="top-nav-link">
+                        <svg class="svg-duotone" viewBox="0 0 24 24">
+                            <rect x="3" y="4" width="18" height="17" rx="2" />
+                            <path d="M16 2v4M8 2v4M3 10h18" />
+                        </svg>
+                        PROGRAMAÇÃO
                     </a>
                     <a href="dashboard.html" class="top-nav-link">
                         <svg class="svg-duotone" viewBox="0 0 24 24">
@@ -1297,7 +1300,7 @@
                         <i class="fa-solid fa-file-invoice"></i>
                     </div>
                     <div>
-                        <h1 class="hero-main-title">DASHBOARD ORDEM DE SERVIÇO (OS) &amp; EXECUÇÃO</h1>
+                        <h1 class="hero-main-title">DASHBOARD ORDEM DE SERVIÇO (OS) &amp; PRODUÇÃO</h1>
                         <p class="hero-subtitle" id="lblStatusFonte">Conectando à base de Ordens de Serviço...</p>
                     </div>
                 </div>
@@ -1379,7 +1382,7 @@
         <!-- 4. KPIS (5 CARDS NA MESMA LINHA) -->
         <section class="top-kpis-grid">
             <div class="card-3d-wrap">
-                <div class="card-surface kpi-card" style="--solo-delay: 0s;">
+                <div class="card-surface kpi-card" style="--seq-delay: 0s;">
                     <div class="card-body">
                         <div class="kpi-label-top">
                             <span>Valor Total das OS</span>
@@ -1395,7 +1398,7 @@
             </div>
 
             <div class="card-3d-wrap">
-                <div class="card-surface kpi-card" style="--solo-delay: -11.2s;">
+                <div class="card-surface kpi-card" style="--seq-delay: -12.8s;">
                     <div class="card-body">
                         <div class="kpi-label-top">
                             <span>Ordens de Serviço</span>
@@ -1411,7 +1414,7 @@
             </div>
 
             <div class="card-3d-wrap">
-                <div class="card-surface kpi-card" style="--solo-delay: -8.4s;">
+                <div class="card-surface kpi-card" style="--seq-delay: -9.6s;">
                     <div class="card-body">
                         <div class="kpi-label-top">
                             <span>Executado</span>
@@ -1427,7 +1430,7 @@
             </div>
 
             <div class="card-3d-wrap">
-                <div class="card-surface kpi-card" style="--solo-delay: -5.6s;">
+                <div class="card-surface kpi-card" style="--seq-delay: -6.4s;">
                     <div class="card-body">
                         <div class="kpi-label-top">
                             <span>Pendente / Programado</span>
@@ -1443,7 +1446,7 @@
             </div>
 
             <div class="card-3d-wrap">
-                <div class="card-surface kpi-card" style="--solo-delay: -2.8s;">
+                <div class="card-surface kpi-card" style="--seq-delay: -3.2s;">
                     <div class="card-body">
                         <div class="kpi-label-top">
                             <span id="kpiServicoTitulo">Qtd. do Serviço</span>
@@ -1459,23 +1462,42 @@
             </div>
         </section>
 
-        <!-- 4B. ÁREA DE IA — FEEDBACKS OPERACIONAIS -->
+        <!-- 4B. ÁREA DE IA — DIAGNÓSTICO GERENCIAL & CONSULTA RÁPIDA -->
         <section class="card-3d-wrap">
             <div class="card-surface chart-card">
                 <div class="card-body ai-panel-body">
                     <div class="ai-top-bar">
                         <div style="display:flex; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
-                            <span class="ai-badge"><i class="fa-solid fa-sparkles"></i> IA · FEEDBACKS OPERACIONAIS</span>
-                            <span class="card-title">Leitura Automática do Recorte</span>
+                            <span class="ai-badge"><i class="fa-solid fa-wand-magic-sparkles"></i> IA · GERÊNCIA DE PRODUÇÃO</span>
+                            <span class="card-title">Leitura Executiva &amp; Pontos de Atenção</span>
                         </div>
+                        <button type="button" class="hero-btn" id="btnRecalcularIa">
+                            <i class="fa-solid fa-arrows-rotate"></i> ATUALIZAR ANÁLISE IA
+                        </button>
+                    </div>
+
+                    <div class="ai-controls-row">
                         <div class="ai-chips-row">
                             <button type="button" class="ai-chip-btn active" data-foco="geral">Visão Geral</button>
+                            <button type="button" class="ai-chip-btn" data-foco="gargalos">Gargalos &amp; Pendências</button>
                             <button type="button" class="ai-chip-btn" data-foco="equipes">Encarregados &amp; Frota</button>
-                            <button type="button" class="ai-chip-btn" data-foco="territorio">Bairros &amp; Pendências</button>
                         </div>
+
+                        <form class="ai-prompt-bar" id="formPerguntaIa">
+                            <input type="text" id="inputPerguntaIa" class="ai-prompt-input"
+                                   placeholder="Pergunte à IA sobre o recorte (ex.: pendências, bairro, encarregado, frota)..." />
+                            <button type="submit" class="hero-btn gelo-solid">
+                                <i class="fa-solid fa-sparkles"></i> ANALISAR
+                            </button>
+                        </form>
                     </div>
 
                     <div class="ai-feedback-grid" id="aiFeedbackGrid"></div>
+
+                    <div class="ai-answer-box" id="aiRespostaBox">
+                        <span><i class="fa-solid fa-robot" style="color:var(--bp-azul-glow); margin-right:var(--space-xs);"></i> <strong>Resumo IA:</strong> Aguardando filtro ou consulta gerencial.</span>
+                        <span class="bp-pill" id="aiRecortePill">Recorte ativo</span>
+                    </div>
                 </div>
             </div>
         </section>
@@ -1488,7 +1510,7 @@
                         <div class="card-header-bar">
                             <div>
                                 <div class="card-title">Ritmo Diário &amp; Acumulado de OS</div>
-                                <div class="card-sub">Evolução temporal do período</div>
+                                <div class="card-sub">Evolução temporal da produção no período</div>
                             </div>
                             <span class="bp-pill" id="badgeRitmoResumo">0 dias</span>
                         </div>
@@ -1653,13 +1675,13 @@
         </div>
     </div>
 
-    <!-- SANDBOX PARA PDF SEM CORTE (USADO TANTO PELA TABELA QUANTO PELO MODAL) -->
+    <!-- SANDBOX PARA PDF SEM CORTE -->
     <div class="pdf-render-sandbox" id="pdfSandbox">
         <div id="osPrintDoc"></div>
     </div>
 
     <script>
-        (function iniciarDashboardOsBlackPanther() {
+        (function iniciarDashboardProducaoBlackPanther() {
             Chart.register(ChartDataLabels);
 
             const SHEET_ID = '1IwjJSuEgawEpNEGdj654InZgEhM-85vS7F7I6zBK8Fs';
@@ -1684,6 +1706,7 @@
             let osSelecionada = null;
             let modoGrafico = 'valor';
             let focoFeedbackIa = 'geral';
+            let consultaIaAtual = '';
             let charts = {};
 
             const fmtBRL = (v) => (Number(v) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -1919,34 +1942,22 @@
                 document.getElementById('kpiServicoOs').textContent = `${fmtNum(osCount)} OS`;
             }
 
-            // ================= FEEDBACKS AUTOMÁTICOS DE IA =================
-            function renderFeedbacksIa() {
-                const grid = document.getElementById('aiFeedbackGrid');
-                if (!filtrados.length) {
-                    grid.innerHTML = `
-                        <div class="ai-feedback-card" style="grid-column:1/-1;">
-                            <div class="ai-feedback-head"><i class="fa-solid fa-circle-info"></i> SEM DADOS NO FILTRO</div>
-                            <span>Nenhuma Ordem de Serviço corresponde aos filtros selecionados.</span>
-                        </div>`;
-                    return;
-                }
-
+            // ================= FEEDBACKS & CONSULTA GERENCIAL DE IA =================
+            function construirMetricasRecorte() {
                 const totalVal = filtrados.reduce((a, b) => a + b.valorTotal, 0);
                 const osCount = new Set(filtrados.map(d => d.os)).size;
                 const execRows = filtrados.filter(d => isExecutada(d.situacao));
                 const abertoRows = filtrados.filter(d => !isExecutada(d.situacao));
                 const valExec = execRows.reduce((a, b) => a + b.valorTotal, 0);
                 const valAberto = abertoRows.reduce((a, b) => a + b.valorTotal, 0);
+                const osAberto = new Set(abertoRows.map(d => d.os)).size;
                 const pctExecVal = totalVal > 0 ? ((valExec / totalVal) * 100).toFixed(1).replace('.', ',') : '0,0';
 
-                const encMap = {};
-                const veicMap = {};
-                const bairroMap = {};
-                const servMap = {};
-
+                const encMap = {}, abertoEncMap = {}, veicMap = {}, bairroMap = {}, servMap = {};
                 filtrados.forEach(d => {
                     const e = d.encarregado || 'NÃO DEFINIDO';
                     encMap[e] = (encMap[e] || 0) + d.valorTotal;
+                    if (!isExecutada(d.situacao)) abertoEncMap[e] = (abertoEncMap[e] || 0) + d.valorTotal;
 
                     const v = d.tipoVeiculo || 'N/A';
                     veicMap[v] = (veicMap[v] || 0) + 1;
@@ -1960,54 +1971,77 @@
                     servMap[s] = (servMap[s] || 0) + d.valorTotal;
                 });
 
-                const topEnc = Object.entries(encMap).sort((a, b) => b[1] - a[1])[0];
-                const topVeic = Object.entries(veicMap).sort((a, b) => b[1] - a[1])[0];
-                const topBairro = Object.entries(bairroMap).sort((a, b) => b[1].val - a[1].val)[0];
-                const topServ = Object.entries(servMap).sort((a, b) => b[1] - a[1])[0];
-                const osAberto = new Set(abertoRows.map(d => d.os)).size;
+                return {
+                    totalVal, osCount, valExec, valAberto, osAberto, pctExecVal,
+                    topEnc: Object.entries(encMap).sort((a, b) => b[1] - a[1])[0],
+                    topAbertoEnc: Object.entries(abertoEncMap).sort((a, b) => b[1] - a[1])[0],
+                    topVeic: Object.entries(veicMap).sort((a, b) => b[1] - a[1])[0],
+                    topBairro: Object.entries(bairroMap).sort((a, b) => b[1].val - a[1].val)[0],
+                    topServ: Object.entries(servMap).sort((a, b) => b[1] - a[1])[0]
+                };
+            }
+
+            function renderFeedbacksIa() {
+                const grid = document.getElementById('aiFeedbackGrid');
+                const pill = document.getElementById('aiRecortePill');
+
+                if (!filtrados.length) {
+                    pill.textContent = '0 OS no recorte';
+                    grid.innerHTML = `
+                        <div class="ai-feedback-card" style="grid-column:1/-1;">
+                            <div class="ai-feedback-head"><i class="fa-solid fa-circle-info"></i> SEM DADOS NO FILTRO</div>
+                            <span>Nenhuma Ordem de Serviço corresponde aos filtros selecionados.</span>
+                        </div>`;
+                    atualizarRespostaIa('');
+                    return;
+                }
+
+                const m = construirMetricasRecorte();
+                pill.textContent = `${m.osCount} OS • ${fmtCurto(m.totalVal)}`;
 
                 let cards = [];
-
-                if (focoFeedbackIa === 'equipes') {
+                if (focoFeedbackIa === 'gargalos') {
+                    cards = [
+                        {
+                            cls: 'accent-amber',
+                            icon: 'fa-triangle-exclamation',
+                            head: 'PENDÊNCIA FINANCEIRA',
+                            text: `<strong>${m.osAberto} OS</strong> em aberto somam <strong>${fmtBRL(m.valAberto)}</strong> aguardando fechamento/execução.`
+                        },
+                        {
+                            cls: '',
+                            icon: 'fa-user-clock',
+                            head: 'MAIOR PENDÊNCIA POR ENCARREGADO',
+                            text: m.topAbertoEnc
+                                ? `<strong>${m.topAbertoEnc[0]}</strong> concentra <strong>${fmtBRL(m.topAbertoEnc[1])}</strong> em aberto.`
+                                : `Nenhuma pendência aberta no recorte atual.`
+                        },
+                        {
+                            cls: 'accent-royal',
+                            icon: 'fa-location-dot',
+                            head: 'CONCENTRAÇÃO TERRITORIAL',
+                            text: `<strong>${m.topBairro ? m.topBairro[0] : '-'}</strong> lidera em valor com <strong>${m.topBairro ? fmtBRL(m.topBairro[1].val) : 'R$ 0,00'}</strong>.`
+                        }
+                    ];
+                } else if (focoFeedbackIa === 'equipes') {
                     cards = [
                         {
                             cls: '',
                             icon: 'fa-user-helmet-safety',
-                            head: 'LÍDER POR VALOR',
-                            text: `<strong>${topEnc ? topEnc[0] : '-'}</strong> concentra <strong>${topEnc ? fmtBRL(topEnc[1]) : 'R$ 0,00'}</strong> do montante filtrado.`
+                            head: 'LÍDER DE PRODUÇÃO',
+                            text: `<strong>${m.topEnc ? m.topEnc[0] : '-'}</strong> lidera com <strong>${m.topEnc ? fmtBRL(m.topEnc[1]) : 'R$ 0,00'}</strong> no período.`
                         },
                         {
                             cls: 'accent-royal',
                             icon: 'fa-truck-pickup',
-                            head: 'FROTA EM DESTAQUE',
-                            text: `Veículo <strong>${topVeic ? topVeic[0] : '-'}</strong> lidera o volume com <strong>${topVeic ? topVeic[1] : 0}</strong> registros operacionais.`
+                            head: 'FROTA MAIS ATUANTE',
+                            text: `Veículo <strong>${m.topVeic ? m.topVeic[0] : '-'}</strong> aparece em <strong>${m.topVeic ? m.topVeic[1] : 0}</strong> registros operacionais.`
                         },
                         {
                             cls: 'accent-amber',
                             icon: 'fa-bolt',
-                            head: 'SERVIÇO PRINCIPAL',
-                            text: `<strong>${topServ ? topServ[0] : '-'}</strong> responde por <strong>${topServ ? fmtBRL(topServ[1]) : 'R$ 0,00'}</strong> do valor total.`
-                        }
-                    ];
-                } else if (focoFeedbackIa === 'territorio') {
-                    cards = [
-                        {
-                            cls: '',
-                            icon: 'fa-location-dot',
-                            head: 'BAIRRO DE MAIOR PESO',
-                            text: `<strong>${topBairro ? topBairro[0] : '-'}</strong> soma <strong>${topBairro ? fmtBRL(topBairro[1].val) : 'R$ 0,00'}</strong> em <strong>${topBairro ? topBairro[1].os.size : 0} OS</strong>.`
-                        },
-                        {
-                            cls: 'accent-amber',
-                            icon: 'fa-clock',
-                            head: 'CARTEIRA EM ABERTO',
-                            text: `<strong>${osAberto} OS</strong> ainda pendentes/programadas somam <strong>${fmtBRL(valAberto)}</strong>.`
-                        },
-                        {
-                            cls: 'accent-royal',
-                            icon: 'fa-circle-check',
-                            head: 'CONVERSÃO FINANCEIRA',
-                            text: `<strong>${pctExecVal}%</strong> do valor total já foi convertido em execução (<strong>${fmtBRL(valExec)}</strong>).`
+                            head: 'SERVIÇO DE MAIOR PESO',
+                            text: `<strong>${m.topServ ? m.topServ[0] : '-'}</strong> representa <strong>${m.topServ ? fmtBRL(m.topServ[1]) : 'R$ 0,00'}</strong> do total.`
                         }
                     ];
                 } else {
@@ -2016,19 +2050,19 @@
                             cls: '',
                             icon: 'fa-chart-line',
                             head: 'RITMO DE EXECUÇÃO',
-                            text: `<strong>${fmtBRL(valExec)}</strong> executados (<strong>${pctExecVal}%</strong>) de <strong>${fmtBRL(totalVal)}</strong> em <strong>${osCount} OS</strong>.`
+                            text: `<strong>${fmtBRL(m.valExec)}</strong> executados (<strong>${m.pctExecVal}%</strong>) de <strong>${fmtBRL(m.totalVal)}</strong> em <strong>${m.osCount} OS</strong>.`
                         },
                         {
                             cls: 'accent-royal',
                             icon: 'fa-award',
                             head: 'DESTAQUE OPERACIONAL',
-                            text: `<strong>${topEnc ? topEnc[0] : '-'}</strong> lidera em valor (<strong>${topEnc ? fmtBRL(topEnc[1]) : 'R$ 0,00'}</strong>), com foco em <strong>${topBairro ? topBairro[0] : '-'}</strong>.`
+                            text: `<strong>${m.topEnc ? m.topEnc[0] : '-'}</strong> lidera em valor (<strong>${m.topEnc ? fmtBRL(m.topEnc[1]) : 'R$ 0,00'}</strong>), com foco em <strong>${m.topBairro ? m.topBairro[0] : '-'}</strong>.`
                         },
                         {
                             cls: 'accent-amber',
                             icon: 'fa-bell',
                             head: 'ATENÇÃO A PENDÊNCIAS',
-                            text: `<strong>${osAberto} OS</strong> em aberto totalizam <strong>${fmtBRL(valAberto)}</strong> aguardando conclusão.`
+                            text: `<strong>${m.osAberto} OS</strong> em aberto totalizam <strong>${fmtBRL(m.valAberto)}</strong> aguardando conclusão.`
                         }
                     ];
                 }
@@ -2039,9 +2073,42 @@
                         <span>${c.text}</span>
                     </div>
                 `).join('');
+
+                atualizarRespostaIa(consultaIaAtual);
             }
 
-            // ================= LEGENDA SOMENTE COM O TÍTULO NO TOPO À DIREITA + TOOLTIP COMPLETO =================
+            function atualizarRespostaIa(pergunta) {
+                const box = document.getElementById('aiRespostaBox');
+                const leftSpan = box.firstElementChild;
+                if (!filtrados.length) {
+                    leftSpan.innerHTML = `<i class="fa-solid fa-robot" style="color:var(--bp-azul-glow); margin-right:var(--space-xs);"></i> <strong>Resumo IA:</strong> Sem registros no recorte atual para responder.`;
+                    return;
+                }
+
+                const m = construirMetricasRecorte();
+                const p = String(pergunta || '').trim().toLowerCase();
+
+                if (!p) {
+                    leftSpan.innerHTML = `<i class="fa-solid fa-robot" style="color:var(--bp-azul-glow); margin-right:var(--space-xs);"></i> <strong>Resumo IA:</strong> Execução em <strong>${m.pctExecVal}%</strong> (<strong>${fmtBRL(m.valExec)}</strong>) e <strong>${fmtBRL(m.valAberto)}</strong> em aberto (<strong>${m.osAberto} OS</strong>). Destaque: <strong>${m.topEnc ? m.topEnc[0] : '-'}</strong>.`;
+                    return;
+                }
+
+                if (p.includes('pend') || p.includes('aberto') || p.includes('gargalo') || p.includes('atras')) {
+                    leftSpan.innerHTML = `<i class="fa-solid fa-robot" style="color:#fbbf24; margin-right:var(--space-xs);"></i> <strong>Diagnóstico IA (Pendências):</strong> Há <strong>${m.osAberto} OS</strong> em aberto somando <strong>${fmtBRL(m.valAberto)}</strong>. ${m.topAbertoEnc ? `Maior concentração em aberto: <strong>${m.topAbertoEnc[0]}</strong> (${fmtBRL(m.topAbertoEnc[1])}).` : ''}`;
+                } else if (p.includes('encarreg') || p.includes('equipe') || p.includes('lider')) {
+                    leftSpan.innerHTML = `<i class="fa-solid fa-robot" style="color:var(--bp-azul-glow); margin-right:var(--space-xs);"></i> <strong>Diagnóstico IA (Encarregados):</strong> Líder por valor no filtro: <strong>${m.topEnc ? m.topEnc[0] : '-'}</strong> com <strong>${m.topEnc ? fmtBRL(m.topEnc[1]) : 'R$ 0,00'}</strong>.`;
+                } else if (p.includes('bairro') || p.includes('regiao') || p.includes('local')) {
+                    leftSpan.innerHTML = `<i class="fa-solid fa-robot" style="color:#60a5fa; margin-right:var(--space-xs);"></i> <strong>Diagnóstico IA (Território):</strong> Bairro de maior produção: <strong>${m.topBairro ? m.topBairro[0] : '-'}</strong> (<strong>${m.topBairro ? fmtBRL(m.topBairro[1].val) : 'R$ 0,00'}</strong> em <strong>${m.topBairro ? m.topBairro[1].os.size : 0} OS</strong>).`;
+                } else if (p.includes('veic') || p.includes('frota') || p.includes('lv') || p.includes('pesad')) {
+                    leftSpan.innerHTML = `<i class="fa-solid fa-robot" style="color:var(--bp-azul-glow); margin-right:var(--space-xs);"></i> <strong>Diagnóstico IA (Frota):</strong> Tipo de veículo mais presente: <strong>${m.topVeic ? m.topVeic[0] : '-'}</strong> com <strong>${m.topVeic ? m.topVeic[1] : 0}</strong> registros.`;
+                } else if (p.includes('servi')) {
+                    leftSpan.innerHTML = `<i class="fa-solid fa-robot" style="color:#60a5fa; margin-right:var(--space-xs);"></i> <strong>Diagnóstico IA (Serviços):</strong> Serviço principal: <strong>${m.topServ ? m.topServ[0] : '-'}</strong> somando <strong>${m.topServ ? fmtBRL(m.topServ[1]) : 'R$ 0,00'}</strong>.`;
+                } else {
+                    leftSpan.innerHTML = `<i class="fa-solid fa-robot" style="color:var(--bp-azul-glow); margin-right:var(--space-xs);"></i> <strong>Diagnóstico IA ("${pergunta}"):</strong> Em <strong>${m.osCount} OS</strong> (${fmtBRL(m.totalVal)}), o executado é <strong>${fmtBRL(m.valExec)}</strong> (${m.pctExecVal}%) e o pendente é <strong>${fmtBRL(m.valAberto)}</strong>.`;
+                }
+            }
+
+            // ================= GRÁFICOS & PLUGINS DO GABARITO =================
             const legendaTituloTopoDireita = {
                 display: true,
                 position: 'top',
@@ -2078,13 +2145,10 @@
             };
 
             function montarLinhasTooltipPadrao(metrica) {
-                const qtdServ = Number(metrica?.qtdServ || 0);
-                const valor = Number(metrica?.valor || 0);
-                const qtdOs = Number(metrica?.qtdOs || 0);
                 return [
-                    `Qtd. Serviço: ${fmtNum(qtdServ)}`,
-                    `Valor: ${fmtBRL(valor)}`,
-                    `Qtd. OS: ${fmtNum(qtdOs)}`
+                    `Qtd. Serviço: ${fmtNum(metrica?.qtdServ || 0)}`,
+                    `Valor: ${fmtBRL(metrica?.valor || 0)}`,
+                    `Qtd. OS: ${fmtNum(metrica?.qtdOs || 0)}`
                 ];
             }
 
@@ -2101,28 +2165,56 @@
                     }
                 },
                 afterDatasetDraw(chart, args) {
-                    if (args.index === 0) {
-                        chart.ctx.restore();
-                    }
+                    if (args.index === 0) chart.ctx.restore();
                 }
             };
 
-            const roscaBrilhoAnelPlugin = {
-                id: 'roscaBrilhoAnelPlugin',
+            const rosca3dRealistaPlugin = {
+                id: 'rosca3dRealistaPlugin',
                 beforeDatasetDraw(chart, args) {
-                    if (args.index === 0) {
-                        const ctx = chart.ctx;
-                        ctx.save();
-                        ctx.shadowColor = 'rgba(56, 189, 248, 0.45)';
-                        ctx.shadowBlur = 16;
-                        ctx.shadowOffsetX = 0;
-                        ctx.shadowOffsetY = 0;
-                    }
+                    if (args.index !== 0) return;
+                    const meta = chart.getDatasetMeta(0);
+                    if (!meta || !meta.data || !meta.data.length) return;
+                    const ctx = chart.ctx;
+                    ctx.save();
+                    const dy = 8;
+                    meta.data.forEach(arc => {
+                        if (arc.hidden) return;
+                        const p = arc.getProps(['x', 'y', 'startAngle', 'endAngle', 'innerRadius', 'outerRadius'], true);
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y + dy, p.outerRadius, p.startAngle, p.endAngle, false);
+                        ctx.arc(p.x, p.y + dy, p.innerRadius, p.endAngle, p.startAngle, true);
+                        ctx.closePath();
+                        ctx.fillStyle = 'rgba(2, 6, 16, 0.78)';
+                        ctx.fill();
+                    });
+                    ctx.restore();
                 },
                 afterDatasetDraw(chart, args) {
-                    if (args.index === 0) {
-                        chart.ctx.restore();
-                    }
+                    if (args.index !== 0) return;
+                    const meta = chart.getDatasetMeta(0);
+                    if (!meta || !meta.data || !meta.data.length) return;
+                    const ctx = chart.ctx;
+                    ctx.save();
+                    meta.data.forEach(arc => {
+                        if (arc.hidden) return;
+                        const p = arc.getProps(['x', 'y', 'startAngle', 'endAngle', 'innerRadius', 'outerRadius'], true);
+                        const midAngle = (p.startAngle + p.endAngle) / 2;
+                        const rMid = (p.innerRadius + p.outerRadius) / 2;
+                        const hx = p.x + Math.cos(midAngle - 0.35) * rMid;
+                        const hy = p.y + Math.sin(midAngle - 0.35) * rMid;
+                        const grad = ctx.createRadialGradient(hx, hy, 2, p.x, p.y, p.outerRadius);
+                        grad.addColorStop(0, 'rgba(255, 255, 255, 0.34)');
+                        grad.addColorStop(0.55, 'rgba(255, 255, 255, 0.04)');
+                        grad.addColorStop(1, 'rgba(2, 6, 15, 0.42)');
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.outerRadius, p.startAngle, p.endAngle, false);
+                        ctx.arc(p.x, p.y, p.innerRadius, p.endAngle, p.startAngle, true);
+                        ctx.closePath();
+                        ctx.fillStyle = grad;
+                        ctx.fill();
+                    });
+                    ctx.restore();
                 }
             };
 
@@ -2130,7 +2222,7 @@
                 Chart.defaults.color = '#cbd5e1';
                 Chart.defaults.font.family = 'Inter, sans-serif';
 
-                // 1. RITMO DIÁRIO + ACUMULADO (Rótulo em R$)
+                // 1. RITMO DIÁRIO + ACUMULADO
                 const porData = {};
                 filtrados.forEach(d => {
                     const chave = d.dataIso || d.data || '9999-99-99';
@@ -2150,16 +2242,10 @@
                     accVal += porData[k].val;
                     accServ += porData[k].qtdServ;
                     accOs += porData[k].os.size;
-                    return {
-                        val: accVal,
-                        qtdServ: accServ,
-                        qtdOs: accOs,
-                        serie: modoGrafico === 'os' ? accOs : accVal
-                    };
+                    return { val: accVal, qtdServ: accServ, qtdOs: accOs, serie: modoGrafico === 'os' ? accOs : accVal };
                 });
 
                 const mostrarRotuloLinha = chavesOrd.length <= 6;
-
                 const ritmoCanvas = document.getElementById('chartRitmoAcumulado');
                 const rCtx = ritmoCanvas.getContext('2d');
                 const gradArea = rCtx.createLinearGradient(0, 0, 0, 240);
@@ -2202,10 +2288,7 @@
                                     padding: { top: 3, bottom: 3, left: 6, right: 6 },
                                     font: { size: 10, weight: '800' },
                                     textShadowBlur: 0,
-                                    formatter: (_, ctx) => {
-                                        const m = porData[chavesOrd[ctx.dataIndex]];
-                                        return fmtCurto(m.val);
-                                    }
+                                    formatter: (_, ctx) => fmtCurto(porData[chavesOrd[ctx.dataIndex]].val)
                                 }
                             },
                             {
@@ -2231,8 +2314,7 @@
                         layout: { padding: { top: mostrarRotuloLinha ? 26 : 10, right: 16, left: 8, bottom: 0 } },
                         onClick: (_, els) => {
                             if (!els.length) return;
-                            const chave = chavesOrd[els[0].index];
-                            const mesAlvo = porData[chave]?.mes;
+                            const mesAlvo = porData[chavesOrd[els[0].index]]?.mes;
                             if (!mesAlvo) return;
                             const sel = document.getElementById('filterMes');
                             sel.value = sel.value === mesAlvo ? '' : mesAlvo;
@@ -2262,16 +2344,12 @@
                     }
                 });
 
-                // 2. EXECUTADO VS ABERTO POR ENCARREGADO (Rótulo em R$)
+                // 2. EXECUTADO VS ABERTO POR ENCARREGADO
                 const encMap = {};
                 filtrados.forEach(d => {
                     const e = d.encarregado || 'NÃO DEFINIDO';
                     if (!encMap[e]) {
-                        encMap[e] = {
-                            execVal: 0, execServ: 0, execOs: new Set(),
-                            abertoVal: 0, abertoServ: 0, abertoOs: new Set(),
-                            totalVal: 0
-                        };
+                        encMap[e] = { execVal: 0, execServ: 0, execOs: new Set(), abertoVal: 0, abertoServ: 0, abertoOs: new Set(), totalVal: 0 };
                     }
                     const qtdS = Number(d.qtde) || 0;
                     if (isExecutada(d.situacao)) {
@@ -2351,10 +2429,9 @@
                                     label: (ctx) => {
                                         const info = encTop[ctx.dataIndex]?.[1];
                                         if (!info) return '';
-                                        if (ctx.datasetIndex === 0) {
-                                            return [`[${ctx.dataset.label}]`, ...montarLinhasTooltipPadrao({ qtdServ: info.execServ, valor: info.execVal, qtdOs: info.execOs.size })];
-                                        }
-                                        return [`[${ctx.dataset.label}]`, ...montarLinhasTooltipPadrao({ qtdServ: info.abertoServ, valor: info.abertoVal, qtdOs: info.abertoOs.size })];
+                                        return ctx.datasetIndex === 0
+                                            ? [`[${ctx.dataset.label}]`, ...montarLinhasTooltipPadrao({ qtdServ: info.execServ, valor: info.execVal, qtdOs: info.execOs.size })]
+                                            : [`[${ctx.dataset.label}]`, ...montarLinhasTooltipPadrao({ qtdServ: info.abertoServ, valor: info.abertoVal, qtdOs: info.abertoOs.size })];
                                     }
                                 }
                             }
@@ -2366,7 +2443,7 @@
                     }
                 });
 
-                // 3. RANKING HORIZONTAL POR SERVIÇO (Rótulo em %)
+                // 3. RANKING HORIZONTAL POR SERVIÇO (%)
                 const servMap = {};
                 let somaServVal = 0;
                 filtrados.forEach(d => {
@@ -2402,8 +2479,7 @@
                                 font: { size: 10, weight: '800' },
                                 formatter: (v) => {
                                     if (!v || somaServVal <= 0) return '';
-                                    const pct = ((v / somaServVal) * 100).toFixed(1).replace('.', ',');
-                                    return `${pct}%`;
+                                    return `${((v / somaServVal) * 100).toFixed(1).replace('.', ',')}%`;
                                 }
                             }
                         }]
@@ -2428,8 +2504,7 @@
                                 callbacks: {
                                     label: (ctx) => {
                                         const info = servTop[ctx.dataIndex]?.[1];
-                                        if (!info) return '';
-                                        return montarLinhasTooltipPadrao({ qtdServ: info.qtdServ, valor: info.val, qtdOs: info.os.size });
+                                        return info ? montarLinhasTooltipPadrao({ qtdServ: info.qtdServ, valor: info.val, qtdOs: info.os.size }) : '';
                                     }
                                 }
                             }
@@ -2441,7 +2516,7 @@
                     }
                 });
 
-                // 4. PRODUÇÃO POR BAIRRO (Rótulo em R$)
+                // 4. PRODUÇÃO POR BAIRRO (R$)
                 const bairroMap = {};
                 filtrados.forEach(d => {
                     const b = d.bairro || 'NÃO INFORMADO';
@@ -2494,8 +2569,7 @@
                                 callbacks: {
                                     label: (ctx) => {
                                         const info = bairroTop[ctx.dataIndex]?.[1];
-                                        if (!info) return '';
-                                        return montarLinhasTooltipPadrao({ qtdServ: info.qtdServ, valor: info.val, qtdOs: info.os.size });
+                                        return info ? montarLinhasTooltipPadrao({ qtdServ: info.qtdServ, valor: info.val, qtdOs: info.os.size }) : '';
                                     }
                                 }
                             }
@@ -2507,7 +2581,7 @@
                     }
                 });
 
-                // 5. ROSCA / SETORES POR VEÍCULO (Maior, mais grossa e com efeito)
+                // 5. ROSCA / SETORES POR VEÍCULO (3D REALISTA)
                 const veicMap = {};
                 filtrados.forEach(d => {
                     const v = d.tipoVeiculo || 'N/A';
@@ -2522,7 +2596,7 @@
                 if (charts.veic) charts.veic.destroy();
                 charts.veic = new Chart(document.getElementById('chartVeiculosRosca'), {
                     type: 'doughnut',
-                    plugins: [roscaBrilhoAnelPlugin],
+                    plugins: [rosca3dRealistaPlugin],
                     data: {
                         labels: veicEntries.map(e => e[0]),
                         datasets: [{
@@ -2567,8 +2641,7 @@
                                 callbacks: {
                                     label: (ctx) => {
                                         const info = veicEntries[ctx.dataIndex]?.[1];
-                                        if (!info) return '';
-                                        return montarLinhasTooltipPadrao({ qtdServ: info.qtdServ, valor: info.val, qtdOs: info.os.size });
+                                        return info ? montarLinhasTooltipPadrao({ qtdServ: info.qtdServ, valor: info.val, qtdOs: info.os.size }) : '';
                                     }
                                 }
                             }
@@ -2684,168 +2757,123 @@
                             </tr>
                         `);
                     } else {
-                        linhasServ.push(`
-                            <tr>
-                                <td style="padding:4px 6px; border:1px solid #1e293b; text-align:center;">${i + 1}</td>
-                                <td style="padding:4px 6px; border:1px solid #1e293b;"></td>
-                                <td style="padding:4px 6px; border:1px solid #1e293b;"></td>
-                                <td style="padding:4px 6px; border:1px solid #1e293b;"></td>
-                                <td style="padding:4px 6px; border:1px solid #1e293b;"></td>
-                                <td style="padding:4px 6px; border:1px solid #1e293b;"></td>
-                            </tr>
-                        `);
+                        linhasServ.push(`<tr><td style="padding:4px 6px; border:1px solid #1e293b; text-align:center;">${i + 1}</td><td style="padding:4px 6px; border:1px solid #1e293b;"></td><td style="padding:4px 6px; border:1px solid #1e293b;"></td><td style="padding:4px 6px; border:1px solid #1e293b;"></td><td style="padding:4px 6px; border:1px solid #1e293b;"></td><td style="padding:4px 6px; border:1px solid #1e293b;"></td></tr>`);
                     }
                 }
 
                 const linhasMat = [];
-                const totalLinhasMat = Math.max(12, mats.length);
-                for (let j = 0; j < totalLinhasMat; j++) {
+                for (let j = 0; j < Math.max(12, mats.length); j++) {
                     const m = mats[j];
-                    if (m) {
-                        linhasMat.push(`
-                            <tr>
-                                <td style="padding:3px 6px; border:1px solid #1e293b; text-align:center;">${j + 1}</td>
-                                <td style="padding:3px 6px; border:1px solid #1e293b;">${m.codigo || ''}</td>
-                                <td style="padding:3px 6px; border:1px solid #1e293b;">${m.descricao || ''}</td>
-                                <td style="padding:3px 6px; border:1px solid #1e293b; text-align:center;">${m.un || ''}</td>
-                                <td style="padding:3px 6px; border:1px solid #1e293b; text-align:center;">${m.qtde || ''}</td>
-                                <td style="padding:3px 6px; border:1px solid #1e293b;"></td>
-                                <td style="padding:3px 6px; border:1px solid #1e293b;"></td>
-                            </tr>
-                        `);
-                    } else {
-                        linhasMat.push(`
-                            <tr>
-                                <td style="padding:3px 6px; border:1px solid #1e293b; text-align:center;">${j + 1}</td>
-                                <td style="padding:3px 6px; border:1px solid #1e293b;"></td>
-                                <td style="padding:3px 6px; border:1px solid #1e293b;"></td>
-                                <td style="padding:3px 6px; border:1px solid #1e293b;"></td>
-                                <td style="padding:3px 6px; border:1px solid #1e293b;"></td>
-                                <td style="padding:3px 6px; border:1px solid #1e293b;"></td>
-                                <td style="padding:3px 6px; border:1px solid #1e293b;"></td>
-                            </tr>
-                        `);
-                    }
+                    linhasMat.push(m ? `
+                        <tr>
+                            <td style="padding:3px 6px; border:1px solid #1e293b; text-align:center;">${j + 1}</td>
+                            <td style="padding:3px 6px; border:1px solid #1e293b;">${m.codigo || ''}</td>
+                            <td style="padding:3px 6px; border:1px solid #1e293b;">${m.descricao || ''}</td>
+                            <td style="padding:3px 6px; border:1px solid #1e293b; text-align:center;">${m.un || ''}</td>
+                            <td style="padding:3px 6px; border:1px solid #1e293b; text-align:center;">${m.qtde || ''}</td>
+                            <td style="padding:3px 6px; border:1px solid #1e293b;"></td>
+                            <td style="padding:3px 6px; border:1px solid #1e293b;"></td>
+                        </tr>
+                    ` : `<tr><td style="padding:3px 6px; border:1px solid #1e293b; text-align:center;">${j + 1}</td><td style="padding:3px 6px; border:1px solid #1e293b;"></td><td style="padding:3px 6px; border:1px solid #1e293b;"></td><td style="padding:3px 6px; border:1px solid #1e293b;"></td><td style="padding:3px 6px; border:1px solid #1e293b;"></td><td style="padding:3px 6px; border:1px solid #1e293b;"></td><td style="padding:3px 6px; border:1px solid #1e293b;"></td></tr>`);
                 }
 
                 return `
                     <div style="position:relative; border:1.5px solid #0f172a; padding:10px 12px; background:#ffffff; color:#0f172a; overflow:hidden;">
                         <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; pointer-events:none; z-index:0; opacity:0.10;">
-                            <img src="../logo_ellca.png" alt=""
-                                 style="max-width:340px; max-height:170px; width:auto; height:auto; object-fit:contain; display:block;"
-                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                            <img src="../logo_ellca.png" alt="" style="max-width:340px; max-height:170px; width:auto; height:auto; object-fit:contain; display:block;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
                             <span style="display:none; font-size:64px; font-weight:900; letter-spacing:8px; color:#081833;">ELLCA</span>
                         </div>
-
                         <div style="position:relative; z-index:1;">
-                        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding-bottom:6px; border-bottom:1.5px solid #0f172a; margin-bottom:8px;">
-                            <div style="display:flex; align-items:center; gap:8px;">
-                                <img src="../logo_ellca.png" alt="Logo Ellca"
-                                     style="height:28px; width:auto; object-fit:contain; display:block;"
-                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';" />
-                                <span style="display:none; font-size:12px; font-weight:900; color:#081833; border:1px solid #081833; padding:2px 6px; border-radius:4px;">ELLCA</span>
+                            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding-bottom:6px; border-bottom:1.5px solid #0f172a; margin-bottom:8px;">
+                                <div style="display:flex; align-items:center; gap:8px;">
+                                    <img src="../logo_ellca.png" alt="Logo Ellca" style="height:28px; width:auto; object-fit:contain; display:block;" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';" />
+                                    <span style="display:none; font-size:12px; font-weight:900; color:#081833; border:1px solid #081833; padding:2px 6px; border-radius:4px;">ELLCA</span>
+                                </div>
+                                <div style="text-align:center; font-size:12px; font-weight:900; letter-spacing:0.25px; flex:1;">ORDEM DE SERVIÇO - EXECUÇÃO DE OBRA E MANUTENÇÃO</div>
+                                <div style="font-size:9.5px; font-weight:800; background:#081833; color:#ffffff; padding:3px 8px; border-radius:4px; white-space:nowrap;">OS #${item.os}</div>
                             </div>
-                            <div style="text-align:center; font-size:12px; font-weight:900; letter-spacing:0.25px; flex:1;">
-                                ORDEM DE SERVIÇO - EXECUÇÃO DE OBRA E MANUTENÇÃO
-                            </div>
-                            <div style="font-size:9.5px; font-weight:800; background:#081833; color:#ffffff; padding:3px 8px; border-radius:4px; white-space:nowrap;">
-                                OS #${item.os}
-                            </div>
-                        </div>
-
-                        <div style="font-size:9.5px; font-weight:800; background:#e2e8f0; padding:3px 6px; border:1px solid #1e293b;">
-                            1. DADOS DA PROGRAMAÇÃO
-                        </div>
-                        <table style="width:100%; border-collapse:collapse; font-size:8.8px; margin-bottom:8px; table-layout:fixed;">
-                            <tr>
-                                <td style="padding:4px 6px; border:1px solid #1e293b; width:16%;"><strong>DATA:</strong></td>
-                                <td style="padding:4px 6px; border:1px solid #1e293b; width:18%;">${dataFormatadaBr}</td>
-                                <td style="padding:4px 6px; border:1px solid #1e293b; width:22%;"><strong>EQUIPE / VEÍCULO:</strong></td>
-                                <td style="padding:4px 6px; border:1px solid #1e293b; width:44%;">${item.equipe || '-'} ${item.tipoVeiculo ? '(' + item.tipoVeiculo + ')' : ''}</td>
-                            </tr>
-                            <tr>
-                                <td style="padding:4px 6px; border:1px solid #1e293b;"><strong>ALIMENTADOR:</strong></td>
-                                <td style="padding:4px 6px; border:1px solid #1e293b;">${item.alimentador || '-'}</td>
-                                <td style="padding:4px 6px; border:1px solid #1e293b;"><strong>ENCARREGADO:</strong></td>
-                                <td style="padding:4px 6px; border:1px solid #1e293b;">${item.encarregado || '-'}</td>
-                            </tr>
-                            <tr>
-                                <td style="padding:4px 6px; border:1px solid #1e293b;"><strong>SITUAÇÃO:</strong></td>
-                                <td style="padding:4px 6px; border:1px solid #1e293b;">${item.situacao || '-'}</td>
-                                <td style="padding:4px 6px; border:1px solid #1e293b;"><strong>SUPERVISOR:</strong></td>
-                                <td style="padding:4px 6px; border:1px solid #1e293b;">${item.supervisor || '-'}</td>
-                            </tr>
-                        </table>
-
-                        <div style="font-size:9.5px; font-weight:800; background:#e2e8f0; padding:3px 6px; border:1px solid #1e293b;">
-                            2. SERVIÇOS PROGRAMADOS / EXECUTADOS
-                        </div>
-                        <table style="width:100%; border-collapse:collapse; font-size:8.6px; margin-bottom:8px;">
-                            <thead>
-                                <tr style="background:#f1f5f9;">
-                                    <th style="padding:4px 5px; border:1px solid #1e293b; width:28px;">N</th>
-                                    <th style="padding:4px 6px; border:1px solid #1e293b; text-align:left;">DESCRIÇÃO DA OPERAÇÃO</th>
-                                    <th style="padding:4px 6px; border:1px solid #1e293b; width:95px;">POSTE / EQUIP.</th>
-                                    <th style="padding:4px 6px; border:1px solid #1e293b; text-align:left;">OBSERVAÇÕES</th>
-                                    <th style="padding:4px 5px; border:1px solid #1e293b; width:58px;">QTD. PLAN.</th>
-                                    <th style="padding:4px 5px; border:1px solid #1e293b; width:58px;">QTD. EXEC.</th>
+                            <div style="font-size:9.5px; font-weight:800; background:#e2e8f0; padding:3px 6px; border:1px solid #1e293b;">1. DADOS DA PROGRAMAÇÃO</div>
+                            <table style="width:100%; border-collapse:collapse; font-size:8.8px; margin-bottom:8px; table-layout:fixed;">
+                                <tr>
+                                    <td style="padding:4px 6px; border:1px solid #1e293b; width:16%;"><strong>DATA:</strong></td>
+                                    <td style="padding:4px 6px; border:1px solid #1e293b; width:18%;">${dataFormatadaBr}</td>
+                                    <td style="padding:4px 6px; border:1px solid #1e293b; width:22%;"><strong>EQUIPE / VEÍCULO:</strong></td>
+                                    <td style="padding:4px 6px; border:1px solid #1e293b; width:44%;">${item.equipe || '-'} ${item.tipoVeiculo ? '(' + item.tipoVeiculo + ')' : ''}</td>
                                 </tr>
-                            </thead>
-                            <tbody>${linhasServ.join('')}</tbody>
-                        </table>
-
-                        <div style="font-size:9.5px; font-weight:800; background:#e2e8f0; padding:3px 6px; border:1px solid #1e293b;">
-                            3. RELAÇÃO DE MATERIAIS (SOLICITADO / ATENDIDO/APLICADO)
-                        </div>
-                        <table style="width:100%; border-collapse:collapse; font-size:8.6px; margin-bottom:6px; table-layout:fixed;">
-                            <tr>
-                                <td style="padding:3px 6px; border:1px solid #1e293b; width:12%;"><strong>NOTA:</strong></td>
-                                <td style="padding:3px 6px; border:1px solid #1e293b; width:18%;">${item.nota || '-'}</td>
-                                <td style="padding:3px 6px; border:1px solid #1e293b; width:16%;"><strong>LOCAL / BAIRRO:</strong></td>
-                                <td style="padding:3px 6px; border:1px solid #1e293b; width:28%;">${item.bairro || '-'}</td>
-                                <td style="padding:3px 6px; border:1px solid #1e293b; width:12%;"><strong>Nº OS</strong></td>
-                                <td style="padding:3px 6px; border:1px solid #1e293b; width:14%; font-weight:800;">${item.os}</td>
-                            </tr>
-                            <tr>
-                                <td style="padding:3px 6px; border:1px solid #1e293b;"><strong>S.I.:</strong></td>
-                                <td style="padding:3px 6px; border:1px solid #1e293b;">${item.si || '-'}</td>
-                                <td style="padding:3px 6px; border:1px solid #1e293b;"><strong>ENDEREÇO:</strong></td>
-                                <td style="padding:3px 6px; border:1px solid #1e293b;">${item.endereco || '-'}</td>
-                                <td style="padding:3px 6px; border:1px solid #1e293b;"><strong>VALOR:</strong></td>
-                                <td style="padding:3px 6px; border:1px solid #1e293b; font-weight:700;">${fmtBRL(totalOs)}</td>
-                            </tr>
-                            <tr>
-                                <td style="padding:3px 6px; border:1px solid #1e293b;"><strong>INSTAL. / MEDIDOR:</strong></td>
-                                <td colspan="5" style="padding:3px 6px; border:1px solid #1e293b;">${item.medidor || '-'}</td>
-                            </tr>
-                        </table>
-
-                        <table style="width:100%; border-collapse:collapse; font-size:8.4px; margin-bottom:8px;">
-                            <thead>
-                                <tr style="background:#f1f5f9;">
-                                    <th style="padding:3px 5px; border:1px solid #1e293b; width:28px;">N</th>
-                                    <th style="padding:3px 6px; border:1px solid #1e293b; width:90px;">CÓDIGO</th>
-                                    <th style="padding:3px 6px; border:1px solid #1e293b; text-align:left;">DESCRIÇÃO DO MATERIAL</th>
-                                    <th style="padding:3px 5px; border:1px solid #1e293b; width:42px;">UN.</th>
-                                    <th style="padding:3px 5px; border:1px solid #1e293b; width:64px;">QTD. SOLIC.</th>
-                                    <th style="padding:3px 5px; border:1px solid #1e293b; width:64px;">QTD. ATEND.</th>
-                                    <th style="padding:3px 5px; border:1px solid #1e293b; width:64px;">QTD. APLIC.</th>
+                                <tr>
+                                    <td style="padding:4px 6px; border:1px solid #1e293b;"><strong>ALIMENTADOR:</strong></td>
+                                    <td style="padding:4px 6px; border:1px solid #1e293b;">${item.alimentador || '-'}</td>
+                                    <td style="padding:4px 6px; border:1px solid #1e293b;"><strong>ENCARREGADO:</strong></td>
+                                    <td style="padding:4px 6px; border:1px solid #1e293b;">${item.encarregado || '-'}</td>
                                 </tr>
-                            </thead>
-                            <tbody>${linhasMat.join('')}</tbody>
-                        </table>
-
-                        <div style="border:1px solid #1e293b; padding:5px 7px; font-size:8.6px; min-height:36px; margin-bottom:16px;">
-                            <strong>OBSERVAÇÕES DE CAMPO / OCORRÊNCIAS:</strong> ${item.observacoes || ''}
-                        </div>
-
-                        <table style="width:100%; border-collapse:collapse; font-size:8.2px; text-align:center; margin-top:12px;">
-                            <tr>
-                                <td style="width:33.3%; padding:4px 6px; border-top:1px solid #1e293b;"><strong>ENCARREGADO / LÍDER DE EQUIPE</strong></td>
-                                <td style="width:33.3%; padding:4px 6px; border-top:1px solid #1e293b;"><strong>SUPERVISOR / FISCALIZAÇÃO</strong></td>
-                                <td style="width:33.3%; padding:4px 6px; border-top:1px solid #1e293b;"><strong>ALMOXARIFADO / CONFERÊNCIA</strong></td>
-                            </tr>
-                        </table>
+                                <tr>
+                                    <td style="padding:4px 6px; border:1px solid #1e293b;"><strong>SITUAÇÃO:</strong></td>
+                                    <td style="padding:4px 6px; border:1px solid #1e293b;">${item.situacao || '-'}</td>
+                                    <td style="padding:4px 6px; border:1px solid #1e293b;"><strong>SUPERVISOR:</strong></td>
+                                    <td style="padding:4px 6px; border:1px solid #1e293b;">${item.supervisor || '-'}</td>
+                                </tr>
+                            </table>
+                            <div style="font-size:9.5px; font-weight:800; background:#e2e8f0; padding:3px 6px; border:1px solid #1e293b;">2. SERVIÇOS PROGRAMADOS / EXECUTADOS</div>
+                            <table style="width:100%; border-collapse:collapse; font-size:8.6px; margin-bottom:8px;">
+                                <thead>
+                                    <tr style="background:#f1f5f9;">
+                                        <th style="padding:4px 5px; border:1px solid #1e293b; width:28px;">N</th>
+                                        <th style="padding:4px 6px; border:1px solid #1e293b; text-align:left;">DESCRIÇÃO DA OPERAÇÃO</th>
+                                        <th style="padding:4px 6px; border:1px solid #1e293b; width:95px;">POSTE / EQUIP.</th>
+                                        <th style="padding:4px 6px; border:1px solid #1e293b; text-align:left;">OBSERVAÇÕES</th>
+                                        <th style="padding:4px 5px; border:1px solid #1e293b; width:58px;">QTD. PLAN.</th>
+                                        <th style="padding:4px 5px; border:1px solid #1e293b; width:58px;">QTD. EXEC.</th>
+                                    </tr>
+                                </thead>
+                                <tbody>${linhasServ.join('')}</tbody>
+                            </table>
+                            <div style="font-size:9.5px; font-weight:800; background:#e2e8f0; padding:3px 6px; border:1px solid #1e293b;">3. RELAÇÃO DE MATERIAIS (SOLICITADO / ATENDIDO/APLICADO)</div>
+                            <table style="width:100%; border-collapse:collapse; font-size:8.6px; margin-bottom:6px; table-layout:fixed;">
+                                <tr>
+                                    <td style="padding:3px 6px; border:1px solid #1e293b; width:12%;"><strong>NOTA:</strong></td>
+                                    <td style="padding:3px 6px; border:1px solid #1e293b; width:18%;">${item.nota || '-'}</td>
+                                    <td style="padding:3px 6px; border:1px solid #1e293b; width:16%;"><strong>LOCAL / BAIRRO:</strong></td>
+                                    <td style="padding:3px 6px; border:1px solid #1e293b; width:28%;">${item.bairro || '-'}</td>
+                                    <td style="padding:3px 6px; border:1px solid #1e293b; width:12%;"><strong>Nº OS</strong></td>
+                                    <td style="padding:3px 6px; border:1px solid #1e293b; width:14%; font-weight:800;">${item.os}</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding:3px 6px; border:1px solid #1e293b;"><strong>S.I.:</strong></td>
+                                    <td style="padding:3px 6px; border:1px solid #1e293b;">${item.si || '-'}</td>
+                                    <td style="padding:3px 6px; border:1px solid #1e293b;"><strong>ENDEREÇO:</strong></td>
+                                    <td style="padding:3px 6px; border:1px solid #1e293b;">${item.endereco || '-'}</td>
+                                    <td style="padding:3px 6px; border:1px solid #1e293b;"><strong>VALOR:</strong></td>
+                                    <td style="padding:3px 6px; border:1px solid #1e293b; font-weight:700;">${fmtBRL(totalOs)}</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding:3px 6px; border:1px solid #1e293b;"><strong>INSTAL. / MEDIDOR:</strong></td>
+                                    <td colspan="5" style="padding:3px 6px; border:1px solid #1e293b;">${item.medidor || '-'}</td>
+                                </tr>
+                            </table>
+                            <table style="width:100%; border-collapse:collapse; font-size:8.4px; margin-bottom:8px;">
+                                <thead>
+                                    <tr style="background:#f1f5f9;">
+                                        <th style="padding:3px 5px; border:1px solid #1e293b; width:28px;">N</th>
+                                        <th style="padding:3px 6px; border:1px solid #1e293b; width:90px;">CÓDIGO</th>
+                                        <th style="padding:3px 6px; border:1px solid #1e293b; text-align:left;">DESCRIÇÃO DO MATERIAL</th>
+                                        <th style="padding:3px 5px; border:1px solid #1e293b; width:42px;">UN.</th>
+                                        <th style="padding:3px 5px; border:1px solid #1e293b; width:64px;">QTD. SOLIC.</th>
+                                        <th style="padding:3px 5px; border:1px solid #1e293b; width:64px;">QTD. ATEND.</th>
+                                        <th style="padding:3px 5px; border:1px solid #1e293b; width:64px;">QTD. APLIC.</th>
+                                    </tr>
+                                </thead>
+                                <tbody>${linhasMat.join('')}</tbody>
+                            </table>
+                            <div style="border:1px solid #1e293b; padding:5px 7px; font-size:8.6px; min-height:36px; margin-bottom:16px;">
+                                <strong>OBSERVAÇÕES DE CAMPO / OCORRÊNCIAS:</strong> ${item.observacoes || ''}
+                            </div>
+                            <table style="width:100%; border-collapse:collapse; font-size:8.2px; text-align:center; margin-top:12px;">
+                                <tr>
+                                    <td style="width:33.3%; padding:4px 6px; border-top:1px solid #1e293b;"><strong>ENCARREGADO / LÍDER DE EQUIPE</strong></td>
+                                    <td style="width:33.3%; padding:4px 6px; border-top:1px solid #1e293b;"><strong>SUPERVISOR / FISCALIZAÇÃO</strong></td>
+                                    <td style="width:33.3%; padding:4px 6px; border-top:1px solid #1e293b;"><strong>ALMOXARIFADO / CONFERÊNCIA</strong></td>
+                                </tr>
+                            </table>
                         </div>
                     </div>
                 `;
@@ -2856,34 +2884,21 @@
                 const sandbox = document.getElementById('pdfSandbox');
                 const doc = document.getElementById('osPrintDoc');
                 const nome = `OS_${item.os}_${(item.equipe || 'ELLCA').replace(/\s+/g, '_')}.pdf`;
-
                 doc.innerHTML = montarHtmlEspelhoOs(item);
-
                 sandbox.style.opacity = '1';
                 sandbox.style.width = '760px';
                 sandbox.style.height = 'auto';
                 sandbox.style.zIndex = '2600';
-
                 await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
 
                 try {
                     if (typeof html2canvas !== 'undefined' && window.jspdf && window.jspdf.jsPDF) {
-                        const canvas = await html2canvas(doc, {
-                            scale: 2,
-                            useCORS: true,
-                            allowTaint: true,
-                            backgroundColor: '#ffffff',
-                            width: doc.scrollWidth,
-                            height: doc.scrollHeight,
-                            windowWidth: doc.scrollWidth
-                        });
-
+                        const canvas = await html2canvas(doc, { scale: 2, useCORS: true, allowTaint: true, backgroundColor: '#ffffff', width: doc.scrollWidth, height: doc.scrollHeight, windowWidth: doc.scrollWidth });
                         const { jsPDF } = window.jspdf;
                         const pdf = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
                         const margem = 6;
                         const larguraUtil = pdf.internal.pageSize.getWidth() - margem * 2;
                         const alturaUtil = (canvas.height * larguraUtil) / canvas.width;
-
                         pdf.addImage(canvas.toDataURL('image/jpeg', 0.98), 'JPEG', margem, margem, larguraUtil, alturaUtil);
                         pdf.save(nome);
                     } else {
@@ -2931,6 +2946,16 @@
                 });
             });
 
+            document.getElementById('formPerguntaIa').addEventListener('submit', (e) => {
+                e.preventDefault();
+                consultaIaAtual = document.getElementById('inputPerguntaIa').value.trim();
+                atualizarRespostaIa(consultaIaAtual);
+            });
+
+            document.getElementById('btnRecalcularIa').addEventListener('click', () => {
+                renderFeedbacksIa();
+            });
+
             document.getElementById('btnBaixarOsTopo').addEventListener('click', () => {
                 const alvo = osSelecionada || filtrados[0];
                 if (!alvo) return alert('Nenhuma OS disponível para imprimir.');
@@ -2963,7 +2988,7 @@
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
                 a.href = url;
-                a.download = `OS_Ellca_${new Date().toISOString().slice(0, 10)}.csv`;
+                a.download = `OS_Producao_Ellca_${new Date().toISOString().slice(0, 10)}.csv`;
                 a.click();
                 URL.revokeObjectURL(url);
             });
@@ -2978,6 +3003,8 @@
                     document.getElementById(id).value = '';
                 });
                 osSelecionada = null;
+                consultaIaAtual = '';
+                document.getElementById('inputPerguntaIa').value = '';
                 aplicarFiltros();
             });
 

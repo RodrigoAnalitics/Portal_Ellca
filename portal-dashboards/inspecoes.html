@@ -574,33 +574,6 @@
       box-shadow: 0 0 8px var(--bp-emerald-bright);
     }
 
-    .source-badge {
-      height: clamp(28px, 2.3vw, 32px);
-      padding: 0 var(--space-md);
-      border-radius: var(--radius-sm);
-      font-size: var(--fs-xs);
-      font-weight: 800;
-      letter-spacing: 0.3px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      border: 1px solid var(--bp-borda-azul);
-      background: var(--bp-surface-solid);
-      color: var(--bp-gelo);
-    }
-
-    .source-badge.is-api {
-      border-color: var(--bp-emerald-border);
-      background: rgba(16, 185, 129, 0.14);
-      color: var(--bp-emerald-bright);
-    }
-
-    .source-badge.is-fallback {
-      border-color: rgba(245, 158, 11, 0.48);
-      background: rgba(245, 158, 11, 0.14);
-      color: var(--bp-amber-dark);
-    }
-
     .hero-actions-row {
       position: relative;
       z-index: 2;
@@ -705,7 +678,7 @@
 
     /* ================= FILTROS & CONTROLE DE RITMO (RUN-RATE) ================= */
     .filters-collapse {
-      max-height: 540px;
+      max-height: 420px;
       opacity: 1;
       overflow: visible;
       transition: max-height 0.34s ease, opacity 0.26s ease, margin 0.28s ease;
@@ -744,55 +717,6 @@
       align-items: flex-end;
       flex-wrap: wrap;
       gap: var(--space-sm);
-    }
-
-    .runrate-strip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      padding: 9px 12px;
-      border-radius: var(--radius-md);
-      background: var(--bp-surface-solid);
-      border: 1px dashed var(--bp-borda-azul);
-      font-size: var(--fs-sm);
-    }
-
-    .runrate-control-group {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .runrate-slider {
-      width: 130px;
-      accent-color: var(--bp-azul-glow);
-      cursor: pointer;
-    }
-
-    .runrate-num-input {
-      width: 62px;
-      height: 28px;
-      border-radius: var(--radius-sm);
-      background: var(--bp-azul-dark);
-      border: 1px solid var(--bp-borda-azul);
-      color: var(--bp-gelo);
-      font-weight: 800;
-      font-size: var(--fs-sm);
-      text-align: center;
-      outline: none;
-    }
-
-    .runrate-chip {
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: var(--fs-xs);
-      font-weight: 800;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid var(--bp-borda-azul);
-      color: var(--bp-azul-glow);
     }
 
     .filter-field {
@@ -2072,7 +1996,7 @@
 
       .os-kpi-grid {
         display: grid;
-        grid-template-columns: repeat(6, 1fr);
+        grid-template-columns: repeat(5, 1fr);
       }
 
       .os-kpi-cell {
@@ -2227,7 +2151,7 @@
       </div>
 
       <p style="font-size:var(--fs-sm); color:var(--bp-muted); margin:12px 0 16px; line-height:1.45;">
-        O relatório será montado com os filtros, ritmo do período e desvios críticos ativos no momento.
+        O relatório será montado com os filtros e destaques ativos no momento.
       </p>
 
       <div style="display:flex; flex-direction:column; gap:10px;">
@@ -2315,65 +2239,60 @@
       <div class="os-doc-meta">
         <div><strong>DOC Nº:</strong> <span id="osDocNumero">INSP-2026</span></div>
         <div><strong>EMISSÃO:</strong> <span id="osDocDataHora">--/--/---- --:--</span></div>
-        <div><strong>ORIGEM:</strong> <span id="osDocOrigem">Base Local</span></div>
+        <div><strong>REGISTROS:</strong> <span id="osDocQtd">0</span></div>
       </div>
     </div>
 
     <div class="os-box">
-      <div class="os-box-title">1. Parâmetros, Ritmo e Escopo do Relatório</div>
+      <div class="os-box-title">1. Parâmetros e Escopo do Relatório</div>
       <div class="os-filter-grid">
         <div class="os-filter-cell"><strong>ANO(S):</strong> <span id="osFiltroAno">Todos</span></div>
         <div class="os-filter-cell"><strong>MÊS(ES):</strong> <span id="osFiltroMes">Todos</span></div>
         <div class="os-filter-cell"><strong>VISÃO / TIPO:</strong> <span id="osFiltroMod">Total (Campo + Base)</span></div>
         <div class="os-filter-cell"><strong>SUPERVISOR(ES):</strong> <span id="osFiltroSup">Todos</span></div>
-        <div class="os-filter-cell"><strong>% PERÍODO DECORRIDO:</strong> <span id="osFiltroRitmo">100,0%</span></div>
+        <div class="os-filter-cell"><strong>STATUS:</strong> <span id="osFiltroStatus">Todos</span></div>
         <div class="os-filter-cell"><strong>REGISTROS:</strong> <span id="osFiltroQtd">0</span></div>
       </div>
     </div>
 
     <div class="os-box">
-      <div class="os-box-title">2. Indicadores Consolidados, Esforço de Recuperação e Run-Rate</div>
+      <div class="os-box-title">2. Indicadores Consolidados, Score e Esforço de Recuperação</div>
       <div class="os-kpi-grid">
         <div class="os-kpi-cell">
-          <span class="os-kpi-lbl">Meta / Meta Prop.</span>
+          <span class="os-kpi-lbl">Meta</span>
           <span class="os-kpi-num" id="osKpiMeta">0</span>
-          <span class="os-kpi-sub" id="osKpiMetaSub">Prop: 0</span>
+          <span class="os-kpi-sub" id="osKpiMetaSub">Campo / Base</span>
         </div>
         <div class="os-kpi-cell">
-          <span class="os-kpi-lbl">Realizado / Run-Rate</span>
+          <span class="os-kpi-lbl">Realizado</span>
           <span class="os-kpi-num" id="osKpiReal">0</span>
-          <span class="os-kpi-sub" id="osKpiRealSub">Proj: 0</span>
+          <span class="os-kpi-sub" id="osKpiRealSub">Score: 0,0</span>
         </div>
         <div class="os-kpi-cell">
-          <span class="os-kpi-lbl">Aderência / Ritmo</span>
+          <span class="os-kpi-lbl">Aderência</span>
           <span class="os-kpi-num" id="osKpiPct">0,0%</span>
           <span class="os-kpi-sub" id="osKpiSit">SITUACAO</span>
         </div>
         <div class="os-kpi-cell">
-          <span class="os-kpi-lbl">Saldo / Esforço Rec.</span>
+          <span class="os-kpi-lbl">Saldo / Recup.</span>
           <span class="os-kpi-num" id="osKpiSaldo">0</span>
           <span class="os-kpi-sub" id="osKpiEsforcoSub">Rec: 0,0%</span>
         </div>
         <div class="os-kpi-cell">
-          <span class="os-kpi-lbl">Supervisores ≥ Meta</span>
+          <span class="os-kpi-lbl">Acima da Meta</span>
           <span class="os-kpi-num" id="osKpiSupCount">0/0</span>
-          <span class="os-kpi-sub" id="osKpiSupSub">Acima da meta</span>
-        </div>
-        <div class="os-kpi-cell">
-          <span class="os-kpi-lbl">Campo vs. Base</span>
-          <span class="os-kpi-num" id="osKpiCampoBasePct">0% / 0%</span>
-          <span class="os-kpi-sub" id="osKpiCampoBaseSub">C: 0 · B: 0</span>
+          <span class="os-kpi-sub" id="osKpiSupSub">Campo vs. Base</span>
         </div>
       </div>
     </div>
 
     <div class="os-box">
-      <div class="os-box-title">3. Síntese Executiva, Ritmo e Desvios Críticos</div>
+      <div class="os-box-title">3. Síntese Executiva, Desempenho e Desvios Críticos</div>
       <div class="os-parecer-body" id="osParecerTexto"></div>
     </div>
 
     <div class="os-table-wrap">
-      <div class="os-box-title">4. Consolidado por Supervisor (Esforço de Recuperação e Run-Rate)</div>
+      <div class="os-box-title">4. Consolidado por Supervisor (Score, Saldo e Esforço de Recuperação)</div>
       <table class="os-print-table">
         <thead>
           <tr>
@@ -2381,11 +2300,10 @@
             <th class="os-num">Meta</th>
             <th class="os-num">Real</th>
             <th class="os-num">% Ader.</th>
+            <th class="os-num">Score</th>
             <th class="os-num">Saldo</th>
             <th class="os-num">% Recup.</th>
-            <th class="os-num">Meta Prop.</th>
-            <th class="os-num">Run-Rate</th>
-            <th class="os-center">Desvio / Situação</th>
+            <th class="os-center">Destaque</th>
           </tr>
         </thead>
         <tbody id="osTbodySupervisores"></tbody>
@@ -2393,7 +2311,7 @@
     </div>
 
     <div class="os-table-wrap">
-      <div class="os-box-title">5. Detalhamento Analítico por Período e Supervisor</div>
+      <div class="os-box-title">5. Detalhamento por Período e Supervisor</div>
       <table class="os-print-table">
         <thead>
           <tr>
@@ -2401,12 +2319,12 @@
             <th>Supervisor</th>
             <th class="os-num">Meta C/B</th>
             <th class="os-num">Real C/B</th>
-            <th class="os-num">Meta Total</th>
-            <th class="os-num">Real Total</th>
+            <th class="os-num">Meta</th>
+            <th class="os-num">Real</th>
             <th class="os-num">% Total</th>
             <th class="os-num">Saldo</th>
             <th class="os-num">% Recup.</th>
-            <th class="os-center">Destaque</th>
+            <th class="os-center">Situação</th>
           </tr>
         </thead>
         <tbody id="osTbodyDetalhe"></tbody>
@@ -2496,19 +2414,14 @@
           </div>
           <div>
             <h1 class="hero-main-title">GESTÃO ELLCA | PAINEL GERENCIAL DE INSPEÇÕES - CAMPO &amp; BASE</h1>
-            <p class="hero-subtitle">Aderência, esforço de recuperação, run-rate proporcional ao período e desvios críticos por supervisor</p>
+            <p class="hero-subtitle">Superávit, gaps, esforço de recuperação, score e destaques por supervisor</p>
           </div>
         </div>
 
         <div class="hero-status-cluster tabular">
-          <span class="source-badge is-fallback" id="origemDadosBadge" title="Origem dos dados e status da API">
-            <svg class="ui-ico" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
-            <span id="origemDadosTxt">Base Local / Fallback</span>
-          </span>
-
           <span class="live-badge" id="liveClockBadge">
             <span class="live-dot"></span>
-            <span id="liveClockTxt">Sinc: --:--:--</span>
+            <span id="liveClockTxt">Painel Ativo</span>
           </span>
         </div>
       </div>
@@ -2521,9 +2434,9 @@
           <span id="txtToggleTheme">TEMA LIGHT</span>
         </button>
 
-        <button type="button" class="hero-btn" id="btnAtualizarDados" title="Sincronizar com API_URL ou recarregar base">
+        <button type="button" class="hero-btn" id="btnAtualizarDados" title="Recarregar dados">
           <svg class="ui-ico" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8M21 3v5h-5"/></svg>
-          <span>SINCRONIZAR / TESTAR API</span>
+          <span>ATUALIZAR</span>
         </button>
 
         <button type="button" class="hero-btn emerald-solid" id="btnGerarPdfResumo" title="Gerar relatório executivo — Baixar ou Imprimir">
@@ -2531,7 +2444,7 @@
           <span>GERAR RELATÓRIO</span>
         </button>
 
-        <button type="button" class="hero-btn gelo-solid" id="btnExportarCSV" title="Exportar CSV com metadados, filtros e colunas calculadas">
+        <button type="button" class="hero-btn gelo-solid" id="btnExportarCSV" title="Exportar CSV com filtros ativos e colunas calculadas">
           <svg class="ui-ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg>
           <span>EXPORTAR CSV</span>
         </button>
@@ -2546,12 +2459,12 @@
         <a href="https://docs.google.com/spreadsheets/d/1vsnDtGcfutoT_UJB0YLcj6FbF5snPhak2i3Qfjed9V8/edit?gid=0#gid=0"
            id="linkEditarPlanilha" target="_blank" rel="noopener noreferrer" class="hero-btn amber-outline">
           <svg class="ui-ico" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-          <span>ABRIR PLANILHA</span>
+          <span>PLANILHA</span>
         </a>
       </div>
     </section>
 
-    <!-- 3. PAINEL DE FILTROS & RITMO DO PERÍODO (RUN-RATE) -->
+    <!-- 3. PAINEL DE FILTROS -->
     <div class="filters-collapse">
       <div class="filters-panel">
         <div class="filters-grid-top">
@@ -2575,15 +2488,15 @@
 
           <div class="filter-field" data-ms-field="mes">
             <label>
-              <svg class="ui-ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg> MÊS (ACUMULADO)
+              <svg class="ui-ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg> MÊS
             </label>
             <button type="button" class="multi-select-trigger" id="msTrigger_mes">
-              <span id="msLabel_mes">Todos (Acumulado)</span>
+              <span id="msLabel_mes">Todos os Meses</span>
               <svg class="ui-ico" style="color:var(--bp-muted);" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
             </button>
             <div class="multi-select-dropdown" id="msDropdown_mes">
               <div class="multi-select-actions">
-                <button type="button" class="multi-select-mini-btn" data-ms-all="mes">Todos (Acumulado)</button>
+                <button type="button" class="multi-select-mini-btn" data-ms-all="mes">Todos</button>
                 <button type="button" class="multi-select-mini-btn uncheck" data-ms-none="mes">Desmarcar</button>
               </div>
               <div class="multi-select-list" id="msList_mes"></div>
@@ -2624,54 +2537,33 @@
             </label>
             <select id="filtroStatus" class="filter-control">
               <option value="TODOS">Todos os Status</option>
-              <option value="Superávit">Superávit / Meta Atingida (≥ 100%)</option>
+              <option value="Superávit">Superávit (≥ 100%)</option>
               <option value="Gap Negativo">Gap Negativo (&lt; 100%)</option>
             </select>
           </div>
 
         </div>
 
-        <!-- CONTROLE DE RITMO / META PROPORCIONAL (RUN-RATE) -->
-        <div class="runrate-strip tabular">
-          <div class="runrate-control-group">
-            <strong style="color:var(--bp-gelo); font-size:var(--fs-xs); text-transform:uppercase; letter-spacing:0.4px; display:inline-flex; align-items:center; gap:5px;">
-              <svg class="ui-ico" style="color:var(--bp-azul-glow);" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              % do Período Decorrido (Ritmo / Run-Rate):
-            </strong>
-            <input type="range" id="sliderPeriodoDecorrido" class="runrate-slider" min="10" max="100" step="1" value="100" />
-            <input type="number" id="inputPeriodoDecorrido" class="runrate-num-input" min="10" max="100" step="1" value="100" aria-label="% do período decorrido" />
-            <button type="button" class="multi-select-mini-btn" id="btnAutoPeriodo" style="flex:0 0 auto; padding:0 8px;" title="Aplicar referência automática do calendário (04/12/2026 = ~13% em Dezembro ou 100% fechado)">
-              Auto (04/12)
-            </button>
-          </div>
-
-          <div class="runrate-control-group" style="font-size:var(--fs-xs);">
-            <span class="runrate-chip" id="lblMetaProporcional">Meta Prop.: 260</span>
-            <span class="runrate-chip" id="lblRunRateProjetado">Run-Rate Projetado: 247</span>
-            <span class="runrate-chip" id="lblDeltaRitmo">Ritmo vs. Meta Prop.: -13</span>
-          </div>
-        </div>
-
         <div class="filters-grid-bottom">
-          <div class="filter-field" style="min-width: 220px;">
+          <div class="filter-field" style="min-width: 210px;">
             <label>
               <svg class="ui-ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> BUSCA RÁPIDA
             </label>
-            <input type="text" id="buscaRapida" class="filter-control" placeholder="Supervisor, mês ou status..." />
+            <input type="text" id="buscaRapida" class="filter-control" placeholder="Supervisor ou mês..." />
           </div>
 
           <button type="button" class="btn-clear-filters" id="btnLimparFiltros">
-            <svg class="ui-ico" viewBox="0 0 24 24"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg> LIMPAR FILTROS
+            <svg class="ui-ico" viewBox="0 0 24 24"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg> LIMPAR
           </button>
 
           <div class="dias-badges-group tabular">
             <div class="dias-badge-item is-surplus" id="badgeCampoResumo">
               <svg class="ui-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
-              <span>Campo: 159/158 (100,6% · +1)</span>
+              <span>Campo: 159/158 (+1)</span>
             </div>
             <div class="dias-badge-item is-gap" id="badgeBaseResumo">
               <svg class="ui-ico" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></svg>
-              <span>Base: 88/102 (86,3% · -14 · +15,9% rec.)</span>
+              <span>Base: 88/102 (-14 · +15,9% rec.)</span>
             </div>
             <div class="dias-badge-item" id="badgeSupervisoresMeta">
               <svg class="ui-ico" style="color:var(--bp-azul-glow);" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
@@ -2686,38 +2578,38 @@
     <div class="main-grid">
       <div class="left-column">
         <div class="top-kpis-grid tabular">
-          <!-- CARD 1: META & RITMO -->
+          <!-- CARD 1: META & SCORE MÉDIO -->
           <div class="card-3d-wrap">
             <div class="card-surface kpi-card" style="--seq-delay: 0s;">
               <div class="card-body">
                 <div class="kpi-label-top">
-                  <span>Meta do Período</span>
+                  <span>Meta</span>
                   <span class="kpi-icon-pill royal">
                     <svg class="ui-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
                   </span>
                 </div>
                 <div class="kpi-val-main" id="kpiMeta">260</div>
-                <div class="kpi-sub-effort" id="subMetaProporcional">Meta prop. (100%): 260 · Proj.: 247</div>
+                <div class="kpi-sub-effort" id="subMetaDetalhe">158 Campo · 102 Base</div>
                 <div class="kpi-footer-meta">
-                  <span id="subMetaDetalhe">158 Campo · 102 Base</span>
-                  <span id="subQtdRegistros">14 registros</span>
+                  <span id="subScoreMedio">Score médio: 95,0</span>
+                  <span id="subQtdRegistros">14 reg.</span>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- CARD 2: REALIZADO & CONSISTÊNCIA DA EQUIPE -->
+          <!-- CARD 2: REALIZADO & CONSISTÊNCIA -->
           <div class="card-3d-wrap">
             <div class="card-surface kpi-card" id="cardKpiRealizado" style="--seq-delay: -9.3s;">
               <div class="card-body">
                 <div class="kpi-label-top">
-                  <span>Realizado Total</span>
+                  <span>Realizado</span>
                   <span class="kpi-icon-pill" id="icoKpiRealizado">
                     <svg class="ui-ico" viewBox="0 0 24 24"><path d="M18 6 7 17l-5-5M22 10l-7.5 7.5L13 16"/></svg>
                   </span>
                 </div>
                 <div class="kpi-val-main" id="kpiRealizado">247</div>
-                <div class="kpi-sub-effort" id="subConsistenciaSup">2 de 7 supervisores acima da meta (≥100%)</div>
+                <div class="kpi-sub-effort" id="subConsistenciaSup">2 de 7 acima da meta (5 abaixo)</div>
                 <div class="kpi-footer-meta">
                   <span id="subRealDetalhe">159 Campo · 88 Base</span>
                   <span class="pill-down tabular" id="badgeAderenciaKpi">95,0%</span>
@@ -2726,42 +2618,42 @@
             </div>
           </div>
 
-          <!-- CARD 3: SALDO & ESFORÇO DE RECUPERAÇÃO (%) -->
+          <!-- CARD 3: SALDO & ESFORÇO PARA ZERAR -->
           <div class="card-3d-wrap">
             <div class="card-surface kpi-card state-gap" id="cardKpiSaldo" style="--seq-delay: -4.6s;">
               <div class="card-body">
                 <div class="kpi-label-top">
-                  <span>Saldo &amp; Esforço Recuperação</span>
+                  <span>Saldo / Gap</span>
                   <span class="kpi-icon-pill rose" id="icoKpiSaldo">
                     <svg class="ui-ico" viewBox="0 0 24 24"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1ZM2 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1ZM7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
                   </span>
                 </div>
                 <div class="kpi-val-main c-rose" id="kpiSaldo">-13</div>
-                <div class="kpi-sub-effort" id="subEsforcoRecuperacao">Precisa de +5,3% sobre o realizado para zerar o gap</div>
+                <div class="kpi-sub-effort" id="subEsforcoRecuperacao">+5,3% sobre o realizado para zerar o gap</div>
                 <div class="kpi-footer-meta">
                   <span id="subSaldoDetalhe">Campo +1 · Base -14</span>
-                  <span class="pill-down tabular" id="badgeStatusKpi">GAP NEGATIVO</span>
+                  <span class="pill-down tabular" id="badgeStatusKpi">GAP</span>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- FAIXA GERENCIAL: CAMPO VS. BASE COM % DE RECUPERAÇÃO -->
+        <!-- FAIXA GERENCIAL: CAMPO VS. BASE -->
         <div class="exec-strip-grid tabular">
           <div class="card-3d-wrap">
             <div class="card-surface kpi-card state-surplus" id="cardKpiCampo" style="--seq-delay: -2.2s;">
               <div class="card-body">
                 <div class="kpi-label-top">
-                  <span>Inspeções de Campo</span>
+                  <span>Campo</span>
                   <span class="kpi-icon-pill emerald" id="icoKpiCampo">
                     <svg class="ui-ico" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
                   </span>
                 </div>
                 <div class="kpi-val-main c-emerald" id="kpiPctCampo">100,6%</div>
-                <div class="kpi-sub-effort" id="subEsforcoCampo">Meta batida · Superávit de +1 inspeção</div>
+                <div class="kpi-sub-effort" id="subEsforcoCampo">Passou +1 da meta</div>
                 <div class="kpi-footer-meta">
-                  <span id="subCampoMetaReal">159 realizados de 158 meta</span>
+                  <span id="subCampoMetaReal">159 / 158</span>
                   <span class="pill-up" id="badgeCampoStatus">+1 SUPERÁVIT</span>
                 </div>
               </div>
@@ -2772,15 +2664,15 @@
             <div class="card-surface kpi-card state-gap" id="cardKpiBase" style="--seq-delay: -7.1s;">
               <div class="card-body">
                 <div class="kpi-label-top">
-                  <span>Inspeções de Base</span>
+                  <span>Base</span>
                   <span class="kpi-icon-pill rose" id="icoKpiBase">
                     <svg class="ui-ico" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
                   </span>
                 </div>
                 <div class="kpi-val-main c-rose" id="kpiPctBase">86,3%</div>
-                <div class="kpi-sub-effort" id="subEsforcoBase">Precisa de +15,9% sobre o realizado para zerar o gap</div>
+                <div class="kpi-sub-effort" id="subEsforcoBase">Faltam 14 (+15,9% rec. p/ zerar)</div>
                 <div class="kpi-footer-meta">
-                  <span id="subBaseMetaReal">88 realizados de 102 meta</span>
+                  <span id="subBaseMetaReal">88 / 102</span>
                   <span class="pill-down" id="badgeBaseStatus">-14 GAP</span>
                 </div>
               </div>
@@ -2794,34 +2686,33 @@
             <div class="card-body">
               <div class="chart-header-bar tabular">
                 <div>
-                  <div class="card-header-sub" id="tituloCurva">Comparativo Meta vs. Realizado por Supervisor</div>
+                  <div class="card-header-sub" id="tituloCurva">Meta vs. Realizado por Supervisor</div>
                   <div style="display:flex; align-items:center; gap:10px; margin-top:4px; flex-wrap:wrap;">
                     <span style="font-size:22px; font-weight:900; letter-spacing:-0.4px;" id="valorDestaqueCurva">247 insp.</span>
                     <span class="pill-down" id="badgeDeltaCurva">95,0% (-13)</span>
-                    <span class="pill-neutral" id="badgeRunRateCurva">Run-Rate: 247</span>
                   </div>
                   <div class="line-legend-inline">
                     <span><i class="dot-emerald"></i> Superávit (≥ Meta)</span>
-                    <span><i class="dot-rose"></i> Gap Negativo (&lt; Meta)</span>
+                    <span><i class="dot-rose"></i> Gap (&lt; Meta)</span>
                     <span><i class="dot-prev"></i> Meta</span>
                   </div>
                 </div>
 
                 <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                  <button type="button" class="btn-chart-label" data-chart-label="principal" title="Mostrar ou ocultar rótulos deste gráfico">
+                  <button type="button" class="btn-chart-label" data-chart-label="principal" title="Mostrar ou ocultar rótulos">
                     <svg class="ui-ico" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
                     <span>Rótulos</span>
                   </button>
 
                   <div class="seg-group" id="seletorSerie">
-                    <button type="button" class="seg-btn active" data-serie="supervisor">Por Supervisor</button>
-                    <button type="button" class="seg-btn" data-serie="mes">Por Mês</button>
-                    <button type="button" class="seg-btn" data-serie="saldo">Saldo Líquido</button>
+                    <button type="button" class="seg-btn active" data-serie="supervisor">Supervisor</button>
+                    <button type="button" class="seg-btn" data-serie="mes">Mês</button>
+                    <button type="button" class="seg-btn" data-serie="saldo">Saldo</button>
                   </div>
                 </div>
               </div>
 
-              <div style="height: 255px; width: 100%;">
+              <div style="height: 250px; width: 100%;">
                 <canvas id="chartInspecoesPrincipal"></canvas>
               </div>
             </div>
@@ -2830,41 +2721,41 @@
       </div>
 
       <div class="right-column">
-        <!-- LEITURA GERENCIAL & DESVIOS CRÍTICOS -->
+        <!-- LEITURA GERENCIAL & DESTAQUES -->
         <div class="card-3d-wrap">
           <div class="card-surface chart-card">
             <div class="card-body tabular">
               <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; gap:8px;">
                 <span class="card-header-title" style="color:var(--bp-azul-glow);">
                   <svg class="ui-ico" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
-                  Leitura Gerencial (IA)
+                  Leitura Gerencial
                 </span>
-                <span class="pill-down" id="pctGlobalSideTxt">95,0% global</span>
+                <span class="pill-down" id="pctGlobalSideTxt">95,0%</span>
               </div>
 
               <div style="display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap;">
                 <span style="font-size:22px; font-weight:900; letter-spacing:-0.4px;" id="kpiRealizadoSide">247</span>
-                <span style="font-size:11px; color:var(--bp-muted);" id="statusRitmoTxt">Campo +1 · Base -14</span>
+                <span style="font-size:11px; color:var(--bp-muted);" id="statusRitmoTxt">2/7 ≥ Meta</span>
               </div>
 
               <div class="ai-box" id="textoInsightIA">
-                Carregando leitura gerencial das inspeções de Campo e Base...
+                Carregando leitura gerencial...
               </div>
 
               <div class="desvio-pills-row">
                 <div class="desvio-mini-card surplus-box" id="boxMaiorSuperavit">
-                  <div style="font-size:9.5px; font-weight:800; color:var(--bp-emerald-bright); text-transform:uppercase;">Maior Superávit</div>
+                  <div style="font-size:9.5px; font-weight:800; color:var(--bp-emerald-bright); text-transform:uppercase;">Melhor Desempenho / Superávit</div>
                   <div style="font-weight:800; color:var(--bp-gelo); margin-top:2px;" id="txtMaiorSuperavit">--</div>
                 </div>
                 <div class="desvio-mini-card gap-box" id="boxMaiorGap">
-                  <div style="font-size:9.5px; font-weight:800; color:var(--bp-rose-bright); text-transform:uppercase;">Maior Gap Negativo</div>
+                  <div style="font-size:9.5px; font-weight:800; color:var(--bp-rose-bright); text-transform:uppercase;">Maior Gap</div>
                   <div style="font-weight:800; color:var(--bp-gelo); margin-top:2px;" id="txtMaiorGap">--</div>
                 </div>
               </div>
 
               <button type="button" class="btn-ai-refresh" id="btnGerarInsightIA">
                 <svg class="ui-ico" viewBox="0 0 24 24"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
-                Alternar Ângulo Gerencial
+                Alternar Leitura
               </button>
             </div>
           </div>
@@ -2876,7 +2767,7 @@
             <div class="card-body tabular">
               <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
                 <span class="card-header-title">Supervisores</span>
-                <span class="card-header-sub" id="lblContagemSupCard">2/7 ≥ Meta · Clique p/ filtrar</span>
+                <span class="card-header-sub" id="lblContagemSupCard">2/7 acima da média/meta</span>
               </div>
 
               <div class="sup-profile-spotlight" id="supSpotlightCard">
@@ -2886,9 +2777,9 @@
                     <span class="sup-photo-initials" id="supPhotoInitials">SP</span>
                   </div>
                   <div style="min-width:0;">
-                    <div class="sup-profile-name" id="supSpotlightName">Visão Geral · Supervisão</div>
-                    <div class="sup-profile-role" id="supSpotlightRole">Inspeções Campo &amp; Base · Ellca</div>
-                    <div class="sup-profile-meta" id="supSpotlightMeta">Selecione um supervisor abaixo</div>
+                    <div class="sup-profile-name" id="supSpotlightName">Visão Geral</div>
+                    <div class="sup-profile-role" id="supSpotlightRole">Score &amp; Desempenho</div>
+                    <div class="sup-profile-meta" id="supSpotlightMeta">Clique em um supervisor</div>
                   </div>
                 </div>
                 <div class="sup-profile-right">
@@ -2910,8 +2801,8 @@
         <div class="card-surface chart-card" id="cardGaugeAderencia">
           <div class="card-body">
             <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
-              <span class="card-header-title">Velocímetro de Aderência</span>
-              <span class="card-header-sub" style="color:var(--bp-azul-glow);" id="gaugePeriodoTag">Período 100%</span>
+              <span class="card-header-title">Aderência &amp; Score</span>
+              <span class="card-header-sub" style="color:var(--bp-azul-glow);" id="gaugeScoreTag">Score 95,0</span>
             </div>
 
             <div class="gauge-box">
@@ -2925,18 +2816,18 @@
                 </svg>
                 <div class="gauge-center-txt">
                   <div class="gauge-pct" id="gaugePctValue">95,0%</div>
-                  <div class="gauge-sub" id="gaugeSubLabel">Aderência Meta</div>
+                  <div class="gauge-sub" id="gaugeSubLabel">Gap na Meta</div>
                 </div>
               </div>
 
               <div class="gauge-bottom-pair">
                 <div>
-                  <strong class="c-rose" id="gaugeSaldoTxt">-13</strong>
-                  <div style="font-size:10px; color:var(--bp-muted);" id="gaugeSaldoSub">Saldo / Esforço</div>
+                  <strong class="c-rose" id="gaugeSaldoTxt">-13 (+5,3%)</strong>
+                  <div style="font-size:10px; color:var(--bp-muted);">Saldo / Recuperação</div>
                 </div>
                 <div>
-                  <strong class="c-blue" id="gaugeRunRateTxt">247</strong>
-                  <div style="font-size:10px; color:var(--bp-muted);">Run-Rate Projetado</div>
+                  <strong class="c-blue" id="gaugeAcimaTxt">2 de 7</strong>
+                  <div style="font-size:10px; color:var(--bp-muted);">Acima da Meta</div>
                 </div>
               </div>
             </div>
@@ -2948,7 +2839,7 @@
         <div class="card-surface chart-card">
           <div class="card-body">
             <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
-              <span class="card-header-title">Participação Campo vs. Base</span>
+              <span class="card-header-title">Campo vs. Base</span>
               <span class="card-header-sub" style="background:var(--bp-surface-solid); border:1px solid var(--bp-borda-gelo); padding:3px 9px; border-radius:7px;">Realizado</span>
             </div>
 
@@ -2971,8 +2862,8 @@
         <div class="card-surface chart-card">
           <div class="card-body">
             <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
-              <span class="card-header-title">Ranking Supervisores (Realizado)</span>
-              <button type="button" class="btn-chart-label" data-chart-label="barrasSup" title="Mostrar ou ocultar rótulos deste gráfico">
+              <span class="card-header-title">Ranking Supervisores</span>
+              <button type="button" class="btn-chart-label" data-chart-label="barrasSup" title="Mostrar ou ocultar rótulos">
                 <svg class="ui-ico" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
                 <span>Rótulos</span>
               </button>
@@ -2992,7 +2883,7 @@
           <div class="card-body">
             <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
               <span class="card-header-title">Evolução Mensal: Campo vs. Base</span>
-              <button type="button" class="btn-chart-label" data-chart-label="evolMensal" title="Mostrar ou ocultar rótulos deste gráfico">
+              <button type="button" class="btn-chart-label" data-chart-label="evolMensal" title="Mostrar ou ocultar rótulos">
                 <svg class="ui-ico" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
                 <span>Rótulos</span>
               </button>
@@ -3008,8 +2899,8 @@
         <div class="card-surface chart-card">
           <div class="card-body">
             <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
-              <span class="card-header-title">% Aderência por Supervisor (Linha Meta 100%)</span>
-              <button type="button" class="btn-chart-label" data-chart-label="aderSup" title="Mostrar ou ocultar rótulos deste gráfico">
+              <span class="card-header-title">% Aderência por Supervisor (Meta 100%)</span>
+              <button type="button" class="btn-chart-label" data-chart-label="aderSup" title="Mostrar ou ocultar rótulos">
                 <svg class="ui-ico" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
                 <span>Rótulos</span>
               </button>
@@ -3022,14 +2913,14 @@
       </div>
     </div>
 
-    <!-- 7. TABELA GERENCIAL CONSOLIDADA -->
+    <!-- 7. TABELA GERENCIAL ENXUTA -->
     <div class="card-3d-wrap">
       <div class="card-surface chart-card">
         <div class="card-body tabular">
           <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
             <div>
-              <span class="card-header-title">Detalhamento Gerencial, Esforço de Recuperação &amp; Run-Rate</span>
-              <div class="card-header-sub">Maior superávit e maior gap sinalizados automaticamente · Clique nos títulos para ordenar</div>
+              <span class="card-header-title">Consolidado por Supervisor &amp; Período</span>
+              <div class="card-header-sub">Destaques automáticos de maior superávit e maior gap · Clique nos títulos para ordenar</div>
             </div>
             <span class="card-header-sub" id="qtdLinhasTabela">0 registros</span>
           </div>
@@ -3049,19 +2940,15 @@
                 <tr>
                   <th data-sort="mes">Mês</th>
                   <th data-sort="supervisor">Supervisor</th>
-                  <th class="num" data-sort="metaCampo">Meta Campo</th>
-                  <th class="num" data-sort="realCampo">Real Campo</th>
-                  <th class="num" data-sort="pctCampo">% Campo</th>
-                  <th class="num" data-sort="metaBase">Meta Base</th>
-                  <th class="num" data-sort="realBase">Real Base</th>
-                  <th class="num" data-sort="pctBase">% Base</th>
-                  <th class="num" data-sort="metaTotal">Meta Total</th>
-                  <th class="num" data-sort="realTotal">Real Total</th>
-                  <th class="num" data-sort="pctTotal">% Total</th>
+                  <th class="num" data-sort="realCampo">Campo</th>
+                  <th class="num" data-sort="realBase">Base</th>
+                  <th class="num" data-sort="metaTotal">Meta</th>
+                  <th class="num" data-sort="realTotal">Realizado</th>
+                  <th class="num" data-sort="pctTotal">% Ader.</th>
                   <th class="num" data-sort="saldoTotal">Saldo</th>
-                  <th class="num" data-sort="esforcoRecPct">% Recuperação</th>
-                  <th class="num" data-sort="runRate">Run-Rate</th>
-                  <th class="center" data-sort="status">Status / Desvio</th>
+                  <th class="num" data-sort="esforcoRecPct">% Recup.</th>
+                  <th class="num" data-sort="score">Score</th>
+                  <th class="center" data-sort="status">Destaque</th>
                 </tr>
               </thead>
               <tbody id="tbodyInspecoes"></tbody>
@@ -3132,11 +3019,6 @@
   const ORDEM_MESES = ["JANEIRO", "FEVEREIRO", "MARÇO", "ABRIL", "MAIO", "JUNHO", "JULHO", "AGOSTO", "SETEMBRO", "OUTUBRO", "NOVEMBRO", "DEZEMBRO"];
 
   let rawInspecoes = [];
-  let origemDadosAtual = "Base Local / Fallback";
-  let isDadosApiConectada = false;
-  let ultimaSincronizacaoStr = "--:--:--";
-  let periodoDecorridoPct = 100; // 10% a 100%
-
   let serieAtiva = "supervisor";
   let variacaoIA = 0;
   let charts = {};
@@ -3246,20 +3128,27 @@
     return 0;
   }
 
-  function formatarTextoEsforco(meta, realizado, rotuloAlvo = "zerar o gap") {
+  function calcularScoreDesempenho(pct, saldo) {
+    const basePct = Number(pct || 0);
+    const bonusSaldo = saldo > 0 ? Math.min(saldo * 0.5, 10) : 0;
+    return Number((basePct + bonusSaldo).toFixed(1));
+  }
+
+  function formatarTextoEsforco(meta, realizado) {
     const m = Number(meta || 0);
     const r = Number(realizado || 0);
     if (r >= m) {
       const sup = r - m;
       return sup > 0
-        ? `Meta atingida · Superávit de +${fmtInt(sup)}`
-        : `Meta 100% atingida (sem gap)`;
+        ? `Passou +${fmtInt(sup)} da meta`
+        : `Meta 100% atingida`;
     }
-    if (r > 0 && m > r) {
+    const faltam = m - r;
+    if (r > 0) {
       const pctRec = calcularEsforcoRecuperacaoPct(m, r);
-      return `Precisa de +${fmtDec1(pctRec)}% sobre o realizado para ${rotuloAlvo}`;
+      return `Faltam ${fmtInt(faltam)} (+${fmtDec1(pctRec)}% rec. p/ zerar)`;
     }
-    return `Sem realizado para base de cálculo (+${fmtInt(m - r)} pendentes)`;
+    return `Faltam ${fmtInt(faltam)} na meta`;
   }
 
   function classificarStatus(pct) {
@@ -3366,22 +3255,6 @@
       .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
       .toLowerCase().trim().replace(/[^a-z0-9]+/g, "_");
     return `img/supervisores/${slug}.jpg`;
-  }
-
-  function atualizarBadgeGovernancaDados() {
-    const badge = document.getElementById("origemDadosBadge");
-    const txt = document.getElementById("origemDadosTxt");
-    const clockTxt = document.getElementById("liveClockTxt");
-
-    badge.classList.remove("is-api", "is-fallback");
-    if (isDadosApiConectada && API_URL) {
-      badge.classList.add("is-api");
-      txt.textContent = "API Conectada";
-    } else {
-      badge.classList.add("is-fallback");
-      txt.textContent = API_URL ? "API Indisponível · Fallback" : "Base Local / Fallback";
-    }
-    clockTxt.textContent = `Sinc: ${ultimaSincronizacaoStr}`;
   }
 
   const backdrop = document.getElementById("drawerBackdrop");
@@ -3535,6 +3408,7 @@
       const pctBase   = metaBase > 0 ? (realBase / metaBase) * 100 : 0;
       const pctTotal  = metaTotal > 0 ? (realTotal / metaTotal) * 100 : 0;
       const saldoTotal = realTotal - metaTotal;
+      const esforcoRecPct = calcularEsforcoRecuperacaoPct(metaTotal, realTotal);
       return {
         ano: Number(r.ano ?? r["ANO"] ?? 2026),
         mes: String(r.mes ?? r["MÊS"] ?? r["MES"] ?? "").trim().toUpperCase(),
@@ -3551,82 +3425,19 @@
         realTotal,
         pctTotal,
         saldoTotal,
-        esforcoRecPct: calcularEsforcoRecuperacaoPct(metaTotal, realTotal),
+        esforcoRecPct,
+        score: calcularScoreDesempenho(pctTotal, saldoTotal),
         status: classificarStatus(pctTotal)
       };
     }).filter(r => r.supervisor && r.mes);
   }
 
-  async function carregarDados() {
-    const btnAtualizar = document.getElementById("btnAtualizarDados");
-    btnAtualizar.innerHTML = `${SVG_ICONS.refresh} <span>SINCRONIZANDO...</span>`;
-
-    try {
-      if (API_URL && API_URL.trim() !== "") {
-        const resp = await fetch(API_URL, { cache: "no-store" });
-        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-        const json = await resp.json();
-        const fonte = Array.isArray(json) ? json : (json.inspecoes || json.dados || []);
-        if (!fonte.length) throw new Error("Resposta vazia da API");
-        rawInspecoes = normalizarRegistros(fonte);
-        isDadosApiConectada = true;
-        origemDadosAtual = `API Conectada (${API_URL})`;
-        mostrarToast("Dados sincronizados com a API com sucesso.");
-      } else {
-        rawInspecoes = normalizarRegistros(DADOS_INICIAIS_INSPECOES);
-        isDadosApiConectada = false;
-        origemDadosAtual = "Base Local / Fallback (NOV/DEZ 2026)";
-      }
-
-      const agora = new Date();
-      ultimaSincronizacaoStr = agora.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-      atualizarBadgeGovernancaDados();
-      popularFiltros();
-      atualizarDashboard();
-    } catch (err) {
-      console.warn("Fallback ativado:", err);
-      rawInspecoes = normalizarRegistros(DADOS_INICIAIS_INSPECOES);
-      isDadosApiConectada = false;
-      origemDadosAtual = "Base Local / Fallback (API indisponível)";
-      const agora = new Date();
-      ultimaSincronizacaoStr = agora.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-      atualizarBadgeGovernancaDados();
-      popularFiltros();
-      atualizarDashboard();
-      mostrarToast("API indisponível no momento — exibindo Base Local / Fallback.");
-    } finally {
-      btnAtualizar.innerHTML = `${SVG_ICONS.refresh} <span>SINCRONIZAR / TESTAR API</span>`;
-    }
-  }
-
-  function definirPeriodoDecorrido(novoPct) {
-    const val = Math.min(100, Math.max(10, Number(novoPct) || 100));
-    periodoDecorridoPct = val;
-    document.getElementById("sliderPeriodoDecorrido").value = String(val);
-    document.getElementById("inputPeriodoDecorrido").value = String(val);
+  function carregarDados() {
+    rawInspecoes = normalizarRegistros(DADOS_INICIAIS_INSPECOES);
+    popularFiltros();
     atualizarDashboard();
+    mostrarToast("Painel atualizado.");
   }
-
-  document.getElementById("sliderPeriodoDecorrido").addEventListener("input", (e) => {
-    definirPeriodoDecorrido(e.target.value);
-  });
-
-  document.getElementById("inputPeriodoDecorrido").addEventListener("change", (e) => {
-    definirPeriodoDecorrido(e.target.value);
-  });
-
-  document.getElementById("btnAutoPeriodo").addEventListener("click", () => {
-    const mesesSel = multiFiltros.mes.selecionados;
-    const todosMeses = mesesSel.size === 0 || mesesSel.size === multiFiltros.mes.disponiveis.length;
-    if (!todosMeses && mesesSel.size === 1 && mesesSel.has("DEZEMBRO")) {
-      // Data de referência: 04/12/2026 (~13% do mês decorrido)
-      definirPeriodoDecorrido(13);
-      mostrarToast("Ritmo ajustado para 13% (referência 04/12/2026 em DEZEMBRO).");
-    } else {
-      definirPeriodoDecorrido(100);
-      mostrarToast("Ritmo ajustado para 100% (período consolidado / acumulado).");
-    }
-  });
 
   function popularFiltros() {
     const anos = [...new Set(rawInspecoes.map(r => r.ano))].sort((a, b) => b - a);
@@ -3653,7 +3464,7 @@
       document.getElementById("filtroModalidade").value = "TODOS";
       document.getElementById("filtroStatus").value = "TODOS";
       document.getElementById("buscaRapida").value = "";
-      definirPeriodoDecorrido(100);
+      atualizarDashboard();
     });
   }
 
@@ -3709,22 +3520,14 @@
       saldoExibido = realizadoExibido - metaExibida;
     }
 
-    // Ritmo / Run-rate proporcional ao % do período decorrido
-    const fracPeriodo = periodoDecorridoPct / 100;
-    const metaProporcional = metaExibida * fracPeriodo;
-    const runRateProjetado = fracPeriodo > 0 ? realizadoExibido / fracPeriodo : realizadoExibido;
-    const deltaRitmoVsMetaProp = realizadoExibido - metaProporcional;
-    const pctRitmoVsMetaProp = metaProporcional > 0 ? (realizadoExibido / metaProporcional) * 100 : 0;
-
-    // Esforço percentual necessário para zerar o gap
     const esforcoRecuperacaoGeral = calcularEsforcoRecuperacaoPct(metaExibida, realizadoExibido);
     const esforcoRecuperacaoCampo = calcularEsforcoRecuperacaoPct(sumMetaCampo, sumRealCampo);
     const esforcoRecuperacaoBase  = calcularEsforcoRecuperacaoPct(sumMetaBase, sumRealBase);
+    const scoreGeral = calcularScoreDesempenho(aderenciaExibida, saldoExibido);
 
     const isSuperavitGeral = saldoExibido >= 0;
     const isSuperavitCampo = saldoCampo >= 0;
     const isSuperavitBase  = saldoBase >= 0;
-    const isRitmoOk        = deltaRitmoVsMetaProp >= 0;
 
     // Agregar por supervisor
     const porSupMap = new Map();
@@ -3748,6 +3551,13 @@
       s.meses.add(r.mes);
     });
 
+    const mediaRealSup = porSupMap.size > 0
+      ? Array.from(porSupMap.values()).reduce((acc, s) => {
+          const val = modalidade === "CAMPO" ? s.realCampo : (modalidade === "BASE" ? s.realBase : s.realTotal);
+          return acc + val;
+        }, 0) / porSupMap.size
+      : 0;
+
     const listaSupervisores = Array.from(porSupMap.values()).map(s => {
       const pctCampo = s.metaCampo > 0 ? (s.realCampo / s.metaCampo) * 100 : 0;
       const pctBase  = s.metaBase > 0 ? (s.realBase / s.metaBase) * 100 : 0;
@@ -3764,70 +3574,60 @@
       }
 
       const esforcoRecSup = calcularEsforcoRecuperacaoPct(metaMod, realMod);
-      const metaPropSup = metaMod * fracPeriodo;
-      const runRateSup = fracPeriodo > 0 ? realMod / fracPeriodo : realMod;
+      const scoreSup = calcularScoreDesempenho(pctMod, saldoMod);
 
       return {
         ...s,
         pctCampo, pctBase, pctTotal,
         saldoCampo: saldoCampoSup, saldoBase: saldoBaseSup, saldoTotal: saldoTotalSup,
         metaMod, realMod, pctMod, saldoMod,
-        esforcoRecSup, metaPropSup, runRateSup,
+        esforcoRecSup,
+        score: scoreSup,
         acimaMeta: realMod >= metaMod && metaMod > 0,
+        acimaMedia: realMod >= mediaRealSup,
         status: classificarStatus(pctMod)
       };
     });
 
-    // Contagem de supervisores acima vs abaixo da meta
     const qtdSupTotal = listaSupervisores.length;
     const qtdSupAcima = listaSupervisores.filter(s => s.acimaMeta).length;
     const qtdSupAbaixo = Math.max(0, qtdSupTotal - qtdSupAcima);
+    const qtdSupAcimaMedia = listaSupervisores.filter(s => s.acimaMedia).length;
 
-    // Desvios críticos (maior superávit e maior gap negativo)
+    const melhorDesempenhoSup = [...listaSupervisores].sort((a, b) => b.score - a.score || b.saldoMod - a.saldoMod)[0] || null;
     const comSuperavit = listaSupervisores.filter(s => s.saldoMod > 0).sort((a, b) => b.saldoMod - a.saldoMod);
     const comGap = listaSupervisores.filter(s => s.saldoMod < 0).sort((a, b) => a.saldoMod - b.saldoMod);
-    const maiorSuperavitSup = comSuperavit[0] || null;
+    const maiorSuperavitSup = comSuperavit[0] || melhorDesempenhoSup;
     const maiorGapSup = comGap[0] || null;
 
-    // Badges superiores
+    // Badges superiores enxutos
     const badgeCampoEl = document.getElementById("badgeCampoResumo");
     badgeCampoEl.className = `dias-badge-item ${isSuperavitCampo ? "is-surplus" : "is-gap"}`;
-    const campoRecSuffix = !isSuperavitCampo && esforcoRecuperacaoCampo > 0 ? ` · +${fmtDec1(esforcoRecuperacaoCampo)}% rec.` : "";
+    const campoRecTxt = !isSuperavitCampo && esforcoRecuperacaoCampo > 0 ? ` · +${fmtDec1(esforcoRecuperacaoCampo)}%` : "";
     badgeCampoEl.querySelector("span").textContent =
-      `Campo: ${fmtInt(sumRealCampo)}/${fmtInt(sumMetaCampo)} (${fmtPct(pctCampoGlobal)} · ${fmtSaldo(saldoCampo)}${campoRecSuffix})`;
+      `Campo: ${fmtInt(sumRealCampo)}/${fmtInt(sumMetaCampo)} (${fmtSaldo(saldoCampo)}${campoRecTxt})`;
 
     const badgeBaseEl = document.getElementById("badgeBaseResumo");
     badgeBaseEl.className = `dias-badge-item ${isSuperavitBase ? "is-surplus" : "is-gap"}`;
-    const baseRecSuffix = !isSuperavitBase && esforcoRecuperacaoBase > 0 ? ` · +${fmtDec1(esforcoRecuperacaoBase)}% rec.` : "";
+    const baseRecTxt = !isSuperavitBase && esforcoRecuperacaoBase > 0 ? ` · +${fmtDec1(esforcoRecuperacaoBase)}%` : "";
     badgeBaseEl.querySelector("span").textContent =
-      `Base: ${fmtInt(sumRealBase)}/${fmtInt(sumMetaBase)} (${fmtPct(pctBaseGlobal)} · ${fmtSaldo(saldoBase)}${baseRecSuffix})`;
+      `Base: ${fmtInt(sumRealBase)}/${fmtInt(sumMetaBase)} (${fmtSaldo(saldoBase)}${baseRecTxt})`;
 
     document.getElementById("txtSupervisoresMeta").textContent =
-      `${qtdSupAcima} de ${qtdSupTotal} acima da meta (${qtdSupAbaixo} abaixo)`;
+      `${qtdSupAcima} de ${qtdSupTotal} acima da meta`;
     document.getElementById("lblContagemSupCard").textContent =
-      `${qtdSupAcima}/${qtdSupTotal} ≥ Meta · Clique p/ filtrar`;
+      `${qtdSupAcima}/${qtdSupTotal} ≥ Meta · ${qtdSupAcimaMedia}/${qtdSupTotal} ≥ Média`;
 
-    // Barra de Ritmo / Run-Rate
-    document.getElementById("lblMetaProporcional").textContent =
-      `Meta Prop. (${fmtDec1(periodoDecorridoPct)}%): ${fmtDec1(metaProporcional)}`;
-    document.getElementById("lblRunRateProjetado").textContent =
-      `Run-Rate Projetado: ${fmtDec1(runRateProjetado)}`;
-    const deltaRitmoEl = document.getElementById("lblDeltaRitmo");
-    deltaRitmoEl.textContent =
-      `Ritmo vs. Meta Prop.: ${deltaRitmoVsMetaProp >= 0 ? "+" : ""}${fmtDec1(deltaRitmoVsMetaProp)} (${fmtPct(pctRitmoVsMetaProp)})`;
-    deltaRitmoEl.style.color = isRitmoOk ? "var(--bp-emerald-bright)" : "var(--bp-rose-bright)";
-
-    // KPI Cards
+    // KPI Cards enxutos
     document.getElementById("kpiMeta").textContent = fmtInt(metaExibida);
-    document.getElementById("subMetaProporcional").textContent =
-      `Meta prop. (${fmtDec1(periodoDecorridoPct)}%): ${fmtDec1(metaProporcional)} · Proj.: ${fmtDec1(runRateProjetado)}`;
     document.getElementById("subMetaDetalhe").textContent = `${fmtInt(sumMetaCampo)} Campo · ${fmtInt(sumMetaBase)} Base`;
-    document.getElementById("subQtdRegistros").textContent = `${filtrados.length} registros`;
+    document.getElementById("subScoreMedio").textContent = `Score: ${fmtDec1(scoreGeral)}`;
+    document.getElementById("subQtdRegistros").textContent = `${filtrados.length} reg.`;
 
     document.getElementById("kpiRealizado").textContent = fmtInt(realizadoExibido);
     document.getElementById("kpiRealizadoSide").textContent = fmtInt(realizadoExibido);
     document.getElementById("subConsistenciaSup").textContent =
-      `${qtdSupAcima} de ${qtdSupTotal} supervisores acima da meta (≥100%)`;
+      `${qtdSupAcima} de ${qtdSupTotal} acima da meta (${qtdSupAbaixo} abaixo)`;
     document.getElementById("subRealDetalhe").textContent = `${fmtInt(sumRealCampo)} Campo · ${fmtInt(sumRealBase)} Base`;
 
     const badgeAder = document.getElementById("badgeAderenciaKpi");
@@ -3847,13 +3647,13 @@
     kpiSaldoEl.textContent = fmtSaldo(saldoExibido);
     kpiSaldoEl.className = `kpi-val-main ${isSuperavitGeral ? "c-emerald" : "c-rose"}`;
     document.getElementById("subEsforcoRecuperacao").textContent =
-      formatarTextoEsforco(metaExibida, realizadoExibido, "zerar o gap");
+      formatarTextoEsforco(metaExibida, realizadoExibido);
     document.getElementById("subSaldoDetalhe").textContent = `Campo ${fmtSaldo(saldoCampo)} · Base ${fmtSaldo(saldoBase)}`;
 
     const badgeStatusEl = document.getElementById("badgeStatusKpi");
     badgeStatusEl.textContent = isSuperavitGeral
       ? "SUPERÁVIT"
-      : (esforcoRecuperacaoGeral > 0 ? `+${fmtDec1(esforcoRecuperacaoGeral)}% REC.` : "GAP NEGATIVO");
+      : (esforcoRecuperacaoGeral > 0 ? `+${fmtDec1(esforcoRecuperacaoGeral)}% REC.` : "GAP");
     badgeStatusEl.className = (isSuperavitGeral ? "pill-up" : "pill-down") + " tabular";
 
     // Card Campo
@@ -3864,9 +3664,8 @@
     const kpiPctCampoEl = document.getElementById("kpiPctCampo");
     kpiPctCampoEl.textContent = fmtPct(pctCampoGlobal);
     kpiPctCampoEl.className = `kpi-val-main ${isSuperavitCampo ? "c-emerald" : "c-rose"}`;
-    document.getElementById("subEsforcoCampo").textContent =
-      formatarTextoEsforco(sumMetaCampo, sumRealCampo, "zerar o gap de Campo");
-    document.getElementById("subCampoMetaReal").textContent = `${fmtInt(sumRealCampo)} realizados de ${fmtInt(sumMetaCampo)} meta`;
+    document.getElementById("subEsforcoCampo").textContent = formatarTextoEsforco(sumMetaCampo, sumRealCampo);
+    document.getElementById("subCampoMetaReal").textContent = `${fmtInt(sumRealCampo)} / ${fmtInt(sumMetaCampo)}`;
     const bCampo = document.getElementById("badgeCampoStatus");
     bCampo.textContent = `${fmtSaldo(saldoCampo)} ${isSuperavitCampo ? "SUPERÁVIT" : "GAP"}`;
     bCampo.className = (isSuperavitCampo ? "pill-up" : "pill-down") + " tabular";
@@ -3879,29 +3678,27 @@
     const kpiPctBaseEl = document.getElementById("kpiPctBase");
     kpiPctBaseEl.textContent = fmtPct(pctBaseGlobal);
     kpiPctBaseEl.className = `kpi-val-main ${isSuperavitBase ? "c-emerald" : "c-rose"}`;
-    document.getElementById("subEsforcoBase").textContent =
-      formatarTextoEsforco(sumMetaBase, sumRealBase, "zerar o gap na Base");
-    document.getElementById("subBaseMetaReal").textContent = `${fmtInt(sumRealBase)} realizados de ${fmtInt(sumMetaBase)} meta`;
+    document.getElementById("subEsforcoBase").textContent = formatarTextoEsforco(sumMetaBase, sumRealBase);
+    document.getElementById("subBaseMetaReal").textContent = `${fmtInt(sumRealBase)} / ${fmtInt(sumMetaBase)}`;
     const bBase = document.getElementById("badgeBaseStatus");
     bBase.textContent = `${fmtSaldo(saldoBase)} ${isSuperavitBase ? "SUPERÁVIT" : "GAP"}`;
     bBase.className = (isSuperavitBase ? "pill-up" : "pill-down") + " tabular";
 
-    // Side IA & Desvios Críticos
-    document.getElementById("pctGlobalSideTxt").textContent = `${fmtPct(aderenciaExibida)} global`;
+    // Side IA & Destaques
+    document.getElementById("pctGlobalSideTxt").textContent = fmtPct(aderenciaExibida);
     document.getElementById("pctGlobalSideTxt").className = (isSuperavitGeral ? "pill-up" : "pill-down") + " tabular";
-    document.getElementById("statusRitmoTxt").textContent =
-      `Campo ${fmtSaldo(saldoCampo)} · Base ${fmtSaldo(saldoBase)} · ${qtdSupAcima}/${qtdSupTotal} ≥ Meta`;
+    document.getElementById("statusRitmoTxt").textContent = `${qtdSupAcima}/${qtdSupTotal} ≥ Meta · Score ${fmtDec1(scoreGeral)}`;
 
-    document.getElementById("txtMaiorSuperavit").textContent = maiorSuperavitSup
-      ? `${maiorSuperavitSup.supervisor} (${fmtSaldo(maiorSuperavitSup.saldoMod)} · ${fmtPct(maiorSuperavitSup.pctMod)})`
-      : "Nenhum supervisor com superávit";
+    document.getElementById("txtMaiorSuperavit").textContent = melhorDesempenhoSup
+      ? `${melhorDesempenhoSup.supervisor} (${fmtSaldo(melhorDesempenhoSup.saldoMod)} · Score ${fmtDec1(melhorDesempenhoSup.score)})`
+      : "--";
 
     document.getElementById("txtMaiorGap").textContent = maiorGapSup
-      ? `${maiorGapSup.supervisor} (${fmtSaldo(maiorGapSup.saldoMod)}${maiorGapSup.esforcoRecSup > 0 ? ` · +${fmtDec1(maiorGapSup.esforcoRecSup)}% rec.` : ""})`
-      : "Nenhum gap negativo";
+      ? `${maiorGapSup.supervisor} (${fmtSaldo(maiorGapSup.saldoMod)}${maiorGapSup.esforcoRecSup > 0 ? ` · +${fmtDec1(maiorGapSup.esforcoRecSup)}%` : ""})`
+      : "Sem gap";
 
     // Velocímetro
-    document.getElementById("gaugePeriodoTag").textContent = `Período ${fmtDec1(periodoDecorridoPct)}%`;
+    document.getElementById("gaugeScoreTag").textContent = `Score ${fmtDec1(scoreGeral)}`;
     const arcoLen = 314;
     const fracAder = Math.min(Math.max(aderenciaExibida / 100, 0), 1);
     const arcEl = document.getElementById("gaugeArcPath");
@@ -3910,7 +3707,7 @@
 
     document.getElementById("gaugePctValue").textContent = fmtPct(aderenciaExibida);
     const gSub = document.getElementById("gaugeSubLabel");
-    gSub.textContent = isSuperavitGeral ? "Superávit Meta" : "Gap na Meta";
+    gSub.textContent = isSuperavitGeral ? "Superávit" : "Gap na Meta";
     gSub.style.color = isSuperavitGeral ? "var(--bp-emerald-bright)" : "var(--bp-rose-bright)";
 
     const gSaldo = document.getElementById("gaugeSaldoTxt");
@@ -3919,24 +3716,22 @@
       : fmtSaldo(saldoExibido);
     gSaldo.className = isSuperavitGeral ? "c-emerald" : "c-rose";
 
-    const gRun = document.getElementById("gaugeRunRateTxt");
-    gRun.textContent = fmtDec1(runRateProjetado);
-    gRun.className = isRitmoOk ? "c-emerald" : "c-blue";
+    document.getElementById("gaugeAcimaTxt").textContent = `${qtdSupAcima} de ${qtdSupTotal}`;
 
     ultimoEstado = {
       filtrados,
       listaSupervisores,
       modalidade,
-      periodoDecorridoPct,
-      metaProporcional,
-      runRateProjetado,
-      deltaRitmoVsMetaProp,
-      pctRitmoVsMetaProp,
+      mediaRealSup,
+      scoreGeral,
       esforcoRecuperacaoGeral,
       esforcoRecuperacaoCampo,
       esforcoRecuperacaoBase,
       qtdSupAcima,
+      qtdSupAbaixo,
+      qtdSupAcimaMedia,
       qtdSupTotal,
+      melhorDesempenhoSup,
       maiorSuperavitSup,
       maiorGapSup,
       sumMetaCampo, sumRealCampo, pctCampoGlobal, saldoCampo,
@@ -3945,46 +3740,39 @@
     };
 
     atualizarTextoIA();
-    renderizarGraficoPrincipal(filtrados, listaSupervisores, modalidade, realizadoExibido, aderenciaExibida, saldoExibido, runRateProjetado);
+    renderizarGraficoPrincipal(filtrados, listaSupervisores, modalidade, realizadoExibido, aderenciaExibida, saldoExibido);
     renderizarAneisModalidade(sumRealCampo, sumRealBase);
     renderizarBarrasSupervisores(listaSupervisores);
     renderizarEvolucaoMensal(filtrados);
     renderizarAderenciaSupervisor(listaSupervisores);
-    renderizarListaSupervisores(listaSupervisores, maiorSuperavitSup, maiorGapSup);
-    renderizarTabelaInspecoes(filtrados, modalidade, maiorSuperavitSup, maiorGapSup);
+    renderizarListaSupervisores(listaSupervisores, melhorDesempenhoSup, maiorGapSup);
+    renderizarTabelaInspecoes(filtrados, modalidade, melhorDesempenhoSup, maiorGapSup);
   }
 
   function atualizarTextoIA() {
     if (!ultimoEstado) return;
     const {
-      sumMetaCampo, sumRealCampo, pctCampoGlobal, saldoCampo, esforcoRecuperacaoCampo,
-      sumMetaBase, sumRealBase, pctBaseGlobal, saldoBase, esforcoRecuperacaoBase,
+      pctCampoGlobal, saldoCampo, esforcoRecuperacaoCampo,
+      pctBaseGlobal, saldoBase, esforcoRecuperacaoBase,
       aderenciaExibida, saldoExibido, esforcoRecuperacaoGeral,
-      qtdSupAcima, qtdSupTotal,
-      maiorSuperavitSup, maiorGapSup,
-      periodoDecorridoPct, metaProporcional, runRateProjetado, deltaRitmoVsMetaProp
+      qtdSupAcima, qtdSupAcimaMedia, qtdSupTotal,
+      melhorDesempenhoSup, maiorGapSup, scoreGeral
     } = ultimoEstado;
 
-    const supTxt = maiorSuperavitSup
-      ? `<strong>${maiorSuperavitSup.supervisor}</strong> (${fmtSaldo(maiorSuperavitSup.saldoMod)} · ${fmtPct(maiorSuperavitSup.pctMod)})`
-      : "nenhum superávit isolado";
+    const topTxt = melhorDesempenhoSup
+      ? `<strong>${melhorDesempenhoSup.supervisor}</strong> lidera com score <strong>${fmtDec1(melhorDesempenhoSup.score)}</strong> (${fmtSaldo(melhorDesempenhoSup.saldoMod)})`
+      : "sem destaque";
 
     const gapTxt = maiorGapSup
-      ? `<strong>${maiorGapSup.supervisor}</strong> (${fmtSaldo(maiorGapSup.saldoMod)}${maiorGapSup.esforcoRecSup > 0 ? `, exigindo <strong>+${fmtDec1(maiorGapSup.esforcoRecSup)}%</strong> de recuperação` : ""})`
-      : "nenhum gap negativo";
+      ? `<strong>${maiorGapSup.supervisor}</strong> tem o maior gap (<strong>${fmtSaldo(maiorGapSup.saldoMod)}</strong>${maiorGapSup.esforcoRecSup > 0 ? `, <strong>+${fmtDec1(maiorGapSup.esforcoRecSup)}%</strong> p/ zerar` : ""})`
+      : "nenhum gap";
 
-    const baseEffortStr = esforcoRecuperacaoBase > 0
-      ? ` — precisa de <strong>+${fmtDec1(esforcoRecuperacaoBase)}%</strong> sobre o realizado para zerar o gap`
-      : "";
-
-    const campoEffortStr = esforcoRecuperacaoCampo > 0
-      ? ` — precisa de <strong>+${fmtDec1(esforcoRecuperacaoCampo)}%</strong> sobre o realizado para zerar o gap`
-      : "";
+    const baseRec = esforcoRecuperacaoBase > 0 ? ` (+${fmtDec1(esforcoRecuperacaoBase)}% rec.)` : "";
+    const campoRec = esforcoRecuperacaoCampo > 0 ? ` (+${fmtDec1(esforcoRecuperacaoCampo)}% rec.)` : "";
 
     const leituras = [
-      `<strong>Desvios &amp; Esforço de Recuperação:</strong> <strong>Campo</strong> está em <strong>${fmtPct(pctCampoGlobal)}</strong> (${fmtSaldo(saldoCampo)}${campoEffortStr}). <strong>Base</strong> está em <strong>${fmtPct(pctBaseGlobal)}</strong> (${fmtSaldo(saldoBase)}${baseEffortStr}). Maior superávit: ${supTxt}; maior gap negativo: ${gapTxt}.`,
-      `<strong>Consistência da Equipe &amp; Saldo:</strong> <strong>${qtdSupAcima} de ${qtdSupTotal}</strong> supervisores estão acima da meta (≥100%). Consolidado em <strong>${fmtPct(aderenciaExibida)}</strong> (saldo <strong>${fmtSaldo(saldoExibido)}</strong>${esforcoRecuperacaoGeral > 0 ? `, esforço global de <strong>+${fmtDec1(esforcoRecuperacaoGeral)}%</strong>` : ""}).`,
-      `<strong>Ritmo (Run-Rate) do Período (${fmtDec1(periodoDecorridoPct)}%):</strong> Meta proporcional acumulada de <strong>${fmtDec1(metaProporcional)}</strong> contra run-rate projetado de <strong>${fmtDec1(runRateProjetado)}</strong> (variação de <strong>${deltaRitmoVsMetaProp >= 0 ? "+" : ""}${fmtDec1(deltaRitmoVsMetaProp)}</strong> no ritmo).`
+      `<strong>Desempenho &amp; Gaps:</strong> ${topTxt}; ${gapTxt}. <strong>Campo:</strong> ${fmtPct(pctCampoGlobal)} (${fmtSaldo(saldoCampo)}${campoRec}) · <strong>Base:</strong> ${fmtPct(pctBaseGlobal)} (${fmtSaldo(saldoBase)}${baseRec}).`,
+      `<strong>Consistência:</strong> <strong>${qtdSupAcima}/${qtdSupTotal}</strong> acima da meta e <strong>${qtdSupAcimaMedia}/${qtdSupTotal}</strong> acima da média do grupo. Consolidado em <strong>${fmtPct(aderenciaExibida)}</strong> (<strong>${fmtSaldo(saldoExibido)}</strong>${esforcoRecuperacaoGeral > 0 ? ` · +${fmtDec1(esforcoRecuperacaoGeral)}% rec.` : ""}, score <strong>${fmtDec1(scoreGeral)}</strong>).`
     ];
 
     document.getElementById("textoInsightIA").innerHTML = leituras[variacaoIA % leituras.length];
@@ -4001,10 +3789,9 @@
 
     const {
       filtrados, listaSupervisores, modalidade,
-      periodoDecorridoPct: pDec, metaProporcional: mProp, runRateProjetado: rRate, deltaRitmoVsMetaProp: dRitmo,
-      esforcoRecuperacaoGeral: eRecGeral,
+      scoreGeral, esforcoRecuperacaoGeral: eRecGeral,
       qtdSupAcima: qAcima, qtdSupTotal: qTotal,
-      maiorSuperavitSup: mSup, maiorGapSup: mGap,
+      melhorDesempenhoSup: mSup, maiorGapSup: mGap,
       sumMetaCampo, sumRealCampo, pctCampoGlobal, saldoCampo,
       sumMetaBase, sumRealBase, pctBaseGlobal, saldoBase,
       metaExibida, realizadoExibido, aderenciaExibida, saldoExibido
@@ -4012,61 +3799,60 @@
 
     const agora = new Date();
     const dataHoraStr = `${agora.toLocaleDateString("pt-BR")} às ${agora.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}`;
-    const docCode = `INSP-${agora.getFullYear()}${String(agora.getMonth() + 1).padStart(2, "0")}${String(agora.getDate()).padStart(2, "0")}-${String(agora.getHours()).padStart(2, "0")}${String(agora.getMinutes()).padStart(2, "0")}`;
+    const docCode = `INSP-${agora.getFullYear()}${String(agora.getMonth() + 1).padStart(2, "0")}${String(agora.getDate()).padStart(2, "0")}`;
 
     document.getElementById("osDocNumero").textContent = docCode;
     document.getElementById("osDocDataHora").textContent = dataHoraStr;
-    document.getElementById("osDocOrigem").textContent = origemDadosAtual;
+    document.getElementById("osDocQtd").textContent = `${filtrados.length} reg.`;
 
     document.getElementById("osFiltroAno").textContent = document.getElementById("msLabel_ano").textContent;
     document.getElementById("osFiltroMes").textContent = document.getElementById("msLabel_mes").textContent;
     document.getElementById("osFiltroSup").textContent = document.getElementById("msLabel_supervisor").textContent;
     const selMod = document.getElementById("filtroModalidade");
     document.getElementById("osFiltroMod").textContent = selMod.options[selMod.selectedIndex].text;
-    document.getElementById("osFiltroRitmo").textContent = `${fmtDec1(pDec)}%`;
+    const selSt = document.getElementById("filtroStatus");
+    document.getElementById("osFiltroStatus").textContent = selSt.options[selSt.selectedIndex].text;
     document.getElementById("osFiltroQtd").textContent = `${filtrados.length} registro(s)`;
 
     const isSurplusGeral = saldoExibido >= 0;
 
     document.getElementById("osKpiMeta").textContent = fmtInt(metaExibida);
-    document.getElementById("osKpiMetaSub").textContent = `Prop (${fmtDec1(pDec)}%): ${fmtDec1(mProp)}`;
+    document.getElementById("osKpiMetaSub").textContent = `${fmtInt(sumMetaCampo)} C · ${fmtInt(sumMetaBase)} B`;
 
     document.getElementById("osKpiReal").textContent = fmtInt(realizadoExibido);
-    document.getElementById("osKpiRealSub").textContent = `Run-Rate: ${fmtDec1(rRate)}`;
+    document.getElementById("osKpiRealSub").textContent = `Score: ${fmtDec1(scoreGeral)}`;
 
     const elPct = document.getElementById("osKpiPct");
     elPct.textContent = fmtPct(aderenciaExibida);
     elPct.className = `os-kpi-num ${isSurplusGeral ? "os-txt-green" : "os-txt-red"}`;
 
     const elSit = document.getElementById("osKpiSit");
-    elSit.textContent = `Ritmo: ${dRitmo >= 0 ? "+" : ""}${fmtDec1(dRitmo)}`;
-    elSit.className = `os-kpi-sub ${dRitmo >= 0 ? "os-txt-green" : "os-txt-red"}`;
+    elSit.textContent = isSurplusGeral ? "SUPERÁVIT" : "GAP";
+    elSit.className = `os-kpi-sub ${isSurplusGeral ? "os-txt-green" : "os-txt-red"}`;
 
     const elSaldo = document.getElementById("osKpiSaldo");
     elSaldo.textContent = fmtSaldo(saldoExibido);
     elSaldo.className = `os-kpi-num ${isSurplusGeral ? "os-txt-green" : "os-txt-red"}`;
     document.getElementById("osKpiEsforcoSub").textContent =
-      eRecGeral > 0 && !isSurplusGeral ? `Recup.: +${fmtDec1(eRecGeral)}%` : "Sem gap pendente";
+      eRecGeral > 0 && !isSurplusGeral ? `+${fmtDec1(eRecGeral)}% recup.` : "Sem gap";
 
     document.getElementById("osKpiSupCount").textContent = `${qAcima}/${qTotal}`;
-    document.getElementById("osKpiSupSub").textContent = `${Math.max(0, qTotal - qAcima)} abaixo da meta`;
+    document.getElementById("osKpiSupSub").textContent = `C ${fmtSaldo(saldoCampo)} · B ${fmtSaldo(saldoBase)}`;
 
-    document.getElementById("osKpiCampoBasePct").textContent = `${fmtPct(pctCampoGlobal)} / ${fmtPct(pctBaseGlobal)}`;
-    document.getElementById("osKpiCampoBaseSub").textContent = `C: ${fmtSaldo(saldoCampo)} · B: ${fmtSaldo(saldoBase)}`;
-
-    const supDesc = mSup ? `${mSup.supervisor} (${fmtSaldo(mSup.saldoMod)} · ${fmtPct(mSup.pctMod)})` : "N/A";
+    const topDesc = mSup ? `${mSup.supervisor} (${fmtSaldo(mSup.saldoMod)} · Score ${fmtDec1(mSup.score)})` : "N/A";
     const gapDesc = mGap ? `${mGap.supervisor} (${fmtSaldo(mGap.saldoMod)}${mGap.esforcoRecSup > 0 ? ` · +${fmtDec1(mGap.esforcoRecSup)}% rec.` : ""})` : "N/A";
 
     document.getElementById("osParecerTexto").innerHTML = `
-      <strong>1. Consolidado &amp; Esforço de Recuperação:</strong> Campo em <strong>${fmtPct(pctCampoGlobal)}</strong> (${fmtInt(sumRealCampo)}/${fmtInt(sumMetaCampo)}, saldo <strong>${fmtSaldo(saldoCampo)}</strong>); Base em <strong>${fmtPct(pctBaseGlobal)}</strong> (${fmtInt(sumRealBase)}/${fmtInt(sumMetaBase)}, saldo <strong>${fmtSaldo(saldoBase)}</strong>${calcularEsforcoRecuperacaoPct(sumMetaBase, sumRealBase) > 0 ? ` — precisa de <strong>+${fmtDec1(calcularEsforcoRecuperacaoPct(sumMetaBase, sumRealBase))}%</strong> sobre o realizado para zerar o gap` : ""}).<br/>
-      <strong>2. Consistência, Run-Rate &amp; Desvios Críticos:</strong> <strong>${qAcima} de ${qTotal}</strong> supervisores acima da meta. Com <strong>${fmtDec1(pDec)}%</strong> do período decorrido, meta proporcional = <strong>${fmtDec1(mProp)}</strong> e run-rate projetado = <strong>${fmtDec1(rRate)}</strong>. Maior superávit: <strong>${supDesc}</strong> | Maior gap: <strong>${gapDesc}</strong>.
+      <strong>Campo:</strong> ${fmtPct(pctCampoGlobal)} (${fmtInt(sumRealCampo)}/${fmtInt(sumMetaCampo)}, ${fmtSaldo(saldoCampo)}) ·
+      <strong>Base:</strong> ${fmtPct(pctBaseGlobal)} (${fmtInt(sumRealBase)}/${fmtInt(sumMetaBase)}, ${fmtSaldo(saldoBase)}).<br/>
+      <strong>Melhor desempenho:</strong> ${topDesc} | <strong>Maior gap:</strong> ${gapDesc} | <strong>Consistência:</strong> ${qAcima}/${qTotal} acima da meta.
     `;
 
-    const supsOrdenados = [...listaSupervisores].sort((a, b) => b.realMod - a.realMod);
+    const supsOrdenados = [...listaSupervisores].sort((a, b) => b.score - a.score);
     document.getElementById("osTbodySupervisores").innerHTML = supsOrdenados.map(s => {
       const ok = s.saldoMod >= 0;
       let tag = ok ? "SUPERÁVIT" : "GAP";
-      if (mSup && s.supervisor === mSup.supervisor) tag = "MAIOR SUPERÁVIT";
+      if (mSup && s.supervisor === mSup.supervisor) tag = "TOP DESEMPENHO";
       if (mGap && s.supervisor === mGap.supervisor) tag = "MAIOR GAP";
       return `
         <tr>
@@ -4074,10 +3860,9 @@
           <td class="os-num">${fmtInt(s.metaMod)}</td>
           <td class="os-num"><strong>${fmtInt(s.realMod)}</strong></td>
           <td class="os-num ${ok ? "os-txt-green" : "os-txt-red"}"><strong>${fmtPct(s.pctMod)}</strong></td>
+          <td class="os-num"><strong>${fmtDec1(s.score)}</strong></td>
           <td class="os-num ${ok ? "os-txt-green" : "os-txt-red"}"><strong>${fmtSaldo(s.saldoMod)}</strong></td>
           <td class="os-num ${!ok && s.esforcoRecSup > 0 ? "os-txt-red" : ""}">${!ok && s.esforcoRecSup > 0 ? `+${fmtDec1(s.esforcoRecSup)}%` : "0,0%"}</td>
-          <td class="os-num">${fmtDec1(s.metaPropSup)}</td>
-          <td class="os-num">${fmtDec1(s.runRateSup)}</td>
           <td class="os-center ${ok ? "os-txt-green" : "os-txt-red"}"><strong>${tag}</strong></td>
         </tr>
       `;
@@ -4100,9 +3885,6 @@
         modalidade === "CAMPO" ? r.metaCampo : (modalidade === "BASE" ? r.metaBase : r.metaTotal),
         modalidade === "CAMPO" ? r.realCampo : (modalidade === "BASE" ? r.realBase : r.realTotal)
       );
-      let dest = ok ? "Superávit" : "Gap";
-      if (mSup && r.supervisor === mSup.supervisor && ok) dest = "★ Maior Sup.";
-      if (mGap && r.supervisor === mGap.supervisor && !ok) dest = "▼ Maior Gap";
       return `
         <tr>
           <td>${r.mes}</td>
@@ -4114,7 +3896,7 @@
           <td class="os-num ${ok ? "os-txt-green" : "os-txt-red"}">${fmtPct(r.pctTotal)}</td>
           <td class="os-num ${ok ? "os-txt-green" : "os-txt-red"}"><strong>${fmtSaldo(r.saldoTotal)}</strong></td>
           <td class="os-num ${recLinha > 0 ? "os-txt-red" : ""}">${recLinha > 0 ? `+${fmtDec1(recLinha)}%` : "0,0%"}</td>
-          <td class="os-center ${ok ? "os-txt-green" : "os-txt-red"}"><strong>${dest}</strong></td>
+          <td class="os-center ${ok ? "os-txt-green" : "os-txt-red"}"><strong>${ok ? "Superávit" : "Gap"}</strong></td>
         </tr>
       `;
     }).join("");
@@ -4124,7 +3906,7 @@
 
     document.getElementById("osTfootDetalhe").innerHTML = `
       <tr>
-        <td colspan="2">TOTAL CONSOLIDADO</td>
+        <td colspan="2">TOTAL</td>
         <td class="os-num">${fmtInt(tMC)}/${fmtInt(tMB)}</td>
         <td class="os-num">${fmtInt(tRC)}/${fmtInt(tRB)}</td>
         <td class="os-num">${fmtInt(tMT)}</td>
@@ -4270,6 +4052,7 @@
   }
 
   function renderizarGraficoPrincipal(filtrados, listaSupervisores, modalidade, realizadoExibido, aderenciaExibida, saldoExibido, runRateProjetado) {
+  function renderizarGraficoPrincipal(filtrados, listaSupervisores, modalidade, realizadoExibido, aderenciaExibida, saldoExibido) {
     const ctx = document.getElementById("chartInspecoesPrincipal");
     const pal = getPalette();
     const isSurplus = saldoExibido >= 0;
@@ -4278,7 +4061,6 @@
     const badgeDelta = document.getElementById("badgeDeltaCurva");
     badgeDelta.textContent = `${fmtPct(aderenciaExibida)} (${fmtSaldo(saldoExibido)})`;
     badgeDelta.className = (isSurplus ? "pill-up" : "pill-down") + " tabular";
-    document.getElementById("badgeRunRateCurva").textContent = `Run-Rate: ${fmtDec1(runRateProjetado)}`;
 
     if (charts.principal) charts.principal.destroy();
 
@@ -4706,17 +4488,30 @@
     const initEl = document.getElementById("supPhotoInitials");
 
     if (destaque) {
+  function renderizarListaSupervisores(listaSupervisores, melhorDesempenhoSup, maiorGapSup) {
+    const stSup = multiFiltros.supervisor;
+    const isUnicoSup = stSup.selecionados.size === 1;
+    const supUnico = isUnicoSup ? [...stSup.selecionados][0] : null;
+    const linhas = [...listaSupervisores].sort((a, b) => b.score - a.score);
+
+    const destaque = supUnico
+      ? linhas.find(x => x.supervisor === supUnico) || linhas[0]
+      : linhas[0];
+
+    const imgEl = document.getElementById("supPhotoImg");
+    const initEl = document.getElementById("supPhotoInitials");
+
+    if (destaque) {
       const iniciais = destaque.supervisor.split(" ").slice(0, 2).map(p => p[0]).join("") || "SP";
       const isSupSurplus = destaque.saldoMod >= 0;
       document.getElementById("supSpotlightName").textContent = destaque.supervisor;
-      document.getElementById("supSpotlightRole").textContent = supUnico
-        ? `Supervisor Selecionado · ${isSupSurplus ? "Acima da Meta" : "Abaixo da Meta"}`
-        : `Maior Volume · ${isSupSurplus ? "Acima da Meta" : "Abaixo da Meta"}`;
+      document.getElementById("supSpotlightRole").textContent =
+        `Score ${fmtDec1(destaque.score)} · ${destaque.acimaMedia ? "Acima da média" : "Abaixo da média"}`;
       const recDestaque = !isSupSurplus && destaque.esforcoRecSup > 0
         ? ` · +${fmtDec1(destaque.esforcoRecSup)}% rec.`
         : "";
       document.getElementById("supSpotlightMeta").textContent =
-        `Saldo ${fmtSaldo(destaque.saldoMod)}${recDestaque} · Campo ${fmtSaldo(destaque.saldoCampo)} · Base ${fmtSaldo(destaque.saldoBase)}`;
+        `Saldo ${fmtSaldo(destaque.saldoMod)}${recDestaque} · C ${fmtSaldo(destaque.saldoCampo)} / B ${fmtSaldo(destaque.saldoBase)}`;
       document.getElementById("supSpotlightVal").textContent = `${fmtInt(destaque.realMod)} (${fmtSaldo(destaque.saldoMod)})`;
       const spBadge = document.getElementById("supSpotlightBadge");
       spBadge.textContent = fmtPct(destaque.pctMod);
@@ -4736,11 +4531,11 @@
       const fotoSrc = obterCaminhoFotoSupervisor(s.supervisor);
       const isAtivo = stSup.selecionados.size < stSup.disponiveis.length && stSup.selecionados.has(s.supervisor);
       const isSupSurplus = s.saldoMod >= 0;
-      const isMaiorSup = maiorSuperavitSup && s.supervisor === maiorSuperavitSup.supervisor;
+      const isTop = melhorDesempenhoSup && s.supervisor === melhorDesempenhoSup.supervisor;
       const isMaiorGap = maiorGapSup && s.supervisor === maiorGapSup.supervisor;
-      const critBadge = isMaiorSup
-        ? `<span class="crit-tag maior-sup">★ Maior Sup.</span>`
-        : (isMaiorGap ? `<span class="crit-tag maior-gap">▼ Maior Gap</span>` : "");
+      const critBadge = isTop
+        ? `<span class="crit-tag maior-sup">★ Top</span>`
+        : (isMaiorGap ? `<span class="crit-tag maior-gap">▼ Gap</span>` : "");
 
       return `
         <div class="sup-item ${isAtivo ? "active" : ""}" data-sup="${s.supervisor}">
@@ -4754,9 +4549,9 @@
                 ${s.supervisor}${critBadge}
               </div>
               <div style="font-size:10px; color:var(--bp-muted);">
-                Meta: ${fmtInt(s.metaMod)} ·
+                Score ${fmtDec1(s.score)} ·
                 <strong class="${isSupSurplus ? "c-emerald" : "c-rose"}">${fmtSaldo(s.saldoMod)}</strong>
-                ${!isSupSurplus && s.esforcoRecSup > 0 ? `<span class="c-rose"> (+${fmtDec1(s.esforcoRecSup)}% rec.)</span>` : ""}
+                ${!isSupSurplus && s.esforcoRecSup > 0 ? `<span class="c-rose"> (+${fmtDec1(s.esforcoRecSup)}%)</span>` : ""}
               </div>
             </div>
           </div>
@@ -4795,36 +4590,35 @@
         renderizarTabelaInspecoes(
           ultimoEstado.filtrados,
           ultimoEstado.modalidade,
-          ultimoEstado.maiorSuperavitSup,
+          ultimoEstado.melhorDesempenhoSup,
           ultimoEstado.maiorGapSup
         );
       }
     });
   });
 
-  function badgeStatusHtml(saldo, isMaiorSup = false, isMaiorGap = false) {
+  function badgeStatusHtml(saldo, isTop = false, isMaiorGap = false) {
     const baseChip = saldo >= 0
       ? `<span class="status-chip status-atingida">Superávit</span>`
-      : `<span class="status-chip status-nao-atingida">Gap Negativo</span>`;
-    if (isMaiorSup) return `${baseChip}<span class="crit-tag maior-sup">★ Maior Sup.</span>`;
-    if (isMaiorGap) return `${baseChip}<span class="crit-tag maior-gap">▼ Maior Gap</span>`;
+      : `<span class="status-chip status-nao-atingida">Gap</span>`;
+    if (isTop) return `${baseChip}<span class="crit-tag maior-sup">★ Top</span>`;
+    if (isMaiorGap) return `${baseChip}<span class="crit-tag maior-gap">▼ Gap</span>`;
     return baseChip;
   }
 
-  function renderizarTabelaInspecoes(filtrados, modalidade, maiorSuperavitSup, maiorGapSup) {
-    const fracPeriodo = (ultimoEstado ? ultimoEstado.periodoDecorridoPct : periodoDecorridoPct) / 100;
-
+  function renderizarTabelaInspecoes(filtrados, modalidade, melhorDesempenhoSup, maiorGapSup) {
     const enriquecidas = filtrados.map(r => {
       const metaRef = modalidade === "CAMPO" ? r.metaCampo : (modalidade === "BASE" ? r.metaBase : r.metaTotal);
       const realRef = modalidade === "CAMPO" ? r.realCampo : (modalidade === "BASE" ? r.realBase : r.realTotal);
+      const pctRef = modalidade === "CAMPO" ? r.pctCampo : (modalidade === "BASE" ? r.pctBase : r.pctTotal);
       const saldoLinha = realRef - metaRef;
       const esforcoRecPct = calcularEsforcoRecuperacaoPct(metaRef, realRef);
-      const runRate = fracPeriodo > 0 ? realRef / fracPeriodo : realRef;
+      const scoreLinha = calcularScoreDesempenho(pctRef, saldoLinha);
       return {
         ...r,
         saldoLinha,
         esforcoRecPct,
-        runRate
+        score: scoreLinha
       };
     });
 
@@ -4841,65 +4635,53 @@
 
     document.getElementById("qtdLinhasTabela").textContent = `${ordenadas.length} registros`;
 
-    let tMC = 0, tRC = 0, tMB = 0, tRB = 0, tMT = 0, tRT = 0, tST = 0, tRR = 0;
+    let tRC = 0, tRB = 0, tMT = 0, tRT = 0, tST = 0;
 
     document.getElementById("tbodyInspecoes").innerHTML = ordenadas.map(r => {
-      tMC += r.metaCampo; tRC += r.realCampo;
-      tMB += r.metaBase;  tRB += r.realBase;
-      tMT += r.metaTotal; tRT += r.realTotal;
+      tRC += r.realCampo;
+      tRB += r.realBase;
+      tMT += r.metaTotal;
+      tRT += r.realTotal;
       tST += r.saldoTotal;
-      tRR += r.runRate;
 
-      const isMaiorSup = maiorSuperavitSup && r.supervisor === maiorSuperavitSup.supervisor && r.saldoLinha > 0;
+      const isTop = melhorDesempenhoSup && r.supervisor === melhorDesempenhoSup.supervisor && r.saldoLinha >= 0;
       const isMaiorGap = maiorGapSup && r.supervisor === maiorGapSup.supervisor && r.saldoLinha < 0;
-      const rowClass = isMaiorSup ? "row-crit-surplus" : (isMaiorGap ? "row-crit-gap" : "");
+      const rowClass = isTop ? "row-crit-surplus" : (isMaiorGap ? "row-crit-gap" : "");
 
       return `
         <tr class="${rowClass}">
           <td>${r.mes}</td>
           <td><strong>${r.supervisor}</strong></td>
-          <td class="num">${fmtInt(r.metaCampo)}</td>
           <td class="num">${fmtInt(r.realCampo)}</td>
-          <td class="num ${r.saldoCampo >= 0 ? "c-emerald" : "c-rose"}" style="font-weight:700;">${fmtPct(r.pctCampo)}</td>
-          <td class="num">${fmtInt(r.metaBase)}</td>
           <td class="num">${fmtInt(r.realBase)}</td>
-          <td class="num ${r.saldoBase >= 0 ? "c-emerald" : "c-rose"}" style="font-weight:700;">${fmtPct(r.pctBase)}</td>
           <td class="num">${fmtInt(r.metaTotal)}</td>
           <td class="num" style="font-weight:800;">${fmtInt(r.realTotal)}</td>
           <td class="num ${r.saldoTotal >= 0 ? "c-emerald" : "c-rose"}" style="font-weight:800;">${fmtPct(r.pctTotal)}</td>
           <td class="num ${r.saldoTotal >= 0 ? "c-emerald" : "c-rose"}" style="font-weight:800;">${fmtSaldo(r.saldoTotal)}</td>
-          <td class="num ${r.esforcoRecPct > 0 ? "c-rose" : "c-muted"}" style="font-weight:700;">
+          <td class="num ${r.esforcoRecPct > 0 ? "c-rose" : ""}" style="font-weight:700;">
             ${r.esforcoRecPct > 0 ? `+${fmtDec1(r.esforcoRecPct)}%` : "0,0%"}
           </td>
-          <td class="num c-blue" style="font-weight:700;">${fmtDec1(r.runRate)}</td>
-          <td class="center">${badgeStatusHtml(r.saldoLinha, isMaiorSup, isMaiorGap)}</td>
+          <td class="num c-blue" style="font-weight:800;">${fmtDec1(r.score)}</td>
+          <td class="center">${badgeStatusHtml(r.saldoLinha, isTop, isMaiorGap)}</td>
         </tr>
       `;
     }).join("");
 
-    const pC = tMC > 0 ? (tRC / tMC) * 100 : 0;
-    const pB = tMB > 0 ? (tRB / tMB) * 100 : 0;
     const pT = tMT > 0 ? (tRT / tMT) * 100 : 0;
-    const recTotal = calcularEsforcoRecuperacaoPct(
-      modalidade === "CAMPO" ? tMC : (modalidade === "BASE" ? tMB : tMT),
-      modalidade === "CAMPO" ? tRC : (modalidade === "BASE" ? tRB : tRT)
-    );
+    const recTotal = calcularEsforcoRecuperacaoPct(tMT, tRT);
+    const scoreTot = calcularScoreDesempenho(pT, tST);
 
     document.getElementById("tfootInspecoes").innerHTML = `
       <tr>
-        <td colspan="2">TOTAL GERAL</td>
-        <td class="num">${fmtInt(tMC)}</td>
+        <td colspan="2">TOTAL</td>
         <td class="num">${fmtInt(tRC)}</td>
-        <td class="num ${tRC >= tMC ? "c-emerald" : "c-rose"}">${fmtPct(pC)}</td>
-        <td class="num">${fmtInt(tMB)}</td>
         <td class="num">${fmtInt(tRB)}</td>
-        <td class="num ${tRB >= tMB ? "c-emerald" : "c-rose"}">${fmtPct(pB)}</td>
         <td class="num">${fmtInt(tMT)}</td>
         <td class="num">${fmtInt(tRT)}</td>
         <td class="num ${tST >= 0 ? "c-emerald" : "c-rose"}">${fmtPct(pT)}</td>
         <td class="num ${tST >= 0 ? "c-emerald" : "c-rose"}">${fmtSaldo(tST)}</td>
         <td class="num ${recTotal > 0 ? "c-rose" : ""}">${recTotal > 0 ? `+${fmtDec1(recTotal)}%` : "0,0%"}</td>
-        <td class="num c-blue">${fmtDec1(tRR)}</td>
+        <td class="num c-blue">${fmtDec1(scoreTot)}</td>
         <td class="center">${badgeStatusHtml(tST)}</td>
       </tr>
     `;
@@ -4947,62 +4729,50 @@
     }
 
     const {
-      filtrados, modalidade, periodoDecorridoPct: pDec,
-      metaProporcional: mProp, runRateProjetado: rRate,
+      filtrados, modalidade, scoreGeral,
       qtdSupAcima: qAcima, qtdSupTotal: qTotal,
-      maiorSuperavitSup: mSup, maiorGapSup: mGap
+      melhorDesempenhoSup: mSup, maiorGapSup: mGap
     } = ultimoEstado;
 
     const agora = new Date();
     const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
 
     const metaBloco = [
-      [esc("RELATÓRIO"), esc("Gestão Ellca — Painel Gerencial de Inspeções (Campo & Base)")].join(";"),
-      [esc("DATA/HORA EXPORTAÇÃO"), esc(`${agora.toLocaleDateString("pt-BR")} ${agora.toLocaleTimeString("pt-BR")}`)].join(";"),
-      [esc("ORIGEM DOS DADOS"), esc(origemDadosAtual)].join(";"),
-      [esc("ÚLTIMA SINCRONIZAÇÃO"), esc(ultimaSincronizacaoStr)].join(";"),
-      [esc("FILTRO ANO"), esc(document.getElementById("msLabel_ano").textContent)].join(";"),
-      [esc("FILTRO MÊS"), esc(document.getElementById("msLabel_mes").textContent)].join(";"),
-      [esc("FILTRO SUPERVISOR"), esc(document.getElementById("msLabel_supervisor").textContent)].join(";"),
-      [esc("FILTRO VISÃO/TIPO"), esc(document.getElementById("filtroModalidade").selectedOptions[0].text)].join(";"),
-      [esc("FILTRO STATUS"), esc(document.getElementById("filtroStatus").selectedOptions[0].text)].join(";"),
-      [esc("% PERÍODO DECORRIDO"), esc(`${fmtDec1(pDec)}%`)].join(";"),
-      [esc("META PROPORCIONAL"), esc(fmtDec1(mProp))].join(";"),
-      [esc("RUN-RATE PROJETADO"), esc(fmtDec1(rRate))].join(";"),
-      [esc("SUPERVISORES ACIMA DA META"), esc(`${qAcima} de ${qTotal}`)].join(";"),
-      [esc("MAIOR SUPERÁVIT"), esc(mSup ? `${mSup.supervisor} (${fmtSaldo(mSup.saldoMod)})` : "Nenhum")].join(";"),
-      [esc("MAIOR GAP NEGATIVO"), esc(mGap ? `${mGap.supervisor} (${fmtSaldo(mGap.saldoMod)})` : "Nenhum")].join(";"),
+      [esc("RELATÓRIO"), esc("Gestão Ellca — Inspeções (Campo & Base)")].join(";"),
+      [esc("DATA"), esc(agora.toLocaleDateString("pt-BR"))].join(";"),
+      [esc("FILTROS"), esc(`${document.getElementById("msLabel_ano").textContent} | ${document.getElementById("msLabel_mes").textContent} | ${document.getElementById("msLabel_supervisor").textContent} | ${document.getElementById("filtroModalidade").selectedOptions[0].text}`)].join(";"),
+      [esc("SCORE GERAL"), esc(fmtDec1(scoreGeral))].join(";"),
+      [esc("ACIMA DA META"), esc(`${qAcima} de ${qTotal}`)].join(";"),
+      [esc("MELHOR DESEMPENHO"), esc(mSup ? `${mSup.supervisor} (${fmtSaldo(mSup.saldoMod)} · Score ${fmtDec1(mSup.score)})` : "-")].join(";"),
+      [esc("MAIOR GAP"), esc(mGap ? `${mGap.supervisor} (${fmtSaldo(mGap.saldoMod)})` : "-")].join(";"),
       ""
     ];
 
     const headers = [
       "Ano", "Mês", "Supervisor",
-      "Meta Campo", "Realizado Campo", "% Campo", "Saldo Campo", "% Rec. Campo",
-      "Meta Base", "Realizado Base", "% Base", "Saldo Base", "% Rec. Base",
-      "Meta Total", "Realizado Total", "% Total", "Saldo Total", "% Rec. Total",
-      "Meta Prop. Período", "Run-Rate Projetado", "Status", "Destaque Crítico"
+      "Meta Campo", "Real Campo", "% Campo", "Saldo Campo", "% Rec. Campo",
+      "Meta Base", "Real Base", "% Base", "Saldo Base", "% Rec. Base",
+      "Meta Total", "Real Total", "% Total", "Saldo Total", "% Rec. Total",
+      "Score", "Status", "Destaque"
     ];
 
-    const frac = pDec / 100;
     const rows = filtrados.map(r => {
       const recC = calcularEsforcoRecuperacaoPct(r.metaCampo, r.realCampo);
       const recB = calcularEsforcoRecuperacaoPct(r.metaBase, r.realBase);
       const recT = calcularEsforcoRecuperacaoPct(r.metaTotal, r.realTotal);
       const metaRef = modalidade === "CAMPO" ? r.metaCampo : (modalidade === "BASE" ? r.metaBase : r.metaTotal);
       const realRef = modalidade === "CAMPO" ? r.realCampo : (modalidade === "BASE" ? r.realBase : r.realTotal);
-      const metaPropRow = metaRef * frac;
-      const runRateRow = frac > 0 ? realRef / frac : realRef;
 
       let destaque = "Normal";
-      if (mSup && r.supervisor === mSup.supervisor && (realRef - metaRef) > 0) destaque = "Maior Superávit";
-      if (mGap && r.supervisor === mGap.supervisor && (realRef - metaRef) < 0) destaque = "Maior Gap Negativo";
+      if (mSup && r.supervisor === mSup.supervisor && (realRef - metaRef) >= 0) destaque = "Melhor Desempenho";
+      if (mGap && r.supervisor === mGap.supervisor && (realRef - metaRef) < 0) destaque = "Maior Gap";
 
       return [
         r.ano, r.mes, r.supervisor,
         r.metaCampo, r.realCampo, fmtDec1(r.pctCampo), r.saldoCampo, fmtDec1(recC),
         r.metaBase, r.realBase, fmtDec1(r.pctBase), r.saldoBase, fmtDec1(recB),
         r.metaTotal, r.realTotal, fmtDec1(r.pctTotal), r.saldoTotal, fmtDec1(recT),
-        fmtDec1(metaPropRow), fmtDec1(runRateRow), r.status, destaque
+        fmtDec1(r.score), r.status, destaque
       ].map(esc).join(";");
     });
 
@@ -5011,10 +4781,10 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `Inspecoes_Ellca_Campo_Base_${agora.toISOString().slice(0, 10)}.csv`;
+    a.download = `Inspecoes_Ellca_${agora.toISOString().slice(0, 10)}.csv`;
     a.click();
     URL.revokeObjectURL(url);
-    mostrarToast("CSV exportado com metadados, filtros ativos e colunas calculadas.");
+    mostrarToast("CSV exportado.");
   });
 
   document.getElementById("btnSuporteFooter").addEventListener("click", (e) => {

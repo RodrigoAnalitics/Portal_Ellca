@@ -1,2309 +1,1008 @@
 <!DOCTYPE html>
 <html lang="pt-BR" data-theme="obsidian">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gestão Ellca | Painel Gerencial de Inspeções - Campo &amp; Base</title>
-
+  <title>Gestão Ellca — Painel Gerencial de Inspeções (Campo &amp; Base)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
-
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
   <style>
-    /* ================= TEMA 1: BLACK PANTHER OBSIDIAN (DARK) ================= */
-    :root,
-    [data-theme="obsidian"] {
-      --bp-black: #04060c;
-      --bp-carbon: #080d18;
-      --bp-surface: rgba(8, 24, 51, 0.78);
-      --bp-surface-solid: #071124;
-      --bp-azul-dark: #081833;
-      --bp-azul-mid: #0f2954;
-      --bp-royal: #2563eb;
+    :root, [data-theme="obsidian"] {
+      --bp-bg-main: #060b16;
+      --bp-bg-grad: radial-gradient(circle at 12% 10%, #102042 0%, #070d1b 45%, #04070f 100%);
+      --bp-surface: rgba(13, 22, 40, 0.86);
+      --bp-surface-solid: #0f1a30;
+      --bp-surface-elevated: #14223e;
+      --bp-borda-gelo: rgba(148, 163, 184, 0.14);
+      --bp-borda-strong: rgba(56, 189, 248, 0.28);
+      --bp-gelo: #f1f5f9;
+      --bp-muted: #94a3b8;
       --bp-azul-glow: #38bdf8;
-      --bp-amber-dark: #f59e0b;
+      --bp-azul-royal: #2563eb;
       --bp-emerald: #10b981;
       --bp-emerald-bright: #34d399;
-      --bp-emerald-surface: linear-gradient(155deg, rgba(6, 78, 59, 0.34) 0%, rgba(8, 24, 51, 0.86) 100%);
-      --bp-emerald-border: rgba(52, 211, 153, 0.44);
+      --bp-emerald-bg: rgba(16, 185, 129, 0.14);
       --bp-rose: #ef4444;
       --bp-rose-bright: #f87171;
-      --bp-rose-surface: linear-gradient(155deg, rgba(127, 29, 29, 0.36) 0%, rgba(8, 24, 51, 0.86) 100%);
-      --bp-rose-border: rgba(248, 113, 113, 0.44);
-      --bp-gelo: #f1f5f9;
-      --bp-gelo-soft: #cbd5e1;
-      --bp-muted: #94a3b8;
-      --bp-borda-gelo: rgba(241, 245, 249, 0.16);
-      --bp-borda-azul: rgba(56, 189, 248, 0.36);
-      --bp-shadow-card: 0 16px 36px rgba(0, 0, 0, 0.78);
-      --bp-shadow-hover: 0 20px 44px rgba(0, 0, 0, 0.88), 0 0 24px rgba(56, 189, 248, 0.22);
-      --bp-bg-image:
-        radial-gradient(ellipse 80% 45% at 50% -5%, rgba(15, 41, 84, 0.58) 0%, transparent 65%),
-        radial-gradient(ellipse 55% 38% at 88% 8%, rgba(56, 189, 248, 0.14) 0%, transparent 60%),
-        radial-gradient(ellipse 45% 32% at 12% 75%, rgba(37, 99, 235, 0.12) 0%, transparent 65%);
-      --bp-row-odd: rgba(3, 5, 10, 0.72);
-      --bp-row-even: rgba(7, 15, 30, 0.72);
-      --bp-row-hover: rgba(13, 33, 68, 0.94);
-      --bp-thead-bg: rgba(6, 16, 34, 0.96);
-      --bp-tfoot-bg: rgba(8, 24, 51, 0.95);
-      --bp-table-wrap-bg: #040812;
-      --bp-tooltip-bg: linear-gradient(155deg, rgba(8, 24, 51, 0.96) 0%, rgba(4, 6, 12, 0.98) 100%);
-      --bp-accent-contrast: #04060c;
-      --bp-gauge-track: rgba(241, 245, 249, 0.08);
+      --bp-rose-bg: rgba(239, 68, 68, 0.14);
+      --bp-amber: #f59e0b;
+      --bp-gauge-track: rgba(30, 41, 59, 0.75);
+      --bp-shadow-card: 0 12px 30px -8px rgba(0, 0, 0, 0.55);
+      --space-sm: 10px;
+      --space-md: 14px;
+      --space-lg: 18px;
     }
 
-    /* ================= TEMA 2: EXECUTIVE GLACIER & COBALT (LIGHT) ================= */
     [data-theme="glacier"] {
-      --bp-black: #f2f5fa;
-      --bp-carbon: #e8eef7;
-      --bp-surface: rgba(255, 255, 255, 0.94);
+      --bp-bg-main: #f1f5f9;
+      --bp-bg-grad: linear-gradient(145deg, #f8fafc 0%, #e2e8f0 100%);
+      --bp-surface: rgba(255, 255, 255, 0.92);
       --bp-surface-solid: #ffffff;
-      --bp-azul-dark: #e6eefb;
-      --bp-azul-mid: #dbeafe;
-      --bp-royal: #1d4ed8;
-      --bp-azul-glow: #0284c7;
-      --bp-amber-dark: #d97706;
-      --bp-emerald: #059669;
-      --bp-emerald-bright: #059669;
-      --bp-emerald-surface: linear-gradient(155deg, rgba(209, 250, 229, 0.78) 0%, rgba(255, 255, 255, 0.96) 100%);
-      --bp-emerald-border: rgba(5, 150, 105, 0.36);
-      --bp-rose: #dc2626;
-      --bp-rose-bright: #dc2626;
-      --bp-rose-surface: linear-gradient(155deg, rgba(254, 226, 226, 0.82) 0%, rgba(255, 255, 255, 0.96) 100%);
-      --bp-rose-border: rgba(220, 38, 38, 0.36);
+      --bp-surface-elevated: #f8fafc;
+      --bp-borda-gelo: rgba(15, 23, 42, 0.1);
+      --bp-borda-strong: rgba(2, 132, 199, 0.3);
       --bp-gelo: #0f172a;
-      --bp-gelo-soft: #334155;
-      --bp-muted: #64748b;
-      --bp-borda-gelo: rgba(15, 23, 42, 0.12);
-      --bp-borda-azul: rgba(2, 132, 199, 0.34);
-      --bp-shadow-card: 0 10px 26px rgba(15, 23, 42, 0.07);
-      --bp-shadow-hover: 0 16px 34px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(2, 132, 199, 0.22);
-      --bp-bg-image:
-        radial-gradient(ellipse 85% 45% at 50% -6%, rgba(2, 132, 199, 0.11) 0%, transparent 65%),
-        radial-gradient(ellipse 55% 40% at 90% 6%, rgba(29, 78, 216, 0.08) 0%, transparent 60%),
-        radial-gradient(ellipse 50% 35% at 10% 80%, rgba(14, 165, 233, 0.07) 0%, transparent 65%);
-      --bp-row-odd: rgba(255, 255, 255, 0.86);
-      --bp-row-even: rgba(248, 250, 252, 0.86);
-      --bp-row-hover: rgba(224, 242, 254, 0.92);
-      --bp-thead-bg: #eef4fb;
-      --bp-tfoot-bg: #e2ecf9;
-      --bp-table-wrap-bg: #f8fafc;
-      --bp-tooltip-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.98) 0%, rgba(241, 245, 249, 0.99) 100%);
-      --bp-accent-contrast: #ffffff;
-      --bp-gauge-track: rgba(15, 23, 42, 0.09);
+      --bp-muted: #475569;
+      --bp-azul-glow: #0284c7;
+      --bp-azul-royal: #1d4ed8;
+      --bp-emerald: #059669;
+      --bp-emerald-bright: #047857;
+      --bp-emerald-bg: rgba(5, 150, 105, 0.12);
+      --bp-rose: #dc2626;
+      --bp-rose-bright: #b91c1c;
+      --bp-rose-bg: rgba(220, 38, 38, 0.12);
+      --bp-amber: #d97706;
+      --bp-gauge-track: rgba(203, 213, 225, 0.8);
+      --bp-shadow-card: 0 10px 25px -8px rgba(15, 23, 42, 0.1);
     }
 
-    :root {
-      --fs-2xs: clamp(0.5rem, 0.45rem + 0.15vw, 0.5625rem);
-      --fs-xs: clamp(0.59375rem, 0.54rem + 0.18vw, 0.65625rem);
-      --fs-sm: clamp(0.65625rem, 0.6rem + 0.2vw, 0.71875rem);
-      --fs-md: clamp(0.71875rem, 0.66rem + 0.22vw, 0.78125rem);
-      --fs-lg: clamp(0.8125rem, 0.75rem + 0.25vw, 0.9375rem);
-      --fs-xl: clamp(0.9375rem, 0.85rem + 0.35vw, 1.125rem);
-      --fs-kpi: clamp(1.08rem, 0.92rem + 0.52vw, 1.38rem);
-
-      --space-2xs: clamp(0.125rem, 0.1rem + 0.1vw, 0.1875rem);
-      --space-xs: clamp(0.25rem, 0.2rem + 0.2vw, 0.375rem);
-      --space-sm: clamp(0.375rem, 0.3rem + 0.3vw, 0.625rem);
-      --space-md: clamp(0.625rem, 0.5rem + 0.45vw, 0.875rem);
-      --space-lg: clamp(0.75rem, 0.62rem + 0.55vw, 1.125rem);
-      --space-xl: clamp(0.875rem, 0.72rem + 0.65vw, 1.25rem);
-
-      --radius-sm: clamp(0.375rem, 0.32rem + 0.2vw, 0.5rem);
-      --radius-md: clamp(0.5rem, 0.44rem + 0.25vw, 0.6875rem);
-      --radius-lg: clamp(0.75rem, 0.65rem + 0.35vw, 1rem);
-      --radius-xl: clamp(0.875rem, 0.75rem + 0.45vw, 1.125rem);
-    }
-
-    @property --border-angle {
-      syntax: "<angle>";
-      initial-value: 0deg;
-      inherits: false;
-    }
-
-    @keyframes borderSpin360 {
-      0% { --border-angle: 0deg; }
-      100% { --border-angle: 360deg; }
-    }
-
-    @keyframes cardSeqLap {
-      0% { --border-angle: 0deg; opacity: 1; }
-      24% { --border-angle: 360deg; opacity: 1; }
-      24.01%, 100% { --border-angle: 360deg; opacity: 0; }
-    }
-
-    @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 0 12px rgba(56, 189, 248, 0.22); }
-      50% { box-shadow: 0 0 20px rgba(56, 189, 248, 0.42); }
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background-color: var(--bp-black);
-      background-image: var(--bp-bg-image);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bp-bg-grad);
+      background-color: var(--bp-bg-main);
       color: var(--bp-gelo);
       min-height: 100vh;
-      padding: clamp(0.625rem, 0.5rem + 0.5vw, 0.875rem) clamp(0.75rem, 0.5rem + 1vw, 1.25rem) clamp(1.25rem, 1rem + 1vw, 1.875rem);
-      font-size: var(--fs-md);
+      line-height: 1.4;
       overflow-x: hidden;
-      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     .tabular { font-variant-numeric: tabular-nums; }
+    .c-emerald { color: var(--bp-emerald-bright) !important; }
+    .c-rose { color: var(--bp-rose-bright) !important; }
+    .c-blue { color: var(--bp-azul-glow) !important; }
+    .c-muted { color: var(--bp-muted) !important; }
 
-    svg.ui-ico {
-      width: 1em;
-      height: 1em;
+    .ui-ico {
+      width: 15px;
+      height: 15px;
       stroke: currentColor;
       fill: none;
-      stroke-width: 2.1;
+      stroke-width: 2;
       stroke-linecap: round;
       stroke-linejoin: round;
       flex-shrink: 0;
-      display: inline-block;
-      vertical-align: middle;
     }
 
-    svg.ui-ico.fill-ico {
-      fill: currentColor;
-      stroke: none;
-    }
-
-    ::-webkit-scrollbar { width: clamp(4px, 0.4vw, 6px); height: clamp(4px, 0.4vw, 6px); }
-    ::-webkit-scrollbar-track { background: var(--bp-black); }
-    ::-webkit-scrollbar-thumb { background: var(--bp-borda-azul); border-radius: 999px; }
-    ::-webkit-scrollbar-thumb:hover { background: var(--bp-azul-glow); }
-
-    .dashboard-container {
-      max-width: clamp(920px, 96vw, 1520px);
+    .dashboard-shell {
+      max-width: 1520px;
       margin: 0 auto;
+      padding: 16px 20px 28px;
       display: flex;
       flex-direction: column;
       gap: var(--space-lg);
     }
 
-    /* ================= TOAST / NOTIFICAÇÃO ================= */
-    #ellcaToast {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      z-index: 9998;
-      max-width: 360px;
-      padding: 10px 14px;
-      border-radius: var(--radius-md);
-      background: var(--bp-surface-solid);
-      border: 1px solid var(--bp-borda-azul);
-      box-shadow: var(--bp-shadow-hover);
-      color: var(--bp-gelo);
-      font-size: 11.5px;
-      font-weight: 600;
-      opacity: 0;
-      transform: translateY(10px);
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-
-    #ellcaToast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* ================= TOOLTIP FLUTUANTE ================= */
-    #ellcaModernTooltip {
-      position: fixed;
-      pointer-events: none;
-      z-index: 9999;
-      min-width: 225px;
-      max-width: 300px;
-      padding: 11px 14px;
-      border-radius: 13px;
-      background: var(--bp-tooltip-bg);
-      backdrop-filter: blur(18px) saturate(160%);
-      -webkit-backdrop-filter: blur(18px) saturate(160%);
-      border: 1px solid var(--bp-borda-azul);
+    /* TOPBAR */
+    .ellca-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--bp-surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--bp-borda-gelo);
+      border-radius: 16px;
+      padding: 12px 18px;
       box-shadow: var(--bp-shadow-card);
+    }
+    .brand-left { display: flex; align-items: center; gap: 12px; }
+    .btn-icon-nav {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--bp-borda-gelo);
+      background: var(--bp-surface-solid);
       color: var(--bp-gelo);
-      font-size: 11.5px;
-      opacity: 0;
-      transform: translateY(6px) scale(0.97);
-      transition: opacity 0.16s ease, transform 0.16s ease;
-    }
-
-    #ellcaModernTooltip.visible {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-
-    .tt-header {
-      font-size: 10.5px;
-      font-weight: 800;
-      letter-spacing: 0.45px;
-      text-transform: uppercase;
-      color: var(--bp-azul-glow);
-      padding-bottom: 6px;
-      margin-bottom: 7px;
-      border-bottom: 1px solid var(--bp-borda-gelo);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .tt-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      margin-top: 4px;
-    }
-
-    .tt-label-wrap {
       display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-icon-nav:hover { border-color: var(--bp-azul-glow); color: var(--bp-azul-glow); }
+
+    .brand-logo-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0ea5e9, #1d4ed8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 13px;
+      color: #fff;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .brand-logo-box img { width: 100%; height: 100%; object-fit: cover; }
+
+    .brand-title-wrap h1 { font-size: 16px; font-weight: 800; letter-spacing: -0.3px; }
+    .brand-title-wrap p { font-size: 11px; color: var(--bp-muted); }
+
+    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn-top-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--bp-borda-gelo);
+      background: var(--bp-surface-solid);
+      color: var(--bp-gelo);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-top-pill:hover { border-color: var(--bp-azul-glow); transform: translateY(-1px); }
+    .btn-top-pill.primary {
+      background: linear-gradient(135deg, #0284c7, #1d4ed8);
+      border-color: rgba(56, 189, 248, 0.4);
+      color: #fff;
+    }
+
+    /* FAIXA DE RESUMO RÁPIDO */
+    .dias-strip-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--bp-surface);
+      border: 1px solid var(--bp-borda-gelo);
+      border-radius: 13px;
+      padding: 9px 16px;
+    }
+    .dias-badges-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .dias-badge-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+    .dias-badge-item.is-surplus {
+      background: var(--bp-emerald-bg);
+      color: var(--bp-emerald-bright);
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+    .dias-badge-item.is-gap {
+      background: var(--bp-rose-bg);
+      color: var(--bp-rose-bright);
+      border-color: rgba(239, 68, 68, 0.3);
+    }
+    .dias-right-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--bp-azul-glow);
+    }
+
+    /* FILTROS */
+    body.menu-hidden .filter-bar-panel { display: none; }
+    .filter-bar-panel {
+      background: var(--bp-surface);
+      border: 1px solid var(--bp-borda-gelo);
+      border-radius: 15px;
+      padding: 12px 16px;
+      display: grid;
+      grid-template-columns: repeat(6, minmax(140px, 1fr)) auto;
+      gap: 10px;
+      align-items: end;
+      box-shadow: var(--bp-shadow-card);
+    }
+    .filter-group { display: flex; flex-direction: column; gap: 4px; position: relative; }
+    .filter-label { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; color: var(--bp-muted); }
+
+    .filter-control, .multi-select-trigger {
+      width: 100%;
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 9px;
+      border: 1px solid var(--bp-borda-gelo);
+      background: var(--bp-surface-solid);
+      color: var(--bp-gelo);
+      font-size: 12px;
+      font-weight: 600;
+      outline: none;
+      transition: 0.2s;
+    }
+    .filter-control:focus, .multi-select-trigger.open { border-color: var(--bp-azul-glow); }
+
+    .multi-select-trigger {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      text-align: left;
+      gap: 6px;
+    }
+    .multi-select-trigger span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .multi-select-dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 5px);
+      left: 0;
+      min-width: 215px;
+      background: var(--bp-surface-solid);
+      border: 1px solid var(--bp-borda-strong);
+      border-radius: 11px;
+      padding: 8px;
+      z-index: 90;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55);
+    }
+    .multi-select-dropdown.open { display: block; }
+    .ms-actions { display: flex; justify-content: space-between; gap: 6px; padding-bottom: 6px; margin-bottom: 6px; border-bottom: 1px solid var(--bp-borda-gelo); }
+    .ms-actions button {
+      flex: 1;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--bp-borda-gelo);
+      background: var(--bp-surface-elevated);
+      color: var(--bp-gelo);
+      cursor: pointer;
+    }
+    .ms-list { max-height: 185px; overflow-y: auto; display: flex; flex-direction: column; gap: 3px; }
+    .multi-select-option {
+      display: flex;
       align-items: center;
       gap: 7px;
-      color: var(--bp-gelo-soft);
-      font-weight: 600;
+      padding: 5px 6px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      cursor: pointer;
+    }
+    .multi-select-option:hover { background: rgba(56, 189, 248, 0.1); }
+
+    .btn-clear-filters {
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 9px;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      background: var(--bp-rose-bg);
+      color: var(--bp-rose-bright);
       font-size: 11px;
-    }
-
-    .tt-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-
-    .tt-val {
       font-weight: 800;
-      color: var(--bp-gelo);
-      font-variant-numeric: tabular-nums;
-      font-size: 12px;
-    }
-
-    .tt-footer-pill {
-      margin-top: 7px;
-      padding-top: 6px;
-      border-top: 1px solid var(--bp-borda-gelo);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 10px;
-      color: var(--bp-muted);
-      font-weight: 600;
-    }
-
-    /* ================= NAVBAR ================= */
-    .top-navbar-collapse {
-      max-height: clamp(64px, 12vh, 84px);
-      opacity: 1;
-      transform: translateY(0);
-      overflow: hidden;
-      transition: max-height 0.28s ease, opacity 0.22s ease, transform 0.25s ease, margin 0.25s ease;
-    }
-
-    body.menu-hidden .top-navbar-collapse {
-      max-height: 0;
-      opacity: 0;
-      transform: translateY(-8px);
-      pointer-events: none;
-      margin-bottom: calc(-1 * var(--space-lg));
-    }
-
-    .top-navbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: var(--space-md);
-      padding: var(--space-xs) var(--space-md);
-      border-radius: var(--radius-lg);
-      background: var(--bp-surface);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--bp-borda-gelo);
-      box-shadow: var(--bp-shadow-card);
-    }
-
-    .nav-brand-side {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: var(--space-sm);
-    }
-
-    .brand-logo {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-xs);
-      padding: var(--space-2xs) var(--space-xs);
-      background: transparent;
-      border: none;
-      text-decoration: none;
-      color: var(--bp-gelo);
-      font-weight: 900;
-      font-size: var(--fs-lg);
-      letter-spacing: -0.3px;
-    }
-
-    .brand-logo img {
-      height: clamp(24px, 2.2vw, 32px);
-      width: auto;
-      max-width: clamp(95px, 11vw, 145px);
-      object-fit: contain;
-      display: block;
-    }
-
-    [data-theme="glacier"] .brand-logo img {
-      filter: invert(1) hue-rotate(180deg) contrast(1.1);
-    }
-
-    .brand-fallback {
-      display: none;
-      align-items: center;
-      gap: var(--space-xs);
-      font-weight: 900;
-      font-size: var(--fs-lg);
-      color: var(--bp-gelo);
-    }
-
-    .module-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-xs);
-      padding: var(--space-2xs) var(--space-sm);
-      border-radius: 999px;
-      background: var(--bp-azul-dark);
-      border: 1px solid var(--bp-borda-azul);
-      color: var(--bp-gelo);
-      font-size: var(--fs-xs);
-      font-weight: 800;
-      letter-spacing: 0.4px;
-      text-transform: uppercase;
-    }
-
-    .module-pill .dot {
-      width: clamp(5px, 0.45vw, 6px);
-      height: clamp(5px, 0.45vw, 6px);
-      border-radius: 50%;
-      background: var(--bp-azul-glow);
-      box-shadow: 0 0 8px var(--bp-azul-glow);
-    }
-
-    .user-avatar-ring {
-      width: clamp(26px, 2.2vw, 30px);
-      height: clamp(26px, 2.2vw, 30px);
-      border-radius: 50%;
-      border: 1px solid var(--bp-azul-glow);
-      background: var(--bp-azul-dark);
-      color: var(--bp-gelo);
-      font-size: var(--fs-xs);
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .nav-links-side {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: var(--space-xs);
-    }
-
-    .top-nav-link {
-      text-decoration: none;
-      color: var(--bp-gelo-soft);
-      font-size: var(--fs-sm);
-      font-weight: 700;
-      letter-spacing: 0.35px;
-      text-transform: uppercase;
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-xs);
-      padding: var(--space-xs) var(--space-sm);
-      border-radius: var(--radius-sm);
-      border: 1px solid transparent;
-      transition: all 0.18s ease;
-    }
-
-    .top-nav-link:hover,
-    .top-nav-link.active {
-      color: var(--bp-accent-contrast);
-      background: var(--bp-gelo);
-      border-color: var(--bp-borda-gelo);
-    }
-
-    .btn-portal-menu {
-      height: clamp(26px, 2.2vw, 30px);
-      padding: 0 var(--space-md);
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--bp-borda-azul);
-      background: var(--bp-gelo);
-      color: var(--bp-accent-contrast);
-      font-size: var(--fs-sm);
-      font-weight: 800;
-      text-transform: uppercase;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-xs);
-      animation: pulseGlow 3.6s ease-in-out infinite;
-      transition: all 0.18s ease;
-    }
-
-    .btn-portal-menu:hover {
-      background: var(--bp-azul-glow);
-      color: #ffffff;
-      transform: translateY(-1px);
-    }
-
-    .btn-back-circle {
-      width: clamp(26px, 2.2vw, 30px);
-      height: clamp(26px, 2.2vw, 30px);
-      border-radius: 50%;
-      border: 1px solid var(--bp-borda-gelo);
-      background: var(--bp-surface-solid);
-      color: var(--bp-gelo);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      cursor: pointer;
-      font-size: var(--fs-sm);
-      transition: all 0.18s ease;
-    }
-
-    .btn-back-circle:hover {
-      border-color: var(--bp-azul-glow);
-      color: var(--bp-azul-glow);
-    }
-
-    /* ================= BANNER HERO & GOVERNANÇA DE DADOS ================= */
-    .hero-banner {
-      position: relative;
-      border-radius: var(--radius-xl);
-      padding: var(--space-lg) var(--space-xl);
-      background: var(--bp-surface);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--bp-borda-gelo);
-      box-shadow: var(--bp-shadow-card);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-md);
-      overflow: hidden;
-    }
-
-    .hero-top-split {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: var(--space-md);
-    }
-
-    .hero-title-row {
-      display: flex;
-      align-items: center;
-      gap: var(--space-md);
-    }
-
-    .hero-icon-box {
-      width: clamp(34px, 2.8vw, 40px);
-      height: clamp(34px, 2.8vw, 40px);
-      border-radius: var(--radius-md);
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid var(--bp-borda-azul);
-      color: var(--bp-azul-glow);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: var(--fs-lg);
-      flex-shrink: 0;
-    }
-
-    .hero-main-title {
-      font-size: var(--fs-xl);
-      font-weight: 900;
-      letter-spacing: 0.2px;
-      color: var(--bp-gelo);
-      text-transform: uppercase;
-    }
-
-    .hero-subtitle {
-      font-size: var(--fs-md);
-      color: var(--bp-gelo-soft);
-      margin-top: var(--space-2xs);
-    }
-
-    .hero-status-cluster {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: var(--space-xs);
-    }
-
-    .live-badge {
-      height: clamp(28px, 2.3vw, 32px);
-      padding: 0 var(--space-md);
-      border-radius: var(--radius-sm);
-      background: var(--bp-azul-dark);
-      border: 1px solid var(--bp-borda-azul);
-      color: var(--bp-gelo);
-      font-size: var(--fs-sm);
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-xs);
-    }
-
-    .live-badge .live-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--bp-emerald-bright);
-      box-shadow: 0 0 8px var(--bp-emerald-bright);
-    }
-
-    .hero-actions-row {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: var(--space-sm);
-      padding-top: var(--space-sm);
-      border-top: 1px solid var(--bp-borda-gelo);
-    }
-
-    .hero-btn {
-      height: clamp(28px, 2.3vw, 32px);
-      padding: 0 var(--space-md);
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--bp-borda-gelo);
-      background: var(--bp-surface-solid);
-      color: var(--bp-gelo);
-      font-size: var(--fs-sm);
-      font-weight: 800;
-      letter-spacing: 0.35px;
-      text-transform: uppercase;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-xs);
-      text-decoration: none;
-      transition: all 0.18s ease;
-    }
-
-    .hero-btn:hover {
-      border-color: var(--bp-azul-glow);
-      background: var(--bp-azul-mid);
-      color: var(--bp-gelo);
-      transform: translateY(-1px);
-    }
-
-    .hero-btn.gelo-solid {
-      background: var(--bp-azul-glow);
-      color: #ffffff;
-      border-color: var(--bp-azul-glow);
-    }
-
-    .hero-btn.gelo-solid:hover {
-      background: var(--bp-royal);
-      border-color: var(--bp-royal);
-      color: #ffffff;
-    }
-
-    .hero-btn.emerald-solid {
-      background: var(--bp-emerald);
-      color: #ffffff;
-      border-color: var(--bp-emerald-bright);
-    }
-
-    .hero-btn.emerald-solid:hover {
-      background: #047857;
-      border-color: var(--bp-emerald-bright);
-      color: #ffffff;
-    }
-
-    .hero-btn.theme-switch-btn {
-      background: linear-gradient(135deg, var(--bp-azul-mid), var(--bp-azul-dark));
-      border-color: var(--bp-borda-azul);
-      color: var(--bp-gelo);
-    }
-
-    .hero-btn.amber-outline {
-      background: rgba(245, 158, 11, 0.14);
-      border-color: rgba(245, 158, 11, 0.45);
-      color: var(--bp-amber-dark);
-    }
-
-    .hero-btn.amber-outline:hover {
-      background: rgba(245, 158, 11, 0.24);
-    }
-
-    .btn-chart-label {
-      height: 24px;
-      padding: 0 9px;
-      border-radius: 7px;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid var(--bp-borda-azul);
-      color: var(--bp-azul-glow);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.2px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      transition: all 0.18s ease;
     }
 
-    .btn-chart-label:hover { background: rgba(56, 189, 248, 0.26); }
-
-    .btn-chart-label.off {
-      background: transparent;
-      border-color: var(--bp-borda-gelo);
-      color: var(--bp-muted);
-    }
-
-    /* ================= FILTROS & CONTROLE DE RITMO (RUN-RATE) ================= */
-    .filters-collapse {
-      max-height: 420px;
-      opacity: 1;
-      overflow: visible;
-      transition: max-height 0.34s ease, opacity 0.26s ease, margin 0.28s ease;
-      position: relative;
-      z-index: 40;
-    }
-
-    body.menu-hidden .filters-collapse {
-      max-height: 0;
-      opacity: 0;
-      overflow: hidden;
-      pointer-events: none;
-      margin-bottom: calc(-1 * var(--space-lg));
-    }
-
-    .filters-panel {
-      background: var(--bp-surface);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--bp-borda-gelo);
-      border-radius: var(--radius-xl);
-      padding: var(--space-md) var(--space-lg);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-sm);
-      box-shadow: var(--bp-shadow-card);
-    }
-
-    .filters-grid-top {
+    /* LAYOUT PRINCIPAL */
+    .main-grid-top {
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: var(--space-sm);
-    }
-
-    .filters-grid-bottom {
-      display: flex;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: var(--space-sm);
-    }
-
-    .filter-field {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-xs);
-      position: relative;
-    }
-
-    .filter-field label {
-      font-size: var(--fs-xs);
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      color: var(--bp-gelo-soft);
-      text-transform: uppercase;
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-xs);
-    }
-
-    .filter-field label svg { color: var(--bp-azul-glow); }
-
-    .filter-control,
-    .multi-select-trigger {
-      height: clamp(30px, 2.4vw, 35px);
-      border-radius: var(--radius-sm);
-      background: var(--bp-surface-solid);
-      border: 1px solid var(--bp-borda-gelo);
-      color: var(--bp-gelo);
-      font-size: var(--fs-md);
-      font-weight: 600;
-      padding: 0 var(--space-sm);
-      outline: none;
-      width: 100%;
-      transition: border-color 0.2s ease, background 0.2s ease;
-    }
-
-    .filter-control:focus { border-color: var(--bp-azul-glow); }
-
-    .multi-select-trigger {
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      text-align: left;
-    }
-
-    .multi-select-trigger:hover,
-    .multi-select-trigger.open {
-      border-color: var(--bp-azul-glow);
-      background: var(--bp-azul-dark);
-    }
-
-    .multi-select-trigger span {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .multi-select-dropdown {
-      position: absolute;
-      top: calc(100% + 6px);
-      left: 0;
-      min-width: 225px;
-      width: 100%;
-      max-height: 270px;
-      border-radius: var(--radius-md);
-      background: var(--bp-surface-solid);
-      backdrop-filter: blur(20px);
-      border: 1px solid var(--bp-borda-azul);
-      box-shadow: var(--bp-shadow-hover);
-      padding: 8px;
-      z-index: 120;
-      display: none;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .multi-select-dropdown.open { display: flex; }
-
-    .multi-select-actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid var(--bp-borda-gelo);
-    }
-
-    .multi-select-mini-btn {
-      flex: 1;
-      height: 25px;
-      border-radius: 6px;
-      border: 1px solid var(--bp-borda-azul);
-      background: rgba(56, 189, 248, 0.14);
-      color: var(--bp-azul-glow);
-      font-size: 10.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .multi-select-mini-btn:hover { background: rgba(56, 189, 248, 0.28); }
-
-    .multi-select-mini-btn.uncheck {
-      border-color: var(--bp-borda-gelo);
-      background: var(--bp-azul-dark);
-      color: var(--bp-gelo-soft);
-    }
-
-    .multi-select-list {
-      overflow-y: auto;
-      max-height: 200px;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .multi-select-option {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 8px;
-      border-radius: 7px;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--bp-gelo);
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .multi-select-option:hover { background: var(--bp-row-hover); }
-
-    .multi-select-option input[type="checkbox"] {
-      accent-color: var(--bp-azul-glow);
-      width: 14px;
-      height: 14px;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .btn-clear-filters {
-      height: clamp(30px, 2.4vw, 35px);
-      padding: 0 var(--space-md);
-      border-radius: var(--radius-sm);
-      background: var(--bp-surface-solid);
-      border: 1px solid var(--bp-borda-gelo);
-      color: var(--bp-gelo);
-      font-size: var(--fs-sm);
-      font-weight: 800;
-      letter-spacing: 0.35px;
-      text-transform: uppercase;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-xs);
-      transition: all 0.18s ease;
-    }
-
-    .btn-clear-filters:hover {
-      border-color: var(--bp-azul-glow);
-      background: var(--bp-azul-mid);
-    }
-
-    .dias-badges-group {
-      margin-left: auto;
-      display: inline-flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: var(--space-xs);
-    }
-
-    .dias-badge-item {
-      height: clamp(30px, 2.4vw, 35px);
-      padding: 0 var(--space-md);
-      border-radius: var(--radius-sm);
-      background: var(--bp-surface-solid);
-      border: 1px solid var(--bp-borda-azul);
-      color: var(--bp-gelo);
-      font-size: var(--fs-sm);
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      transition: background 0.2s ease, border-color 0.2s ease;
-    }
-
-    .dias-badge-item.is-surplus {
-      background: var(--bp-emerald-surface);
-      border-color: var(--bp-emerald-border);
-    }
-
-    .dias-badge-item.is-surplus svg { color: var(--bp-emerald-bright); }
-
-    .dias-badge-item.is-gap {
-      background: var(--bp-rose-surface);
-      border-color: var(--bp-rose-border);
-    }
-
-    .dias-badge-item.is-gap svg { color: var(--bp-rose-bright); }
-
-    /* ================= CARDS & SEMÂNTICA GERENCIAL ================= */
-    .card-3d-wrap {
-      perspective: clamp(900px, 95vw, 1300px);
-      height: 100%;
-    }
-
-    .card-surface {
-      --ty: 0px;
-      position: relative;
-      border-radius: var(--radius-xl);
-      background: var(--bp-surface);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--bp-borda-gelo);
-      box-shadow: var(--bp-shadow-card);
-      transform: translateY(var(--ty)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-      transition: transform 0.22s ease-out, border-color 0.24s ease, box-shadow 0.24s ease, background 0.25s ease;
-      height: 100%;
-      overflow: hidden;
-    }
-
-    .card-surface:hover {
-      --ty: -1.5px;
-      border-color: var(--bp-borda-azul);
-      box-shadow: var(--bp-shadow-hover);
-    }
-
-    .card-surface.state-surplus {
-      background: var(--bp-emerald-surface);
-      border-color: var(--bp-emerald-border);
-    }
-
-    .card-surface.state-surplus:hover {
-      border-color: var(--bp-emerald-bright);
-      box-shadow: var(--bp-shadow-card), 0 0 22px rgba(16, 185, 129, 0.24);
-    }
-
-    .card-surface.state-gap {
-      background: var(--bp-rose-surface);
-      border-color: var(--bp-rose-border);
-    }
-
-    .card-surface.state-gap:hover {
-      border-color: var(--bp-rose-bright);
-      box-shadow: var(--bp-shadow-card), 0 0 22px rgba(239, 68, 68, 0.24);
-    }
-
-    .kpi-card::before {
-      content: "";
-      position: absolute;
-      inset: -1px;
-      border-radius: calc(var(--radius-xl) + 1px);
-      padding: clamp(1.2px, 0.14vw, 1.8px);
-      background: conic-gradient(
-        from var(--border-angle),
-        transparent 0deg,
-        transparent 285deg,
-        rgba(56, 189, 248, 0.45) 318deg,
-        var(--bp-azul-glow) 340deg,
-        var(--bp-royal) 354deg,
-        transparent 360deg
-      );
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      animation: cardSeqLap 14s linear var(--seq-delay, 0s) infinite;
-      opacity: 0;
-      pointer-events: none;
-      z-index: 3;
-    }
-
-    .kpi-card.state-surplus::before {
-      background: conic-gradient(
-        from var(--border-angle),
-        transparent 0deg,
-        transparent 285deg,
-        rgba(16, 185, 129, 0.5) 318deg,
-        var(--bp-emerald-bright) 342deg,
-        transparent 360deg
-      );
-    }
-
-    .kpi-card.state-gap::before {
-      background: conic-gradient(
-        from var(--border-angle),
-        transparent 0deg,
-        transparent 285deg,
-        rgba(239, 68, 68, 0.5) 318deg,
-        var(--bp-rose-bright) 342deg,
-        transparent 360deg
-      );
-    }
-
-    .kpi-card:hover::before {
-      animation: borderSpin360 3.2s linear infinite;
-      opacity: 1;
-    }
-
-    .chart-card::before {
-      content: "";
-      position: absolute;
-      inset: -1px;
-      border-radius: calc(var(--radius-xl) + 1px);
-      padding: clamp(1.2px, 0.14vw, 1.8px);
-      background: conic-gradient(
-        from var(--border-angle),
-        transparent 0deg,
-        transparent 282deg,
-        rgba(56, 189, 248, 0.45) 316deg,
-        var(--bp-azul-glow) 339deg,
-        var(--bp-royal) 354deg,
-        transparent 360deg
-      );
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      opacity: 0;
-      pointer-events: none;
-      z-index: 3;
-      transition: opacity 0.2s ease;
-    }
-
-    .chart-card:hover::before {
-      opacity: 1;
-      animation: borderSpin360 3.6s linear infinite;
-    }
-
-    .card-body {
-      position: relative;
-      z-index: 2;
-      padding: var(--space-lg) var(--space-xl);
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    /* ================= LAYOUT PRINCIPAL GERENCIAL ================= */
-    .main-grid {
-      display: grid;
-      grid-template-columns: 1.68fr 1fr;
+      grid-template-columns: 1.75fr 1fr;
       gap: var(--space-lg);
       align-items: stretch;
     }
-
-    .left-column,
-    .right-column {
+    .left-column, .right-column {
       display: flex;
       flex-direction: column;
       gap: var(--space-lg);
-      height: 100%;
     }
 
-    .top-kpis-grid {
+    /* CARDS 3D & SUPERFÍCIE */
+    .card-3d-wrap { perspective: 1100px; display: flex; flex-direction: column; }
+    .card-surface {
+      flex: 1;
+      background: var(--bp-surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--bp-borda-gelo);
+      border-radius: 16px;
+      box-shadow: var(--bp-shadow-card);
+      transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+      transition: transform 0.22s ease, border-color 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .card-surface:hover { border-color: var(--bp-borda-strong); }
+    .card-surface.state-surplus { border-color: rgba(16, 185, 129, 0.32); }
+    .card-surface.state-gap { border-color: rgba(239, 68, 68, 0.32); }
+
+    .card-body { padding: 15px 17px; display: flex; flex-direction: column; height: 100%; }
+
+    .kpi-top-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: var(--space-md);
     }
-
     .exec-strip-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: var(--space-md);
     }
 
-    .card-header-title {
-      font-size: var(--fs-lg);
-      font-weight: 800;
-      color: var(--bp-gelo);
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .card-header-sub {
-      font-size: var(--fs-xs);
-      font-weight: 600;
-      color: var(--bp-muted);
-    }
-
     .kpi-label-top {
-      font-size: var(--fs-md);
-      font-weight: 700;
-      color: var(--bp-gelo-soft);
-      margin-bottom: var(--space-xs);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: var(--space-xs);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--bp-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
     }
-
     .kpi-icon-pill {
-      width: clamp(26px, 2.1vw, 30px);
-      height: clamp(26px, 2.1vw, 30px);
-      border-radius: var(--radius-sm);
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
       background: rgba(56, 189, 248, 0.14);
-      border: 1px solid var(--bp-borda-azul);
       color: var(--bp-azul-glow);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: var(--fs-md);
-      transition: all 0.2s ease;
     }
+    .kpi-icon-pill.emerald { background: var(--bp-emerald-bg); color: var(--bp-emerald-bright); }
+    .kpi-icon-pill.rose { background: var(--bp-rose-bg); color: var(--bp-rose-bright); }
 
-    .kpi-icon-pill.royal {
-      background: rgba(37, 99, 235, 0.16);
-      border-color: rgba(37, 99, 235, 0.35);
-      color: var(--bp-royal);
-    }
-
-    .kpi-icon-pill.emerald {
-      background: rgba(16, 185, 129, 0.18);
-      border-color: rgba(16, 185, 129, 0.42);
-      color: var(--bp-emerald-bright);
-    }
-
-    .kpi-icon-pill.rose {
-      background: rgba(239, 68, 68, 0.18);
-      border-color: rgba(239, 68, 68, 0.42);
-      color: var(--bp-rose-bright);
-    }
-
-    .kpi-val-main {
-      font-size: var(--fs-kpi);
-      font-weight: 900;
-      letter-spacing: -0.4px;
-      color: var(--bp-gelo);
-    }
-
-    .kpi-sub-effort {
-      margin-top: 4px;
-      font-size: var(--fs-xs);
-      font-weight: 700;
-      color: var(--bp-gelo-soft);
-      line-height: 1.35;
-    }
-
+    .kpi-val-main { font-size: 27px; font-weight: 900; letter-spacing: -0.6px; margin: 6px 0 3px; }
+    .kpi-sub-effort { font-size: 11px; color: var(--bp-muted); margin-bottom: 10px; min-height: 15px; }
     .kpi-footer-meta {
-      margin-top: var(--space-sm);
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--bp-borda-gelo);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
-      font-size: var(--fs-xs);
+      font-size: 11px;
       color: var(--bp-muted);
+      gap: 6px;
     }
 
     .pill-up {
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--bp-emerald-bg);
       color: var(--bp-emerald-bright);
-      background: rgba(16, 185, 129, 0.16);
-      border: 1px solid rgba(16, 185, 129, 0.38);
-      padding: 2px 8px;
-      border-radius: 999px;
+      font-size: 10.5px;
       font-weight: 800;
-      font-size: var(--fs-xs);
-      white-space: nowrap;
     }
-
     .pill-down {
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--bp-rose-bg);
       color: var(--bp-rose-bright);
-      background: rgba(239, 68, 68, 0.16);
-      border: 1px solid rgba(239, 68, 68, 0.38);
-      padding: 2px 8px;
-      border-radius: 999px;
+      font-size: 10.5px;
       font-weight: 800;
-      font-size: var(--fs-xs);
-      white-space: nowrap;
     }
 
-    .pill-neutral {
-      color: var(--bp-azul-glow);
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid var(--bp-borda-azul);
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: var(--fs-xs);
-      white-space: nowrap;
-    }
-
-    .line-legend-inline {
+    /* GRÁFICOS */
+    .card-header-title {
       display: inline-flex;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 6px;
-      font-size: 11px;
-      color: var(--bp-gelo-soft);
-      font-weight: 600;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.35px;
     }
-
-    .line-legend-inline span {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .dot-emerald { width: 8px; height: 8px; border-radius: 50%; background: var(--bp-emerald); }
-    .dot-rose { width: 8px; height: 8px; border-radius: 50%; background: var(--bp-rose); }
-    .dot-prev { width: 8px; height: 8px; border-radius: 50%; background: var(--bp-muted); }
+    .card-header-sub { font-size: 11px; color: var(--bp-muted); font-weight: 600; }
 
     .chart-header-bar {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
     }
+    .line-legend-inline {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 10.5px;
+      color: var(--bp-muted);
+      margin-top: 5px;
+      flex-wrap: wrap;
+    }
+    .line-legend-inline span { display: inline-flex; align-items: center; gap: 5px; }
+    .dot-emerald, .dot-rose, .dot-prev { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .dot-emerald { background: var(--bp-emerald); }
+    .dot-rose { background: var(--bp-rose); }
+    .dot-prev { background: var(--bp-muted); }
 
     .seg-group {
       display: inline-flex;
       background: var(--bp-surface-solid);
       border: 1px solid var(--bp-borda-gelo);
-      border-radius: var(--radius-md);
+      border-radius: 9px;
       padding: 3px;
       gap: 2px;
     }
-
     .seg-btn {
+      padding: 5px 10px;
+      border-radius: 7px;
       border: none;
       background: transparent;
       color: var(--bp-muted);
-      font-size: var(--fs-xs);
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: var(--radius-sm);
+      font-size: 10.5px;
+      font-weight: 700;
       cursor: pointer;
-      transition: background 0.2s ease, color 0.2s ease;
+      transition: 0.2s;
+    }
+    .seg-btn.active { background: var(--bp-azul-royal); color: #fff; }
+
+    .btn-chart-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--bp-borda-gelo);
+      background: var(--bp-surface-solid);
+      color: var(--bp-azul-glow);
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-chart-label.off { color: var(--bp-muted); opacity: 0.7; }
+
+    /* LEITURA IA */
+    .ai-box {
+      margin: 10px 0;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: var(--bp-surface-elevated);
+      border: 1px solid var(--bp-borda-gelo);
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: var(--bp-gelo);
+    }
+    .desvio-pills-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .desvio-mini-card {
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 11px;
+      border: 1px solid var(--bp-borda-gelo);
+    }
+    .desvio-mini-card.surplus-box { background: var(--bp-emerald-bg); border-color: rgba(16, 185, 129, 0.28); }
+    .desvio-mini-card.gap-box { background: var(--bp-rose-bg); border-color: rgba(239, 68, 68, 0.28); }
+
+    .btn-ai-refresh {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--bp-borda-strong);
+      background: rgba(56, 189, 248, 0.1);
+      color: var(--bp-azul-glow);
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
 
-    .seg-btn.active {
-      background: var(--bp-azul-glow);
-      color: #ffffff;
-    }
-
-    /* ================= SUPERVISORES & DESVIOS CRÍTICOS ================= */
+    /* SUPERVISORES */
     .sup-profile-spotlight {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       padding: 10px 12px;
-      margin-bottom: 10px;
-      border-radius: var(--radius-md);
-      background: var(--bp-azul-dark);
-      border: 1px solid var(--bp-borda-azul);
-    }
-
-    .sup-profile-left {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      min-width: 0;
-    }
-
-    .sup-photo-frame {
-      width: 44px;
-      height: 44px;
       border-radius: 12px;
-      border: 1.5px solid var(--bp-azul-glow);
-      background: var(--bp-surface-solid);
-      overflow: hidden;
-      flex-shrink: 0;
+      background: var(--bp-surface-elevated);
+      border: 1px solid var(--bp-borda-strong);
+      margin-bottom: 10px;
+    }
+    .sup-profile-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .sup-photo-frame, .sup-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1e3a8a, #0284c7);
+      color: #fff;
+      font-weight: 800;
+      font-size: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
-    }
-
-    .sup-photo-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .sup-photo-initials {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--bp-gelo);
-    }
-
-    .sup-profile-name {
-      font-size: 12.5px;
-      font-weight: 800;
-      color: var(--bp-gelo);
-      white-space: nowrap;
       overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .sup-profile-role {
-      font-size: 10.5px;
-      color: var(--bp-azul-glow);
-      font-weight: 700;
-      margin-top: 2px;
-    }
-
-    .sup-profile-meta {
-      font-size: 10px;
-      color: var(--bp-muted);
-      margin-top: 2px;
-    }
-
-    .sup-profile-right {
-      text-align: right;
       flex-shrink: 0;
     }
-
-    .sup-profile-val {
-      font-size: 13px;
-      font-weight: 900;
-      color: var(--bp-gelo);
-    }
-
-    .sup-profile-badge {
-      display: inline-block;
-      margin-top: 3px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 9.5px;
-      font-weight: 800;
-      background: var(--bp-emerald);
-      color: #ffffff;
-    }
+    .sup-avatar { width: 32px; height: 32px; border-radius: 8px; font-size: 11px; }
+    .sup-photo-frame img, .sup-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .sup-profile-name { font-size: 12.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sup-profile-role { font-size: 10px; color: var(--bp-azul-glow); font-weight: 700; }
+    .sup-profile-meta { font-size: 10px; color: var(--bp-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sup-profile-right { text-align: right; flex-shrink: 0; }
+    .sup-profile-val { font-size: 13px; font-weight: 900; }
+    .sup-profile-badge { display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 10px; font-weight: 800; color: #fff; margin-top: 2px; }
 
     .sup-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 7px 10px;
-      border-radius: var(--radius-md);
-      cursor: pointer;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: 10px;
       border: 1px solid transparent;
-      transition: background 0.18s ease, border-color 0.18s ease;
-    }
-
-    .sup-item:hover,
-    .sup-item.active {
-      background: var(--bp-row-hover);
-      border-color: var(--bp-borda-azul);
-    }
-
-    .sup-avatar {
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
-      background: var(--bp-azul-dark);
-      border: 1px solid var(--bp-borda-azul);
-      color: var(--bp-gelo);
-      font-size: 11px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      overflow: hidden;
-    }
-
-    .sup-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .desvio-pills-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .desvio-mini-card {
-      padding: 8px 10px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--bp-borda-gelo);
       background: var(--bp-surface-solid);
-      font-size: 10.5px;
-      line-height: 1.35;
-    }
-
-    .desvio-mini-card.surplus-box {
-      border-color: var(--bp-emerald-border);
-      background: rgba(16, 185, 129, 0.09);
-    }
-
-    .desvio-mini-card.gap-box {
-      border-color: var(--bp-rose-border);
-      background: rgba(239, 68, 68, 0.09);
-    }
-
-    /* ANÉIS CONCÊNTRICOS */
-    .rings-widget-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      height: 245px;
-    }
-
-    .rings-canvas-box {
-      position: relative;
-      width: 184px;
-      height: 184px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .rings-center-label {
-      position: absolute;
-      text-align: center;
-      pointer-events: none;
-      max-width: 82px;
-      line-height: 1.15;
-    }
-
-    .rings-center-val {
-      font-size: 14px;
-      font-weight: 900;
-      color: var(--bp-gelo);
-    }
-
-    .rings-center-sub {
-      font-size: 8.5px;
-      color: var(--bp-azul-glow);
-      font-weight: 800;
-      text-transform: uppercase;
-      margin-top: 2px;
-    }
-
-    .rings-bottom-legend {
-      width: 100%;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      padding-top: 6px;
-      border-top: 1px solid var(--bp-borda-gelo);
-      text-align: left;
-    }
-
-    .ring-leg-val {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--bp-gelo);
-    }
-
-    .ring-leg-name {
-      font-size: 10px;
-      color: var(--bp-muted);
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      margin-top: 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .ring-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-
-    .mid-charts-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: var(--space-lg);
-      align-items: stretch;
-    }
-
-    /* VELOCÍMETRO */
-    .gauge-box {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      height: 245px;
-    }
-
-    .gauge-svg-wrap {
-      position: relative;
-      width: 240px;
-      height: 142px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      margin-top: 6px;
-    }
-
-    .gauge-center-txt {
-      position: absolute;
-      bottom: 6px;
-      text-align: center;
-    }
-
-    .gauge-pct {
-      font-size: 27px;
-      font-weight: 900;
-      color: var(--bp-gelo);
-      letter-spacing: -0.5px;
-    }
-
-    .gauge-sub {
-      font-size: 10.5px;
-      color: var(--bp-azul-glow);
-      font-weight: 700;
-      text-transform: uppercase;
-    }
-
-    .gauge-bottom-pair {
-      width: 100%;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      padding-top: 8px;
-      border-top: 1px solid var(--bp-borda-gelo);
-      text-align: center;
-      font-size: 11px;
-    }
-
-    .ai-box {
-      margin-top: 10px;
-      padding: 12px 13px;
-      border-radius: var(--radius-md);
-      background: var(--bp-surface-solid);
-      border: 1px solid var(--bp-borda-azul);
-      font-size: 11.5px;
-      line-height: 1.55;
-      color: var(--bp-gelo-soft);
-    }
-
-    .ai-box strong { color: var(--bp-gelo); }
-
-    .btn-ai-refresh {
-      margin-top: 10px;
-      width: 100%;
-      padding: 9px 14px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--bp-borda-azul);
-      background: var(--bp-azul-dark);
-      color: var(--bp-gelo);
-      font-size: 11.5px;
-      font-weight: 800;
-      text-transform: uppercase;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      transition: all 0.18s ease;
+      transition: 0.18s;
     }
-
-    .btn-ai-refresh:hover {
-      background: var(--bp-azul-glow);
-      color: #ffffff;
-      border-color: var(--bp-azul-glow);
-    }
-
-    /* ================= TABELA ZEBRADA & DESVIOS CRÍTICOS ================= */
-    .table-wrap {
-      position: relative;
-      overflow: auto;
-      max-height: 430px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--bp-borda-gelo);
-      background: var(--bp-table-wrap-bg);
-    }
-
-    .table-watermark {
-      position: sticky;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 428px;
-      pointer-events: none;
-      z-index: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: -428px;
-    }
-
-    .table-watermark-inner {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      opacity: 0.11;
-      user-select: none;
-    }
-
-    .table-watermark-inner img {
-      max-height: 140px;
-      width: auto;
-      object-fit: contain;
-    }
-
-    .table-watermark-fallback {
-      display: none;
-      font-size: clamp(2rem, 4vw, 3.5rem);
-      font-weight: 900;
-      letter-spacing: 8px;
-      color: var(--bp-gelo);
-    }
-
-    table {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      border-collapse: collapse;
-      font-size: var(--fs-md);
-      background: transparent;
-    }
-
-    thead th {
-      text-align: left;
-      padding: var(--space-sm);
-      font-size: var(--fs-xs);
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.45px;
-      color: var(--bp-gelo);
-      border-bottom: 1px solid var(--bp-borda-gelo);
-      position: sticky;
-      top: 0;
-      background: var(--bp-thead-bg);
-      z-index: 3;
-      cursor: pointer;
-      user-select: none;
-      white-space: nowrap;
-    }
-
-    thead th:hover { color: var(--bp-azul-glow); }
-
-    thead th.num, tbody td.num, tfoot td.num { text-align: right; }
-    thead th.center, tbody td.center, tfoot td.center { text-align: center; }
-
-    tbody td {
-      padding: var(--space-xs) var(--space-sm);
-      border-bottom: 1px solid var(--bp-borda-gelo);
-      color: var(--bp-gelo);
-      white-space: nowrap;
-    }
-
-    tbody tr:nth-child(odd) { background: var(--bp-row-odd); }
-    tbody tr:nth-child(even) { background: var(--bp-row-even); }
-    tbody tr:hover { background: var(--bp-row-hover); }
-
-    tbody tr.row-crit-surplus {
-      box-shadow: inset 3px 0 0 var(--bp-emerald-bright);
-    }
-
-    tbody tr.row-crit-gap {
-      box-shadow: inset 3px 0 0 var(--bp-rose-bright);
-    }
-
-    tfoot td {
-      padding: var(--space-sm);
-      font-weight: 800;
-      color: var(--bp-gelo);
-      border-top: 1px solid var(--bp-borda-azul);
-      background: var(--bp-tfoot-bg);
-      white-space: nowrap;
-    }
-
-    .c-blue    { color: var(--bp-azul-glow) !important; }
-    .c-emerald { color: var(--bp-emerald-bright) !important; }
-    .c-amber   { color: var(--bp-amber-dark) !important; }
-    .c-rose    { color: var(--bp-rose-bright) !important; }
-
-    .status-chip {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 10px;
-      font-weight: 800;
-    }
-
-    .status-atingida {
-      color: var(--bp-emerald-bright);
-      background: rgba(16, 185, 129, 0.16);
-      border: 1px solid rgba(16, 185, 129, 0.36);
-    }
-
-    .status-parcial {
-      color: var(--bp-amber-dark);
-      background: rgba(245, 158, 11, 0.16);
-      border: 1px solid rgba(245, 158, 11, 0.36);
-    }
-
-    .status-nao-atingida {
-      color: var(--bp-rose-bright);
-      background: rgba(239, 68, 68, 0.16);
-      border: 1px solid rgba(239, 68, 68, 0.36);
-    }
+    .sup-item:hover { border-color: var(--bp-borda-strong); }
+    .sup-item.active { border-color: var(--bp-azul-glow); background: rgba(56, 189, 248, 0.12); }
 
     .crit-tag {
       display: inline-block;
       margin-left: 5px;
-      padding: 1px 6px;
-      border-radius: 6px;
+      padding: 1px 5px;
+      border-radius: 4px;
       font-size: 9px;
       font-weight: 800;
-      text-transform: uppercase;
+      vertical-align: middle;
     }
+    .crit-tag.maior-sup { background: var(--bp-emerald-bg); color: var(--bp-emerald-bright); }
+    .crit-tag.maior-gap { background: var(--bp-rose-bg); color: var(--bp-rose-bright); }
 
-    .crit-tag.maior-sup {
-      background: rgba(16, 185, 129, 0.2);
-      color: var(--bp-emerald-bright);
-      border: 1px solid var(--bp-emerald-border);
+    /* GRADE MÉDIA */
+    .mid-charts-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1fr 1.3fr;
+      gap: var(--space-lg);
     }
-
-    .crit-tag.maior-gap {
-      background: rgba(239, 68, 68, 0.2);
-      color: var(--bp-rose-bright);
-      border: 1px solid var(--bp-rose-border);
-    }
-
-    /* ================= DRAWER PORTAL ================= */
-    .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 5, 10, 0.65);
-      backdrop-filter: blur(3px);
-      z-index: 200;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
-    }
-
-    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
-
-    .side-drawer {
-      position: fixed;
-      top: 0;
-      right: 0;
-      width: clamp(280px, 88vw, 390px);
-      height: 100vh;
-      z-index: 210;
-      background: var(--bp-surface-solid);
-      border-left: 1px solid var(--bp-borda-gelo);
-      padding: var(--space-xl);
+    .gauge-box {
       display: flex;
       flex-direction: column;
-      gap: var(--space-md);
-      transform: translateX(100%);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+      padding-top: 6px;
+    }
+    .gauge-svg-wrap { position: relative; width: 236px; height: 138px; }
+    .gauge-center-txt {
+      position: absolute;
+      bottom: 8px;
+      left: 0;
+      right: 0;
+      text-align: center;
+    }
+    .gauge-pct { font-size: 26px; font-weight: 900; letter-spacing: -0.5px; }
+    .gauge-sub { font-size: 11px; font-weight: 800; }
+    .gauge-bottom-pair {
+      width: 100%;
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--bp-borda-gelo);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      text-align: center;
+      gap: 8px;
     }
 
-    .side-drawer.open { transform: translateX(0); }
+    .rings-widget-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+      gap: 12px;
+    }
+    .rings-canvas-box { position: relative; width: 175px; height: 175px; }
+    .rings-center-label {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .rings-center-val { font-size: 21px; font-weight: 900; }
+    .rings-center-sub { font-size: 10px; color: var(--bp-muted); font-weight: 700; }
+    .rings-bottom-legend {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      text-align: center;
+      padding-top: 8px;
+      border-top: 1px solid var(--bp-borda-gelo);
+    }
+    .ring-leg-val { font-size: 13px; font-weight: 800; }
+    .ring-leg-name { font-size: 11px; color: var(--bp-muted); display: inline-flex; align-items: center; gap: 5px; }
+    .ring-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
 
-    .portal-nav-card {
+    /* TABELA */
+    .table-wrap { position: relative; overflow-x: auto; border-radius: 12px; border: 1px solid var(--bp-borda-gelo); }
+    .table-watermark {
+      position: absolute;
+      inset: 0;
       display: flex;
       align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 0.04;
+      z-index: 0;
+    }
+    .table-watermark-fallback { font-size: 68px; font-weight: 900; letter-spacing: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 11.5px; position: relative; z-index: 1; }
+    thead th {
+      background: var(--bp-surface-elevated);
+      color: var(--bp-muted);
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 10px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--bp-borda-gelo);
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+    thead th:hover { color: var(--bp-azul-glow); }
+    tbody td { padding: 9px 10px; border-bottom: 1px solid var(--bp-borda-gelo); white-space: nowrap; }
+    tbody tr:hover { background: rgba(56, 189, 248, 0.06); }
+    tbody tr.row-crit-surplus { background: rgba(16, 185, 129, 0.06); }
+    tbody tr.row-crit-gap { background: rgba(239, 68, 68, 0.06); }
+    tfoot td {
+      padding: 10px;
+      font-weight: 900;
+      background: var(--bp-surface-elevated);
+      border-top: 1px solid var(--bp-borda-strong);
+      white-space: nowrap;
+    }
+    .num { text-align: right !important; }
+    .center { text-align: center !important; }
+
+    .status-chip {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 800;
+    }
+    .status-atingida { background: var(--bp-emerald-bg); color: var(--bp-emerald-bright); }
+    .status-nao-atingida { background: var(--bp-rose-bg); color: var(--bp-rose-bright); }
+
+    /* TOOLTIP CUSTOMIZADO */
+    #ellcaModernTooltip {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.14s ease;
+      background: var(--bp-surface-solid);
+      border: 1px solid var(--bp-borda-strong);
+      border-radius: 11px;
+      padding: 10px 12px;
+      min-width: 195px;
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.5);
+      font-size: 11.5px;
+    }
+    #ellcaModernTooltip.visible { opacity: 1; }
+    .tt-header {
+      display: flex;
       justify-content: space-between;
-      padding: var(--space-md);
-      border-radius: var(--radius-md);
-      text-decoration: none;
-      color: var(--bp-gelo);
-      background: var(--bp-black);
-      border: 1px solid var(--bp-borda-gelo);
-      font-size: var(--fs-lg);
-      font-weight: 700;
-      transition: all 0.18s ease;
+      align-items: center;
+      font-weight: 800;
+      padding-bottom: 6px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid var(--bp-borda-gelo);
+    }
+    .tt-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 3px 0; }
+    .tt-label-wrap { display: inline-flex; align-items: center; gap: 6px; color: var(--bp-muted); }
+    .tt-dot { width: 8px; height: 8px; border-radius: 50%; }
+    .tt-val { font-weight: 800; }
+    .tt-footer-pill {
+      margin-top: 7px;
+      padding-top: 6px;
+      border-top: 1px solid var(--bp-borda-gelo);
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      color: var(--bp-muted);
     }
 
-    .portal-nav-card:hover {
-      border-color: var(--bp-azul-glow);
-      background: var(--bp-azul-mid);
-    }
-
-    /* ================= MODAL OPÇÕES DO RELATÓRIO ================= */
-    #relatorioOpcoesModal {
+    /* DRAWER & MODAIS */
+    .drawer-backdrop, .modal-backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      z-index: 220;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      pointer-events: none;
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(4px);
+      z-index: 900;
     }
+    .drawer-backdrop.open, .modal-backdrop.open { display: block; }
 
-    #relatorioOpcoesModal.open {
-      display: flex;
-    }
-
-    .relatorio-modal-card {
-      pointer-events: auto;
-      width: 100%;
-      max-width: 410px;
-      border-radius: var(--radius-xl);
+    .portal-drawer {
+      position: fixed;
+      top: 0;
+      left: -300px;
+      width: 280px;
+      height: 100vh;
       background: var(--bp-surface-solid);
-      border: 1px solid var(--bp-borda-azul);
-      box-shadow: var(--bp-shadow-hover);
-      padding: 20px;
-      color: var(--bp-gelo);
+      border-right: 1px solid var(--bp-borda-strong);
+      padding: 18px;
+      z-index: 950;
+      transition: left 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
+    .portal-drawer.open { left: 0; }
+    .drawer-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      color: var(--bp-gelo);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: var(--bp-surface-elevated);
+      border: 1px solid var(--bp-borda-gelo);
+    }
+    .drawer-link:hover { border-color: var(--bp-azul-glow); color: var(--bp-azul-glow); }
 
-    /* ================= RODAPÉ OFICIAL ================= */
+    .report-modal {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: min(440px, 92vw);
+      background: var(--bp-surface-solid);
+      border: 1px solid var(--bp-borda-strong);
+      border-radius: 16px;
+      padding: 20px;
+      z-index: 960;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.65);
+    }
+    .report-modal.open { display: block; }
+
+    /* TOAST & RODAPÉ */
+    #ellcaToast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--bp-surface-solid);
+      border: 1px solid var(--bp-azul-glow);
+      color: var(--bp-gelo);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: 0.22s;
+      z-index: 9999;
+    }
+    #ellcaToast.show { opacity: 1; transform: translateY(0); }
+
     .ellca-official-footer {
-      padding: var(--space-xs) 4px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
-      font-size: var(--fs-md);
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 13px;
+      background: var(--bp-surface);
+      border: 1px solid var(--bp-borda-gelo);
+      font-size: 11.5px;
       color: var(--bp-muted);
     }
-
-    .footer-system-text {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .footer-system-text strong {
-      color: var(--bp-gelo);
-      font-weight: 700;
-    }
-
+    .footer-system-text { display: inline-flex; align-items: center; gap: 7px; }
     .btn-footer-support {
-      height: 28px;
-      padding: 0 12px;
-      border-radius: 999px;
-      background: var(--bp-surface-solid);
-      border: 1px solid var(--bp-borda-gelo);
-      color: var(--bp-gelo-soft);
-      font-size: var(--fs-sm);
-      font-weight: 700;
-      text-decoration: none;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: all 0.18s ease;
+      color: var(--bp-gelo);
+      text-decoration: none;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--bp-borda-gelo);
     }
 
-    .btn-footer-support:hover {
-      border-color: var(--bp-azul-glow);
-      color: var(--bp-azul-glow);
-    }
-
-    /* =========================================================================
-       DOCUMENTO DE IMPRESSÃO / PDF RESUMO EXECUTIVO
-       ========================================================================= */
-    #printOsReport {
-      display: none;
-    }
-
+    /* RELATÓRIO PARA IMPRESSÃO / EXPORTAÇÃO */
+    #printOsReport { display: none; }
     @media print {
-      @page {
-        size: A4 portrait;
-        margin: 10mm 12mm;
-      }
-
-      html, body {
-        background: #ffffff !important;
-        background-image: none !important;
-        color: #0f172a !important;
-        padding: 0 !important;
-        margin: 0 !important;
-        font-size: 11px !important;
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-      }
-
-      .dashboard-container,
-      #ellcaModernTooltip,
-      #ellcaToast,
-      .drawer-backdrop,
-      .side-drawer,
-      #relatorioOpcoesModal {
-        display: none !important;
-      }
-
+      body * { visibility: hidden; }
+      #printOsReport, #printOsReport * { visibility: visible; }
       #printOsReport {
         display: block !important;
+        position: absolute;
+        left: 0;
+        top: 0;
         width: 100%;
+        background: #fff;
         color: #0f172a;
-        background: #ffffff;
+        padding: 12px;
       }
-
-      .os-doc-header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        border: 1.5px solid #0f172a;
-        padding: 8px 12px;
-        margin-bottom: 10px;
-        background: #f8fafc;
-      }
-
-      .os-doc-logo {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        min-width: 115px;
-      }
-
-      .os-doc-logo img {
-        max-height: 44px;
-        width: auto;
-        object-fit: contain;
-        filter: invert(1) hue-rotate(180deg) contrast(1.15);
-      }
-
-      .os-doc-title-block {
-        text-align: center;
-        flex: 1;
-        padding: 0 10px;
-        border-left: 1px solid #cbd5e1;
-        border-right: 1px solid #cbd5e1;
-      }
-
-      .os-doc-title-block h1 {
-        font-size: 14px;
-        font-weight: 900;
-        letter-spacing: 0.4px;
-        color: #0f172a;
-        text-transform: uppercase;
-        margin-bottom: 2px;
-      }
-
-      .os-doc-title-block p {
-        font-size: 10px;
-        font-weight: 600;
-        color: #334155;
-      }
-
-      .os-doc-meta {
-        min-width: 155px;
-        text-align: right;
-        font-size: 9px;
-        line-height: 1.45;
-        color: #1e293b;
-      }
-
-      .os-box {
-        border: 1.2px solid #0f172a;
-        margin-bottom: 9px;
-        page-break-inside: avoid;
-      }
-
-      .os-box-title {
-        background: #0f2954;
-        color: #ffffff;
-        font-size: 9.5px;
-        font-weight: 800;
-        letter-spacing: 0.5px;
-        text-transform: uppercase;
-        padding: 4px 8px;
-        border-bottom: 1.2px solid #0f172a;
-      }
-
-      .os-filter-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        font-size: 9px;
-      }
-
-      .os-filter-cell {
-        padding: 4px 8px;
-        border-right: 1px solid #cbd5e1;
-        border-bottom: 1px solid #cbd5e1;
-      }
-
-      .os-filter-cell:nth-child(3n) {
-        border-right: none;
-      }
-
-      .os-kpi-grid {
-        display: grid;
-        grid-template-columns: repeat(5, 1fr);
-      }
-
-      .os-kpi-cell {
-        padding: 6px 5px;
-        text-align: center;
-        border-right: 1px solid #cbd5e1;
-      }
-
-      .os-kpi-cell:last-child {
-        border-right: none;
-      }
-
-      .os-kpi-lbl {
-        display: block;
-        font-size: 7.5px;
-        font-weight: 800;
-        text-transform: uppercase;
-        color: #475569;
-        margin-bottom: 2px;
-      }
-
-      .os-kpi-num {
-        display: block;
-        font-size: 11.5px;
-        font-weight: 900;
-        color: #0f172a;
-      }
-
-      .os-kpi-sub {
-        display: block;
-        font-size: 7.5px;
-        font-weight: 700;
-        margin-top: 1px;
-      }
-
+      .os-doc-header { display: flex; justify-content: space-between; align-items: center; border: 1.5px solid #0f172a; padding: 8px 12px; margin-bottom: 10px; }
+      .os-doc-title-block { text-align: center; flex: 1; }
+      .os-doc-title-block h1 { font-size: 14px; font-weight: 900; }
+      .os-doc-meta { font-size: 9px; text-align: right; }
+      .os-box, .os-table-wrap { border: 1.2px solid #0f172a; margin-bottom: 9px; }
+      .os-box-title { background: #0f2954; color: #fff; font-size: 9.5px; font-weight: 800; padding: 4px 8px; }
+      .os-filter-grid { display: grid; grid-template-columns: repeat(3, 1fr); font-size: 9px; }
+      .os-filter-cell { padding: 4px 8px; border: 0.5px solid #cbd5e1; }
+      .os-kpi-grid { display: grid; grid-template-columns: repeat(6, 1fr); }
+      .os-kpi-cell { padding: 6px 4px; text-align: center; border-right: 1px solid #cbd5e1; }
+      .os-kpi-lbl { display: block; font-size: 7.5px; font-weight: 800; }
+      .os-kpi-num { display: block; font-size: 11px; font-weight: 900; }
+      .os-kpi-sub { display: block; font-size: 7.5px; }
+      .os-parecer-body { padding: 7px 9px; font-size: 9px; line-height: 1.45; }
+      .os-print-table { width: 100%; border-collapse: collapse; font-size: 8px; }
+      .os-print-table th, .os-print-table td { border: 1px solid #94a3b8; padding: 3px 4px; }
       .os-txt-green { color: #047857 !important; }
-      .os-txt-red   { color: #b91c1c !important; }
-
-      .os-parecer-body {
-        padding: 7px 9px;
-        font-size: 9.2px;
-        line-height: 1.45;
-        color: #1e293b;
-        background: #f8fafc;
-      }
-
-      .os-table-wrap {
-        border: 1.2px solid #0f172a;
-        margin-bottom: 9px;
-      }
-
-      .os-print-table {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: 8px;
-      }
-
-      .os-print-table th {
-        background: #e2e8f0;
-        color: #0f172a;
-        font-weight: 800;
-        text-transform: uppercase;
-        padding: 3.5px 4px;
-        border: 1px solid #94a3b8;
-        text-align: left;
-      }
-
-      .os-print-table td {
-        padding: 3px 4px;
-        border: 1px solid #cbd5e1;
-        color: #0f172a;
-      }
-
-      .os-print-table tr:nth-child(even) td {
-        background: #f8fafc;
-      }
-
-      .os-print-table tfoot td {
-        background: #e2e8f0 !important;
-        font-weight: 900;
-        border-top: 1.5px solid #0f172a;
-      }
-
-      .os-num { text-align: right !important; font-variant-numeric: tabular-nums; }
-      .os-center { text-align: center !important; }
-
-      .os-signatures {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 36px;
-        margin-top: 24px;
-        page-break-inside: avoid;
-      }
-
-      .os-sign-box {
-        text-align: center;
-        font-size: 9px;
-        color: #334155;
-      }
-
-      .os-sign-line {
-        border-top: 1px solid #0f172a;
-        margin-bottom: 4px;
-      }
-
-      .os-doc-footer {
-        margin-top: 10px;
-        padding-top: 5px;
-        border-top: 1px solid #cbd5e1;
-        display: flex;
-        justify-content: space-between;
-        font-size: 8px;
-        color: #64748b;
-      }
+      .os-txt-red { color: #b91c1c !important; }
+      .os-signatures { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 24px; }
+      .os-sign-box { text-align: center; font-size: 9px; }
+      .os-sign-line { border-top: 1px solid #0f172a; margin-bottom: 4px; }
+      .os-doc-footer { margin-top: 10px; display: flex; justify-content: space-between; font-size: 8px; }
     }
 
     @media (max-width: 1180px) {
-      .filters-grid-top { grid-template-columns: repeat(3, 1fr); }
+      .main-grid-top, .mid-charts-grid, .bottom-two-grid { grid-template-columns: 1fr !important; }
+      .filter-bar-panel { grid-template-columns: repeat(2, 1fr); }
     }
-
-    @media (max-width: 1120px) {
-      .main-grid,
-      .mid-charts-grid,
-      .bottom-two-grid,
-      .exec-strip-grid,
-      .desvio-pills-row { grid-template-columns: 1fr !important; }
-      .top-kpis-grid { grid-template-columns: 1fr; }
-    }
-
     @media (max-width: 680px) {
-      .filters-grid-top { grid-template-columns: repeat(2, 1fr); }
+      .kpi-top-grid, .exec-strip-grid, .filter-bar-panel { grid-template-columns: 1fr; }
     }
   </style>
 </head>
-
 <body>
-  <div id="ellcaToast" role="status" aria-live="polite"></div>
+
+  <!-- TOOLTIP DINÂMICO -->
   <div id="ellcaModernTooltip"></div>
 
-  <!-- MODAL DE OPÇÕES DO RELATÓRIO -->
-  <div class="drawer-backdrop" id="relatorioModalBackdrop"></div>
-  <div id="relatorioOpcoesModal" role="dialog" aria-modal="true" aria-labelledby="relatorioModalTitulo">
-    <div class="relatorio-modal-card">
-      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding-bottom:12px; border-bottom:1px solid var(--bp-borda-gelo);">
-        <div>
-          <div class="module-pill" style="margin-bottom:6px;"><span class="dot"></span> RELATÓRIO EXECUTIVO</div>
-          <h2 id="relatorioModalTitulo" style="font-size:var(--fs-lg); font-weight:800;">Como deseja gerar o relatório?</h2>
-        </div>
-        <button type="button" class="btn-back-circle" id="btnFecharModalRelatorio" aria-label="Fechar">
-          <svg class="ui-ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
-        </button>
-      </div>
+  <!-- TOAST -->
+  <div id="ellcaToast"></div>
 
-      <p style="font-size:var(--fs-sm); color:var(--bp-muted); margin:12px 0 16px; line-height:1.45;">
-        O relatório será montado com os filtros e destaques ativos no momento.
-      </p>
+  <!-- BACKDROP & DRAWER DO PORTAL -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="portal-drawer" id="portalDrawer">
+    <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--bp-borda-gelo); padding-bottom:10px;">
+      <strong style="font-size:14px;">Portal Gestão Ellca</strong>
+      <button type="button" class="btn-icon-nav" id="btnClosePortalDrawer" title="Fechar menu">✕</button>
+    </div>
+    <a href="#" class="drawer-link" onclick="closeDrawer(); return false;">📊 Painel de Inspeções (Atual)</a>
+    <a href="#" class="drawer-link" onclick="closeDrawer(); mostrarToast('Módulo SESMT em integração.'); return false;">🦺 SESMT &amp; Segurança</a>
+    <a href="#" class="drawer-link" onclick="closeDrawer(); mostrarToast('Módulo Supervisão Operacional.'); return false;">👷 Supervisão &amp; Campo</a>
+    <a href="#" class="drawer-link" onclick="closeDrawer(); abrirModalRelatorio(); return false;">📄 Emitir Relatório Executivo</a>
+  </aside>
 
-      <div style="display:flex; flex-direction:column; gap:10px;">
-        <button type="button" class="hero-btn emerald-solid" id="btnOpcaoBaixarRelatorio" style="width:100%; height:38px; justify-content:center;">
-          <svg class="ui-ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          <span>BAIXAR RELATÓRIO</span>
-        </button>
-
-        <button type="button" class="hero-btn gelo-solid" id="btnOpcaoImprimirRelatorio" style="width:100%; height:38px; justify-content:center;">
-          <svg class="ui-ico" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-          <span>IMPRIMIR</span>
-        </button>
-      </div>
+  <!-- MODAL DE RELATÓRIO -->
+  <div class="modal-backdrop" id="relatorioModalBackdrop"></div>
+  <div class="report-modal" id="relatorioOpcoesModal">
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+      <strong style="font-size:15px;">Exportar Relatório Gerencial</strong>
+      <button type="button" class="btn-icon-nav" id="btnFecharModalRelatorio">✕</button>
+    </div>
+    <p style="font-size:12px; color:var(--bp-muted); margin-bottom:16px;">
+      Escolha o formato de saída com base nos filtros atualmente aplicados no painel:
+    </p>
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <button type="button" class="btn-top-pill primary" id="btnOpcaoImprimirRelatorio" style="justify-content:center; padding:11px;">
+        🖨️ Imprimir / Salvar como PDF (Formato OS)
+      </button>
+      <button type="button" class="btn-top-pill" id="btnOpcaoBaixarRelatorio" style="justify-content:center; padding:11px;">
+        ⬇️ Baixar Relatório HTML Offline
+      </button>
     </div>
   </div>
 
-  <div class="drawer-backdrop" id="drawerBackdrop"></div>
-
-  <!-- DRAWER DO PORTAL -->
-  <aside class="side-drawer" id="portalDrawer" aria-label="Navegação do Portal">
-    <div style="display:flex; justify-content:space-between; align-items:flex-start; padding-bottom:var(--space-sm); border-bottom:1px solid var(--bp-borda-gelo);">
-      <div>
-        <div class="module-pill" style="margin-bottom:var(--space-xs);"><span class="dot"></span> PORTAL ELLCA</div>
-        <h2 style="font-size:var(--fs-lg); font-weight:800; color:var(--bp-gelo);">Módulos &amp; Atalhos</h2>
-      </div>
-      <button type="button" class="btn-back-circle" id="btnClosePortalDrawer" aria-label="Fechar">
-        <svg class="ui-ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
-      </button>
-    </div>
-
-    <div style="display:flex; flex-direction:column; gap:var(--space-xs);">
-      <a href="home.html" class="portal-nav-card">
-        <span style="display:inline-flex; align-items:center; gap:8px;">
-          <svg class="ui-ico" style="color:var(--bp-azul-glow);" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg> Home
-        </span>
-        <svg class="ui-ico" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
-      </a>
-      <a href="programacao.html" class="portal-nav-card">
-        <span style="display:inline-flex; align-items:center; gap:8px;">
-          <svg class="ui-ico" style="color:var(--bp-azul-glow);" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg> Programação
-        </span>
-        <svg class="ui-ico" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
-      </a>
-      <a href="producao.html" class="portal-nav-card">
-        <span style="display:inline-flex; align-items:center; gap:8px;">
-          <svg class="ui-ico" style="color:var(--bp-azul-glow);" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg> Ordem de Serviço (OS)
-        </span>
-        <svg class="ui-ico" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
-      </a>
-      <a href="faturamento.html" class="portal-nav-card">
-        <span style="display:inline-flex; align-items:center; gap:8px;">
-          <svg class="ui-ico" style="color:var(--bp-azul-glow);" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5a2.5 2.5 0 0 0-5 0c0 2.5 5 2 5 4.5a2.5 2.5 0 0 1-5 0M12 6v12"/></svg> Faturamento
-        </span>
-        <svg class="ui-ico" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
-      </a>
-      <a href="inspecoes.html" class="portal-nav-card">
-        <span style="display:inline-flex; align-items:center; gap:8px;">
-          <svg class="ui-ico" style="color:var(--bp-azul-glow);" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 14l2 2 4-4"/></svg> Inspeções
-        </span>
-        <svg class="ui-ico" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
-      </a>
-      <a href="gerencial.html" class="portal-nav-card">
-        <span style="display:inline-flex; align-items:center; gap:8px;">
-          <svg class="ui-ico" style="color:var(--bp-azul-glow);" viewBox="0 0 24 24"><path d="M3 18h18M4 15l2-9 6 5 6-5 2 9z"/></svg> Gerencial
-        </span>
-        <svg class="ui-ico" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
-      </a>
-    </div>
-  </aside>
-
-  <!-- =========================================================================
-       RELATÓRIO RESUMO PARA IMPRESSÃO / DOWNLOAD
-       ========================================================================= -->
-  <section id="printOsReport" aria-hidden="true">
+  <!-- TEMPLATE OCULTO PARA IMPRESSÃO / RELATÓRIO OS -->
+  <div id="printOsReport">
     <div class="os-doc-header">
       <div class="os-doc-logo">
-        <img src="../logo_ellca.png" alt="Logo Ellca"
-             onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-        <strong style="display:none; font-size:16px; letter-spacing:1px;">ELLCA</strong>
+        <img src="../logo_ellca.jpg" alt="Ellca" onerror="this.style.display='none';" />
       </div>
       <div class="os-doc-title-block">
-        <h1>GESTÃO ELLCA | PAINEL GERENCIAL DE INSPEÇÕES</h1>
-        <p>RESUMO EXECUTIVO CONSOLIDADO — CAMPO &amp; BASE · ELLCA-PA</p>
+        <h1>Relatório Gerencial de Inspeções — Campo &amp; Base</h1>
+        <p>Indicadores de Aderência, Desvios Críticos e Esforço de Recuperação</p>
       </div>
       <div class="os-doc-meta">
-        <div><strong>DOC Nº:</strong> <span id="osDocNumero">INSP-2026</span></div>
-        <div><strong>EMISSÃO:</strong> <span id="osDocDataHora">--/--/---- --:--</span></div>
-        <div><strong>REGISTROS:</strong> <span id="osDocQtd">0</span></div>
+        <div><strong>DOC:</strong> <span id="osDocNumero">INSP-0000</span></div>
+        <div><strong>EMISSÃO:</strong> <span id="osDocDataHora">--/--/----</span></div>
+        <div><strong>ESCOPO:</strong> <span id="osFiltroQtd">0 registros</span></div>
       </div>
     </div>
 
     <div class="os-box">
-      <div class="os-box-title">1. Parâmetros e Escopo do Relatório</div>
+      <div class="os-box-title">1. Parâmetros e Filtros Aplicados</div>
       <div class="os-filter-grid">
-        <div class="os-filter-cell"><strong>ANO(S):</strong> <span id="osFiltroAno">Todos</span></div>
-        <div class="os-filter-cell"><strong>MÊS(ES):</strong> <span id="osFiltroMes">Todos</span></div>
-        <div class="os-filter-cell"><strong>VISÃO / TIPO:</strong> <span id="osFiltroMod">Total (Campo + Base)</span></div>
-        <div class="os-filter-cell"><strong>SUPERVISOR(ES):</strong> <span id="osFiltroSup">Todos</span></div>
-        <div class="os-filter-cell"><strong>STATUS:</strong> <span id="osFiltroStatus">Todos</span></div>
-        <div class="os-filter-cell"><strong>REGISTROS:</strong> <span id="osFiltroQtd">0</span></div>
+        <div class="os-filter-cell"><strong>Ano:</strong> <span id="osFiltroAno">Todos</span></div>
+        <div class="os-filter-cell"><strong>Mês:</strong> <span id="osFiltroMes">Todos</span></div>
+        <div class="os-filter-cell"><strong>Supervisor:</strong> <span id="osFiltroSup">Todos</span></div>
+        <div class="os-filter-cell"><strong>Modalidade:</strong> <span id="osFiltroMod">Consolidado</span></div>
+        <div class="os-filter-cell"><strong>Status:</strong> <span id="osFiltroStatus">Todos</span></div>
+        <div class="os-filter-cell"><strong>Sistema:</strong> Gestão Ellca BI</div>
       </div>
     </div>
 
     <div class="os-box">
-      <div class="os-box-title">2. Indicadores Consolidados, Score e Esforço de Recuperação</div>
+      <div class="os-box-title">2. Resumo Executivo Consolidado</div>
       <div class="os-kpi-grid">
         <div class="os-kpi-cell">
-          <span class="os-kpi-lbl">Meta</span>
+          <span class="os-kpi-lbl">Meta Total</span>
           <span class="os-kpi-num" id="osKpiMeta">0</span>
-          <span class="os-kpi-sub" id="osKpiMetaSub">Campo / Base</span>
+          <span class="os-kpi-sub" id="osKpiMetaSub">C: 0 · B: 0</span>
         </div>
         <div class="os-kpi-cell">
-          <span class="os-kpi-lbl">Realizado</span>
+          <span class="os-kpi-lbl">Realizado Total</span>
           <span class="os-kpi-num" id="osKpiReal">0</span>
-          <span class="os-kpi-sub" id="osKpiRealSub">Score: 0,0</span>
+          <span class="os-kpi-sub" id="osKpiRealSub">C: 0 · B: 0</span>
         </div>
         <div class="os-kpi-cell">
           <span class="os-kpi-lbl">Aderência</span>
           <span class="os-kpi-num" id="osKpiPct">0,0%</span>
-          <span class="os-kpi-sub" id="osKpiSit">SITUACAO</span>
+          <span class="os-kpi-sub" id="osKpiSit">--</span>
         </div>
         <div class="os-kpi-cell">
-          <span class="os-kpi-lbl">Saldo / Recup.</span>
+          <span class="os-kpi-lbl">Saldo Líquido</span>
           <span class="os-kpi-num" id="osKpiSaldo">0</span>
-          <span class="os-kpi-sub" id="osKpiEsforcoSub">Rec: 0,0%</span>
+          <span class="os-kpi-sub" id="osKpiEsforcoSub">--</span>
         </div>
         <div class="os-kpi-cell">
-          <span class="os-kpi-lbl">Acima da Meta</span>
+          <span class="os-kpi-lbl">Supervisores ≥ Meta</span>
           <span class="os-kpi-num" id="osKpiSupCount">0/0</span>
-          <span class="os-kpi-sub" id="osKpiSupSub">Campo vs. Base</span>
+          <span class="os-kpi-sub" id="osKpiSupSub">--</span>
+        </div>
+        <div class="os-kpi-cell">
+          <span class="os-kpi-lbl">Campo / Base</span>
+          <span class="os-kpi-num" id="osKpiCampoBasePct">0% / 0%</span>
+          <span class="os-kpi-sub" id="osKpiCampoBaseSub">--</span>
         </div>
       </div>
-    </div>
-
-    <div class="os-box">
-      <div class="os-box-title">3. Síntese Executiva, Desempenho e Desvios Críticos</div>
       <div class="os-parecer-body" id="osParecerTexto"></div>
     </div>
 
     <div class="os-table-wrap">
-      <div class="os-box-title">4. Consolidado por Supervisor (Score, Saldo e Esforço de Recuperação)</div>
+      <div class="os-box-title">3. Ranking Consolidado por Supervisor</div>
       <table class="os-print-table">
         <thead>
           <tr>
             <th>Supervisor</th>
             <th class="os-num">Meta</th>
-            <th class="os-num">Real</th>
-            <th class="os-num">% Ader.</th>
-            <th class="os-num">Score</th>
+            <th class="os-num">Realizado</th>
+            <th class="os-num">% Aderência</th>
             <th class="os-num">Saldo</th>
-            <th class="os-num">% Recup.</th>
-            <th class="os-center">Destaque</th>
+            <th class="os-num">% Recuperação</th>
+            <th class="os-center">Classificação</th>
           </tr>
         </thead>
         <tbody id="osTbodySupervisores"></tbody>
@@ -2311,7 +1010,7 @@
     </div>
 
     <div class="os-table-wrap">
-      <div class="os-box-title">5. Detalhamento por Período e Supervisor</div>
+      <div class="os-box-title">4. Detalhamento Analítico por Mês e Supervisor</div>
       <table class="os-print-table">
         <thead>
           <tr>
@@ -2319,12 +1018,12 @@
             <th>Supervisor</th>
             <th class="os-num">Meta C/B</th>
             <th class="os-num">Real C/B</th>
-            <th class="os-num">Meta</th>
-            <th class="os-num">Real</th>
-            <th class="os-num">% Total</th>
+            <th class="os-num">Meta Tot</th>
+            <th class="os-num">Real Tot</th>
+            <th class="os-num">% Tot</th>
             <th class="os-num">Saldo</th>
             <th class="os-num">% Recup.</th>
-            <th class="os-center">Situação</th>
+            <th class="os-center">Destaque</th>
           </tr>
         </thead>
         <tbody id="osTbodyDetalhe"></tbody>
@@ -2335,281 +1034,196 @@
     <div class="os-signatures">
       <div class="os-sign-box">
         <div class="os-sign-line"></div>
-        <strong>Coordenação / Supervisão de Campo</strong><br />
-        <span>ELLCA Locações e Serviços</span>
+        <strong>Coordenação Operacional / Supervisão</strong>
       </div>
       <div class="os-sign-box">
         <div class="os-sign-line"></div>
-        <strong>Gerência Operacional / SESMT</strong><br />
-        <span>Conferência e Validação Gerencial</span>
+        <strong>SESMT / Inteligência de Dados — Ellca</strong>
       </div>
     </div>
 
     <div class="os-doc-footer">
-      <span>Documento gerado eletronicamente pelo Sistema ELLCA v3.6.0</span>
-      <span>Ananindeua / Belém — PA</span>
+      <span>Gestão Ellca v3.6.0 — Documento gerado eletronicamente</span>
+      <span>Uso Interno Operacional</span>
     </div>
-  </section>
+  </div>
 
-  <!-- =========================================================================
-       DASHBOARD INTERATIVO PRINCIPAL
-       ========================================================================= -->
-  <div class="dashboard-container">
+  <!-- DASHBOARD PRINCIPAL -->
+  <div class="dashboard-shell">
 
-    <!-- 1. BARRA SUPERIOR -->
-    <div class="top-navbar-collapse">
-      <header class="top-navbar">
-        <div class="nav-brand-side">
-          <a href="home.html" class="brand-logo" title="Gestão Ellca">
-            <img src="../logo_ellca.png" alt="Logo Ellca"
-                 onload="this.style.display='block'; document.getElementById('logoFallback').style.display='none';"
-                 onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='inline-flex';" />
-            <span id="logoFallback" class="brand-fallback">
-              <svg class="ui-ico fill-ico" style="color:var(--bp-azul-glow);" viewBox="0 0 24 24"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg> ELLCA
-            </span>
-          </a>
-
-          <span class="module-pill">
-            <span class="dot"></span>
-            GESTÃO ELLCA · INSPEÇÕES CAMPO &amp; BASE
-          </span>
-
-          <span class="user-avatar-ring" title="Gestão Operacional">GE</span>
+    <!-- 1. TOPBAR -->
+    <header class="ellca-topbar">
+      <div class="brand-left">
+        <button type="button" class="btn-icon-nav" id="btnAbrirPortalDrawer" title="Menu do Portal">
+          <svg class="ui-ico" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="brand-logo-box">
+          <img src="../logo_ellca.jpg" alt="Ellca" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
+          <span style="display:none;">🌀</span>
         </div>
-
-        <nav class="nav-links-side" aria-label="Menu do Portal">
-          <a href="home.html" class="top-nav-link">
-            <svg class="ui-ico" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg> HOME
-          </a>
-          <a href="faturamento.html" class="top-nav-link">
-            <svg class="ui-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5a2.5 2.5 0 0 0-5 0c0 2.5 5 2 5 4.5a2.5 2.5 0 0 1-5 0M12 6v12"/></svg> FATURAMENTO
-          </a>
-          <a href="inspecoes.html" class="top-nav-link active">
-            <svg class="ui-ico" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 14l2 2 4-4"/></svg> INSPEÇÕES
-          </a>
-          <a href="gerencial.html" class="top-nav-link">
-            <svg class="ui-ico" viewBox="0 0 24 24"><path d="M3 18h18M4 15l2-9 6 5 6-5 2 9z"/></svg> GERENCIAL
-          </a>
-
-          <button type="button" class="btn-portal-menu" id="btnAbrirPortalDrawer">
-            <svg class="ui-ico" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg> PORTAL
-          </button>
-
-          <a href="home.html" class="btn-back-circle" title="Voltar">
-            <svg class="ui-ico" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-          </a>
-        </nav>
-      </header>
-    </div>
-
-    <!-- 2. BANNER HERO, GOVERNANÇA DE DADOS & AÇÕES -->
-    <section class="hero-banner">
-      <div class="hero-top-split">
-        <div class="hero-title-row">
-          <div class="hero-icon-box">
-            <svg class="ui-ico" style="width:20px; height:20px;" viewBox="0 0 24 24">
-              <rect x="8" y="2" width="8" height="4" rx="1"/>
-              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 14l2 2 4-4"/>
-            </svg>
-          </div>
-          <div>
-            <h1 class="hero-main-title">GESTÃO ELLCA | PAINEL GERENCIAL DE INSPEÇÕES - CAMPO &amp; BASE</h1>
-            <p class="hero-subtitle">Superávit, gaps, esforço de recuperação, score e destaques por supervisor</p>
-          </div>
-        </div>
-
-        <div class="hero-status-cluster tabular">
-          <span class="live-badge" id="liveClockBadge">
-            <span class="live-dot"></span>
-            <span id="liveClockTxt">Painel Ativo</span>
-          </span>
+        <div class="brand-title-wrap">
+          <h1>Gestão Ellca — Painel Gerencial de Inspeções</h1>
+          <p>Monitoramento de Metas, Aderência e Esforço de Recuperação (Campo &amp; Base)</p>
         </div>
       </div>
 
-      <div class="hero-actions-row">
-        <button type="button" class="hero-btn theme-switch-btn" id="btnToggleTheme" title="Alternar entre Dark e Light">
-          <span id="iconToggleThemeWrap">
-            <svg class="ui-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-          </span>
-          <span id="txtToggleTheme">TEMA LIGHT</span>
-        </button>
-
-        <button type="button" class="hero-btn" id="btnAtualizarDados" title="Recarregar dados">
-          <svg class="ui-ico" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8M21 3v5h-5"/></svg>
-          <span>ATUALIZAR</span>
-        </button>
-
-        <button type="button" class="hero-btn emerald-solid" id="btnGerarPdfResumo" title="Gerar relatório executivo — Baixar ou Imprimir">
-          <svg class="ui-ico" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-          <span>GERAR RELATÓRIO</span>
-        </button>
-
-        <button type="button" class="hero-btn gelo-solid" id="btnExportarCSV" title="Exportar CSV com filtros ativos e colunas calculadas">
-          <svg class="ui-ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg>
-          <span>EXPORTAR CSV</span>
-        </button>
-
-        <button type="button" class="hero-btn" id="btnToggleMenu">
+      <div class="topbar-actions">
+        <button type="button" class="btn-top-pill" id="btnToggleMenu">
           <span id="iconToggleMenuWrap">
             <svg class="ui-ico" viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M1 1l22 22"/></svg>
           </span>
           <span id="txtToggleMenu">OCULTAR MENU</span>
         </button>
 
-        <a href="https://docs.google.com/spreadsheets/d/1vsnDtGcfutoT_UJB0YLcj6FbF5snPhak2i3Qfjed9V8/edit?gid=0#gid=0"
-           id="linkEditarPlanilha" target="_blank" rel="noopener noreferrer" class="hero-btn amber-outline">
-          <svg class="ui-ico" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-          <span>PLANILHA</span>
-        </a>
+        <button type="button" class="btn-top-pill" id="btnToggleTheme">
+          <span id="iconToggleThemeWrap">
+            <svg class="ui-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </span>
+          <span id="txtToggleTheme">TEMA LIGHT</span>
+        </button>
+
+        <button type="button" class="btn-top-pill" id="btnExportarCSV">
+          <svg class="ui-ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>CSV</span>
+        </button>
+
+        <button type="button" class="btn-top-pill primary" id="btnGerarPdfResumo">
+          <svg class="ui-ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>RELATÓRIO / PDF</span>
+        </button>
       </div>
-    </section>
+    </header>
 
-    <!-- 3. PAINEL DE FILTROS -->
-    <div class="filters-collapse">
-      <div class="filters-panel">
-        <div class="filters-grid-top">
-
-          <div class="filter-field" data-ms-field="ano">
-            <label>
-              <svg class="ui-ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> ANO
-            </label>
-            <button type="button" class="multi-select-trigger" id="msTrigger_ano">
-              <span id="msLabel_ano">Todos os Anos</span>
-              <svg class="ui-ico" style="color:var(--bp-muted);" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
-            </button>
-            <div class="multi-select-dropdown" id="msDropdown_ano">
-              <div class="multi-select-actions">
-                <button type="button" class="multi-select-mini-btn" data-ms-all="ano">Todos</button>
-                <button type="button" class="multi-select-mini-btn uncheck" data-ms-none="ano">Desmarcar</button>
-              </div>
-              <div class="multi-select-list" id="msList_ano"></div>
-            </div>
-          </div>
-
-          <div class="filter-field" data-ms-field="mes">
-            <label>
-              <svg class="ui-ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg> MÊS
-            </label>
-            <button type="button" class="multi-select-trigger" id="msTrigger_mes">
-              <span id="msLabel_mes">Todos os Meses</span>
-              <svg class="ui-ico" style="color:var(--bp-muted);" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
-            </button>
-            <div class="multi-select-dropdown" id="msDropdown_mes">
-              <div class="multi-select-actions">
-                <button type="button" class="multi-select-mini-btn" data-ms-all="mes">Todos</button>
-                <button type="button" class="multi-select-mini-btn uncheck" data-ms-none="mes">Desmarcar</button>
-              </div>
-              <div class="multi-select-list" id="msList_mes"></div>
-            </div>
-          </div>
-
-          <div class="filter-field" data-ms-field="supervisor">
-            <label>
-              <svg class="ui-ico" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> SUPERVISOR
-            </label>
-            <button type="button" class="multi-select-trigger" id="msTrigger_supervisor">
-              <span id="msLabel_supervisor">Todos os Supervisores</span>
-              <svg class="ui-ico" style="color:var(--bp-muted);" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
-            </button>
-            <div class="multi-select-dropdown" id="msDropdown_supervisor">
-              <div class="multi-select-actions">
-                <button type="button" class="multi-select-mini-btn" data-ms-all="supervisor">Todos</button>
-                <button type="button" class="multi-select-mini-btn uncheck" data-ms-none="supervisor">Desmarcar</button>
-              </div>
-              <div class="multi-select-list" id="msList_supervisor"></div>
-            </div>
-          </div>
-
-          <div class="filter-field">
-            <label>
-              <svg class="ui-ico" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg> TIPO / VISÃO
-            </label>
-            <select id="filtroModalidade" class="filter-control">
-              <option value="TODOS">Total (Campo + Base)</option>
-              <option value="CAMPO">Campo</option>
-              <option value="BASE">Base</option>
-            </select>
-          </div>
-
-          <div class="filter-field">
-            <label>
-              <svg class="ui-ico" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7"/></svg> STATUS
-            </label>
-            <select id="filtroStatus" class="filter-control">
-              <option value="TODOS">Todos os Status</option>
-              <option value="Superávit">Superávit (≥ 100%)</option>
-              <option value="Gap Negativo">Gap Negativo (&lt; 100%)</option>
-            </select>
-          </div>
-
+    <!-- 2. FAIXA DE RESUMO OPERACIONAL -->
+    <div class="dias-strip-bar tabular">
+      <div class="dias-badges-left">
+        <div class="dias-badge-item is-surplus" id="badgeCampoResumo">
+          <svg class="ui-ico" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>Campo: 159/158 (100,6% · +1)</span>
         </div>
-
-        <div class="filters-grid-bottom">
-          <div class="filter-field" style="min-width: 210px;">
-            <label>
-              <svg class="ui-ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> BUSCA RÁPIDA
-            </label>
-            <input type="text" id="buscaRapida" class="filter-control" placeholder="Supervisor ou mês..." />
-          </div>
-
-          <button type="button" class="btn-clear-filters" id="btnLimparFiltros">
-            <svg class="ui-ico" viewBox="0 0 24 24"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg> LIMPAR
-          </button>
-
-          <div class="dias-badges-group tabular">
-            <div class="dias-badge-item is-surplus" id="badgeCampoResumo">
-              <svg class="ui-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
-              <span>Campo: 159/158 (+1)</span>
-            </div>
-            <div class="dias-badge-item is-gap" id="badgeBaseResumo">
-              <svg class="ui-ico" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></svg>
-              <span>Base: 88/102 (-14 · +15,9% rec.)</span>
-            </div>
-            <div class="dias-badge-item" id="badgeSupervisoresMeta">
-              <svg class="ui-ico" style="color:var(--bp-azul-glow);" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-              <span id="txtSupervisoresMeta">2 de 7 acima da meta</span>
-            </div>
-          </div>
+        <div class="dias-badge-item is-gap" id="badgeBaseResumo">
+          <svg class="ui-ico" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          <span>Base: 88/102 (86,3% · -14 · +15,9% rec.)</span>
         </div>
+      </div>
+      <div class="dias-right-meta">
+        <svg class="ui-ico" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span id="txtSupervisoresMeta">2 de 7 acima da meta (5 abaixo)</span>
       </div>
     </div>
 
-    <!-- 4. GRADE PRINCIPAL GERENCIAL -->
-    <div class="main-grid">
+    <!-- 3. BARRA DE FILTROS -->
+    <section class="filter-bar-panel" aria-label="Filtros do Painel">
+      <div class="filter-group">
+        <label class="filter-label">Ano</label>
+        <button type="button" class="multi-select-trigger" id="msTrigger_ano">
+          <span id="msLabel_ano">Todos os Anos</span>
+          <span>▾</span>
+        </button>
+        <div class="multi-select-dropdown" id="msDropdown_ano">
+          <div class="ms-actions">
+            <button type="button" data-ms-all="ano">Marcar Todos</button>
+            <button type="button" data-ms-none="ano">Limpar</button>
+          </div>
+          <div class="ms-list" id="msList_ano"></div>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <label class="filter-label">Mês</label>
+        <button type="button" class="multi-select-trigger" id="msTrigger_mes">
+          <span id="msLabel_mes">Todos (Acumulado)</span>
+          <span>▾</span>
+        </button>
+        <div class="multi-select-dropdown" id="msDropdown_mes">
+          <div class="ms-actions">
+            <button type="button" data-ms-all="mes">Marcar Todos</button>
+            <button type="button" data-ms-none="mes">Limpar</button>
+          </div>
+          <div class="ms-list" id="msList_mes"></div>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <label class="filter-label">Supervisor</label>
+        <button type="button" class="multi-select-trigger" id="msTrigger_supervisor">
+          <span id="msLabel_supervisor">Todos os Supervisores</span>
+          <span>▾</span>
+        </button>
+        <div class="multi-select-dropdown" id="msDropdown_supervisor">
+          <div class="ms-actions">
+            <button type="button" data-ms-all="supervisor">Marcar Todos</button>
+            <button type="button" data-ms-none="supervisor">Limpar</button>
+          </div>
+          <div class="ms-list" id="msList_supervisor"></div>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <label class="filter-label" for="filtroModalidade">Visão / Tipo</label>
+        <select id="filtroModalidade" class="filter-control">
+          <option value="TODOS">Consolidado (Campo + Base)</option>
+          <option value="CAMPO">Somente Campo</option>
+          <option value="BASE">Somente Base</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label class="filter-label" for="filtroStatus">Situação Meta</label>
+        <select id="filtroStatus" class="filter-control">
+          <option value="TODOS">Todas as Situações</option>
+          <option value="Superávit">Superávit (≥ Meta)</option>
+          <option value="Gap Negativo">Gap Negativo (&lt; Meta)</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label class="filter-label" for="buscaRapida">Busca Rápida</label>
+        <input type="text" id="buscaRapida" class="filter-control" placeholder="Supervisor ou mês..." />
+      </div>
+
+      <button type="button" class="btn-clear-filters" id="btnLimparFiltros" title="Restaurar filtros padrão">
+        ✕ Limpar
+      </button>
+    </section>
+
+    <!-- 4. GRADE SUPERIOR -->
+    <div class="main-grid-top">
       <div class="left-column">
-        <div class="top-kpis-grid tabular">
-          <!-- CARD 1: META & SCORE MÉDIO -->
+        <!-- CARDS KPI PRINCIPAIS -->
+        <div class="kpi-top-grid tabular">
+          <!-- CARD 1: META TOTAL -->
           <div class="card-3d-wrap">
-            <div class="card-surface kpi-card" style="--seq-delay: 0s;">
+            <div class="card-surface kpi-card" id="cardKpiMeta">
               <div class="card-body">
                 <div class="kpi-label-top">
-                  <span>Meta</span>
-                  <span class="kpi-icon-pill royal">
+                  <span>Meta Programada</span>
+                  <span class="kpi-icon-pill">
                     <svg class="ui-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
                   </span>
                 </div>
                 <div class="kpi-val-main" id="kpiMeta">260</div>
-                <div class="kpi-sub-effort" id="subMetaDetalhe">158 Campo · 102 Base</div>
+                <div class="kpi-sub-effort" id="subMetaEscopo">Escopo: Consolidado (Campo + Base)</div>
                 <div class="kpi-footer-meta">
-                  <span id="subScoreMedio">Score médio: 95,0</span>
-                  <span id="subQtdRegistros">14 reg.</span>
+                  <span id="subMetaDetalhe">158 Campo · 102 Base</span>
+                  <span id="subQtdRegistros">14 registros</span>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- CARD 2: REALIZADO & CONSISTÊNCIA -->
+          <!-- CARD 2: REALIZADO & CONSISTÊNCIA DA EQUIPE -->
           <div class="card-3d-wrap">
             <div class="card-surface kpi-card" id="cardKpiRealizado" style="--seq-delay: -9.3s;">
               <div class="card-body">
                 <div class="kpi-label-top">
-                  <span>Realizado</span>
+                  <span>Realizado Total</span>
                   <span class="kpi-icon-pill" id="icoKpiRealizado">
                     <svg class="ui-ico" viewBox="0 0 24 24"><path d="M18 6 7 17l-5-5M22 10l-7.5 7.5L13 16"/></svg>
                   </span>
                 </div>
                 <div class="kpi-val-main" id="kpiRealizado">247</div>
-                <div class="kpi-sub-effort" id="subConsistenciaSup">2 de 7 acima da meta (5 abaixo)</div>
+                <div class="kpi-sub-effort" id="subConsistenciaSup">2 de 7 supervisores acima da meta (≥100%)</div>
                 <div class="kpi-footer-meta">
                   <span id="subRealDetalhe">159 Campo · 88 Base</span>
                   <span class="pill-down tabular" id="badgeAderenciaKpi">95,0%</span>
@@ -2618,42 +1232,42 @@
             </div>
           </div>
 
-          <!-- CARD 3: SALDO & ESFORÇO PARA ZERAR -->
+          <!-- CARD 3: SALDO & ESFORÇO DE RECUPERAÇÃO (%) -->
           <div class="card-3d-wrap">
             <div class="card-surface kpi-card state-gap" id="cardKpiSaldo" style="--seq-delay: -4.6s;">
               <div class="card-body">
                 <div class="kpi-label-top">
-                  <span>Saldo / Gap</span>
+                  <span>Saldo &amp; Esforço Recuperação</span>
                   <span class="kpi-icon-pill rose" id="icoKpiSaldo">
                     <svg class="ui-ico" viewBox="0 0 24 24"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1ZM2 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1ZM7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
                   </span>
                 </div>
                 <div class="kpi-val-main c-rose" id="kpiSaldo">-13</div>
-                <div class="kpi-sub-effort" id="subEsforcoRecuperacao">+5,3% sobre o realizado para zerar o gap</div>
+                <div class="kpi-sub-effort" id="subEsforcoRecuperacao">Precisa de +5,3% sobre o realizado para zerar o gap</div>
                 <div class="kpi-footer-meta">
                   <span id="subSaldoDetalhe">Campo +1 · Base -14</span>
-                  <span class="pill-down tabular" id="badgeStatusKpi">GAP</span>
+                  <span class="pill-down tabular" id="badgeStatusKpi">GAP NEGATIVO</span>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- FAIXA GERENCIAL: CAMPO VS. BASE -->
+        <!-- FAIXA GERENCIAL: CAMPO VS. BASE COM % DE RECUPERAÇÃO -->
         <div class="exec-strip-grid tabular">
           <div class="card-3d-wrap">
             <div class="card-surface kpi-card state-surplus" id="cardKpiCampo" style="--seq-delay: -2.2s;">
               <div class="card-body">
                 <div class="kpi-label-top">
-                  <span>Campo</span>
+                  <span>Inspeções de Campo</span>
                   <span class="kpi-icon-pill emerald" id="icoKpiCampo">
                     <svg class="ui-ico" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
                   </span>
                 </div>
                 <div class="kpi-val-main c-emerald" id="kpiPctCampo">100,6%</div>
-                <div class="kpi-sub-effort" id="subEsforcoCampo">Passou +1 da meta</div>
+                <div class="kpi-sub-effort" id="subEsforcoCampo">Meta batida · Superávit de +1 inspeção</div>
                 <div class="kpi-footer-meta">
-                  <span id="subCampoMetaReal">159 / 158</span>
+                  <span id="subCampoMetaReal">159 realizados de 158 meta</span>
                   <span class="pill-up" id="badgeCampoStatus">+1 SUPERÁVIT</span>
                 </div>
               </div>
@@ -2664,15 +1278,15 @@
             <div class="card-surface kpi-card state-gap" id="cardKpiBase" style="--seq-delay: -7.1s;">
               <div class="card-body">
                 <div class="kpi-label-top">
-                  <span>Base</span>
+                  <span>Inspeções de Base</span>
                   <span class="kpi-icon-pill rose" id="icoKpiBase">
                     <svg class="ui-ico" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
                   </span>
                 </div>
                 <div class="kpi-val-main c-rose" id="kpiPctBase">86,3%</div>
-                <div class="kpi-sub-effort" id="subEsforcoBase">Faltam 14 (+15,9% rec. p/ zerar)</div>
+                <div class="kpi-sub-effort" id="subEsforcoBase">Precisa de +15,9% sobre o realizado para zerar o gap</div>
                 <div class="kpi-footer-meta">
-                  <span id="subBaseMetaReal">88 / 102</span>
+                  <span id="subBaseMetaReal">88 realizados de 102 meta</span>
                   <span class="pill-down" id="badgeBaseStatus">-14 GAP</span>
                 </div>
               </div>
@@ -2686,33 +1300,33 @@
             <div class="card-body">
               <div class="chart-header-bar tabular">
                 <div>
-                  <div class="card-header-sub" id="tituloCurva">Meta vs. Realizado por Supervisor</div>
+                  <div class="card-header-sub" id="tituloCurva">Comparativo Meta vs. Realizado por Supervisor</div>
                   <div style="display:flex; align-items:center; gap:10px; margin-top:4px; flex-wrap:wrap;">
                     <span style="font-size:22px; font-weight:900; letter-spacing:-0.4px;" id="valorDestaqueCurva">247 insp.</span>
                     <span class="pill-down" id="badgeDeltaCurva">95,0% (-13)</span>
                   </div>
                   <div class="line-legend-inline">
                     <span><i class="dot-emerald"></i> Superávit (≥ Meta)</span>
-                    <span><i class="dot-rose"></i> Gap (&lt; Meta)</span>
+                    <span><i class="dot-rose"></i> Gap Negativo (&lt; Meta)</span>
                     <span><i class="dot-prev"></i> Meta</span>
                   </div>
                 </div>
 
                 <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                  <button type="button" class="btn-chart-label" data-chart-label="principal" title="Mostrar ou ocultar rótulos">
+                  <button type="button" class="btn-chart-label" data-chart-label="principal" title="Mostrar ou ocultar rótulos deste gráfico">
                     <svg class="ui-ico" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
                     <span>Rótulos</span>
                   </button>
 
                   <div class="seg-group" id="seletorSerie">
-                    <button type="button" class="seg-btn active" data-serie="supervisor">Supervisor</button>
-                    <button type="button" class="seg-btn" data-serie="mes">Mês</button>
-                    <button type="button" class="seg-btn" data-serie="saldo">Saldo</button>
+                    <button type="button" class="seg-btn active" data-serie="supervisor">Por Supervisor</button>
+                    <button type="button" class="seg-btn" data-serie="mes">Por Mês</button>
+                    <button type="button" class="seg-btn" data-serie="saldo">Saldo Líquido</button>
                   </div>
                 </div>
               </div>
 
-              <div style="height: 250px; width: 100%;">
+              <div style="height: 255px; width: 100%;">
                 <canvas id="chartInspecoesPrincipal"></canvas>
               </div>
             </div>
@@ -2721,41 +1335,41 @@
       </div>
 
       <div class="right-column">
-        <!-- LEITURA GERENCIAL & DESTAQUES -->
+        <!-- LEITURA GERENCIAL & DESVIOS CRÍTICOS -->
         <div class="card-3d-wrap">
           <div class="card-surface chart-card">
             <div class="card-body tabular">
               <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; gap:8px;">
                 <span class="card-header-title" style="color:var(--bp-azul-glow);">
                   <svg class="ui-ico" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
-                  Leitura Gerencial
+                  Leitura Gerencial (IA)
                 </span>
-                <span class="pill-down" id="pctGlobalSideTxt">95,0%</span>
+                <span class="pill-down" id="pctGlobalSideTxt">95,0% global</span>
               </div>
 
               <div style="display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap;">
                 <span style="font-size:22px; font-weight:900; letter-spacing:-0.4px;" id="kpiRealizadoSide">247</span>
-                <span style="font-size:11px; color:var(--bp-muted);" id="statusRitmoTxt">2/7 ≥ Meta</span>
+                <span style="font-size:11px; color:var(--bp-muted);" id="statusRitmoTxt">Campo +1 · Base -14</span>
               </div>
 
               <div class="ai-box" id="textoInsightIA">
-                Carregando leitura gerencial...
+                Carregando leitura gerencial das inspeções de Campo e Base...
               </div>
 
               <div class="desvio-pills-row">
                 <div class="desvio-mini-card surplus-box" id="boxMaiorSuperavit">
-                  <div style="font-size:9.5px; font-weight:800; color:var(--bp-emerald-bright); text-transform:uppercase;">Melhor Desempenho / Superávit</div>
+                  <div style="font-size:9.5px; font-weight:800; color:var(--bp-emerald-bright); text-transform:uppercase;">Maior Superávit</div>
                   <div style="font-weight:800; color:var(--bp-gelo); margin-top:2px;" id="txtMaiorSuperavit">--</div>
                 </div>
                 <div class="desvio-mini-card gap-box" id="boxMaiorGap">
-                  <div style="font-size:9.5px; font-weight:800; color:var(--bp-rose-bright); text-transform:uppercase;">Maior Gap</div>
+                  <div style="font-size:9.5px; font-weight:800; color:var(--bp-rose-bright); text-transform:uppercase;">Maior Gap Negativo</div>
                   <div style="font-weight:800; color:var(--bp-gelo); margin-top:2px;" id="txtMaiorGap">--</div>
                 </div>
               </div>
 
               <button type="button" class="btn-ai-refresh" id="btnGerarInsightIA">
                 <svg class="ui-ico" viewBox="0 0 24 24"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
-                Alternar Leitura
+                Alternar Ângulo Gerencial
               </button>
             </div>
           </div>
@@ -2767,7 +1381,7 @@
             <div class="card-body tabular">
               <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
                 <span class="card-header-title">Supervisores</span>
-                <span class="card-header-sub" id="lblContagemSupCard">2/7 acima da média/meta</span>
+                <span class="card-header-sub" id="lblContagemSupCard">2/7 ≥ Meta · Clique p/ filtrar</span>
               </div>
 
               <div class="sup-profile-spotlight" id="supSpotlightCard">
@@ -2777,9 +1391,9 @@
                     <span class="sup-photo-initials" id="supPhotoInitials">SP</span>
                   </div>
                   <div style="min-width:0;">
-                    <div class="sup-profile-name" id="supSpotlightName">Visão Geral</div>
-                    <div class="sup-profile-role" id="supSpotlightRole">Score &amp; Desempenho</div>
-                    <div class="sup-profile-meta" id="supSpotlightMeta">Clique em um supervisor</div>
+                    <div class="sup-profile-name" id="supSpotlightName">Visão Geral · Supervisão</div>
+                    <div class="sup-profile-role" id="supSpotlightRole">Inspeções Campo &amp; Base · Ellca</div>
+                    <div class="sup-profile-meta" id="supSpotlightMeta">Selecione um supervisor abaixo</div>
                   </div>
                 </div>
                 <div class="sup-profile-right">
@@ -2801,8 +1415,8 @@
         <div class="card-surface chart-card" id="cardGaugeAderencia">
           <div class="card-body">
             <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
-              <span class="card-header-title">Aderência &amp; Score</span>
-              <span class="card-header-sub" style="color:var(--bp-azul-glow);" id="gaugeScoreTag">Score 95,0</span>
+              <span class="card-header-title">Velocímetro de Aderência</span>
+              <span class="card-header-sub" style="color:var(--bp-azul-glow);">Meta 100%</span>
             </div>
 
             <div class="gauge-box">
@@ -2816,18 +1430,18 @@
                 </svg>
                 <div class="gauge-center-txt">
                   <div class="gauge-pct" id="gaugePctValue">95,0%</div>
-                  <div class="gauge-sub" id="gaugeSubLabel">Gap na Meta</div>
+                  <div class="gauge-sub" id="gaugeSubLabel">Aderência Meta</div>
                 </div>
               </div>
 
               <div class="gauge-bottom-pair">
                 <div>
-                  <strong class="c-rose" id="gaugeSaldoTxt">-13 (+5,3%)</strong>
-                  <div style="font-size:10px; color:var(--bp-muted);">Saldo / Recuperação</div>
+                  <strong class="c-rose" id="gaugeSaldoTxt">-13</strong>
+                  <div style="font-size:10px; color:var(--bp-muted);">Saldo / Esforço</div>
                 </div>
                 <div>
-                  <strong class="c-blue" id="gaugeAcimaTxt">2 de 7</strong>
-                  <div style="font-size:10px; color:var(--bp-muted);">Acima da Meta</div>
+                  <strong class="c-blue" id="gaugeRealMetaTxt">247 / 260</strong>
+                  <div style="font-size:10px; color:var(--bp-muted);">Realizado / Meta</div>
                 </div>
               </div>
             </div>
@@ -2839,7 +1453,7 @@
         <div class="card-surface chart-card">
           <div class="card-body">
             <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
-              <span class="card-header-title">Campo vs. Base</span>
+              <span class="card-header-title">Participação Campo vs. Base</span>
               <span class="card-header-sub" style="background:var(--bp-surface-solid); border:1px solid var(--bp-borda-gelo); padding:3px 9px; border-radius:7px;">Realizado</span>
             </div>
 
@@ -2862,8 +1476,8 @@
         <div class="card-surface chart-card">
           <div class="card-body">
             <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
-              <span class="card-header-title">Ranking Supervisores</span>
-              <button type="button" class="btn-chart-label" data-chart-label="barrasSup" title="Mostrar ou ocultar rótulos">
+              <span class="card-header-title">Ranking Supervisores (Realizado)</span>
+              <button type="button" class="btn-chart-label" data-chart-label="barrasSup" title="Mostrar ou ocultar rótulos deste gráfico">
                 <svg class="ui-ico" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
                 <span>Rótulos</span>
               </button>
@@ -2883,7 +1497,7 @@
           <div class="card-body">
             <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
               <span class="card-header-title">Evolução Mensal: Campo vs. Base</span>
-              <button type="button" class="btn-chart-label" data-chart-label="evolMensal" title="Mostrar ou ocultar rótulos">
+              <button type="button" class="btn-chart-label" data-chart-label="evolMensal" title="Mostrar ou ocultar rótulos deste gráfico">
                 <svg class="ui-ico" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
                 <span>Rótulos</span>
               </button>
@@ -2899,8 +1513,8 @@
         <div class="card-surface chart-card">
           <div class="card-body">
             <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
-              <span class="card-header-title">% Aderência por Supervisor (Meta 100%)</span>
-              <button type="button" class="btn-chart-label" data-chart-label="aderSup" title="Mostrar ou ocultar rótulos">
+              <span class="card-header-title">% Aderência por Supervisor (Linha Meta 100%)</span>
+              <button type="button" class="btn-chart-label" data-chart-label="aderSup" title="Mostrar ou ocultar rótulos deste gráfico">
                 <svg class="ui-ico" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
                 <span>Rótulos</span>
               </button>
@@ -2913,14 +1527,14 @@
       </div>
     </div>
 
-    <!-- 7. TABELA GERENCIAL ENXUTA -->
+    <!-- 7. TABELA GERENCIAL CONSOLIDADA -->
     <div class="card-3d-wrap">
       <div class="card-surface chart-card">
         <div class="card-body tabular">
           <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
             <div>
-              <span class="card-header-title">Consolidado por Supervisor &amp; Período</span>
-              <div class="card-header-sub">Destaques automáticos de maior superávit e maior gap · Clique nos títulos para ordenar</div>
+              <span class="card-header-title">Detalhamento Gerencial &amp; Esforço de Recuperação</span>
+              <div class="card-header-sub">Maior superávit e maior gap sinalizados automaticamente · Clique nos títulos para ordenar</div>
             </div>
             <span class="card-header-sub" id="qtdLinhasTabela">0 registros</span>
           </div>
@@ -2928,7 +1542,7 @@
           <div class="table-wrap">
             <div class="table-watermark" aria-hidden="true">
               <div class="table-watermark-inner">
-                <img src="../logo_ellca.png" alt=""
+                <img src="../logo_ellca.jpg" alt=""
                      onload="this.style.display='block'; this.nextElementSibling.style.display='none';"
                      onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
                 <span class="table-watermark-fallback">ELLCA</span>
@@ -2940,15 +1554,18 @@
                 <tr>
                   <th data-sort="mes">Mês</th>
                   <th data-sort="supervisor">Supervisor</th>
-                  <th class="num" data-sort="realCampo">Campo</th>
-                  <th class="num" data-sort="realBase">Base</th>
-                  <th class="num" data-sort="metaTotal">Meta</th>
-                  <th class="num" data-sort="realTotal">Realizado</th>
-                  <th class="num" data-sort="pctTotal">% Ader.</th>
+                  <th class="num" data-sort="metaCampo">Meta Campo</th>
+                  <th class="num" data-sort="realCampo">Real Campo</th>
+                  <th class="num" data-sort="pctCampo">% Campo</th>
+                  <th class="num" data-sort="metaBase">Meta Base</th>
+                  <th class="num" data-sort="realBase">Real Base</th>
+                  <th class="num" data-sort="pctBase">% Base</th>
+                  <th class="num" data-sort="metaTotal">Meta Total</th>
+                  <th class="num" data-sort="realTotal">Real Total</th>
+                  <th class="num" data-sort="pctTotal">% Total</th>
                   <th class="num" data-sort="saldoTotal">Saldo</th>
-                  <th class="num" data-sort="esforcoRecPct">% Recup.</th>
-                  <th class="num" data-sort="score">Score</th>
-                  <th class="center" data-sort="status">Destaque</th>
+                  <th class="num" data-sort="esforcoRecPct">% Recuperação</th>
+                  <th class="center" data-sort="status">Status / Desvio</th>
                 </tr>
               </thead>
               <tbody id="tbodyInspecoes"></tbody>
@@ -2974,13 +1591,7 @@
   </div>
 
 <script>
-  /**
-   * URL configurável da API / WebApp (Google Apps Script / endpoint JSON).
-   * Quando vazia ou indisponível, o painel utiliza automaticamente a base local embutida
-   * e sinaliza no cabeçalho ("Base Local / Fallback").
-   */
   const API_URL = "";
-
   const FOTOS_SUPERVISORES = {};
 
   const SVG_ICONS = {
@@ -2988,13 +1599,12 @@
     moon: `<svg class="ui-ico" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`,
     eye: `<svg class="ui-ico" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`,
     eyeOff: `<svg class="ui-ico" viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M1 1l22 22"/></svg>`,
-    refresh: `<svg class="ui-ico" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8M21 3v5h-5"/></svg>`,
     trendUp: `<svg class="ui-ico" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>`,
     trendDown: `<svg class="ui-ico" viewBox="0 0 24 24"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></svg>`
   };
 
   /**
-   * Dataset embutido (NOVEMBRO e DEZEMBRO 2026):
+   * Dataset (NOVEMBRO e DEZEMBRO 2026):
    * Campo: Meta 158 / Real 159 (Saldo +1)
    * Base:  Meta 102 / Real 88  (Saldo -14)
    * Total: Meta 260 / Real 247 (Saldo -13)
@@ -3115,10 +1725,6 @@
   const fmtPct = (v) => `${fmtDec1(v)}%`;
   const fmtSaldo = (v) => `${Number(v) > 0 ? "+" : ""}${Number(v || 0).toLocaleString("pt-BR")}`;
 
-  /**
-   * Calcula o percentual de esforço necessário sobre o realizado atual para zerar o gap:
-   * ((Meta - Realizado) / Realizado) * 100 quando Realizado > 0 e Meta > Realizado.
-   */
   function calcularEsforcoRecuperacaoPct(meta, realizado) {
     const m = Number(meta || 0);
     const r = Number(realizado || 0);
@@ -3128,27 +1734,20 @@
     return 0;
   }
 
-  function calcularScoreDesempenho(pct, saldo) {
-    const basePct = Number(pct || 0);
-    const bonusSaldo = saldo > 0 ? Math.min(saldo * 0.5, 10) : 0;
-    return Number((basePct + bonusSaldo).toFixed(1));
-  }
-
-  function formatarTextoEsforco(meta, realizado) {
+  function formatarTextoEsforco(meta, realizado, rotuloAlvo = "zerar o gap") {
     const m = Number(meta || 0);
     const r = Number(realizado || 0);
     if (r >= m) {
       const sup = r - m;
       return sup > 0
-        ? `Passou +${fmtInt(sup)} da meta`
-        : `Meta 100% atingida`;
+        ? `Meta atingida · Superávit de +${fmtInt(sup)}`
+        : `Meta 100% atingida (sem gap)`;
     }
-    const faltam = m - r;
-    if (r > 0) {
+    if (r > 0 && m > r) {
       const pctRec = calcularEsforcoRecuperacaoPct(m, r);
-      return `Faltam ${fmtInt(faltam)} (+${fmtDec1(pctRec)}% rec. p/ zerar)`;
+      return `Precisa de +${fmtDec1(pctRec)}% sobre o realizado para ${rotuloAlvo}`;
     }
-    return `Faltam ${fmtInt(faltam)} na meta`;
+    return `Sem realizado para base de cálculo (+${fmtInt(m - r)} pendentes)`;
   }
 
   function classificarStatus(pct) {
@@ -3408,7 +2007,6 @@
       const pctBase   = metaBase > 0 ? (realBase / metaBase) * 100 : 0;
       const pctTotal  = metaTotal > 0 ? (realTotal / metaTotal) * 100 : 0;
       const saldoTotal = realTotal - metaTotal;
-      const esforcoRecPct = calcularEsforcoRecuperacaoPct(metaTotal, realTotal);
       return {
         ano: Number(r.ano ?? r["ANO"] ?? 2026),
         mes: String(r.mes ?? r["MÊS"] ?? r["MES"] ?? "").trim().toUpperCase(),
@@ -3425,18 +2023,30 @@
         realTotal,
         pctTotal,
         saldoTotal,
-        esforcoRecPct,
-        score: calcularScoreDesempenho(pctTotal, saldoTotal),
+        esforcoRecPct: calcularEsforcoRecuperacaoPct(metaTotal, realTotal),
         status: classificarStatus(pctTotal)
       };
     }).filter(r => r.supervisor && r.mes);
   }
 
-  function carregarDados() {
-    rawInspecoes = normalizarRegistros(DADOS_INICIAIS_INSPECOES);
+  async function carregarDados() {
+    try {
+      if (API_URL && API_URL.trim() !== "") {
+        const resp = await fetch(API_URL, { cache: "no-store" });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const json = await resp.json();
+        const fonte = Array.isArray(json) ? json : (json.inspecoes || json.dados || []);
+        if (!fonte.length) throw new Error("Resposta vazia da API");
+        rawInspecoes = normalizarRegistros(fonte);
+      } else {
+        rawInspecoes = normalizarRegistros(DADOS_INICIAIS_INSPECOES);
+      }
+    } catch (err) {
+      rawInspecoes = normalizarRegistros(DADOS_INICIAIS_INSPECOES);
+    }
+
     popularFiltros();
     atualizarDashboard();
-    mostrarToast("Painel atualizado.");
   }
 
   function popularFiltros() {
@@ -3523,7 +2133,6 @@
     const esforcoRecuperacaoGeral = calcularEsforcoRecuperacaoPct(metaExibida, realizadoExibido);
     const esforcoRecuperacaoCampo = calcularEsforcoRecuperacaoPct(sumMetaCampo, sumRealCampo);
     const esforcoRecuperacaoBase  = calcularEsforcoRecuperacaoPct(sumMetaBase, sumRealBase);
-    const scoreGeral = calcularScoreDesempenho(aderenciaExibida, saldoExibido);
 
     const isSuperavitGeral = saldoExibido >= 0;
     const isSuperavitCampo = saldoCampo >= 0;
@@ -3551,13 +2160,6 @@
       s.meses.add(r.mes);
     });
 
-    const mediaRealSup = porSupMap.size > 0
-      ? Array.from(porSupMap.values()).reduce((acc, s) => {
-          const val = modalidade === "CAMPO" ? s.realCampo : (modalidade === "BASE" ? s.realBase : s.realTotal);
-          return acc + val;
-        }, 0) / porSupMap.size
-      : 0;
-
     const listaSupervisores = Array.from(porSupMap.values()).map(s => {
       const pctCampo = s.metaCampo > 0 ? (s.realCampo / s.metaCampo) * 100 : 0;
       const pctBase  = s.metaBase > 0 ? (s.realBase / s.metaBase) * 100 : 0;
@@ -3574,7 +2176,6 @@
       }
 
       const esforcoRecSup = calcularEsforcoRecuperacaoPct(metaMod, realMod);
-      const scoreSup = calcularScoreDesempenho(pctMod, saldoMod);
 
       return {
         ...s,
@@ -3582,9 +2183,7 @@
         saldoCampo: saldoCampoSup, saldoBase: saldoBaseSup, saldoTotal: saldoTotalSup,
         metaMod, realMod, pctMod, saldoMod,
         esforcoRecSup,
-        score: scoreSup,
         acimaMeta: realMod >= metaMod && metaMod > 0,
-        acimaMedia: realMod >= mediaRealSup,
         status: classificarStatus(pctMod)
       };
     });
@@ -3592,42 +2191,41 @@
     const qtdSupTotal = listaSupervisores.length;
     const qtdSupAcima = listaSupervisores.filter(s => s.acimaMeta).length;
     const qtdSupAbaixo = Math.max(0, qtdSupTotal - qtdSupAcima);
-    const qtdSupAcimaMedia = listaSupervisores.filter(s => s.acimaMedia).length;
 
-    const melhorDesempenhoSup = [...listaSupervisores].sort((a, b) => b.score - a.score || b.saldoMod - a.saldoMod)[0] || null;
     const comSuperavit = listaSupervisores.filter(s => s.saldoMod > 0).sort((a, b) => b.saldoMod - a.saldoMod);
     const comGap = listaSupervisores.filter(s => s.saldoMod < 0).sort((a, b) => a.saldoMod - b.saldoMod);
-    const maiorSuperavitSup = comSuperavit[0] || melhorDesempenhoSup;
+    const maiorSuperavitSup = comSuperavit[0] || null;
     const maiorGapSup = comGap[0] || null;
 
-    // Badges superiores enxutos
+    // Badges superiores
     const badgeCampoEl = document.getElementById("badgeCampoResumo");
     badgeCampoEl.className = `dias-badge-item ${isSuperavitCampo ? "is-surplus" : "is-gap"}`;
-    const campoRecTxt = !isSuperavitCampo && esforcoRecuperacaoCampo > 0 ? ` · +${fmtDec1(esforcoRecuperacaoCampo)}%` : "";
+    const campoRecSuffix = !isSuperavitCampo && esforcoRecuperacaoCampo > 0 ? ` · +${fmtDec1(esforcoRecuperacaoCampo)}% rec.` : "";
     badgeCampoEl.querySelector("span").textContent =
-      `Campo: ${fmtInt(sumRealCampo)}/${fmtInt(sumMetaCampo)} (${fmtSaldo(saldoCampo)}${campoRecTxt})`;
+      `Campo: ${fmtInt(sumRealCampo)}/${fmtInt(sumMetaCampo)} (${fmtPct(pctCampoGlobal)} · ${fmtSaldo(saldoCampo)}${campoRecSuffix})`;
 
     const badgeBaseEl = document.getElementById("badgeBaseResumo");
     badgeBaseEl.className = `dias-badge-item ${isSuperavitBase ? "is-surplus" : "is-gap"}`;
-    const baseRecTxt = !isSuperavitBase && esforcoRecuperacaoBase > 0 ? ` · +${fmtDec1(esforcoRecuperacaoBase)}%` : "";
+    const baseRecSuffix = !isSuperavitBase && esforcoRecuperacaoBase > 0 ? ` · +${fmtDec1(esforcoRecuperacaoBase)}% rec.` : "";
     badgeBaseEl.querySelector("span").textContent =
-      `Base: ${fmtInt(sumRealBase)}/${fmtInt(sumMetaBase)} (${fmtSaldo(saldoBase)}${baseRecTxt})`;
+      `Base: ${fmtInt(sumRealBase)}/${fmtInt(sumMetaBase)} (${fmtPct(pctBaseGlobal)} · ${fmtSaldo(saldoBase)}${baseRecSuffix})`;
 
     document.getElementById("txtSupervisoresMeta").textContent =
-      `${qtdSupAcima} de ${qtdSupTotal} acima da meta`;
+      `${qtdSupAcima} de ${qtdSupTotal} acima da meta (${qtdSupAbaixo} abaixo)`;
     document.getElementById("lblContagemSupCard").textContent =
-      `${qtdSupAcima}/${qtdSupTotal} ≥ Meta · ${qtdSupAcimaMedia}/${qtdSupTotal} ≥ Média`;
+      `${qtdSupAcima}/${qtdSupTotal} ≥ Meta · Clique p/ filtrar`;
 
-    // KPI Cards enxutos
+    // KPI Cards
     document.getElementById("kpiMeta").textContent = fmtInt(metaExibida);
+    const selMod = document.getElementById("filtroModalidade");
+    document.getElementById("subMetaEscopo").textContent = `Escopo: ${selMod.options[selMod.selectedIndex].text}`;
     document.getElementById("subMetaDetalhe").textContent = `${fmtInt(sumMetaCampo)} Campo · ${fmtInt(sumMetaBase)} Base`;
-    document.getElementById("subScoreMedio").textContent = `Score: ${fmtDec1(scoreGeral)}`;
-    document.getElementById("subQtdRegistros").textContent = `${filtrados.length} reg.`;
+    document.getElementById("subQtdRegistros").textContent = `${filtrados.length} registros`;
 
     document.getElementById("kpiRealizado").textContent = fmtInt(realizadoExibido);
     document.getElementById("kpiRealizadoSide").textContent = fmtInt(realizadoExibido);
     document.getElementById("subConsistenciaSup").textContent =
-      `${qtdSupAcima} de ${qtdSupTotal} acima da meta (${qtdSupAbaixo} abaixo)`;
+      `${qtdSupAcima} de ${qtdSupTotal} supervisores acima da meta (≥100%)`;
     document.getElementById("subRealDetalhe").textContent = `${fmtInt(sumRealCampo)} Campo · ${fmtInt(sumRealBase)} Base`;
 
     const badgeAder = document.getElementById("badgeAderenciaKpi");
@@ -3647,13 +2245,13 @@
     kpiSaldoEl.textContent = fmtSaldo(saldoExibido);
     kpiSaldoEl.className = `kpi-val-main ${isSuperavitGeral ? "c-emerald" : "c-rose"}`;
     document.getElementById("subEsforcoRecuperacao").textContent =
-      formatarTextoEsforco(metaExibida, realizadoExibido);
+      formatarTextoEsforco(metaExibida, realizadoExibido, "zerar o gap");
     document.getElementById("subSaldoDetalhe").textContent = `Campo ${fmtSaldo(saldoCampo)} · Base ${fmtSaldo(saldoBase)}`;
 
     const badgeStatusEl = document.getElementById("badgeStatusKpi");
     badgeStatusEl.textContent = isSuperavitGeral
       ? "SUPERÁVIT"
-      : (esforcoRecuperacaoGeral > 0 ? `+${fmtDec1(esforcoRecuperacaoGeral)}% REC.` : "GAP");
+      : (esforcoRecuperacaoGeral > 0 ? `+${fmtDec1(esforcoRecuperacaoGeral)}% REC.` : "GAP NEGATIVO");
     badgeStatusEl.className = (isSuperavitGeral ? "pill-up" : "pill-down") + " tabular";
 
     // Card Campo
@@ -3664,8 +2262,9 @@
     const kpiPctCampoEl = document.getElementById("kpiPctCampo");
     kpiPctCampoEl.textContent = fmtPct(pctCampoGlobal);
     kpiPctCampoEl.className = `kpi-val-main ${isSuperavitCampo ? "c-emerald" : "c-rose"}`;
-    document.getElementById("subEsforcoCampo").textContent = formatarTextoEsforco(sumMetaCampo, sumRealCampo);
-    document.getElementById("subCampoMetaReal").textContent = `${fmtInt(sumRealCampo)} / ${fmtInt(sumMetaCampo)}`;
+    document.getElementById("subEsforcoCampo").textContent =
+      formatarTextoEsforco(sumMetaCampo, sumRealCampo, "zerar o gap de Campo");
+    document.getElementById("subCampoMetaReal").textContent = `${fmtInt(sumRealCampo)} realizados de ${fmtInt(sumMetaCampo)} meta`;
     const bCampo = document.getElementById("badgeCampoStatus");
     bCampo.textContent = `${fmtSaldo(saldoCampo)} ${isSuperavitCampo ? "SUPERÁVIT" : "GAP"}`;
     bCampo.className = (isSuperavitCampo ? "pill-up" : "pill-down") + " tabular";
@@ -3678,27 +2277,28 @@
     const kpiPctBaseEl = document.getElementById("kpiPctBase");
     kpiPctBaseEl.textContent = fmtPct(pctBaseGlobal);
     kpiPctBaseEl.className = `kpi-val-main ${isSuperavitBase ? "c-emerald" : "c-rose"}`;
-    document.getElementById("subEsforcoBase").textContent = formatarTextoEsforco(sumMetaBase, sumRealBase);
-    document.getElementById("subBaseMetaReal").textContent = `${fmtInt(sumRealBase)} / ${fmtInt(sumMetaBase)}`;
+    document.getElementById("subEsforcoBase").textContent =
+      formatarTextoEsforco(sumMetaBase, sumRealBase, "zerar o gap na Base");
+    document.getElementById("subBaseMetaReal").textContent = `${fmtInt(sumRealBase)} realizados de ${fmtInt(sumMetaBase)} meta`;
     const bBase = document.getElementById("badgeBaseStatus");
     bBase.textContent = `${fmtSaldo(saldoBase)} ${isSuperavitBase ? "SUPERÁVIT" : "GAP"}`;
     bBase.className = (isSuperavitBase ? "pill-up" : "pill-down") + " tabular";
 
-    // Side IA & Destaques
-    document.getElementById("pctGlobalSideTxt").textContent = fmtPct(aderenciaExibida);
+    // Side IA & Desvios Críticos
+    document.getElementById("pctGlobalSideTxt").textContent = `${fmtPct(aderenciaExibida)} global`;
     document.getElementById("pctGlobalSideTxt").className = (isSuperavitGeral ? "pill-up" : "pill-down") + " tabular";
-    document.getElementById("statusRitmoTxt").textContent = `${qtdSupAcima}/${qtdSupTotal} ≥ Meta · Score ${fmtDec1(scoreGeral)}`;
+    document.getElementById("statusRitmoTxt").textContent =
+      `Campo ${fmtSaldo(saldoCampo)} · Base ${fmtSaldo(saldoBase)} · ${qtdSupAcima}/${qtdSupTotal} ≥ Meta`;
 
-    document.getElementById("txtMaiorSuperavit").textContent = melhorDesempenhoSup
-      ? `${melhorDesempenhoSup.supervisor} (${fmtSaldo(melhorDesempenhoSup.saldoMod)} · Score ${fmtDec1(melhorDesempenhoSup.score)})`
-      : "--";
+    document.getElementById("txtMaiorSuperavit").textContent = maiorSuperavitSup
+      ? `${maiorSuperavitSup.supervisor} (${fmtSaldo(maiorSuperavitSup.saldoMod)} · ${fmtPct(maiorSuperavitSup.pctMod)})`
+      : "Nenhum supervisor com superávit";
 
     document.getElementById("txtMaiorGap").textContent = maiorGapSup
-      ? `${maiorGapSup.supervisor} (${fmtSaldo(maiorGapSup.saldoMod)}${maiorGapSup.esforcoRecSup > 0 ? ` · +${fmtDec1(maiorGapSup.esforcoRecSup)}%` : ""})`
-      : "Sem gap";
+      ? `${maiorGapSup.supervisor} (${fmtSaldo(maiorGapSup.saldoMod)}${maiorGapSup.esforcoRecSup > 0 ? ` · +${fmtDec1(maiorGapSup.esforcoRecSup)}% rec.` : ""})`
+      : "Nenhum gap negativo";
 
     // Velocímetro
-    document.getElementById("gaugeScoreTag").textContent = `Score ${fmtDec1(scoreGeral)}`;
     const arcoLen = 314;
     const fracAder = Math.min(Math.max(aderenciaExibida / 100, 0), 1);
     const arcEl = document.getElementById("gaugeArcPath");
@@ -3707,7 +2307,7 @@
 
     document.getElementById("gaugePctValue").textContent = fmtPct(aderenciaExibida);
     const gSub = document.getElementById("gaugeSubLabel");
-    gSub.textContent = isSuperavitGeral ? "Superávit" : "Gap na Meta";
+    gSub.textContent = isSuperavitGeral ? "Superávit Meta" : "Gap na Meta";
     gSub.style.color = isSuperavitGeral ? "var(--bp-emerald-bright)" : "var(--bp-rose-bright)";
 
     const gSaldo = document.getElementById("gaugeSaldoTxt");
@@ -3716,22 +2316,19 @@
       : fmtSaldo(saldoExibido);
     gSaldo.className = isSuperavitGeral ? "c-emerald" : "c-rose";
 
-    document.getElementById("gaugeAcimaTxt").textContent = `${qtdSupAcima} de ${qtdSupTotal}`;
+    const gRealMeta = document.getElementById("gaugeRealMetaTxt");
+    gRealMeta.textContent = `${fmtInt(realizadoExibido)} / ${fmtInt(metaExibida)}`;
+    gRealMeta.className = isSuperavitGeral ? "c-emerald" : "c-blue";
 
     ultimoEstado = {
       filtrados,
       listaSupervisores,
       modalidade,
-      mediaRealSup,
-      scoreGeral,
       esforcoRecuperacaoGeral,
       esforcoRecuperacaoCampo,
       esforcoRecuperacaoBase,
       qtdSupAcima,
-      qtdSupAbaixo,
-      qtdSupAcimaMedia,
       qtdSupTotal,
-      melhorDesempenhoSup,
       maiorSuperavitSup,
       maiorGapSup,
       sumMetaCampo, sumRealCampo, pctCampoGlobal, saldoCampo,
@@ -3745,34 +2342,39 @@
     renderizarBarrasSupervisores(listaSupervisores);
     renderizarEvolucaoMensal(filtrados);
     renderizarAderenciaSupervisor(listaSupervisores);
-    renderizarListaSupervisores(listaSupervisores, melhorDesempenhoSup, maiorGapSup);
-    renderizarTabelaInspecoes(filtrados, modalidade, melhorDesempenhoSup, maiorGapSup);
+    renderizarListaSupervisores(listaSupervisores, maiorSuperavitSup, maiorGapSup);
+    renderizarTabelaInspecoes(filtrados, modalidade, maiorSuperavitSup, maiorGapSup);
   }
 
   function atualizarTextoIA() {
     if (!ultimoEstado) return;
     const {
-      pctCampoGlobal, saldoCampo, esforcoRecuperacaoCampo,
-      pctBaseGlobal, saldoBase, esforcoRecuperacaoBase,
+      sumMetaCampo, sumRealCampo, pctCampoGlobal, saldoCampo, esforcoRecuperacaoCampo,
+      sumMetaBase, sumRealBase, pctBaseGlobal, saldoBase, esforcoRecuperacaoBase,
       aderenciaExibida, saldoExibido, esforcoRecuperacaoGeral,
-      qtdSupAcima, qtdSupAcimaMedia, qtdSupTotal,
-      melhorDesempenhoSup, maiorGapSup, scoreGeral
+      qtdSupAcima, qtdSupTotal,
+      maiorSuperavitSup, maiorGapSup
     } = ultimoEstado;
 
-    const topTxt = melhorDesempenhoSup
-      ? `<strong>${melhorDesempenhoSup.supervisor}</strong> lidera com score <strong>${fmtDec1(melhorDesempenhoSup.score)}</strong> (${fmtSaldo(melhorDesempenhoSup.saldoMod)})`
-      : "sem destaque";
+    const supTxt = maiorSuperavitSup
+      ? `<strong>${maiorSuperavitSup.supervisor}</strong> (${fmtSaldo(maiorSuperavitSup.saldoMod)} · ${fmtPct(maiorSuperavitSup.pctMod)})`
+      : "nenhum superávit isolado";
 
     const gapTxt = maiorGapSup
-      ? `<strong>${maiorGapSup.supervisor}</strong> tem o maior gap (<strong>${fmtSaldo(maiorGapSup.saldoMod)}</strong>${maiorGapSup.esforcoRecSup > 0 ? `, <strong>+${fmtDec1(maiorGapSup.esforcoRecSup)}%</strong> p/ zerar` : ""})`
-      : "nenhum gap";
+      ? `<strong>${maiorGapSup.supervisor}</strong> (${fmtSaldo(maiorGapSup.saldoMod)}${maiorGapSup.esforcoRecSup > 0 ? `, exigindo <strong>+${fmtDec1(maiorGapSup.esforcoRecSup)}%</strong> de recuperação` : ""})`
+      : "nenhum gap negativo";
 
-    const baseRec = esforcoRecuperacaoBase > 0 ? ` (+${fmtDec1(esforcoRecuperacaoBase)}% rec.)` : "";
-    const campoRec = esforcoRecuperacaoCampo > 0 ? ` (+${fmtDec1(esforcoRecuperacaoCampo)}% rec.)` : "";
+    const baseEffortStr = esforcoRecuperacaoBase > 0
+      ? ` — precisa de <strong>+${fmtDec1(esforcoRecuperacaoBase)}%</strong> sobre o realizado para zerar o gap`
+      : "";
+
+    const campoEffortStr = esforcoRecuperacaoCampo > 0
+      ? ` — precisa de <strong>+${fmtDec1(esforcoRecuperacaoCampo)}%</strong> sobre o realizado para zerar o gap`
+      : "";
 
     const leituras = [
-      `<strong>Desempenho &amp; Gaps:</strong> ${topTxt}; ${gapTxt}. <strong>Campo:</strong> ${fmtPct(pctCampoGlobal)} (${fmtSaldo(saldoCampo)}${campoRec}) · <strong>Base:</strong> ${fmtPct(pctBaseGlobal)} (${fmtSaldo(saldoBase)}${baseRec}).`,
-      `<strong>Consistência:</strong> <strong>${qtdSupAcima}/${qtdSupTotal}</strong> acima da meta e <strong>${qtdSupAcimaMedia}/${qtdSupTotal}</strong> acima da média do grupo. Consolidado em <strong>${fmtPct(aderenciaExibida)}</strong> (<strong>${fmtSaldo(saldoExibido)}</strong>${esforcoRecuperacaoGeral > 0 ? ` · +${fmtDec1(esforcoRecuperacaoGeral)}% rec.` : ""}, score <strong>${fmtDec1(scoreGeral)}</strong>).`
+      `<strong>Desvios &amp; Esforço de Recuperação:</strong> <strong>Campo</strong> está em <strong>${fmtPct(pctCampoGlobal)}</strong> (${fmtSaldo(saldoCampo)}${campoEffortStr}). <strong>Base</strong> está em <strong>${fmtPct(pctBaseGlobal)}</strong> (${fmtSaldo(saldoBase)}${baseEffortStr}). Maior superávit: ${supTxt}; maior gap negativo: ${gapTxt}.`,
+      `<strong>Consistência da Equipe &amp; Saldo:</strong> <strong>${qtdSupAcima} de ${qtdSupTotal}</strong> supervisores estão acima da meta (≥100%). Consolidado em <strong>${fmtPct(aderenciaExibida)}</strong> (saldo <strong>${fmtSaldo(saldoExibido)}</strong>${esforcoRecuperacaoGeral > 0 ? `, esforço global de <strong>+${fmtDec1(esforcoRecuperacaoGeral)}%</strong>` : ""}).`
     ];
 
     document.getElementById("textoInsightIA").innerHTML = leituras[variacaoIA % leituras.length];
@@ -3789,9 +2391,9 @@
 
     const {
       filtrados, listaSupervisores, modalidade,
-      scoreGeral, esforcoRecuperacaoGeral: eRecGeral,
+      esforcoRecuperacaoGeral: eRecGeral,
       qtdSupAcima: qAcima, qtdSupTotal: qTotal,
-      melhorDesempenhoSup: mSup, maiorGapSup: mGap,
+      maiorSuperavitSup: mSup, maiorGapSup: mGap,
       sumMetaCampo, sumRealCampo, pctCampoGlobal, saldoCampo,
       sumMetaBase, sumRealBase, pctBaseGlobal, saldoBase,
       metaExibida, realizadoExibido, aderenciaExibida, saldoExibido
@@ -3799,11 +2401,11 @@
 
     const agora = new Date();
     const dataHoraStr = `${agora.toLocaleDateString("pt-BR")} às ${agora.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}`;
-    const docCode = `INSP-${agora.getFullYear()}${String(agora.getMonth() + 1).padStart(2, "0")}${String(agora.getDate()).padStart(2, "0")}`;
+    const docCode = `INSP-${agora.getFullYear()}${String(agora.getMonth() + 1).padStart(2, "0")}${String(agora.getDate()).padStart(2, "0")}-${String(agora.getHours()).padStart(2, "0")}${String(agora.getMinutes()).padStart(2, "0")}`;
 
     document.getElementById("osDocNumero").textContent = docCode;
     document.getElementById("osDocDataHora").textContent = dataHoraStr;
-    document.getElementById("osDocQtd").textContent = `${filtrados.length} reg.`;
+    document.getElementById("osFiltroQtd").textContent = `${filtrados.length} registro(s)`;
 
     document.getElementById("osFiltroAno").textContent = document.getElementById("msLabel_ano").textContent;
     document.getElementById("osFiltroMes").textContent = document.getElementById("msLabel_mes").textContent;
@@ -3812,47 +2414,48 @@
     document.getElementById("osFiltroMod").textContent = selMod.options[selMod.selectedIndex].text;
     const selSt = document.getElementById("filtroStatus");
     document.getElementById("osFiltroStatus").textContent = selSt.options[selSt.selectedIndex].text;
-    document.getElementById("osFiltroQtd").textContent = `${filtrados.length} registro(s)`;
 
     const isSurplusGeral = saldoExibido >= 0;
 
     document.getElementById("osKpiMeta").textContent = fmtInt(metaExibida);
-    document.getElementById("osKpiMetaSub").textContent = `${fmtInt(sumMetaCampo)} C · ${fmtInt(sumMetaBase)} B`;
+    document.getElementById("osKpiMetaSub").textContent = `C: ${fmtInt(sumMetaCampo)} · B: ${fmtInt(sumMetaBase)}`;
 
     document.getElementById("osKpiReal").textContent = fmtInt(realizadoExibido);
-    document.getElementById("osKpiRealSub").textContent = `Score: ${fmtDec1(scoreGeral)}`;
+    document.getElementById("osKpiRealSub").textContent = `C: ${fmtInt(sumRealCampo)} · B: ${fmtInt(sumRealBase)}`;
 
     const elPct = document.getElementById("osKpiPct");
     elPct.textContent = fmtPct(aderenciaExibida);
     elPct.className = `os-kpi-num ${isSurplusGeral ? "os-txt-green" : "os-txt-red"}`;
 
     const elSit = document.getElementById("osKpiSit");
-    elSit.textContent = isSurplusGeral ? "SUPERÁVIT" : "GAP";
+    elSit.textContent = isSurplusGeral ? "SUPERÁVIT" : "GAP NEGATIVO";
     elSit.className = `os-kpi-sub ${isSurplusGeral ? "os-txt-green" : "os-txt-red"}`;
 
     const elSaldo = document.getElementById("osKpiSaldo");
     elSaldo.textContent = fmtSaldo(saldoExibido);
     elSaldo.className = `os-kpi-num ${isSurplusGeral ? "os-txt-green" : "os-txt-red"}`;
     document.getElementById("osKpiEsforcoSub").textContent =
-      eRecGeral > 0 && !isSurplusGeral ? `+${fmtDec1(eRecGeral)}% recup.` : "Sem gap";
+      eRecGeral > 0 && !isSurplusGeral ? `Recup.: +${fmtDec1(eRecGeral)}%` : "Sem gap pendente";
 
     document.getElementById("osKpiSupCount").textContent = `${qAcima}/${qTotal}`;
-    document.getElementById("osKpiSupSub").textContent = `C ${fmtSaldo(saldoCampo)} · B ${fmtSaldo(saldoBase)}`;
+    document.getElementById("osKpiSupSub").textContent = `${Math.max(0, qTotal - qAcima)} abaixo da meta`;
 
-    const topDesc = mSup ? `${mSup.supervisor} (${fmtSaldo(mSup.saldoMod)} · Score ${fmtDec1(mSup.score)})` : "N/A";
+    document.getElementById("osKpiCampoBasePct").textContent = `${fmtPct(pctCampoGlobal)} / ${fmtPct(pctBaseGlobal)}`;
+    document.getElementById("osKpiCampoBaseSub").textContent = `C: ${fmtSaldo(saldoCampo)} · B: ${fmtSaldo(saldoBase)}`;
+
+    const supDesc = mSup ? `${mSup.supervisor} (${fmtSaldo(mSup.saldoMod)} · ${fmtPct(mSup.pctMod)})` : "N/A";
     const gapDesc = mGap ? `${mGap.supervisor} (${fmtSaldo(mGap.saldoMod)}${mGap.esforcoRecSup > 0 ? ` · +${fmtDec1(mGap.esforcoRecSup)}% rec.` : ""})` : "N/A";
 
     document.getElementById("osParecerTexto").innerHTML = `
-      <strong>Campo:</strong> ${fmtPct(pctCampoGlobal)} (${fmtInt(sumRealCampo)}/${fmtInt(sumMetaCampo)}, ${fmtSaldo(saldoCampo)}) ·
-      <strong>Base:</strong> ${fmtPct(pctBaseGlobal)} (${fmtInt(sumRealBase)}/${fmtInt(sumMetaBase)}, ${fmtSaldo(saldoBase)}).<br/>
-      <strong>Melhor desempenho:</strong> ${topDesc} | <strong>Maior gap:</strong> ${gapDesc} | <strong>Consistência:</strong> ${qAcima}/${qTotal} acima da meta.
+      <strong>1. Consolidado &amp; Esforço de Recuperação:</strong> Campo em <strong>${fmtPct(pctCampoGlobal)}</strong> (${fmtInt(sumRealCampo)}/${fmtInt(sumMetaCampo)}, saldo <strong>${fmtSaldo(saldoCampo)}</strong>); Base em <strong>${fmtPct(pctBaseGlobal)}</strong> (${fmtInt(sumRealBase)}/${fmtInt(sumMetaBase)}, saldo <strong>${fmtSaldo(saldoBase)}</strong>${calcularEsforcoRecuperacaoPct(sumMetaBase, sumRealBase) > 0 ? ` — precisa de <strong>+${fmtDec1(calcularEsforcoRecuperacaoPct(sumMetaBase, sumRealBase))}%</strong> sobre o realizado para zerar o gap` : ""}).<br/>
+      <strong>2. Consistência &amp; Desvios Críticos:</strong> <strong>${qAcima} de ${qTotal}</strong> supervisores acima da meta. Maior superávit: <strong>${supDesc}</strong> | Maior gap: <strong>${gapDesc}</strong>.
     `;
 
-    const supsOrdenados = [...listaSupervisores].sort((a, b) => b.score - a.score);
+    const supsOrdenados = [...listaSupervisores].sort((a, b) => b.realMod - a.realMod);
     document.getElementById("osTbodySupervisores").innerHTML = supsOrdenados.map(s => {
       const ok = s.saldoMod >= 0;
       let tag = ok ? "SUPERÁVIT" : "GAP";
-      if (mSup && s.supervisor === mSup.supervisor) tag = "TOP DESEMPENHO";
+      if (mSup && s.supervisor === mSup.supervisor) tag = "MAIOR SUPERÁVIT";
       if (mGap && s.supervisor === mGap.supervisor) tag = "MAIOR GAP";
       return `
         <tr>
@@ -3860,7 +2463,6 @@
           <td class="os-num">${fmtInt(s.metaMod)}</td>
           <td class="os-num"><strong>${fmtInt(s.realMod)}</strong></td>
           <td class="os-num ${ok ? "os-txt-green" : "os-txt-red"}"><strong>${fmtPct(s.pctMod)}</strong></td>
-          <td class="os-num"><strong>${fmtDec1(s.score)}</strong></td>
           <td class="os-num ${ok ? "os-txt-green" : "os-txt-red"}"><strong>${fmtSaldo(s.saldoMod)}</strong></td>
           <td class="os-num ${!ok && s.esforcoRecSup > 0 ? "os-txt-red" : ""}">${!ok && s.esforcoRecSup > 0 ? `+${fmtDec1(s.esforcoRecSup)}%` : "0,0%"}</td>
           <td class="os-center ${ok ? "os-txt-green" : "os-txt-red"}"><strong>${tag}</strong></td>
@@ -3885,6 +2487,9 @@
         modalidade === "CAMPO" ? r.metaCampo : (modalidade === "BASE" ? r.metaBase : r.metaTotal),
         modalidade === "CAMPO" ? r.realCampo : (modalidade === "BASE" ? r.realBase : r.realTotal)
       );
+      let dest = ok ? "Superávit" : "Gap";
+      if (mSup && r.supervisor === mSup.supervisor && ok) dest = "★ Maior Sup.";
+      if (mGap && r.supervisor === mGap.supervisor && !ok) dest = "▼ Maior Gap";
       return `
         <tr>
           <td>${r.mes}</td>
@@ -3896,7 +2501,7 @@
           <td class="os-num ${ok ? "os-txt-green" : "os-txt-red"}">${fmtPct(r.pctTotal)}</td>
           <td class="os-num ${ok ? "os-txt-green" : "os-txt-red"}"><strong>${fmtSaldo(r.saldoTotal)}</strong></td>
           <td class="os-num ${recLinha > 0 ? "os-txt-red" : ""}">${recLinha > 0 ? `+${fmtDec1(recLinha)}%` : "0,0%"}</td>
-          <td class="os-center ${ok ? "os-txt-green" : "os-txt-red"}"><strong>${ok ? "Superávit" : "Gap"}</strong></td>
+          <td class="os-center ${ok ? "os-txt-green" : "os-txt-red"}"><strong>${dest}</strong></td>
         </tr>
       `;
     }).join("");
@@ -3906,7 +2511,7 @@
 
     document.getElementById("osTfootDetalhe").innerHTML = `
       <tr>
-        <td colspan="2">TOTAL</td>
+        <td colspan="2">TOTAL CONSOLIDADO</td>
         <td class="os-num">${fmtInt(tMC)}/${fmtInt(tMB)}</td>
         <td class="os-num">${fmtInt(tRC)}/${fmtInt(tRB)}</td>
         <td class="os-num">${fmtInt(tMT)}</td>
@@ -3947,7 +2552,7 @@
   <style>
     body { font-family: 'Inter', Arial, sans-serif; color: #0f172a; background: #fff; margin: 16px 24px; font-size: 11px; }
     .os-doc-header { display: flex; align-items: center; justify-content: space-between; border: 1.5px solid #0f172a; padding: 8px 12px; margin-bottom: 10px; background: #f8fafc; }
-    .os-doc-logo img { max-height: 44px; width: auto; filter: invert(1) hue-rotate(180deg) contrast(1.15); }
+    .os-doc-logo img { max-height: 44px; width: auto; border-radius: 6px; }
     .os-doc-title-block { text-align: center; flex: 1; padding: 0 10px; border-left: 1px solid #cbd5e1; border-right: 1px solid #cbd5e1; }
     .os-doc-title-block h1 { font-size: 14px; font-weight: 900; margin: 0 0 2px; text-transform: uppercase; }
     .os-doc-title-block p { font-size: 10px; margin: 0; color: #334155; }
@@ -4051,7 +2656,6 @@
     return g;
   }
 
-  function renderizarGraficoPrincipal(filtrados, listaSupervisores, modalidade, realizadoExibido, aderenciaExibida, saldoExibido, runRateProjetado) {
   function renderizarGraficoPrincipal(filtrados, listaSupervisores, modalidade, realizadoExibido, aderenciaExibida, saldoExibido) {
     const ctx = document.getElementById("chartInspecoesPrincipal");
     const pal = getPalette();
@@ -4380,10 +2984,6 @@
     });
   }
 
-  /**
-   * Plugin customizado de linha de referência horizontal em 100% (Meta 100%)
-   * para o gráfico de % Aderência por Supervisor.
-   */
   const linhaMeta100Plugin = {
     id: "linhaMeta100",
     afterDatasetsDraw(chart, _args, pluginOpts) {
@@ -4488,30 +3088,17 @@
     const initEl = document.getElementById("supPhotoInitials");
 
     if (destaque) {
-  function renderizarListaSupervisores(listaSupervisores, melhorDesempenhoSup, maiorGapSup) {
-    const stSup = multiFiltros.supervisor;
-    const isUnicoSup = stSup.selecionados.size === 1;
-    const supUnico = isUnicoSup ? [...stSup.selecionados][0] : null;
-    const linhas = [...listaSupervisores].sort((a, b) => b.score - a.score);
-
-    const destaque = supUnico
-      ? linhas.find(x => x.supervisor === supUnico) || linhas[0]
-      : linhas[0];
-
-    const imgEl = document.getElementById("supPhotoImg");
-    const initEl = document.getElementById("supPhotoInitials");
-
-    if (destaque) {
       const iniciais = destaque.supervisor.split(" ").slice(0, 2).map(p => p[0]).join("") || "SP";
       const isSupSurplus = destaque.saldoMod >= 0;
       document.getElementById("supSpotlightName").textContent = destaque.supervisor;
-      document.getElementById("supSpotlightRole").textContent =
-        `Score ${fmtDec1(destaque.score)} · ${destaque.acimaMedia ? "Acima da média" : "Abaixo da média"}`;
+      document.getElementById("supSpotlightRole").textContent = supUnico
+        ? `Supervisor Selecionado · ${isSupSurplus ? "Acima da Meta" : "Abaixo da Meta"}`
+        : `Maior Volume · ${isSupSurplus ? "Acima da Meta" : "Abaixo da Meta"}`;
       const recDestaque = !isSupSurplus && destaque.esforcoRecSup > 0
         ? ` · +${fmtDec1(destaque.esforcoRecSup)}% rec.`
         : "";
       document.getElementById("supSpotlightMeta").textContent =
-        `Saldo ${fmtSaldo(destaque.saldoMod)}${recDestaque} · C ${fmtSaldo(destaque.saldoCampo)} / B ${fmtSaldo(destaque.saldoBase)}`;
+        `Saldo ${fmtSaldo(destaque.saldoMod)}${recDestaque} · Campo ${fmtSaldo(destaque.saldoCampo)} · Base ${fmtSaldo(destaque.saldoBase)}`;
       document.getElementById("supSpotlightVal").textContent = `${fmtInt(destaque.realMod)} (${fmtSaldo(destaque.saldoMod)})`;
       const spBadge = document.getElementById("supSpotlightBadge");
       spBadge.textContent = fmtPct(destaque.pctMod);
@@ -4531,11 +3118,11 @@
       const fotoSrc = obterCaminhoFotoSupervisor(s.supervisor);
       const isAtivo = stSup.selecionados.size < stSup.disponiveis.length && stSup.selecionados.has(s.supervisor);
       const isSupSurplus = s.saldoMod >= 0;
-      const isTop = melhorDesempenhoSup && s.supervisor === melhorDesempenhoSup.supervisor;
+      const isMaiorSup = maiorSuperavitSup && s.supervisor === maiorSuperavitSup.supervisor;
       const isMaiorGap = maiorGapSup && s.supervisor === maiorGapSup.supervisor;
-      const critBadge = isTop
-        ? `<span class="crit-tag maior-sup">★ Top</span>`
-        : (isMaiorGap ? `<span class="crit-tag maior-gap">▼ Gap</span>` : "");
+      const critBadge = isMaiorSup
+        ? `<span class="crit-tag maior-sup">★ Maior Sup.</span>`
+        : (isMaiorGap ? `<span class="crit-tag maior-gap">▼ Maior Gap</span>` : "");
 
       return `
         <div class="sup-item ${isAtivo ? "active" : ""}" data-sup="${s.supervisor}">
@@ -4549,9 +3136,9 @@
                 ${s.supervisor}${critBadge}
               </div>
               <div style="font-size:10px; color:var(--bp-muted);">
-                Score ${fmtDec1(s.score)} ·
+                Meta: ${fmtInt(s.metaMod)} ·
                 <strong class="${isSupSurplus ? "c-emerald" : "c-rose"}">${fmtSaldo(s.saldoMod)}</strong>
-                ${!isSupSurplus && s.esforcoRecSup > 0 ? `<span class="c-rose"> (+${fmtDec1(s.esforcoRecSup)}%)</span>` : ""}
+                ${!isSupSurplus && s.esforcoRecSup > 0 ? `<span class="c-rose"> (+${fmtDec1(s.esforcoRecSup)}% rec.)</span>` : ""}
               </div>
             </div>
           </div>
@@ -4590,35 +3177,32 @@
         renderizarTabelaInspecoes(
           ultimoEstado.filtrados,
           ultimoEstado.modalidade,
-          ultimoEstado.melhorDesempenhoSup,
+          ultimoEstado.maiorSuperavitSup,
           ultimoEstado.maiorGapSup
         );
       }
     });
   });
 
-  function badgeStatusHtml(saldo, isTop = false, isMaiorGap = false) {
+  function badgeStatusHtml(saldo, isMaiorSup = false, isMaiorGap = false) {
     const baseChip = saldo >= 0
       ? `<span class="status-chip status-atingida">Superávit</span>`
-      : `<span class="status-chip status-nao-atingida">Gap</span>`;
-    if (isTop) return `${baseChip}<span class="crit-tag maior-sup">★ Top</span>`;
-    if (isMaiorGap) return `${baseChip}<span class="crit-tag maior-gap">▼ Gap</span>`;
+      : `<span class="status-chip status-nao-atingida">Gap Negativo</span>`;
+    if (isMaiorSup) return `${baseChip}<span class="crit-tag maior-sup">★ Maior Sup.</span>`;
+    if (isMaiorGap) return `${baseChip}<span class="crit-tag maior-gap">▼ Maior Gap</span>`;
     return baseChip;
   }
 
-  function renderizarTabelaInspecoes(filtrados, modalidade, melhorDesempenhoSup, maiorGapSup) {
+  function renderizarTabelaInspecoes(filtrados, modalidade, maiorSuperavitSup, maiorGapSup) {
     const enriquecidas = filtrados.map(r => {
       const metaRef = modalidade === "CAMPO" ? r.metaCampo : (modalidade === "BASE" ? r.metaBase : r.metaTotal);
       const realRef = modalidade === "CAMPO" ? r.realCampo : (modalidade === "BASE" ? r.realBase : r.realTotal);
-      const pctRef = modalidade === "CAMPO" ? r.pctCampo : (modalidade === "BASE" ? r.pctBase : r.pctTotal);
       const saldoLinha = realRef - metaRef;
       const esforcoRecPct = calcularEsforcoRecuperacaoPct(metaRef, realRef);
-      const scoreLinha = calcularScoreDesempenho(pctRef, saldoLinha);
       return {
         ...r,
         saldoLinha,
-        esforcoRecPct,
-        score: scoreLinha
+        esforcoRecPct
       };
     });
 
@@ -4635,53 +3219,62 @@
 
     document.getElementById("qtdLinhasTabela").textContent = `${ordenadas.length} registros`;
 
-    let tRC = 0, tRB = 0, tMT = 0, tRT = 0, tST = 0;
+    let tMC = 0, tRC = 0, tMB = 0, tRB = 0, tMT = 0, tRT = 0, tST = 0;
 
     document.getElementById("tbodyInspecoes").innerHTML = ordenadas.map(r => {
-      tRC += r.realCampo;
-      tRB += r.realBase;
-      tMT += r.metaTotal;
-      tRT += r.realTotal;
+      tMC += r.metaCampo; tRC += r.realCampo;
+      tMB += r.metaBase;  tRB += r.realBase;
+      tMT += r.metaTotal; tRT += r.realTotal;
       tST += r.saldoTotal;
 
-      const isTop = melhorDesempenhoSup && r.supervisor === melhorDesempenhoSup.supervisor && r.saldoLinha >= 0;
+      const isMaiorSup = maiorSuperavitSup && r.supervisor === maiorSuperavitSup.supervisor && r.saldoLinha > 0;
       const isMaiorGap = maiorGapSup && r.supervisor === maiorGapSup.supervisor && r.saldoLinha < 0;
-      const rowClass = isTop ? "row-crit-surplus" : (isMaiorGap ? "row-crit-gap" : "");
+      const rowClass = isMaiorSup ? "row-crit-surplus" : (isMaiorGap ? "row-crit-gap" : "");
 
       return `
         <tr class="${rowClass}">
           <td>${r.mes}</td>
           <td><strong>${r.supervisor}</strong></td>
+          <td class="num">${fmtInt(r.metaCampo)}</td>
           <td class="num">${fmtInt(r.realCampo)}</td>
+          <td class="num ${r.saldoCampo >= 0 ? "c-emerald" : "c-rose"}" style="font-weight:700;">${fmtPct(r.pctCampo)}</td>
+          <td class="num">${fmtInt(r.metaBase)}</td>
           <td class="num">${fmtInt(r.realBase)}</td>
+          <td class="num ${r.saldoBase >= 0 ? "c-emerald" : "c-rose"}" style="font-weight:700;">${fmtPct(r.pctBase)}</td>
           <td class="num">${fmtInt(r.metaTotal)}</td>
           <td class="num" style="font-weight:800;">${fmtInt(r.realTotal)}</td>
           <td class="num ${r.saldoTotal >= 0 ? "c-emerald" : "c-rose"}" style="font-weight:800;">${fmtPct(r.pctTotal)}</td>
           <td class="num ${r.saldoTotal >= 0 ? "c-emerald" : "c-rose"}" style="font-weight:800;">${fmtSaldo(r.saldoTotal)}</td>
-          <td class="num ${r.esforcoRecPct > 0 ? "c-rose" : ""}" style="font-weight:700;">
+          <td class="num ${r.esforcoRecPct > 0 ? "c-rose" : "c-muted"}" style="font-weight:700;">
             ${r.esforcoRecPct > 0 ? `+${fmtDec1(r.esforcoRecPct)}%` : "0,0%"}
           </td>
-          <td class="num c-blue" style="font-weight:800;">${fmtDec1(r.score)}</td>
-          <td class="center">${badgeStatusHtml(r.saldoLinha, isTop, isMaiorGap)}</td>
+          <td class="center">${badgeStatusHtml(r.saldoLinha, isMaiorSup, isMaiorGap)}</td>
         </tr>
       `;
     }).join("");
 
+    const pC = tMC > 0 ? (tRC / tMC) * 100 : 0;
+    const pB = tMB > 0 ? (tRB / tMB) * 100 : 0;
     const pT = tMT > 0 ? (tRT / tMT) * 100 : 0;
-    const recTotal = calcularEsforcoRecuperacaoPct(tMT, tRT);
-    const scoreTot = calcularScoreDesempenho(pT, tST);
+    const recTotal = calcularEsforcoRecuperacaoPct(
+      modalidade === "CAMPO" ? tMC : (modalidade === "BASE" ? tMB : tMT),
+      modalidade === "CAMPO" ? tRC : (modalidade === "BASE" ? tRB : tRT)
+    );
 
     document.getElementById("tfootInspecoes").innerHTML = `
       <tr>
-        <td colspan="2">TOTAL</td>
+        <td colspan="2">TOTAL GERAL</td>
+        <td class="num">${fmtInt(tMC)}</td>
         <td class="num">${fmtInt(tRC)}</td>
+        <td class="num ${tRC >= tMC ? "c-emerald" : "c-rose"}">${fmtPct(pC)}</td>
+        <td class="num">${fmtInt(tMB)}</td>
         <td class="num">${fmtInt(tRB)}</td>
+        <td class="num ${tRB >= tMB ? "c-emerald" : "c-rose"}">${fmtPct(pB)}</td>
         <td class="num">${fmtInt(tMT)}</td>
         <td class="num">${fmtInt(tRT)}</td>
         <td class="num ${tST >= 0 ? "c-emerald" : "c-rose"}">${fmtPct(pT)}</td>
         <td class="num ${tST >= 0 ? "c-emerald" : "c-rose"}">${fmtSaldo(tST)}</td>
         <td class="num ${recTotal > 0 ? "c-rose" : ""}">${recTotal > 0 ? `+${fmtDec1(recTotal)}%` : "0,0%"}</td>
-        <td class="num c-blue">${fmtDec1(scoreTot)}</td>
         <td class="center">${badgeStatusHtml(tST)}</td>
       </tr>
     `;
@@ -4710,18 +3303,12 @@
     atualizarTextoIA();
   });
 
-  document.getElementById("btnAtualizarDados").addEventListener("click", carregarDados);
-
   document.getElementById("btnToggleMenu").addEventListener("click", () => {
     const hidden = document.body.classList.toggle("menu-hidden");
     document.getElementById("iconToggleMenuWrap").innerHTML = hidden ? SVG_ICONS.eye : SVG_ICONS.eyeOff;
     document.getElementById("txtToggleMenu").textContent = hidden ? "MOSTRAR MENU" : "OCULTAR MENU";
   });
 
-  /**
-   * Exportação CSV com bloco de metadados, filtros ativos, ritmo do período,
-   * origem dos dados e colunas calculadas prontas para Excel / Power BI.
-   */
   document.getElementById("btnExportarCSV").addEventListener("click", () => {
     if (!ultimoEstado || !ultimoEstado.filtrados.length) {
       mostrarToast("Sem dados para exportar.");
@@ -4729,31 +3316,34 @@
     }
 
     const {
-      filtrados, modalidade, scoreGeral,
+      filtrados, modalidade,
       qtdSupAcima: qAcima, qtdSupTotal: qTotal,
-      melhorDesempenhoSup: mSup, maiorGapSup: mGap
+      maiorSuperavitSup: mSup, maiorGapSup: mGap
     } = ultimoEstado;
 
     const agora = new Date();
     const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
 
     const metaBloco = [
-      [esc("RELATÓRIO"), esc("Gestão Ellca — Inspeções (Campo & Base)")].join(";"),
-      [esc("DATA"), esc(agora.toLocaleDateString("pt-BR"))].join(";"),
-      [esc("FILTROS"), esc(`${document.getElementById("msLabel_ano").textContent} | ${document.getElementById("msLabel_mes").textContent} | ${document.getElementById("msLabel_supervisor").textContent} | ${document.getElementById("filtroModalidade").selectedOptions[0].text}`)].join(";"),
-      [esc("SCORE GERAL"), esc(fmtDec1(scoreGeral))].join(";"),
-      [esc("ACIMA DA META"), esc(`${qAcima} de ${qTotal}`)].join(";"),
-      [esc("MELHOR DESEMPENHO"), esc(mSup ? `${mSup.supervisor} (${fmtSaldo(mSup.saldoMod)} · Score ${fmtDec1(mSup.score)})` : "-")].join(";"),
-      [esc("MAIOR GAP"), esc(mGap ? `${mGap.supervisor} (${fmtSaldo(mGap.saldoMod)})` : "-")].join(";"),
+      [esc("RELATÓRIO"), esc("Gestão Ellca — Painel Gerencial de Inspeções (Campo & Base)")].join(";"),
+      [esc("DATA/HORA EXPORTAÇÃO"), esc(`${agora.toLocaleDateString("pt-BR")} ${agora.toLocaleTimeString("pt-BR")}`)].join(";"),
+      [esc("FILTRO ANO"), esc(document.getElementById("msLabel_ano").textContent)].join(";"),
+      [esc("FILTRO MÊS"), esc(document.getElementById("msLabel_mes").textContent)].join(";"),
+      [esc("FILTRO SUPERVISOR"), esc(document.getElementById("msLabel_supervisor").textContent)].join(";"),
+      [esc("FILTRO VISÃO/TIPO"), esc(document.getElementById("filtroModalidade").selectedOptions[0].text)].join(";"),
+      [esc("FILTRO STATUS"), esc(document.getElementById("filtroStatus").selectedOptions[0].text)].join(";"),
+      [esc("SUPERVISORES ACIMA DA META"), esc(`${qAcima} de ${qTotal}`)].join(";"),
+      [esc("MAIOR SUPERÁVIT"), esc(mSup ? `${mSup.supervisor} (${fmtSaldo(mSup.saldoMod)})` : "Nenhum")].join(";"),
+      [esc("MAIOR GAP NEGATIVO"), esc(mGap ? `${mGap.supervisor} (${fmtSaldo(mGap.saldoMod)})` : "Nenhum")].join(";"),
       ""
     ];
 
     const headers = [
       "Ano", "Mês", "Supervisor",
-      "Meta Campo", "Real Campo", "% Campo", "Saldo Campo", "% Rec. Campo",
-      "Meta Base", "Real Base", "% Base", "Saldo Base", "% Rec. Base",
-      "Meta Total", "Real Total", "% Total", "Saldo Total", "% Rec. Total",
-      "Score", "Status", "Destaque"
+      "Meta Campo", "Realizado Campo", "% Campo", "Saldo Campo", "% Rec. Campo",
+      "Meta Base", "Realizado Base", "% Base", "Saldo Base", "% Rec. Base",
+      "Meta Total", "Realizado Total", "% Total", "Saldo Total", "% Rec. Total",
+      "Status", "Destaque Crítico"
     ];
 
     const rows = filtrados.map(r => {
@@ -4764,15 +3354,15 @@
       const realRef = modalidade === "CAMPO" ? r.realCampo : (modalidade === "BASE" ? r.realBase : r.realTotal);
 
       let destaque = "Normal";
-      if (mSup && r.supervisor === mSup.supervisor && (realRef - metaRef) >= 0) destaque = "Melhor Desempenho";
-      if (mGap && r.supervisor === mGap.supervisor && (realRef - metaRef) < 0) destaque = "Maior Gap";
+      if (mSup && r.supervisor === mSup.supervisor && (realRef - metaRef) > 0) destaque = "Maior Superávit";
+      if (mGap && r.supervisor === mGap.supervisor && (realRef - metaRef) < 0) destaque = "Maior Gap Negativo";
 
       return [
         r.ano, r.mes, r.supervisor,
         r.metaCampo, r.realCampo, fmtDec1(r.pctCampo), r.saldoCampo, fmtDec1(recC),
         r.metaBase, r.realBase, fmtDec1(r.pctBase), r.saldoBase, fmtDec1(recB),
         r.metaTotal, r.realTotal, fmtDec1(r.pctTotal), r.saldoTotal, fmtDec1(recT),
-        fmtDec1(r.score), r.status, destaque
+        r.status, destaque
       ].map(esc).join(";");
     });
 
@@ -4781,10 +3371,10 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `Inspecoes_Ellca_${agora.toISOString().slice(0, 10)}.csv`;
+    a.download = `Inspecoes_Ellca_Campo_Base_${agora.toISOString().slice(0, 10)}.csv`;
     a.click();
     URL.revokeObjectURL(url);
-    mostrarToast("CSV exportado.");
+    mostrarToast("CSV exportado com metadados, filtros ativos e colunas calculadas.");
   });
 
   document.getElementById("btnSuporteFooter").addEventListener("click", (e) => {
@@ -4795,5 +3385,4 @@
   carregarDados();
 </script>
 </body>
-
 </html>

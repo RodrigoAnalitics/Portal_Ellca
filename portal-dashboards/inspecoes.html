@@ -1683,6 +1683,34 @@
       background: var(--bp-azul-mid);
     }
 
+    /* ================= MODAL OPÇÕES DO RELATÓRIO ================= */
+    #relatorioOpcoesModal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 220;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      pointer-events: none;
+    }
+
+    #relatorioOpcoesModal.open {
+      display: flex;
+    }
+
+    .relatorio-modal-card {
+      pointer-events: auto;
+      width: 100%;
+      max-width: 410px;
+      border-radius: var(--radius-xl);
+      background: var(--bp-surface-solid);
+      border: 1px solid var(--bp-borda-azul);
+      box-shadow: var(--bp-shadow-hover);
+      padding: 20px;
+      color: var(--bp-gelo);
+    }
+
     /* ================= RODAPÉ OFICIAL ================= */
     .ellca-official-footer {
       padding: var(--space-xs) 4px;
@@ -1755,7 +1783,8 @@
       .dashboard-container,
       #ellcaModernTooltip,
       .drawer-backdrop,
-      .side-drawer {
+      .side-drawer,
+      #relatorioOpcoesModal {
         display: none !important;
       }
 
@@ -1996,6 +2025,38 @@
   <!-- TOOLTIP FLUTUANTE -->
   <div id="ellcaModernTooltip"></div>
 
+  <!-- MODAL DE OPÇÕES DO RELATÓRIO -->
+  <div class="drawer-backdrop" id="relatorioModalBackdrop"></div>
+  <div id="relatorioOpcoesModal" role="dialog" aria-modal="true" aria-labelledby="relatorioModalTitulo">
+    <div class="relatorio-modal-card">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding-bottom:12px; border-bottom:1px solid var(--bp-borda-gelo);">
+        <div>
+          <div class="module-pill" style="margin-bottom:6px;"><span class="dot"></span> RELATÓRIO EXECUTIVO</div>
+          <h2 id="relatorioModalTitulo" style="font-size:var(--fs-lg); font-weight:800;">Como deseja gerar o relatório?</h2>
+        </div>
+        <button type="button" class="btn-back-circle" id="btnFecharModalRelatorio" aria-label="Fechar">
+          <svg class="ui-ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <p style="font-size:var(--fs-sm); color:var(--bp-muted); margin:12px 0 16px; line-height:1.45;">
+        O relatório será montado com os filtros ativos no momento. Escolha uma opção abaixo:
+      </p>
+
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <button type="button" class="hero-btn emerald-solid" id="btnOpcaoBaixarRelatorio" style="width:100%; height:38px; justify-content:center;">
+          <svg class="ui-ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>BAIXAR RELATÓRIO</span>
+        </button>
+
+        <button type="button" class="hero-btn gelo-solid" id="btnOpcaoImprimirRelatorio" style="width:100%; height:38px; justify-content:center;">
+          <svg class="ui-ico" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span>IMPRIMIR</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
 
   <!-- DRAWER DO PORTAL -->
@@ -2051,7 +2112,7 @@
   </aside>
 
   <!-- =========================================================================
-       RELATÓRIO RESUMO PARA IMPRESSÃO / PDF (ESTILO ORDEM DE SERVIÇO ELLCA)
+       RELATÓRIO RESUMO PARA IMPRESSÃO / DOWNLOAD (ESTILO ORDEM DE SERVIÇO ELLCA)
        ========================================================================= -->
   <section id="printOsReport" aria-hidden="true">
     <div class="os-doc-header">
@@ -2283,9 +2344,9 @@
           <span>ATUALIZAR</span>
         </button>
 
-        <button type="button" class="hero-btn emerald-solid" id="btnGerarPdfResumo" title="Gerar relatório resumo em PDF no padrão Ordem de Serviço">
+        <button type="button" class="hero-btn emerald-solid" id="btnGerarPdfResumo" title="Gerar relatório — Baixar ou Imprimir">
           <svg class="ui-ico" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-          <span>GERAR RELATÓRIO </span>
+          <span>GERAR RELATÓRIO</span>
         </button>
 
         <button type="button" class="hero-btn gelo-solid" id="btnExportarCSV">
@@ -3503,12 +3564,12 @@
   }
 
   /* =========================================================================
-     FUNÇÃO DE GERAÇÃO DE PDF RESUMO EXECUTIVO (ESTILO ORDEM DE SERVIÇO)
+     GERAÇÃO DO RELATÓRIO EXECUTIVO (BAIXAR OU IMPRIMIR)
      ========================================================================= */
-  function gerarRelatorioResumoPDF() {
+  function prepararConteudoRelatorioOS() {
     if (!ultimoEstado || !ultimoEstado.filtrados.length) {
-      alert("Não há dados filtrados para gerar o relatório PDF.");
-      return;
+      alert("Não há dados filtrados para gerar o relatório.");
+      return null;
     }
 
     const {
@@ -3525,7 +3586,6 @@
     document.getElementById("osDocNumero").textContent = docCode;
     document.getElementById("osDocDataHora").textContent = dataHoraStr;
 
-    // Filtros ativos no cabeçalho da OS
     const txtAno = document.getElementById("msLabel_ano").textContent;
     const txtMes = document.getElementById("msLabel_mes").textContent;
     const txtSup = document.getElementById("msLabel_supervisor").textContent;
@@ -3539,7 +3599,6 @@
     document.getElementById("osFiltroStatus").textContent = selSta.options[selSta.selectedIndex].text;
     document.getElementById("osFiltroQtd").textContent = `${filtrados.length} registro(s)`;
 
-    // KPIs consolidados
     const isSurplusGeral = saldoExibido >= 0;
     const isSurplusCampo = saldoCampo >= 0;
     const isSurplusBase  = saldoBase >= 0;
@@ -3572,7 +3631,6 @@
     elBasePct.className = `os-kpi-num ${isSurplusBase ? "os-txt-green" : "os-txt-red"}`;
     document.getElementById("osKpiBaseSub").textContent = `${fmtInt(sumRealBase)}/${fmtInt(sumMetaBase)} (${fmtSaldo(saldoBase)})`;
 
-    // Parecer gerencial completo
     const topSup = [...listaSupervisores].sort((a, b) => b.saldoMod - a.saldoMod)[0];
     const piorGap = [...listaSupervisores].sort((a, b) => a.saldoMod - b.saldoMod)[0];
     const topTxt = topSup ? `${topSup.supervisor} (${fmtSaldo(topSup.saldoMod)} · ${fmtPct(topSup.pctMod)})` : "N/A";
@@ -3583,7 +3641,6 @@
       <strong>2. Destaques da Supervisão:</strong> Maior desempenho líquido com <strong>${topTxt}</strong>; maior atenção operacional concentrada em <strong>${gapTxt}</strong>. Consolidado geral em <strong>${fmtPct(aderenciaExibida)}</strong> (${fmtSaldo(saldoExibido)} inspeções).
     `;
 
-    // Tabela 4: Ranking Consolidado por Supervisor
     const supsOrdenados = [...listaSupervisores].sort((a, b) => b.realMod - a.realMod);
     document.getElementById("osTbodySupervisores").innerHTML = supsOrdenados.map(s => {
       const ok = s.saldoMod >= 0;
@@ -3605,7 +3662,6 @@
       `;
     }).join("");
 
-    // Tabela 5: Detalhamento Analítico
     const detalhados = [...filtrados].sort((a, b) => {
       const mDiff = ORDEM_MESES.indexOf(a.mes) - ORDEM_MESES.indexOf(b.mes);
       return mDiff !== 0 ? mDiff : a.supervisor.localeCompare(b.supervisor);
@@ -3659,13 +3715,93 @@
       </tr>
     `;
 
+    return { agora, docCode };
+  }
+
+  function abrirModalRelatorio() {
+    if (!ultimoEstado || !ultimoEstado.filtrados.length) {
+      alert("Não há dados filtrados para gerar o relatório.");
+      return;
+    }
+    document.getElementById("relatorioModalBackdrop").classList.add("open");
+    document.getElementById("relatorioOpcoesModal").classList.add("open");
+  }
+
+  function fecharModalRelatorio() {
+    document.getElementById("relatorioModalBackdrop").classList.remove("open");
+    document.getElementById("relatorioOpcoesModal").classList.remove("open");
+  }
+
+  function baixarRelatorioArquivo() {
+    const info = prepararConteudoRelatorioOS();
+    if (!info) return;
+    const corpoRelatorio = document.getElementById("printOsReport").innerHTML;
+    const htmlCompleto = `<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>${info.docCode} — Relatório de Inspeções Ellca</title>
+  <style>
+    body { font-family: 'Inter', Arial, sans-serif; color: #0f172a; background: #fff; margin: 16px 24px; font-size: 11px; }
+    .os-doc-header { display: flex; align-items: center; justify-content: space-between; border: 1.5px solid #0f172a; padding: 8px 12px; margin-bottom: 10px; background: #f8fafc; }
+    .os-doc-logo img { max-height: 44px; width: auto; filter: invert(1) hue-rotate(180deg) contrast(1.15); }
+    .os-doc-title-block { text-align: center; flex: 1; padding: 0 10px; border-left: 1px solid #cbd5e1; border-right: 1px solid #cbd5e1; }
+    .os-doc-title-block h1 { font-size: 14px; font-weight: 900; margin: 0 0 2px; text-transform: uppercase; }
+    .os-doc-title-block p { font-size: 10px; margin: 0; color: #334155; }
+    .os-doc-meta { min-width: 145px; text-align: right; font-size: 9.5px; line-height: 1.45; }
+    .os-box, .os-table-wrap { border: 1.2px solid #0f172a; margin-bottom: 9px; }
+    .os-box-title { background: #0f2954; color: #fff; font-size: 9.5px; font-weight: 800; text-transform: uppercase; padding: 4px 8px; }
+    .os-filter-grid { display: grid; grid-template-columns: repeat(3, 1fr); font-size: 9.5px; }
+    .os-filter-cell { padding: 5px 8px; border-right: 1px solid #cbd5e1; border-bottom: 1px solid #cbd5e1; }
+    .os-kpi-grid { display: grid; grid-template-columns: repeat(6, 1fr); }
+    .os-kpi-cell { padding: 6px; text-align: center; border-right: 1px solid #cbd5e1; }
+    .os-kpi-cell:last-child { border-right: none; }
+    .os-kpi-lbl { display: block; font-size: 8px; font-weight: 800; text-transform: uppercase; color: #475569; margin-bottom: 2px; }
+    .os-kpi-num { display: block; font-size: 12.5px; font-weight: 900; }
+    .os-kpi-sub { display: block; font-size: 8px; font-weight: 700; margin-top: 1px; }
+    .os-txt-green { color: #047857 !important; }
+    .os-txt-red { color: #b91c1c !important; }
+    .os-parecer-body { padding: 7px 9px; font-size: 9.5px; line-height: 1.45; background: #f8fafc; }
+    .os-print-table { width: 100%; border-collapse: collapse; font-size: 8.5px; }
+    .os-print-table th { background: #e2e8f0; font-weight: 800; text-transform: uppercase; padding: 4px 5px; border: 1px solid #94a3b8; text-align: left; }
+    .os-print-table td { padding: 3.5px 5px; border: 1px solid #cbd5e1; }
+    .os-print-table tfoot td { background: #e2e8f0; font-weight: 900; border-top: 1.5px solid #0f172a; }
+    .os-num { text-align: right !important; }
+    .os-center { text-align: center !important; }
+    .os-signatures { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 26px; }
+    .os-sign-box { text-align: center; font-size: 9px; color: #334155; }
+    .os-sign-line { border-top: 1px solid #0f172a; margin-bottom: 4px; }
+    .os-doc-footer { margin-top: 10px; padding-top: 5px; border-top: 1px solid #cbd5e1; display: flex; justify-content: space-between; font-size: 8px; color: #64748b; }
+  </style>
+</head>
+<body>${corpoRelatorio}</body>
+</html>`;
+
+    const blob = new Blob(["\uFEFF" + htmlCompleto], { type: "text/html;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `Relatorio_Inspecoes_Ellca_${info.agora.toISOString().slice(0, 10)}.html`;
+    a.click();
+    URL.revokeObjectURL(url);
+    fecharModalRelatorio();
+  }
+
+  function imprimirRelatorioOS() {
+    const info = prepararConteudoRelatorioOS();
+    if (!info) return;
+    fecharModalRelatorio();
     const tituloOriginal = document.title;
-    document.title = `Relatorio_Inspecoes_Ellca_${agora.toISOString().slice(0, 10)}`;
+    document.title = `Relatorio_Inspecoes_Ellca_${info.agora.toISOString().slice(0, 10)}`;
     window.print();
     document.title = tituloOriginal;
   }
 
-  document.getElementById("btnGerarPdfResumo").addEventListener("click", gerarRelatorioResumoPDF);
+  document.getElementById("btnGerarPdfResumo").addEventListener("click", abrirModalRelatorio);
+  document.getElementById("btnFecharModalRelatorio").addEventListener("click", fecharModalRelatorio);
+  document.getElementById("relatorioModalBackdrop").addEventListener("click", fecharModalRelatorio);
+  document.getElementById("btnOpcaoBaixarRelatorio").addEventListener("click", baixarRelatorioArquivo);
+  document.getElementById("btnOpcaoImprimirRelatorio").addEventListener("click", imprimirRelatorioOS);
 
   function gradienteBarraVertical(ctx, isPositivo) {
     const pal = getPalette();

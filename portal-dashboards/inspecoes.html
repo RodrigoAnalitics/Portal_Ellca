@@ -9,7 +9,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
 
@@ -26,8 +25,14 @@
       --bp-royal: #2563eb;
       --bp-azul-glow: #38bdf8;
       --bp-amber-dark: #f59e0b;
-      --bp-emerald: #34d399;
-      --bp-rose: #f87171;
+      --bp-emerald: #10b981;
+      --bp-emerald-bright: #34d399;
+      --bp-emerald-surface: linear-gradient(155deg, rgba(6, 78, 59, 0.34) 0%, rgba(8, 24, 51, 0.86) 100%);
+      --bp-emerald-border: rgba(52, 211, 153, 0.44);
+      --bp-rose: #ef4444;
+      --bp-rose-bright: #f87171;
+      --bp-rose-surface: linear-gradient(155deg, rgba(127, 29, 29, 0.36) 0%, rgba(8, 24, 51, 0.86) 100%);
+      --bp-rose-border: rgba(248, 113, 113, 0.44);
       --bp-gelo: #f1f5f9;
       --bp-gelo-soft: #cbd5e1;
       --bp-muted: #94a3b8;
@@ -48,18 +53,13 @@
       --bp-tooltip-bg: linear-gradient(155deg, rgba(8, 24, 51, 0.96) 0%, rgba(4, 6, 12, 0.98) 100%);
       --bp-accent-contrast: #04060c;
       --bp-gauge-track: rgba(241, 245, 249, 0.08);
-      --bp-gauge-stop-0: #081833;
-      --bp-gauge-stop-1: #2563eb;
-      --bp-gauge-stop-2: #38bdf8;
-      --bp-gauge-stop-3: #f1f5f9;
-      --bp-ring-track: rgba(8, 24, 51, 0.65);
     }
 
     /* ================= TEMA 2: EXECUTIVE GLACIER & COBALT (LIGHT) ================= */
     [data-theme="glacier"] {
       --bp-black: #f2f5fa;
       --bp-carbon: #e8eef7;
-      --bp-surface: rgba(255, 255, 255, 0.92);
+      --bp-surface: rgba(255, 255, 255, 0.94);
       --bp-surface-solid: #ffffff;
       --bp-azul-dark: #e6eefb;
       --bp-azul-mid: #dbeafe;
@@ -67,7 +67,13 @@
       --bp-azul-glow: #0284c7;
       --bp-amber-dark: #d97706;
       --bp-emerald: #059669;
+      --bp-emerald-bright: #059669;
+      --bp-emerald-surface: linear-gradient(155deg, rgba(209, 250, 229, 0.78) 0%, rgba(255, 255, 255, 0.96) 100%);
+      --bp-emerald-border: rgba(5, 150, 105, 0.36);
       --bp-rose: #dc2626;
+      --bp-rose-bright: #dc2626;
+      --bp-rose-surface: linear-gradient(155deg, rgba(254, 226, 226, 0.82) 0%, rgba(255, 255, 255, 0.96) 100%);
+      --bp-rose-border: rgba(220, 38, 38, 0.36);
       --bp-gelo: #0f172a;
       --bp-gelo-soft: #334155;
       --bp-muted: #64748b;
@@ -88,11 +94,6 @@
       --bp-tooltip-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.98) 0%, rgba(241, 245, 249, 0.99) 100%);
       --bp-accent-contrast: #ffffff;
       --bp-gauge-track: rgba(15, 23, 42, 0.09);
-      --bp-gauge-stop-0: #1e3a8a;
-      --bp-gauge-stop-1: #2563eb;
-      --bp-gauge-stop-2: #0284c7;
-      --bp-gauge-stop-3: #059669;
-      --bp-ring-track: rgba(226, 232, 240, 0.78);
     }
 
     :root {
@@ -159,6 +160,25 @@
 
     .tabular { font-variant-numeric: tabular-nums; }
 
+    /* ÍCONES SVG INLINE PADRÃO */
+    svg.ui-ico {
+      width: 1em;
+      height: 1em;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    svg.ui-ico.fill-ico {
+      fill: currentColor;
+      stroke: none;
+    }
+
     ::-webkit-scrollbar { width: clamp(4px, 0.4vw, 6px); height: clamp(4px, 0.4vw, 6px); }
     ::-webkit-scrollbar-track { background: var(--bp-black); }
     ::-webkit-scrollbar-thumb { background: var(--bp-borda-azul); border-radius: 999px; }
@@ -177,8 +197,8 @@
       position: fixed;
       pointer-events: none;
       z-index: 9999;
-      min-width: 210px;
-      max-width: 285px;
+      min-width: 215px;
+      max-width: 290px;
       padding: 11px 14px;
       border-radius: 13px;
       background: var(--bp-tooltip-bg);
@@ -525,7 +545,13 @@
       gap: var(--space-xs);
     }
 
-    .live-badge i { color: var(--bp-emerald); }
+    .live-badge .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--bp-emerald-bright);
+      box-shadow: 0 0 8px var(--bp-emerald-bright);
+    }
 
     .hero-btn {
       height: clamp(28px, 2.3vw, 32px);
@@ -667,7 +693,7 @@
       gap: var(--space-xs);
     }
 
-    .filter-field label i { color: var(--bp-azul-glow); font-size: var(--fs-xs); }
+    .filter-field label svg { color: var(--bp-azul-glow); }
 
     .filter-control,
     .multi-select-trigger {
@@ -831,12 +857,24 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
+      transition: background 0.2s ease, border-color 0.2s ease;
     }
 
-    .dias-badge-item i { color: var(--bp-azul-glow); }
-    .dias-badge-item.worked i { color: var(--bp-emerald); }
+    .dias-badge-item.is-surplus {
+      background: var(--bp-emerald-surface);
+      border-color: var(--bp-emerald-border);
+    }
 
-    /* ================= CARDS & BORDA ANIMADA 360° ================= */
+    .dias-badge-item.is-surplus svg { color: var(--bp-emerald-bright); }
+
+    .dias-badge-item.is-gap {
+      background: var(--bp-rose-surface);
+      border-color: var(--bp-rose-border);
+    }
+
+    .dias-badge-item.is-gap svg { color: var(--bp-rose-bright); }
+
+    /* ================= CARDS & SEMÂNTICA GERENCIAL (VERDE/VERMELHO) ================= */
     .card-3d-wrap {
       perspective: clamp(900px, 95vw, 1300px);
       height: 100%;
@@ -862,6 +900,27 @@
       box-shadow: var(--bp-shadow-hover);
     }
 
+    /* Estados Gerenciais dos Cards KPI */
+    .card-surface.state-surplus {
+      background: var(--bp-emerald-surface);
+      border-color: var(--bp-emerald-border);
+    }
+
+    .card-surface.state-surplus:hover {
+      border-color: var(--bp-emerald-bright);
+      box-shadow: var(--bp-shadow-card), 0 0 22px rgba(16, 185, 129, 0.24);
+    }
+
+    .card-surface.state-gap {
+      background: var(--bp-rose-surface);
+      border-color: var(--bp-rose-border);
+    }
+
+    .card-surface.state-gap:hover {
+      border-color: var(--bp-rose-bright);
+      box-shadow: var(--bp-shadow-card), 0 0 22px rgba(239, 68, 68, 0.24);
+    }
+
     .kpi-card::before {
       content: "";
       position: absolute;
@@ -884,6 +943,28 @@
       opacity: 0;
       pointer-events: none;
       z-index: 3;
+    }
+
+    .kpi-card.state-surplus::before {
+      background: conic-gradient(
+        from var(--border-angle),
+        transparent 0deg,
+        transparent 285deg,
+        rgba(16, 185, 129, 0.5) 318deg,
+        var(--bp-emerald-bright) 342deg,
+        transparent 360deg
+      );
+    }
+
+    .kpi-card.state-gap::before {
+      background: conic-gradient(
+        from var(--border-angle),
+        transparent 0deg,
+        transparent 285deg,
+        rgba(239, 68, 68, 0.5) 318deg,
+        var(--bp-rose-bright) 342deg,
+        transparent 360deg
+      );
     }
 
     .kpi-card:hover::before {
@@ -962,6 +1043,9 @@
       font-size: var(--fs-lg);
       font-weight: 800;
       color: var(--bp-gelo);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
     }
 
     .card-header-sub {
@@ -982,8 +1066,8 @@
     }
 
     .kpi-icon-pill {
-      width: clamp(24px, 2vw, 28px);
-      height: clamp(24px, 2vw, 28px);
+      width: clamp(26px, 2.1vw, 30px);
+      height: clamp(26px, 2.1vw, 30px);
       border-radius: var(--radius-sm);
       background: rgba(56, 189, 248, 0.14);
       border: 1px solid var(--bp-borda-azul);
@@ -991,7 +1075,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: var(--fs-sm);
+      font-size: var(--fs-md);
+      transition: all 0.2s ease;
     }
 
     .kpi-icon-pill.royal {
@@ -1000,16 +1085,16 @@
       color: var(--bp-royal);
     }
 
-    .kpi-icon-pill.amber {
-      background: rgba(245, 158, 11, 0.15);
-      border-color: rgba(245, 158, 11, 0.38);
-      color: var(--bp-amber-dark);
+    .kpi-icon-pill.emerald {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(16, 185, 129, 0.42);
+      color: var(--bp-emerald-bright);
     }
 
-    .kpi-icon-pill.emerald {
-      background: rgba(16, 185, 129, 0.15);
-      border-color: rgba(16, 185, 129, 0.38);
-      color: var(--bp-emerald);
+    .kpi-icon-pill.rose {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: rgba(239, 68, 68, 0.42);
+      color: var(--bp-rose-bright);
     }
 
     .kpi-val-main {
@@ -1030,9 +1115,9 @@
     }
 
     .pill-up {
-      color: var(--bp-emerald);
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: var(--bp-emerald-bright);
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.38);
       padding: 2px 8px;
       border-radius: 999px;
       font-weight: 800;
@@ -1040,9 +1125,9 @@
     }
 
     .pill-down {
-      color: var(--bp-rose);
-      background: rgba(239, 68, 68, 0.14);
-      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: var(--bp-rose-bright);
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.38);
       padding: 2px 8px;
       border-radius: 999px;
       font-weight: 800;
@@ -1052,7 +1137,8 @@
     .line-legend-inline {
       display: inline-flex;
       align-items: center;
-      gap: 14px;
+      flex-wrap: wrap;
+      gap: 12px;
       margin-top: 6px;
       font-size: 11px;
       color: var(--bp-gelo-soft);
@@ -1065,8 +1151,9 @@
       gap: 6px;
     }
 
-    .dot-blue { width: 7px; height: 7px; border-radius: 50%; background: var(--bp-azul-glow); }
-    .dot-prev { width: 7px; height: 7px; border-radius: 50%; background: var(--bp-gelo-soft); }
+    .dot-emerald { width: 8px; height: 8px; border-radius: 50%; background: var(--bp-emerald); }
+    .dot-rose { width: 8px; height: 8px; border-radius: 50%; background: var(--bp-rose); }
+    .dot-prev { width: 8px; height: 8px; border-radius: 50%; background: var(--bp-muted); }
 
     .chart-header-bar {
       display: flex;
@@ -1189,7 +1276,7 @@
       border-radius: 999px;
       font-size: 9.5px;
       font-weight: 800;
-      background: var(--bp-azul-glow);
+      background: var(--bp-emerald);
       color: #ffffff;
     }
 
@@ -1303,8 +1390,8 @@
     }
 
     .ring-dot {
-      width: 6px;
-      height: 6px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       flex-shrink: 0;
     }
@@ -1502,9 +1589,9 @@
     }
 
     .c-blue    { color: var(--bp-azul-glow) !important; }
-    .c-emerald { color: var(--bp-emerald) !important; }
+    .c-emerald { color: var(--bp-emerald-bright) !important; }
     .c-amber   { color: var(--bp-amber-dark) !important; }
-    .c-rose    { color: var(--bp-rose) !important; }
+    .c-rose    { color: var(--bp-rose-bright) !important; }
 
     .status-chip {
       display: inline-block;
@@ -1515,21 +1602,21 @@
     }
 
     .status-atingida {
-      color: var(--bp-emerald);
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: var(--bp-emerald-bright);
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.36);
     }
 
     .status-parcial {
       color: var(--bp-amber-dark);
-      background: rgba(245, 158, 11, 0.14);
-      border: 1px solid rgba(245, 158, 11, 0.32);
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.36);
     }
 
     .status-nao-atingida {
-      color: var(--bp-rose);
-      background: rgba(239, 68, 68, 0.14);
-      border: 1px solid rgba(239, 68, 68, 0.32);
+      color: var(--bp-rose-bright);
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.36);
     }
 
     /* ================= DRAWER PORTAL ================= */
@@ -1660,16 +1747,48 @@
         <div class="module-pill" style="margin-bottom:var(--space-xs);"><span class="dot"></span> PORTAL ELLCA</div>
         <h2 style="font-size:var(--fs-lg); font-weight:800; color:var(--bp-gelo);">Módulos &amp; Atalhos</h2>
       </div>
-      <button type="button" class="btn-back-circle" id="btnClosePortalDrawer"><i class="fa-solid fa-xmark"></i></button>
+      <button type="button" class="btn-back-circle" id="btnClosePortalDrawer" aria-label="Fechar">
+        <svg class="ui-ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
     </div>
 
     <div style="display:flex; flex-direction:column; gap:var(--space-xs);">
-      <a href="home.html" class="portal-nav-card"><span><i class="fa-solid fa-house" style="color:var(--bp-azul-glow); margin-right:var(--space-xs);"></i> Home</span><i class="fa-solid fa-chevron-right" style="font-size:var(--fs-xs);"></i></a>
-      <a href="programacao.html" class="portal-nav-card"><span><i class="fa-solid fa-calendar-check" style="color:var(--bp-azul-glow); margin-right:var(--space-xs);"></i> Programação</span><i class="fa-solid fa-chevron-right" style="font-size:var(--fs-xs);"></i></a>
-      <a href="producao.html" class="portal-nav-card"><span><i class="fa-solid fa-file-invoice" style="color:var(--bp-azul-glow); margin-right:var(--space-xs);"></i> Ordem de Serviço (OS)</span><i class="fa-solid fa-chevron-right" style="font-size:var(--fs-xs);"></i></a>
-      <a href="faturamento.html" class="portal-nav-card"><span><i class="fa-solid fa-coins" style="color:var(--bp-azul-glow); margin-right:var(--space-xs);"></i> Faturamento</span><i class="fa-solid fa-chevron-right" style="font-size:var(--fs-xs);"></i></a>
-      <a href="inspecoes.html" class="portal-nav-card"><span><i class="fa-solid fa-clipboard-check" style="color:var(--bp-azul-glow); margin-right:var(--space-xs);"></i> Inspeções</span><i class="fa-solid fa-chevron-right" style="font-size:var(--fs-xs);"></i></a>
-      <a href="gerencial.html" class="portal-nav-card"><span><i class="fa-solid fa-crown" style="color:var(--bp-azul-glow); margin-right:var(--space-xs);"></i> Gerencial</span><i class="fa-solid fa-chevron-right" style="font-size:var(--fs-xs);"></i></a>
+      <a href="home.html" class="portal-nav-card">
+        <span style="display:inline-flex; align-items:center; gap:8px;">
+          <svg class="ui-ico" style="color:var(--bp-azul-glow);" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg> Home
+        </span>
+        <svg class="ui-ico" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+      </a>
+      <a href="programacao.html" class="portal-nav-card">
+        <span style="display:inline-flex; align-items:center; gap:8px;">
+          <svg class="ui-ico" style="color:var(--bp-azul-glow);" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg> Programação
+        </span>
+        <svg class="ui-ico" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+      </a>
+      <a href="producao.html" class="portal-nav-card">
+        <span style="display:inline-flex; align-items:center; gap:8px;">
+          <svg class="ui-ico" style="color:var(--bp-azul-glow);" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg> Ordem de Serviço (OS)
+        </span>
+        <svg class="ui-ico" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+      </a>
+      <a href="faturamento.html" class="portal-nav-card">
+        <span style="display:inline-flex; align-items:center; gap:8px;">
+          <svg class="ui-ico" style="color:var(--bp-azul-glow);" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5a2.5 2.5 0 0 0-5 0c0 2.5 5 2 5 4.5a2.5 2.5 0 0 1-5 0M12 6v12"/></svg> Faturamento
+        </span>
+        <svg class="ui-ico" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+      </a>
+      <a href="inspecoes.html" class="portal-nav-card">
+        <span style="display:inline-flex; align-items:center; gap:8px;">
+          <svg class="ui-ico" style="color:var(--bp-azul-glow);" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 14l2 2 4-4"/></svg> Inspeções
+        </span>
+        <svg class="ui-ico" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+      </a>
+      <a href="gerencial.html" class="portal-nav-card">
+        <span style="display:inline-flex; align-items:center; gap:8px;">
+          <svg class="ui-ico" style="color:var(--bp-azul-glow);" viewBox="0 0 24 24"><path d="M3 18h18M4 15l2-9 6 5 6-5 2 9z"/></svg> Gerencial
+        </span>
+        <svg class="ui-ico" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+      </a>
     </div>
   </aside>
 
@@ -1684,7 +1803,7 @@
                  onload="this.style.display='block'; document.getElementById('logoFallback').style.display='none';"
                  onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='inline-flex';" />
             <span id="logoFallback" class="brand-fallback">
-              <i class="fa-solid fa-bolt" style="color:var(--bp-azul-glow);"></i> ELLCA
+              <svg class="ui-ico fill-ico" style="color:var(--bp-azul-glow);" viewBox="0 0 24 24"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg> ELLCA
             </span>
           </a>
 
@@ -1697,16 +1816,26 @@
         </div>
 
         <nav class="nav-links-side" aria-label="Menu do Portal">
-          <a href="home.html" class="top-nav-link"><i class="fa-solid fa-house"></i> HOME</a>
-          <a href="faturamento.html" class="top-nav-link"><i class="fa-solid fa-coins"></i> FATURAMENTO</a>
-          <a href="inspecoes.html" class="top-nav-link active"><i class="fa-solid fa-clipboard-check"></i> INSPEÇÕES</a>
-          <a href="gerencial.html" class="top-nav-link"><i class="fa-solid fa-crown"></i> GERENCIAL</a>
+          <a href="home.html" class="top-nav-link">
+            <svg class="ui-ico" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg> HOME
+          </a>
+          <a href="faturamento.html" class="top-nav-link">
+            <svg class="ui-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5a2.5 2.5 0 0 0-5 0c0 2.5 5 2 5 4.5a2.5 2.5 0 0 1-5 0M12 6v12"/></svg> FATURAMENTO
+          </a>
+          <a href="inspecoes.html" class="top-nav-link active">
+            <svg class="ui-ico" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 14l2 2 4-4"/></svg> INSPEÇÕES
+          </a>
+          <a href="gerencial.html" class="top-nav-link">
+            <svg class="ui-ico" viewBox="0 0 24 24"><path d="M3 18h18M4 15l2-9 6 5 6-5 2 9z"/></svg> GERENCIAL
+          </a>
 
           <button type="button" class="btn-portal-menu" id="btnAbrirPortalDrawer">
-            <i class="fa-solid fa-arrow-up-right-from-square"></i> PORTAL
+            <svg class="ui-ico" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg> PORTAL
           </button>
 
-          <a href="home.html" class="btn-back-circle" title="Voltar"><i class="fa-solid fa-arrow-left"></i></a>
+          <a href="home.html" class="btn-back-circle" title="Voltar">
+            <svg class="ui-ico" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          </a>
         </nav>
       </header>
     </div>
@@ -1716,42 +1845,52 @@
       <div class="hero-top-split">
         <div class="hero-title-row">
           <div class="hero-icon-box">
-            <i class="fa-solid fa-clipboard-check"></i>
+            <svg class="ui-ico" style="width:20px; height:20px;" viewBox="0 0 24 24">
+              <rect x="8" y="2" width="8" height="4" rx="1"/>
+              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 14l2 2 4-4"/>
+            </svg>
           </div>
           <div>
             <h1 class="hero-main-title">INSPEÇÕES GERENCIAL — CAMPO &amp; BASE</h1>
-            <p class="hero-subtitle">Acompanhamento executivo de metas, aderência por modalidade, saldo operacional e ranking por supervisor</p>
+            <p class="hero-subtitle">Acompanhamento executivo de metas, superávit/gap por modalidade e ranking por supervisor</p>
           </div>
         </div>
 
         <span class="live-badge tabular" id="liveClockBadge">
-          <i class="fa-solid fa-circle-check"></i>
+          <span class="live-dot"></span>
           <span id="liveClockTxt">Base 2026 · --:--</span>
         </span>
       </div>
 
       <div class="hero-actions-row">
         <button type="button" class="hero-btn theme-switch-btn" id="btnToggleTheme" title="Alternar entre Dark e Light">
-          <i class="fa-solid fa-sun" id="iconToggleTheme"></i>
+          <span id="iconToggleThemeWrap">
+            <svg class="ui-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </span>
           <span id="txtToggleTheme">TEMA LIGHT</span>
         </button>
 
         <button type="button" class="hero-btn" id="btnAtualizarDados">
-          <i class="fa-solid fa-rotate"></i> ATUALIZAR
+          <svg class="ui-ico" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8M21 3v5h-5"/></svg>
+          <span>ATUALIZAR</span>
         </button>
 
         <button type="button" class="hero-btn gelo-solid" id="btnExportarCSV">
-          <i class="fa-solid fa-file-csv"></i> EXPORTAR CSV
+          <svg class="ui-ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg>
+          <span>EXPORTAR CSV</span>
         </button>
 
         <button type="button" class="hero-btn" id="btnToggleMenu">
-          <i class="fa-solid fa-eye-slash" id="iconToggleMenu"></i>
+          <span id="iconToggleMenuWrap">
+            <svg class="ui-ico" viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M1 1l22 22"/></svg>
+          </span>
           <span id="txtToggleMenu">OCULTAR MENU</span>
         </button>
 
         <a href="https://docs.google.com/spreadsheets/d/1vsnDtGcfutoT_UJB0YLcj6FbF5snPhak2i3Qfjed9V8/edit?gid=0#gid=0"
            id="linkEditarPlanilha" target="_blank" rel="noopener noreferrer" class="hero-btn amber-outline">
-          <i class="fa-solid fa-pen-to-square"></i> ABRIR PLANILHA
+          <svg class="ui-ico" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          <span>ABRIR PLANILHA</span>
         </a>
       </div>
     </section>
@@ -1762,10 +1901,12 @@
         <div class="filters-grid-top">
 
           <div class="filter-field" data-ms-field="ano">
-            <label><i class="fa-regular fa-calendar"></i> ANO</label>
+            <label>
+              <svg class="ui-ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> ANO
+            </label>
             <button type="button" class="multi-select-trigger" id="msTrigger_ano">
               <span id="msLabel_ano">Todos os Anos</span>
-              <i class="fa-solid fa-chevron-down" style="font-size:10px; color:var(--bp-muted);"></i>
+              <svg class="ui-ico" style="color:var(--bp-muted);" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
             </button>
             <div class="multi-select-dropdown" id="msDropdown_ano">
               <div class="multi-select-actions">
@@ -1777,10 +1918,12 @@
           </div>
 
           <div class="filter-field" data-ms-field="mes">
-            <label><i class="fa-regular fa-calendar-check"></i> MÊS</label>
+            <label>
+              <svg class="ui-ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg> MÊS
+            </label>
             <button type="button" class="multi-select-trigger" id="msTrigger_mes">
               <span id="msLabel_mes">Todos os Meses</span>
-              <i class="fa-solid fa-chevron-down" style="font-size:10px; color:var(--bp-muted);"></i>
+              <svg class="ui-ico" style="color:var(--bp-muted);" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
             </button>
             <div class="multi-select-dropdown" id="msDropdown_mes">
               <div class="multi-select-actions">
@@ -1792,10 +1935,12 @@
           </div>
 
           <div class="filter-field" data-ms-field="supervisor">
-            <label><i class="fa-solid fa-user-tie"></i> SUPERVISOR</label>
+            <label>
+              <svg class="ui-ico" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> SUPERVISOR
+            </label>
             <button type="button" class="multi-select-trigger" id="msTrigger_supervisor">
               <span id="msLabel_supervisor">Todos os Supervisores</span>
-              <i class="fa-solid fa-chevron-down" style="font-size:10px; color:var(--bp-muted);"></i>
+              <svg class="ui-ico" style="color:var(--bp-muted);" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
             </button>
             <div class="multi-select-dropdown" id="msDropdown_supervisor">
               <div class="multi-select-actions">
@@ -1807,7 +1952,9 @@
           </div>
 
           <div class="filter-field">
-            <label><i class="fa-solid fa-sliders"></i> MODALIDADE</label>
+            <label>
+              <svg class="ui-ico" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg> MODALIDADE
+            </label>
             <select id="filtroModalidade" class="filter-control">
               <option value="TODOS">Campo + Base (Consolidado)</option>
               <option value="CAMPO">Apenas Inspeções de Campo</option>
@@ -1816,12 +1963,13 @@
           </div>
 
           <div class="filter-field">
-            <label><i class="fa-solid fa-flag-checkered"></i> STATUS</label>
+            <label>
+              <svg class="ui-ico" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7"/></svg> STATUS
+            </label>
             <select id="filtroStatus" class="filter-control">
               <option value="TODOS">Todos os Status</option>
-              <option value="Atingida">Atingida (≥ 100%)</option>
-              <option value="Parcial">Parcial (80% – 99,9%)</option>
-              <option value="Não Atingida">Não Atingida (&lt; 80%)</option>
+              <option value="Superávit">Superávit / Meta Atingida (≥ 100%)</option>
+              <option value="Gap Negativo">Gap Negativo (&lt; 100%)</option>
             </select>
           </div>
 
@@ -1829,20 +1977,24 @@
 
         <div class="filters-grid-bottom">
           <div class="filter-field" style="min-width: 240px;">
-            <label><i class="fa-solid fa-magnifying-glass"></i> BUSCA RÁPIDA</label>
+            <label>
+              <svg class="ui-ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> BUSCA RÁPIDA
+            </label>
             <input type="text" id="buscaRapida" class="filter-control" placeholder="Supervisor, mês ou status..." />
           </div>
 
           <button type="button" class="btn-clear-filters" id="btnLimparFiltros">
-            <i class="fa-solid fa-filter-circle-xmark"></i> LIMPAR FILTROS
+            <svg class="ui-ico" viewBox="0 0 24 24"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg> LIMPAR FILTROS
           </button>
 
           <div class="dias-badges-group tabular">
-            <div class="dias-badge-item" id="badgeCampoResumo">
-              <i class="fa-solid fa-compass"></i> Campo: 159/158 (100,6%)
+            <div class="dias-badge-item is-surplus" id="badgeCampoResumo">
+              <svg class="ui-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+              <span>Campo: 159/158 (100,6% · +1)</span>
             </div>
-            <div class="dias-badge-item worked" id="badgeBaseResumo">
-              <i class="fa-solid fa-building"></i> Base: 88/102 (86,3%)
+            <div class="dias-badge-item is-gap" id="badgeBaseResumo">
+              <svg class="ui-ico" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></svg>
+              <span>Base: 88/102 (86,3% · -14)</span>
             </div>
           </div>
         </div>
@@ -1853,12 +2005,15 @@
     <div class="main-grid">
       <div class="left-column">
         <div class="top-kpis-grid tabular">
+          <!-- CARD 1: META -->
           <div class="card-3d-wrap">
             <div class="card-surface kpi-card" style="--seq-delay: 0s;">
               <div class="card-body">
                 <div class="kpi-label-top">
                   <span>Meta de Inspeções</span>
-                  <span class="kpi-icon-pill royal"><i class="fa-solid fa-bullseye"></i></span>
+                  <span class="kpi-icon-pill royal">
+                    <svg class="ui-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                  </span>
                 </div>
                 <div class="kpi-val-main" id="kpiMeta">260</div>
                 <div class="kpi-footer-meta">
@@ -1869,12 +2024,15 @@
             </div>
           </div>
 
+          <!-- CARD 2: REALIZADO -->
           <div class="card-3d-wrap">
-            <div class="card-surface kpi-card" style="--seq-delay: -9.3s;">
+            <div class="card-surface kpi-card" id="cardKpiRealizado" style="--seq-delay: -9.3s;">
               <div class="card-body">
                 <div class="kpi-label-top">
                   <span>Realizado Total</span>
-                  <span class="kpi-icon-pill"><i class="fa-solid fa-check-double"></i></span>
+                  <span class="kpi-icon-pill" id="icoKpiRealizado">
+                    <svg class="ui-ico" viewBox="0 0 24 24"><path d="M18 6 7 17l-5-5M22 10l-7.5 7.5L13 16"/></svg>
+                  </span>
                 </div>
                 <div class="kpi-val-main" id="kpiRealizado">247</div>
                 <div class="kpi-footer-meta">
@@ -1885,49 +2043,56 @@
             </div>
           </div>
 
+          <!-- CARD 3: SALDO (VERDE SUPERÁVIT / VERMELHO GAP) -->
           <div class="card-3d-wrap">
-            <div class="card-surface kpi-card" style="--seq-delay: -4.6s;">
+            <div class="card-surface kpi-card state-gap" id="cardKpiSaldo" style="--seq-delay: -4.6s;">
               <div class="card-body">
                 <div class="kpi-label-top">
                   <span>Saldo (Realizado − Meta)</span>
-                  <span class="kpi-icon-pill emerald"><i class="fa-solid fa-scale-balanced"></i></span>
+                  <span class="kpi-icon-pill rose" id="icoKpiSaldo">
+                    <svg class="ui-ico" viewBox="0 0 24 24"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1ZM2 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1ZM7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
+                  </span>
                 </div>
                 <div class="kpi-val-main c-rose" id="kpiSaldo">-13</div>
                 <div class="kpi-footer-meta">
                   <span id="subSaldoDetalhe">Campo +1 · Base -14</span>
-                  <span class="pill-down tabular" id="badgeStatusKpi">PARCIAL</span>
+                  <span class="pill-down tabular" id="badgeStatusKpi">GAP NEGATIVO</span>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- FAIXA GERENCIAL: CAMPO VS. BASE -->
+        <!-- FAIXA GERENCIAL: CAMPO VS. BASE (CORES DINÂMICAS POR SUPERÁVIT / GAP) -->
         <div class="exec-strip-grid tabular">
           <div class="card-3d-wrap">
-            <div class="card-surface kpi-card" style="--seq-delay: -2.2s;">
+            <div class="card-surface kpi-card state-surplus" id="cardKpiCampo" style="--seq-delay: -2.2s;">
               <div class="card-body">
                 <div class="kpi-label-top">
                   <span>Aderência Inspeções de Campo</span>
-                  <span class="kpi-icon-pill emerald"><i class="fa-solid fa-location-dot"></i></span>
+                  <span class="kpi-icon-pill emerald" id="icoKpiCampo">
+                    <svg class="ui-ico" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                  </span>
                 </div>
                 <div class="kpi-val-main c-emerald" id="kpiPctCampo">100,6%</div>
                 <div class="kpi-footer-meta">
                   <span id="subCampoMetaReal">159 realizados de 158 meta</span>
-                  <span class="pill-up" id="badgeCampoStatus">+1 SALDO</span>
+                  <span class="pill-up" id="badgeCampoStatus">+1 SUPERÁVIT</span>
                 </div>
               </div>
             </div>
           </div>
 
           <div class="card-3d-wrap">
-            <div class="card-surface kpi-card" style="--seq-delay: -7.1s;">
+            <div class="card-surface kpi-card state-gap" id="cardKpiBase" style="--seq-delay: -7.1s;">
               <div class="card-body">
                 <div class="kpi-label-top">
                   <span>Aderência Inspeções de Base</span>
-                  <span class="kpi-icon-pill amber"><i class="fa-solid fa-briefcase"></i></span>
+                  <span class="kpi-icon-pill rose" id="icoKpiBase">
+                    <svg class="ui-ico" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                  </span>
                 </div>
-                <div class="kpi-val-main c-amber" id="kpiPctBase">86,3%</div>
+                <div class="kpi-val-main c-rose" id="kpiPctBase">86,3%</div>
                 <div class="kpi-footer-meta">
                   <span id="subBaseMetaReal">88 realizados de 102 meta</span>
                   <span class="pill-down" id="badgeBaseStatus">-14 GAP</span>
@@ -1946,17 +2111,19 @@
                   <div class="card-header-sub" id="tituloCurva">Comparativo Meta vs. Realizado por Supervisor</div>
                   <div style="display:flex; align-items:center; gap:10px; margin-top:4px;">
                     <span style="font-size:22px; font-weight:900; letter-spacing:-0.4px;" id="valorDestaqueCurva">247 insp.</span>
-                    <span class="pill-down" id="badgeDeltaCurva">95,0%</span>
+                    <span class="pill-down" id="badgeDeltaCurva">95,0% (-13)</span>
                   </div>
                   <div class="line-legend-inline">
-                    <span><i class="dot-blue"></i> Realizado</span>
+                    <span><i class="dot-emerald"></i> Superávit (≥ Meta)</span>
+                    <span><i class="dot-rose"></i> Gap Negativo (&lt; Meta)</span>
                     <span><i class="dot-prev"></i> Meta</span>
                   </div>
                 </div>
 
                 <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                   <button type="button" class="btn-chart-label" data-chart-label="principal" title="Mostrar ou ocultar rótulos deste gráfico">
-                    <i class="fa-solid fa-tag"></i> <span>Rótulos</span>
+                    <svg class="ui-ico" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+                    <span>Rótulos</span>
                   </button>
 
                   <div class="seg-group" id="seletorSerie">
@@ -1982,14 +2149,15 @@
             <div class="card-body tabular">
               <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
                 <span class="card-header-title" style="color:var(--bp-azul-glow);">
-                  <i class="fa-solid fa-microchip"></i> Leitura Gerencial (IA)
+                  <svg class="ui-ico" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
+                  Leitura Gerencial (IA)
                 </span>
                 <span class="pill-down" id="pctGlobalSideTxt">95,0% global</span>
               </div>
 
               <div style="display:flex; align-items:baseline; gap:10px;">
                 <span style="font-size:22px; font-weight:900; letter-spacing:-0.4px;" id="kpiRealizadoSide">247</span>
-                <span style="font-size:11px; color:var(--bp-muted);" id="statusRitmoTxt">Campo superado · Base com gap</span>
+                <span style="font-size:11px; color:var(--bp-muted);" id="statusRitmoTxt">Campo superávit · Base com gap</span>
               </div>
 
               <div class="ai-box" id="textoInsightIA">
@@ -1997,7 +2165,8 @@
               </div>
 
               <button type="button" class="btn-ai-refresh" id="btnGerarInsightIA">
-                <i class="fa-solid fa-wand-magic-sparkles"></i> Alternar Ângulo Gerencial
+                <svg class="ui-ico" viewBox="0 0 24 24"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+                Alternar Ângulo Gerencial
               </button>
             </div>
           </div>
@@ -2040,7 +2209,7 @@
     <!-- 5. GRADE MÉDIA -->
     <div class="mid-charts-grid tabular">
       <div class="card-3d-wrap">
-        <div class="card-surface chart-card">
+        <div class="card-surface chart-card" id="cardGaugeAderencia">
           <div class="card-body">
             <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
               <span class="card-header-title">Velocímetro de Aderência</span>
@@ -2050,23 +2219,15 @@
             <div class="gauge-box">
               <div class="gauge-svg-wrap">
                 <svg viewBox="0 0 240 140" width="236" height="138">
-                  <defs>
-                    <linearGradient id="blueGaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                      <stop offset="0%" stop-color="var(--bp-gauge-stop-0)" />
-                      <stop offset="32%" stop-color="var(--bp-gauge-stop-1)" />
-                      <stop offset="72%" stop-color="var(--bp-gauge-stop-2)" />
-                      <stop offset="100%" stop-color="var(--bp-gauge-stop-3)" />
-                    </linearGradient>
-                  </defs>
                   <path d="M 20 120 A 100 100 0 0 1 220 120"
                         fill="none" stroke="var(--bp-gauge-track)" stroke-width="16" stroke-linecap="round" />
                   <path id="gaugeArcPath" d="M 20 120 A 100 100 0 0 1 220 120"
-                        fill="none" stroke="url(#blueGaugeGrad)" stroke-width="16"
+                        fill="none" stroke="var(--bp-rose)" stroke-width="16"
                         stroke-dasharray="314" stroke-dashoffset="314" stroke-linecap="round" />
                 </svg>
                 <div class="gauge-center-txt">
                   <div class="gauge-pct" id="gaugePctValue">95,0%</div>
-                  <div class="gauge-sub">Aderência Meta</div>
+                  <div class="gauge-sub" id="gaugeSubLabel">Aderência Meta</div>
                 </div>
               </div>
 
@@ -2114,7 +2275,8 @@
             <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
               <span class="card-header-title">Ranking Supervisores (Realizado)</span>
               <button type="button" class="btn-chart-label" data-chart-label="barrasSup" title="Mostrar ou ocultar rótulos deste gráfico">
-                <i class="fa-solid fa-tag"></i> <span>Rótulos</span>
+                <svg class="ui-ico" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+                <span>Rótulos</span>
               </button>
             </div>
             <div style="height: 245px; width: 100%;">
@@ -2133,7 +2295,8 @@
             <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
               <span class="card-header-title">Evolução Mensal: Campo vs. Base</span>
               <button type="button" class="btn-chart-label" data-chart-label="evolMensal" title="Mostrar ou ocultar rótulos deste gráfico">
-                <i class="fa-solid fa-tag"></i> <span>Rótulos</span>
+                <svg class="ui-ico" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+                <span>Rótulos</span>
               </button>
             </div>
             <div style="height: 225px; width: 100%;">
@@ -2149,7 +2312,8 @@
             <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
               <span class="card-header-title">Aderência (%) por Supervisor</span>
               <button type="button" class="btn-chart-label" data-chart-label="aderSup" title="Mostrar ou ocultar rótulos deste gráfico">
-                <i class="fa-solid fa-tag"></i> <span>Rótulos</span>
+                <svg class="ui-ico" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+                <span>Rótulos</span>
               </button>
             </div>
             <div style="height: 225px; width: 100%;">
@@ -2211,22 +2375,30 @@
     <!-- 8. RODAPÉ OFICIAL -->
     <footer class="ellca-official-footer">
       <span class="footer-system-text">
-        <i class="fa-solid fa-shield-halved" style="color:var(--bp-azul-glow);"></i>
-        Sistema ELLCA <strong>v3.4.0</strong> • Módulo Gerencial: <strong>Inspeções (Campo &amp; Base)</strong>
+        <svg class="ui-ico" style="color:var(--bp-azul-glow);" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        Sistema ELLCA <strong>v3.5.0</strong> • Módulo Gerencial: <strong>Inspeções (Campo &amp; Base)</strong>
       </span>
       <a href="#suporte" id="btnSuporteFooter" class="btn-footer-support">
-        <i class="fa-solid fa-headset" style="color:var(--bp-azul-glow);"></i> Suporte
+        <svg class="ui-ico" style="color:var(--bp-azul-glow);" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+        Suporte
       </a>
     </footer>
 
   </div>
 
 <script>
-  // Opcional: informe um endpoint JSON do Apps Script caso queira sincronização remota automática
-  const API_URL = "https://script.google.com/macros/s/AKfycbwGqQhQk7YPlZR4mVdxkddelTkLMNYurb9KRWOXrS18myjdSu9nbBIBOxniCvQmij3AFQ/exec";
-  const PLANILHA_URL = "https://docs.google.com/spreadsheets/d/1vsnDtGcfutoT_UJB0YLcj6FbF5snPhak2i3Qfjed9V8/edit?gid=0#gid=0";
-
+  const API_URL = "";
   const FOTOS_SUPERVISORES = {};
+
+  const SVG_ICONS = {
+    sun: `<svg class="ui-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`,
+    moon: `<svg class="ui-ico" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`,
+    eye: `<svg class="ui-ico" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`,
+    eyeOff: `<svg class="ui-ico" viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M1 1l22 22"/></svg>`,
+    refresh: `<svg class="ui-ico" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8M21 3v5h-5"/></svg>`,
+    trendUp: `<svg class="ui-ico" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>`,
+    trendDown: `<svg class="ui-ico" viewBox="0 0 24 24"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></svg>`
+  };
 
   const DADOS_INICIAIS_INSPECOES = [
     { ano: 2026, mes: "NOVEMBRO", supervisor: "AMIEL",         metaCampo: 7,  realCampo: 7,  metaBase: 7, realBase: 7 },
@@ -2279,15 +2451,20 @@
       glow: isLight ? "#0284c7" : "#38bdf8",
       royal: isLight ? "#1d4ed8" : "#2563eb",
       midBlue: isLight ? "#3b82f6" : "#1d4ed8",
-      emerald: isLight ? "#059669" : "#34d399",
+      emerald: isLight ? "#059669" : "#10b981",
+      emeraldLight: isLight ? "#10b981" : "#34d399",
+      emeraldDark: isLight ? "#047857" : "#065f46",
+      rose: isLight ? "#dc2626" : "#ef4444",
+      roseLight: isLight ? "#ef4444" : "#f87171",
+      roseDark: isLight ? "#991b1b" : "#7f1d1d",
       amber: isLight ? "#d97706" : "#f59e0b",
       textPrimary: isLight ? "#0f172a" : "#f1f5f9",
       textMuted: isLight ? "#475569" : "#94a3b8",
-      metaBar0: isLight ? "#cbd5e1" : "#04060c",
-      metaBar1: isLight ? "#94a3b8" : "#081833",
-      metaBar2: isLight ? "#64748b" : "#0f2954",
-      ringColors: isLight ? ["#0284c7", "#1d4ed8"] : ["#38bdf8", "#2563eb"],
-      ringBorders: isLight ? ["rgba(2,132,199,0.45)", "rgba(29,78,216,0.45)"] : ["rgba(125,211,252,0.65)", "rgba(96,165,250,0.5)"],
+      metaBar0: isLight ? "#cbd5e1" : "#0a162b",
+      metaBar1: isLight ? "#94a3b8" : "#13294b",
+      metaBar2: isLight ? "#64748b" : "#1e3a68",
+      ringColors: isLight ? ["#059669", "#dc2626"] : ["#10b981", "#ef4444"],
+      ringBorders: isLight ? ["rgba(5,150,105,0.5)", "rgba(220,38,38,0.5)"] : ["rgba(52,211,153,0.65)", "rgba(248,113,113,0.65)"],
       ringTrack: isLight ? "rgba(226, 232, 240, 0.8)" : "rgba(8, 24, 51, 0.65)",
       ringSliceBorder: isLight ? "rgba(255, 255, 255, 0.9)" : "rgba(12, 18, 32, 0.85)"
     };
@@ -2297,13 +2474,13 @@
     document.documentElement.setAttribute("data-theme", tema);
     try { localStorage.setItem("ellca_inspecoes_theme", tema); } catch (e) {}
 
-    const ico = document.getElementById("iconToggleTheme");
+    const icoWrap = document.getElementById("iconToggleThemeWrap");
     const txt = document.getElementById("txtToggleTheme");
     if (tema === "glacier") {
-      ico.className = "fa-solid fa-moon";
+      icoWrap.innerHTML = SVG_ICONS.moon;
       txt.textContent = "TEMA DARK";
     } else {
-      ico.className = "fa-solid fa-sun";
+      icoWrap.innerHTML = SVG_ICONS.sun;
       txt.textContent = "TEMA LIGHT";
     }
 
@@ -2324,26 +2501,6 @@
   });
 
   Chart.register(ChartDataLabels);
-
-  const neonGlowPlugin = {
-    id: "neonGlowPlugin",
-    beforeDatasetDraw(chart, args) {
-      const { ctx } = chart;
-      const pal = getPalette();
-      if (chart.config.type === "doughnut" || pal.isLight) return;
-      if (args.index === 1 || (chart.config.type === "bar" && chart.data.datasets.length === 1)) {
-        ctx.save();
-        ctx.shadowColor = "rgba(56, 189, 248, 0.34)";
-        ctx.shadowBlur = 12;
-      }
-    },
-    afterDatasetDraw(chart) {
-      if (!getPalette().isLight && chart.config.type !== "doughnut") {
-        chart.ctx.restore();
-      }
-    }
-  };
-  Chart.register(neonGlowPlugin);
 
   const fmtInt = (v) => Number(v || 0).toLocaleString("pt-BR");
   const fmtPct = (v) => `${Number(v || 0).toFixed(1).replace(".", ",")}%`;
@@ -2403,10 +2560,12 @@
     if (valReal !== null && valMeta !== null && valMeta > 0) {
       const pct = ((valReal / valMeta) * 100).toFixed(1).replace(".", ",");
       const saldo = valReal - valMeta;
-      const corPct = valReal >= valMeta ? "var(--bp-emerald)" : "var(--bp-rose)";
+      const isSuperavit = saldo >= 0;
+      const corPct = isSuperavit ? "var(--bp-emerald-bright)" : "var(--bp-rose-bright)";
+      const rotuloSituacao = isSuperavit ? "SUPERÁVIT" : "GAP";
       footerHtml = `
         <div class="tt-footer-pill">
-          <span>Aderência · Saldo ${fmtSaldo(saldo)}</span>
+          <span>${rotuloSituacao}: ${fmtSaldo(saldo)}</span>
           <strong style="color:${corPct};">${pct}%</strong>
         </div>
       `;
@@ -2415,7 +2574,7 @@
     el.innerHTML = `
       <div class="tt-header">
         <span>${title || "Detalhe"}</span>
-        <i class="fa-solid fa-clipboard-check" style="color:var(--bp-azul-glow); font-size:10px;"></i>
+        <span style="font-size:9.5px; color:var(--bp-muted);">ELLCA BI</span>
       </div>
       ${rowsHtml}
       ${footerHtml}
@@ -2632,7 +2791,7 @@
 
   async function carregarDados() {
     const btnAtualizar = document.getElementById("btnAtualizarDados");
-    btnAtualizar.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i> ATUALIZANDO...`;
+    btnAtualizar.innerHTML = `${SVG_ICONS.refresh} <span>ATUALIZANDO...</span>`;
 
     try {
       if (API_URL) {
@@ -2653,7 +2812,7 @@
       popularFiltros();
       atualizarDashboard();
     } finally {
-      btnAtualizar.innerHTML = `<i class="fa-solid fa-rotate"></i> ATUALIZAR`;
+      btnAtualizar.innerHTML = `${SVG_ICONS.refresh} <span>ATUALIZAR</span>`;
     }
   }
 
@@ -2704,9 +2863,10 @@
       if (!matchBase) return false;
       if (statusFiltro === "TODOS") return true;
 
-      if (modalidade === "CAMPO") return classificarStatus(r.pctCampo) === statusFiltro;
-      if (modalidade === "BASE") return classificarStatus(r.pctBase) === statusFiltro;
-      return r.status === statusFiltro;
+      const saldoRef = modalidade === "CAMPO" ? r.saldoCampo : (modalidade === "BASE" ? r.saldoBase : r.saldoTotal);
+      if (statusFiltro === "Superávit") return saldoRef >= 0;
+      if (statusFiltro === "Gap Negativo") return saldoRef < 0;
+      return true;
     });
 
     const sumMetaCampo = filtrados.reduce((s, r) => s + r.metaCampo, 0);
@@ -2737,65 +2897,110 @@
       saldoExibido = realizadoExibido - metaExibida;
     }
 
-    const statusGeral = classificarStatus(aderenciaExibida);
+    const isSuperavitGeral = saldoExibido >= 0;
+    const isSuperavitCampo = saldoCampo >= 0;
+    const isSuperavitBase  = saldoBase >= 0;
 
-    document.getElementById("badgeCampoResumo").innerHTML =
-      `<i class="fa-solid fa-compass"></i> Campo: ${fmtInt(sumRealCampo)}/${fmtInt(sumMetaCampo)} (${fmtPct(pctCampoGlobal)})`;
-    document.getElementById("badgeBaseResumo").innerHTML =
-      `<i class="fa-solid fa-building"></i> Base: ${fmtInt(sumRealBase)}/${fmtInt(sumMetaBase)} (${fmtPct(pctBaseGlobal)})`;
+    // Badges superiores
+    const badgeCampoEl = document.getElementById("badgeCampoResumo");
+    badgeCampoEl.className = `dias-badge-item ${isSuperavitCampo ? "is-surplus" : "is-gap"}`;
+    badgeCampoEl.querySelector("span").textContent =
+      `Campo: ${fmtInt(sumRealCampo)}/${fmtInt(sumMetaCampo)} (${fmtPct(pctCampoGlobal)} · ${fmtSaldo(saldoCampo)})`;
 
+    const badgeBaseEl = document.getElementById("badgeBaseResumo");
+    badgeBaseEl.className = `dias-badge-item ${isSuperavitBase ? "is-surplus" : "is-gap"}`;
+    badgeBaseEl.querySelector("span").textContent =
+      `Base: ${fmtInt(sumRealBase)}/${fmtInt(sumMetaBase)} (${fmtPct(pctBaseGlobal)} · ${fmtSaldo(saldoBase)})`;
+
+    // Card Meta
     document.getElementById("kpiMeta").textContent = fmtInt(metaExibida);
     document.getElementById("subMetaDetalhe").textContent = `${fmtInt(sumMetaCampo)} Campo · ${fmtInt(sumMetaBase)} Base`;
     document.getElementById("subQtdRegistros").textContent = `${filtrados.length} registros`;
 
+    // Card Realizado
     document.getElementById("kpiRealizado").textContent = fmtInt(realizadoExibido);
     document.getElementById("kpiRealizadoSide").textContent = fmtInt(realizadoExibido);
     document.getElementById("subRealDetalhe").textContent = `${fmtInt(sumRealCampo)} Campo · ${fmtInt(sumRealBase)} Base`;
 
     const badgeAder = document.getElementById("badgeAderenciaKpi");
     badgeAder.textContent = fmtPct(aderenciaExibida);
-    badgeAder.className = (aderenciaExibida >= 100 ? "pill-up" : "pill-down") + " tabular";
+    badgeAder.className = (isSuperavitGeral ? "pill-up" : "pill-down") + " tabular";
+
+    // Card Saldo (Muda cor do card inteiro: Verde Superávit / Vermelho Gap)
+    const cardSaldo = document.getElementById("cardKpiSaldo");
+    cardSaldo.classList.remove("state-surplus", "state-gap");
+    cardSaldo.classList.add(isSuperavitGeral ? "state-surplus" : "state-gap");
+
+    const icoSaldo = document.getElementById("icoKpiSaldo");
+    icoSaldo.className = `kpi-icon-pill ${isSuperavitGeral ? "emerald" : "rose"}`;
+    icoSaldo.innerHTML = isSuperavitGeral ? SVG_ICONS.trendUp : SVG_ICONS.trendDown;
 
     const kpiSaldoEl = document.getElementById("kpiSaldo");
     kpiSaldoEl.textContent = fmtSaldo(saldoExibido);
-    kpiSaldoEl.className = `kpi-val-main ${saldoExibido >= 0 ? "c-emerald" : "c-rose"}`;
+    kpiSaldoEl.className = `kpi-val-main ${isSuperavitGeral ? "c-emerald" : "c-rose"}`;
     document.getElementById("subSaldoDetalhe").textContent = `Campo ${fmtSaldo(saldoCampo)} · Base ${fmtSaldo(saldoBase)}`;
 
     const badgeStatusEl = document.getElementById("badgeStatusKpi");
-    badgeStatusEl.textContent = statusGeral.toUpperCase();
-    badgeStatusEl.className = (aderenciaExibida >= 100 ? "pill-up" : "pill-down") + " tabular";
+    badgeStatusEl.textContent = isSuperavitGeral ? "SUPERÁVIT" : "GAP NEGATIVO";
+    badgeStatusEl.className = (isSuperavitGeral ? "pill-up" : "pill-down") + " tabular";
 
-    // Cards Campo vs. Base
+    // Card Campo (Muda cor do card conforme superávit/gap)
+    const cardCampo = document.getElementById("cardKpiCampo");
+    cardCampo.classList.remove("state-surplus", "state-gap");
+    cardCampo.classList.add(isSuperavitCampo ? "state-surplus" : "state-gap");
+
+    const icoCampo = document.getElementById("icoKpiCampo");
+    icoCampo.className = `kpi-icon-pill ${isSuperavitCampo ? "emerald" : "rose"}`;
+
     const kpiPctCampoEl = document.getElementById("kpiPctCampo");
     kpiPctCampoEl.textContent = fmtPct(pctCampoGlobal);
-    kpiPctCampoEl.className = `kpi-val-main ${pctCampoGlobal >= 100 ? "c-emerald" : "c-amber"}`;
+    kpiPctCampoEl.className = `kpi-val-main ${isSuperavitCampo ? "c-emerald" : "c-rose"}`;
     document.getElementById("subCampoMetaReal").textContent = `${fmtInt(sumRealCampo)} realizados de ${fmtInt(sumMetaCampo)} meta`;
     const bCampo = document.getElementById("badgeCampoStatus");
-    bCampo.textContent = `${fmtSaldo(saldoCampo)} SALDO`;
-    bCampo.className = (saldoCampo >= 0 ? "pill-up" : "pill-down") + " tabular";
+    bCampo.textContent = `${fmtSaldo(saldoCampo)} ${isSuperavitCampo ? "SUPERÁVIT" : "GAP"}`;
+    bCampo.className = (isSuperavitCampo ? "pill-up" : "pill-down") + " tabular";
+
+    // Card Base (Muda cor do card conforme superávit/gap)
+    const cardBase = document.getElementById("cardKpiBase");
+    cardBase.classList.remove("state-surplus", "state-gap");
+    cardBase.classList.add(isSuperavitBase ? "state-surplus" : "state-gap");
+
+    const icoBase = document.getElementById("icoKpiBase");
+    icoBase.className = `kpi-icon-pill ${isSuperavitBase ? "emerald" : "rose"}`;
 
     const kpiPctBaseEl = document.getElementById("kpiPctBase");
     kpiPctBaseEl.textContent = fmtPct(pctBaseGlobal);
-    kpiPctBaseEl.className = `kpi-val-main ${pctBaseGlobal >= 100 ? "c-emerald" : "c-amber"}`;
+    kpiPctBaseEl.className = `kpi-val-main ${isSuperavitBase ? "c-emerald" : "c-rose"}`;
     document.getElementById("subBaseMetaReal").textContent = `${fmtInt(sumRealBase)} realizados de ${fmtInt(sumMetaBase)} meta`;
     const bBase = document.getElementById("badgeBaseStatus");
-    bBase.textContent = `${fmtSaldo(saldoBase)} GAP`;
-    bBase.className = (saldoBase >= 0 ? "pill-up" : "pill-down") + " tabular";
+    bBase.textContent = `${fmtSaldo(saldoBase)} ${isSuperavitBase ? "SUPERÁVIT" : "GAP"}`;
+    bBase.className = (isSuperavitBase ? "pill-up" : "pill-down") + " tabular";
 
+    // Side IA
     document.getElementById("pctGlobalSideTxt").textContent = `${fmtPct(aderenciaExibida)} global`;
-    document.getElementById("pctGlobalSideTxt").className = (aderenciaExibida >= 100 ? "pill-up" : "pill-down") + " tabular";
+    document.getElementById("pctGlobalSideTxt").className = (isSuperavitGeral ? "pill-up" : "pill-down") + " tabular";
     document.getElementById("statusRitmoTxt").textContent =
-      `Campo ${fmtPct(pctCampoGlobal)} · Base ${fmtPct(pctBaseGlobal)}`;
+      `Campo ${fmtSaldo(saldoCampo)} · Base ${fmtSaldo(saldoBase)}`;
 
-    // Velocímetro
+    // Velocímetro (arco verde se >= 100%, vermelho se < 100%)
     const arcoLen = 314;
     const fracAder = Math.min(Math.max(aderenciaExibida / 100, 0), 1);
-    document.getElementById("gaugeArcPath").style.strokeDashoffset = (arcoLen * (1 - fracAder)).toFixed(1);
+    const arcEl = document.getElementById("gaugeArcPath");
+    arcEl.style.strokeDashoffset = (arcoLen * (1 - fracAder)).toFixed(1);
+    arcEl.setAttribute("stroke", isSuperavitGeral ? "var(--bp-emerald)" : "var(--bp-rose)");
+
     document.getElementById("gaugePctValue").textContent = fmtPct(aderenciaExibida);
+    const gSub = document.getElementById("gaugeSubLabel");
+    gSub.textContent = isSuperavitGeral ? "Superávit Meta" : "Gap na Meta";
+    gSub.style.color = isSuperavitGeral ? "var(--bp-emerald-bright)" : "var(--bp-rose-bright)";
+
     const gSaldo = document.getElementById("gaugeSaldoTxt");
     gSaldo.textContent = fmtSaldo(saldoExibido);
-    gSaldo.className = saldoExibido >= 0 ? "c-emerald" : "c-rose";
-    document.getElementById("gaugeCampoPctTxt").textContent = fmtPct(pctCampoGlobal);
+    gSaldo.className = isSuperavitGeral ? "c-emerald" : "c-rose";
+
+    const gCampoPct = document.getElementById("gaugeCampoPctTxt");
+    gCampoPct.textContent = fmtPct(pctCampoGlobal);
+    gCampoPct.className = isSuperavitCampo ? "c-emerald" : "c-rose";
 
     // Agregar por supervisor
     const porSupMap = new Map();
@@ -2853,7 +3058,7 @@
     };
 
     atualizarTextoIA();
-    renderizarGraficoPrincipal(filtrados, listaSupervisores, modalidade, realizadoExibido, aderenciaExibida);
+    renderizarGraficoPrincipal(filtrados, listaSupervisores, modalidade, realizadoExibido, aderenciaExibida, saldoExibido);
     renderizarAneisModalidade(sumRealCampo, sumRealBase);
     renderizarBarrasSupervisores(listaSupervisores);
     renderizarEvolucaoMensal(filtrados);
@@ -2865,44 +3070,56 @@
   function atualizarTextoIA() {
     if (!ultimoEstado) return;
     const {
-      listaSupervisores, sumMetaCampo, sumRealCampo, pctCampoGlobal,
-      sumMetaBase, sumRealBase, pctBaseGlobal, aderenciaExibida, saldoExibido
+      listaSupervisores, sumMetaCampo, sumRealCampo, pctCampoGlobal, saldoCampo,
+      sumMetaBase, sumRealBase, pctBaseGlobal, saldoBase, aderenciaExibida, saldoExibido
     } = ultimoEstado;
 
-    const topSup = [...listaSupervisores].sort((a, b) => b.realMod - a.realMod)[0];
-    const menorAder = [...listaSupervisores].filter(s => s.metaMod > 0).sort((a, b) => a.pctMod - b.pctMod)[0];
+    const topSup = [...listaSupervisores].sort((a, b) => b.saldoMod - a.saldoMod)[0];
+    const piorGap = [...listaSupervisores].sort((a, b) => a.saldoMod - b.saldoMod)[0];
 
-    const topTxt = topSup ? `${topSup.supervisor} (${fmtInt(topSup.realMod)} insp., ${fmtPct(topSup.pctMod)})` : "sem dados";
-    const focoTxt = menorAder ? `${menorAder.supervisor} (${fmtPct(menorAder.pctMod)})` : "sem gargalos";
+    const topTxt = topSup ? `${topSup.supervisor} (${fmtSaldo(topSup.saldoMod)} · ${fmtPct(topSup.pctMod)})` : "sem dados";
+    const focoTxt = piorGap ? `${piorGap.supervisor} (${fmtSaldo(piorGap.saldoMod)} · ${fmtPct(piorGap.pctMod)})` : "sem gargalos";
 
     const leituras = [
-      `<strong>Executivo • Campo vs. Base:</strong> As inspeções de <strong>Campo</strong> superaram a meta em <strong>${fmtPct(pctCampoGlobal)}</strong> (${fmtInt(sumRealCampo)}/${fmtInt(sumMetaCampo)}), enquanto <strong>Base</strong> está em <strong>${fmtPct(pctBaseGlobal)}</strong> (${fmtInt(sumRealBase)}/${fmtInt(sumMetaBase)}). O gargalo atual está na execução de Base.`,
-      `<strong>Executivo • Liderança &amp; Foco:</strong> Maior volume realizado com <strong>${topTxt}</strong>. Ponto de atenção para plano de ação em <strong>${focoTxt}</strong>, onde a aderência está mais distante do patamar de 100%.`,
-      `<strong>Executivo • Aderência &amp; Saldo:</strong> Aderência consolidada em <strong>${fmtPct(aderenciaExibida)}</strong> com saldo de <strong>${fmtSaldo(saldoExibido)}</strong> inspeções. Priorizar rotinas de Base e fechamento mensal eleva o índice geral para a faixa de meta atingida.`
+      `<strong>Executivo • Superávit vs. Gap:</strong> <strong>Campo</strong> opera com superávit de <strong>${fmtSaldo(saldoCampo)}</strong> (${fmtPct(pctCampoGlobal)} — ${fmtInt(sumRealCampo)}/${fmtInt(sumMetaCampo)}), enquanto <strong>Base</strong> acumula gap de <strong>${fmtSaldo(saldoBase)}</strong> (${fmtPct(pctBaseGlobal)} — ${fmtInt(sumRealBase)}/${fmtInt(sumMetaBase)}).`,
+      `<strong>Executivo • Destaques da Equipe:</strong> Melhor saldo gerencial com <strong>${topTxt}</strong>. Maior gap negativo concentrado em <strong>${focoTxt}</strong>, demandando plano de recuperação imediato.`,
+      `<strong>Executivo • Fechamento Consolidado:</strong> Aderência global em <strong>${fmtPct(aderenciaExibida)}</strong> com saldo líquido de <strong>${fmtSaldo(saldoExibido)}</strong> inspeções. Equilibrar o ritmo de Base neutraliza o déficit total.`
     ];
 
     document.getElementById("textoInsightIA").innerHTML = leituras[variacaoIA % leituras.length];
   }
 
-  function criarDegradeNeonVertical(ctx) {
+  function gradienteBarraVertical(ctx, isPositivo) {
     const pal = getPalette();
     const { ctx: c, chartArea } = ctx.chart;
-    if (!chartArea) return pal.royal;
+    if (!chartArea) return isPositivo ? pal.emerald : pal.rose;
     const g = c.createLinearGradient(0, chartArea.bottom, 0, chartArea.top);
-    g.addColorStop(0, pal.midBlue);
-    g.addColorStop(0.55, pal.royal);
-    g.addColorStop(1, pal.glow);
+    if (isPositivo) {
+      g.addColorStop(0, pal.emeraldDark);
+      g.addColorStop(0.55, pal.emerald);
+      g.addColorStop(1, pal.emeraldLight);
+    } else {
+      g.addColorStop(0, pal.roseDark);
+      g.addColorStop(0.55, pal.rose);
+      g.addColorStop(1, pal.roseLight);
+    }
     return g;
   }
 
-  function criarDegradeNeonHorizontal(ctx) {
+  function gradienteBarraHorizontal(ctx, isPositivo) {
     const pal = getPalette();
     const { ctx: c, chartArea } = ctx.chart;
-    if (!chartArea) return pal.royal;
+    if (!chartArea) return isPositivo ? pal.emerald : pal.rose;
     const g = c.createLinearGradient(chartArea.left, 0, chartArea.right, 0);
-    g.addColorStop(0, pal.midBlue);
-    g.addColorStop(0.55, pal.royal);
-    g.addColorStop(1, pal.glow);
+    if (isPositivo) {
+      g.addColorStop(0, pal.emeraldDark);
+      g.addColorStop(0.55, pal.emerald);
+      g.addColorStop(1, pal.emeraldLight);
+    } else {
+      g.addColorStop(0, pal.roseDark);
+      g.addColorStop(0.55, pal.rose);
+      g.addColorStop(1, pal.roseLight);
+    }
     return g;
   }
 
@@ -2917,20 +3134,21 @@
     return g;
   }
 
-  function renderizarGraficoPrincipal(filtrados, listaSupervisores, modalidade, realizadoExibido, aderenciaExibida) {
+  function renderizarGraficoPrincipal(filtrados, listaSupervisores, modalidade, realizadoExibido, aderenciaExibida, saldoExibido) {
     const ctx = document.getElementById("chartInspecoesPrincipal");
     const pal = getPalette();
+    const isSurplus = saldoExibido >= 0;
 
     document.getElementById("valorDestaqueCurva").textContent = `${fmtInt(realizadoExibido)} insp.`;
     const badgeDelta = document.getElementById("badgeDeltaCurva");
-    badgeDelta.textContent = fmtPct(aderenciaExibida);
-    badgeDelta.className = (aderenciaExibida >= 100 ? "pill-up" : "pill-down") + " tabular";
+    badgeDelta.textContent = `${fmtPct(aderenciaExibida)} (${fmtSaldo(saldoExibido)})`;
+    badgeDelta.className = (isSurplus ? "pill-up" : "pill-down") + " tabular";
 
     if (charts.principal) charts.principal.destroy();
 
     if (serieAtiva === "saldo") {
       const ordenados = [...listaSupervisores].sort((a, b) => b.saldoMod - a.saldoMod);
-      document.getElementById("tituloCurva").textContent = "Saldo Líquido (Realizado − Meta) por Supervisor";
+      document.getElementById("tituloCurva").textContent = "Saldo Líquido (Verde = Superávit | Vermelho = Gap)";
       const vals = ordenados.map(s => s.saldoMod);
 
       charts.principal = new Chart(ctx, {
@@ -2940,7 +3158,9 @@
           datasets: [{
             label: "Saldo",
             data: vals,
-            backgroundColor: vals.map(v => v >= 0 ? pal.emerald : pal.glow),
+            backgroundColor: (c) => gradienteBarraVertical(c, vals[c.dataIndex] >= 0),
+            borderColor: vals.map(v => v >= 0 ? pal.emeraldLight : pal.roseLight),
+            borderWidth: 0.8,
             borderRadius: 8,
             borderSkipped: false
           }]
@@ -2953,11 +3173,11 @@
             legend: { display: false },
             datalabels: {
               display: () => rotulosAtivos.principal,
-              anchor: "end",
-              align: "top",
+              anchor: (c) => vals[c.dataIndex] >= 0 ? "end" : "start",
+              align: (c) => vals[c.dataIndex] >= 0 ? "top" : "bottom",
               offset: 4,
-              color: pal.textPrimary,
-              font: { size: 9.5, weight: "700" },
+              color: (c) => vals[c.dataIndex] >= 0 ? pal.emeraldLight : pal.roseLight,
+              font: { size: 9.5, weight: "800" },
               formatter: v => fmtSaldo(v)
             },
             tooltip: { enabled: false, external: externalModernTooltip }
@@ -2973,7 +3193,7 @@
 
     let labels = [], metas = [], realizados = [];
     if (serieAtiva === "mes") {
-      document.getElementById("tituloCurva").textContent = "Meta vs. Realizado por Mês";
+      document.getElementById("tituloCurva").textContent = "Meta vs. Realizado por Mês (Verde ≥ Meta | Vermelho < Meta)";
       const porMes = {};
       filtrados.forEach(r => {
         if (!porMes[r.mes]) porMes[r.mes] = { meta: 0, real: 0 };
@@ -2987,7 +3207,7 @@
       metas = mesesOrdenados.map(m => porMes[m].meta);
       realizados = mesesOrdenados.map(m => porMes[m].real);
     } else {
-      document.getElementById("tituloCurva").textContent = "Meta vs. Realizado por Supervisor";
+      document.getElementById("tituloCurva").textContent = "Meta vs. Realizado por Supervisor (Verde ≥ Meta | Vermelho < Meta)";
       const ordenados = [...listaSupervisores].sort((a, b) => b.realMod - a.realMod);
       labels = ordenados.map(s => s.supervisor.split(" ")[0]);
       metas = ordenados.map(s => s.metaMod);
@@ -3013,9 +3233,9 @@
           {
             label: "Realizado",
             data: realizados,
-            backgroundColor: (c) => criarDegradeNeonVertical(c),
-            borderColor: pal.glow,
-            borderWidth: 0.6,
+            backgroundColor: (c) => gradienteBarraVertical(c, realizados[c.dataIndex] >= metas[c.dataIndex]),
+            borderColor: realizados.map((v, idx) => v >= metas[idx] ? pal.emeraldLight : pal.roseLight),
+            borderWidth: 0.8,
             borderRadius: 7,
             borderSkipped: false
           }
@@ -3033,9 +3253,9 @@
             anchor: "end",
             align: "top",
             offset: 4,
-            color: pal.textPrimary,
-            font: { size: 9.5, weight: "700" },
-            formatter: v => fmtInt(v)
+            color: (c) => realizados[c.dataIndex] >= metas[c.dataIndex] ? pal.emeraldLight : pal.roseLight,
+            font: { size: 9.5, weight: "800" },
+            formatter: (v, c) => `${fmtInt(v)} (${fmtSaldo(v - metas[c.dataIndex])})`
           },
           tooltip: { enabled: false, external: externalModernTooltip }
         },
@@ -3048,7 +3268,7 @@
           y: {
             border: { display: false },
             beginAtZero: true,
-            suggestedMax: maxVal * 1.24 || 20,
+            suggestedMax: maxVal * 1.26 || 20,
             ticks: { color: pal.textMuted, font: { size: 10.5 }, padding: 8 },
             grid: { display: false }
           }
@@ -3063,8 +3283,8 @@
     document.getElementById("ringsTotalCenter").textContent = fmtInt(realCampo + realBase);
 
     const itens = [
-      { nome: "Campo", val: realCampo, cor: pal.ringColors[0], borda: pal.ringBorders[0] },
-      { nome: "Base",  val: realBase,  cor: pal.ringColors[1], borda: pal.ringBorders[1] }
+      { nome: "Campo (Superávit)", val: realCampo, cor: pal.ringColors[0], borda: pal.ringBorders[0] },
+      { nome: "Base (Gap)",       val: realBase,  cor: pal.ringColors[1], borda: pal.ringBorders[1] }
     ];
 
     const datasets = itens.map(it => ({
@@ -3123,9 +3343,9 @@
         datasets: [{
           label: "Realizado",
           data: top.map(s => s.realMod),
-          backgroundColor: (c) => criarDegradeNeonHorizontal(c),
-          borderColor: pal.glow,
-          borderWidth: 0.6,
+          backgroundColor: (c) => gradienteBarraHorizontal(c, top[c.dataIndex].saldoMod >= 0),
+          borderColor: top.map(s => s.saldoMod >= 0 ? pal.emeraldLight : pal.roseLight),
+          borderWidth: 0.8,
           borderRadius: 8,
           borderSkipped: false
         }]
@@ -3134,7 +3354,7 @@
         indexAxis: "y",
         responsive: true,
         maintainAspectRatio: false,
-        layout: { padding: { top: 6, right: 42, left: 6, bottom: 4 } },
+        layout: { padding: { top: 6, right: 54, left: 6, bottom: 4 } },
         plugins: {
           legend: { display: false },
           datalabels: {
@@ -3142,9 +3362,9 @@
             anchor: "end",
             align: "right",
             offset: 6,
-            color: pal.textPrimary,
-            font: { size: 9.5, weight: "700" },
-            formatter: v => fmtInt(v)
+            color: (c) => top[c.dataIndex].saldoMod >= 0 ? pal.emeraldLight : pal.roseLight,
+            font: { size: 9.5, weight: "800" },
+            formatter: (v, c) => `${fmtInt(v)} (${fmtSaldo(top[c.dataIndex].saldoMod)})`
           },
           tooltip: { enabled: false, external: externalModernTooltip }
         },
@@ -3152,7 +3372,7 @@
           x: {
             border: { display: false },
             beginAtZero: true,
-            suggestedMax: maxVal * 1.2 || 10,
+            suggestedMax: maxVal * 1.24 || 10,
             ticks: { color: pal.textMuted, font: { size: 9.5 } },
             grid: { display: false }
           },
@@ -3170,9 +3390,11 @@
     const pal = getPalette();
     const porMes = {};
     filtrados.forEach(r => {
-      if (!porMes[r.mes]) porMes[r.mes] = { campo: 0, base: 0 };
+      if (!porMes[r.mes]) porMes[r.mes] = { campo: 0, metaCampo: 0, base: 0, metaBase: 0 };
       porMes[r.mes].campo += r.realCampo;
+      porMes[r.mes].metaCampo += r.metaCampo;
       porMes[r.mes].base += r.realBase;
+      porMes[r.mes].metaBase += r.metaBase;
     });
     const meses = Object.keys(porMes).sort((a, b) => ORDEM_MESES.indexOf(a) - ORDEM_MESES.indexOf(b));
     const valsCampo = meses.map(m => porMes[m].campo);
@@ -3188,18 +3410,18 @@
           {
             label: "Campo Realizado",
             data: valsCampo,
-            backgroundColor: (c) => criarDegradeNeonVertical(c),
-            borderColor: pal.glow,
-            borderWidth: 0.6,
+            backgroundColor: (c) => gradienteBarraVertical(c, porMes[meses[c.dataIndex]].campo >= porMes[meses[c.dataIndex]].metaCampo),
+            borderColor: meses.map(m => porMes[m].campo >= porMes[m].metaCampo ? pal.emeraldLight : pal.roseLight),
+            borderWidth: 0.8,
             borderRadius: 7,
             borderSkipped: false
           },
           {
             label: "Base Realizado",
             data: valsBase,
-            backgroundColor: (c) => criarDegradeMetaVertical(c),
-            borderColor: pal.textMuted,
-            borderWidth: 0.7,
+            backgroundColor: (c) => gradienteBarraVertical(c, porMes[meses[c.dataIndex]].base >= porMes[meses[c.dataIndex]].metaBase),
+            borderColor: meses.map(m => porMes[m].base >= porMes[m].metaBase ? pal.emeraldLight : pal.roseLight),
+            borderWidth: 0.8,
             borderRadius: 7,
             borderSkipped: false
           }
@@ -3248,22 +3470,17 @@
 
     if (charts.aderSup) charts.aderSup.destroy();
     charts.aderSup = new Chart(document.getElementById("chartAderenciaSupervisor"), {
-      type: "line",
+      type: "bar",
       data: {
         labels: ordenados.map(s => s.supervisor.split(" ")[0]),
         datasets: [{
           label: "% Aderência",
           data: valsPct,
-          borderColor: pal.glow,
-          backgroundColor: pal.isLight ? "rgba(2, 132, 199, 0.14)" : "rgba(56, 189, 248, 0.22)",
-          fill: true,
-          borderWidth: 2.4,
-          tension: 0.35,
-          pointRadius: 4,
-          pointHoverRadius: 6,
-          pointBackgroundColor: pal.glow,
-          pointBorderColor: pal.textPrimary,
-          pointBorderWidth: 1.5
+          backgroundColor: (c) => gradienteBarraVertical(c, valsPct[c.dataIndex] >= 100),
+          borderColor: valsPct.map(v => v >= 100 ? pal.emeraldLight : pal.roseLight),
+          borderWidth: 0.8,
+          borderRadius: 7,
+          borderSkipped: false
         }]
       },
       options: {
@@ -3276,9 +3493,9 @@
             display: () => rotulosAtivos.aderSup,
             anchor: "end",
             align: "top",
-            offset: 5,
-            color: pal.textPrimary,
-            font: { size: 9, weight: "700" },
+            offset: 4,
+            color: (c) => valsPct[c.dataIndex] >= 100 ? pal.emeraldLight : pal.roseLight,
+            font: { size: 9, weight: "800" },
             formatter: v => `${String(v).replace(".", ",")}%`
           },
           tooltip: { enabled: false, external: externalModernTooltip }
@@ -3316,14 +3533,17 @@
 
     if (destaque) {
       const iniciais = destaque.supervisor.split(" ").slice(0, 2).map(p => p[0]).join("") || "SP";
+      const isSupSurplus = destaque.saldoMod >= 0;
       document.getElementById("supSpotlightName").textContent = destaque.supervisor;
       document.getElementById("supSpotlightRole").textContent = supUnico
-        ? `Supervisor Selecionado · ${destaque.status}`
-        : `Líder em Realizado · ${destaque.status}`;
+        ? `Supervisor Selecionado · ${isSupSurplus ? "Superávit" : "Gap Negativo"}`
+        : `Líder em Volume · ${isSupSurplus ? "Superávit" : "Gap Negativo"}`;
       document.getElementById("supSpotlightMeta").textContent =
-        `Campo ${fmtInt(destaque.realCampo)}/${fmtInt(destaque.metaCampo)} · Base ${fmtInt(destaque.realBase)}/${fmtInt(destaque.metaBase)}`;
-      document.getElementById("supSpotlightVal").textContent = fmtInt(destaque.realMod);
-      document.getElementById("supSpotlightBadge").textContent = fmtPct(destaque.pctMod);
+        `Campo ${fmtSaldo(destaque.saldoCampo)} (${fmtPct(destaque.pctCampo)}) · Base ${fmtSaldo(destaque.saldoBase)} (${fmtPct(destaque.pctBase)})`;
+      document.getElementById("supSpotlightVal").textContent = `${fmtInt(destaque.realMod)} (${fmtSaldo(destaque.saldoMod)})`;
+      const spBadge = document.getElementById("supSpotlightBadge");
+      spBadge.textContent = fmtPct(destaque.pctMod);
+      spBadge.style.background = isSupSurplus ? "var(--bp-emerald)" : "var(--bp-rose)";
 
       initEl.textContent = iniciais;
       initEl.style.display = "inline";
@@ -3338,6 +3558,7 @@
       const iniciais = s.supervisor.split(" ").slice(0, 2).map(p => p[0]).join("") || "SP";
       const fotoSrc = obterCaminhoFotoSupervisor(s.supervisor);
       const isAtivo = stSup.selecionados.size < stSup.disponiveis.length && stSup.selecionados.has(s.supervisor);
+      const isSupSurplus = s.saldoMod >= 0;
       return `
         <div class="sup-item ${isAtivo ? "active" : ""}" data-sup="${s.supervisor}">
           <div style="display:flex; align-items:center; gap:10px; min-width:0;">
@@ -3347,12 +3568,15 @@
             </div>
             <div style="min-width:0;">
               <div style="font-size:12px; font-weight:700; color:var(--bp-gelo); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${s.supervisor}</div>
-              <div style="font-size:10px; color:var(--bp-muted);">Meta: ${fmtInt(s.metaMod)} · Saldo: ${fmtSaldo(s.saldoMod)}</div>
+              <div style="font-size:10px; color:var(--bp-muted);">
+                Meta: ${fmtInt(s.metaMod)} ·
+                <strong class="${isSupSurplus ? "c-emerald" : "c-rose"}">${fmtSaldo(s.saldoMod)}</strong>
+              </div>
             </div>
           </div>
           <div style="text-align:right; flex-shrink:0;">
             <div style="font-size:12px; font-weight:800; color:var(--bp-gelo);">${fmtInt(s.realMod)}</div>
-            <div style="font-size:10px; color:${s.pctMod >= 100 ? "var(--bp-emerald)" : "var(--bp-azul-glow)"}; font-weight:700;">${fmtPct(s.pctMod)}</div>
+            <div style="font-size:10px; color:${isSupSurplus ? "var(--bp-emerald-bright)" : "var(--bp-rose-bright)"}; font-weight:800;">${fmtPct(s.pctMod)}</div>
           </div>
         </div>
       `;
@@ -3387,10 +3611,9 @@
     });
   });
 
-  function badgeStatusHtml(status) {
-    if (status === "Atingida") return `<span class="status-chip status-atingida">Atingida</span>`;
-    if (status === "Parcial") return `<span class="status-chip status-parcial">Parcial</span>`;
-    return `<span class="status-chip status-nao-atingida">Não Atingida</span>`;
+  function badgeStatusHtml(saldo) {
+    if (saldo >= 0) return `<span class="status-chip status-atingida">Superávit</span>`;
+    return `<span class="status-chip status-nao-atingida">Gap Negativo</span>`;
   }
 
   function renderizarTabelaInspecoes(filtrados, modalidade) {
@@ -3415,25 +3638,23 @@
       tMT += r.metaTotal; tRT += r.realTotal;
       tST += r.saldoTotal;
 
-      const statusLinha = modalidade === "CAMPO"
-        ? classificarStatus(r.pctCampo)
-        : (modalidade === "BASE" ? classificarStatus(r.pctBase) : r.status);
+      const saldoLinha = modalidade === "CAMPO" ? r.saldoCampo : (modalidade === "BASE" ? r.saldoBase : r.saldoTotal);
 
       return `
         <tr>
           <td>${r.mes}</td>
           <td><strong>${r.supervisor}</strong></td>
           <td class="num">${fmtInt(r.metaCampo)}</td>
-          <td class="num c-blue">${fmtInt(r.realCampo)}</td>
-          <td class="num ${r.pctCampo >= 100 ? "c-emerald" : "c-amber"}" style="font-weight:700;">${fmtPct(r.pctCampo)}</td>
+          <td class="num">${fmtInt(r.realCampo)}</td>
+          <td class="num ${r.saldoCampo >= 0 ? "c-emerald" : "c-rose"}" style="font-weight:700;">${fmtPct(r.pctCampo)}</td>
           <td class="num">${fmtInt(r.metaBase)}</td>
-          <td class="num c-blue">${fmtInt(r.realBase)}</td>
-          <td class="num ${r.pctBase >= 100 ? "c-emerald" : "c-amber"}" style="font-weight:700;">${fmtPct(r.pctBase)}</td>
+          <td class="num">${fmtInt(r.realBase)}</td>
+          <td class="num ${r.saldoBase >= 0 ? "c-emerald" : "c-rose"}" style="font-weight:700;">${fmtPct(r.pctBase)}</td>
           <td class="num">${fmtInt(r.metaTotal)}</td>
-          <td class="num c-blue" style="font-weight:800;">${fmtInt(r.realTotal)}</td>
-          <td class="num ${r.pctTotal >= 100 ? "c-emerald" : "c-rose"}" style="font-weight:700;">${fmtPct(r.pctTotal)}</td>
+          <td class="num" style="font-weight:800;">${fmtInt(r.realTotal)}</td>
+          <td class="num ${r.saldoTotal >= 0 ? "c-emerald" : "c-rose"}" style="font-weight:700;">${fmtPct(r.pctTotal)}</td>
           <td class="num ${r.saldoTotal >= 0 ? "c-emerald" : "c-rose"}" style="font-weight:800;">${fmtSaldo(r.saldoTotal)}</td>
-          <td class="center">${badgeStatusHtml(statusLinha)}</td>
+          <td class="center">${badgeStatusHtml(saldoLinha)}</td>
         </tr>
       `;
     }).join("");
@@ -3446,16 +3667,16 @@
       <tr>
         <td colspan="2">TOTAL CONSOLIDADO</td>
         <td class="num">${fmtInt(tMC)}</td>
-        <td class="num c-blue">${fmtInt(tRC)}</td>
-        <td class="num ${pC >= 100 ? "c-emerald" : "c-amber"}">${fmtPct(pC)}</td>
+        <td class="num">${fmtInt(tRC)}</td>
+        <td class="num ${tRC >= tMC ? "c-emerald" : "c-rose"}">${fmtPct(pC)}</td>
         <td class="num">${fmtInt(tMB)}</td>
-        <td class="num c-blue">${fmtInt(tRB)}</td>
-        <td class="num ${pB >= 100 ? "c-emerald" : "c-amber"}">${fmtPct(pB)}</td>
+        <td class="num">${fmtInt(tRB)}</td>
+        <td class="num ${tRB >= tMB ? "c-emerald" : "c-rose"}">${fmtPct(pB)}</td>
         <td class="num">${fmtInt(tMT)}</td>
-        <td class="num c-blue">${fmtInt(tRT)}</td>
-        <td class="num ${pT >= 100 ? "c-emerald" : "c-rose"}">${fmtPct(pT)}</td>
+        <td class="num">${fmtInt(tRT)}</td>
+        <td class="num ${tST >= 0 ? "c-emerald" : "c-rose"}">${fmtPct(pT)}</td>
         <td class="num ${tST >= 0 ? "c-emerald" : "c-rose"}">${fmtSaldo(tST)}</td>
-        <td class="center">${badgeStatusHtml(classificarStatus(pT))}</td>
+        <td class="center">${badgeStatusHtml(tST)}</td>
       </tr>
     `;
   }
@@ -3470,13 +3691,14 @@
       "ANO", "MES", "SUPERVISOR",
       "META_CAMPO", "REALIZADO_CAMPO", "PCT_CAMPO", "SALDO_CAMPO",
       "META_BASE", "REALIZADO_BASE", "PCT_BASE", "SALDO_BASE",
-      "META_TOTAL", "REALIZADO_TOTAL", "PCT_TOTAL", "SALDO_TOTAL", "STATUS"
+      "META_TOTAL", "REALIZADO_TOTAL", "PCT_TOTAL", "SALDO_TOTAL", "SITUACAO"
     ];
     const csvRows = linhasDados.map(r => [
       r.ano, r.mes, r.supervisor,
       r.metaCampo, r.realCampo, r.pctCampo.toFixed(1).replace(".", ","), r.saldoCampo,
       r.metaBase, r.realBase, r.pctBase.toFixed(1).replace(".", ","), r.saldoBase,
-      r.metaTotal, r.realTotal, r.pctTotal.toFixed(1).replace(".", ","), r.saldoTotal, r.status
+      r.metaTotal, r.realTotal, r.pctTotal.toFixed(1).replace(".", ","), r.saldoTotal,
+      r.saldoTotal >= 0 ? "Superávit" : "Gap Negativo"
     ].map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(";"));
 
     const csv = "\uFEFF" + [cabecalho.join(";"), ...csvRows].join("\n");
@@ -3491,7 +3713,7 @@
 
   document.getElementById("btnSuporteFooter").addEventListener("click", (e) => {
     e.preventDefault();
-    alert("Suporte TI / BI Ellca — Portal Gerencial v3.4.0");
+    alert("Suporte TI / BI Ellca — Portal Gerencial v3.5.0");
   });
 
   document.querySelectorAll("[data-chart-label]").forEach(btn => {
@@ -3505,13 +3727,13 @@
 
   document.getElementById("btnToggleMenu").addEventListener("click", () => {
     const oculto = document.body.classList.toggle("menu-hidden");
-    const ico = document.getElementById("iconToggleMenu");
+    const icoWrap = document.getElementById("iconToggleMenuWrap");
     const txt = document.getElementById("txtToggleMenu");
     if (oculto) {
-      ico.className = "fa-solid fa-eye";
+      icoWrap.innerHTML = SVG_ICONS.eye;
       txt.textContent = "MOSTRAR MENU";
     } else {
-      ico.className = "fa-solid fa-eye-slash";
+      icoWrap.innerHTML = SVG_ICONS.eyeOff;
       txt.textContent = "OCULTAR MENU";
     }
   });

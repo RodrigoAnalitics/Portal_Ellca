@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ellca — Visão Executiva • Volume, Projeções &amp; Receita (CS &amp; UC)</title>
+  <title>Ellca — Visão Executiva • CS &amp; UC, Projeções &amp; Receita</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,29 +15,85 @@
 
   <style>
     :root {
-      --bg-void: #030508;
-      --bg-obsidian: #070b12;
-      --bg-surface: #0b111e;
-      --bg-elevated: #11192c;
-      --border-subtle: rgba(148, 163, 184, 0.12);
-      --border-glow: rgba(16, 185, 129, 0.35);
+      /* TEMA DARK (Padrão Executivo Azul Logo Ellca + Verde Executado) */
+      --bg-void: #030712;
+      --bg-obsidian: #070e1d;
+      --bg-surface: #0b1528;
+      --bg-elevated: #111f38;
+      --bg-card-inner: rgba(4, 10, 22, 0.85);
+      --border-subtle: rgba(56, 189, 248, 0.14);
+      --border-glow: rgba(37, 99, 235, 0.45);
 
-      --accent-emerald: #10b981;
-      --accent-emerald-bright: #34d399;
-      --accent-gold: #f59e0b;
-      --accent-gold-soft: #fbbf24;
-      --accent-cyan: #22d3ee;
-      --accent-violet: #a78bfa;
-      --accent-rose: #fb7185;
+      /* Paleta Logo Ellca (Azul Escuro Premium + Azul Premium) + Verde Executado */
+      --ellca-navy: #1d4ed8;
+      --ellca-navy-deep: #1e3a8a;
+      --ellca-blue: #38bdf8;
+      --ellca-blue-mid: #2563eb;
+      --ellca-emerald: #10b981;
+      --ellca-emerald-bright: #34d399;
 
       --text-primary: #f8fafc;
       --text-secondary: #94a3b8;
       --text-muted: #64748b;
 
+      --shadow-panel: 0 14px 34px rgba(0, 0, 0, 0.65);
+      --bg-mesh:
+        radial-gradient(ellipse 70% 45% at 15% -5%, rgba(29, 78, 216, 0.18) 0%, transparent 60%),
+        radial-gradient(ellipse 65% 40% at 88% 4%, rgba(56, 189, 248, 0.11) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 40% at 50% 95%, rgba(16, 185, 129, 0.08) 0%, transparent 65%);
+
+      --panel-grad: linear-gradient(160deg, rgba(13, 24, 46, 0.94) 0%, rgba(7, 14, 29, 0.98) 100%);
+      --panel-cs-grad: radial-gradient(circle at 92% 15%, rgba(29, 78, 216, 0.28), transparent 58%), linear-gradient(155deg, #0b1833 0%, #070e1d 75%);
+      --panel-uc-grad: radial-gradient(circle at 92% 15%, rgba(56, 189, 248, 0.22), transparent 58%), linear-gradient(155deg, #0a1b2e 0%, #070e1d 75%);
+      --panel-rev-grad: radial-gradient(circle at 92% 15%, rgba(16, 185, 129, 0.22), transparent 58%), linear-gradient(155deg, #081e22 0%, #070e1d 75%);
+      --panel-forecast-grad: radial-gradient(ellipse 60% 80% at 85% 20%, rgba(37, 99, 235, 0.16), transparent 60%), linear-gradient(155deg, #0b162c 0%, #050a16 100%);
+
+      --table-head-bg: #0a1426;
+      --table-foot-bg: #0d1d36;
+      --table-bg: #050b16;
+
       --radius-sm: 8px;
       --radius-md: 12px;
       --radius-lg: 16px;
       --radius-xl: 20px;
+    }
+
+    /* TEMA LIGHT PREMIUM (Modo Dia Executivo) */
+    body.theme-light {
+      --bg-void: #f1f5f9;
+      --bg-obsidian: #e2e8f0;
+      --bg-surface: #ffffff;
+      --bg-elevated: #f8fafc;
+      --bg-card-inner: #f8fafc;
+      --border-subtle: rgba(15, 23, 42, 0.10);
+      --border-glow: rgba(29, 78, 216, 0.32);
+
+      --ellca-navy: #1e3a8a;
+      --ellca-navy-deep: #172554;
+      --ellca-blue: #0284c7;
+      --ellca-blue-mid: #2563eb;
+      --ellca-emerald: #059669;
+      --ellca-emerald-bright: #047857;
+
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --shadow-panel: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --bg-mesh:
+        radial-gradient(ellipse 70% 45% at 15% -5%, rgba(37, 99, 235, 0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 65% 40% at 88% 4%, rgba(2, 132, 199, 0.07) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 40% at 50% 95%, rgba(5, 150, 105, 0.05) 0%, transparent 65%);
+
+      --panel-grad: linear-gradient(160deg, #ffffff 0%, #f8fafc 100%);
+      --panel-cs-grad: radial-gradient(circle at 92% 15%, rgba(30, 58, 138, 0.08), transparent 58%), linear-gradient(155deg, #ffffff 0%, #eff6ff 100%);
+      --panel-uc-grad: radial-gradient(circle at 92% 15%, rgba(2, 132, 199, 0.09), transparent 58%), linear-gradient(155deg, #ffffff 0%, #f0f9ff 100%);
+      --panel-rev-grad: radial-gradient(circle at 92% 15%, rgba(5, 150, 105, 0.09), transparent 58%), linear-gradient(155deg, #ffffff 0%, #ecfdf5 100%);
+      --panel-forecast-grad: radial-gradient(ellipse 60% 80% at 85% 20%, rgba(37, 99, 235, 0.06), transparent 60%), linear-gradient(155deg, #ffffff 0%, #f1f5f9 100%);
+
+      --table-head-bg: #f1f5f9;
+      --table-foot-bg: #e0f2fe;
+      --table-bg: #ffffff;
     }
 
     * {
@@ -49,16 +105,14 @@
 
     body {
       background-color: var(--bg-void);
-      background-image:
-        radial-gradient(ellipse 70% 45% at 15% -5%, rgba(16, 185, 129, 0.11) 0%, transparent 60%),
-        radial-gradient(ellipse 65% 40% at 88% 4%, rgba(34, 211, 238, 0.08) 0%, transparent 55%),
-        radial-gradient(ellipse 50% 40% at 50% 95%, rgba(245, 158, 11, 0.06) 0%, transparent 65%);
+      background-image: var(--bg-mesh);
       color: var(--text-primary);
       min-height: 100vh;
       padding: 16px 22px 36px;
       font-size: 13px;
       line-height: 1.45;
       overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     .mono {
@@ -72,8 +126,8 @@
 
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: var(--bg-void); }
-    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); border-radius: 999px; }
-    ::-webkit-scrollbar-thumb:hover { background: var(--accent-emerald); }
+    ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.35); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--ellca-blue-mid); }
 
     .exec-shell {
       max-width: 1540px;
@@ -91,15 +145,21 @@
       min-width: 225px;
       padding: 12px 14px;
       border-radius: 12px;
-      background: rgba(7, 11, 18, 0.96);
+      background: rgba(7, 14, 29, 0.96);
       backdrop-filter: blur(16px);
-      border: 1px solid rgba(34, 211, 238, 0.45);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85);
-      color: var(--text-primary);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.75);
+      color: #f8fafc;
       font-size: 12px;
       opacity: 0;
       transform: translateY(4px);
       transition: opacity 0.14s ease, transform 0.14s ease;
+    }
+    body.theme-light #execTooltip {
+      background: rgba(255, 255, 255, 0.98);
+      border-color: rgba(29, 78, 216, 0.35);
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.16);
+      color: #0f172a;
     }
     #execTooltip.visible { opacity: 1; transform: translateY(0); }
     .tt-title {
@@ -107,7 +167,7 @@
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.6px;
-      color: var(--accent-cyan);
+      color: var(--ellca-blue);
       padding-bottom: 6px;
       margin-bottom: 6px;
       border-bottom: 1px solid var(--border-subtle);
@@ -131,9 +191,9 @@
       gap: 14px;
       padding: 14px 20px;
       border-radius: var(--radius-xl);
-      background: linear-gradient(145deg, rgba(11, 17, 30, 0.92), rgba(7, 11, 18, 0.96));
+      background: var(--panel-grad);
       border: 1px solid var(--border-subtle);
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65);
+      box-shadow: var(--shadow-panel);
     }
 
     .brand-cluster {
@@ -143,16 +203,17 @@
     }
 
     .exec-emblem {
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       border-radius: 12px;
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(34, 211, 238, 0.16));
-      border: 1px solid rgba(16, 185, 129, 0.4);
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      border: 1px solid rgba(56, 189, 248, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--accent-emerald-bright);
-      font-size: 18px;
+      color: #ffffff;
+      font-size: 19px;
+      box-shadow: 0 6px 16px rgba(29, 78, 216, 0.35);
     }
 
     .exec-title-group h1 {
@@ -163,6 +224,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
     .exec-tag {
@@ -172,9 +234,9 @@
       letter-spacing: 0.7px;
       padding: 3px 9px;
       border-radius: 999px;
-      background: rgba(34, 211, 238, 0.14);
-      border: 1px solid rgba(34, 211, 238, 0.38);
-      color: var(--accent-cyan);
+      background: rgba(37, 99, 235, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: var(--ellca-blue);
     }
 
     .exec-title-group p {
@@ -194,9 +256,9 @@
       height: 34px;
       padding: 0 12px;
       border-radius: var(--radius-sm);
-      background: rgba(16, 185, 129, 0.08);
-      border: 1px solid rgba(16, 185, 129, 0.28);
-      color: var(--accent-emerald-bright);
+      background: rgba(16, 185, 129, 0.10);
+      border: 1px solid rgba(16, 185, 129, 0.30);
+      color: var(--ellca-emerald-bright);
       font-size: 11.5px;
       font-weight: 700;
       display: inline-flex;
@@ -208,8 +270,8 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--accent-emerald-bright);
-      box-shadow: 0 0 8px var(--accent-emerald);
+      background: var(--ellca-emerald);
+      box-shadow: 0 0 8px var(--ellca-emerald);
     }
 
     .btn-exec {
@@ -230,22 +292,56 @@
     }
 
     .btn-exec:hover {
-      border-color: var(--accent-emerald);
-      background: rgba(16, 185, 129, 0.14);
+      border-color: var(--ellca-blue-mid);
+      background: rgba(37, 99, 235, 0.12);
       transform: translateY(-1px);
     }
 
     .btn-exec.primary {
-      background: linear-gradient(135deg, #10b981, #059669);
-      border-color: #34d399;
-      color: #02140d;
+      background: linear-gradient(135deg, #1d4ed8, #2563eb);
+      border-color: #38bdf8;
+      color: #ffffff;
       font-weight: 800;
     }
 
-    .btn-exec.gold {
-      background: rgba(245, 158, 11, 0.12);
-      border-color: rgba(245, 158, 11, 0.36);
-      color: var(--accent-gold-soft);
+    .btn-exec.emerald {
+      background: rgba(16, 185, 129, 0.12);
+      border-color: rgba(16, 185, 129, 0.36);
+      color: var(--ellca-emerald-bright);
+    }
+
+    /* Seletor de Tema Dark / Light */
+    .theme-toggle {
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .theme-btn {
+      height: 26px;
+      padding: 0 10px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+
+    .theme-btn.active {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
     }
 
     /* Barra de Filtros Executivos */
@@ -255,8 +351,9 @@
       gap: 10px;
       padding: 14px 18px;
       border-radius: var(--radius-lg);
-      background: rgba(11, 17, 30, 0.85);
+      background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-panel);
       position: relative;
       z-index: 40;
     }
@@ -281,13 +378,13 @@
       gap: 5px;
     }
 
-    .f-group label i { color: var(--accent-emerald); }
+    .f-group label i { color: var(--ellca-blue-mid); }
 
     .ms-btn, .f-input {
       height: 34px;
       width: 100%;
       border-radius: var(--radius-sm);
-      background: var(--bg-void);
+      background: var(--bg-elevated);
       border: 1px solid var(--border-subtle);
       color: var(--text-primary);
       font-size: 12px;
@@ -304,7 +401,7 @@
       gap: 6px;
     }
 
-    .ms-btn:hover, .f-input:focus { border-color: var(--accent-emerald); }
+    .ms-btn:hover, .f-input:focus { border-color: var(--ellca-blue-mid); }
     .ms-btn span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .ms-drop {
@@ -315,9 +412,9 @@
       width: 100%;
       max-height: 260px;
       border-radius: var(--radius-md);
-      background: #080d17;
+      background: var(--bg-surface);
       border: 1px solid var(--border-glow);
-      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.88);
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.45);
       padding: 8px;
       display: none;
       flex-direction: column;
@@ -337,9 +434,9 @@
       flex: 1;
       height: 24px;
       border-radius: 6px;
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      background: rgba(16, 185, 129, 0.12);
-      color: var(--accent-emerald-bright);
+      border: 1px solid rgba(37, 99, 235, 0.35);
+      background: rgba(37, 99, 235, 0.14);
+      color: var(--ellca-blue);
       font-size: 10.5px;
       font-weight: 700;
       cursor: pointer;
@@ -361,44 +458,45 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .ms-opt:hover { background: rgba(16, 185, 129, 0.12); }
-    .ms-opt input { accent-color: var(--accent-emerald); }
+    .ms-opt:hover { background: rgba(37, 99, 235, 0.12); }
+    .ms-opt input { accent-color: var(--ellca-blue-mid); }
 
     /* Cards Base */
     .panel {
-      background: linear-gradient(160deg, rgba(13, 20, 35, 0.94) 0%, rgba(7, 11, 18, 0.98) 100%);
+      background: var(--panel-grad);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-xl);
       padding: 18px 20px;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65);
+      box-shadow: var(--shadow-panel);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       position: relative;
       overflow: hidden;
-      transition: border-color 0.2s ease;
+      transition: border-color 0.2s ease, background 0.25s ease;
     }
-    .panel:hover { border-color: rgba(148, 163, 184, 0.28); }
+    .panel:hover { border-color: var(--border-glow); }
 
-    /* Hero Grid 4 KPIs (Equilibrando Volume + Financeiro) */
+    /* 3 CARDS SEPARADOS SEM MISTURAR: Card CS | Card UC | Card Receita */
     .exec-hero-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 16px;
     }
 
-    .panel.hero-volume {
-      background:
-        radial-gradient(circle at 92% 15%, rgba(34, 211, 238, 0.17), transparent 55%),
-        linear-gradient(155deg, #0b1824 0%, #070b12 75%);
-      border-color: rgba(34, 211, 238, 0.34);
+    .panel.card-cs {
+      background: var(--panel-cs-grad);
+      border-color: rgba(37, 99, 235, 0.38);
     }
 
-    .panel.hero-revenue {
-      background:
-        radial-gradient(circle at 92% 15%, rgba(16, 185, 129, 0.17), transparent 55%),
-        linear-gradient(155deg, #0b1c1c 0%, #070b12 75%);
-      border-color: rgba(16, 185, 129, 0.34);
+    .panel.card-uc {
+      background: var(--panel-uc-grad);
+      border-color: rgba(56, 189, 248, 0.38);
+    }
+
+    .panel.card-rev {
+      background: var(--panel-rev-grad);
+      border-color: rgba(16, 185, 129, 0.38);
     }
 
     .kpi-head {
@@ -410,7 +508,7 @@
     }
 
     .kpi-title {
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.5px;
@@ -418,30 +516,29 @@
     }
 
     .kpi-badge {
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       border-radius: 9px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 13px;
-      background: rgba(16, 185, 129, 0.14);
-      color: var(--accent-emerald-bright);
-      border: 1px solid rgba(16, 185, 129, 0.3);
+      font-size: 14px;
     }
-    .kpi-badge.cyan { background: rgba(34, 211, 238, 0.14); color: var(--accent-cyan); border-color: rgba(34, 211, 238, 0.3); }
-    .kpi-badge.gold { background: rgba(245, 158, 11, 0.14); color: var(--accent-gold-soft); border-color: rgba(245, 158, 11, 0.3); }
-    .kpi-badge.violet { background: rgba(167, 139, 250, 0.14); color: var(--accent-violet); border-color: rgba(167, 139, 250, 0.3); }
+    .kpi-badge.navy { background: rgba(37, 99, 235, 0.18); color: #60a5fa; border: 1px solid rgba(37, 99, 235, 0.4); }
+    body.theme-light .kpi-badge.navy { color: #1d4ed8; }
+    .kpi-badge.sky { background: rgba(56, 189, 248, 0.16); color: var(--ellca-blue); border: 1px solid rgba(56, 189, 248, 0.4); }
+    .kpi-badge.emerald { background: rgba(16, 185, 129, 0.16); color: var(--ellca-emerald-bright); border: 1px solid rgba(16, 185, 129, 0.4); }
 
     .kpi-number {
-      font-size: 27px;
+      font-size: 31px;
       font-weight: 800;
       letter-spacing: -0.6px;
-      color: var(--text-primary);
       line-height: 1.15;
     }
-    .panel.hero-volume .kpi-number { color: var(--accent-cyan); font-size: 29px; }
-    .panel.hero-revenue .kpi-number { color: var(--accent-emerald-bright); font-size: 29px; }
+    .panel.card-cs .kpi-number { color: #60a5fa; }
+    body.theme-light .panel.card-cs .kpi-number { color: #1e3a8a; }
+    .panel.card-uc .kpi-number { color: var(--ellca-blue); }
+    .panel.card-rev .kpi-number { color: var(--ellca-emerald-bright); }
 
     .kpi-sub-row {
       margin-top: 12px;
@@ -452,25 +549,24 @@
       justify-content: space-between;
       font-size: 11.5px;
       color: var(--text-secondary);
+      gap: 8px;
     }
 
     .pill-delta {
-      padding: 2px 8px;
+      padding: 2px 9px;
       border-radius: 999px;
       font-size: 10.5px;
       font-weight: 800;
-      background: rgba(16, 185, 129, 0.14);
-      color: var(--accent-emerald-bright);
     }
-    .pill-delta.cyan { background: rgba(34, 211, 238, 0.14); color: var(--accent-cyan); }
-    .pill-delta.gold { background: rgba(245, 158, 11, 0.14); color: var(--accent-gold-soft); }
+    .pill-delta.navy { background: rgba(37, 99, 235, 0.16); color: #60a5fa; }
+    body.theme-light .pill-delta.navy { color: #1d4ed8; }
+    .pill-delta.sky { background: rgba(56, 189, 248, 0.16); color: var(--ellca-blue); }
+    .pill-delta.emerald { background: rgba(16, 185, 129, 0.16); color: var(--ellca-emerald-bright); }
 
-    /* BLOCO DE PROJEÇÃO & RUN-RATE (NOVO!) */
+    /* BLOCO DE PROJEÇÃO & RUN-RATE (CS & UC SEPARADOS) */
     .forecast-panel {
-      background:
-        radial-gradient(ellipse 60% 80% at 85% 20%, rgba(167, 139, 250, 0.12), transparent 60%),
-        linear-gradient(155deg, #0d1324 0%, #060911 100%);
-      border: 1px solid rgba(167, 139, 250, 0.32);
+      background: var(--panel-forecast-grad);
+      border: 1px solid var(--border-glow);
     }
 
     .forecast-top {
@@ -494,7 +590,7 @@
       display: flex;
       align-items: center;
       gap: 7px;
-      background: var(--bg-void);
+      background: var(--bg-elevated);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
       padding: 4px 10px;
@@ -504,8 +600,8 @@
 
     .ctrl-box input {
       width: 52px;
-      background: var(--bg-elevated);
-      border: 1px solid rgba(167, 139, 250, 0.35);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-glow);
       border-radius: 6px;
       color: var(--text-primary);
       font-family: 'JetBrains Mono', monospace;
@@ -526,16 +622,16 @@
     .fc-card {
       padding: 14px 16px;
       border-radius: var(--radius-md);
-      background: rgba(4, 7, 13, 0.85);
+      background: var(--bg-card-inner);
       border: 1px solid var(--border-subtle);
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
     }
 
     .fc-card.highlight {
-      border-color: rgba(167, 139, 250, 0.42);
-      background: linear-gradient(160deg, rgba(167, 139, 250, 0.08), rgba(4, 7, 13, 0.9));
+      border-color: var(--ellca-blue-mid);
+      box-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.15);
     }
 
     .fc-lbl {
@@ -549,25 +645,48 @@
       justify-content: space-between;
     }
 
-    .fc-main {
-      font-size: 20px;
+    .fc-split-boxes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .fc-mini-box {
+      padding: 6px 8px;
+      border-radius: 7px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+    }
+    .fc-mini-box .tag-unit {
+      font-size: 9.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      display: block;
+    }
+    .fc-mini-box .tag-unit.cs { color: #60a5fa; }
+    body.theme-light .fc-mini-box .tag-unit.cs { color: #1d4ed8; }
+    .fc-mini-box .tag-unit.uc { color: var(--ellca-blue); }
+
+    .fc-mini-box .val-unit {
+      font-size: 14px;
       font-weight: 800;
       color: var(--text-primary);
     }
 
     .fc-sub {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--accent-emerald-bright);
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--ellca-emerald-bright);
+      margin-top: 2px;
     }
 
     .fc-detail {
       font-size: 11px;
       color: var(--text-secondary);
-      margin-top: 2px;
     }
 
-    /* Faixa de Inteligência + Mix */
+    /* Faixa de Inteligência + Composição Financeira */
     .intel-grid {
       display: grid;
       grid-template-columns: 1.6fr 1fr;
@@ -584,7 +703,7 @@
     .insight-tile {
       padding: 13px 14px;
       border-radius: var(--radius-md);
-      background: rgba(4, 7, 13, 0.8);
+      background: var(--bg-card-inner);
       border: 1px solid var(--border-subtle);
       display: flex;
       flex-direction: column;
@@ -593,12 +712,12 @@
 
     .insight-lbl { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); }
     .insight-val { font-size: 15px; font-weight: 800; color: var(--text-primary); }
-    .insight-note { font-size: 11.5px; font-weight: 600; color: var(--accent-cyan); }
+    .insight-note { font-size: 11.5px; font-weight: 600; color: var(--ellca-blue); }
 
     .mix-bar-wrap { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
-    .mix-bar-track { height: 14px; border-radius: 999px; background: var(--bg-void); border: 1px solid var(--border-subtle); overflow: hidden; display: flex; }
-    .mix-seg-cs { height: 100%; background: linear-gradient(90deg, #10b981, #34d399); transition: width 0.35s ease; }
-    .mix-seg-uc { height: 100%; background: linear-gradient(90deg, #f59e0b, #fbbf24); transition: width 0.35s ease; }
+    .mix-bar-track { height: 12px; border-radius: 999px; background: var(--bg-elevated); border: 1px solid var(--border-subtle); overflow: hidden; display: flex; }
+    .mix-seg-cs { height: 100%; background: linear-gradient(90deg, #1e3a8a, #2563eb); transition: width 0.35s ease; }
+    .mix-seg-uc { height: 100%; background: linear-gradient(90deg, #0284c7, #38bdf8); transition: width 0.35s ease; }
     .mix-legend { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--text-secondary); }
 
     /* Grids de Gráficos */
@@ -629,7 +748,7 @@
     /* Toggle Métrica (Quantidade vs Receita) */
     .metric-switch {
       display: inline-flex;
-      background: var(--bg-void);
+      background: var(--bg-elevated);
       padding: 3px;
       border-radius: 9px;
       border: 1px solid var(--border-subtle);
@@ -649,8 +768,8 @@
     }
 
     .m-btn.active {
-      background: var(--accent-cyan);
-      color: #031318;
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #ffffff;
       font-weight: 800;
     }
 
@@ -660,7 +779,7 @@
       max-height: 420px;
       border-radius: var(--radius-md);
       border: 1px solid var(--border-subtle);
-      background: #05080f;
+      background: var(--table-bg);
     }
 
     table { width: 100%; border-collapse: collapse; font-size: 12px; }
@@ -673,7 +792,7 @@
       text-transform: uppercase;
       letter-spacing: 0.5px;
       color: var(--text-secondary);
-      background: #0a101d;
+      background: var(--table-head-bg);
       border-bottom: 1px solid var(--border-subtle);
       position: sticky;
       top: 0;
@@ -684,18 +803,18 @@
 
     tbody td {
       padding: 9px 12px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.06);
+      border-bottom: 1px solid var(--border-subtle);
       color: var(--text-primary);
     }
 
-    tbody tr:hover { background: rgba(34, 211, 238, 0.06); }
+    tbody tr:hover { background: rgba(37, 99, 235, 0.07); }
 
     tfoot td {
       padding: 10px 12px;
       font-weight: 800;
-      background: #0b1623;
-      border-top: 1px solid rgba(16, 185, 129, 0.35);
-      color: var(--accent-emerald-bright);
+      background: var(--table-foot-bg);
+      border-top: 1px solid var(--border-glow);
+      color: var(--text-primary);
     }
 
     .rank-pill {
@@ -710,35 +829,24 @@
       background: var(--bg-elevated);
       color: var(--text-secondary);
     }
-    .rank-pill.top1 { background: rgba(245, 158, 11, 0.2); color: var(--accent-gold-soft); border: 1px solid rgba(245, 158, 11, 0.45); }
-    .rank-pill.top2 { background: rgba(148, 163, 184, 0.2); color: #e2e8f0; }
-    .rank-pill.top3 { background: rgba(180, 83, 9, 0.22); color: #fdba74; }
-
-    .share-mini-bar {
-      width: 66px;
-      height: 6px;
-      border-radius: 999px;
-      background: var(--bg-elevated);
-      overflow: hidden;
-      display: inline-block;
-      vertical-align: middle;
-      margin-right: 6px;
-    }
-    .share-mini-fill { height: 100%; background: var(--accent-emerald); border-radius: 999px; }
+    .rank-pill.top1 { background: rgba(37, 99, 235, 0.22); color: #60a5fa; border: 1px solid rgba(56, 189, 248, 0.5); }
+    body.theme-light .rank-pill.top1 { color: #1e3a8a; }
+    .rank-pill.top2 { background: rgba(56, 189, 248, 0.18); color: var(--ellca-blue); }
+    .rank-pill.top3 { background: rgba(16, 185, 129, 0.18); color: var(--ellca-emerald-bright); }
 
     .badge-proc {
       padding: 2px 8px;
       border-radius: 999px;
       font-size: 10px;
       font-weight: 800;
-      background: rgba(34, 211, 238, 0.12);
-      color: var(--accent-cyan);
-      border: 1px solid rgba(34, 211, 238, 0.28);
+      background: rgba(37, 99, 235, 0.14);
+      color: var(--ellca-blue);
+      border: 1px solid rgba(56, 189, 248, 0.32);
     }
 
     .tab-pills {
       display: inline-flex;
-      background: var(--bg-void);
+      background: var(--bg-elevated);
       padding: 3px;
       border-radius: 9px;
       border: 1px solid var(--border-subtle);
@@ -754,13 +862,13 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .tab-pill.active { background: var(--accent-emerald); color: #03150e; font-weight: 800; }
+    .tab-pill.active { background: var(--ellca-emerald); color: #ffffff; font-weight: 800; }
 
     /* Drawer Portal */
     .backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 4, 8, 0.78);
+      background: rgba(2, 6, 18, 0.72);
       z-index: 200;
       opacity: 0;
       pointer-events: none;
@@ -774,7 +882,7 @@
       right: 0;
       width: 340px;
       height: 100vh;
-      background: #080d17;
+      background: var(--bg-surface);
       border-left: 1px solid var(--border-subtle);
       padding: 22px;
       z-index: 210;
@@ -792,14 +900,14 @@
       justify-content: space-between;
       padding: 12px 14px;
       border-radius: var(--radius-md);
-      background: var(--bg-surface);
+      background: var(--bg-elevated);
       border: 1px solid var(--border-subtle);
       color: var(--text-primary);
       text-decoration: none;
       font-weight: 700;
       font-size: 12.5px;
     }
-    .nav-item:hover { border-color: var(--accent-emerald); }
+    .nav-item:hover { border-color: var(--ellca-blue-mid); }
 
     .exec-footer {
       display: flex;
@@ -813,13 +921,14 @@
 
     @media (max-width: 1220px) {
       .filter-strip { grid-template-columns: repeat(3, 1fr); }
-      .exec-hero-grid, .forecast-cards { grid-template-columns: repeat(2, 1fr); }
+      .exec-hero-grid { grid-template-columns: 1fr; }
+      .forecast-cards { grid-template-columns: repeat(2, 1fr); }
       .intel-grid, .charts-main-grid, .charts-bottom-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 680px) {
       .filter-strip { grid-template-columns: repeat(2, 1fr); }
-      .exec-hero-grid, .forecast-cards, .insights-cards { grid-template-columns: 1fr; }
+      .forecast-cards, .insights-cards { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -831,19 +940,19 @@
   <aside class="drawer" id="portalDrawer">
     <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:12px; border-bottom:1px solid var(--border-subtle);">
       <div>
-        <div style="font-size:10px; font-weight:800; color:var(--accent-emerald-bright); letter-spacing:0.6px;">PORTAL ELLCA</div>
+        <div style="font-size:10px; font-weight:800; color:var(--ellca-blue); letter-spacing:0.6px;">PORTAL ELLCA</div>
         <div style="font-size:15px; font-weight:800;">Navegação Executiva</div>
       </div>
       <button type="button" class="btn-exec" id="btnFecharDrawer"><i class="fa-solid fa-xmark"></i></button>
     </div>
 
-    <a href="../home/home.html" class="nav-item"><span><i class="fa-solid fa-house" style="color:var(--accent-emerald); margin-right:8px;"></i> Home</span><i class="fa-solid fa-chevron-right"></i></a>
-    <a href="../dashboard/dashboard.html" class="nav-item"><span><i class="fa-solid fa-chart-pie" style="color:var(--accent-cyan); margin-right:8px;"></i> Dashboards</span><i class="fa-solid fa-chevron-right"></i></a>
-    <a href="../gerencia/gerencia.html" class="nav-item"><span><i class="fa-solid fa-crown" style="color:var(--accent-gold); margin-right:8px;"></i> Gerência</span><i class="fa-solid fa-chevron-right"></i></a>
-    <a href="programacao.html" class="nav-item"><span><i class="fa-solid fa-calendar-check" style="color:var(--accent-emerald); margin-right:8px;"></i> Programação</span><i class="fa-solid fa-chevron-right"></i></a>
-    <a href="producao.html" class="nav-item"><span><i class="fa-solid fa-bolt" style="color:var(--accent-cyan); margin-right:8px;"></i> Produção</span><i class="fa-solid fa-chevron-right"></i></a>
-    <a href="faturamento.html" class="nav-item"><span><i class="fa-solid fa-coins" style="color:var(--accent-gold); margin-right:8px;"></i> Faturamento</span><i class="fa-solid fa-chevron-right"></i></a>
-    <a href="instalacao.html" class="nav-item"><span><i class="fa-solid fa-plug-circle-bolt" style="color:var(--accent-emerald); margin-right:8px;"></i> Instalação (CS/UC)</span><i class="fa-solid fa-chevron-right"></i></a>
+    <a href="../home/home.html" class="nav-item"><span><i class="fa-solid fa-house" style="color:var(--ellca-blue-mid); margin-right:8px;"></i> Home</span><i class="fa-solid fa-chevron-right"></i></a>
+    <a href="../dashboard/dashboard.html" class="nav-item"><span><i class="fa-solid fa-chart-pie" style="color:var(--ellca-blue); margin-right:8px;"></i> Dashboards</span><i class="fa-solid fa-chevron-right"></i></a>
+    <a href="../gerencia/gerencia.html" class="nav-item"><span><i class="fa-solid fa-crown" style="color:var(--ellca-emerald); margin-right:8px;"></i> Gerência</span><i class="fa-solid fa-chevron-right"></i></a>
+    <a href="programacao.html" class="nav-item"><span><i class="fa-solid fa-calendar-check" style="color:var(--ellca-blue-mid); margin-right:8px;"></i> Programação</span><i class="fa-solid fa-chevron-right"></i></a>
+    <a href="producao.html" class="nav-item"><span><i class="fa-solid fa-bolt" style="color:var(--ellca-blue); margin-right:8px;"></i> Produção</span><i class="fa-solid fa-chevron-right"></i></a>
+    <a href="faturamento.html" class="nav-item"><span><i class="fa-solid fa-coins" style="color:var(--ellca-emerald); margin-right:8px;"></i> Faturamento</span><i class="fa-solid fa-chevron-right"></i></a>
+    <a href="instalacao.html" class="nav-item"><span><i class="fa-solid fa-plug-circle-bolt" style="color:var(--ellca-blue-mid); margin-right:8px;"></i> Instalação (CS/UC)</span><i class="fa-solid fa-chevron-right"></i></a>
   </aside>
 
   <div class="exec-shell">
@@ -852,18 +961,28 @@
     <header class="command-bar">
       <div class="brand-cluster">
         <div class="exec-emblem">
-          <i class="fa-solid fa-chart-line"></i>
+          <i class="fa-solid fa-bolt"></i>
         </div>
         <div class="exec-title-group">
           <h1>
-            INSTALAÇÃO DE CLIENTES — VOLUME, PROJEÇÕES &amp; RECEITA
-            <span class="exec-tag">RUN-RATE &amp; FORECAST</span>
+            INSTALAÇÃO DE CLIENTES — CS, UC, PROJEÇÕES &amp; RECEITA
+            <span class="exec-tag">ELLCA EXECUTIVO</span>
           </h1>
-          <p>Acompanhamento físico (CS &amp; UC), faturamento consolidado e simulação de fechamento no ritmo atual</p>
+          <p>Controle independente de CS e UC, projeção de fechamento no ritmo atual e faturamento consolidado</p>
         </div>
       </div>
 
       <div class="command-actions">
+        <!-- Seletor de Tema Dark / Light -->
+        <div class="theme-toggle" title="Alternar entre Modo Noite (Dark) e Modo Dia (Light)">
+          <button type="button" class="theme-btn active" id="btnThemeDark">
+            <i class="fa-solid fa-moon"></i> Dark
+          </button>
+          <button type="button" class="theme-btn" id="btnThemeLight">
+            <i class="fa-solid fa-sun"></i> Light
+          </button>
+        </div>
+
         <div class="status-chip mono">
           <span class="status-pulse"></span>
           <span id="statusSync">Conectando...</span>
@@ -878,11 +997,11 @@
         </button>
 
         <button type="button" class="btn-exec" id="btnExportar">
-          <i class="fa-solid fa-file-csv"></i> Exportar CSV
+          <i class="fa-solid fa-file-csv"></i> CSV
         </button>
 
         <a href="https://docs.google.com/spreadsheets/d/1lMxGq08yHqJBVQS6zU0rs-DPgW4P4RkXSoN0NCYKzkU/edit?gid=0#gid=0"
-           target="_blank" rel="noopener noreferrer" class="btn-exec gold">
+           target="_blank" rel="noopener noreferrer" class="btn-exec emerald">
           <i class="fa-solid fa-table"></i> Planilha
         </a>
 
@@ -978,87 +1097,76 @@
       </div>
     </section>
 
-    <!-- 4 KPIs Equilibrados: Físico (Quantidades) + Financeiro (Receita) -->
+    <!-- 3 CARDS PRINCIPAIS SEPARADOS: CS | UC | RECEITA EXECUTADA -->
     <section class="exec-hero-grid tabular">
-      <div class="panel hero-volume">
+      <!-- Card 1: CS Exclusivo (Azul Escuro Premium) -->
+      <div class="panel card-cs">
         <div>
           <div class="kpi-head">
-            <span class="kpi-title">Total de Instalações (CS + UC)</span>
-            <span class="kpi-badge cyan"><i class="fa-solid fa-plug-circle-bolt"></i></span>
-          </div>
-          <div class="kpi-number mono" id="kpiTotalLigacoes">0</div>
-        </div>
-        <div class="kpi-sub-row">
-          <span id="kpiRitmoDiaQtd">0,0 inst. / dia operado</span>
-          <span class="pill-delta cyan" id="kpiRitmoEqQtd">0,0 / equipe</span>
-        </div>
-      </div>
-
-      <div class="panel">
-        <div>
-          <div class="kpi-head">
-            <span class="kpi-title">Quantidade CS (Ramal/Caixa)</span>
-            <span class="kpi-badge"><i class="fa-solid fa-house-signal"></i></span>
+            <span class="kpi-title">Quantidade CS (Ramal / Caixa)</span>
+            <span class="kpi-badge navy"><i class="fa-solid fa-house-signal"></i></span>
           </div>
           <div class="kpi-number mono" id="kpiTotalCS">0</div>
         </div>
         <div class="kpi-sub-row">
-          <span id="kpiDiaCS">0,0 CS / dia</span>
-          <span id="kpiValCSCard" class="mono">R$ 0</span>
+          <span id="kpiDiaCS">0,0 CS / dia operado</span>
+          <span class="pill-delta navy mono" id="kpiValCSCard">R$ 0,00</span>
         </div>
       </div>
 
-      <div class="panel">
+      <!-- Card 2: UC Exclusivo (Azul Premium) -->
+      <div class="panel card-uc">
         <div>
           <div class="kpi-head">
-            <span class="kpi-title">Quantidade UC (Unid. Cons.)</span>
-            <span class="kpi-badge gold"><i class="fa-solid fa-bolt"></i></span>
+            <span class="kpi-title">Quantidade UC (Unid. Consumidora)</span>
+            <span class="kpi-badge sky"><i class="fa-solid fa-bolt"></i></span>
           </div>
           <div class="kpi-number mono" id="kpiTotalUC">0</div>
         </div>
         <div class="kpi-sub-row">
-          <span id="kpiDiaUC">0,0 UC / dia</span>
-          <span id="kpiValUCCard" class="mono">R$ 0</span>
+          <span id="kpiDiaUC">0,0 UC / dia operado</span>
+          <span class="pill-delta sky mono" id="kpiValUCCard">R$ 0,00</span>
         </div>
       </div>
 
-      <div class="panel hero-revenue">
+      <!-- Card 3: Faturamento Executado (Verde Executado) -->
+      <div class="panel card-rev">
         <div>
           <div class="kpi-head">
-            <span class="kpi-title">Receita Total Realizada</span>
-            <span class="kpi-badge"><i class="fa-solid fa-sack-dollar"></i></span>
+            <span class="kpi-title">Receita Total Executada</span>
+            <span class="kpi-badge emerald"><i class="fa-solid fa-circle-check"></i></span>
           </div>
           <div class="kpi-number mono" id="kpiReceitaTotal">R$ 0,00</div>
         </div>
         <div class="kpi-sub-row">
-          <span id="kpiMediaDiaFin">R$ 0 / dia</span>
-          <span class="pill-delta" id="kpiTicketMedioOrd">R$ 0 / inst.</span>
+          <span id="kpiMediaDiaFin">R$ 0,00 / dia</span>
+          <span class="pill-delta emerald" id="kpiDiasEqResumo">0 dias · 0 equipes</span>
         </div>
       </div>
     </section>
 
-    <!-- PAINEL DE PROJEÇÕES & SIMULAÇÃO DE RITMO (RUN-RATE) -->
+    <!-- PAINEL DE PROJEÇÕES & SIMULAÇÃO DE RITMO (CS & UC INDEPENDENTES) -->
     <section class="panel forecast-panel tabular">
       <div class="forecast-top">
         <div>
           <div class="panel-title" style="display:flex; align-items:center; gap:8px;">
-            <i class="fa-solid fa-wand-magic-sparkles" style="color:var(--accent-violet);"></i>
-            Projeção de Fechamento no Ritmo Atual (Run-Rate)
+            <i class="fa-solid fa-chart-line" style="color:var(--ellca-blue);"></i>
+            Projeção de Fechamento no Ritmo Atual (CS &amp; UC Separados)
           </div>
           <div class="panel-sub" id="forecastContexto">
-            Calculado automaticamente com base na média diária realizada nos <strong id="lblDiasBase">0</strong> dias operados do recorte
+            Calculado sobre a cadência média diária dos <strong id="lblDiasBase">0</strong> dias operados no recorte atual
           </div>
         </div>
 
         <div class="forecast-controls">
           <div class="ctrl-box" title="Total de dias úteis planejados para fechamento do mês">
-            <i class="fa-regular fa-calendar-days" style="color:var(--accent-violet);"></i>
+            <i class="fa-regular fa-calendar-days" style="color:var(--ellca-blue-mid);"></i>
             <span>Dias úteis no mês:</span>
             <input type="number" id="inputDiasUteisMes" value="22" min="1" max="31" />
           </div>
 
           <div class="ctrl-box" title="Horizonte futuro adicional em dias">
-            <i class="fa-solid fa-forward-fast" style="color:var(--accent-cyan);"></i>
+            <i class="fa-solid fa-forward-fast" style="color:var(--ellca-blue);"></i>
             <span>Simular +</span>
             <input type="number" id="inputDiasSimulacao" value="15" min="1" max="90" />
             <span>dias</span>
@@ -1067,73 +1175,113 @@
       </div>
 
       <div class="forecast-cards">
+        <!-- Card 1: Ritmo Diário -->
         <div class="fc-card">
           <div class="fc-lbl">
             <span>Ritmo Atual (Média / Dia)</span>
-            <i class="fa-solid fa-gauge-high" style="color:var(--accent-cyan);"></i>
+            <i class="fa-solid fa-gauge-high" style="color:var(--ellca-blue);"></i>
           </div>
-          <div class="fc-main mono" id="fcRitmoQtd">0,0 inst./dia</div>
+          <div class="fc-split-boxes">
+            <div class="fc-mini-box">
+              <span class="tag-unit cs">CS / Dia</span>
+              <span class="val-unit mono" id="fcRitmoCS">0,0</span>
+            </div>
+            <div class="fc-mini-box">
+              <span class="tag-unit uc">UC / Dia</span>
+              <span class="val-unit mono" id="fcRitmoUC">0,0</span>
+            </div>
+          </div>
           <div class="fc-sub mono" id="fcRitmoFin">R$ 0,00 / dia</div>
-          <div class="fc-detail" id="fcRitmoSplit">0,0 CS/dia · 0,0 UC/dia</div>
+          <div class="fc-detail" id="fcRitmoDet">Base: 0 dias operados</div>
         </div>
 
+        <!-- Card 2: Fechamento do Mês -->
         <div class="fc-card highlight">
           <div class="fc-lbl">
             <span>Fechamento do Mês (<span id="lblMetaDias">22</span>d)</span>
-            <i class="fa-solid fa-flag-checkered" style="color:var(--accent-violet);"></i>
+            <i class="fa-solid fa-flag-checkered" style="color:var(--ellca-blue-mid);"></i>
           </div>
-          <div class="fc-main mono" id="fcMesQtd">0 instalações</div>
+          <div class="fc-split-boxes">
+            <div class="fc-mini-box">
+              <span class="tag-unit cs">Proj. CS</span>
+              <span class="val-unit mono" id="fcMesCS">0</span>
+            </div>
+            <div class="fc-mini-box">
+              <span class="tag-unit uc">Proj. UC</span>
+              <span class="val-unit mono" id="fcMesUC">0</span>
+            </div>
+          </div>
           <div class="fc-sub mono" id="fcMesFin">R$ 0,00</div>
-          <div class="fc-detail" id="fcMesSplit">0 CS · 0 UC projetados</div>
+          <div class="fc-detail" id="fcMesSplit">Realizado + dias restantes</div>
         </div>
 
+        <!-- Card 3: Simulação (+X dias) -->
         <div class="fc-card">
           <div class="fc-lbl">
             <span>Simulação (+<span id="lblSimDias">15</span>d futuros)</span>
-            <i class="fa-solid fa-sliders" style="color:var(--accent-gold);"></i>
+            <i class="fa-solid fa-sliders" style="color:var(--ellca-blue);"></i>
           </div>
-          <div class="fc-main mono" id="fcSimQtd">0 instalações</div>
-          <div class="fc-sub mono" id="fcSimFin">R$ 0,00</div>
-          <div class="fc-detail" id="fcSimSplit">Acumulado: 0 inst. (R$ 0)</div>
+          <div class="fc-split-boxes">
+            <div class="fc-mini-box">
+              <span class="tag-unit cs">+CS Extra</span>
+              <span class="val-unit mono" id="fcSimCS">+0</span>
+            </div>
+            <div class="fc-mini-box">
+              <span class="tag-unit uc">+UC Extra</span>
+              <span class="val-unit mono" id="fcSimUC">+0</span>
+            </div>
+          </div>
+          <div class="fc-sub mono" id="fcSimFin">+R$ 0,00</div>
+          <div class="fc-detail" id="fcSimSplit">Acumulado: R$ 0,00</div>
         </div>
 
+        <!-- Card 4: Projeção Trimestral (66d) -->
         <div class="fc-card">
           <div class="fc-lbl">
             <span>Projeção Trimestral (66d)</span>
-            <i class="fa-solid fa-rocket" style="color:var(--accent-emerald);"></i>
+            <i class="fa-solid fa-rocket" style="color:var(--ellca-emerald);"></i>
           </div>
-          <div class="fc-main mono" id="fcTrimQtd">0 instalações</div>
+          <div class="fc-split-boxes">
+            <div class="fc-mini-box">
+              <span class="tag-unit cs">CS (3m)</span>
+              <span class="val-unit mono" id="fcTrimCS">0</span>
+            </div>
+            <div class="fc-mini-box">
+              <span class="tag-unit uc">UC (3m)</span>
+              <span class="val-unit mono" id="fcTrimUC">0</span>
+            </div>
+          </div>
           <div class="fc-sub mono" id="fcTrimFin">R$ 0,00</div>
-          <div class="fc-detail" id="fcTrimSplit">0 CS · 0 UC em 3 meses</div>
+          <div class="fc-detail">Estimativa para 3 meses úteis</div>
         </div>
       </div>
     </section>
 
-    <!-- Inteligência Gerencial + Composição Físico x Financeiro -->
+    <!-- Inteligência Gerencial + Composição Financeira CS vs UC -->
     <section class="intel-grid tabular">
       <div class="panel">
         <div class="panel-header" style="margin-bottom:0;">
           <div>
-            <div class="panel-title">Diagnóstico Executivo (Volume &amp; Receita)</div>
-            <div class="panel-sub">Líderes em quantidade de instalações e faturamento no período</div>
+            <div class="panel-title">Destaques Operacionais (CS &amp; UC)</div>
+            <div class="panel-sub">Líderes por frente no período selecionado</div>
           </div>
         </div>
 
         <div class="insights-cards">
           <div class="insight-tile">
-            <span class="insight-lbl">Equipe Líder (Volume / Receita)</span>
+            <span class="insight-lbl">Equipe Líder (CS / UC)</span>
             <span class="insight-val" id="insEquipeTop">—</span>
-            <span class="insight-note" id="insEquipeSub">0 inst. · R$ 0,00</span>
+            <span class="insight-note" id="insEquipeSub">0 CS · 0 UC</span>
           </div>
 
           <div class="insight-tile">
             <span class="insight-lbl">Processo Principal</span>
             <span class="insight-val" id="insProcTop">—</span>
-            <span class="insight-note" id="insProcSub">0 inst. (0% do volume)</span>
+            <span class="insight-note" id="insProcSub">0 CS · 0 UC</span>
           </div>
 
           <div class="insight-tile">
-            <span class="insight-lbl">Polígono Mais Produtivo</span>
+            <span class="insight-lbl">Polígono Líder</span>
             <span class="insight-val" id="insPoliTop">—</span>
             <span class="insight-note" id="insPoliSub">0 CS · 0 UC</span>
           </div>
@@ -1143,49 +1291,38 @@
       <div class="panel">
         <div class="panel-header" style="margin-bottom:0;">
           <div>
-            <div class="panel-title">Proporção Física vs. Financeira</div>
-            <div class="panel-sub">Comparativo de quantidade executada vs. peso no faturamento</div>
+            <div class="panel-title">Composição de Faturamento (CS vs. UC)</div>
+            <div class="panel-sub">Peso financeiro individual de cada serviço na receita</div>
           </div>
         </div>
 
         <div class="mix-bar-wrap">
           <div>
-            <div style="display:flex; justify-content:space-between; font-size:10.5px; color:var(--text-muted); margin-bottom:4px;">
-              <span>MIX DE QUANTIDADE (FÍSICO)</span>
-              <span id="mixQtdResumo">0 CS · 0 UC</span>
+            <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--text-secondary); margin-bottom:5px;">
+              <span><strong style="color:#60a5fa;">CS:</strong> <span id="mixValCS" class="mono">R$ 0,00</span></span>
+              <span><strong style="color:var(--ellca-blue);">UC:</strong> <span id="mixValUC" class="mono">R$ 0,00</span></span>
             </div>
-            <div class="mix-bar-track" style="height:10px;">
-              <div class="mix-seg-cs" id="mixQtdBarCS" style="width:50%;"></div>
-              <div class="mix-seg-uc" id="mixQtdBarUC" style="width:50%;"></div>
-            </div>
-          </div>
-
-          <div>
-            <div style="display:flex; justify-content:space-between; font-size:10.5px; color:var(--text-muted); margin-bottom:4px;">
-              <span>MIX DE RECEITA (FINANCEIRO)</span>
-              <span id="mixFinResumo">R$ 0 CS · R$ 0 UC</span>
-            </div>
-            <div class="mix-bar-track" style="height:10px;">
+            <div class="mix-bar-track">
               <div class="mix-seg-cs" id="mixBarCS" style="width:50%;"></div>
               <div class="mix-seg-uc" id="mixBarUC" style="width:50%;"></div>
             </div>
           </div>
 
-          <div class="mix-legend" style="border-top:1px solid var(--border-subtle); padding-top:6px;">
-            <span><i class="fa-solid fa-circle" style="color:var(--accent-emerald); font-size:8px;"></i> <strong id="mixLblCS">CS: 0% vol / 0% R$</strong></span>
-            <span><i class="fa-solid fa-circle" style="color:var(--accent-gold); font-size:8px;"></i> <strong id="mixLblUC">UC: 0% vol / 0% R$</strong></span>
+          <div class="mix-legend" style="border-top:1px solid var(--border-subtle); padding-top:8px;">
+            <span><i class="fa-solid fa-circle" style="color:#2563eb; font-size:8px;"></i> <strong id="mixPctCS">CS: 0% da receita</strong></span>
+            <span><i class="fa-solid fa-circle" style="color:#38bdf8; font-size:8px;"></i> <strong id="mixPctUC">UC: 0% da receita</strong></span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Gráficos Principais: Evolução Diária (Realizado + Projeção) + Processo -->
+    <!-- Gráficos Principais: Evolução Diária (CS e UC agrupados lado a lado) + Processo -->
     <section class="charts-main-grid">
       <div class="panel">
         <div class="panel-header">
           <div>
-            <div class="panel-title" id="titEvolucao">Evolução Diária &amp; Projeção de Ritmo (Quantidade CS + UC)</div>
-            <div class="panel-sub" id="subEvolucao">Barras sólidas = realizado · Barras tracejadas = projeção no ritmo médio diário</div>
+            <div class="panel-title" id="titEvolucao">Evolução Diária &amp; Projeção — CS vs. UC (Quantidade)</div>
+            <div class="panel-sub">Barras separadas para CS (Azul Escuro) e UC (Azul Claro) + projeção de ritmo</div>
           </div>
 
           <div class="metric-switch" data-chart="evol">
@@ -1201,8 +1338,8 @@
       <div class="panel">
         <div class="panel-header">
           <div>
-            <div class="panel-title" id="titProcessos">Participação por Processo (Quantidade)</div>
-            <div class="panel-sub">Distribuição entre frentes operacionais</div>
+            <div class="panel-title" id="titProcessos">Distribuição por Processo — CS vs. UC (Quantidade)</div>
+            <div class="panel-sub">Comparativo individual por frente de atuação</div>
           </div>
 
           <div class="metric-switch" data-chart="proc">
@@ -1221,8 +1358,8 @@
       <div class="panel">
         <div class="panel-header">
           <div>
-            <div class="panel-title" id="titEquipes">Top 10 Equipes — Volume de Instalações (CS + UC)</div>
-            <div class="panel-sub">Ranking de produção por equipe</div>
+            <div class="panel-title" id="titEquipes">Top 10 Equipes — Quantidade CS vs. UC</div>
+            <div class="panel-sub">Produção detalhada por tipo de serviço em cada equipe</div>
           </div>
 
           <div class="metric-switch" data-chart="eq">
@@ -1238,8 +1375,8 @@
       <div class="panel">
         <div class="panel-header">
           <div>
-            <div class="panel-title" id="titPoligonos">Desempenho por Polígono — Quantidade CS vs. UC</div>
-            <div class="panel-sub">Volume físico e receita consolidada por área</div>
+            <div class="panel-title" id="titPoligonos">Desempenho por Polígono — CS vs. UC</div>
+            <div class="panel-sub">Volume individual de CS e UC por área operacional</div>
           </div>
 
           <div class="metric-switch" data-chart="poli">
@@ -1258,7 +1395,7 @@
       <div class="panel-header">
         <div>
           <div class="panel-title">Matriz de Performance, Ritmo &amp; Projeção por Equipe</div>
-          <div class="panel-sub" id="tabelaSubtitulo">Consolidado físico, média diária por equipe e projeção para o mês</div>
+          <div class="panel-sub" id="tabelaSubtitulo">Quantidades individuais (CS e UC), média diária e projeção de fechamento do mês</div>
         </div>
 
         <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
@@ -1278,13 +1415,14 @@
               <th>Equipe</th>
               <th>Polígonos</th>
               <th class="num">Dias</th>
-              <th class="num">CS</th>
-              <th class="num">UC</th>
-              <th class="num">Total Inst.</th>
-              <th class="num">Média/Dia</th>
-              <th class="num" style="color:var(--accent-violet);">Proj. Mês (Inst.)</th>
-              <th class="num">Receita (R$)</th>
-              <th class="num" style="color:var(--accent-violet);">Proj. Mês (R$)</th>
+              <th class="num" style="color:#60a5fa;">Qtd CS</th>
+              <th class="num" style="color:var(--ellca-blue);">Qtd UC</th>
+              <th class="num">Ritmo CS/d</th>
+              <th class="num">Ritmo UC/d</th>
+              <th class="num" style="color:#60a5fa;">Proj. Mês CS</th>
+              <th class="num" style="color:var(--ellca-blue);">Proj. Mês UC</th>
+              <th class="num" style="color:var(--ellca-emerald-bright);">Receita (R$)</th>
+              <th class="num" style="color:var(--ellca-emerald-bright);">Proj. Mês (R$)</th>
             </tr>
           </thead>
           <tbody id="tbodyScorecard"></tbody>
@@ -1301,12 +1439,11 @@
               <th>Polígono</th>
               <th>Processo</th>
               <th>Equipe</th>
-              <th class="num">Qtd CS</th>
-              <th class="num">Qtd UC</th>
-              <th class="num">Total Inst.</th>
+              <th class="num" style="color:#60a5fa;">Qtd CS</th>
+              <th class="num" style="color:var(--ellca-blue);">Qtd UC</th>
               <th class="num">Valor CS</th>
               <th class="num">Valor UC</th>
-              <th class="num">Total (R$)</th>
+              <th class="num" style="color:var(--ellca-emerald-bright);">Total (R$)</th>
             </tr>
           </thead>
           <tbody id="tbodyLancamentos"></tbody>
@@ -1316,7 +1453,7 @@
     </section>
 
     <footer class="exec-footer">
-      <span>ELLCA Inteligência Operacional • Dashboard Gerencial (Quantidade, Projeções &amp; Receita)</span>
+      <span>ELLCA Inteligência Operacional • Painel Executivo (CS &amp; UC Independentes)</span>
       <span class="mono" id="footerInfo">Base: Gestão Ellca - Instalação de Clientes</span>
     </footer>
   </div>
@@ -1331,7 +1468,6 @@
   let charts = {};
   let filtrosProntos = false;
 
-  // Modo de visualização de cada gráfico ('qtd' = Quantidade, 'fin' = Financeiro R$)
   const chartModes = {
     evol: "qtd",
     proc: "qtd",
@@ -1379,7 +1515,23 @@
     document.getElementById("statusSync").textContent = `${txt} · ${hh}:${mm}`;
   }
 
+  function aplicarTema(tema) {
+    const isLight = tema === "light";
+    document.body.classList.toggle("theme-light", isLight);
+    document.getElementById("btnThemeDark").classList.toggle("active", !isLight);
+    document.getElementById("btnThemeLight").classList.toggle("active", isLight);
+    localStorage.setItem("ellca_theme", tema);
+    if (rawGeral.length) atualizarTudo();
+  }
+
   function registrarBotoes() {
+    // Restaurar tema salvo
+    const savedTheme = localStorage.getItem("ellca_theme") || "dark";
+    aplicarTema(savedTheme);
+
+    document.getElementById("btnThemeDark").addEventListener("click", () => aplicarTema("dark"));
+    document.getElementById("btnThemeLight").addEventListener("click", () => aplicarTema("light"));
+
     const backdrop = document.getElementById("backdrop");
     const drawer = document.getElementById("portalDrawer");
 
@@ -1401,12 +1553,9 @@
     });
 
     document.getElementById("btnAtualizar").addEventListener("click", carregarDados);
-
-    // Inputs do simulador de projeção
     document.getElementById("inputDiasUteisMes").addEventListener("input", atualizarTudo);
     document.getElementById("inputDiasSimulacao").addEventListener("input", atualizarTudo);
 
-    // Botões de alternância Quantidade vs Receita nos gráficos
     document.querySelectorAll(".metric-switch").forEach(sw => {
       const chartKey = sw.getAttribute("data-chart");
       sw.querySelectorAll(".m-btn").forEach(btn => {
@@ -1421,9 +1570,9 @@
 
     document.getElementById("btnExportar").addEventListener("click", () => {
       if (!ultimoFiltrado.length) return;
-      const head = ["DATA", "MES", "ANO", "POLIGONO", "PROCESSO", "EQUIPE", "CS", "UC", "TOTAL_INST", "VALOR_CS", "VALOR_UC", "TOTAL_R$"];
+      const head = ["DATA", "MES", "ANO", "POLIGONO", "PROCESSO", "EQUIPE", "QTD_CS", "QTD_UC", "VALOR_CS", "VALOR_UC", "TOTAL_R$"];
       const rows = ultimoFiltrado.map(r => [
-        r.data, r.mes, r.ano, r.poligono, r.processo, r.equipe, r.cs, r.uc, r.cs + r.uc,
+        r.data, r.mes, r.ano, r.poligono, r.processo, r.equipe, r.cs, r.uc,
         r.valorCs.toFixed(2).replace(".", ","),
         r.valorUc.toFixed(2).replace(".", ","),
         r.total.toFixed(2).replace(".", ",")
@@ -1431,7 +1580,7 @@
       const blob = new Blob(["\uFEFF" + [head.join(";"), ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = `projecao_instalacao_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.download = `ellca_cs_uc_${new Date().toISOString().slice(0, 10)}.csv`;
       a.click();
     });
 
@@ -1445,7 +1594,7 @@
       tabLanc.classList.remove("active");
       viewScore.style.display = "block";
       viewLanc.style.display = "none";
-      document.getElementById("tabelaSubtitulo").textContent = "Consolidado físico, média diária por equipe e projeção para o mês";
+      document.getElementById("tabelaSubtitulo").textContent = "Quantidades individuais (CS e UC), média diária e projeção de fechamento do mês";
       atualizarContadorTabela();
     });
 
@@ -1484,7 +1633,7 @@
         : dp.parsed;
       const cor = Array.isArray(dp.dataset.backgroundColor)
         ? dp.dataset.backgroundColor[dp.dataIndex]
-        : (dp.dataset.backgroundColor || dp.dataset.borderColor || "#22d3ee");
+        : (dp.dataset.backgroundColor || dp.dataset.borderColor || "#38bdf8");
       const valFmt = isMoney ? fmtBRL(v) : `${fmtInt(v)} un.`;
       return `
         <div class="tt-row">
@@ -1581,7 +1730,6 @@
           equipe,
           cs,
           uc,
-          qtdTotal: cs + uc,
           valorCs: valCs,
           valorUc: valUc,
           total: valCs + valUc
@@ -1724,37 +1872,31 @@
 
     const totalCS = filtrados.reduce((s, r) => s + r.cs, 0);
     const totalUC = filtrados.reduce((s, r) => s + r.uc, 0);
-    const totalLig = totalCS + totalUC;
     const valCS = filtrados.reduce((s, r) => s + r.valorCs, 0);
     const valUC = filtrados.reduce((s, r) => s + r.valorUc, 0);
     const receita = valCS + valUC;
 
-    const eqUnicas = new Set(filtrados.map(r => r.equipe)).size || 1;
+    const eqUnicas = new Set(filtrados.map(r => r.equipe)).size;
     const diasUnicos = new Set(filtrados.map(r => r.data).filter(Boolean)).size || 1;
 
-    const mediaDiaQtd = totalLig / diasUnicos;
     const mediaDiaCS = totalCS / diasUnicos;
     const mediaDiaUC = totalUC / diasUnicos;
     const mediaDiaFin = receita / diasUnicos;
 
-    // 4 KPIs Superiores (3 Físicos + 1 Financeiro)
-    document.getElementById("kpiTotalLigacoes").textContent = fmtInt(totalLig);
-    document.getElementById("kpiRitmoDiaQtd").textContent = `${fmtDec(mediaDiaQtd)} inst. / dia`;
-    document.getElementById("kpiRitmoEqQtd").textContent = `${fmtDec(totalLig / eqUnicas)} / equipe`;
-
+    // 3 CARDS HERO SEPARADOS (CS | UC | RECEITA EXECUTADA)
     document.getElementById("kpiTotalCS").textContent = fmtInt(totalCS);
-    document.getElementById("kpiDiaCS").textContent = `${fmtDec(mediaDiaCS)} CS / dia`;
-    document.getElementById("kpiValCSCard").textContent = fmtCompactBRL(valCS);
+    document.getElementById("kpiDiaCS").textContent = `${fmtDec(mediaDiaCS)} CS / dia operado`;
+    document.getElementById("kpiValCSCard").textContent = fmtBRL(valCS);
 
     document.getElementById("kpiTotalUC").textContent = fmtInt(totalUC);
-    document.getElementById("kpiDiaUC").textContent = `${fmtDec(mediaDiaUC)} UC / dia`;
-    document.getElementById("kpiValUCCard").textContent = fmtCompactBRL(valUC);
+    document.getElementById("kpiDiaUC").textContent = `${fmtDec(mediaDiaUC)} UC / dia operado`;
+    document.getElementById("kpiValUCCard").textContent = fmtBRL(valUC);
 
     document.getElementById("kpiReceitaTotal").textContent = fmtBRL(receita);
     document.getElementById("kpiMediaDiaFin").textContent = `${fmtCompactBRL(mediaDiaFin)} / dia`;
-    document.getElementById("kpiTicketMedioOrd").textContent = `${fmtBRL(totalLig > 0 ? receita / totalLig : 0)} / inst.`;
+    document.getElementById("kpiDiasEqResumo").textContent = `${diasUnicos} dias · ${eqUnicas} equipes`;
 
-    // MOTOR DE PROJEÇÃO & RUN-RATE
+    // MOTOR DE PROJEÇÃO & RUN-RATE (CS & UC SEPARADOS)
     const diasUteisMes = Math.max(1, parseInt(document.getElementById("inputDiasUteisMes").value) || 22);
     const diasSim = Math.max(1, parseInt(document.getElementById("inputDiasSimulacao").value) || 15);
     const diasRestantesMes = Math.max(0, diasUteisMes - diasUnicos);
@@ -1764,107 +1906,116 @@
     document.getElementById("lblSimDias").textContent = diasSim;
 
     // Card 1: Ritmo Diário
-    document.getElementById("fcRitmoQtd").textContent = `${fmtDec(mediaDiaQtd)} inst./dia`;
+    document.getElementById("fcRitmoCS").textContent = fmtDec(mediaDiaCS);
+    document.getElementById("fcRitmoUC").textContent = fmtDec(mediaDiaUC);
     document.getElementById("fcRitmoFin").textContent = `${fmtBRL(mediaDiaFin)} / dia`;
-    document.getElementById("fcRitmoSplit").textContent = `${fmtDec(mediaDiaCS)} CS/dia · ${fmtDec(mediaDiaUC)} UC/dia`;
+    document.getElementById("fcRitmoDet").textContent = `Base: ${diasUnicos} dias operados no recorte`;
 
-    // Card 2: Fechamento do Mês (Realizado + Dias Restantes no Ritmo Atual)
-    const projMesQtd = totalLig + (mediaDiaQtd * diasRestantesMes);
+    // Card 2: Fechamento do Mês
     const projMesCS = totalCS + (mediaDiaCS * diasRestantesMes);
     const projMesUC = totalUC + (mediaDiaUC * diasRestantesMes);
     const projMesFin = receita + (mediaDiaFin * diasRestantesMes);
 
-    document.getElementById("fcMesQtd").textContent = `${fmtInt(projMesQtd)} instalações`;
+    document.getElementById("fcMesCS").textContent = fmtInt(projMesCS);
+    document.getElementById("fcMesUC").textContent = fmtInt(projMesUC);
     document.getElementById("fcMesFin").textContent = fmtBRL(projMesFin);
     document.getElementById("fcMesSplit").textContent = diasRestantesMes > 0
-      ? `${fmtInt(projMesCS)} CS · ${fmtInt(projMesUC)} UC (+${diasRestantesMes}d rest.)`
-      : `${fmtInt(projMesCS)} CS · ${fmtInt(projMesUC)} UC (mês fechado)`;
+      ? `Realizado + ${diasRestantesMes} dias úteis restantes`
+      : `Ciclo de ${diasUteisMes} dias úteis concluído`;
 
     // Card 3: Simulação (+X dias futuros)
-    const simAddQtd = mediaDiaQtd * diasSim;
+    const simAddCS = mediaDiaCS * diasSim;
+    const simAddUC = mediaDiaUC * diasSim;
     const simAddFin = mediaDiaFin * diasSim;
-    document.getElementById("fcSimQtd").textContent = `+${fmtInt(simAddQtd)} instalações`;
+    document.getElementById("fcSimCS").textContent = `+${fmtInt(simAddCS)}`;
+    document.getElementById("fcSimUC").textContent = `+${fmtInt(simAddUC)}`;
     document.getElementById("fcSimFin").textContent = `+${fmtBRL(simAddFin)}`;
-    document.getElementById("fcSimSplit").textContent = `Total: ${fmtInt(totalLig + simAddQtd)} inst. (${fmtCompactBRL(receita + simAddFin)})`;
+    document.getElementById("fcSimSplit").textContent = `Acumulado: ${fmtBRL(receita + simAddFin)}`;
 
     // Card 4: Projeção Trimestral (66 dias úteis)
-    const trimQtd = mediaDiaQtd * 66;
-    const trimCS = mediaDiaCS * 66;
-    const trimUC = mediaDiaUC * 66;
-    const trimFin = mediaDiaFin * 66;
-    document.getElementById("fcTrimQtd").textContent = `${fmtInt(trimQtd)} instalações`;
-    document.getElementById("fcTrimFin").textContent = fmtBRL(trimFin);
-    document.getElementById("fcTrimSplit").textContent = `${fmtInt(trimCS)} CS · ${fmtInt(trimUC)} UC em 3 meses`;
+    document.getElementById("fcTrimCS").textContent = fmtInt(mediaDiaCS * 66);
+    document.getElementById("fcTrimUC").textContent = fmtInt(mediaDiaUC * 66);
+    document.getElementById("fcTrimFin").textContent = fmtBRL(mediaDiaFin * 66);
 
-    // Mix Físico vs Financeiro
-    const pctQtdCS = totalLig > 0 ? (totalCS / totalLig) * 100 : 50;
-    const pctQtdUC = totalLig > 0 ? (totalUC / totalLig) * 100 : 50;
+    // Composição Financeira CS vs UC
     const pctFinCS = receita > 0 ? (valCS / receita) * 100 : 50;
     const pctFinUC = receita > 0 ? (valUC / receita) * 100 : 50;
 
-    document.getElementById("mixQtdBarCS").style.width = `${pctQtdCS.toFixed(1)}%`;
-    document.getElementById("mixQtdBarUC").style.width = `${pctQtdUC.toFixed(1)}%`;
-    document.getElementById("mixQtdResumo").textContent = `${fmtInt(totalCS)} CS · ${fmtInt(totalUC)} UC`;
-
+    document.getElementById("mixValCS").textContent = fmtBRL(valCS);
+    document.getElementById("mixValUC").textContent = fmtBRL(valUC);
     document.getElementById("mixBarCS").style.width = `${pctFinCS.toFixed(1)}%`;
     document.getElementById("mixBarUC").style.width = `${pctFinUC.toFixed(1)}%`;
-    document.getElementById("mixFinResumo").textContent = `${fmtCompactBRL(valCS)} CS · ${fmtCompactBRL(valUC)} UC`;
-
-    document.getElementById("mixLblCS").textContent = `CS: ${pctQtdCS.toFixed(0)}% vol / ${pctFinCS.toFixed(0)}% R$`;
-    document.getElementById("mixLblUC").textContent = `UC: ${pctQtdUC.toFixed(0)}% vol / ${pctFinUC.toFixed(0)}% R$`;
+    document.getElementById("mixPctCS").textContent = `CS: ${pctFinCS.toFixed(1).replace(".", ",")}% da receita`;
+    document.getElementById("mixPctUC").textContent = `UC: ${pctFinUC.toFixed(1).replace(".", ",")}% da receita`;
 
     // Agregações por dimensão
     const porEq = {}, porProc = {}, porPoli = {};
     filtrados.forEach(r => {
-      if (!porEq[r.equipe]) porEq[r.equipe] = { cs: 0, uc: 0, qtd: 0, fin: 0 };
+      if (!porEq[r.equipe]) porEq[r.equipe] = { cs: 0, uc: 0, valCs: 0, valUc: 0, fin: 0 };
       porEq[r.equipe].cs += r.cs;
       porEq[r.equipe].uc += r.uc;
-      porEq[r.equipe].qtd += r.qtdTotal;
+      porEq[r.equipe].valCs += r.valorCs;
+      porEq[r.equipe].valUc += r.valorUc;
       porEq[r.equipe].fin += r.total;
 
-      if (!porProc[r.processo]) porProc[r.processo] = { qtd: 0, fin: 0 };
-      porProc[r.processo].qtd += r.qtdTotal;
+      if (!porProc[r.processo]) porProc[r.processo] = { cs: 0, uc: 0, valCs: 0, valUc: 0, fin: 0 };
+      porProc[r.processo].cs += r.cs;
+      porProc[r.processo].uc += r.uc;
+      porProc[r.processo].valCs += r.valorCs;
+      porProc[r.processo].valUc += r.valorUc;
       porProc[r.processo].fin += r.total;
 
-      if (!porPoli[r.poligono]) porPoli[r.poligono] = { cs: 0, uc: 0, qtd: 0, fin: 0 };
+      if (!porPoli[r.poligono]) porPoli[r.poligono] = { cs: 0, uc: 0, valCs: 0, valUc: 0, fin: 0 };
       porPoli[r.poligono].cs += r.cs;
       porPoli[r.poligono].uc += r.uc;
-      porPoli[r.poligono].qtd += r.qtdTotal;
+      porPoli[r.poligono].valCs += r.valorCs;
+      porPoli[r.poligono].valUc += r.valorUc;
       porPoli[r.poligono].fin += r.total;
     });
 
-    const topEq = Object.entries(porEq).sort((a, b) => b[1].qtd - a[1].qtd)[0];
-    const topProc = Object.entries(porProc).sort((a, b) => b[1].qtd - a[1].qtd)[0];
-    const topPoli = Object.entries(porPoli).sort((a, b) => b[1].qtd - a[1].qtd)[0];
+    const topEq = Object.entries(porEq).sort((a, b) => b[1].fin - a[1].fin)[0];
+    const topProc = Object.entries(porProc).sort((a, b) => b[1].fin - a[1].fin)[0];
+    const topPoli = Object.entries(porPoli).sort((a, b) => b[1].fin - a[1].fin)[0];
 
     document.getElementById("insEquipeTop").textContent = topEq ? topEq[0] : "—";
     document.getElementById("insEquipeSub").textContent = topEq
-      ? `${fmtInt(topEq[1].qtd)} inst. (${fmtInt(topEq[1].cs)} CS / ${fmtInt(topEq[1].uc)} UC) · ${fmtCompactBRL(topEq[1].fin)}`
-      : "0 inst.";
+      ? `${fmtInt(topEq[1].cs)} CS · ${fmtInt(topEq[1].uc)} UC (${fmtCompactBRL(topEq[1].fin)})`
+      : "0 CS · 0 UC";
 
     document.getElementById("insProcTop").textContent = topProc ? topProc[0] : "—";
-    document.getElementById("insProcSub").textContent = topProc && totalLig > 0
-      ? `${fmtInt(topProc[1].qtd)} inst. (${((topProc[1].qtd / totalLig) * 100).toFixed(1).replace(".", ",")}% do vol.)`
-      : "0 inst.";
+    document.getElementById("insProcSub").textContent = topProc
+      ? `${fmtInt(topProc[1].cs)} CS · ${fmtInt(topProc[1].uc)} UC (${fmtCompactBRL(topProc[1].fin)})`
+      : "0 CS · 0 UC";
 
     document.getElementById("insPoliTop").textContent = topPoli ? topPoli[0] : "—";
     document.getElementById("insPoliSub").textContent = topPoli
-      ? `${fmtInt(topPoli[1].qtd)} inst. (${fmtInt(topPoli[1].cs)} CS / ${fmtInt(topPoli[1].uc)} UC)`
+      ? `${fmtInt(topPoli[1].cs)} CS · ${fmtInt(topPoli[1].uc)} UC (${fmtCompactBRL(topPoli[1].fin)})`
       : "0 CS · 0 UC";
 
-    renderCharts(filtrados, porEq, porProc, porPoli, diasRestantesMes, mediaDiaCS, mediaDiaUC, mediaDiaFin);
+    renderCharts(filtrados, porEq, porProc, porPoli, diasRestantesMes, mediaDiaCS, mediaDiaUC, valCS / diasUnicos, valUC / diasUnicos);
     renderTabelas(filtrados, diasUteisMes);
     atualizarContadorTabela();
   }
 
-  function renderCharts(dados, porEq, porProc, porPoli, diasRestantes, mediaDiaCS, mediaDiaUC, mediaDiaFin) {
+  function renderCharts(dados, porEq, porProc, porPoli, diasRestantes, mediaDiaCS, mediaDiaUC, mediaDiaValCS, mediaDiaValUC) {
     if (typeof Chart === "undefined") return;
 
-    // 1. Evolução Diária + Projeção Futura
+    const isLight = document.body.classList.contains("theme-light");
+    const tickColor = isLight ? "#475569" : "#94a3b8";
+    const labelColor = isLight ? "#0f172a" : "#f8fafc";
+    const gridColor = isLight ? "rgba(15, 23, 42, 0.08)" : "rgba(148, 163, 184, 0.08)";
+
+    // Paleta Logo Ellca: Azul Escuro Premium (#1d4ed8 / #1e3a8a) + Azul Premium (#38bdf8 / #0284c7) + Verde Executado (#10b981)
+    const colorCS = isLight ? "#1e3a8a" : "#2563eb";
+    const colorUC = isLight ? "#0284c7" : "#38bdf8";
+    const colorProjCS = isLight ? "rgba(30, 58, 138, 0.30)" : "rgba(37, 99, 235, 0.32)";
+    const colorProjUC = isLight ? "rgba(2, 132, 199, 0.30)" : "rgba(56, 189, 248, 0.32)";
+
+    // 1. Evolução Diária (CS e UC agrupados lado a lado, sem empilhar!)
     const isEvolFin = chartModes.evol === "fin";
     document.getElementById("titEvolucao").textContent = isEvolFin
-      ? "Evolução Diária & Projeção de Faturamento (R$)"
-      : "Evolução Diária & Projeção de Ritmo (Quantidade CS + UC)";
+      ? "Evolução Diária & Projeção — CS vs. UC (Receita R$)"
+      : "Evolução Diária & Projeção — CS vs. UC (Quantidade)";
 
     const porDia = {};
     dados.forEach(r => {
@@ -1879,15 +2030,18 @@
     const dias = Object.keys(porDia).sort();
     const labelsDias = dias.map(d => d.includes("-") ? `${d.split("-")[2]}/${d.split("-")[1]}` : d);
 
-    // Adiciona até 7 dias projetados no gráfico para visualização de tendência
-    const diasProjCount = Math.min(7, Math.max(3, diasRestantes));
+    const diasProjCount = Math.min(6, Math.max(3, diasRestantes));
     const projLabels = Array.from({ length: diasProjCount }, (_, i) => `Proj +${i + 1}d`);
     const allLabels = [...labelsDias, ...projLabels];
 
-    const csReal = dias.map(d => isEvolFin ? porDia[d].csFin : porDia[d].csQtd);
-    const ucReal = dias.map(d => isEvolFin ? porDia[d].ucFin : porDia[d].ucQtd);
-    const csProj = Array(dias.length).fill(0).concat(Array(diasProjCount).fill(isEvolFin ? (mediaDiaFin * 0.65) : mediaDiaCS));
-    const ucProj = Array(dias.length).fill(0).concat(Array(diasProjCount).fill(isEvolFin ? (mediaDiaFin * 0.35) : mediaDiaUC));
+    const csSeries = dias.map(d => isEvolFin ? porDia[d].csFin : porDia[d].csQtd)
+      .concat(Array(diasProjCount).fill(isEvolFin ? mediaDiaValCS : mediaDiaCS));
+
+    const ucSeries = dias.map(d => isEvolFin ? porDia[d].ucFin : porDia[d].ucQtd)
+      .concat(Array(diasProjCount).fill(isEvolFin ? mediaDiaValUC : mediaDiaUC));
+
+    const bgCS = dias.map(() => colorCS).concat(Array(diasProjCount).fill(colorProjCS));
+    const bgUC = dias.map(() => colorUC).concat(Array(diasProjCount).fill(colorProjUC));
 
     if (charts.evol) charts.evol.destroy();
     charts.evol = new Chart(document.getElementById("chartEvolucao"), {
@@ -1895,70 +2049,71 @@
       data: {
         labels: allLabels,
         datasets: [
-          { label: "CS Realizado", data: [...csReal, ...Array(diasProjCount).fill(0)], backgroundColor: "#10b981", borderRadius: 4, stack: "s1" },
-          { label: "UC Realizado", data: [...ucReal, ...Array(diasProjCount).fill(0)], backgroundColor: "#f59e0b", borderRadius: 4, stack: "s1" },
-          { label: "Projeção (Ritmo Médio)", data: csProj.map((v, i) => v + ucProj[i]), backgroundColor: "rgba(167, 139, 250, 0.35)", borderColor: "#a78bfa", borderWidth: 1.5, borderRadius: 4, stack: "s1" }
+          { label: "CS (Realizado / Proj.)", data: csSeries, backgroundColor: bgCS, borderColor: colorCS, borderWidth: 1, borderRadius: 4 },
+          { label: "UC (Realizado / Proj.)", data: ucSeries, backgroundColor: bgUC, borderColor: colorUC, borderWidth: 1, borderRadius: 4 }
         ]
       },
       options: {
         responsive: true,
         maintainAspectRatio: false,
         plugins: {
-          legend: { labels: { color: "#94a3b8", font: { size: 11 } } },
+          legend: { labels: { color: tickColor, font: { size: 11, weight: "700" } } },
           datalabels: { display: false },
           tooltip: { enabled: false, external: (ctx) => execTooltip(ctx, isEvolFin) }
         },
         scales: {
-          x: { stacked: true, ticks: { color: "#94a3b8", font: { size: 10.5 } }, grid: { display: false } },
-          y: { stacked: true, beginAtZero: true, ticks: { color: "#94a3b8", callback: v => isEvolFin ? fmtCompactBRL(v) : fmtInt(v) }, grid: { color: "rgba(148,163,184,0.08)" } }
+          x: { ticks: { color: tickColor, font: { size: 10.5 } }, grid: { display: false } },
+          y: { beginAtZero: true, ticks: { color: tickColor, callback: v => isEvolFin ? fmtCompactBRL(v) : fmtInt(v) }, grid: { color: gridColor } }
         }
       }
     });
 
-    // 2. Processo (Quantidade ou Receita)
+    // 2. Processo (Barras agrupadas CS vs UC — sem misturar os dois!)
     const isProcFin = chartModes.proc === "fin";
     document.getElementById("titProcessos").textContent = isProcFin
-      ? "Participação por Processo (Receita R$)"
-      : "Participação por Processo (Quantidade)";
+      ? "Distribuição por Processo — CS vs. UC (Receita R$)"
+      : "Distribuição por Processo — CS vs. UC (Quantidade)";
 
-    const pLabels = Object.keys(porProc).sort((a, b) => (isProcFin ? porProc[b].fin - porProc[a].fin : porProc[b].qtd - porProc[a].qtd));
+    const pLabels = Object.keys(porProc).sort((a, b) => porProc[b].fin - porProc[a].fin);
     if (charts.proc) charts.proc.destroy();
     charts.proc = new Chart(document.getElementById("chartProcessos"), {
-      type: "doughnut",
+      type: "bar",
       data: {
         labels: pLabels,
-        datasets: [{
-          label: isProcFin ? "Receita" : "Instalações",
-          data: pLabels.map(k => isProcFin ? porProc[k].fin : porProc[k].qtd),
-          backgroundColor: ["#22d3ee", "#10b981", "#f59e0b", "#a78bfa", "#fb7185"],
-          borderColor: "#070b12",
-          borderWidth: 3
-        }]
+        datasets: [
+          { label: "CS", data: pLabels.map(k => isProcFin ? porProc[k].valCs : porProc[k].cs), backgroundColor: colorCS, borderRadius: 5 },
+          { label: "UC", data: pLabels.map(k => isProcFin ? porProc[k].valUc : porProc[k].uc), backgroundColor: colorUC, borderRadius: 5 }
+        ]
       },
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        cutout: "62%",
         plugins: {
-          legend: { position: "bottom", labels: { color: "#cbd5e1", font: { size: 11 } } },
+          legend: { labels: { color: tickColor, font: { size: 11, weight: "700" } } },
           datalabels: {
-            color: "#ffffff",
-            font: { size: 10.5, weight: "800" },
-            formatter: v => v > 0 ? (isProcFin ? fmtCompactBRL(v) : `${fmtInt(v)} un.`) : ""
+            anchor: "end",
+            align: "top",
+            color: labelColor,
+            font: { size: 10, weight: "700" },
+            formatter: v => v > 0 ? (isProcFin ? fmtCompactBRL(v) : fmtInt(v)) : ""
           },
           tooltip: { enabled: false, external: (ctx) => execTooltip(ctx, isProcFin) }
+        },
+        scales: {
+          x: { ticks: { color: tickColor, font: { size: 11 } }, grid: { display: false } },
+          y: { beginAtZero: true, ticks: { color: tickColor, callback: v => isProcFin ? fmtCompactBRL(v) : fmtInt(v) }, grid: { color: gridColor } }
         }
       }
     });
 
-    // 3. Top 10 Equipes
+    // 3. Top 10 Equipes (CS e UC agrupados lado a lado)
     const isEqFin = chartModes.eq === "fin";
     document.getElementById("titEquipes").textContent = isEqFin
-      ? "Top 10 Equipes — Faturamento (R$)"
-      : "Top 10 Equipes — Volume de Instalações (CS + UC)";
+      ? "Top 10 Equipes — Receita CS vs. UC (R$)"
+      : "Top 10 Equipes — Quantidade CS vs. UC";
 
     const top10 = Object.entries(porEq)
-      .sort((a, b) => isEqFin ? (b[1].fin - a[1].fin) : (b[1].qtd - a[1].qtd))
+      .sort((a, b) => b[1].fin - a[1].fin)
       .slice(0, 10);
 
     if (charts.eq) charts.eq.destroy();
@@ -1966,49 +2121,35 @@
       type: "bar",
       data: {
         labels: top10.map(x => x[0]),
-        datasets: isEqFin
-          ? [{
-              label: "Receita Total",
-              data: top10.map(x => x[1].fin),
-              backgroundColor: top10.map((_, idx) => idx === 0 ? "#f59e0b" : "#10b981"),
-              borderRadius: 6
-            }]
-          : [
-              { label: "Qtd CS", data: top10.map(x => x[1].cs), backgroundColor: "#10b981", borderRadius: 4, stack: "eq" },
-              { label: "Qtd UC", data: top10.map(x => x[1].uc), backgroundColor: "#f59e0b", borderRadius: 4, stack: "eq" }
-            ]
+        datasets: [
+          { label: "CS", data: top10.map(x => isEqFin ? x[1].valCs : x[1].cs), backgroundColor: colorCS, borderRadius: 4 },
+          { label: "UC", data: top10.map(x => isEqFin ? x[1].valUc : x[1].uc), backgroundColor: colorUC, borderRadius: 4 }
+        ]
       },
       options: {
         indexAxis: "y",
         responsive: true,
         maintainAspectRatio: false,
         plugins: {
-          legend: { display: !isEqFin, labels: { color: "#94a3b8", font: { size: 11 } } },
-          datalabels: {
-            display: isEqFin,
-            anchor: "end",
-            align: "right",
-            color: "#f8fafc",
-            font: { size: 10, weight: "700" },
-            formatter: v => v > 0 ? fmtCompactBRL(v) : ""
-          },
+          legend: { labels: { color: tickColor, font: { size: 11, weight: "700" } } },
+          datalabels: { display: false },
           tooltip: { enabled: false, external: (ctx) => execTooltip(ctx, isEqFin) }
         },
         scales: {
-          x: { stacked: !isEqFin, beginAtZero: true, ticks: { color: "#94a3b8", callback: v => isEqFin ? fmtCompactBRL(v) : fmtInt(v) }, grid: { color: "rgba(148,163,184,0.08)" } },
-          y: { stacked: !isEqFin, ticks: { color: "#f8fafc", font: { size: 11 } }, grid: { display: false } }
+          x: { beginAtZero: true, ticks: { color: tickColor, callback: v => isEqFin ? fmtCompactBRL(v) : fmtInt(v) }, grid: { color: gridColor } },
+          y: { ticks: { color: labelColor, font: { size: 11 } }, grid: { display: false } }
         }
       }
     });
 
-    // 4. Polígonos
+    // 4. Polígonos (CS e UC agrupados lado a lado)
     const isPoliFin = chartModes.poli === "fin";
     document.getElementById("titPoligonos").textContent = isPoliFin
-      ? "Desempenho por Polígono — Faturamento (R$)"
+      ? "Desempenho por Polígono — Receita CS vs. UC (R$)"
       : "Desempenho por Polígono — Quantidade CS vs. UC";
 
     const poliRank = Object.entries(porPoli)
-      .sort((a, b) => isPoliFin ? (b[1].fin - a[1].fin) : (b[1].qtd - a[1].qtd))
+      .sort((a, b) => b[1].fin - a[1].fin)
       .slice(0, 8);
 
     if (charts.poli) charts.poli.destroy();
@@ -2016,30 +2157,28 @@
       type: "bar",
       data: {
         labels: poliRank.map(x => x[0]),
-        datasets: isPoliFin
-          ? [{ label: "Receita Total", data: poliRank.map(x => x[1].fin), backgroundColor: "#22d3ee", borderRadius: 6 }]
-          : [
-              { label: "Qtd CS", data: poliRank.map(x => x[1].cs), backgroundColor: "#10b981", borderRadius: 4 },
-              { label: "Qtd UC", data: poliRank.map(x => x[1].uc), backgroundColor: "#f59e0b", borderRadius: 4 }
-            ]
+        datasets: [
+          { label: "CS", data: poliRank.map(x => isPoliFin ? x[1].valCs : x[1].cs), backgroundColor: colorCS, borderRadius: 4 },
+          { label: "UC", data: poliRank.map(x => isPoliFin ? x[1].valUc : x[1].uc), backgroundColor: colorUC, borderRadius: 4 }
+        ]
       },
       options: {
         responsive: true,
         maintainAspectRatio: false,
         plugins: {
-          legend: { display: !isPoliFin, labels: { color: "#94a3b8", font: { size: 11 } } },
+          legend: { labels: { color: tickColor, font: { size: 11, weight: "700" } } },
           datalabels: {
             anchor: "end",
             align: "top",
-            color: "#f8fafc",
+            color: labelColor,
             font: { size: 10, weight: "700" },
             formatter: v => v > 0 ? (isPoliFin ? fmtCompactBRL(v) : fmtInt(v)) : ""
           },
           tooltip: { enabled: false, external: (ctx) => execTooltip(ctx, isPoliFin) }
         },
         scales: {
-          x: { ticks: { color: "#94a3b8" }, grid: { display: false } },
-          y: { beginAtZero: true, ticks: { color: "#94a3b8", callback: v => isPoliFin ? fmtCompactBRL(v) : fmtInt(v) }, grid: { color: "rgba(148,163,184,0.08)" } }
+          x: { ticks: { color: tickColor }, grid: { display: false } },
+          y: { beginAtZero: true, ticks: { color: tickColor, callback: v => isPoliFin ? fmtCompactBRL(v) : fmtInt(v) }, grid: { color: gridColor } }
         }
       }
     });
@@ -2060,19 +2199,21 @@
       mapa[r.equipe].total += r.total;
     });
 
-    const ranking = Object.values(mapa).sort((a, b) => (b.cs + b.uc) - (a.cs + a.uc));
-    let tCs = 0, tUc = 0, tVCs = 0, tVUc = 0, tTot = 0, tProjInst = 0, tProjFin = 0;
+    const ranking = Object.values(mapa).sort((a, b) => b.total - a.total);
+    let tCs = 0, tUc = 0, tVCs = 0, tVUc = 0, tTot = 0, tProjCS = 0, tProjUC = 0, tProjFin = 0;
 
     document.getElementById("tbodyScorecard").innerHTML = ranking.map((eq, idx) => {
-      const inst = eq.cs + eq.uc;
       const diasEq = eq.dias.size || 1;
-      const mediaDiaInst = inst / diasEq;
-      const mediaDiaFin = eq.total / diasEq;
-      const projInst = mediaDiaInst * diasUteisMes;
-      const projFin = mediaDiaFin * diasUteisMes;
+      const ritmoCS = eq.cs / diasEq;
+      const ritmoUC = eq.uc / diasEq;
+      const ritmoFin = eq.total / diasEq;
+
+      const projCS = ritmoCS * diasUteisMes;
+      const projUC = ritmoUC * diasUteisMes;
+      const projFin = ritmoFin * diasUteisMes;
 
       tCs += eq.cs; tUc += eq.uc; tVCs += eq.vCs; tVUc += eq.vUc; tTot += eq.total;
-      tProjInst += projInst; tProjFin += projFin;
+      tProjCS += projCS; tProjUC += projUC; tProjFin += projFin;
 
       const rankClass = idx === 0 ? "top1" : (idx === 1 ? "top2" : (idx === 2 ? "top3" : ""));
       return `
@@ -2081,13 +2222,14 @@
           <td><strong>${eq.equipe}</strong></td>
           <td style="color:var(--text-secondary);">${[...eq.polis].join(", ")}</td>
           <td class="num">${eq.dias.size}</td>
-          <td class="num">${fmtInt(eq.cs)}</td>
-          <td class="num">${fmtInt(eq.uc)}</td>
-          <td class="num" style="color:var(--accent-cyan);"><strong>${fmtInt(inst)}</strong></td>
-          <td class="num">${fmtDec(mediaDiaInst)}/d</td>
-          <td class="num" style="color:var(--accent-violet);"><strong>${fmtInt(projInst)}</strong></td>
-          <td class="num" style="color:var(--accent-emerald-bright);">${fmtBRL(eq.total)}</td>
-          <td class="num" style="color:var(--accent-violet);"><strong>${fmtBRL(projFin)}</strong></td>
+          <td class="num" style="color:#60a5fa;"><strong>${fmtInt(eq.cs)}</strong></td>
+          <td class="num" style="color:var(--ellca-blue);"><strong>${fmtInt(eq.uc)}</strong></td>
+          <td class="num">${fmtDec(ritmoCS)}/d</td>
+          <td class="num">${fmtDec(ritmoUC)}/d</td>
+          <td class="num" style="color:#60a5fa;"><strong>${fmtInt(projCS)}</strong></td>
+          <td class="num" style="color:var(--ellca-blue);"><strong>${fmtInt(projUC)}</strong></td>
+          <td class="num" style="color:var(--ellca-emerald-bright);">${fmtBRL(eq.total)}</td>
+          <td class="num" style="color:var(--ellca-emerald-bright);"><strong>${fmtBRL(projFin)}</strong></td>
         </tr>
       `;
     }).join("");
@@ -2097,15 +2239,15 @@
         <td colspan="4">TOTAL CONSOLIDADO (${ranking.length} EQUIPES)</td>
         <td class="num">${fmtInt(tCs)}</td>
         <td class="num">${fmtInt(tUc)}</td>
-        <td class="num">${fmtInt(tCs + tUc)}</td>
         <td class="num">—</td>
-        <td class="num">${fmtInt(tProjInst)}</td>
+        <td class="num">—</td>
+        <td class="num">${fmtInt(tProjCS)}</td>
+        <td class="num">${fmtInt(tProjUC)}</td>
         <td class="num">${fmtBRL(tTot)}</td>
         <td class="num">${fmtBRL(tProjFin)}</td>
       </tr>
     `;
 
-    // Lançamentos Analíticos
     document.getElementById("tbodyLancamentos").innerHTML = dados.map(r => {
       const dt = r.data && r.data.includes("-") ? `${r.data.split("-")[2]}/${r.data.split("-")[1]}/${r.data.split("-")[0]}` : r.data;
       return `
@@ -2115,12 +2257,11 @@
           <td>${r.poligono}</td>
           <td><span class="badge-proc">${r.processo}</span></td>
           <td><strong>${r.equipe}</strong></td>
-          <td class="num">${fmtInt(r.cs)}</td>
-          <td class="num">${fmtInt(r.uc)}</td>
-          <td class="num" style="color:var(--accent-cyan);"><strong>${fmtInt(r.cs + r.uc)}</strong></td>
+          <td class="num" style="color:#60a5fa;"><strong>${fmtInt(r.cs)}</strong></td>
+          <td class="num" style="color:var(--ellca-blue);"><strong>${fmtInt(r.uc)}</strong></td>
           <td class="num">${fmtBRL(r.valorCs)}</td>
           <td class="num">${fmtBRL(r.valorUc)}</td>
-          <td class="num" style="color:var(--accent-emerald-bright);"><strong>${fmtBRL(r.total)}</strong></td>
+          <td class="num" style="color:var(--ellca-emerald-bright);"><strong>${fmtBRL(r.total)}</strong></td>
         </tr>
       `;
     }).join("");
@@ -2130,7 +2271,6 @@
         <td colspan="5">TOTAL GERAL</td>
         <td class="num">${fmtInt(tCs)}</td>
         <td class="num">${fmtInt(tUc)}</td>
-        <td class="num">${fmtInt(tCs + tUc)}</td>
         <td class="num">${fmtBRL(tVCs)}</td>
         <td class="num">${fmtBRL(tVUc)}</td>
         <td class="num">${fmtBRL(tTot)}</td>

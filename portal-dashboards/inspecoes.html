@@ -3,60 +3,87 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gestão Ellca — Painel Gerencial de Inspeções (Campo &amp; Base)</title>
+  <title>Gestão Ellca — Painel Executivo Premium</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
   <style>
+    /* =========================================================================
+       1. DESIGN TOKENS — DARK (OBSIDIAN) & LIGHT (GLACIER)
+       ========================================================================= */
     :root, [data-theme="obsidian"] {
-      --bp-bg-main: #060b16;
-      --bp-bg-grad: radial-gradient(circle at 12% 10%, #102042 0%, #070d1b 45%, #04070f 100%);
-      --bp-surface: rgba(13, 22, 40, 0.86);
-      --bp-surface-solid: #0f1a30;
-      --bp-surface-elevated: #14223e;
+      --bp-bg-main: #050914;
+      --bp-bg-grad: radial-gradient(circle at 10% 0%, #112244 0%, #070d1c 45%, #04070f 100%);
+      --bp-nav-bg: rgba(9, 15, 29, 0.82);
+      --bp-surface: rgba(13, 22, 40, 0.85);
+      --bp-surface-solid: #0f192e;
+      --bp-surface-elevated: #152340;
       --bp-borda-gelo: rgba(148, 163, 184, 0.14);
-      --bp-borda-strong: rgba(56, 189, 248, 0.28);
-      --bp-gelo: #f1f5f9;
+      --bp-borda-strong: rgba(56, 189, 248, 0.32);
+      --bp-gelo: #f8fafc;
       --bp-muted: #94a3b8;
       --bp-azul-glow: #38bdf8;
       --bp-azul-royal: #2563eb;
+
+      /* Paleta Verde Premium (Esmeralda / Jade) */
       --bp-emerald: #10b981;
       --bp-emerald-bright: #34d399;
       --bp-emerald-bg: rgba(16, 185, 129, 0.14);
-      --bp-rose: #ef4444;
-      --bp-rose-bright: #f87171;
-      --bp-rose-bg: rgba(239, 68, 68, 0.14);
+      --card-surplus-bg: linear-gradient(145deg, rgba(6, 78, 59, 0.58) 0%, rgba(13, 28, 38, 0.92) 100%);
+      --card-surplus-border: rgba(52, 211, 153, 0.55);
+      --card-surplus-shadow: 0 14px 34px -8px rgba(16, 185, 129, 0.28), inset 0 1px 0 rgba(110, 231, 183, 0.22);
+
+      /* Paleta Vermelho Premium (Rubi / Carmesim) */
+      --bp-rose: #e11d48;
+      --bp-rose-bright: #fb7185;
+      --bp-rose-bg: rgba(225, 29, 72, 0.16);
+      --card-gap-bg: linear-gradient(145deg, rgba(136, 19, 55, 0.58) 0%, rgba(28, 14, 28, 0.92) 100%);
+      --card-gap-border: rgba(251, 113, 133, 0.55);
+      --card-gap-shadow: 0 14px 34px -8px rgba(225, 29, 72, 0.30), inset 0 1px 0 rgba(253, 164, 175, 0.22);
+
       --bp-amber: #f59e0b;
-      --bp-gauge-track: rgba(30, 41, 59, 0.75);
-      --bp-shadow-card: 0 12px 30px -8px rgba(0, 0, 0, 0.55);
+      --bp-gauge-track: rgba(30, 41, 59, 0.78);
+      --bp-shadow-card: 0 14px 32px -10px rgba(0, 0, 0, 0.6);
       --space-sm: 10px;
       --space-md: 14px;
       --space-lg: 18px;
     }
 
     [data-theme="glacier"] {
-      --bp-bg-main: #f1f5f9;
-      --bp-bg-grad: linear-gradient(145deg, #f8fafc 0%, #e2e8f0 100%);
-      --bp-surface: rgba(255, 255, 255, 0.92);
+      --bp-bg-main: #eef2f6;
+      --bp-bg-grad: linear-gradient(155deg, #f8fafc 0%, #e2e8f0 100%);
+      --bp-nav-bg: rgba(255, 255, 255, 0.86);
+      --bp-surface: rgba(255, 255, 255, 0.94);
       --bp-surface-solid: #ffffff;
-      --bp-surface-elevated: #f8fafc;
-      --bp-borda-gelo: rgba(15, 23, 42, 0.1);
-      --bp-borda-strong: rgba(2, 132, 199, 0.3);
+      --bp-surface-elevated: #f1f5f9;
+      --bp-borda-gelo: rgba(15, 23, 42, 0.09);
+      --bp-borda-strong: rgba(2, 132, 199, 0.32);
       --bp-gelo: #0f172a;
       --bp-muted: #475569;
       --bp-azul-glow: #0284c7;
       --bp-azul-royal: #1d4ed8;
+
+      /* Paleta Verde Premium Light (Esmeralda / Jade) */
       --bp-emerald: #059669;
       --bp-emerald-bright: #047857;
-      --bp-emerald-bg: rgba(5, 150, 105, 0.12);
-      --bp-rose: #dc2626;
-      --bp-rose-bright: #b91c1c;
-      --bp-rose-bg: rgba(220, 38, 38, 0.12);
+      --bp-emerald-bg: rgba(5, 150, 105, 0.14);
+      --card-surplus-bg: linear-gradient(145deg, #ecfdf5 0%, #d1fae5 100%);
+      --card-surplus-border: rgba(5, 150, 105, 0.48);
+      --card-surplus-shadow: 0 12px 28px -8px rgba(5, 150, 105, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+
+      /* Paleta Vermelho Premium Light (Rubi / Carmesim) */
+      --bp-rose: #be123c;
+      --bp-rose-bright: #9f1239;
+      --bp-rose-bg: rgba(190, 18, 60, 0.13);
+      --card-gap-bg: linear-gradient(145deg, #fff1f2 0%, #ffe4e6 100%);
+      --card-gap-border: rgba(225, 29, 72, 0.45);
+      --card-gap-shadow: 0 12px 28px -8px rgba(190, 18, 60, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+
       --bp-amber: #d97706;
-      --bp-gauge-track: rgba(203, 213, 225, 0.8);
-      --bp-shadow-card: 0 10px 25px -8px rgba(15, 23, 42, 0.1);
+      --bp-gauge-track: rgba(203, 213, 225, 0.82);
+      --bp-shadow-card: 0 10px 26px -8px rgba(15, 23, 42, 0.09);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -66,8 +93,9 @@
       background-color: var(--bp-bg-main);
       color: var(--bp-gelo);
       min-height: 100vh;
-      line-height: 1.4;
+      line-height: 1.42;
       overflow-x: hidden;
+      transition: background 0.3s ease, color 0.25s ease;
     }
 
     .tabular { font-variant-numeric: tabular-nums; }
@@ -87,28 +115,28 @@
       flex-shrink: 0;
     }
 
-    .dashboard-shell {
+    /* =========================================================================
+       2. NAVBAR MODERNA STICKY COM ABAS & ALTERNADOR DE TEMA
+       ========================================================================= */
+    .ellca-navbar-sticky {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: var(--bp-nav-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--bp-borda-gelo);
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.14);
+    }
+    .navbar-inner {
       max-width: 1520px;
       margin: 0 auto;
-      padding: 16px 20px 28px;
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-lg);
-    }
-
-    /* TOPBAR */
-    .ellca-topbar {
+      padding: 10px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 14px;
       flex-wrap: wrap;
-      gap: 12px;
-      background: var(--bp-surface);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--bp-borda-gelo);
-      border-radius: 16px;
-      padding: 12px 18px;
-      box-shadow: var(--bp-shadow-card);
     }
     .brand-left { display: flex; align-items: center; gap: 12px; }
     .btn-icon-nav {
@@ -129,7 +157,7 @@
     .brand-logo-box {
       width: 40px;
       height: 40px;
-      border-radius: 10px;
+      border-radius: 11px;
       background: linear-gradient(135deg, #0ea5e9, #1d4ed8);
       display: flex;
       align-items: center;
@@ -139,11 +167,53 @@
       color: #fff;
       overflow: hidden;
       flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
     }
     .brand-logo-box img { width: 100%; height: 100%; object-fit: cover; }
 
-    .brand-title-wrap h1 { font-size: 16px; font-weight: 800; letter-spacing: -0.3px; }
+    .brand-title-wrap h1 { font-size: 15.5px; font-weight: 800; letter-spacing: -0.35px; display: flex; align-items: center; gap: 8px; }
+    .brand-badge-live {
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--bp-azul-glow);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      letter-spacing: 0.4px;
+    }
     .brand-title-wrap p { font-size: 11px; color: var(--bp-muted); }
+
+    /* Abas da Navbar */
+    .nav-tabs-pill {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bp-surface-solid);
+      border: 1px solid var(--bp-borda-gelo);
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+    }
+    .nav-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      color: var(--bp-muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .nav-tab-btn:hover { color: var(--bp-gelo); background: rgba(148, 163, 184, 0.08); }
+    .nav-tab-btn.active {
+      background: linear-gradient(135deg, #0284c7, #1d4ed8);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.35);
+    }
 
     .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .btn-top-pill {
@@ -151,7 +221,7 @@
       align-items: center;
       gap: 6px;
       padding: 7px 12px;
-      border-radius: 9px;
+      border-radius: 10px;
       border: 1px solid var(--bp-borda-gelo);
       background: var(--bp-surface-solid);
       color: var(--bp-gelo);
@@ -165,6 +235,31 @@
       background: linear-gradient(135deg, #0284c7, #1d4ed8);
       border-color: rgba(56, 189, 248, 0.4);
       color: #fff;
+    }
+    .btn-top-pill.sim-active {
+      border-color: var(--bp-amber);
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--bp-amber);
+    }
+
+    /* =========================================================================
+       3. ESTRUTURA & SEÇÕES DE ABAS
+       ========================================================================= */
+    .dashboard-shell {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 16px 20px 30px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    /* Controle de visibilidade das abas */
+    .tab-section { display: none; flex-direction: column; gap: var(--space-lg); animation: fadeSlideIn 0.25s ease; }
+    .tab-section.active { display: flex; }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     /* FAIXA DE RESUMO RÁPIDO */
@@ -189,16 +284,17 @@
       font-size: 11.5px;
       font-weight: 700;
       border: 1px solid transparent;
+      transition: all 0.25s ease;
     }
     .dias-badge-item.is-surplus {
       background: var(--bp-emerald-bg);
       color: var(--bp-emerald-bright);
-      border-color: rgba(16, 185, 129, 0.3);
+      border-color: rgba(16, 185, 129, 0.35);
     }
     .dias-badge-item.is-gap {
       background: var(--bp-rose-bg);
       color: var(--bp-rose-bright);
-      border-color: rgba(239, 68, 68, 0.3);
+      border-color: rgba(225, 29, 72, 0.35);
     }
     .dias-right-meta {
       display: inline-flex;
@@ -208,6 +304,73 @@
       font-weight: 700;
       color: var(--bp-azul-glow);
     }
+
+    /* SIMULADOR DE GAP / SUPERÁVIT EM TEMPO REAL */
+    .simulator-panel {
+      background: var(--bp-surface);
+      border: 1px solid var(--bp-borda-strong);
+      border-radius: 15px;
+      padding: 14px 18px;
+      box-shadow: var(--bp-shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .sim-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .sim-controls-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 18px;
+      align-items: center;
+    }
+    .sim-slider-box {
+      background: var(--bp-surface-elevated);
+      border: 1px solid var(--bp-borda-gelo);
+      border-radius: 11px;
+      padding: 10px 14px;
+    }
+    .sim-slider-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    input[type="range"].ellca-range {
+      width: 100%;
+      accent-color: var(--bp-azul-glow);
+      cursor: pointer;
+      height: 6px;
+    }
+    .sim-presets { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-preset {
+      padding: 8px 12px;
+      border-radius: 9px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      border: 1px solid var(--bp-borda-gelo);
+      background: var(--bp-surface-solid);
+      color: var(--bp-gelo);
+      transition: 0.2s;
+    }
+    .btn-preset.surplus-btn {
+      background: var(--bp-emerald-bg);
+      color: var(--bp-emerald-bright);
+      border-color: var(--card-surplus-border);
+    }
+    .btn-preset.gap-btn {
+      background: var(--bp-rose-bg);
+      color: var(--bp-rose-bright);
+      border-color: var(--card-gap-border);
+    }
+    .btn-preset:hover { transform: translateY(-1px); }
 
     /* FILTROS */
     body.menu-hidden .filter-bar-panel { display: none; }
@@ -292,7 +455,7 @@
       height: 36px;
       padding: 0 13px;
       border-radius: 9px;
-      border: 1px solid rgba(239, 68, 68, 0.35);
+      border: 1px solid rgba(225, 29, 72, 0.35);
       background: var(--bp-rose-bg);
       color: var(--bp-rose-bright);
       font-size: 11px;
@@ -303,7 +466,9 @@
       gap: 5px;
     }
 
-    /* LAYOUT PRINCIPAL */
+    /* =========================================================================
+       4. LAYOUT & CARTÕES KPI COM CORES PREMIUM (ESMERALDA / RUBI)
+       ========================================================================= */
     .main-grid-top {
       display: grid;
       grid-template-columns: 1.75fr 1fr;
@@ -316,7 +481,6 @@
       gap: var(--space-lg);
     }
 
-    /* CARDS 3D & SUPERFÍCIE */
     .card-3d-wrap { perspective: 1100px; display: flex; flex-direction: column; }
     .card-surface {
       flex: 1;
@@ -326,13 +490,39 @@
       border-radius: 16px;
       box-shadow: var(--bp-shadow-card);
       transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-      transition: transform 0.22s ease, border-color 0.25s ease;
+      transition: transform 0.22s ease, background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
       position: relative;
       overflow: hidden;
     }
     .card-surface:hover { border-color: var(--bp-borda-strong); }
-    .card-surface.state-surplus { border-color: rgba(16, 185, 129, 0.32); }
-    .card-surface.state-gap { border-color: rgba(239, 68, 68, 0.32); }
+
+    /* ESTADO PREMIUM VERDE (SUPERÁVIT) */
+    .card-surface.state-surplus {
+      background: var(--card-surplus-bg) !important;
+      border: 1.5px solid var(--card-surplus-border) !important;
+      box-shadow: var(--card-surplus-shadow) !important;
+    }
+    .card-surface.state-surplus::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--bp-emerald-bright), transparent);
+    }
+
+    /* ESTADO PREMIUM VERMELHO (GAP NEGATIVO / DÉFICIT) */
+    .card-surface.state-gap {
+      background: var(--card-gap-bg) !important;
+      border: 1.5px solid var(--card-gap-border) !important;
+      box-shadow: var(--card-gap-shadow) !important;
+    }
+    .card-surface.state-gap::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--bp-rose-bright), transparent);
+    }
 
     .card-body { padding: 15px 17px; display: flex; flex-direction: column; height: 100%; }
 
@@ -366,11 +556,12 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      transition: 0.3s;
     }
-    .kpi-icon-pill.emerald { background: var(--bp-emerald-bg); color: var(--bp-emerald-bright); }
-    .kpi-icon-pill.rose { background: var(--bp-rose-bg); color: var(--bp-rose-bright); }
+    .kpi-icon-pill.emerald { background: var(--bp-emerald-bg); color: var(--bp-emerald-bright); border: 1px solid rgba(52, 211, 153, 0.3); }
+    .kpi-icon-pill.rose { background: var(--bp-rose-bg); color: var(--bp-rose-bright); border: 1px solid rgba(251, 113, 133, 0.3); }
 
-    .kpi-val-main { font-size: 27px; font-weight: 900; letter-spacing: -0.6px; margin: 6px 0 3px; }
+    .kpi-val-main { font-size: 28px; font-weight: 900; letter-spacing: -0.6px; margin: 6px 0 3px; transition: color 0.3s; }
     .kpi-sub-effort { font-size: 11px; color: var(--bp-muted); margin-bottom: 10px; min-height: 15px; }
     .kpi-footer-meta {
       margin-top: auto;
@@ -389,6 +580,7 @@
       border-radius: 6px;
       background: var(--bp-emerald-bg);
       color: var(--bp-emerald-bright);
+      border: 1px solid rgba(52, 211, 153, 0.3);
       font-size: 10.5px;
       font-weight: 800;
     }
@@ -397,6 +589,7 @@
       border-radius: 6px;
       background: var(--bp-rose-bg);
       color: var(--bp-rose-bright);
+      border: 1px solid rgba(251, 113, 133, 0.3);
       font-size: 10.5px;
       font-weight: 800;
     }
@@ -490,8 +683,8 @@
       font-size: 11px;
       border: 1px solid var(--bp-borda-gelo);
     }
-    .desvio-mini-card.surplus-box { background: var(--bp-emerald-bg); border-color: rgba(16, 185, 129, 0.28); }
-    .desvio-mini-card.gap-box { background: var(--bp-rose-bg); border-color: rgba(239, 68, 68, 0.28); }
+    .desvio-mini-card.surplus-box { background: var(--bp-emerald-bg); border-color: rgba(16, 185, 129, 0.35); }
+    .desvio-mini-card.gap-box { background: var(--bp-rose-bg); border-color: rgba(225, 29, 72, 0.35); }
 
     .btn-ai-refresh {
       width: 100%;
@@ -670,8 +863,8 @@
     thead th:hover { color: var(--bp-azul-glow); }
     tbody td { padding: 9px 10px; border-bottom: 1px solid var(--bp-borda-gelo); white-space: nowrap; }
     tbody tr:hover { background: rgba(56, 189, 248, 0.06); }
-    tbody tr.row-crit-surplus { background: rgba(16, 185, 129, 0.06); }
-    tbody tr.row-crit-gap { background: rgba(239, 68, 68, 0.06); }
+    tbody tr.row-crit-surplus { background: rgba(16, 185, 129, 0.08); }
+    tbody tr.row-crit-gap { background: rgba(225, 29, 72, 0.08); }
     tfoot td {
       padding: 10px;
       font-weight: 900;
@@ -876,7 +1069,7 @@
     }
 
     @media (max-width: 1180px) {
-      .main-grid-top, .mid-charts-grid, .bottom-two-grid { grid-template-columns: 1fr !important; }
+      .main-grid-top, .mid-charts-grid, .bottom-two-grid, .sim-controls-grid { grid-template-columns: 1fr !important; }
       .filter-bar-panel { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 680px) {
@@ -899,9 +1092,9 @@
       <strong style="font-size:14px;">Portal Gestão Ellca</strong>
       <button type="button" class="btn-icon-nav" id="btnClosePortalDrawer" title="Fechar menu">✕</button>
     </div>
-    <a href="#" class="drawer-link" onclick="closeDrawer(); return false;">📊 Painel de Inspeções (Atual)</a>
-    <a href="#" class="drawer-link" onclick="closeDrawer(); mostrarToast('Módulo SESMT em integração.'); return false;">🦺 SESMT &amp; Segurança</a>
-    <a href="#" class="drawer-link" onclick="closeDrawer(); mostrarToast('Módulo Supervisão Operacional.'); return false;">👷 Supervisão &amp; Campo</a>
+    <a href="#" class="drawer-link" onclick="ativarAba('visao-geral'); closeDrawer(); return false;">📊 Visão Geral Executiva</a>
+    <a href="#" class="drawer-link" onclick="ativarAba('analise-financeira'); closeDrawer(); return false;">📈 Análise &amp; Performance</a>
+    <a href="#" class="drawer-link" onclick="ativarAba('metas-gap'); closeDrawer(); return false;">🎯 Metas, Gap &amp; Auditoria</a>
     <a href="#" class="drawer-link" onclick="closeDrawer(); abrirModalRelatorio(); return false;">📄 Emitir Relatório Executivo</a>
   </aside>
 
@@ -913,7 +1106,7 @@
       <button type="button" class="btn-icon-nav" id="btnFecharModalRelatorio">✕</button>
     </div>
     <p style="font-size:12px; color:var(--bp-muted); margin-bottom:16px;">
-      Escolha o formato de saída com base nos filtros atualmente aplicados no painel:
+      Escolha o formato de saída com base nos filtros e simulações atualmente aplicados no painel:
     </p>
     <div style="display:flex; flex-direction:column; gap:10px;">
       <button type="button" class="btn-top-pill primary" id="btnOpcaoImprimirRelatorio" style="justify-content:center; padding:11px;">
@@ -1043,43 +1236,60 @@
     </div>
 
     <div class="os-doc-footer">
-      <span>Gestão Ellca v3.6.0 — Documento gerado eletronicamente</span>
+      <span>Gestão Ellca v4.0 — Documento gerado eletronicamente</span>
       <span>Uso Interno Operacional</span>
     </div>
   </div>
 
-  <!-- DASHBOARD PRINCIPAL -->
-  <div class="dashboard-shell">
-
-    <!-- 1. TOPBAR -->
-    <header class="ellca-topbar">
+  <!-- =========================================================================
+       NAVBAR MODERNA STICKY
+       ========================================================================= -->
+  <nav class="ellca-navbar-sticky" aria-label="Navegação Principal">
+    <div class="navbar-inner">
       <div class="brand-left">
         <button type="button" class="btn-icon-nav" id="btnAbrirPortalDrawer" title="Menu do Portal">
           <svg class="ui-ico" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
         <div class="brand-logo-box">
           <img src="../logo_ellca.jpg" alt="Ellca" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
-          <span style="display:none;">🌀</span>
+          <span style="display:none;">⚡</span>
         </div>
         <div class="brand-title-wrap">
-          <h1>Gestão Ellca — Painel Gerencial de Inspeções</h1>
-          <p>Monitoramento de Metas, Aderência e Esforço de Recuperação (Campo &amp; Base)</p>
+          <h1>Gestão Ellca <span class="brand-badge-live">EXECUTIVE BI</span></h1>
+          <p>Painel de Metas, Aderência e Simulação de Gap (Campo &amp; Base)</p>
         </div>
       </div>
 
+      <!-- ABAS DE NAVEGAÇÃO -->
+      <div class="nav-tabs-pill" role="tablist">
+        <button type="button" class="nav-tab-btn active" data-tab="visao-geral" role="tab">
+          <svg class="ui-ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Visão Geral</span>
+        </button>
+        <button type="button" class="nav-tab-btn" data-tab="analise-financeira" role="tab">
+          <svg class="ui-ico" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span>Análise &amp; Performance</span>
+        </button>
+        <button type="button" class="nav-tab-btn" data-tab="metas-gap" role="tab">
+          <svg class="ui-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+          <span>Metas &amp; Gap</span>
+        </button>
+      </div>
+
+      <!-- AÇÕES & ALTERNADOR DARK/LIGHT -->
       <div class="topbar-actions">
-        <button type="button" class="btn-top-pill" id="btnToggleMenu">
+        <button type="button" class="btn-top-pill" id="btnToggleMenu" title="Ocultar ou mostrar filtros">
           <span id="iconToggleMenuWrap">
             <svg class="ui-ico" viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M1 1l22 22"/></svg>
           </span>
-          <span id="txtToggleMenu">OCULTAR MENU</span>
+          <span id="txtToggleMenu">FILTROS</span>
         </button>
 
-        <button type="button" class="btn-top-pill" id="btnToggleTheme">
+        <button type="button" class="btn-top-pill" id="btnToggleTheme" title="Alternar entre Dark Mode e Light Mode">
           <span id="iconToggleThemeWrap">
             <svg class="ui-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           </span>
-          <span id="txtToggleTheme">TEMA LIGHT</span>
+          <span id="txtToggleTheme">LIGHT MODE</span>
         </button>
 
         <button type="button" class="btn-top-pill" id="btnExportarCSV">
@@ -1089,12 +1299,16 @@
 
         <button type="button" class="btn-top-pill primary" id="btnGerarPdfResumo">
           <svg class="ui-ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-          <span>RELATÓRIO / PDF</span>
+          <span>PDF</span>
         </button>
       </div>
-    </header>
+    </div>
+  </nav>
 
-    <!-- 2. FAIXA DE RESUMO OPERACIONAL -->
+  <!-- DASHBOARD PRINCIPAL -->
+  <div class="dashboard-shell">
+
+    <!-- FAIXA DE RESUMO OPERACIONAL -->
     <div class="dias-strip-bar tabular">
       <div class="dias-badges-left">
         <div class="dias-badge-item is-surplus" id="badgeCampoResumo">
@@ -1112,7 +1326,47 @@
       </div>
     </div>
 
-    <!-- 3. BARRA DE FILTROS -->
+    <!-- SIMULADOR DE GAP / SUPERÁVIT EM TEMPO REAL -->
+    <section class="simulator-panel tabular" aria-label="Simulador de Gap e Superávit">
+      <div class="sim-header">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="card-header-title" style="color:var(--bp-azul-glow);">
+            <svg class="ui-ico" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            Simulador de Cenários (Gap Negativo vs. Superávit em Tempo Real)
+          </span>
+          <span class="card-header-sub" id="simStatusBadge">Modo Real (Ajuste: 0)</span>
+        </div>
+        <div class="sim-presets">
+          <button type="button" class="btn-preset gap-btn" id="btnPresetGap">Simular Gap Negativo (-25)</button>
+          <button type="button" class="btn-preset surplus-btn" id="btnPresetSurplus">Simular Superávit (+30)</button>
+          <button type="button" class="btn-preset" id="btnPresetReset">Restaurar Base Real</button>
+        </div>
+      </div>
+
+      <div class="sim-controls-grid">
+        <div class="sim-slider-box">
+          <div class="sim-slider-top">
+            <span>Ajuste Simulado — Inspeções de Campo</span>
+            <strong id="lblSimCampo" class="c-blue">0 insp.</strong>
+          </div>
+          <input type="range" id="sliderSimCampo" class="ellca-range" min="-60" max="60" value="0" step="1" />
+        </div>
+
+        <div class="sim-slider-box">
+          <div class="sim-slider-top">
+            <span>Ajuste Simulado — Inspeções de Base</span>
+            <strong id="lblSimBase" class="c-blue">0 insp.</strong>
+          </div>
+          <input type="range" id="sliderSimBase" class="ellca-range" min="-60" max="60" value="0" step="1" />
+        </div>
+
+        <div style="font-size:11px; color:var(--bp-muted); max-width:240px;">
+          Arraste os controles para ver os cartões alternarem automaticamente entre <strong>Rubi (Gap)</strong> e <strong>Esmeralda (Superávit)</strong>.
+        </div>
+      </div>
+    </section>
+
+    <!-- BARRA DE FILTROS -->
     <section class="filter-bar-panel" aria-label="Filtros do Painel">
       <div class="filter-group">
         <label class="filter-label">Ano</label>
@@ -1187,400 +1441,411 @@
       </button>
     </section>
 
-    <!-- 4. GRADE SUPERIOR -->
-    <div class="main-grid-top">
-      <div class="left-column">
-        <!-- CARDS KPI PRINCIPAIS -->
-        <div class="kpi-top-grid tabular">
-          <!-- CARD 1: META TOTAL -->
-          <div class="card-3d-wrap">
-            <div class="card-surface kpi-card" id="cardKpiMeta">
-              <div class="card-body">
-                <div class="kpi-label-top">
-                  <span>Meta Programada</span>
-                  <span class="kpi-icon-pill">
-                    <svg class="ui-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
-                  </span>
+    <!-- =======================================================================
+         ABA 1: VISÃO GERAL (KPIs DINÂMICOS, GRÁFICO PRINCIPAL, IA & SUPERVISORES)
+         ======================================================================= -->
+    <div class="tab-section active" id="tab-visao-geral">
+      <div class="main-grid-top">
+        <div class="left-column">
+          <!-- CARDS KPI PRINCIPAIS -->
+          <div class="kpi-top-grid tabular">
+            <!-- CARD 1: META TOTAL -->
+            <div class="card-3d-wrap">
+              <div class="card-surface kpi-card" id="cardKpiMeta">
+                <div class="card-body">
+                  <div class="kpi-label-top">
+                    <span>Meta Programada</span>
+                    <span class="kpi-icon-pill">
+                      <svg class="ui-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                    </span>
+                  </div>
+                  <div class="kpi-val-main" id="kpiMeta">260</div>
+                  <div class="kpi-sub-effort" id="subMetaEscopo">Escopo: Consolidado (Campo + Base)</div>
+                  <div class="kpi-footer-meta">
+                    <span id="subMetaDetalhe">158 Campo · 102 Base</span>
+                    <span id="subQtdRegistros">14 registros</span>
+                  </div>
                 </div>
-                <div class="kpi-val-main" id="kpiMeta">260</div>
-                <div class="kpi-sub-effort" id="subMetaEscopo">Escopo: Consolidado (Campo + Base)</div>
-                <div class="kpi-footer-meta">
-                  <span id="subMetaDetalhe">158 Campo · 102 Base</span>
-                  <span id="subQtdRegistros">14 registros</span>
+              </div>
+            </div>
+
+            <!-- CARD 2: REALIZADO & CONSISTÊNCIA DA EQUIPE (MUDA COR CONFORME META) -->
+            <div class="card-3d-wrap">
+              <div class="card-surface kpi-card state-gap" id="cardKpiRealizado">
+                <div class="card-body">
+                  <div class="kpi-label-top">
+                    <span>Realizado Total</span>
+                    <span class="kpi-icon-pill rose" id="icoKpiRealizado">
+                      <svg class="ui-ico" viewBox="0 0 24 24"><path d="M18 6 7 17l-5-5M22 10l-7.5 7.5L13 16"/></svg>
+                    </span>
+                  </div>
+                  <div class="kpi-val-main c-rose" id="kpiRealizado">247</div>
+                  <div class="kpi-sub-effort" id="subConsistenciaSup">2 de 7 supervisores acima da meta (≥100%)</div>
+                  <div class="kpi-footer-meta">
+                    <span id="subRealDetalhe">159 Campo · 88 Base</span>
+                    <span class="pill-down tabular" id="badgeAderenciaKpi">95,0%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- CARD 3: SALDO & ESFORÇO DE RECUPERAÇÃO (VERMELHO PREMIUM / VERDE PREMIUM) -->
+            <div class="card-3d-wrap">
+              <div class="card-surface kpi-card state-gap" id="cardKpiSaldo">
+                <div class="card-body">
+                  <div class="kpi-label-top">
+                    <span>Saldo &amp; Gap / Superávit</span>
+                    <span class="kpi-icon-pill rose" id="icoKpiSaldo">
+                      <svg class="ui-ico" viewBox="0 0 24 24"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></svg>
+                    </span>
+                  </div>
+                  <div class="kpi-val-main c-rose" id="kpiSaldo">-13</div>
+                  <div class="kpi-sub-effort" id="subEsforcoRecuperacao">Precisa de +5,3% sobre o realizado para zerar o gap</div>
+                  <div class="kpi-footer-meta">
+                    <span id="subSaldoDetalhe">Campo +1 · Base -14</span>
+                    <span class="pill-down tabular" id="badgeStatusKpi">GAP NEGATIVO</span>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- CARD 2: REALIZADO & CONSISTÊNCIA DA EQUIPE -->
-          <div class="card-3d-wrap">
-            <div class="card-surface kpi-card" id="cardKpiRealizado" style="--seq-delay: -9.3s;">
-              <div class="card-body">
-                <div class="kpi-label-top">
-                  <span>Realizado Total</span>
-                  <span class="kpi-icon-pill" id="icoKpiRealizado">
-                    <svg class="ui-ico" viewBox="0 0 24 24"><path d="M18 6 7 17l-5-5M22 10l-7.5 7.5L13 16"/></svg>
-                  </span>
+          <!-- FAIXA GERENCIAL: CAMPO VS. BASE COM % DE RECUPERAÇÃO -->
+          <div class="exec-strip-grid tabular">
+            <div class="card-3d-wrap">
+              <div class="card-surface kpi-card state-surplus" id="cardKpiCampo">
+                <div class="card-body">
+                  <div class="kpi-label-top">
+                    <span>Inspeções de Campo</span>
+                    <span class="kpi-icon-pill emerald" id="icoKpiCampo">
+                      <svg class="ui-ico" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                    </span>
+                  </div>
+                  <div class="kpi-val-main c-emerald" id="kpiPctCampo">100,6%</div>
+                  <div class="kpi-sub-effort" id="subEsforcoCampo">Meta batida · Superávit de +1 inspeção</div>
+                  <div class="kpi-footer-meta">
+                    <span id="subCampoMetaReal">159 realizados de 158 meta</span>
+                    <span class="pill-up" id="badgeCampoStatus">+1 SUPERÁVIT</span>
+                  </div>
                 </div>
-                <div class="kpi-val-main" id="kpiRealizado">247</div>
-                <div class="kpi-sub-effort" id="subConsistenciaSup">2 de 7 supervisores acima da meta (≥100%)</div>
-                <div class="kpi-footer-meta">
-                  <span id="subRealDetalhe">159 Campo · 88 Base</span>
-                  <span class="pill-down tabular" id="badgeAderenciaKpi">95,0%</span>
+              </div>
+            </div>
+
+            <div class="card-3d-wrap">
+              <div class="card-surface kpi-card state-gap" id="cardKpiBase">
+                <div class="card-body">
+                  <div class="kpi-label-top">
+                    <span>Inspeções de Base</span>
+                    <span class="kpi-icon-pill rose" id="icoKpiBase">
+                      <svg class="ui-ico" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                    </span>
+                  </div>
+                  <div class="kpi-val-main c-rose" id="kpiPctBase">86,3%</div>
+                  <div class="kpi-sub-effort" id="subEsforcoBase">Precisa de +15,9% sobre o realizado para zerar o gap</div>
+                  <div class="kpi-footer-meta">
+                    <span id="subBaseMetaReal">88 realizados de 102 meta</span>
+                    <span class="pill-down" id="badgeBaseStatus">-14 GAP</span>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- CARD 3: SALDO & ESFORÇO DE RECUPERAÇÃO (%) -->
-          <div class="card-3d-wrap">
-            <div class="card-surface kpi-card state-gap" id="cardKpiSaldo" style="--seq-delay: -4.6s;">
+          <!-- GRÁFICO PRINCIPAL -->
+          <div class="card-3d-wrap" style="flex:1;">
+            <div class="card-surface chart-card">
               <div class="card-body">
-                <div class="kpi-label-top">
-                  <span>Saldo &amp; Esforço Recuperação</span>
-                  <span class="kpi-icon-pill rose" id="icoKpiSaldo">
-                    <svg class="ui-ico" viewBox="0 0 24 24"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1ZM2 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1ZM7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
-                  </span>
+                <div class="chart-header-bar tabular">
+                  <div>
+                    <div class="card-header-sub" id="tituloCurva">Comparativo Meta vs. Realizado por Supervisor</div>
+                    <div style="display:flex; align-items:center; gap:10px; margin-top:4px; flex-wrap:wrap;">
+                      <span style="font-size:22px; font-weight:900; letter-spacing:-0.4px;" id="valorDestaqueCurva">247 insp.</span>
+                      <span class="pill-down" id="badgeDeltaCurva">95,0% (-13)</span>
+                    </div>
+                    <div class="line-legend-inline">
+                      <span><i class="dot-emerald"></i> Superávit (≥ Meta)</span>
+                      <span><i class="dot-rose"></i> Gap Negativo (&lt; Meta)</span>
+                      <span><i class="dot-prev"></i> Meta</span>
+                    </div>
+                  </div>
+
+                  <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                    <button type="button" class="btn-chart-label" data-chart-label="principal" title="Mostrar ou ocultar rótulos deste gráfico">
+                      <svg class="ui-ico" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+                      <span>Rótulos</span>
+                    </button>
+
+                    <div class="seg-group" id="seletorSerie">
+                      <button type="button" class="seg-btn active" data-serie="supervisor">Por Supervisor</button>
+                      <button type="button" class="seg-btn" data-serie="mes">Por Mês</button>
+                      <button type="button" class="seg-btn" data-serie="saldo">Saldo Líquido</button>
+                    </div>
+                  </div>
                 </div>
-                <div class="kpi-val-main c-rose" id="kpiSaldo">-13</div>
-                <div class="kpi-sub-effort" id="subEsforcoRecuperacao">Precisa de +5,3% sobre o realizado para zerar o gap</div>
-                <div class="kpi-footer-meta">
-                  <span id="subSaldoDetalhe">Campo +1 · Base -14</span>
-                  <span class="pill-down tabular" id="badgeStatusKpi">GAP NEGATIVO</span>
+
+                <div style="height: 255px; width: 100%;">
+                  <canvas id="chartInspecoesPrincipal"></canvas>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- FAIXA GERENCIAL: CAMPO VS. BASE COM % DE RECUPERAÇÃO -->
-        <div class="exec-strip-grid tabular">
+        <div class="right-column">
+          <!-- LEITURA GERENCIAL & DESVIOS CRÍTICOS -->
           <div class="card-3d-wrap">
-            <div class="card-surface kpi-card state-surplus" id="cardKpiCampo" style="--seq-delay: -2.2s;">
-              <div class="card-body">
-                <div class="kpi-label-top">
-                  <span>Inspeções de Campo</span>
-                  <span class="kpi-icon-pill emerald" id="icoKpiCampo">
-                    <svg class="ui-ico" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <div class="card-surface chart-card">
+              <div class="card-body tabular">
+                <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; gap:8px;">
+                  <span class="card-header-title" style="color:var(--bp-azul-glow);">
+                    <svg class="ui-ico" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
+                    Leitura Gerencial (IA)
                   </span>
+                  <span class="pill-down" id="pctGlobalSideTxt">95,0% global</span>
                 </div>
-                <div class="kpi-val-main c-emerald" id="kpiPctCampo">100,6%</div>
-                <div class="kpi-sub-effort" id="subEsforcoCampo">Meta batida · Superávit de +1 inspeção</div>
-                <div class="kpi-footer-meta">
-                  <span id="subCampoMetaReal">159 realizados de 158 meta</span>
-                  <span class="pill-up" id="badgeCampoStatus">+1 SUPERÁVIT</span>
+
+                <div style="display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+                  <span style="font-size:22px; font-weight:900; letter-spacing:-0.4px;" id="kpiRealizadoSide">247</span>
+                  <span style="font-size:11px; color:var(--bp-muted);" id="statusRitmoTxt">Campo +1 · Base -14</span>
                 </div>
+
+                <div class="ai-box" id="textoInsightIA">
+                  Carregando leitura gerencial das inspeções de Campo e Base...
+                </div>
+
+                <div class="desvio-pills-row">
+                  <div class="desvio-mini-card surplus-box" id="boxMaiorSuperavit">
+                    <div style="font-size:9.5px; font-weight:800; color:var(--bp-emerald-bright); text-transform:uppercase;">Maior Superávit</div>
+                    <div style="font-weight:800; color:var(--bp-gelo); margin-top:2px;" id="txtMaiorSuperavit">--</div>
+                  </div>
+                  <div class="desvio-mini-card gap-box" id="boxMaiorGap">
+                    <div style="font-size:9.5px; font-weight:800; color:var(--bp-rose-bright); text-transform:uppercase;">Maior Gap Negativo</div>
+                    <div style="font-weight:800; color:var(--bp-gelo); margin-top:2px;" id="txtMaiorGap">--</div>
+                  </div>
+                </div>
+
+                <button type="button" class="btn-ai-refresh" id="btnGerarInsightIA">
+                  <svg class="ui-ico" viewBox="0 0 24 24"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+                  Alternar Ângulo Gerencial
+                </button>
               </div>
             </div>
           </div>
 
-          <div class="card-3d-wrap">
-            <div class="card-surface kpi-card state-gap" id="cardKpiBase" style="--seq-delay: -7.1s;">
-              <div class="card-body">
-                <div class="kpi-label-top">
-                  <span>Inspeções de Base</span>
-                  <span class="kpi-icon-pill rose" id="icoKpiBase">
-                    <svg class="ui-ico" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-                  </span>
+          <!-- CARD SUPERVISORES -->
+          <div class="card-3d-wrap" style="flex:1;">
+            <div class="card-surface chart-card">
+              <div class="card-body tabular">
+                <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+                  <span class="card-header-title">Supervisores</span>
+                  <span class="card-header-sub" id="lblContagemSupCard">2/7 ≥ Meta · Clique p/ filtrar</span>
                 </div>
-                <div class="kpi-val-main c-rose" id="kpiPctBase">86,3%</div>
-                <div class="kpi-sub-effort" id="subEsforcoBase">Precisa de +15,9% sobre o realizado para zerar o gap</div>
-                <div class="kpi-footer-meta">
-                  <span id="subBaseMetaReal">88 realizados de 102 meta</span>
-                  <span class="pill-down" id="badgeBaseStatus">-14 GAP</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
 
-        <!-- GRÁFICO PRINCIPAL -->
-        <div class="card-3d-wrap" style="flex:1;">
-          <div class="card-surface chart-card">
-            <div class="card-body">
-              <div class="chart-header-bar tabular">
-                <div>
-                  <div class="card-header-sub" id="tituloCurva">Comparativo Meta vs. Realizado por Supervisor</div>
-                  <div style="display:flex; align-items:center; gap:10px; margin-top:4px; flex-wrap:wrap;">
-                    <span style="font-size:22px; font-weight:900; letter-spacing:-0.4px;" id="valorDestaqueCurva">247 insp.</span>
-                    <span class="pill-down" id="badgeDeltaCurva">95,0% (-13)</span>
+                <div class="sup-profile-spotlight" id="supSpotlightCard">
+                  <div class="sup-profile-left">
+                    <div class="sup-photo-frame" id="supPhotoFrame">
+                      <img id="supPhotoImg" src="" alt="Foto Supervisor" style="display:none;" />
+                      <span class="sup-photo-initials" id="supPhotoInitials">SP</span>
+                    </div>
+                    <div style="min-width:0;">
+                      <div class="sup-profile-name" id="supSpotlightName">Visão Geral · Supervisão</div>
+                      <div class="sup-profile-role" id="supSpotlightRole">Inspeções Campo &amp; Base · Ellca</div>
+                      <div class="sup-profile-meta" id="supSpotlightMeta">Selecione um supervisor abaixo</div>
+                    </div>
                   </div>
-                  <div class="line-legend-inline">
-                    <span><i class="dot-emerald"></i> Superávit (≥ Meta)</span>
-                    <span><i class="dot-rose"></i> Gap Negativo (&lt; Meta)</span>
-                    <span><i class="dot-prev"></i> Meta</span>
+                  <div class="sup-profile-right">
+                    <div class="sup-profile-val" id="supSpotlightVal">247</div>
+                    <span class="sup-profile-badge" id="supSpotlightBadge">95,0%</span>
                   </div>
                 </div>
 
-                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                  <button type="button" class="btn-chart-label" data-chart-label="principal" title="Mostrar ou ocultar rótulos deste gráfico">
-                    <svg class="ui-ico" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
-                    <span>Rótulos</span>
-                  </button>
-
-                  <div class="seg-group" id="seletorSerie">
-                    <button type="button" class="seg-btn active" data-serie="supervisor">Por Supervisor</button>
-                    <button type="button" class="seg-btn" data-serie="mes">Por Mês</button>
-                    <button type="button" class="seg-btn" data-serie="saldo">Saldo Líquido</button>
-                  </div>
-                </div>
-              </div>
-
-              <div style="height: 255px; width: 100%;">
-                <canvas id="chartInspecoesPrincipal"></canvas>
+                <div id="listaSupervisoresRight" style="display:flex; flex-direction:column; gap:4px; max-height:205px; overflow-y:auto;"></div>
               </div>
             </div>
           </div>
         </div>
       </div>
+    </div>
 
-      <div class="right-column">
-        <!-- LEITURA GERENCIAL & DESVIOS CRÍTICOS -->
+    <!-- =======================================================================
+         ABA 2: ANÁLISE & PERFORMANCE (VELOCÍMETRO, ANÉIS, RANKINGS & EVOLUÇÃO)
+         ======================================================================= -->
+    <div class="tab-section active" id="tab-analise-financeira">
+      <div class="mid-charts-grid tabular">
+        <div class="card-3d-wrap">
+          <div class="card-surface chart-card state-gap" id="cardGaugeAderencia">
+            <div class="card-body">
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
+                <span class="card-header-title">Velocímetro de Aderência</span>
+                <span class="card-header-sub" style="color:var(--bp-azul-glow);">Meta 100%</span>
+              </div>
+
+              <div class="gauge-box">
+                <div class="gauge-svg-wrap">
+                  <svg viewBox="0 0 240 140" width="236" height="138">
+                    <path d="M 20 120 A 100 100 0 0 1 220 120"
+                          fill="none" stroke="var(--bp-gauge-track)" stroke-width="16" stroke-linecap="round" />
+                    <path id="gaugeArcPath" d="M 20 120 A 100 100 0 0 1 220 120"
+                          fill="none" stroke="var(--bp-rose)" stroke-width="16"
+                          stroke-dasharray="314" stroke-dashoffset="314" stroke-linecap="round" />
+                  </svg>
+                  <div class="gauge-center-txt">
+                    <div class="gauge-pct" id="gaugePctValue">95,0%</div>
+                    <div class="gauge-sub" id="gaugeSubLabel">Aderência Meta</div>
+                  </div>
+                </div>
+
+                <div class="gauge-bottom-pair">
+                  <div>
+                    <strong class="c-rose" id="gaugeSaldoTxt">-13</strong>
+                    <div style="font-size:10px; color:var(--bp-muted);">Saldo / Esforço</div>
+                  </div>
+                  <div>
+                    <strong class="c-blue" id="gaugeRealMetaTxt">247 / 260</strong>
+                    <div style="font-size:10px; color:var(--bp-muted);">Realizado / Meta</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <div class="card-3d-wrap">
           <div class="card-surface chart-card">
-            <div class="card-body tabular">
-              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; gap:8px;">
-                <span class="card-header-title" style="color:var(--bp-azul-glow);">
-                  <svg class="ui-ico" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
-                  Leitura Gerencial (IA)
-                </span>
-                <span class="pill-down" id="pctGlobalSideTxt">95,0% global</span>
+            <div class="card-body">
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
+                <span class="card-header-title">Participação Campo vs. Base</span>
+                <span class="card-header-sub" style="background:var(--bp-surface-solid); border:1px solid var(--bp-borda-gelo); padding:3px 9px; border-radius:7px;">Realizado</span>
               </div>
 
-              <div style="display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap;">
-                <span style="font-size:22px; font-weight:900; letter-spacing:-0.4px;" id="kpiRealizadoSide">247</span>
-                <span style="font-size:11px; color:var(--bp-muted);" id="statusRitmoTxt">Campo +1 · Base -14</span>
-              </div>
-
-              <div class="ai-box" id="textoInsightIA">
-                Carregando leitura gerencial das inspeções de Campo e Base...
-              </div>
-
-              <div class="desvio-pills-row">
-                <div class="desvio-mini-card surplus-box" id="boxMaiorSuperavit">
-                  <div style="font-size:9.5px; font-weight:800; color:var(--bp-emerald-bright); text-transform:uppercase;">Maior Superávit</div>
-                  <div style="font-weight:800; color:var(--bp-gelo); margin-top:2px;" id="txtMaiorSuperavit">--</div>
+              <div class="rings-widget-wrap">
+                <div class="rings-canvas-box">
+                  <canvas id="chartAneisModalidade"></canvas>
+                  <div class="rings-center-label">
+                    <div class="rings-center-val" id="ringsTotalCenter">247</div>
+                    <div class="rings-center-sub">Realizadas</div>
+                  </div>
                 </div>
-                <div class="desvio-mini-card gap-box" id="boxMaiorGap">
-                  <div style="font-size:9.5px; font-weight:800; color:var(--bp-rose-bright); text-transform:uppercase;">Maior Gap Negativo</div>
-                  <div style="font-weight:800; color:var(--bp-gelo); margin-top:2px;" id="txtMaiorGap">--</div>
-                </div>
-              </div>
 
-              <button type="button" class="btn-ai-refresh" id="btnGerarInsightIA">
-                <svg class="ui-ico" viewBox="0 0 24 24"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
-                Alternar Ângulo Gerencial
-              </button>
+                <div class="rings-bottom-legend" id="ringsLegendBottom"></div>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- CARD SUPERVISORES -->
-        <div class="card-3d-wrap" style="flex:1;">
+        <div class="card-3d-wrap">
           <div class="card-surface chart-card">
-            <div class="card-body tabular">
-              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
-                <span class="card-header-title">Supervisores</span>
-                <span class="card-header-sub" id="lblContagemSupCard">2/7 ≥ Meta · Clique p/ filtrar</span>
+            <div class="card-body">
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+                <span class="card-header-title">Ranking Supervisores (Realizado)</span>
+                <button type="button" class="btn-chart-label" data-chart-label="barrasSup" title="Mostrar ou ocultar rótulos deste gráfico">
+                  <svg class="ui-ico" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+                  <span>Rótulos</span>
+                </button>
               </div>
-
-              <div class="sup-profile-spotlight" id="supSpotlightCard">
-                <div class="sup-profile-left">
-                  <div class="sup-photo-frame" id="supPhotoFrame">
-                    <img id="supPhotoImg" src="" alt="Foto Supervisor" style="display:none;" />
-                    <span class="sup-photo-initials" id="supPhotoInitials">SP</span>
-                  </div>
-                  <div style="min-width:0;">
-                    <div class="sup-profile-name" id="supSpotlightName">Visão Geral · Supervisão</div>
-                    <div class="sup-profile-role" id="supSpotlightRole">Inspeções Campo &amp; Base · Ellca</div>
-                    <div class="sup-profile-meta" id="supSpotlightMeta">Selecione um supervisor abaixo</div>
-                  </div>
-                </div>
-                <div class="sup-profile-right">
-                  <div class="sup-profile-val" id="supSpotlightVal">247</div>
-                  <span class="sup-profile-badge" id="supSpotlightBadge">95,0%</span>
-                </div>
+              <div style="height: 245px; width: 100%;">
+                <canvas id="chartBarrasSupervisores"></canvas>
               </div>
+            </div>
+          </div>
+        </div>
+      </div>
 
-              <div id="listaSupervisoresRight" style="display:flex; flex-direction:column; gap:4px; max-height:205px; overflow-y:auto;"></div>
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:var(--space-lg);" class="bottom-two-grid">
+        <div class="card-3d-wrap">
+          <div class="card-surface chart-card">
+            <div class="card-body">
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+                <span class="card-header-title">Evolução Mensal: Campo vs. Base</span>
+                <button type="button" class="btn-chart-label" data-chart-label="evolMensal" title="Mostrar ou ocultar rótulos deste gráfico">
+                  <svg class="ui-ico" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+                  <span>Rótulos</span>
+                </button>
+              </div>
+              <div style="height: 225px; width: 100%;">
+                <canvas id="chartEvolucaoMensal"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-3d-wrap">
+          <div class="card-surface chart-card">
+            <div class="card-body">
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+                <span class="card-header-title">% Aderência por Supervisor (Linha Meta 100%)</span>
+                <button type="button" class="btn-chart-label" data-chart-label="aderSup" title="Mostrar ou ocultar rótulos deste gráfico">
+                  <svg class="ui-ico" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+                  <span>Rótulos</span>
+                </button>
+              </div>
+              <div style="height: 225px; width: 100%;">
+                <canvas id="chartAderenciaSupervisor"></canvas>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- 5. GRADE MÉDIA -->
-    <div class="mid-charts-grid tabular">
-      <div class="card-3d-wrap">
-        <div class="card-surface chart-card" id="cardGaugeAderencia">
-          <div class="card-body">
-            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
-              <span class="card-header-title">Velocímetro de Aderência</span>
-              <span class="card-header-sub" style="color:var(--bp-azul-glow);">Meta 100%</span>
-            </div>
-
-            <div class="gauge-box">
-              <div class="gauge-svg-wrap">
-                <svg viewBox="0 0 240 140" width="236" height="138">
-                  <path d="M 20 120 A 100 100 0 0 1 220 120"
-                        fill="none" stroke="var(--bp-gauge-track)" stroke-width="16" stroke-linecap="round" />
-                  <path id="gaugeArcPath" d="M 20 120 A 100 100 0 0 1 220 120"
-                        fill="none" stroke="var(--bp-rose)" stroke-width="16"
-                        stroke-dasharray="314" stroke-dashoffset="314" stroke-linecap="round" />
-                </svg>
-                <div class="gauge-center-txt">
-                  <div class="gauge-pct" id="gaugePctValue">95,0%</div>
-                  <div class="gauge-sub" id="gaugeSubLabel">Aderência Meta</div>
-                </div>
-              </div>
-
-              <div class="gauge-bottom-pair">
-                <div>
-                  <strong class="c-rose" id="gaugeSaldoTxt">-13</strong>
-                  <div style="font-size:10px; color:var(--bp-muted);">Saldo / Esforço</div>
-                </div>
-                <div>
-                  <strong class="c-blue" id="gaugeRealMetaTxt">247 / 260</strong>
-                  <div style="font-size:10px; color:var(--bp-muted);">Realizado / Meta</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
+    <!-- =======================================================================
+         ABA 3: METAS & GAP (TABELA GERENCIAL CONSOLIDADA)
+         ======================================================================= -->
+    <div class="tab-section active" id="tab-metas-gap">
       <div class="card-3d-wrap">
         <div class="card-surface chart-card">
-          <div class="card-body">
-            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
-              <span class="card-header-title">Participação Campo vs. Base</span>
-              <span class="card-header-sub" style="background:var(--bp-surface-solid); border:1px solid var(--bp-borda-gelo); padding:3px 9px; border-radius:7px;">Realizado</span>
+          <div class="card-body tabular">
+            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+              <div>
+                <span class="card-header-title">Detalhamento Gerencial &amp; Esforço de Recuperação</span>
+                <div class="card-header-sub">Maior superávit e maior gap sinalizados automaticamente · Clique nos títulos para ordenar</div>
+              </div>
+              <span class="card-header-sub" id="qtdLinhasTabela">0 registros</span>
             </div>
 
-            <div class="rings-widget-wrap">
-              <div class="rings-canvas-box">
-                <canvas id="chartAneisModalidade"></canvas>
-                <div class="rings-center-label">
-                  <div class="rings-center-val" id="ringsTotalCenter">247</div>
-                  <div class="rings-center-sub">Realizadas</div>
+            <div class="table-wrap">
+              <div class="table-watermark" aria-hidden="true">
+                <div class="table-watermark-inner">
+                  <img src="../logo_ellca.jpg" alt=""
+                       onload="this.style.display='block'; this.nextElementSibling.style.display='none';"
+                       onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                  <span class="table-watermark-fallback">ELLCA</span>
                 </div>
               </div>
 
-              <div class="rings-bottom-legend" id="ringsLegendBottom"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="card-3d-wrap">
-        <div class="card-surface chart-card">
-          <div class="card-body">
-            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
-              <span class="card-header-title">Ranking Supervisores (Realizado)</span>
-              <button type="button" class="btn-chart-label" data-chart-label="barrasSup" title="Mostrar ou ocultar rótulos deste gráfico">
-                <svg class="ui-ico" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
-                <span>Rótulos</span>
-              </button>
-            </div>
-            <div style="height: 245px; width: 100%;">
-              <canvas id="chartBarrasSupervisores"></canvas>
+              <table>
+                <thead>
+                  <tr>
+                    <th data-sort="mes">Mês</th>
+                    <th data-sort="supervisor">Supervisor</th>
+                    <th class="num" data-sort="metaCampo">Meta Campo</th>
+                    <th class="num" data-sort="realCampo">Real Campo</th>
+                    <th class="num" data-sort="pctCampo">% Campo</th>
+                    <th class="num" data-sort="metaBase">Meta Base</th>
+                    <th class="num" data-sort="realBase">Real Base</th>
+                    <th class="num" data-sort="pctBase">% Base</th>
+                    <th class="num" data-sort="metaTotal">Meta Total</th>
+                    <th class="num" data-sort="realTotal">Real Total</th>
+                    <th class="num" data-sort="pctTotal">% Total</th>
+                    <th class="num" data-sort="saldoTotal">Saldo</th>
+                    <th class="num" data-sort="esforcoRecPct">% Recuperação</th>
+                    <th class="center" data-sort="status">Status / Desvio</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyInspecoes"></tbody>
+                <tfoot id="tfootInspecoes"></tfoot>
+              </table>
             </div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- 6. GRADE INFERIOR -->
-    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:var(--space-lg);" class="bottom-two-grid">
-      <div class="card-3d-wrap">
-        <div class="card-surface chart-card">
-          <div class="card-body">
-            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
-              <span class="card-header-title">Evolução Mensal: Campo vs. Base</span>
-              <button type="button" class="btn-chart-label" data-chart-label="evolMensal" title="Mostrar ou ocultar rótulos deste gráfico">
-                <svg class="ui-ico" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
-                <span>Rótulos</span>
-              </button>
-            </div>
-            <div style="height: 225px; width: 100%;">
-              <canvas id="chartEvolucaoMensal"></canvas>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="card-3d-wrap">
-        <div class="card-surface chart-card">
-          <div class="card-body">
-            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
-              <span class="card-header-title">% Aderência por Supervisor (Linha Meta 100%)</span>
-              <button type="button" class="btn-chart-label" data-chart-label="aderSup" title="Mostrar ou ocultar rótulos deste gráfico">
-                <svg class="ui-ico" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
-                <span>Rótulos</span>
-              </button>
-            </div>
-            <div style="height: 225px; width: 100%;">
-              <canvas id="chartAderenciaSupervisor"></canvas>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 7. TABELA GERENCIAL CONSOLIDADA -->
-    <div class="card-3d-wrap">
-      <div class="card-surface chart-card">
-        <div class="card-body tabular">
-          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-            <div>
-              <span class="card-header-title">Detalhamento Gerencial &amp; Esforço de Recuperação</span>
-              <div class="card-header-sub">Maior superávit e maior gap sinalizados automaticamente · Clique nos títulos para ordenar</div>
-            </div>
-            <span class="card-header-sub" id="qtdLinhasTabela">0 registros</span>
-          </div>
-
-          <div class="table-wrap">
-            <div class="table-watermark" aria-hidden="true">
-              <div class="table-watermark-inner">
-                <img src="../logo_ellca.jpg" alt=""
-                     onload="this.style.display='block'; this.nextElementSibling.style.display='none';"
-                     onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                <span class="table-watermark-fallback">ELLCA</span>
-              </div>
-            </div>
-
-            <table>
-              <thead>
-                <tr>
-                  <th data-sort="mes">Mês</th>
-                  <th data-sort="supervisor">Supervisor</th>
-                  <th class="num" data-sort="metaCampo">Meta Campo</th>
-                  <th class="num" data-sort="realCampo">Real Campo</th>
-                  <th class="num" data-sort="pctCampo">% Campo</th>
-                  <th class="num" data-sort="metaBase">Meta Base</th>
-                  <th class="num" data-sort="realBase">Real Base</th>
-                  <th class="num" data-sort="pctBase">% Base</th>
-                  <th class="num" data-sort="metaTotal">Meta Total</th>
-                  <th class="num" data-sort="realTotal">Real Total</th>
-                  <th class="num" data-sort="pctTotal">% Total</th>
-                  <th class="num" data-sort="saldoTotal">Saldo</th>
-                  <th class="num" data-sort="esforcoRecPct">% Recuperação</th>
-                  <th class="center" data-sort="status">Status / Desvio</th>
-                </tr>
-              </thead>
-              <tbody id="tbodyInspecoes"></tbody>
-              <tfoot id="tfootInspecoes"></tfoot>
-            </table>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 8. RODAPÉ OFICIAL -->
+    <!-- RODAPÉ OFICIAL -->
     <footer class="ellca-official-footer">
       <span class="footer-system-text">
         <svg class="ui-ico" style="color:var(--bp-azul-glow);" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-        Gestão Ellca <strong>v3.6.0</strong> • Painel Gerencial de Inspeções (Campo &amp; Base)
+        Gestão Ellca <strong>v4.0.0</strong> • Painel Executivo de Inspeções (Rubi &amp; Esmeralda Edition)
       </span>
       <a href="#suporte" id="btnSuporteFooter" class="btn-footer-support">
         <svg class="ui-ico" style="color:var(--bp-azul-glow);" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
@@ -1636,6 +1901,10 @@
   let sortColuna = "realTotal";
   let sortAsc = false;
 
+  // Estado do Simulador em Tempo Real
+  let simDeltaCampo = 0;
+  let simDeltaBase = 0;
+
   const multiFiltros = {
     ano:        { disponiveis: [], selecionados: new Set(), nomeTodos: "Todos os Anos" },
     mes:        { disponiveis: [], selecionados: new Set(), nomeTodos: "Todos (Acumulado)" },
@@ -1648,6 +1917,40 @@
     evolMensal: true,
     aderSup: true
   };
+
+  /* =========================================================================
+     NAVEGAÇÃO POR ABAS DA NAVBAR
+     ========================================================================= */
+  function ativarAba(tabId) {
+    document.querySelectorAll(".nav-tab-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.getAttribute("data-tab") === tabId);
+    });
+
+    const secVisao = document.getElementById("tab-visao-geral");
+    const secAnalise = document.getElementById("tab-analise-financeira");
+    const secMetas = document.getElementById("tab-metas-gap");
+
+    if (tabId === "visao-geral") {
+      // Na Visão Geral exibe o painel completo integrado
+      secVisao.classList.add("active");
+      secAnalise.classList.add("active");
+      secMetas.classList.add("active");
+    } else if (tabId === "analise-financeira") {
+      secVisao.classList.remove("active");
+      secAnalise.classList.add("active");
+      secMetas.classList.remove("active");
+    } else if (tabId === "metas-gap") {
+      secVisao.classList.remove("active");
+      secAnalise.classList.remove("active");
+      secMetas.classList.add("active");
+    }
+  }
+
+  document.querySelectorAll(".nav-tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      ativarAba(btn.getAttribute("data-tab"));
+    });
+  });
 
   function mostrarToast(msg) {
     const el = document.getElementById("ellcaToast");
@@ -1672,17 +1975,17 @@
       emerald: isLight ? "#059669" : "#10b981",
       emeraldLight: isLight ? "#10b981" : "#34d399",
       emeraldDark: isLight ? "#047857" : "#065f46",
-      rose: isLight ? "#dc2626" : "#ef4444",
-      roseLight: isLight ? "#ef4444" : "#f87171",
-      roseDark: isLight ? "#991b1b" : "#7f1d1d",
+      rose: isLight ? "#be123c" : "#e11d48",
+      roseLight: isLight ? "#e11d48" : "#fb7185",
+      roseDark: isLight ? "#881337" : "#881337",
       amber: isLight ? "#d97706" : "#f59e0b",
-      textPrimary: isLight ? "#0f172a" : "#f1f5f9",
+      textPrimary: isLight ? "#0f172a" : "#f8fafc",
       textMuted: isLight ? "#475569" : "#94a3b8",
       metaBar0: isLight ? "#cbd5e1" : "#0a162b",
       metaBar1: isLight ? "#94a3b8" : "#13294b",
       metaBar2: isLight ? "#64748b" : "#1e3a68",
-      ringColors: isLight ? ["#059669", "#dc2626"] : ["#10b981", "#ef4444"],
-      ringBorders: isLight ? ["rgba(5,150,105,0.5)", "rgba(220,38,38,0.5)"] : ["rgba(52,211,153,0.65)", "rgba(248,113,113,0.65)"],
+      ringColors: isLight ? ["#059669", "#be123c"] : ["#10b981", "#e11d48"],
+      ringBorders: isLight ? ["rgba(5,150,105,0.5)", "rgba(190,18,60,0.5)"] : ["rgba(52,211,153,0.65)", "rgba(251,113,133,0.65)"],
       ringTrack: isLight ? "rgba(226, 232, 240, 0.8)" : "rgba(8, 24, 51, 0.65)",
       ringSliceBorder: isLight ? "rgba(255, 255, 255, 0.9)" : "rgba(12, 18, 32, 0.85)"
     };
@@ -1696,10 +1999,10 @@
     const txt = document.getElementById("txtToggleTheme");
     if (tema === "glacier") {
       icoWrap.innerHTML = SVG_ICONS.moon;
-      txt.textContent = "TEMA DARK";
+      txt.textContent = "DARK MODE";
     } else {
       icoWrap.innerHTML = SVG_ICONS.sun;
-      txt.textContent = "TEMA LIGHT";
+      txt.textContent = "LIGHT MODE";
     }
 
     if (reRenderizar && ultimoEstado) {
@@ -1755,6 +2058,69 @@
     if (pct >= 80) return "Parcial";
     return "Não Atingida";
   }
+
+  /* =========================================================================
+     CONTROLES DO SIMULADOR DE GAP / SUPERÁVIT
+     ========================================================================= */
+  function atualizarLabelsSimulador() {
+    const lblC = document.getElementById("lblSimCampo");
+    const lblB = document.getElementById("lblSimBase");
+    const badge = document.getElementById("simStatusBadge");
+
+    lblC.textContent = `${fmtSaldo(simDeltaCampo)} insp.`;
+    lblC.className = simDeltaCampo > 0 ? "c-emerald" : (simDeltaCampo < 0 ? "c-rose" : "c-blue");
+
+    lblB.textContent = `${fmtSaldo(simDeltaBase)} insp.`;
+    lblB.className = simDeltaBase > 0 ? "c-emerald" : (simDeltaBase < 0 ? "c-rose" : "c-blue");
+
+    const totalSim = simDeltaCampo + simDeltaBase;
+    if (totalSim === 0 && simDeltaCampo === 0 && simDeltaBase === 0) {
+      badge.textContent = "Modo Real (Ajuste: 0)";
+      badge.style.color = "var(--bp-muted)";
+    } else {
+      badge.textContent = `Simulação Ativa (${fmtSaldo(totalSim)} insp.)`;
+      badge.style.color = "var(--bp-amber)";
+    }
+  }
+
+  document.getElementById("sliderSimCampo").addEventListener("input", (e) => {
+    simDeltaCampo = Number(e.target.value);
+    atualizarLabelsSimulador();
+    atualizarDashboard();
+  });
+
+  document.getElementById("sliderSimBase").addEventListener("input", (e) => {
+    simDeltaBase = Number(e.target.value);
+    atualizarLabelsSimulador();
+    atualizarDashboard();
+  });
+
+  document.getElementById("btnPresetGap").addEventListener("click", () => {
+    simDeltaCampo = -10;
+    simDeltaBase = -15;
+    document.getElementById("sliderSimCampo").value = simDeltaCampo;
+    document.getElementById("sliderSimBase").value = simDeltaBase;
+    atualizarLabelsSimulador();
+    atualizarDashboard();
+  });
+
+  document.getElementById("btnPresetSurplus").addEventListener("click", () => {
+    simDeltaCampo = 12;
+    simDeltaBase = 18;
+    document.getElementById("sliderSimCampo").value = simDeltaCampo;
+    document.getElementById("sliderSimBase").value = simDeltaBase;
+    atualizarLabelsSimulador();
+    atualizarDashboard();
+  });
+
+  document.getElementById("btnPresetReset").addEventListener("click", () => {
+    simDeltaCampo = 0;
+    simDeltaBase = 0;
+    document.getElementById("sliderSimCampo").value = 0;
+    document.getElementById("sliderSimBase").value = 0;
+    atualizarLabelsSimulador();
+    atualizarDashboard();
+  });
 
   function externalModernTooltip(context) {
     const { chart, tooltip } = context;
@@ -2074,6 +2440,11 @@
       document.getElementById("filtroModalidade").value = "TODOS";
       document.getElementById("filtroStatus").value = "TODOS";
       document.getElementById("buscaRapida").value = "";
+      simDeltaCampo = 0;
+      simDeltaBase = 0;
+      document.getElementById("sliderSimCampo").value = 0;
+      document.getElementById("sliderSimBase").value = 0;
+      atualizarLabelsSimulador();
       atualizarDashboard();
     });
   }
@@ -2086,7 +2457,7 @@
     const statusFiltro = document.getElementById("filtroStatus").value;
     const termo = document.getElementById("buscaRapida").value.trim().toLowerCase();
 
-    const filtrados = rawInspecoes.filter(r => {
+    const filtradosBase = rawInspecoes.filter(r => {
       const matchBase =
         anosAtivos.has(String(r.ano)) &&
         mesesAtivos.has(r.mes) &&
@@ -2100,6 +2471,40 @@
       if (statusFiltro === "Superávit") return saldoRef >= 0;
       if (statusFiltro === "Gap Negativo") return saldoRef < 0;
       return true;
+    });
+
+    // Aplica deltas do simulador proporcionalmente aos registros filtrados para refletir nos gráficos e tabela
+    const nReg = filtradosBase.length || 1;
+    const filtrados = filtradosBase.map((r, idx) => {
+      const addC = filtradosBase.length > 0
+        ? Math.floor(simDeltaCampo / nReg) + (idx < Math.abs(simDeltaCampo % nReg) ? Math.sign(simDeltaCampo) : 0)
+        : 0;
+      const addB = filtradosBase.length > 0
+        ? Math.floor(simDeltaBase / nReg) + (idx < Math.abs(simDeltaBase % nReg) ? Math.sign(simDeltaBase) : 0)
+        : 0;
+
+      const realCampo = Math.max(0, r.realCampo + addC);
+      const realBase  = Math.max(0, r.realBase + addB);
+      const realTotal = realCampo + realBase;
+      const pctCampo  = r.metaCampo > 0 ? (realCampo / r.metaCampo) * 100 : 0;
+      const pctBase   = r.metaBase > 0 ? (realBase / r.metaBase) * 100 : 0;
+      const pctTotal  = r.metaTotal > 0 ? (realTotal / r.metaTotal) * 100 : 0;
+      const saldoTotal = realTotal - r.metaTotal;
+
+      return {
+        ...r,
+        realCampo,
+        pctCampo,
+        saldoCampo: realCampo - r.metaCampo,
+        realBase,
+        pctBase,
+        saldoBase: realBase - r.metaBase,
+        realTotal,
+        pctTotal,
+        saldoTotal,
+        esforcoRecPct: calcularEsforcoRecuperacaoPct(r.metaTotal, realTotal),
+        status: classificarStatus(pctTotal)
+      };
     });
 
     const sumMetaCampo = filtrados.reduce((s, r) => s + r.metaCampo, 0);
@@ -2215,14 +2620,25 @@
     document.getElementById("lblContagemSupCard").textContent =
       `${qtdSupAcima}/${qtdSupTotal} ≥ Meta · Clique p/ filtrar`;
 
-    // KPI Cards
+    // CARD 1: META
     document.getElementById("kpiMeta").textContent = fmtInt(metaExibida);
     const selMod = document.getElementById("filtroModalidade");
     document.getElementById("subMetaEscopo").textContent = `Escopo: ${selMod.options[selMod.selectedIndex].text}`;
     document.getElementById("subMetaDetalhe").textContent = `${fmtInt(sumMetaCampo)} Campo · ${fmtInt(sumMetaBase)} Base`;
     document.getElementById("subQtdRegistros").textContent = `${filtrados.length} registros`;
 
-    document.getElementById("kpiRealizado").textContent = fmtInt(realizadoExibido);
+    // CARD 2: REALIZADO (MUDA COR DINAMICAMENTE ENTRE ESMERALDA E RUBI)
+    const cardRealizado = document.getElementById("cardKpiRealizado");
+    cardRealizado.classList.remove("state-surplus", "state-gap");
+    cardRealizado.classList.add(isSuperavitGeral ? "state-surplus" : "state-gap");
+
+    const icoReal = document.getElementById("icoKpiRealizado");
+    icoReal.className = `kpi-icon-pill ${isSuperavitGeral ? "emerald" : "rose"}`;
+
+    const kpiRealEl = document.getElementById("kpiRealizado");
+    kpiRealEl.textContent = fmtInt(realizadoExibido);
+    kpiRealEl.className = `kpi-val-main ${isSuperavitGeral ? "c-emerald" : "c-rose"}`;
+
     document.getElementById("kpiRealizadoSide").textContent = fmtInt(realizadoExibido);
     document.getElementById("subConsistenciaSup").textContent =
       `${qtdSupAcima} de ${qtdSupTotal} supervisores acima da meta (≥100%)`;
@@ -2232,7 +2648,7 @@
     badgeAder.textContent = fmtPct(aderenciaExibida);
     badgeAder.className = (isSuperavitGeral ? "pill-up" : "pill-down") + " tabular";
 
-    // Card Saldo & Esforço de Recuperação
+    // CARD 3: SALDO & GAP/SUPERÁVIT (VERMELHO PREMIUM OU VERDE PREMIUM)
     const cardSaldo = document.getElementById("cardKpiSaldo");
     cardSaldo.classList.remove("state-surplus", "state-gap");
     cardSaldo.classList.add(isSuperavitGeral ? "state-surplus" : "state-gap");
@@ -2254,7 +2670,7 @@
       : (esforcoRecuperacaoGeral > 0 ? `+${fmtDec1(esforcoRecuperacaoGeral)}% REC.` : "GAP NEGATIVO");
     badgeStatusEl.className = (isSuperavitGeral ? "pill-up" : "pill-down") + " tabular";
 
-    // Card Campo
+    // CARD CAMPO
     const cardCampo = document.getElementById("cardKpiCampo");
     cardCampo.classList.remove("state-surplus", "state-gap");
     cardCampo.classList.add(isSuperavitCampo ? "state-surplus" : "state-gap");
@@ -2269,7 +2685,7 @@
     bCampo.textContent = `${fmtSaldo(saldoCampo)} ${isSuperavitCampo ? "SUPERÁVIT" : "GAP"}`;
     bCampo.className = (isSuperavitCampo ? "pill-up" : "pill-down") + " tabular";
 
-    // Card Base
+    // CARD BASE
     const cardBase = document.getElementById("cardKpiBase");
     cardBase.classList.remove("state-surplus", "state-gap");
     cardBase.classList.add(isSuperavitBase ? "state-surplus" : "state-gap");
@@ -2298,7 +2714,11 @@
       ? `${maiorGapSup.supervisor} (${fmtSaldo(maiorGapSup.saldoMod)}${maiorGapSup.esforcoRecSup > 0 ? ` · +${fmtDec1(maiorGapSup.esforcoRecSup)}% rec.` : ""})`
       : "Nenhum gap negativo";
 
-    // Velocímetro
+    // Velocímetro (também alterna estado Esmeralda / Rubi)
+    const cardGauge = document.getElementById("cardGaugeAderencia");
+    cardGauge.classList.remove("state-surplus", "state-gap");
+    cardGauge.classList.add(isSuperavitGeral ? "state-surplus" : "state-gap");
+
     const arcoLen = 314;
     const fracAder = Math.min(Math.max(aderenciaExibida / 100, 0), 1);
     const arcEl = document.getElementById("gaugeArcPath");
@@ -2568,7 +2988,7 @@
     .os-kpi-num { display: block; font-size: 11.5px; font-weight: 900; }
     .os-kpi-sub { display: block; font-size: 7.5px; font-weight: 700; margin-top: 1px; }
     .os-txt-green { color: #047857 !important; }
-    .os-txt-red { color: #b91c1c !important; }
+    .os-txt-red { color: #be123c !important; }
     .os-parecer-body { padding: 7px 9px; font-size: 9.2px; line-height: 1.45; background: #f8fafc; }
     .os-print-table { width: 100%; border-collapse: collapse; font-size: 8px; }
     .os-print-table th { background: #e2e8f0; font-weight: 800; text-transform: uppercase; padding: 3.5px 4px; border: 1px solid #94a3b8; text-align: left; }
@@ -2670,7 +3090,7 @@
 
     if (serieAtiva === "saldo") {
       const ordenados = [...listaSupervisores].sort((a, b) => b.saldoMod - a.saldoMod);
-      document.getElementById("tituloCurva").textContent = "Saldo Líquido (Verde = Superávit | Vermelho = Gap)";
+      document.getElementById("tituloCurva").textContent = "Saldo Líquido (Esmeralda = Superávit | Rubi = Gap)";
       const vals = ordenados.map(s => s.saldoMod);
 
       charts.principal = new Chart(ctx, {
@@ -2715,7 +3135,7 @@
 
     let labels = [], metas = [], realizados = [];
     if (serieAtiva === "mes") {
-      document.getElementById("tituloCurva").textContent = "Meta vs. Realizado por Mês (Verde ≥ Meta | Vermelho < Meta)";
+      document.getElementById("tituloCurva").textContent = "Meta vs. Realizado por Mês (Esmeralda ≥ Meta | Rubi < Meta)";
       const porMes = {};
       filtrados.forEach(r => {
         if (!porMes[r.mes]) porMes[r.mes] = { meta: 0, real: 0 };
@@ -2729,7 +3149,7 @@
       metas = mesesOrdenados.map(m => porMes[m].meta);
       realizados = mesesOrdenados.map(m => porMes[m].real);
     } else {
-      document.getElementById("tituloCurva").textContent = "Meta vs. Realizado por Supervisor (Verde ≥ Meta | Vermelho < Meta)";
+      document.getElementById("tituloCurva").textContent = "Meta vs. Realizado por Supervisor (Esmeralda ≥ Meta | Rubi < Meta)";
       const ordenados = [...listaSupervisores].sort((a, b) => b.realMod - a.realMod);
       labels = ordenados.map(s => s.supervisor.split(" ")[0]);
       metas = ordenados.map(s => s.metaMod);
@@ -3306,7 +3726,7 @@
   document.getElementById("btnToggleMenu").addEventListener("click", () => {
     const hidden = document.body.classList.toggle("menu-hidden");
     document.getElementById("iconToggleMenuWrap").innerHTML = hidden ? SVG_ICONS.eye : SVG_ICONS.eyeOff;
-    document.getElementById("txtToggleMenu").textContent = hidden ? "MOSTRAR MENU" : "OCULTAR MENU";
+    document.getElementById("txtToggleMenu").textContent = hidden ? "MOSTRAR FILTROS" : "FILTROS";
   });
 
   document.getElementById("btnExportarCSV").addEventListener("click", () => {

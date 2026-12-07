@@ -485,7 +485,7 @@
           icone: "sheet",
           imagem: "../imagens/gerencia.jpg",
           kpiResumo: "Restrito · Contratos",
-            url: "../portal-dashboards/medicao.html",
+          url: "../portal-dashboards/medicao.html",
           recursos: [
             "Boletins medidos x pendentes",
             "Cronograma de aprovação com cliente",

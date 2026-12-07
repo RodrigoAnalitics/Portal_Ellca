@@ -3,11 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ellca — Executive Suite · Estrutura Operacional</title>
+  <title>Ellca — Master Executive Suite · Estrutura Operacional</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
   <style>
@@ -21,6 +20,11 @@
       to { --border-angle: 360deg; }
     }
 
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(0.92); }
+    }
+
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
@@ -31,14 +35,15 @@
     /* ================= VARIÁVEIS DE TEMA (DARK OBSIDIAN & LIGHT EXECUTIVE) ================= */
     :root {
       --bg-canvas: #03060c;
-      --bg-glow-1: rgba(37, 99, 235, 0.16);
+      --bg-glow-1: rgba(37, 99, 235, 0.17);
       --bg-glow-2: rgba(14, 165, 233, 0.09);
-      --surface-primary: rgba(9, 14, 26, 0.90);
-      --surface-secondary: rgba(14, 21, 38, 0.94);
+      --bg-glow-3: rgba(16, 185, 129, 0.05);
+      --surface-primary: rgba(9, 14, 26, 0.92);
+      --surface-secondary: rgba(14, 21, 38, 0.96);
       --surface-input: #050914;
       --surface-hover: rgba(56, 189, 248, 0.10);
       --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(56, 189, 248, 0.32);
+      --border-strong: rgba(56, 189, 248, 0.34);
       --text-primary: #f8fafc;
       --text-secondary: #cbd5e1;
       --text-muted: #94a3b8;
@@ -49,7 +54,7 @@
       --accent-rose: #f87171;
       --accent-indigo: #818cf8;
       --shadow-card: 0 14px 32px rgba(0, 0, 0, 0.65);
-      --shadow-floating: 0 18px 40px rgba(0, 0, 0, 0.85);
+      --shadow-floating: 0 20px 44px rgba(0, 0, 0, 0.88);
       --chart-grid: rgba(255, 255, 255, 0.05);
       --chart-tick: #94a3b8;
       --ring-track: rgba(15, 23, 42, 0.78);
@@ -60,7 +65,8 @@
       --bg-canvas: #f1f5f9;
       --bg-glow-1: rgba(37, 99, 235, 0.06);
       --bg-glow-2: rgba(14, 165, 233, 0.05);
-      --surface-primary: rgba(255, 255, 255, 0.96);
+      --bg-glow-3: rgba(16, 185, 129, 0.04);
+      --surface-primary: rgba(255, 255, 255, 0.97);
       --surface-secondary: #f8fafc;
       --surface-input: #f8fafc;
       --surface-hover: rgba(37, 99, 235, 0.06);
@@ -87,16 +93,18 @@
       background-color: var(--bg-canvas);
       background-image:
         radial-gradient(ellipse 80% 45% at 50% -5%, var(--bg-glow-1) 0%, transparent 65%),
-        radial-gradient(ellipse 60% 35% at 90% 10%, var(--bg-glow-2) 0%, transparent 60%);
+        radial-gradient(ellipse 60% 35% at 90% 10%, var(--bg-glow-2) 0%, transparent 60%),
+        radial-gradient(ellipse 55% 40% at 10% 85%, var(--bg-glow-3) 0%, transparent 60%);
       color: var(--text-primary);
       min-height: 100vh;
-      padding: 14px 20px 24px;
+      padding: 14px 20px 26px;
       overflow-x: hidden;
       transition: background-color 0.28s ease, color 0.28s ease;
     }
 
     .tabular { font-variant-numeric: tabular-nums; }
     .font-display { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+    .font-mono-code { font-family: 'JetBrains Mono', monospace; }
 
     /* ================= SVG DUOTONE & CRISP GEOMETRY ================= */
     .svg-icon {
@@ -133,11 +141,11 @@
     ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.35); border-radius: 999px; }
 
     .dashboard-container {
-      max-width: 1480px;
+      max-width: 1520px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 15px;
     }
 
     /* ================= TOOLTIP FLUTUANTE GERENCIAL ================= */
@@ -145,8 +153,8 @@
       position: fixed;
       pointer-events: none;
       z-index: 9999;
-      min-width: 205px;
-      max-width: 280px;
+      min-width: 215px;
+      max-width: 290px;
       padding: 11px 14px;
       border-radius: 12px;
       background: var(--surface-secondary);
@@ -213,7 +221,7 @@
       font-weight: 700;
     }
 
-    /* ================= NAVBAR DO PORTAL COM LOGO NO CANTO SUPERIOR ESQUERDO ================= */
+    /* ================= NAVBAR DO PORTAL ================= */
     .top-navbar-collapse {
       max-height: 84px;
       opacity: 1;
@@ -227,7 +235,7 @@
       opacity: 0;
       transform: translateY(-8px);
       pointer-events: none;
-      margin-bottom: -16px;
+      margin-bottom: -15px;
     }
 
     .top-navbar {
@@ -310,6 +318,7 @@
       border-radius: 50%;
       background: var(--accent-primary);
       box-shadow: 0 0 8px var(--accent-primary);
+      animation: pulseSoft 2.4s infinite;
     }
 
     .nav-links-side {
@@ -341,30 +350,7 @@
       border-color: var(--border-strong);
     }
 
-    .btn-theme-toggle {
-      height: 31px;
-      padding: 0 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface-secondary);
-      color: var(--text-primary);
-      font-size: 10.5px;
-      font-weight: 800;
-      letter-spacing: 0.35px;
-      text-transform: uppercase;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.18s ease;
-    }
-
-    .btn-theme-toggle:hover {
-      border-color: var(--accent-primary);
-      color: var(--accent-primary);
-    }
-
-    .btn-portal-menu {
+    .btn-theme-toggle, .btn-portal-menu {
       height: 31px;
       padding: 0 11px;
       border-radius: 8px;
@@ -381,7 +367,8 @@
       transition: all 0.18s ease;
     }
 
-    .btn-portal-menu:hover { border-color: var(--accent-primary); color: var(--accent-primary); }
+    .btn-theme-toggle { border-color: var(--border-strong); font-weight: 800; letter-spacing: 0.35px; }
+    .btn-theme-toggle:hover, .btn-portal-menu:hover { border-color: var(--accent-primary); color: var(--accent-primary); }
 
     .btn-back-circle {
       width: 31px;
@@ -394,13 +381,12 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      font-size: 11px;
       transition: all 0.18s ease;
     }
 
     .btn-back-circle:hover { border-color: var(--accent-primary); color: var(--accent-primary); }
 
-    /* ================= BANNER EXECUTIVO (HERO) ================= */
+    /* ================= BANNER EXECUTIVO (HERO MASTER) ================= */
     .hero-banner {
       position: relative;
       border-radius: 16px;
@@ -421,16 +407,10 @@
       gap: 14px;
     }
 
-    .hero-title-row {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-    }
-
     .hero-main-title {
-      font-size: 17px;
+      font-size: 17.5px;
       font-weight: 800;
-      letter-spacing: -0.2px;
+      letter-spacing: -0.25px;
       color: var(--text-primary);
       text-transform: uppercase;
     }
@@ -442,11 +422,17 @@
       font-weight: 500;
     }
 
-    /* HEALTH SCORE EXECUTIVO NO HERO */
+    .exec-score-cluster {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
     .exec-health-pill {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
       padding: 7px 14px;
       border-radius: 12px;
       background: var(--surface-secondary);
@@ -454,7 +440,7 @@
     }
 
     .exec-health-score {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 800;
       color: var(--accent-emerald);
       line-height: 1;
@@ -467,7 +453,7 @@
     }
 
     .exec-health-label {
-      font-size: 9.5px;
+      font-size: 9px;
       font-weight: 800;
       letter-spacing: 0.45px;
       text-transform: uppercase;
@@ -505,7 +491,7 @@
 
     .hero-btn {
       height: 31px;
-      padding: 0 13px;
+      padding: 0 12px;
       border-radius: 8px;
       font-size: 10.5px;
       font-weight: 800;
@@ -534,6 +520,14 @@
     }
 
     .hero-btn-cyan:hover { background: var(--accent-primary); color: #ffffff; }
+
+    .hero-btn-indigo {
+      background: rgba(99, 102, 241, 0.14);
+      border: 1px solid rgba(129, 140, 248, 0.38);
+      color: var(--accent-indigo);
+    }
+
+    .hero-btn-indigo:hover, .hero-btn-indigo.active { background: var(--accent-indigo); color: #ffffff; }
 
     .hero-btn-menu-toggle {
       background: rgba(16, 185, 129, 0.15);
@@ -610,9 +604,47 @@
       color: var(--text-muted);
     }
 
+    /* ================= BARRA DE FILTROS ATIVOS (CHIPS DE GOVERNANÇA) ================= */
+    .active-filters-bar {
+      display: none;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.06);
+      border: 1px dashed var(--border-strong);
+      font-size: 10.5px;
+    }
+
+    .active-filters-bar.has-filters { display: flex; }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-secondary);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 10px;
+    }
+
+    .filter-chip button {
+      border: none;
+      background: transparent;
+      color: var(--accent-rose);
+      font-weight: 800;
+      cursor: pointer;
+      padding: 0 2px;
+      font-size: 11px;
+    }
+
     /* ================= PAINEL DE FILTROS ================= */
     .filters-collapse {
-      max-height: 360px;
+      max-height: 420px;
       opacity: 1;
       overflow: visible;
       transition: max-height 0.28s ease, opacity 0.22s ease, margin 0.25s ease;
@@ -625,7 +657,7 @@
       opacity: 0;
       overflow: hidden;
       pointer-events: none;
-      margin-bottom: -16px;
+      margin-bottom: -15px;
     }
 
     .filters-panel {
@@ -714,9 +746,9 @@
       position: absolute;
       top: calc(100% + 5px);
       left: 0;
-      min-width: 230px;
+      min-width: 235px;
       width: 100%;
-      max-height: 255px;
+      max-height: 265px;
       border-radius: 11px;
       background: var(--surface-secondary);
       border: 1px solid var(--border-strong);
@@ -757,7 +789,7 @@
 
     .multi-select-list {
       overflow-y: auto;
-      max-height: 185px;
+      max-height: 195px;
       display: flex;
       flex-direction: column;
       gap: 2px;
@@ -877,6 +909,7 @@
     .card-surface.kpi-tint-oficina { --border-glow: #fbbf24; --border-soft: #d97706; border-top: 2px solid var(--accent-amber); }
     .card-surface.kpi-tint-ferias { --border-glow: #818cf8; --border-soft: #4f46e5; border-top: 2px solid var(--accent-indigo); }
     .card-surface.kpi-tint-headcount { --border-glow: #2dd4bf; --border-soft: #0d9488; border-top: 2px solid #14b8a6; }
+    .card-surface.kpi-tint-risk { --border-glow: #f87171; --border-soft: #dc2626; border-top: 2px solid var(--accent-rose); }
 
     .card-body {
       position: relative;
@@ -889,61 +922,62 @@
       justify-content: space-between;
     }
 
-    /* ================= LAYOUT GERENCIAL (5 KPIS + MATRIZ + GRÁFICOS) ================= */
+    /* ================= LAYOUT GERENCIAL MASTER ================= */
     .top-kpis-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 14px;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
     }
 
     .main-grid {
       display: grid;
-      grid-template-columns: 1.58fr 1fr;
-      gap: 16px;
+      grid-template-columns: 1.56fr 1fr;
+      gap: 15px;
       align-items: stretch;
     }
 
     .left-column, .right-column {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 15px;
       height: 100%;
     }
 
     .mid-charts-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
+      gap: 15px;
       align-items: stretch;
     }
 
     .bottom-two-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 16px;
+      gap: 15px;
     }
 
     .card-header-title { font-size: 12.5px; font-weight: 700; color: var(--text-primary); }
     .card-header-sub { font-size: 10px; font-weight: 600; color: var(--text-muted); }
 
     .kpi-label-top {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       color: var(--text-secondary);
       margin-bottom: 5px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 6px;
     }
 
     .kpi-icon-pill {
-      width: 26px;
-      height: 26px;
+      width: 25px;
+      height: 25px;
       border-radius: 8px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 11px;
+      flex-shrink: 0;
     }
 
     .kpi-icon-pill.total { background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.25); color: var(--accent-primary); }
@@ -951,6 +985,7 @@
     .kpi-icon-pill.oficina { background: rgba(251, 191, 36, 0.14); border: 1px solid rgba(251, 191, 36, 0.25); color: var(--accent-amber); }
     .kpi-icon-pill.ferias { background: rgba(129, 140, 248, 0.14); border: 1px solid rgba(129, 140, 248, 0.25); color: var(--accent-indigo); }
     .kpi-icon-pill.headcount { background: rgba(20, 184, 166, 0.14); border: 1px solid rgba(20, 184, 166, 0.25); color: #14b8a6; }
+    .kpi-icon-pill.risk { background: rgba(248, 113, 113, 0.14); border: 1px solid rgba(248, 113, 113, 0.25); color: var(--accent-rose); }
 
     .kpi-middle-row {
       display: flex;
@@ -960,13 +995,13 @@
     }
 
     .kpi-val-main {
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 800;
       letter-spacing: -0.4px;
       color: var(--text-primary);
     }
 
-    .kpi-sparkline-box { width: 64px; height: 24px; flex-shrink: 0; }
+    .kpi-sparkline-box { width: 58px; height: 23px; flex-shrink: 0; }
 
     .kpi-footer-meta {
       margin-top: 7px;
@@ -974,8 +1009,8 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 5px;
-      font-size: 10px;
+      gap: 4px;
+      font-size: 9.8px;
       color: var(--text-muted);
       font-weight: 600;
     }
@@ -1039,7 +1074,7 @@
     }
 
     .sla-bar-bg {
-      width: 78px;
+      width: 72px;
       height: 6px;
       border-radius: 999px;
       background: var(--ring-track);
@@ -1053,6 +1088,33 @@
       height: 100%;
       border-radius: 999px;
       transition: width 0.4s ease;
+    }
+
+    /* BRIEFING & AÇÕES GERENCIAIS */
+    .action-queue-list {
+      margin-top: 7px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .action-queue-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 9px;
+      border-radius: 8px;
+      background: var(--surface-secondary);
+      border: 1px solid var(--border-subtle);
+      font-size: 10.5px;
+      cursor: pointer;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .action-queue-item:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
     }
 
     /* SUPERVISORES */
@@ -1195,13 +1257,13 @@
     }
 
     .ai-box {
-      margin-top: 8px;
-      padding: 10px 12px;
+      margin-top: 7px;
+      padding: 9px 11px;
       border-radius: 10px;
       background: var(--surface-input);
       border: 1px solid var(--border-strong);
       font-size: 11px;
-      line-height: 1.5;
+      line-height: 1.48;
       color: var(--text-secondary);
     }
 
@@ -1224,6 +1286,47 @@
     }
 
     .btn-ai-refresh:hover { background: var(--accent-secondary); color: #ffffff; }
+
+    /* SIMULADOR EXECUTIVO DE CENÁRIOS */
+    .sim-panel {
+      display: none;
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface-secondary);
+      border: 1px solid var(--border-strong);
+    }
+
+    .sim-panel.open { display: block; }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .sim-control-box {
+      padding: 9px 11px;
+      border-radius: 9px;
+      background: var(--surface-input);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .sim-control-box label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+
+    .sim-control-box input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent-primary);
+      cursor: pointer;
+    }
 
     /* TABELA */
     .table-toolbar {
@@ -1295,7 +1398,7 @@
       position: fixed;
       top: 0;
       right: 0;
-      width: min(410px, 92vw);
+      width: min(420px, 92vw);
       height: 100vh;
       z-index: 210;
       background: var(--surface-secondary);
@@ -1393,10 +1496,10 @@
       padding: 8px 2px 2px;
       display: flex;
       align-items: center;
-      justify-content: flex-end;
+      justify-content: space-between;
       flex-wrap: wrap;
       gap: 10px;
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--text-muted);
     }
 
@@ -1419,13 +1522,13 @@
 
     .btn-footer-support:hover { border-color: var(--accent-primary); color: var(--accent-primary); }
 
-    @media (max-width: 1240px) {
+    @media (max-width: 1340px) {
       .top-kpis-grid { grid-template-columns: repeat(3, 1fr); }
     }
 
     @media (max-width: 1120px) {
       .filters-grid-top { grid-template-columns: repeat(3, 1fr); }
-      .main-grid, .mid-charts-grid, .bottom-two-grid { grid-template-columns: 1fr !important; }
+      .main-grid, .mid-charts-grid, .bottom-two-grid, .sim-grid { grid-template-columns: 1fr !important; }
     }
 
     @media (max-width: 680px) {
@@ -1580,6 +1683,14 @@
         <div class="drawer-meta-label">Status Atual</div>
         <div class="drawer-meta-val" id="drawerStatus">—</div>
       </div>
+      <div class="drawer-meta-box">
+        <div class="drawer-meta-label">Efetivo Estimado</div>
+        <div class="drawer-meta-val" id="drawerColab">—</div>
+      </div>
+      <div class="drawer-meta-box">
+        <div class="drawer-meta-label">Taxa de Ativação</div>
+        <div class="drawer-meta-val" id="drawerTaxaEq">—</div>
+      </div>
     </div>
 
     <div>
@@ -1596,7 +1707,7 @@
 
   <div class="dashboard-container">
 
-    <!-- 1. NAVBAR DO PORTAL COM LOGO NO CANTO SUPERIOR ESQUERDO -->
+    <!-- 1. NAVBAR DO PORTAL -->
     <div class="top-navbar-collapse">
       <header class="top-navbar">
         <div class="nav-brand-side">
@@ -1616,7 +1727,7 @@
 
           <span class="module-pill">
             <span class="dot"></span>
-            EXECUTIVE SUITE · ESTRUTURA OPERACIONAL
+            MASTER EXECUTIVE SUITE · ESTRUTURA OPERACIONAL
           </span>
         </div>
 
@@ -1666,22 +1777,29 @@
       </header>
     </div>
 
-    <!-- 2. BANNER HERO EXECUTIVO -->
+    <!-- 2. BANNER HERO EXECUTIVO MASTER -->
     <section class="hero-banner">
       <div class="hero-top-split">
-        <div class="hero-title-row">
-          <div>
-            <h1 class="hero-main-title font-display">PAINEL GERENCIAL — ESTRUTURA OPERACIONAL</h1>
-            <p class="hero-subtitle" id="lblStatusPlanilha">Conectando via Apps Script à aba Estrutura Processo...</p>
-          </div>
+        <div>
+          <h1 class="hero-main-title font-display">PAINEL GERENCIAL MASTER — ESTRUTURA OPERACIONAL</h1>
+          <p class="hero-subtitle" id="lblStatusPlanilha">Conectando via Apps Script à aba Estrutura Processo...</p>
         </div>
 
-        <!-- SCORE EXECUTIVO DE PRONTIDÃO -->
-        <div class="exec-health-pill tabular">
-          <div class="exec-health-score" id="heroReadinessScore">0%</div>
-          <div class="exec-health-meta">
-            <span class="exec-health-label">Prontidão Operacional</span>
-            <span class="exec-health-sub" id="heroReadinessDetail">0 ativas · 0 indisponíveis</span>
+        <div class="exec-score-cluster tabular">
+          <div class="exec-health-pill">
+            <div class="exec-health-score font-display" id="heroReadinessScore">0,0%</div>
+            <div class="exec-health-meta">
+              <span class="exec-health-label">Prontidão Operacional</span>
+              <span class="exec-health-sub" id="heroReadinessDetail">0 ativas · 0 indisponíveis</span>
+            </div>
+          </div>
+
+          <div class="exec-health-pill">
+            <div class="exec-health-score font-mono-code" id="heroDeltaScore" style="font-size:15px; color:var(--accent-primary);">0,0 p.p.</div>
+            <div class="exec-health-meta">
+              <span class="exec-health-label">Tendência vs. Data Ant.</span>
+              <span class="exec-health-sub" id="heroSlaStatus">Meta SLA: 85,0%</span>
+            </div>
           </div>
         </div>
       </div>
@@ -1702,6 +1820,16 @@
             <path d="M4 19v-3.68h3.68M20 5v3.68h-3.68" />
           </svg>
           <span>ATUALIZAR</span>
+        </button>
+
+        <button type="button" class="hero-btn hero-btn-indigo" id="btnToggleSimulador">
+          <svg class="svg-icon svg-duotone" width="12" height="12" viewBox="0 0 24 24">
+            <path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3" />
+            <circle cx="4" cy="12" r="2" />
+            <circle cx="12" cy="10" r="2" />
+            <circle cx="20" cy="14" r="2" />
+          </svg>
+          <span>SIMULADOR WHAT-IF</span>
         </button>
 
         <button type="button" class="hero-btn hero-btn-cyan" id="btnBaixarPlanilha">
@@ -1752,6 +1880,36 @@
             </svg>
             Looker
           </button>
+        </div>
+      </div>
+
+      <!-- SIMULADOR GERENCIAL DE CENÁRIOS (WHAT-IF) -->
+      <div class="sim-panel tabular" id="painelSimulador">
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div>
+            <span class="card-header-title c-blue">Simulador Executivo de Capacidade & Recuperação de Frota</span>
+            <span class="card-header-sub" style="margin-left:6px;">Projete o impacto de liberar oficina, mobilização e férias no SLA</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="pill-up" id="simProjDispBadge">Projetada: 0,0%</span>
+            <span class="pill-info" id="simProjColabBadge">0 colab. ativos</span>
+            <button type="button" class="btn-chart-label" id="btnResetSimulador">Resetar</button>
+          </div>
+        </div>
+
+        <div class="sim-grid">
+          <div class="sim-control-box">
+            <label><span>Liberar % em Oficina</span><strong id="simLblOficina">0%</strong></label>
+            <input type="range" id="simSliderOficina" min="0" max="100" step="10" value="0" />
+          </div>
+          <div class="sim-control-box">
+            <label><span>Concluir % em Mobilização</span><strong id="simLblMob">0%</strong></label>
+            <input type="range" id="simSliderMob" min="0" max="100" step="10" value="0" />
+          </div>
+          <div class="sim-control-box">
+            <label><span>Retorno / Cobertura % Férias</span><strong id="simLblFerias">0%</strong></label>
+            <input type="range" id="simSliderFerias" min="0" max="100" step="10" value="0" />
+          </div>
         </div>
       </div>
     </section>
@@ -1917,15 +2075,17 @@
             </div>
           </div>
         </div>
+
+        <div class="active-filters-bar" id="activeFiltersBar"></div>
       </div>
     </div>
 
     <!-- ===========================================================
-         SEÇÃO 1 — RESUMO GERENCIAL ESTRUTURA PROCESSO
+         SEÇÃO 1 — RESUMO GERENCIAL MASTER ESTRUTURA PROCESSO
          =========================================================== -->
-    <div id="blocoResumo" style="display:flex; flex-direction:column; gap:16px;">
+    <div id="blocoResumo" style="display:flex; flex-direction:column; gap:15px;">
 
-      <!-- 5 KPIS GERENCIAIS (INCLUINDO EFETIVO HUMANO ESTIMADO) -->
+      <!-- 6 KPIS GERENCIAIS MASTER -->
       <div class="top-kpis-grid tabular">
         <div class="card-3d-wrap">
           <div class="card-surface kpi-tint-total">
@@ -1933,7 +2093,7 @@
               <div class="kpi-label-top">
                 <span>Total de Equipes</span>
                 <span class="kpi-icon-pill total">
-                  <svg class="svg-icon svg-duotone-soft" width="14" height="14" viewBox="0 0 24 24">
+                  <svg class="svg-icon svg-duotone-soft" width="13" height="13" viewBox="0 0 24 24">
                     <path d="M2.5 15V8.5A1.5 1.5 0 0 1 4 7h10l3.5 3.5V15" />
                     <path d="M17.5 10.5H20a1.5 1.5 0 0 1 1.5 1.5V15h-4" />
                     <circle cx="7" cy="15.5" r="2" />
@@ -1959,7 +2119,7 @@
               <div class="kpi-label-top">
                 <span>Equipes Ativas</span>
                 <span class="kpi-icon-pill ativo">
-                  <svg class="svg-icon svg-duotone-soft" width="14" height="14" viewBox="0 0 24 24">
+                  <svg class="svg-icon svg-duotone-soft" width="13" height="13" viewBox="0 0 24 24">
                     <circle cx="12" cy="12" r="9" />
                     <path d="M8.5 12.2l2.3 2.3 4.7-4.8" />
                   </svg>
@@ -1983,7 +2143,7 @@
               <div class="kpi-label-top">
                 <span>Em Oficina</span>
                 <span class="kpi-icon-pill oficina">
-                  <svg class="svg-icon svg-duotone-soft" width="14" height="14" viewBox="0 0 24 24">
+                  <svg class="svg-icon svg-duotone-soft" width="13" height="13" viewBox="0 0 24 24">
                     <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
                   </svg>
                 </span>
@@ -2006,11 +2166,9 @@
               <div class="kpi-label-top">
                 <span>Férias & Mobilizar</span>
                 <span class="kpi-icon-pill ferias">
-                  <svg class="svg-icon svg-duotone-soft" width="14" height="14" viewBox="0 0 24 24">
+                  <svg class="svg-icon svg-duotone-soft" width="13" height="13" viewBox="0 0 24 24">
                     <rect x="3" y="5" width="18" height="16" rx="2" />
                     <path d="M16 3v4M8 3v4M3 10h18" />
-                    <circle cx="8.5" cy="14.5" r="1.2" class="svg-duotone-fill" />
-                    <circle cx="12" cy="14.5" r="1.2" class="svg-duotone-fill" />
                   </svg>
                 </span>
               </div>
@@ -2032,7 +2190,7 @@
               <div class="kpi-label-top">
                 <span>Efetivo Campo (Est.)</span>
                 <span class="kpi-icon-pill headcount">
-                  <svg class="svg-icon svg-duotone-soft" width="14" height="14" viewBox="0 0 24 24">
+                  <svg class="svg-icon svg-duotone-soft" width="13" height="13" viewBox="0 0 24 24">
                     <circle cx="9" cy="8.5" r="3" />
                     <path d="M3.5 19a5.5 5.5 0 0 1 11 0" />
                     <circle cx="16.5" cy="9.5" r="2.3" />
@@ -2051,9 +2209,33 @@
             </div>
           </div>
         </div>
+
+        <div class="card-3d-wrap">
+          <div class="card-surface kpi-tint-risk">
+            <div class="card-body">
+              <div class="kpi-label-top">
+                <span>Gap vs. Meta (85%)</span>
+                <span class="kpi-icon-pill risk">
+                  <svg class="svg-icon svg-duotone-soft" width="13" height="13" viewBox="0 0 24 24">
+                    <path d="M12 3l9 16H3L12 3z" />
+                    <path d="M12 9v4.5M12 16.5h.01" />
+                  </svg>
+                </span>
+              </div>
+              <div class="kpi-middle-row">
+                <div class="kpi-val-main font-display" id="kpiGapMeta">0 eq.</div>
+                <span class="pill-up" id="badgeSlaStatus">NO ALVO</span>
+              </div>
+              <div class="kpi-footer-meta">
+                <span>Equipes p/ Meta SLA</span>
+                <span class="pill-warn" id="badgeConcentracao">Top Proc: —</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <!-- GRADE PRINCIPAL: EVOLUÇÃO + MATRIZ GERENCIAL + IA + SUPERVISORES -->
+      <!-- GRADE PRINCIPAL -->
       <div class="main-grid">
         <div class="left-column">
           <!-- GRÁFICO DE EVOLUÇÃO -->
@@ -2110,6 +2292,7 @@
                         <th>Ativas</th>
                         <th>Oficina</th>
                         <th>Férias/Mob.</th>
+                        <th>Efetivo</th>
                         <th>Prontidão (SLA)</th>
                       </tr>
                     </thead>
@@ -2122,7 +2305,7 @@
         </div>
 
         <div class="right-column">
-          <!-- BRIEFING EXECUTIVO (IA) -->
+          <!-- BRIEFING EXECUTIVO (IA) & FILA DE AÇÃO GERENCIAL -->
           <div class="card-3d-wrap">
             <div class="card-surface">
               <div class="card-body tabular">
@@ -2133,7 +2316,7 @@
                       <rect x="9.5" y="9.5" width="5" height="5" rx="0.8" />
                       <path d="M9 2.5v3.5M15 2.5v3.5M9 18v3.5M15 18v3.5M2.5 9h3.5M2.5 15h3.5M18 9h3.5M18 15h3.5" />
                     </svg>
-                    Briefing Executivo (IA)
+                    Briefing Executivo & Fila de Decisão
                   </span>
                   <span class="pill-up" id="pctDispBadge">0% disp.</span>
                 </div>
@@ -2147,10 +2330,11 @@
                   Carregando leitura executiva da estrutura operacional...
                 </div>
 
+                <div class="action-queue-list" id="filaDecisaoGerencial"></div>
+
                 <button type="button" class="btn-ai-refresh" id="btnGerarInsightIA">
                   <svg class="svg-icon svg-duotone" width="13" height="13" viewBox="0 0 24 24">
                     <path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6L12 3z" />
-                    <path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z" />
                   </svg>
                   Alternar Diagnóstico Gerencial
                 </button>
@@ -2212,15 +2396,12 @@
                         <stop offset="100%" stop-color="#34d399" />
                       </linearGradient>
                     </defs>
-                    <!-- Trilho de fundo -->
                     <path d="M 22 120 A 98 98 0 0 1 218 120"
                           fill="none" stroke="rgba(148,163,184,0.18)" stroke-width="15" stroke-linecap="round" />
-                    <!-- Arco de progresso dinâmico (comprimento ~307.88) -->
                     <path id="gaugeArcPath" d="M 22 120 A 98 98 0 0 1 218 120"
                           fill="none" stroke="url(#blueGaugeGrad)" stroke-width="15"
                           stroke-dasharray="308" stroke-dashoffset="308" stroke-linecap="round"
                           style="transition: stroke-dashoffset 0.55s cubic-bezier(0.22, 1, 0.36, 1);" />
-                    <!-- Marcador de meta SLA 85% -->
                     <line x1="184" y1="34" x2="177" y2="47" stroke="var(--accent-emerald)" stroke-width="2" stroke-linecap="round" opacity="0.7" />
                   </svg>
                   <div class="gauge-center-txt">
@@ -2429,7 +2610,7 @@
           <path d="M12 3l8 3.5v5.5c0 5.2-3.4 9.5-8 11-4.6-1.5-8-5.8-8-11V6.5L12 3z" />
           <path d="M9.2 12.2l1.9 1.9 3.8-4" />
         </svg>
-        Sistema ELLCA <strong>v2.8.1 Executive</strong> · Módulo: <strong>Estrutura Processo</strong>
+        Sistema ELLCA <strong>v3.0 Master Executive</strong> · Módulo: <strong>Estrutura Processo</strong>
       </span>
       <a href="#suporte" id="btnSuporteFooter" class="btn-footer-support">
         <svg class="svg-icon svg-duotone c-blue" width="13" height="13" viewBox="0 0 24 24">
@@ -2446,7 +2627,8 @@
   const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzHybDzDjWlikLTZuehRMGzKYiWjPzydHXJ0yLprFA0t17WZCt40tkqhm78XMmuFyk/exec";
   const PLANILHA_EDIT_URL = "https://docs.google.com/spreadsheets/d/1RrdaiA8uhiflOJ9Eag0sv0Oa6hoM-D28knNZRYbjtTo/edit?gid=369952144#gid=369952144";
   const CACHE_KEY = "ellca_estrutura_processo_cache_v1";
-  const PREFS_KEY = "ellca_estrutura_prefs_v2";
+  const PREFS_KEY = "ellca_estrutura_master_prefs_v3";
+  const META_SLA_PCT = 85.0;
 
   const FOTOS_SUPERVISORES = {};
 
@@ -2591,7 +2773,7 @@
       el.textContent = `${fim}${sufixo}`;
       return;
     }
-    const duracao = 380;
+    const duracao = 360;
     const t0 = performance.now();
     function passo(agora) {
       const prog = Math.min((agora - t0) / duracao, 1);
@@ -2614,7 +2796,7 @@
       if (el) el.innerHTML = "";
       return;
     }
-    const w = 64, h = 24, pad = 3;
+    const w = 58, h = 23, pad = 3;
     const min = Math.min(...serie);
     const max = Math.max(...serie);
     const span = max - min || 1;
@@ -2692,7 +2874,7 @@
     `;
 
     const rect = chart.canvas.getBoundingClientRect();
-    const ttWidth = el.offsetWidth || 205;
+    const ttWidth = el.offsetWidth || 215;
     const ttHeight = el.offsetHeight || 90;
 
     let left = rect.left + tooltip.caretX + 14;
@@ -2709,7 +2891,7 @@
   function obterCaminhoFotoSupervisor(nome) {
     if (!nome) return "";
     if (FOTOS_SUPERVISORES[nome]) return FOTOS_SUPERVISORES[nome];
-    const slug = nome.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim().replace(/[^a-z0-9]+/g, "_");
+    const slug = nome.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim().replace(/[^a-z0-9]+/g, "_");
     return `../img/supervisores/${slug}.jpg`;
   }
 
@@ -2741,13 +2923,18 @@
     document.getElementById("drawerEquip").textContent = reg.equip || "—";
     document.getElementById("drawerEstEq").textContent = reg.estEq || "—";
     document.getElementById("drawerStatus").textContent = reg.statusKey || "ATIVO";
+    document.getElementById("drawerColab").textContent = `${reg.qtdColab} colab.`;
 
     const historico = registros
       .filter(r => r.eq === reg.eq)
-      .sort((a, b) => chaveDataIso(b.dt).localeCompare(chaveDataIso(a.dt)))
-      .slice(0, 7);
+      .sort((a, b) => chaveDataIso(b.dt).localeCompare(chaveDataIso(a.dt)));
 
-    document.getElementById("drawerHistoryList").innerHTML = historico.map(h => {
+    const totalHist = historico.length;
+    const ativasHist = historico.filter(h => h.statusKey === "ATIVO").length;
+    const taxaEq = totalHist > 0 ? ((ativasHist / totalHist) * 100).toFixed(0) : "0";
+    document.getElementById("drawerTaxaEq").textContent = `${taxaEq}% (${ativasHist}/${totalHist}d)`;
+
+    document.getElementById("drawerHistoryList").innerHTML = historico.slice(0, 8).map(h => {
       let badge = `<span class="pill-up">ATIVO</span>`;
       if (h.statusKey === "OFICINA") badge = `<span class="pill-warn">OFICINA</span>`;
       else if (h.statusKey === "FERIAS") badge = `<span class="pill-info">FÉRIAS</span>`;
@@ -2757,6 +2944,55 @@
 
     document.getElementById("drawerBackdrop").classList.add("open");
     document.getElementById("teamDrawer").classList.add("open");
+  }
+
+  function configurarSimulador() {
+    const btnToggle = document.getElementById("btnToggleSimulador");
+    const painel = document.getElementById("painelSimulador");
+    const sOf = document.getElementById("simSliderOficina");
+    const sMb = document.getElementById("simSliderMob");
+    const sFe = document.getElementById("simSliderFerias");
+
+    btnToggle.addEventListener("click", () => {
+      const aberto = painel.classList.toggle("open");
+      btnToggle.classList.toggle("active", aberto);
+      recalcularSimulacao();
+    });
+
+    [sOf, sMb, sFe].forEach(inp => {
+      inp.addEventListener("input", recalcularSimulacao);
+    });
+
+    document.getElementById("btnResetSimulador").addEventListener("click", () => {
+      sOf.value = 0; sMb.value = 0; sFe.value = 0;
+      recalcularSimulacao();
+    });
+  }
+
+  function recalcularSimulacao() {
+    const pctOf = Number(document.getElementById("simSliderOficina").value || 0) / 100;
+    const pctMb = Number(document.getElementById("simSliderMob").value || 0) / 100;
+    const pctFe = Number(document.getElementById("simSliderFerias").value || 0) / 100;
+
+    document.getElementById("simLblOficina").textContent = `${Math.round(pctOf * 100)}%`;
+    document.getElementById("simLblMob").textContent = `${Math.round(pctMb * 100)}%`;
+    document.getElementById("simLblFerias").textContent = `${Math.round(pctFe * 100)}%`;
+
+    if (!ultimoEstado) return;
+    const { total, ativo, oficina, mob, ferias, filtrados } = ultimoEstado;
+    const mediaColabEq = filtrados.length > 0
+      ? filtrados.reduce((acc, r) => acc + r.qtdColab, 0) / filtrados.length
+      : 2;
+
+    const ganhoEquipes = (oficina * pctOf) + (mob * pctMb) + (ferias * pctFe);
+    const novoAtivo = Math.min(total, ativo + ganhoEquipes);
+    const novaDisp = total > 0 ? (novoAtivo / total) * 100 : 0;
+    const novoColab = Math.round(novoAtivo * mediaColabEq);
+
+    const badge = document.getElementById("simProjDispBadge");
+    badge.textContent = `Projetada: ${novaDisp.toFixed(1).replace(".", ",")}% (${novoAtivo.toFixed(1).replace(".", ",")} eq.)`;
+    badge.className = (novaDisp >= META_SLA_PCT ? "pill-up" : "pill-warn") + " tabular";
+    document.getElementById("simProjColabBadge").textContent = `~${novoColab} colab. ativos`;
   }
 
   function configurarAcoesGlobais() {
@@ -2780,14 +3016,15 @@
         alert("Não há dados filtrados para exportar no momento.");
         return;
       }
-      const cabecalho = ["DATA", "PROCESSO", "SUPERVISOR", "EQUIPE", "VEICULO", "EQUIPAMENTO", "ESTRUTURA_EQUIPE", "STATUS"];
-      const linhas = lista.map(r => [r.dt, r.proc, r.sup, r.eq, r.veic, r.equip, r.estEq, r.statusKey]
+      const cabecalho = ["DATA", "PROCESSO", "SUPERVISOR", "EQUIPE", "VEICULO", "EQUIPAMENTO", "ESTRUTURA_EQUIPE", "EFETIVO_EST", "STATUS"];
+      const linhas = lista.map(r => [r.dt, r.proc, r.sup, r.eq, r.veic, r.equip, r.estEq, r.qtdColab, r.statusKey]
         .map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(";"));
-      const blob = new Blob(["\uFEFF" + [cabecalho.join(";"), ...linhas].join("\n")], { type: "text/csv;charset=utf-8;" });
+      const blob = new Blob(["﻿" + [cabecalho.join(";"), ...linhas].join("
+")], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `estrutura_processo_ellca_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.download = `estrutura_processo_master_ellca_${new Date().toISOString().slice(0, 10)}.csv`;
       a.click();
       URL.revokeObjectURL(url);
     });
@@ -2827,6 +3064,8 @@
         if (ultimoEstado) renderizarTabela(ultimoEstado.filtrados);
       });
     });
+
+    configurarSimulador();
   }
 
   document.querySelectorAll(".card-3d-wrap").forEach(wrap => {
@@ -2836,8 +3075,8 @@
       const rect = wrap.getBoundingClientRect();
       const nx = (e.clientX - rect.left) / rect.width - 0.5;
       const ny = (e.clientY - rect.top) / rect.height - 0.5;
-      surface.style.setProperty("--ry", `${(nx * 1.8).toFixed(2)}deg`);
-      surface.style.setProperty("--rx", `${(-ny * 1.8).toFixed(2)}deg`);
+      surface.style.setProperty("--ry", `${(nx * 1.6).toFixed(2)}deg`);
+      surface.style.setProperty("--rx", `${(-ny * 1.6).toFixed(2)}deg`);
     });
     wrap.addEventListener("mouseleave", () => {
       surface.style.setProperty("--ry", "0deg");
@@ -2909,21 +3148,23 @@
 
     document.getElementById("buscaRapida").addEventListener("input", atualizarDashboard);
 
-    document.getElementById("btnLimparFiltros").addEventListener("click", () => {
-      const datasUnicas = multiFiltros.data.disponiveis.map(d => d.valor);
-      const dataPadrao = datasUnicas.length ? [datasUnicas[datasUnicas.length - 1]] : [];
-      renderizarOpcoesMulti("data", multiFiltros.data.disponiveis, dataPadrao);
-      renderizarOpcoesMulti("processo", multiFiltros.processo.disponiveis);
-      renderizarOpcoesMulti("supervisor", multiFiltros.supervisor.disponiveis);
-      renderizarOpcoesMulti("veiculo", multiFiltros.veiculo.disponiveis);
-      renderizarOpcoesMulti("status", STATUS_OPCOES);
-      document.getElementById("buscaRapida").value = "";
-      quickStatusFiltro = "ALL";
-      document.querySelectorAll("#quickStatusPills .quick-pill-btn").forEach(b => {
-        b.classList.toggle("active", b.getAttribute("data-qstatus") === "ALL");
-      });
-      atualizarDashboard();
+    document.getElementById("btnLimparFiltros").addEventListener("click", resetarFiltrosPadrao);
+  }
+
+  function resetarFiltrosPadrao() {
+    const datasUnicas = multiFiltros.data.disponiveis.map(d => d.valor);
+    const dataPadrao = datasUnicas.length ? [datasUnicas[datasUnicas.length - 1]] : [];
+    renderizarOpcoesMulti("data", multiFiltros.data.disponiveis, dataPadrao);
+    renderizarOpcoesMulti("processo", multiFiltros.processo.disponiveis);
+    renderizarOpcoesMulti("supervisor", multiFiltros.supervisor.disponiveis);
+    renderizarOpcoesMulti("veiculo", multiFiltros.veiculo.disponiveis);
+    renderizarOpcoesMulti("status", STATUS_OPCOES);
+    document.getElementById("buscaRapida").value = "";
+    quickStatusFiltro = "ALL";
+    document.querySelectorAll("#quickStatusPills .quick-pill-btn").forEach(b => {
+      b.classList.toggle("active", b.getAttribute("data-qstatus") === "ALL");
     });
+    atualizarDashboard();
   }
 
   function fecharTodosDropdownsMulti() {
@@ -2984,6 +3225,48 @@
       return new Set(st.disponiveis.map(o => String(o.valor)));
     }
     return st.selecionados;
+  }
+
+  function renderizarChipsFiltrosAtivos() {
+    const bar = document.getElementById("activeFiltersBar");
+    const chips = [];
+    const busca = document.getElementById("buscaRapida").value.trim();
+
+    ["data", "processo", "supervisor", "veiculo", "status"].forEach(campo => {
+      const st = multiFiltros[campo];
+      if (st.disponiveis.length > 0 && st.selecionados.size > 0 && st.selecionados.size < st.disponiveis.length) {
+        const rotulos = st.disponiveis.filter(o => st.selecionados.has(String(o.valor))).map(o => o.rotulo);
+        chips.push({ campo, texto: `${campo.toUpperCase()}: ${rotulos.join(", ")}` });
+      }
+    });
+
+    if (busca) {
+      chips.push({ campo: "busca", texto: `BUSCA: "${busca}"` });
+    }
+
+    if (!chips.length) {
+      bar.classList.remove("has-filters");
+      bar.innerHTML = "";
+      return;
+    }
+
+    bar.classList.add("has-filters");
+    bar.innerHTML = `<span class="card-header-sub" style="margin-right:4px;">Filtros ativos:</span>` +
+      chips.map(c => `<span class="filter-chip">${c.texto}<button type="button" data-clear-chip="${c.campo}" title="Remover filtro">×</button></span>`).join("");
+
+    bar.querySelectorAll("[data-clear-chip]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const alvo = btn.getAttribute("data-clear-chip");
+        if (alvo === "busca") {
+          document.getElementById("buscaRapida").value = "";
+        } else {
+          const st = multiFiltros[alvo];
+          st.selecionados = new Set(st.disponiveis.map(o => String(o.valor)));
+          sincronizarCheckboxesMulti(alvo);
+        }
+        atualizarDashboard();
+      });
+    });
   }
 
   function processarMatriz(matriz, ultimaAttCache = "") {
@@ -3096,6 +3379,8 @@
   }
 
   function atualizarDashboard() {
+    renderizarChipsFiltrosAtivos();
+
     const datasAtivas = obterValoresAtivosMulti("data");
     const procsAtivos = obterValoresAtivosMulti("processo");
     const supsAtivos = obterValoresAtivosMulti("supervisor");
@@ -3127,29 +3412,6 @@
     const oficinaPct = total > 0 ? (oficina / total) * 100 : 0;
     const datasUnicasFiltradas = [...new Set(filtrados.map(r => r.dt).filter(Boolean))];
 
-    document.querySelector("#badgeDatasRef span").textContent =
-      `${datasUnicasFiltradas.length} ${datasUnicasFiltradas.length === 1 ? "Data Filtrada" : "Datas Filtradas"}`;
-    document.querySelector("#badgeEquipesAtivas span").textContent =
-      `${ativo} Equipes Ativas`;
-
-    const heroScoreEl = document.getElementById("heroReadinessScore");
-    heroScoreEl.textContent = `${dispNum.toFixed(1).replace(".", ",")}%`;
-    heroScoreEl.style.color = dispNum >= 85 ? "var(--accent-emerald)" : (dispNum >= 70 ? "var(--accent-amber)" : "var(--accent-rose)");
-    document.getElementById("heroReadinessDetail").textContent = `${ativo} ativas · ${indisp} indisponíveis`;
-
-    animarNumero(document.getElementById("kpiTotal"), total);
-    animarNumero(document.getElementById("kpiAtivo"), ativo);
-    animarNumero(document.getElementById("kpiOficina"), oficina);
-    animarNumero(document.getElementById("kpiFeriasMob"), ferias + mob);
-    animarNumero(document.getElementById("kpiHeadcount"), colabAtivos);
-
-    document.getElementById("pillsTotal").innerHTML = `<span class="pill-up">Ativo: ${ativo}</span><span class="pill-warn">Mobilizar: ${mob}</span>`;
-    document.getElementById("pillsAtivo").innerHTML = `<span>Disponibilidade</span><span class="pill-up">${dispNum.toFixed(1).replace(".", ",")}%</span>`;
-    document.getElementById("badgePctOficina").textContent = `${oficinaPct.toFixed(1).replace(".", ",")}%`;
-    document.getElementById("pillsFeriasMob").innerHTML = `<span class="pill-info">Férias: ${ferias}</span><span class="pill-down">Mobilizar: ${mob}</span>`;
-    document.getElementById("badgeMediaColab").textContent = `${mediaColab.toFixed(1).replace(".", ",")} / eq.`;
-    document.getElementById("badgeHeadcountTotal").textContent = `de ${colabTotal} prev.`;
-
     const baseHistorica = registros.filter(r =>
       procsAtivos.has(r.proc) &&
       supsAtivos.has(r.sup) &&
@@ -3170,6 +3432,65 @@
     });
 
     const datasOrd = Object.keys(porData).sort((a, b) => chaveDataIso(a).localeCompare(chaveDataIso(b)));
+
+    let deltaText = "0,0 p.p.";
+    let deltaColor = "var(--accent-primary)";
+    if (datasOrd.length >= 2) {
+      const ultimaD = porData[datasOrd[datasOrd.length - 1]];
+      const penultimaD = porData[datasOrd[datasOrd.length - 2]];
+      const pctUlt = ultimaD.total > 0 ? (ultimaD.ativas / ultimaD.total) * 100 : 0;
+      const pctPen = penultimaD.total > 0 ? (penultimaD.ativas / penultimaD.total) * 100 : 0;
+      const diff = pctUlt - pctPen;
+      const sinal = diff > 0 ? "+" : "";
+      deltaText = `${sinal}${diff.toFixed(1).replace(".", ",")} p.p.`;
+      deltaColor = diff > 0 ? "var(--accent-emerald)" : (diff < 0 ? "var(--accent-rose)" : "var(--accent-primary)");
+    }
+
+    const alvoEquipesSla = Math.ceil((META_SLA_PCT / 100) * total);
+    const gapEquipes = Math.max(0, alvoEquipesSla - ativo);
+    const noAlvo = dispNum >= META_SLA_PCT;
+
+    const porProc = {};
+    filtrados.forEach(r => { if (r.proc) porProc[r.proc] = (porProc[r.proc] || 0) + 1; });
+    const topProc = Object.entries(porProc).sort((a, b) => b[1] - a[1])[0];
+    const concPct = topProc && total > 0 ? ((topProc[1] / total) * 100).toFixed(0) : "0";
+
+    document.querySelector("#badgeDatasRef span").textContent =
+      `${datasUnicasFiltradas.length} ${datasUnicasFiltradas.length === 1 ? "Data Filtrada" : "Datas Filtradas"}`;
+    document.querySelector("#badgeEquipesAtivas span").textContent =
+      `${ativo} Equipes Ativas`;
+
+    const heroScoreEl = document.getElementById("heroReadinessScore");
+    heroScoreEl.textContent = `${dispNum.toFixed(1).replace(".", ",")}%`;
+    heroScoreEl.style.color = dispNum >= META_SLA_PCT ? "var(--accent-emerald)" : (dispNum >= 70 ? "var(--accent-amber)" : "var(--accent-rose)");
+    document.getElementById("heroReadinessDetail").textContent = `${ativo} ativas · ${indisp} indisponíveis`;
+
+    const heroDeltaEl = document.getElementById("heroDeltaScore");
+    heroDeltaEl.textContent = deltaText;
+    heroDeltaEl.style.color = deltaColor;
+    document.getElementById("heroSlaStatus").textContent = noAlvo
+      ? `Meta SLA Batida (≥ ${META_SLA_PCT.toFixed(0)}%)`
+      : `Abaixo da Meta (-${(META_SLA_PCT - dispNum).toFixed(1).replace(".", ",")} p.p.)`;
+
+    animarNumero(document.getElementById("kpiTotal"), total);
+    animarNumero(document.getElementById("kpiAtivo"), ativo);
+    animarNumero(document.getElementById("kpiOficina"), oficina);
+    animarNumero(document.getElementById("kpiFeriasMob"), ferias + mob);
+    animarNumero(document.getElementById("kpiHeadcount"), colabAtivos);
+    document.getElementById("kpiGapMeta").textContent = noAlvo ? "0 eq." : `${gapEquipes} eq.`;
+
+    const badgeSla = document.getElementById("badgeSlaStatus");
+    badgeSla.textContent = noAlvo ? "NO ALVO" : "GAP ATIVO";
+    badgeSla.className = (noAlvo ? "pill-up" : "pill-down") + " tabular";
+    document.getElementById("badgeConcentracao").textContent = topProc ? `${topProc[0].slice(0, 12)}: ${concPct}%` : "Top Proc: —";
+
+    document.getElementById("pillsTotal").innerHTML = `<span class="pill-up">Ativo: ${ativo}</span><span class="pill-warn">Mobilizar: ${mob}</span>`;
+    document.getElementById("pillsAtivo").innerHTML = `<span>Disponibilidade</span><span class="pill-up">${dispNum.toFixed(1).replace(".", ",")}%</span>`;
+    document.getElementById("badgePctOficina").textContent = `${oficinaPct.toFixed(1).replace(".", ",")}%`;
+    document.getElementById("pillsFeriasMob").innerHTML = `<span class="pill-info">Férias: ${ferias}</span><span class="pill-down">Mobilizar: ${mob}</span>`;
+    document.getElementById("badgeMediaColab").textContent = `${mediaColab.toFixed(1).replace(".", ",")} / eq.`;
+    document.getElementById("badgeHeadcountTotal").textContent = `de ${colabTotal} prev.`;
+
     renderizarSparkline("sparkTotal", datasOrd.map(d => porData[d].total), "#0ea5e9");
     renderizarSparkline("sparkAtivo", datasOrd.map(d => porData[d].ativas), "#10b981");
     renderizarSparkline("sparkOficina", datasOrd.map(d => porData[d].oficina), "#f59e0b");
@@ -3189,6 +3510,8 @@
     ultimoEstado = { filtrados, total, ativo, oficina, ferias, mob, indisp, dispNum, colabAtivos, colabTotal };
 
     atualizarTextoIA();
+    renderizarFilaDecisao(filtrados, oficina, mob, ferias, gapEquipes);
+    recalcularSimulacao();
     renderizarMatrizProcessos(filtrados);
     renderizarGraficoEvolucao(datasOrd, porData, total, dispNum);
     renderizarAneisStatus(total, ativo, oficina, ferias, mob);
@@ -3199,28 +3522,86 @@
     renderizarTabela(filtrados);
   }
 
+  function renderizarFilaDecisao(filtrados, oficina, mob, ferias, gapEquipes) {
+    const fila = document.getElementById("filaDecisaoGerencial");
+    const itens = [];
+
+    if (oficina > 0) {
+      itens.push({
+        status: "OFICINA",
+        badgeClass: "pill-warn",
+        badgeTxt: `${oficina} em Oficina`,
+        desc: "Priorizar liberação de manutenção preventiva/corretiva"
+      });
+    }
+    if (mob > 0) {
+      itens.push({
+        status: "MOBILIZAR",
+        badgeClass: "pill-down",
+        badgeTxt: `${mob} Mobilizar`,
+        desc: "Acelerar documentação/ASO para entrada em campo"
+      });
+    }
+    if (ferias > 0) {
+      itens.push({
+        status: "FERIAS",
+        badgeClass: "pill-info",
+        badgeTxt: `${ferias} em Férias`,
+        desc: "Verificar cobertura de escopo e escalas de substituição"
+      });
+    }
+    if (!itens.length) {
+      itens.push({
+        status: "ATIVO",
+        badgeClass: "pill-up",
+        badgeTxt: "100% Sem Gargalos",
+        desc: `Todas as ${filtrados.length} equipes no recorte estão operacionais`
+      });
+    }
+
+    fila.innerHTML = itens.slice(0, 3).map(it => `
+      <div class="action-queue-item" data-jump-status="${it.status}" title="Clique para filtrar este status na tabela">
+        <span style="color:var(--text-secondary); font-weight:600;">${it.desc}</span>
+        <span class="${it.badgeClass}" style="flex-shrink:0;">${it.badgeTxt}</span>
+      </div>
+    `).join("");
+
+    fila.querySelectorAll("[data-jump-status]").forEach(el => {
+      el.addEventListener("click", () => {
+        const st = el.getAttribute("data-jump-status");
+        quickStatusFiltro = st;
+        document.querySelectorAll("#quickStatusPills .quick-pill-btn").forEach(b => {
+          b.classList.toggle("active", b.getAttribute("data-qstatus") === st);
+        });
+        if (ultimoEstado) renderizarTabela(ultimoEstado.filtrados);
+        document.getElementById("corpoTabela").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    });
+  }
+
   function renderizarMatrizProcessos(filtrados) {
     const mapa = {};
     filtrados.forEach(r => {
       const p = r.proc || "OUTROS";
-      if (!mapa[p]) mapa[p] = { total: 0, ativas: 0, oficina: 0, feriasMob: 0 };
+      if (!mapa[p]) mapa[p] = { total: 0, ativas: 0, oficina: 0, feriasMob: 0, colabAtivos: 0 };
       mapa[p].total += 1;
       mapa[p].ativas += r.ativo;
       mapa[p].oficina += r.oficina;
       mapa[p].feriasMob += (r.ferias + r.mob);
+      if (r.ativo > 0) mapa[p].colabAtivos += r.qtdColab;
     });
 
     const linhas = Object.entries(mapa).sort((a, b) => b[1].total - a[1].total);
     const tbody = document.getElementById("corpoMatrizProcessos");
 
     if (!linhas.length) {
-      tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:12px; color:var(--text-muted);">Sem processos no filtro atual.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:12px; color:var(--text-muted);">Sem processos no filtro atual.</td></tr>`;
       return;
     }
 
     tbody.innerHTML = linhas.map(([proc, d]) => {
       const pct = d.total > 0 ? (d.ativas / d.total) * 100 : 0;
-      const corBarra = pct >= 85 ? "#10b981" : (pct >= 70 ? "#f59e0b" : "#ef4444");
+      const corBarra = pct >= META_SLA_PCT ? "#10b981" : (pct >= 70 ? "#f59e0b" : "#ef4444");
       return `
         <tr data-matrix-proc="${proc}">
           <td style="font-weight:800; color:var(--text-primary);">${proc}</td>
@@ -3228,6 +3609,7 @@
           <td class="c-emerald" style="font-weight:700;">${d.ativas}</td>
           <td style="color:var(--accent-amber);">${d.oficina}</td>
           <td>${d.feriasMob}</td>
+          <td>${d.colabAtivos}</td>
           <td>
             <span class="sla-bar-bg"><span class="sla-bar-fill" style="width:${pct.toFixed(0)}%; background:${corBarra};"></span></span>
             <strong style="color:${corBarra};">${pct.toFixed(0)}%</strong>
@@ -3252,7 +3634,7 @@
 
     const leituras = [
       `<strong>Síntese Executiva:</strong> Capacidade ativa de <strong>${ativo} equipes</strong> (~<strong>${colabAtivos} colaboradores</strong> em campo), atingindo <strong>${dispNum.toFixed(1).replace(".", ",")}%</strong> de prontidão sobre ${total} mapeadas. O processo <strong>${nomeTopProc}</strong> concentra ${qtdTopProc} frentes.`,
-      `<strong>Gargalos Operacionais & Mobilização:</strong> Existem <strong>${oficina} veículos em oficina</strong>, <strong>${ferias} equipes em férias</strong> e <strong>${mob} em mobilização</strong>. Liberar a fila de oficina eleva imediatamente o SLA operacional.`,
+      `<strong>Gargalos Operacionais & Mobilização:</strong> Existem <strong>${oficina} veículos em oficina</strong>, <strong>${ferias} equipes em férias</strong> e <strong>${mob} em mobilização</strong>. Use o <em>Simulador What-If</em> no topo para projetar o ganho de SLA.`,
       `<strong>Governança & Supervisão:</strong> Clique em qualquer linha da <em>Matriz por Processo</em> ou em um <em>Supervisor</em> para isolar o desempenho da carteira e inspecionar cada equipe.`
     ];
 
@@ -3336,7 +3718,7 @@
     document.getElementById("valorDestaqueCurva").textContent = `${total} ${total === 1 ? "equipe" : "equipes"}`;
     const badgeDisp = document.getElementById("badgeDispCurva");
     badgeDisp.textContent = `${dispNum.toFixed(1).replace(".", ",")}% ativas`;
-    badgeDisp.className = (dispNum >= 85 ? "pill-up" : "pill-warn") + " tabular";
+    badgeDisp.className = (dispNum >= META_SLA_PCT ? "pill-up" : "pill-warn") + " tabular";
 
     const maxVal = Math.max(0, ...serieAtivas, ...serieIndisp);
 

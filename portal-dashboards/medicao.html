@@ -1,1 +1,3172 @@
-..
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="obsidian">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Medição Gerencial — Meta Prevista vs. Realizado &amp; Faturado | ELLCA</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+  <style>
+    :root,
+    :root[data-theme="obsidian"] {
+      --bp-bg-deep: #04070e;
+      --bp-bg-mid: #0a1b38;
+      --bp-bg-accent: #102a56;
+      --bp-surface: rgba(12, 18, 32, 0.78);
+      --bp-surface-solid: #0f172a;
+      --bp-surface-hover: rgba(30, 41, 59, 0.85);
+      --bp-gelo: #f8fafc;
+      --bp-gelo-soft: #cbd5e1;
+      --bp-muted: #94a3b8;
+      --bp-borda-gelo: rgba(148, 163, 184, 0.18);
+      --bp-borda-glow: rgba(56, 189, 248, 0.42);
+      --bp-azul-glow: #38bdf8;
+      --bp-azul-royal: #2563eb;
+      --bp-emerald-glow: #10b981;
+      --bp-amber-glow: #f59e0b;
+      --bp-rose: #f43f5e;
+      --bp-gauge-track: rgba(30, 41, 59, 0.8);
+      --bp-gauge-stop-0: #1e3a8a;
+      --bp-gauge-stop-1: #2563eb;
+      --bp-gauge-stop-2: #0284c7;
+      --bp-gauge-stop-3: #38bdf8;
+      --bp-shadow-card: 0 12px 32px rgba(2, 6, 23, 0.55);
+      --space-xs: 6px;
+      --space-sm: 10px;
+      --space-md: 14px;
+      --space-lg: 18px;
+      --fs-xs: 11px;
+      --fs-sm: 12px;
+      --fs-md: 14px;
+      --fs-lg: 16px;
+    }
+
+    :root[data-theme="glacier"] {
+      --bp-bg-deep: #eef4fb;
+      --bp-bg-mid: #e2ecf9;
+      --bp-bg-accent: #dbeafe;
+      --bp-surface: rgba(255, 255, 255, 0.88);
+      --bp-surface-solid: #ffffff;
+      --bp-surface-hover: #f1f5f9;
+      --bp-gelo: #0f172a;
+      --bp-gelo-soft: #334155;
+      --bp-muted: #64748b;
+      --bp-borda-gelo: rgba(15, 23, 42, 0.12);
+      --bp-borda-glow: rgba(2, 132, 199, 0.4);
+      --bp-azul-glow: #0284c7;
+      --bp-azul-royal: #1d4ed8;
+      --bp-emerald-glow: #059669;
+      --bp-amber-glow: #d97706;
+      --bp-rose: #e11d48;
+      --bp-gauge-track: rgba(203, 213, 225, 0.7);
+      --bp-gauge-stop-0: #93c5fd;
+      --bp-gauge-stop-1: #3b82f6;
+      --bp-gauge-stop-2: #0284c7;
+      --bp-gauge-stop-3: #0369a1;
+      --bp-shadow-card: 0 10px 26px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 12% 10%, var(--bp-bg-accent) 0%, var(--bp-bg-mid) 38%, var(--bp-bg-deep) 100%);
+      color: var(--bp-gelo);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .c-emerald { color: var(--bp-emerald-glow) !important; }
+    .c-amber { color: var(--bp-amber-glow) !important; }
+    .c-rose { color: var(--bp-rose) !important; }
+    .c-blue { color: var(--bp-azul-glow) !important; }
+
+    .dashboard-container {
+      max-width: 1580px;
+      margin: 0 auto;
+      padding: 14px 18px 26px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    body.menu-hidden .top-navbar-collapse,
+    body.menu-hidden .filters-collapse { display: none !important; }
+
+    /* TOP NAVBAR */
+    .top-navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 10px 16px;
+      border-radius: 14px;
+      background: var(--bp-surface);
+      border: 1px solid var(--bp-borda-gelo);
+      backdrop-filter: blur(14px);
+      box-shadow: var(--bp-shadow-card);
+    }
+
+    .nav-brand-side { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .brand-logo { display: inline-flex; align-items: center; text-decoration: none; }
+    .brand-logo img { height: 28px; width: auto; }
+    .brand-fallback { display: inline-flex; align-items: center; gap: 6px; font-weight: 900; font-size: 16px; color: var(--bp-gelo); letter-spacing: 0.5px; }
+
+    .module-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: var(--bp-azul-glow);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+
+    .module-pill .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--bp-azul-glow);
+      box-shadow: 0 0 8px var(--bp-azul-glow);
+    }
+
+    .user-avatar-ring {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--bp-azul-royal), var(--bp-azul-glow));
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
+    }
+
+    .nav-links-side { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .top-nav-link {
+      text-decoration: none;
+      color: var(--bp-muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 7px 11px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .top-nav-link:hover,
+    .top-nav-link.active {
+      color: var(--bp-gelo);
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    .btn-portal-menu {
+      background: linear-gradient(135deg, var(--bp-azul-royal), var(--bp-azul-glow));
+      color: #ffffff;
+      border: none;
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-back-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--bp-borda-gelo);
+      background: var(--bp-surface-solid);
+      color: var(--bp-gelo);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    /* HERO BANNER */
+    .hero-banner {
+      padding: 16px 20px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(16, 42, 86, 0.72) 0%, var(--bp-surface) 100%);
+      border: 1px solid var(--bp-borda-gelo);
+      box-shadow: var(--bp-shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    :root[data-theme="glacier"] .hero-banner {
+      background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+    }
+
+    .hero-top-split { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .hero-title-row { display: flex; align-items: center; gap: 14px; }
+
+    .hero-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--bp-azul-royal), var(--bp-azul-glow));
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+      flex-shrink: 0;
+    }
+
+    .hero-main-title { font-size: 18px; font-weight: 900; letter-spacing: -0.3px; color: var(--bp-gelo); }
+    .hero-subtitle { font-size: 12px; color: var(--bp-muted); margin-top: 2px; }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: var(--bp-emerald-glow);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .hero-actions-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .hero-btn {
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--bp-borda-gelo);
+      background: var(--bp-surface-solid);
+      color: var(--bp-gelo);
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .hero-btn:hover { border-color: var(--bp-borda-glow); transform: translateY(-1px); }
+    .hero-btn:disabled { opacity: 0.65; cursor: wait; }
+    .hero-btn.guide-btn { background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.35); color: var(--bp-azul-glow); }
+    .hero-btn.pdf-solid { background: linear-gradient(135deg, #dc2626, #e11d48); border-color: transparent; color: #ffffff; box-shadow: 0 4px 14px rgba(225, 29, 72, 0.35); }
+    .hero-btn.emerald-solid { background: linear-gradient(135deg, #059669, #10b981); border-color: transparent; color: #ffffff; }
+    .hero-btn.gelo-solid { background: linear-gradient(135deg, var(--bp-azul-royal), var(--bp-azul-glow)); border-color: transparent; color: #ffffff; }
+    .hero-btn.amber-outline { border-color: rgba(245, 158, 11, 0.45); color: var(--bp-amber-glow); }
+
+    /* FILTERS PANEL */
+    .filters-panel {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--bp-surface);
+      border: 1px solid var(--bp-borda-gelo);
+      box-shadow: var(--bp-shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+      z-index: 30;
+    }
+
+    .filters-grid-top { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .filters-grid-bottom { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    .filter-field { display: flex; flex-direction: column; gap: 5px; position: relative; }
+
+    .filter-field label {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--bp-muted);
+      letter-spacing: 0.4px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .filter-control,
+    .multi-select-trigger {
+      width: 100%;
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 9px;
+      border: 1px solid var(--bp-borda-gelo);
+      background: var(--bp-surface-solid);
+      color: var(--bp-gelo);
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .multi-select-trigger span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .multi-select-trigger.open, .filter-control:focus { border-color: var(--bp-azul-glow); }
+
+    .multi-select-dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 5px);
+      left: 0;
+      min-width: 220px;
+      width: 100%;
+      background: var(--bp-surface-solid);
+      border: 1px solid var(--bp-borda-glow);
+      border-radius: 11px;
+      padding: 8px;
+      box-shadow: 0 14px 32px rgba(2, 6, 23, 0.7);
+      z-index: 90;
+    }
+
+    .multi-select-dropdown.open { display: block; }
+
+    .multi-select-actions {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 7px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--bp-borda-gelo);
+    }
+
+    .multi-select-mini-btn {
+      flex: 1;
+      padding: 4px 6px;
+      border-radius: 6px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--bp-azul-glow);
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .multi-select-mini-btn.uncheck { border-color: var(--bp-borda-gelo); background: transparent; color: var(--bp-muted); }
+
+    .multi-select-list { max-height: 195px; overflow-y: auto; display: flex; flex-direction: column; gap: 3px; }
+
+    .multi-select-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 6px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      color: var(--bp-gelo);
+      cursor: pointer;
+    }
+
+    .multi-select-option:hover { background: rgba(56, 189, 248, 0.12); }
+    .multi-select-option span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .btn-clear-filters {
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 9px;
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      background: rgba(244, 63, 94, 0.12);
+      color: var(--bp-rose);
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dias-badges-group { display: flex; align-items: center; gap: 8px; margin-left: auto; flex-wrap: wrap; }
+
+    .dias-badge-item {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 9px;
+      background: rgba(37, 99, 235, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: var(--bp-azul-glow);
+      font-size: 11.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .dias-badge-item.worked {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.3);
+      color: var(--bp-emerald-glow);
+    }
+
+    /* MAIN GRID & CARDS */
+    .main-grid { display: grid; grid-template-columns: 1.85fr 1fr; gap: 16px; align-items: stretch; }
+    .left-column, .right-column { display: flex; flex-direction: column; gap: 14px; }
+    .top-kpis-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .exec-strip-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .mid-charts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .bottom-two-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+
+    .card-3d-wrap { perspective: 1000px; display: flex; flex-direction: column; }
+
+    .card-surface {
+      flex: 1;
+      border-radius: 15px;
+      background: var(--bp-surface);
+      border: 1px solid var(--bp-borda-gelo);
+      box-shadow: var(--bp-shadow-card);
+      backdrop-filter: blur(12px);
+      transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+      transition: transform 0.18s ease, border-color 0.2s ease;
+    }
+
+    .card-surface:hover { border-color: var(--bp-borda-glow); }
+    .card-body { padding: 15px 16px; height: 100%; display: flex; flex-direction: column; }
+
+    .kpi-label-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--bp-muted);
+      margin-bottom: 8px;
+    }
+
+    .kpi-icon-pill {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--bp-azul-glow);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+    }
+
+    .kpi-icon-pill.royal { background: rgba(37, 99, 235, 0.2); color: #60a5fa; }
+    .kpi-icon-pill.emerald { background: rgba(16, 185, 129, 0.16); color: var(--bp-emerald-glow); }
+    .kpi-icon-pill.amber { background: rgba(245, 158, 11, 0.16); color: var(--bp-amber-glow); }
+
+    .kpi-val-main { font-size: 21px; font-weight: 900; letter-spacing: -0.4px; color: var(--bp-gelo); margin-bottom: 8px; }
+    .kpi-footer-meta { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--bp-muted); margin-top: auto; }
+
+    .pill-up { padding: 2px 8px; border-radius: 999px; background: rgba(16, 185, 129, 0.16); color: var(--bp-emerald-glow); font-size: 10.5px; font-weight: 800; }
+    .pill-warn { padding: 2px 8px; border-radius: 999px; background: rgba(245, 158, 11, 0.16); color: var(--bp-amber-glow); font-size: 10.5px; font-weight: 800; }
+    .pill-down { padding: 2px 8px; border-radius: 999px; background: rgba(244, 63, 94, 0.16); color: var(--bp-rose); font-size: 10.5px; font-weight: 800; }
+
+    .card-header-title { font-size: 13.5px; font-weight: 800; color: var(--bp-gelo); }
+    .card-header-sub { font-size: 11px; font-weight: 600; color: var(--bp-muted); }
+
+    .chart-header-bar { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+    .line-legend-inline { display: flex; align-items: center; gap: 14px; font-size: 11px; color: var(--bp-muted); margin-top: 5px; flex-wrap: wrap; }
+    .line-legend-inline i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; }
+    .dot-blue { background: var(--bp-azul-glow); }
+    .dot-emerald { background: var(--bp-emerald-glow); }
+    .dot-prev { background: var(--bp-muted); }
+
+    .btn-chart-label {
+      padding: 5px 9px;
+      border-radius: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--bp-azul-glow);
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn-chart-label.off { border-color: var(--bp-borda-gelo); background: transparent; color: var(--bp-muted); }
+
+    .seg-group {
+      display: inline-flex;
+      background: var(--bp-surface-solid);
+      border: 1px solid var(--bp-borda-gelo);
+      border-radius: 9px;
+      padding: 2px;
+    }
+
+    .seg-btn {
+      padding: 5px 10px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--bp-muted);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .seg-btn.active { background: linear-gradient(135deg, var(--bp-azul-royal), var(--bp-azul-glow)); color: #ffffff; }
+
+    /* AI BOX */
+    .ai-box {
+      margin: 10px 0 12px 0;
+      padding: 11px 12px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.08);
+      border-left: 3px solid var(--bp-azul-glow);
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--bp-gelo-soft);
+    }
+
+    .btn-ai-refresh {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--bp-azul-glow);
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    /* STATUS / PROCESSOS PAINEL LATERAL */
+    .status-spotlight {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: rgba(37, 99, 235, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      margin-bottom: 10px;
+    }
+
+    .status-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--bp-borda-gelo);
+      background: rgba(56, 189, 248, 0.03);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .status-item:hover { background: rgba(56, 189, 248, 0.09); border-color: var(--bp-borda-glow); }
+    .status-item.active { background: rgba(56, 189, 248, 0.16); border-color: var(--bp-azul-glow); }
+
+    /* GAUGE & RINGS */
+    .gauge-box { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+    .gauge-svg-wrap { position: relative; display: flex; justify-content: center; align-items: center; }
+    #gaugeArcPath { transition: stroke-dashoffset 0.6s ease; }
+    .gauge-center-txt { position: absolute; bottom: 14px; text-align: center; }
+    .gauge-pct { font-size: 28px; font-weight: 900; color: var(--bp-gelo); line-height: 1; }
+    .gauge-sub { font-size: 10.5px; color: var(--bp-muted); margin-top: 3px; }
+
+    .gauge-bottom-pair {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      text-align: center;
+      padding-top: 8px;
+      border-top: 1px solid var(--bp-borda-gelo);
+      font-size: 13px;
+    }
+
+    .rings-widget-wrap { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    .rings-canvas-box { position: relative; height: 175px; width: 100%; }
+    .rings-center-label { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; }
+    .rings-center-val { font-size: 14px; font-weight: 900; color: var(--bp-gelo); }
+    .rings-center-sub { font-size: 9.5px; color: var(--bp-muted); }
+
+    .rings-bottom-legend { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding-top: 8px; border-top: 1px solid var(--bp-borda-gelo); }
+    .ring-leg-val { font-size: 12px; font-weight: 800; color: var(--bp-gelo); }
+    .ring-leg-name { display: flex; align-items: center; gap: 5px; font-size: 10px; color: var(--bp-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ring-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+
+    /* TABLE */
+    .table-wrap { position: relative; overflow-x: auto; border-radius: 11px; border: 1px solid var(--bp-borda-gelo); }
+    .table-watermark { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; opacity: 0.04; z-index: 0; }
+    .table-watermark-inner img { max-height: 130px; }
+    .table-watermark-fallback { font-size: 56px; font-weight: 900; letter-spacing: 6px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 11.5px; position: relative; z-index: 1; }
+
+    thead th {
+      background: rgba(16, 42, 86, 0.55);
+      color: var(--bp-azul-glow);
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 10.5px;
+      padding: 10px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--bp-borda-gelo);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    :root[data-theme="glacier"] thead th { background: #e2e8f0; color: #0f172a; }
+
+    tbody td { padding: 8px 10px; border-bottom: 1px solid var(--bp-borda-gelo); color: var(--bp-gelo); white-space: nowrap; }
+    tbody tr:hover { background: rgba(56, 189, 248, 0.07); }
+
+    tfoot td {
+      padding: 10px 10px;
+      font-weight: 900;
+      background: rgba(37, 99, 235, 0.14);
+      color: var(--bp-gelo);
+      border-top: 1px solid var(--bp-borda-glow);
+      white-space: nowrap;
+    }
+
+    th.num, td.num { text-align: right; }
+
+    .status-chip {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .status-chip.atingida { background: rgba(16, 185, 129, 0.16); color: var(--bp-emerald-glow); }
+    .status-chip.alerta { background: rgba(245, 158, 11, 0.16); color: var(--bp-amber-glow); }
+    .status-chip.abaixo { background: rgba(244, 63, 94, 0.16); color: var(--bp-rose); }
+
+    /* TOOLTIP & POPOVER (?) */
+    #ellcaModernTooltip {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.14s ease, transform 0.14s ease;
+      background: var(--bp-surface-solid);
+      border: 1px solid var(--bp-borda-glow);
+      border-radius: 11px;
+      padding: 9px 12px;
+      min-width: 195px;
+      box-shadow: 0 14px 30px rgba(2, 6, 23, 0.65);
+      font-size: 11.5px;
+      color: var(--bp-gelo);
+    }
+
+    #ellcaModernTooltip.visible { opacity: 1; transform: translateY(0); }
+
+    .tt-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 11px;
+      color: var(--bp-azul-glow);
+      padding-bottom: 5px;
+      margin-bottom: 5px;
+      border-bottom: 1px solid var(--bp-borda-gelo);
+    }
+
+    .tt-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 3px 0; }
+    .tt-label-wrap { display: inline-flex; align-items: center; gap: 6px; color: var(--bp-muted); }
+    .tt-dot { width: 7px; height: 7px; border-radius: 50%; }
+    .tt-val { font-weight: 800; }
+
+    .help-trigger-btn {
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--bp-azul-glow);
+      font-size: 10px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: help;
+      transition: all 0.15s ease;
+    }
+
+    .help-trigger-btn:hover,
+    .help-trigger-btn.active { background: var(--bp-azul-glow); color: #04070e; transform: scale(1.1); }
+
+    #ellcaHelpPopover {
+      position: fixed;
+      z-index: 9998;
+      width: 345px;
+      max-width: calc(100vw - 24px);
+      background: var(--bp-surface-solid);
+      border: 1px solid var(--bp-borda-glow);
+      border-radius: 13px;
+      padding: 13px 14px;
+      box-shadow: 0 18px 40px rgba(2, 6, 23, 0.78);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(6px);
+      transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
+    }
+
+    #ellcaHelpPopover.visible { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0); }
+    .hp-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .hp-badge { font-size: 10px; font-weight: 800; color: var(--bp-azul-glow); text-transform: uppercase; }
+    .hp-close { background: transparent; border: none; color: var(--bp-muted); cursor: pointer; font-size: 12px; }
+    .hp-title { font-size: 13px; font-weight: 800; color: var(--bp-gelo); margin-bottom: 5px; }
+    .hp-desc { font-size: 11.5px; line-height: 1.45; color: var(--bp-gelo-soft); margin-bottom: 8px; }
+    .hp-formula { padding: 6px 8px; border-radius: 7px; background: rgba(56, 189, 248, 0.1); border-left: 2.5px solid var(--bp-azul-glow); font-size: 10.5px; color: var(--bp-gelo); margin-bottom: 7px; }
+    .hp-tip { display: flex; align-items: flex-start; gap: 6px; font-size: 10.5px; color: var(--bp-amber-glow); }
+
+    /* MODAL & DRAWER */
+    .guide-modal-backdrop, .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(4px);
+      z-index: 9500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .guide-modal-backdrop.open, .drawer-backdrop.open { display: flex; }
+
+    .guide-modal-box {
+      width: 100%;
+      max-width: 680px;
+      background: var(--bp-surface-solid);
+      border: 1px solid var(--bp-borda-glow);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.75);
+    }
+
+    .guide-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .guide-item-card { padding: 11px 12px; border-radius: 11px; background: rgba(56, 189, 248, 0.07); border: 1px solid var(--bp-borda-gelo); }
+    .guide-item-card h4 { font-size: 12px; font-weight: 800; color: var(--bp-azul-glow); margin-bottom: 5px; display: flex; align-items: center; gap: 6px; }
+    .guide-item-card p { font-size: 11px; line-height: 1.45; color: var(--bp-gelo-soft); }
+
+    .side-drawer {
+      position: fixed;
+      top: 0;
+      right: -320px;
+      width: 300px;
+      height: 100vh;
+      background: var(--bp-surface-solid);
+      border-left: 1px solid var(--bp-borda-glow);
+      z-index: 9600;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: right 0.25s ease;
+    }
+
+    .side-drawer.open { right: 0; }
+
+    .portal-nav-card {
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--bp-borda-gelo);
+      background: rgba(56, 189, 248, 0.06);
+      color: var(--bp-gelo);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .portal-nav-card:hover { border-color: var(--bp-azul-glow); background: rgba(56, 189, 248, 0.14); }
+
+    /* FOOTER */
+    .ellca-official-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--bp-surface);
+      border: 1px solid var(--bp-borda-gelo);
+      font-size: 11.5px;
+      color: var(--bp-muted);
+    }
+
+    .btn-footer-support { text-decoration: none; color: var(--bp-gelo); font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+
+    /* FOLHA EXECUTIVA A4 */
+    #printExecutiveSheet { display: none; }
+
+    .rep-doc-root {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #ffffff;
+      color: #0f172a;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+      color-adjust: exact !important;
+    }
+
+    .rep-doc-root * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+      color-adjust: exact !important;
+    }
+
+    .rep-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 11px;
+      margin-bottom: 6px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #0a1b38 0%, #102a56 65%, #1d4ed8 100%) !important;
+      color: #ffffff !important;
+      border-bottom: 2.5px solid #38bdf8;
+    }
+
+    .rep-brand-box { display: flex; align-items: center; gap: 8px; }
+    .rep-brand-box img { height: 22px; width: auto; }
+    .rep-title { font-size: 10.5pt; font-weight: 900; color: #ffffff !important; letter-spacing: -0.2px; text-transform: uppercase; line-height: 1.1; }
+    .rep-sub { font-size: 6.4pt; color: #bae6fd !important; margin-top: 1px; }
+
+    .rep-meta-right {
+      text-align: right;
+      font-size: 6.1pt;
+      color: #e0f2fe !important;
+      line-height: 1.28;
+      flex-shrink: 0;
+      background: rgba(4, 7, 14, 0.28) !important;
+      padding: 4px 7px;
+      border-radius: 5px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .rep-meta-right strong { color: #ffffff !important; }
+
+    .rep-filters-bar {
+      background: #eff6ff !important;
+      border: 1px solid #bfdbfe !important;
+      border-left: 3.5px solid #2563eb !important;
+      border-radius: 5px;
+      padding: 4px 8px;
+      font-size: 6.3pt;
+      color: #1e3a8a !important;
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+
+    .rep-kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 6px; }
+    .rep-kpi-card { border: 1px solid #cbd5e1; border-top: 2.5px solid #2563eb; border-radius: 6px; padding: 4px 7px; background: #f8fafc !important; }
+    .rep-kpi-card.accent-cyan { border-top-color: #0284c7; background: #f0f9ff !important; }
+    .rep-kpi-card.accent-emerald { border-top-color: #059669; background: #ecfdf5 !important; }
+    .rep-kpi-card.accent-amber { border-top-color: #d97706; background: #fffbeb !important; }
+    .rep-kpi-lbl { font-size: 5.7pt; font-weight: 800; text-transform: uppercase; color: #475569 !important; }
+    .rep-kpi-val { font-size: 9.8pt; font-weight: 900; color: #0f172a !important; margin: 1px 0; line-height: 1.1; }
+    .rep-kpi-sub { font-size: 5.7pt; color: #475569 !important; line-height: 1.15; }
+
+    .rep-ai-summary {
+      background: #f0f9ff !important;
+      border: 1px solid #bae6fd !important;
+      border-left: 3.5px solid #0284c7 !important;
+      padding: 5px 8px;
+      border-radius: 0 5px 5px 0;
+      margin-bottom: 6px;
+      font-size: 6.5pt;
+      line-height: 1.3;
+      color: #0f172a !important;
+    }
+
+    .rep-ai-summary strong { color: #0369a1 !important; }
+
+    .rep-section-title {
+      font-size: 7.2pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #0a1b38 !important;
+      margin: 6px 0 3px 0;
+      padding: 2.5px 7px;
+      background: #e0f2fe !important;
+      border-left: 3.5px solid #0284c7 !important;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .rep-table { width: 100%; max-width: 100%; table-layout: fixed; border-collapse: collapse; margin-bottom: 6px; font-size: 6pt; }
+    .rep-table th { background: #0a1b38 !important; color: #ffffff !important; padding: 3px 3px; text-align: left; font-weight: 700; text-transform: uppercase; border: 1px solid #0a1b38 !important; word-wrap: break-word; line-height: 1.1; }
+    .rep-table td { padding: 2.2px 3px; border: 1px solid #cbd5e1 !important; color: #0f172a !important; word-wrap: break-word; line-height: 1.12; background: #ffffff !important; }
+    .rep-table tr:nth-child(even) td { background: #f1f5f9 !important; }
+    .rep-table tfoot td { background: #dbeafe !important; color: #0a1b38 !important; font-weight: 900; border-top: 1.5px solid #1d4ed8 !important; border-bottom: 1.5px solid #1d4ed8 !important; }
+    .rep-num { text-align: right !important; }
+    .rep-center { text-align: center !important; }
+
+    .rep-signatures { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; margin-top: 24px; padding-top: 8px; }
+    .rep-sign-line { border-top: 1px solid #334155 !important; padding-top: 4px; text-align: center; font-size: 6.4pt; font-weight: 700; color: #1e293b !important; }
+
+    @media print {
+      @page { size: A4 portrait; margin: 7mm; }
+      html, body {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        background-image: none !important;
+        color: #0f172a !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        color-adjust: exact !important;
+        overflow: visible !important;
+      }
+      .dashboard-container, #ellcaModernTooltip, #ellcaHelpPopover, .drawer-backdrop, .side-drawer, .guide-modal-backdrop, .help-trigger-btn {
+        display: none !important;
+      }
+      #printExecutiveSheet { display: block !important; width: 100% !important; max-width: 100% !important; margin: 0 auto !important; padding: 0 !important; }
+    }
+
+    @media (max-width: 1120px) {
+      .filters-grid-top { grid-template-columns: repeat(2, 1fr); }
+      .main-grid, .mid-charts-grid, .bottom-two-grid, .exec-strip-grid { grid-template-columns: 1fr !important; }
+      .top-kpis-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 680px) {
+      .filters-grid-top { grid-template-columns: 1fr; }
+      .guide-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="ellcaModernTooltip"></div>
+  <div id="ellcaHelpPopover" role="dialog" aria-live="polite"></div>
+
+  <!-- MODAL GUIA EXPLICATIVO -->
+  <div class="guide-modal-backdrop" id="guideModalBackdrop">
+    <div class="guide-modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:10px; border-bottom:1px solid var(--bp-borda-gelo);">
+        <div>
+          <span class="module-pill" style="margin-bottom:4px;"><span class="dot"></span> CENTRAL DE ENTENDIMENTO • ABA MEDIÇÃO</span>
+          <h2 style="font-size:16px; font-weight:900; color:var(--bp-gelo);">Como ler o Painel de Medição Gerencial</h2>
+        </div>
+        <button type="button" class="btn-back-circle" id="btnCloseGuideModal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <p style="font-size:12px; line-height:1.55; color:var(--bp-gelo-soft);">
+        Este painel lê exclusivamente a aba <strong>Medicao</strong>, consolidando <strong>META PREVISTA (R$)</strong>, <strong>REALIZADO (R$)</strong>, <strong>FATURADO (R$)</strong>, <strong>DIFERENÇA (R$)</strong>, <strong>% ATINGIMENTO</strong> e <strong>STATUS</strong> por Ano, Mês e Processo.
+      </p>
+
+      <div class="guide-grid">
+        <div class="guide-item-card">
+          <h4><i class="fa-solid fa-bullseye"></i> Meta Prevista &amp; Realizado</h4>
+          <p><strong>Meta Prevista (R$):</strong> Meta mensal definida para o processo na competência.<br><strong>Realizado (R$):</strong> Volume apurado/medido no período selecionado.</p>
+        </div>
+        <div class="guide-item-card">
+          <h4><i class="fa-solid fa-file-invoice-dollar"></i> Faturado &amp; % Atingimento</h4>
+          <p><strong>Faturado (R$):</strong> Valor efetivamente faturado/emitido na aba Medicao.<br><strong>% Atingimento:</strong> Percentual de alcance da meta prevista por linha/processo.</p>
+        </div>
+        <div class="guide-item-card">
+          <h4><i class="fa-solid fa-scale-balanced"></i> Diferença (R$) &amp; Status</h4>
+          <p><strong>Diferença (R$):</strong> Saldo financeiro registrado na coluna Diferença.<br><strong>Status:</strong> Classificação gerencial (<em>Atingida</em>, <em>Em Alerta</em>, <em>Abaixo</em>).</p>
+        </div>
+        <div class="guide-item-card">
+          <h4><i class="fa-solid fa-file-pdf"></i> Relatório PDF A4</h4>
+          <p>Baixa o PDF colorido em página única A4 com filtros ativos, 6 KPIs de medição, resumo por processo e tabela detalhada mês a mês.</p>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; margin-top:4px;">
+        <button type="button" class="hero-btn gelo-solid" id="btnOkGuideModal">
+          <i class="fa-solid fa-check"></i> ENTENDI O PAINEL
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <section id="printExecutiveSheet" class="rep-doc-root" aria-hidden="true"></section>
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+  <aside class="side-drawer" id="portalDrawer" aria-label="Navegação do Portal">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; padding-bottom:var(--space-sm); border-bottom:1px solid var(--bp-borda-gelo);">
+      <div>
+        <div class="module-pill" style="margin-bottom:var(--space-xs);"><span class="dot"></span> PORTAL ELLCA</div>
+        <h2 style="font-size:var(--fs-lg); font-weight:800; color:var(--bp-gelo);">Módulos &amp; Atalhos</h2>
+      </div>
+      <button type="button" class="btn-back-circle" id="btnClosePortalDrawer"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:var(--space-xs);">
+      <a href="home.html" class="portal-nav-card"><span><i class="fa-solid fa-house" style="color:var(--bp-azul-glow); margin-right:var(--space-xs);"></i> Home</span><i class="fa-solid fa-chevron-right" style="font-size:var(--fs-xs);"></i></a>
+      <a href="programacao.html" class="portal-nav-card"><span><i class="fa-solid fa-calendar-check" style="color:var(--bp-azul-glow); margin-right:var(--space-xs);"></i> Programação</span><i class="fa-solid fa-chevron-right" style="font-size:var(--fs-xs);"></i></a>
+      <a href="producao.html" class="portal-nav-card"><span><i class="fa-solid fa-file-invoice" style="color:var(--bp-azul-glow); margin-right:var(--space-xs);"></i> Ordem de Serviço (OS)</span><i class="fa-solid fa-chevron-right" style="font-size:var(--fs-xs);"></i></a>
+      <a href="faturamento.html" class="portal-nav-card"><span><i class="fa-solid fa-coins" style="color:var(--bp-azul-glow); margin-right:var(--space-xs);"></i> Faturamento</span><i class="fa-solid fa-chevron-right" style="font-size:var(--fs-xs);"></i></a>
+      <a href="medicao.html" class="portal-nav-card"><span><i class="fa-solid fa-ruler-combined" style="color:var(--bp-azul-glow); margin-right:var(--space-xs);"></i> Medição</span><i class="fa-solid fa-chevron-right" style="font-size:var(--fs-xs);"></i></a>
+      <a href="gerencial.html" class="portal-nav-card"><span><i class="fa-solid fa-crown" style="color:var(--bp-azul-glow); margin-right:var(--space-xs);"></i> Gerencial</span><i class="fa-solid fa-chevron-right" style="font-size:var(--fs-xs);"></i></a>
+    </div>
+  </aside>
+
+  <div class="dashboard-container">
+
+    <!-- 1. BARRA SUPERIOR -->
+    <div class="top-navbar-collapse">
+      <header class="top-navbar">
+        <div class="nav-brand-side">
+          <a href="home.html" class="brand-logo" title="Ellca">
+            <img src="img/logo_ellca.png" alt="Logo Ellca"
+                 onload="this.style.display='block'; document.getElementById('logoFallback').style.display='none';"
+                 onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='inline-flex';" />
+            <span id="logoFallback" class="brand-fallback">
+              <i class="fa-solid fa-bolt" style="color:var(--bp-azul-glow);"></i> ELLCA
+            </span>
+          </a>
+
+          <span class="module-pill">
+            <span class="dot"></span>
+            MEDIÇÃO GERENCIAL · ABA MEDIÇÃO
+          </span>
+
+          <span class="user-avatar-ring" title="Rodrigo Lopes">RL</span>
+        </div>
+
+        <nav class="nav-links-side" aria-label="Menu do Portal">
+          <a href="home.html" class="top-nav-link"><i class="fa-solid fa-house"></i> HOME</a>
+          <a href="faturamento.html" class="top-nav-link"><i class="fa-solid fa-coins"></i> FATURAMENTO</a>
+          <a href="medicao.html" class="top-nav-link active"><i class="fa-solid fa-ruler-combined"></i> MEDIÇÃO</a>
+          <a href="gerencial.html" class="top-nav-link"><i class="fa-solid fa-crown"></i> GERENCIAL</a>
+
+          <button type="button" class="btn-portal-menu" id="btnAbrirPortalDrawer">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> PORTAL
+          </button>
+
+          <a href="home.html" class="btn-back-circle" title="Voltar"><i class="fa-solid fa-arrow-left"></i></a>
+        </nav>
+      </header>
+    </div>
+
+    <!-- 2. BANNER HERO & AÇÕES -->
+    <section class="hero-banner">
+      <div class="hero-top-split">
+        <div class="hero-title-row">
+          <div class="hero-icon-box">
+            <i class="fa-solid fa-ruler-combined"></i>
+          </div>
+          <div>
+            <h1 class="hero-main-title">MEDIÇÃO GERENCIAL — META PREVISTA VS. REALIZADO &amp; FATURADO</h1>
+            <p class="hero-subtitle">Acompanhamento mensal por processo, atingimento de meta, faturamento medido, diferença e status operacional</p>
+          </div>
+        </div>
+
+        <span class="live-badge tabular" id="liveClockBadge">
+          <i class="fa-solid fa-circle-check"></i>
+          <span id="liveClockTxt">Ao Vivo · --:--</span>
+        </span>
+      </div>
+
+      <div class="hero-actions-row">
+        <button type="button" class="hero-btn guide-btn" id="btnAbrirGuiaGeral" title="Entenda cada métrica e gráfico do painel">
+          <i class="fa-solid fa-circle-question"></i> GUIA EXPLICATIVO
+        </button>
+
+        <button type="button" class="hero-btn theme-switch-btn" id="btnToggleTheme" title="Alternar entre Dark e Light">
+          <i class="fa-solid fa-sun" id="iconToggleTheme"></i>
+          <span id="txtToggleTheme">TEMA LIGHT</span>
+        </button>
+
+        <button type="button" class="hero-btn" id="btnAtualizarDados">
+          <i class="fa-solid fa-rotate"></i> ATUALIZAR
+        </button>
+
+        <button type="button" class="hero-btn pdf-solid" id="btnBaixarRelatorioPdf" title="Gerar e baixar o Relatório Executivo colorido em 1 página A4">
+          <i class="fa-solid fa-file-pdf"></i> RELATÓRIO PDF
+        </button>
+
+        <button type="button" class="hero-btn emerald-solid" id="btnGerarRelatorioExec" title="Abrir visualização de impressão A4 colorida em 1 página">
+          <i class="fa-solid fa-print"></i> IMPRIMIR RELATÓRIO
+        </button>
+
+        <button type="button" class="hero-btn" id="btnBaixarRelatorioHtml" title="Baixar arquivo HTML do relatório executivo consolidado">
+          <i class="fa-solid fa-file-code"></i> BAIXAR HTML
+        </button>
+
+        <button type="button" class="hero-btn gelo-solid" id="btnBaixarPlanilha">
+          <i class="fa-solid fa-file-csv"></i> EXPORTAR CSV
+        </button>
+
+        <button type="button" class="hero-btn" id="btnToggleMenu">
+          <i class="fa-solid fa-eye-slash" id="iconToggleMenu"></i>
+          <span id="txtToggleMenu">OCULTAR MENU</span>
+        </button>
+
+        <a href="https://docs.google.com/spreadsheets/d/1ubU0AoJJBgZ0gxreF0_XSK_-AhYgz003id5Vg1AMbpk/edit?gid=1563998288#gid=1563998288"
+           id="linkEditarPlanilha" target="_blank" rel="noopener noreferrer" class="hero-btn amber-outline">
+          <i class="fa-solid fa-pen-to-square"></i> ABRIR ABA MEDIÇÃO
+        </a>
+      </div>
+    </section>
+
+    <!-- 3. PAINEL DE FILTROS (ABA MEDIÇÃO) -->
+    <div class="filters-collapse">
+      <div class="filters-panel">
+        <div class="filters-grid-top">
+
+          <div class="filter-field" data-ms-field="ano">
+            <label><i class="fa-regular fa-calendar"></i> ANO</label>
+            <button type="button" class="multi-select-trigger" id="msTrigger_ano">
+              <span id="msLabel_ano">Todos os Anos</span>
+              <i class="fa-solid fa-chevron-down" style="font-size:10px; color:var(--bp-muted);"></i>
+            </button>
+            <div class="multi-select-dropdown" id="msDropdown_ano">
+              <div class="multi-select-actions">
+                <button type="button" class="multi-select-mini-btn" data-ms-all="ano">Todas</button>
+                <button type="button" class="multi-select-mini-btn uncheck" data-ms-none="ano">Desmarcar</button>
+              </div>
+              <div class="multi-select-list" id="msList_ano"></div>
+            </div>
+          </div>
+
+          <div class="filter-field" data-ms-field="mes">
+            <label><i class="fa-regular fa-calendar-check"></i> MÊS</label>
+            <button type="button" class="multi-select-trigger" id="msTrigger_mes">
+              <span id="msLabel_mes">Todos os Meses</span>
+              <i class="fa-solid fa-chevron-down" style="font-size:10px; color:var(--bp-muted);"></i>
+            </button>
+            <div class="multi-select-dropdown" id="msDropdown_mes">
+              <div class="multi-select-actions">
+                <button type="button" class="multi-select-mini-btn" data-ms-all="mes">Todas</button>
+                <button type="button" class="multi-select-mini-btn uncheck" data-ms-none="mes">Desmarcar</button>
+              </div>
+              <div class="multi-select-list" id="msList_mes"></div>
+            </div>
+          </div>
+
+          <div class="filter-field" data-ms-field="processo">
+            <label><i class="fa-solid fa-layer-group"></i> PROCESSO</label>
+            <button type="button" class="multi-select-trigger" id="msTrigger_processo">
+              <span id="msLabel_processo">Todos os Processos</span>
+              <i class="fa-solid fa-chevron-down" style="font-size:10px; color:var(--bp-muted);"></i>
+            </button>
+            <div class="multi-select-dropdown" id="msDropdown_processo">
+              <div class="multi-select-actions">
+                <button type="button" class="multi-select-mini-btn" data-ms-all="processo">Todas</button>
+                <button type="button" class="multi-select-mini-btn uncheck" data-ms-none="processo">Desmarcar</button>
+              </div>
+              <div class="multi-select-list" id="msList_processo"></div>
+            </div>
+          </div>
+
+          <div class="filter-field" data-ms-field="status">
+            <label><i class="fa-solid fa-flag"></i> STATUS</label>
+            <button type="button" class="multi-select-trigger" id="msTrigger_status">
+              <span id="msLabel_status">Todos os Status</span>
+              <i class="fa-solid fa-chevron-down" style="font-size:10px; color:var(--bp-muted);"></i>
+            </button>
+            <div class="multi-select-dropdown" id="msDropdown_status">
+              <div class="multi-select-actions">
+                <button type="button" class="multi-select-mini-btn" data-ms-all="status">Todas</button>
+                <button type="button" class="multi-select-mini-btn uncheck" data-ms-none="status">Desmarcar</button>
+              </div>
+              <div class="multi-select-list" id="msList_status"></div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="filters-grid-bottom">
+          <div class="filter-field" style="min-width: 240px;">
+            <label><i class="fa-solid fa-magnifying-glass"></i> BUSCA RÁPIDA</label>
+            <input type="text" id="buscaRapida" class="filter-control" placeholder="Processo, Mês, Status..." />
+          </div>
+
+          <button type="button" class="btn-clear-filters" id="btnLimparFiltros">
+            <i class="fa-solid fa-filter-circle-xmark"></i> LIMPAR FILTROS
+          </button>
+
+          <div class="dias-badges-group tabular">
+            <div class="dias-badge-item" id="badgeQtdRegistros">
+              <i class="fa-solid fa-table-list"></i> 0 Linhas
+            </div>
+            <div class="dias-badge-item worked" id="badgeProcessosAtivos">
+              <i class="fa-solid fa-diagram-project"></i> 0 Processos
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. GRADE PRINCIPAL GERENCIAL -->
+    <div class="main-grid">
+      <div class="left-column">
+        <div class="top-kpis-grid tabular">
+          <div class="card-3d-wrap">
+            <div class="card-surface kpi-card">
+              <div class="card-body">
+                <div class="kpi-label-top">
+                  <span>Meta Prevista (R$)</span>
+                  <div style="display:inline-flex; align-items:center; gap:5px;">
+                    <button type="button" class="help-trigger-btn" data-help="kpi_meta" aria-label="Explicação Meta Prevista">?</button>
+                    <span class="kpi-icon-pill royal"><i class="fa-solid fa-bullseye"></i></span>
+                  </div>
+                </div>
+                <div class="kpi-val-main" id="kpiMetaPrevista">R$ 0,00</div>
+                <div class="kpi-footer-meta">
+                  <span id="subLinhasMeta">0 registros</span>
+                  <span id="subProcessosMeta">0 processos</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-3d-wrap">
+            <div class="card-surface kpi-card">
+              <div class="card-body">
+                <div class="kpi-label-top">
+                  <span>Realizado (R$)</span>
+                  <div style="display:inline-flex; align-items:center; gap:5px;">
+                    <button type="button" class="help-trigger-btn" data-help="kpi_realizado" aria-label="Explicação Realizado">?</button>
+                    <span class="kpi-icon-pill"><i class="fa-solid fa-chart-simple"></i></span>
+                  </div>
+                </div>
+                <div class="kpi-val-main" id="kpiRealizado">R$ 0,00</div>
+                <div class="kpi-footer-meta">
+                  <span id="subMediaRealizado">Média R$ 0/reg</span>
+                  <span class="pill-up tabular" id="badgePctAting">0,0%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-3d-wrap">
+            <div class="card-surface kpi-card">
+              <div class="card-body">
+                <div class="kpi-label-top">
+                  <span>Faturado (R$)</span>
+                  <div style="display:inline-flex; align-items:center; gap:5px;">
+                    <button type="button" class="help-trigger-btn" data-help="kpi_faturado" aria-label="Explicação Faturado">?</button>
+                    <span class="kpi-icon-pill emerald"><i class="fa-solid fa-file-invoice-dollar"></i></span>
+                  </div>
+                </div>
+                <div class="kpi-val-main" id="kpiFaturado">R$ 0,00</div>
+                <div class="kpi-footer-meta">
+                  <span id="subFatVsReal">0,0% vs. Realizado</span>
+                  <span class="pill-up tabular" id="badgeFatVsMeta">0,0% meta</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAIXA GERENCIAL: DIFERENÇA (R$) & CONVERSÃO FATURADO VS. REALIZADO -->
+        <div class="exec-strip-grid tabular">
+          <div class="card-3d-wrap">
+            <div class="card-surface kpi-card">
+              <div class="card-body">
+                <div class="kpi-label-top">
+                  <span>Diferença Consolidada (R$)</span>
+                  <div style="display:inline-flex; align-items:center; gap:5px;">
+                    <button type="button" class="help-trigger-btn" data-help="kpi_diferenca" aria-label="Explicação Diferença">?</button>
+                    <span class="kpi-icon-pill amber"><i class="fa-solid fa-scale-balanced"></i></span>
+                  </div>
+                </div>
+                <div class="kpi-val-main" id="kpiDiferenca">R$ 0,00</div>
+                <div class="kpi-footer-meta">
+                  <span id="subDifDetalhe">Saldo da coluna Diferença</span>
+                  <span class="pill-up" id="badgeStatusDif">CONSOLIDADO</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-3d-wrap">
+            <div class="card-surface kpi-card">
+              <div class="card-body">
+                <div class="kpi-label-top">
+                  <span>Conversão Faturado / Realizado</span>
+                  <div style="display:inline-flex; align-items:center; gap:5px;">
+                    <button type="button" class="help-trigger-btn" data-help="kpi_conversao" aria-label="Explicação Conversão">?</button>
+                    <span class="kpi-icon-pill"><i class="fa-solid fa-arrows-rotate"></i></span>
+                  </div>
+                </div>
+                <div class="kpi-val-main" id="kpiConversao">0,0%</div>
+                <div class="kpi-footer-meta">
+                  <span id="subGapFatReal">Delta Fat. vs. Real.: R$ 0</span>
+                  <span class="pill-up" id="badgeAtingidas">0 atingidas</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- GRÁFICO PRINCIPAL -->
+        <div class="card-3d-wrap" style="flex:1;">
+          <div class="card-surface chart-card">
+            <div class="card-body">
+              <div class="chart-header-bar tabular">
+                <div>
+                  <div style="display:flex; align-items:center; gap:6px;">
+                    <span class="card-header-sub" id="tituloCurva">Evolução Mensal — Meta Prevista vs. Realizado &amp; Faturado</span>
+                    <button type="button" class="help-trigger-btn" data-help="chart_principal" aria-label="Explicação Gráfico Principal">?</button>
+                  </div>
+                  <div style="display:flex; align-items:center; gap:10px; margin-top:4px;">
+                    <span style="font-size:22px; font-weight:900; letter-spacing:-0.4px;" id="valorDestaqueCurva">R$ 0,00</span>
+                    <span class="pill-up" id="badgeDeltaCurva">0,0%</span>
+                  </div>
+                  <div class="line-legend-inline">
+                    <span><i class="dot-blue"></i> Realizado</span>
+                    <span><i class="dot-emerald"></i> Faturado</span>
+                    <span><i class="dot-prev"></i> Meta Prevista</span>
+                  </div>
+                </div>
+
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <button type="button" class="btn-chart-label" data-chart-label="principal" title="Mostrar ou ocultar rótulos deste gráfico">
+                    <i class="fa-solid fa-tag"></i> <span>Rótulos</span>
+                  </button>
+
+                  <div class="seg-group" id="seletorSerie">
+                    <button type="button" class="seg-btn active" data-serie="mensal">Mensal</button>
+                    <button type="button" class="seg-btn" data-serie="acumulado">Acumulado</button>
+                    <button type="button" class="seg-btn" data-serie="processo">Por Processo</button>
+                  </div>
+                </div>
+              </div>
+
+              <div style="height: 255px; width: 100%;">
+                <canvas id="chartMedicaoPrincipal"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COLUNA DIREITA: IA + STATUS / PROCESSOS -->
+      <div class="right-column">
+        <div class="card-3d-wrap">
+          <div class="card-surface chart-card">
+            <div class="card-body tabular">
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+                <span class="card-header-title" style="color:var(--bp-azul-glow); display:inline-flex; align-items:center; gap:7px;">
+                  <i class="fa-solid fa-microchip"></i> Leitura Gerencial (IA)
+                  <button type="button" class="help-trigger-btn" data-help="card_ia" aria-label="Explicação Leitura Gerencial">?</button>
+                </span>
+                <span class="pill-up" id="pctAtingSideTxt">0,0% ating.</span>
+              </div>
+
+              <div style="display:flex; align-items:baseline; gap:10px;">
+                <span style="font-size:22px; font-weight:900; letter-spacing:-0.4px;" id="kpiRealizadoSide">R$ 0,00</span>
+                <span style="font-size:11px; color:var(--bp-muted);" id="statusGeralSideTxt">Realizado acumulado</span>
+              </div>
+
+              <div class="ai-box" id="textoInsightIA">
+                Carregando leitura gerencial da medição por processo, status, realizado e faturamento...
+              </div>
+
+              <button type="button" class="btn-ai-refresh" id="btnGerarInsightIA">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Alternar Ângulo Gerencial
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD RESUMO POR STATUS (CLICÁVEL PARA FILTRAR) -->
+        <div class="card-3d-wrap" style="flex:1;">
+          <div class="card-surface chart-card">
+            <div class="card-body tabular">
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+                <span class="card-header-title" style="display:inline-flex; align-items:center; gap:7px;">
+                  Resumo por Status
+                  <button type="button" class="help-trigger-btn" data-help="card_status" aria-label="Explicação Resumo por Status">?</button>
+                </span>
+                <span class="card-header-sub">Clique p/ filtrar</span>
+              </div>
+
+              <div class="status-spotlight">
+                <div>
+                  <div style="font-size:12.5px; font-weight:800; color:var(--bp-gelo);" id="spotlightStatusTitle">Visão Geral de Status</div>
+                  <div style="font-size:10.5px; color:var(--bp-muted);" id="spotlightStatusSub">Atingida, Em Alerta e Abaixo</div>
+                </div>
+                <div style="text-align:right;">
+                  <div style="font-size:13.5px; font-weight:900; color:var(--bp-azul-glow);" id="spotlightStatusVal">R$ 0</div>
+                  <div style="font-size:10px; color:var(--bp-muted);">Realizado</div>
+                </div>
+              </div>
+
+              <div id="listaStatusRight" style="display:flex; flex-direction:column; gap:6px; max-height:205px; overflow-y:auto;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. GRADE MÉDIA -->
+    <div class="mid-charts-grid tabular">
+      <div class="card-3d-wrap">
+        <div class="card-surface chart-card">
+          <div class="card-body">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
+              <span class="card-header-title" style="display:inline-flex; align-items:center; gap:7px;">
+                Velocímetro de Atingimento
+                <button type="button" class="help-trigger-btn" data-help="chart_gauge" aria-label="Explicação Velocímetro">?</button>
+              </span>
+              <span class="card-header-sub" style="color:var(--bp-azul-glow);">Realizado / Meta</span>
+            </div>
+
+            <div class="gauge-box">
+              <div class="gauge-svg-wrap">
+                <svg viewBox="0 0 240 140" width="236" height="138">
+                  <defs>
+                    <linearGradient id="blueGaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="var(--bp-gauge-stop-0)" />
+                      <stop offset="32%" stop-color="var(--bp-gauge-stop-1)" />
+                      <stop offset="72%" stop-color="var(--bp-gauge-stop-2)" />
+                      <stop offset="100%" stop-color="var(--bp-gauge-stop-3)" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M 20 120 A 100 100 0 0 1 220 120"
+                        fill="none" stroke="var(--bp-gauge-track)" stroke-width="16" stroke-linecap="round" />
+                  <path id="gaugeArcPath" d="M 20 120 A 100 100 0 0 1 220 120"
+                        fill="none" stroke="url(#blueGaugeGrad)" stroke-width="16"
+                        stroke-dasharray="314" stroke-dashoffset="314" stroke-linecap="round" />
+                </svg>
+                <div class="gauge-center-txt">
+                  <div class="gauge-pct" id="gaugePctValue">0%</div>
+                  <div class="gauge-sub">Atingimento</div>
+                </div>
+              </div>
+
+              <div class="gauge-bottom-pair">
+                <div>
+                  <strong id="gaugeMetaTxt">R$ 0</strong>
+                  <div style="font-size:10px; color:var(--bp-muted);">Meta Prevista</div>
+                </div>
+                <div>
+                  <strong class="c-emerald" id="gaugeFatTxt">R$ 0</strong>
+                  <div style="font-size:10px; color:var(--bp-muted);">Faturado</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-3d-wrap">
+        <div class="card-surface chart-card">
+          <div class="card-body">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
+              <span class="card-header-title" style="display:inline-flex; align-items:center; gap:7px;">
+                Realizado por Processo
+                <button type="button" class="help-trigger-btn" data-help="chart_aneis" aria-label="Explicação Anéis por Processo">?</button>
+              </span>
+              <span class="card-header-sub" style="background:var(--bp-surface-solid); border:1px solid var(--bp-borda-gelo); padding:3px 9px; border-radius:7px;">Top 3 processos</span>
+            </div>
+
+            <div class="rings-widget-wrap">
+              <div class="rings-canvas-box">
+                <canvas id="chartAneisProcessos"></canvas>
+                <div class="rings-center-label">
+                  <div class="rings-center-val" id="ringsTotalCenter">R$ 0</div>
+                  <div class="rings-center-sub">Realizado</div>
+                </div>
+              </div>
+
+              <div class="rings-bottom-legend" id="ringsLegendBottom"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-3d-wrap">
+        <div class="card-surface chart-card">
+          <div class="card-body">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+              <span class="card-header-title" style="display:inline-flex; align-items:center; gap:7px;">
+                Ranking de Processos (Realizado)
+                <button type="button" class="help-trigger-btn" data-help="chart_procbarras" aria-label="Explicação Ranking de Processos">?</button>
+              </span>
+              <button type="button" class="btn-chart-label" data-chart-label="barrasProc" title="Mostrar ou ocultar rótulos deste gráfico">
+                <i class="fa-solid fa-tag"></i> <span>Rótulos</span>
+              </button>
+            </div>
+            <div style="height: 245px; width: 100%;">
+              <canvas id="chartBarrasProcessos"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. GRADE INFERIOR -->
+    <div class="bottom-two-grid">
+      <div class="card-3d-wrap">
+        <div class="card-surface chart-card">
+          <div class="card-body">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+              <span class="card-header-title" style="display:inline-flex; align-items:center; gap:7px;">
+                Meta Prevista vs. Realizado por Processo
+                <button type="button" class="help-trigger-btn" data-help="chart_proccomp" aria-label="Explicação Comparativo por Processo">?</button>
+              </span>
+              <button type="button" class="btn-chart-label" data-chart-label="procComp" title="Mostrar ou ocultar rótulos deste gráfico">
+                <i class="fa-solid fa-tag"></i> <span>Rótulos</span>
+              </button>
+            </div>
+            <div style="height: 225px; width: 100%;">
+              <canvas id="chartProcComparativo"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-3d-wrap">
+        <div class="card-surface chart-card">
+          <div class="card-body">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+              <span class="card-header-title" style="display:inline-flex; align-items:center; gap:7px;">
+                Realizado vs. Faturado por Mês
+                <button type="button" class="help-trigger-btn" data-help="chart_mescomp" aria-label="Explicação Realizado vs Faturado por Mês">?</button>
+              </span>
+              <button type="button" class="btn-chart-label" data-chart-label="mesComp" title="Mostrar ou ocultar rótulos deste gráfico">
+                <i class="fa-solid fa-tag"></i> <span>Rótulos</span>
+              </button>
+            </div>
+            <div style="height: 225px; width: 100%;">
+              <canvas id="chartMesComparativo"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. TABELA GERENCIAL CONSOLIDADA -->
+    <div class="card-3d-wrap">
+      <div class="card-surface chart-card">
+        <div class="card-body tabular">
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <div>
+              <div style="display:flex; align-items:center; gap:7px;">
+                <span class="card-header-title">Detalhamento Gerencial — Aba Medição</span>
+                <button type="button" class="help-trigger-btn" data-help="tabela_medicao" aria-label="Explicação Tabela Medição">?</button>
+              </div>
+              <div class="card-header-sub">Clique nos títulos das colunas para ordenar</div>
+            </div>
+            <span class="card-header-sub" id="qtdLinhasTabela">0 registros</span>
+          </div>
+
+          <div class="table-wrap">
+            <div class="table-watermark" aria-hidden="true">
+              <div class="table-watermark-inner">
+                <img src="img/logo_ellca.png" alt=""
+                     onload="this.style.display='block'; this.nextElementSibling.style.display='none';"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                <span class="table-watermark-fallback">ELLCA</span>
+              </div>
+            </div>
+
+            <table>
+              <thead>
+                <tr>
+                  <th data-sort="ano">Ano</th>
+                  <th data-sort="mes">Mês</th>
+                  <th data-sort="processo">Processo</th>
+                  <th class="num" data-sort="metaPrevista">Meta Prevista (R$)</th>
+                  <th class="num" data-sort="realizado">Realizado (R$)</th>
+                  <th class="num" data-sort="faturado">Faturado (R$)</th>
+                  <th class="num" data-sort="diferenca">Diferença (R$)</th>
+                  <th class="num" data-sort="pctAtingimento">% Atingimento</th>
+                  <th data-sort="status">Status</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyMedicao"></tbody>
+              <tfoot id="tfootMedicao"></tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8. RODAPÉ OFICIAL -->
+    <footer class="ellca-official-footer">
+      <span class="footer-system-text">
+        <i class="fa-solid fa-shield-halved" style="color:var(--bp-azul-glow);"></i>
+        Sistema ELLCA <strong>v3.5.0</strong> • Módulo Gerencial: <strong>Medição</strong>
+      </span>
+      <a href="#suporte" id="btnSuporteFooter" class="btn-footer-support">
+        <i class="fa-solid fa-headset" style="color:var(--bp-azul-glow);"></i> Suporte
+      </a>
+    </footer>
+
+  </div>
+
+<script>
+  const API_URL = "https://script.google.com/macros/s/AKfycbwhFjFhTamq91OcNe2nuK8T_qQQgBD5Eu_rrpeVBlz59kA-i21G5ZIM53Nyu7bORKDw/exec";
+  const PLANILHA_EDIT_URL = "https://docs.google.com/spreadsheets/d/1ubU0AoJJBgZ0gxreF0_XSK_-AhYgz003id5Vg1AMbpk/edit?gid=1563998288#gid=1563998288";
+
+  const ORDEM_MESES = {
+    "JANEIRO": 1, "FEVEREIRO": 2, "MARÇO": 3, "MARCO": 3, "ABRIL": 4,
+    "MAIO": 5, "JUNHO": 6, "JULHO": 7, "AGOSTO": 8, "SETEMBRO": 9,
+    "OUTUBRO": 10, "NOVEMBRO": 11, "DEZEMBRO": 12
+  };
+
+  const AJUDA_METRICAS = {
+    kpi_meta: {
+      categoria: "KPI Medição • Meta Contratual",
+      titulo: "Meta Prevista (R$)",
+      desc: "Soma da coluna META PREVISTA (R$) da aba Medição para os anos, meses, processos e status selecionados.",
+      formula: "<strong>Fórmula:</strong> Σ META PREVISTA (R$)",
+      dica: "Use os filtros de Ano, Mês e Processo para comparar períodos ou frentes específicas."
+    },
+    kpi_realizado: {
+      categoria: "KPI Medição • Desempenho Apurado",
+      titulo: "Realizado (R$)",
+      desc: "Soma da coluna REALIZADO (R$) acompanhada do percentual de atingimento consolidado frente à Meta Prevista.",
+      formula: "<strong>Fórmula:</strong> Σ REALIZADO (R$) | % Ating. = (Realizado ÷ Meta Prevista) × 100",
+      dica: "Valores ≥ 100% indicam meta batida ou superada no recorte filtrado."
+    },
+    kpi_faturado: {
+      categoria: "KPI Medição • Faturamento Emitido",
+      titulo: "Faturado (R$)",
+      desc: "Soma da coluna FATURADO (R$), mostrando quanto do volume medido/realizado já foi faturado.",
+      formula: "<strong>Fórmula:</strong> Σ FATURADO (R$)",
+      dica: "Ajuda a identificar defasagens entre o realizado operacional e o valor faturado."
+    },
+    kpi_diferenca: {
+      categoria: "KPI Medição • Saldo / Gap",
+      titulo: "Diferença Consolidada (R$)",
+      desc: "Soma da coluna DIFERENÇA (R$) da aba Medição no recorte filtrado.",
+      formula: "<strong>Fórmula:</strong> Σ DIFERENÇA (R$)",
+      dica: "Valores negativos indicam saldo pendente/abaixo; valores positivos indicam ganho acima."
+    },
+    kpi_conversao: {
+      categoria: "KPI Medição • Eficiência de Faturamento",
+      titulo: "Conversão Faturado / Realizado",
+      desc: "Relação percentual entre o Faturado e o Realizado, além da contagem de linhas com status Atingida.",
+      formula: "<strong>Fórmula:</strong> (Faturado ÷ Realizado) × 100",
+      dica: "Útil para acompanhar a velocidade de conversão de medição em faturamento."
+    },
+    chart_principal: {
+      categoria: "Série Mensal • Medição",
+      titulo: "Evolução Mensal (Meta Prevista, Realizado e Faturado)",
+      desc: "Compara a evolução mês a mês ou acumulada entre Meta Prevista, Realizado e Faturado.",
+      formula: "<strong>Modos:</strong> Mensal • Acumulado • Por Processo",
+      dica: "Alterne os modos no topo direito do gráfico e ligue/desligue os rótulos."
+    },
+    card_ia: {
+      categoria: "Inteligência Executiva • Medição",
+      titulo: "Leitura Gerencial (IA)",
+      desc: "Resumo executivo dinâmico sobre atingimento da meta, conversão de faturamento, processos líderes e status.",
+      formula: "<strong>Ângulos:</strong> 1) Atingimento & Faturamento • 2) Destaque por Processo • 3) Status & Diferença",
+      dica: "Clique em 'Alternar Ângulo Gerencial' para ver os 3 pontos de vista."
+    },
+    card_status: {
+      categoria: "Classificação Operacional",
+      titulo: "Resumo por Status",
+      desc: "Agrupa o valor realizado, meta e quantidade de registros por STATUS (ex.: Atingida, Em Alerta, Abaixo).",
+      formula: "<strong>Ação Rápida:</strong> Clique em um status para filtrar todo o dashboard",
+      dica: "Clique novamente no status ativo para voltar à seleção completa."
+    },
+    chart_gauge: {
+      categoria: "Indicador de Atingimento",
+      titulo: "Velocímetro de Atingimento",
+      desc: "Exibe o percentual de atingimento do Realizado frente à Meta Prevista no recorte selecionado.",
+      formula: "<strong>Fórmula:</strong> (Realizado ÷ Meta Prevista) × 100",
+      dica: "Compara diretamente Meta Prevista e Faturado na base inferior."
+    },
+    chart_aneis: {
+      categoria: "Concentração por Processo",
+      titulo: "Realizado por Processo (Top 3)",
+      desc: "Anéis concêntricos mostrando a participação dos 3 principais processos no total realizado.",
+      formula: "<strong>Anéis:</strong> Externo = 1º • Intermediário = 2º • Interno = 3º",
+      dica: "Passe o mouse sobre os anéis para ver os valores exatos."
+    },
+    chart_procbarras: {
+      categoria: "Ranking de Processos",
+      titulo: "Ranking de Processos por Realizado",
+      desc: "Ordena os processos (Sustentação, Receita, SMC - Avanço, SMC - Disponibilidade, Viagem etc.) pelo Realizado.",
+      formula: "<strong>Critério:</strong> Σ REALIZADO (R$) por Processo",
+      dica: "Identifica de imediato quais processos concentram maior volume."
+    },
+    chart_proccomp: {
+      categoria: "Comparativo por Processo",
+      titulo: "Meta Prevista vs. Realizado por Processo",
+      desc: "Compara lado a lado a Meta Prevista e o Realizado de cada processo.",
+      formula: "<strong>Barras:</strong> Meta Prevista vs. Realizado",
+      dica: "Destaca processos abaixo da meta ou em alerta."
+    },
+    chart_mescomp: {
+      categoria: "Evolução de Faturamento",
+      titulo: "Realizado vs. Faturado por Mês",
+      desc: "Compara o Realizado e o Faturado mês a mês na ordem cronológica.",
+      formula: "<strong>Barras:</strong> Realizado vs. Faturado por competência",
+      dica: "Facilita identificar meses com faturamento pendente ou antecipado."
+    },
+    tabela_medicao: {
+      categoria: "Auditoria • Aba Medição",
+      titulo: "Detalhamento Gerencial — Aba Medição",
+      desc: "Lista todas as linhas filtradas da aba Medição com ordenação por qualquer coluna e linha de totais.",
+      formula: "<strong>Colunas:</strong> Ano, Mês, Processo, Meta Prevista, Realizado, Faturado, Diferença, % Atingimento, Status",
+      dica: "Use o botão 'Relatório PDF' para baixar tudo em 1 página A4."
+    }
+  };
+
+  let rawMedicao = [];
+  let serieAtiva = "mensal";
+  let variacaoIA = 0;
+  let charts = {};
+  let ultimoEstado = null;
+  let sortColuna = "ano";
+  let sortAsc = false;
+  let activeHelpBtn = null;
+  let helpHideTimer = null;
+
+  const multiFiltros = {
+    ano:      { disponiveis: [], selecionados: new Set(), nomeTodos: "Todos os Anos" },
+    mes:      { disponiveis: [], selecionados: new Set(), nomeTodos: "Todos os Meses" },
+    processo: { disponiveis: [], selecionados: new Set(), nomeTodos: "Todos os Processos" },
+    status:   { disponiveis: [], selecionados: new Set(), nomeTodos: "Todos os Status" }
+  };
+
+  const rotulosAtivos = {
+    principal: true,
+    barrasProc: true,
+    procComp: true,
+    mesComp: true
+  };
+
+  function getTemaAtual() { return document.documentElement.getAttribute("data-theme") || "obsidian"; }
+
+  function getPalette() {
+    const isLight = getTemaAtual() === "glacier";
+    return {
+      isLight,
+      glow: isLight ? "#0284c7" : "#38bdf8",
+      royal: isLight ? "#1d4ed8" : "#2563eb",
+      midBlue: isLight ? "#3b82f6" : "#1d4ed8",
+      emerald: isLight ? "#059669" : "#10b981",
+      textPrimary: isLight ? "#0f172a" : "#f8fafc",
+      textMuted: isLight ? "#475569" : "#94a3b8",
+      prevStroke: isLight ? "rgba(15, 23, 42, 0.55)" : "rgba(248, 250, 252, 0.72)",
+      prevFillTop: isLight ? "rgba(15, 23, 42, 0.08)" : "rgba(248, 250, 252, 0.16)",
+      areaTop: isLight ? "rgba(2, 132, 199, 0.24)" : "rgba(56, 189, 248, 0.42)",
+      prevBar0: isLight ? "#cbd5e1" : "#04070e",
+      prevBar1: isLight ? "#94a3b8" : "#0a1b38",
+      prevBar2: isLight ? "#64748b" : "#102a56",
+      ringColors: isLight ? ["#0f172a", "#0284c7", "#059669"] : ["#f8fafc", "#38bdf8", "#10b981"],
+      ringBorders: isLight ? ["rgba(15,23,42,0.25)", "rgba(2,132,199,0.4)", "rgba(5,150,105,0.4)"] : ["rgba(255,255,255,0.7)", "rgba(125,211,252,0.55)", "rgba(52,211,153,0.45)"],
+      ringTrack: isLight ? "rgba(226, 232, 240, 0.8)" : "rgba(10, 27, 56, 0.65)",
+      ringSliceBorder: isLight ? "rgba(255, 255, 255, 0.9)" : "rgba(12, 18, 32, 0.85)"
+    };
+  }
+
+  function aplicarTema(tema, reRenderizar = false) {
+    document.documentElement.setAttribute("data-theme", tema);
+    try { localStorage.setItem("ellca_medicao_theme", tema); } catch (e) {}
+    const ico = document.getElementById("iconToggleTheme");
+    const txt = document.getElementById("txtToggleTheme");
+    if (tema === "glacier") {
+      ico.className = "fa-solid fa-moon";
+      txt.textContent = "TEMA DARK";
+    } else {
+      ico.className = "fa-solid fa-sun";
+      txt.textContent = "TEMA LIGHT";
+    }
+    if (reRenderizar && ultimoEstado) atualizarDashboard();
+  }
+
+  (function initTemaSalvo() {
+    let salvo = "obsidian";
+    try { salvo = localStorage.getItem("ellca_medicao_theme") || "obsidian"; } catch (e) {}
+    aplicarTema(salvo === "glacier" ? "glacier" : "obsidian", false);
+  })();
+
+  document.getElementById("btnToggleTheme").addEventListener("click", () => {
+    aplicarTema(getTemaAtual() === "obsidian" ? "glacier" : "obsidian", true);
+  });
+
+  /* ================= POPOVER (?) NO HOVER & FECHAMENTO AUTOMÁTICO ================= */
+  function cancelarFechamentoHelp() {
+    if (helpHideTimer) { clearTimeout(helpHideTimer); helpHideTimer = null; }
+  }
+
+  function fecharHelpPopover() {
+    cancelarFechamentoHelp();
+    const pop = document.getElementById("ellcaHelpPopover");
+    if (pop) pop.classList.remove("visible");
+    if (activeHelpBtn) { activeHelpBtn.classList.remove("active"); activeHelpBtn = null; }
+  }
+
+  function agendarFechamentoHelp(delay = 160) {
+    cancelarFechamentoHelp();
+    helpHideTimer = setTimeout(fecharHelpPopover, delay);
+  }
+
+  function abrirHelpPopover(btn) {
+    cancelarFechamentoHelp();
+    const info = AJUDA_METRICAS[btn.getAttribute("data-help")];
+    if (!info) return;
+    if (activeHelpBtn && activeHelpBtn !== btn) activeHelpBtn.classList.remove("active");
+    activeHelpBtn = btn;
+    btn.classList.add("active");
+
+    const pop = document.getElementById("ellcaHelpPopover");
+    pop.innerHTML = `
+      <div class="hp-head">
+        <span class="hp-badge"><i class="fa-solid fa-circle-info"></i> ${info.categoria}</span>
+        <button type="button" class="hp-close" id="btnCloseHpInner" title="Fechar"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="hp-title">${info.titulo}</div>
+      <div class="hp-desc">${info.desc}</div>
+      <div class="hp-formula">${info.formula}</div>
+      <div class="hp-tip"><i class="fa-solid fa-lightbulb"></i><span>${info.dica}</span></div>
+    `;
+
+    document.getElementById("btnCloseHpInner").addEventListener("click", (e) => { e.stopPropagation(); fecharHelpPopover(); });
+
+    const rect = btn.getBoundingClientRect();
+    const popW = Math.min(355, window.innerWidth - 24);
+    const popH = 215;
+    let left = rect.left - popW + rect.width;
+    if (left < 12) left = Math.min(rect.left, window.innerWidth - popW - 12);
+    let top = rect.bottom + 8;
+    if (top + popH > window.innerHeight - 12) top = Math.max(12, rect.top - popH - 8);
+
+    pop.style.left = `${left}px`;
+    pop.style.top = `${top}px`;
+    pop.classList.add("visible");
+  }
+
+  const helpPopEl = document.getElementById("ellcaHelpPopover");
+  helpPopEl.addEventListener("mouseenter", cancelarFechamentoHelp);
+  helpPopEl.addEventListener("mouseleave", () => agendarFechamentoHelp(160));
+  helpPopEl.addEventListener("click", (e) => e.stopPropagation());
+
+  document.querySelectorAll(".help-trigger-btn").forEach(btn => {
+    btn.addEventListener("mouseenter", () => abrirHelpPopover(btn));
+    btn.addEventListener("mouseleave", () => agendarFechamentoHelp(180));
+    btn.addEventListener("focus", () => abrirHelpPopover(btn));
+    btn.addEventListener("blur", () => agendarFechamentoHelp(120));
+    btn.addEventListener("click", (e) => { e.stopPropagation(); abrirHelpPopover(btn); });
+  });
+
+  document.addEventListener("click", fecharHelpPopover);
+  window.addEventListener("blur", fecharHelpPopover);
+  window.addEventListener("beforeunload", fecharHelpPopover);
+  window.addEventListener("pagehide", fecharHelpPopover);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) fecharHelpPopover(); });
+  document.addEventListener("mouseleave", fecharHelpPopover);
+
+  const guideModal = document.getElementById("guideModalBackdrop");
+  const fecharGuiaModal = () => guideModal.classList.remove("open");
+  document.getElementById("btnAbrirGuiaGeral").addEventListener("click", () => { fecharHelpPopover(); guideModal.classList.add("open"); });
+  document.getElementById("btnCloseGuideModal").addEventListener("click", fecharGuiaModal);
+  document.getElementById("btnOkGuideModal").addEventListener("click", fecharGuiaModal);
+  guideModal.addEventListener("click", (e) => { if (e.target === guideModal) fecharGuiaModal(); });
+
+  const backdrop = document.getElementById("drawerBackdrop");
+  const pDrawer = document.getElementById("portalDrawer");
+  const closeDrawer = () => { backdrop.classList.remove("open"); pDrawer.classList.remove("open"); };
+  document.getElementById("btnAbrirPortalDrawer").addEventListener("click", () => { backdrop.classList.add("open"); pDrawer.classList.add("open"); });
+  document.getElementById("btnClosePortalDrawer").addEventListener("click", closeDrawer);
+  backdrop.addEventListener("click", closeDrawer);
+
+  document.querySelectorAll(".card-3d-wrap").forEach(wrap => {
+    const surface = wrap.querySelector(".card-surface");
+    if (!surface) return;
+    wrap.addEventListener("mousemove", (e) => {
+      const rect = wrap.getBoundingClientRect();
+      const nx = (e.clientX - rect.left) / rect.width - 0.5;
+      const ny = (e.clientY - rect.top) / rect.height - 0.5;
+      surface.style.setProperty("--ry", `${(nx * 2.2).toFixed(2)}deg`);
+      surface.style.setProperty("--rx", `${(-ny * 2.2).toFixed(2)}deg`);
+    });
+    wrap.addEventListener("mouseleave", () => {
+      surface.style.setProperty("--ry", "0deg");
+      surface.style.setProperty("--rx", "0deg");
+    });
+  });
+
+  Chart.register(ChartDataLabels);
+
+  const neonGlowPlugin = {
+    id: "neonGlowPlugin",
+    beforeDatasetDraw(chart, args) {
+      const { ctx } = chart;
+      const pal = getPalette();
+      if (chart.config.type === "doughnut" || pal.isLight) return;
+      if (args.index === 0 || (chart.config.type === "bar" && args.index === chart.data.datasets.length - 1)) {
+        ctx.save();
+        ctx.shadowColor = "rgba(56, 189, 248, 0.36)";
+        ctx.shadowBlur = 12;
+      }
+    },
+    afterDatasetDraw(chart) {
+      if (!getPalette().isLight && chart.config.type !== "doughnut") chart.ctx.restore();
+    }
+  };
+  Chart.register(neonGlowPlugin);
+
+  const fmtBRL = (v) => Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  const fmtCompacto = (v) => Math.abs(v) >= 1000 ? "R$ " + (v / 1000).toFixed(1).replace(".", ",") + "k" : fmtBRL(v);
+
+  function parseNumero(val) {
+    if (typeof val === "number") return Number.isFinite(val) ? val : 0;
+    if (!val) return 0;
+    const limpo = String(val).replace(/[R$%\s]/g, "").replace(/\.(?=\d{3}(?:,|$))/g, "").replace(",", ".");
+    return parseFloat(limpo) || 0;
+  }
+
+  function normTexto(t) { return String(t || "").trim(); }
+  function normUpper(t) { return String(t || "").trim().toUpperCase(); }
+
+  function mesNumero(nomeMes) {
+    const k = normUpper(nomeMes).normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    return ORDEM_MESES[k] || 99;
+  }
+
+  function atualizarRelogioAoVivo() {
+    const agora = new Date();
+    const hh = String(agora.getHours()).padStart(2, "0");
+    const mm = String(agora.getMinutes()).padStart(2, "0");
+    document.getElementById("liveClockTxt").textContent = `Ao Vivo · ${hh}:${mm}`;
+  }
+  atualizarRelogioAoVivo();
+  setInterval(atualizarRelogioAoVivo, 30000);
+
+  function externalModernTooltip(context) {
+    const { chart, tooltip } = context;
+    const el = document.getElementById("ellcaModernTooltip");
+    const pal = getPalette();
+
+    if (tooltip.opacity === 0) { el.classList.remove("visible"); return; }
+
+    const title = (tooltip.title && tooltip.title[0]) || "";
+    const dataPoints = tooltip.dataPoints || [];
+    if (!dataPoints.length) return;
+
+    let rowsHtml = "";
+    dataPoints.forEach(dp => {
+      if (chart.config.type === "doughnut" && dp.dataIndex === 1) return;
+      const label = dp.dataset.label || dp.label || "";
+      const rawVal = typeof dp.parsed === "object" && dp.parsed !== null
+        ? (chart.options.indexAxis === "y" ? dp.parsed.x : dp.parsed.y)
+        : dp.parsed;
+
+      const dotColor = label.toLowerCase().includes("prevista") ? pal.textMuted
+        : label.toLowerCase().includes("faturado") ? pal.emerald
+        : pal.glow;
+
+      rowsHtml += `
+        <div class="tt-row">
+          <span class="tt-label-wrap">
+            <span class="tt-dot" style="background:${dotColor};"></span>
+            <span>${label}</span>
+          </span>
+          <span class="tt-val">${fmtBRL(rawVal)}</span>
+        </div>
+      `;
+    });
+
+    el.innerHTML = `
+      <div class="tt-header">
+        <span>${title || "Detalhe"}</span>
+        <i class="fa-solid fa-chart-simple" style="color:var(--bp-azul-glow); font-size:10px;"></i>
+      </div>
+      ${rowsHtml}
+    `;
+
+    const rect = chart.canvas.getBoundingClientRect();
+    const ttWidth = el.offsetWidth || 215;
+    const ttHeight = el.offsetHeight || 90;
+    let left = rect.left + tooltip.caretX + 14;
+    let top = rect.top + tooltip.caretY - ttHeight / 2;
+    if (left + ttWidth > window.innerWidth - 14) left = rect.left + tooltip.caretX - ttWidth - 14;
+    if (top < 12) top = 12;
+    if (top + ttHeight > window.innerHeight - 12) top = window.innerHeight - ttHeight - 12;
+
+    el.style.left = `${left}px`;
+    el.style.top = `${top}px`;
+    el.classList.add("visible");
+  }
+
+  /* ================= MULTI-SELECT FILTROS ================= */
+  function configurarDropdownsMultiSelect() {
+    Object.keys(multiFiltros).forEach(campo => {
+      const trigger = document.getElementById(`msTrigger_${campo}`);
+      const dropdown = document.getElementById(`msDropdown_${campo}`);
+      trigger.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const jaAberto = dropdown.classList.contains("open");
+        fecharTodosDropdownsMulti();
+        if (!jaAberto) { dropdown.classList.add("open"); trigger.classList.add("open"); }
+      });
+      dropdown.addEventListener("click", (e) => e.stopPropagation());
+    });
+
+    document.addEventListener("click", fecharTodosDropdownsMulti);
+
+    document.querySelectorAll("[data-ms-all]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const campo = btn.getAttribute("data-ms-all");
+        const st = multiFiltros[campo];
+        st.selecionados = new Set(st.disponiveis.map(item => String(item.valor)));
+        sincronizarCheckboxesMulti(campo);
+        atualizarDashboard();
+      });
+    });
+
+    document.querySelectorAll("[data-ms-none]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const campo = btn.getAttribute("data-ms-none");
+        multiFiltros[campo].selecionados.clear();
+        sincronizarCheckboxesMulti(campo);
+        atualizarDashboard();
+      });
+    });
+  }
+
+  function fecharTodosDropdownsMulti() {
+    document.querySelectorAll(".multi-select-dropdown").forEach(d => d.classList.remove("open"));
+    document.querySelectorAll(".multi-select-trigger").forEach(t => t.classList.remove("open"));
+  }
+
+  function renderizarOpcoesMulti(campo, opcoes, valoresIniciais) {
+    const st = multiFiltros[campo];
+    st.disponiveis = opcoes;
+    st.selecionados = valoresIniciais
+      ? new Set(valoresIniciais.map(String))
+      : new Set(opcoes.map(o => String(o.valor)));
+
+    const listEl = document.getElementById(`msList_${campo}`);
+    listEl.innerHTML = opcoes.map(op => {
+      const valStr = String(op.valor);
+      const checked = st.selecionados.has(valStr) ? "checked" : "";
+      return `
+        <label class="multi-select-option">
+          <input type="checkbox" value="${valStr}" ${checked} />
+          <span title="${op.rotulo}">${op.rotulo}</span>
+        </label>
+      `;
+    }).join("");
+
+    listEl.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+      cb.addEventListener("change", () => {
+        if (cb.checked) st.selecionados.add(cb.value);
+        else st.selecionados.delete(cb.value);
+        atualizarTextoTriggerMulti(campo);
+        atualizarDashboard();
+      });
+    });
+
+    atualizarTextoTriggerMulti(campo);
+  }
+
+  function sincronizarCheckboxesMulti(campo) {
+    const st = multiFiltros[campo];
+    const listEl = document.getElementById(`msList_${campo}`);
+    listEl.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+      cb.checked = st.selecionados.has(cb.value);
+    });
+    atualizarTextoTriggerMulti(campo);
+  }
+
+  function atualizarTextoTriggerMulti(campo) {
+    const st = multiFiltros[campo];
+    const labelEl = document.getElementById(`msLabel_${campo}`);
+    const total = st.disponiveis.length;
+    const qtdSel = st.selecionados.size;
+
+    if (total === 0) { labelEl.textContent = "Sem opções"; return; }
+    if (qtdSel === 0 || qtdSel === total) { labelEl.textContent = `${st.nomeTodos} (${total})`; return; }
+
+    const selOrd = st.disponiveis.filter(o => st.selecionados.has(String(o.valor)));
+    if (qtdSel === 1) labelEl.textContent = selOrd[0].rotulo;
+    else if (qtdSel === 2) labelEl.textContent = `${selOrd[0].rotulo}, ${selOrd[1].rotulo}`;
+    else labelEl.textContent = `${qtdSel} selecionados`;
+  }
+
+  function obterValoresAtivosMulti(campo) {
+    const st = multiFiltros[campo];
+    if (st.selecionados.size === 0 || st.selecionados.size === st.disponiveis.length) {
+      return new Set(st.disponiveis.map(o => String(o.valor)));
+    }
+    return st.selecionados;
+  }
+
+  /* ================= CARREGAMENTO EXCLUSIVO DA ABA MEDIÇÃO ================= */
+  async function carregarDados() {
+    const btnAtualizar = document.getElementById("btnAtualizarDados");
+    btnAtualizar.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i> ATUALIZANDO...`;
+
+    try {
+      const url = API_URL.includes("?") ? `${API_URL}&aba=medicao` : `${API_URL}?aba=medicao`;
+      const resp = await fetch(url);
+      const json = await resp.json();
+      if (json.erro) throw new Error(json.erro);
+
+      const fonte = Array.isArray(json.medicao) ? json.medicao : (Array.isArray(json.dados) ? json.dados : []);
+
+      rawMedicao = fonte.map(r => {
+        const ano = Number(String(r["ANO"] || "").trim()) || 0;
+        const mesRaw = normTexto(r["MÊS"] || r["MES"] || "");
+        const processo = normTexto(r["PROCESSO"] || "");
+        const metaPrevista = parseNumero(r["META PREVISTA (R$)"] ?? r["META PREVISTA"] ?? r["META"]);
+        const realizado = parseNumero(r["REALIZADO (R$)"] ?? r["REALIZADO"]);
+        const faturado = parseNumero(r["FATURADO (R$)"] ?? r["FATURADO"]);
+        const diferenca = parseNumero(r["DIFERENÇA (R$)"] ?? r["DIFERENCA (R$)"] ?? r["DIFERENÇA"] ?? r["DIFERENCA"]);
+        const pctRaw = r["% ATINGIMENTO"] ?? r["ATINGIMENTO"];
+        const pctParse = pctRaw !== undefined && pctRaw !== "" ? parseNumero(pctRaw) : (metaPrevista > 0 ? (realizado / metaPrevista) * 100 : 0);
+        const status = normTexto(r["STATUS"] || "") || (pctParse >= 100 ? "Atingida" : pctParse >= 85 ? "Em Alerta" : "Abaixo");
+
+        return {
+          ano,
+          mes: mesRaw,
+          mesUpper: normUpper(mesRaw),
+          mesNum: mesNumero(mesRaw),
+          processo,
+          processoUpper: normUpper(processo),
+          metaPrevista,
+          realizado,
+          faturado,
+          diferenca,
+          pctAtingimento: pctParse,
+          status,
+          statusUpper: normUpper(status)
+        };
+      }).filter(r => r.ano > 0 && r.processo);
+
+      popularFiltros();
+      atualizarDashboard();
+      atualizarRelogioAoVivo();
+    } catch (err) {
+      console.error("Erro ao carregar aba Medição:", err);
+      alert("Não foi possível carregar os dados da aba Medição. Verifique a implantação do Apps Script.");
+    } finally {
+      btnAtualizar.innerHTML = `<i class="fa-solid fa-rotate"></i> ATUALIZAR`;
+    }
+  }
+
+  let filtrosInicializados = false;
+
+  function popularFiltros() {
+    const anos = [...new Set(rawMedicao.map(r => r.ano))].sort((a, b) => b - a);
+    const meses = [...new Set(rawMedicao.map(r => r.mesUpper).filter(Boolean))]
+      .sort((a, b) => mesNumero(a) - mesNumero(b));
+    const processos = [...new Set(rawMedicao.map(r => r.processo).filter(Boolean))]
+      .sort((a, b) => a.localeCompare(b, "pt-BR"));
+    const statuses = [...new Set(rawMedicao.map(r => r.status).filter(Boolean))]
+      .sort((a, b) => a.localeCompare(b, "pt-BR"));
+
+    if (!filtrosInicializados) {
+      configurarDropdownsMultiSelect();
+      document.getElementById("buscaRapida").addEventListener("input", atualizarDashboard);
+      document.getElementById("btnLimparFiltros").addEventListener("click", () => {
+        renderizarOpcoesMulti("ano", anos.map(a => ({ valor: a, rotulo: String(a) })));
+        renderizarOpcoesMulti("mes", meses.map(m => ({ valor: m, rotulo: m })));
+        renderizarOpcoesMulti("processo", processos.map(p => ({ valor: p, rotulo: p })));
+        renderizarOpcoesMulti("status", statuses.map(s => ({ valor: s, rotulo: s })));
+        document.getElementById("buscaRapida").value = "";
+        atualizarDashboard();
+      });
+      filtrosInicializados = true;
+    }
+
+    renderizarOpcoesMulti("ano", anos.map(a => ({ valor: a, rotulo: String(a) })));
+    renderizarOpcoesMulti("mes", meses.map(m => ({ valor: m, rotulo: m })));
+    renderizarOpcoesMulti("processo", processos.map(p => ({ valor: p, rotulo: p })));
+    renderizarOpcoesMulti("status", statuses.map(s => ({ valor: s, rotulo: s })));
+  }
+
+  /* ================= CÁLCULO E RENDERIZAÇÃO DO DASHBOARD ================= */
+  function atualizarDashboard() {
+    const anosAtivos = obterValoresAtivosMulti("ano");
+    const mesesAtivos = obterValoresAtivosMulti("mes");
+    const procsAtivos = obterValoresAtivosMulti("processo");
+    const statsAtivos = obterValoresAtivosMulti("status");
+    const termoBusca = document.getElementById("buscaRapida").value.trim().toLowerCase();
+
+    const dados = rawMedicao.filter(r =>
+      anosAtivos.has(String(r.ano)) &&
+      mesesAtivos.has(r.mesUpper) &&
+      procsAtivos.has(r.processo) &&
+      statsAtivos.has(r.status) &&
+      (!termoBusca || `${r.ano} ${r.mes} ${r.processo} ${r.status}`.toLowerCase().includes(termoBusca))
+    );
+
+    const totalMetaPrevista = dados.reduce((s, r) => s + r.metaPrevista, 0);
+    const totalRealizado = dados.reduce((s, r) => s + r.realizado, 0);
+    const totalFaturado = dados.reduce((s, r) => s + r.faturado, 0);
+    const totalDiferenca = dados.reduce((s, r) => s + r.diferenca, 0);
+
+    const qtdLinhas = dados.length;
+    const processosUnicos = new Set(dados.map(r => r.processo));
+    const qtdProcessos = processosUnicos.size;
+    const pctAtingimento = totalMetaPrevista > 0 ? (totalRealizado / totalMetaPrevista) * 100 : 0;
+    const pctFatVsMeta = totalMetaPrevista > 0 ? (totalFaturado / totalMetaPrevista) * 100 : 0;
+    const pctConversao = totalRealizado > 0 ? (totalFaturado / totalRealizado) * 100 : 0;
+    const mediaRealizado = qtdLinhas > 0 ? totalRealizado / qtdLinhas : 0;
+    const deltaFatReal = totalFaturado - totalRealizado;
+    const qtdAtingidas = dados.filter(r => r.statusUpper.includes("ATING")).length;
+
+    document.getElementById("badgeQtdRegistros").innerHTML = `<i class="fa-solid fa-table-list"></i> ${qtdLinhas} ${qtdLinhas === 1 ? "Linha" : "Linhas"}`;
+    document.getElementById("badgeProcessosAtivos").innerHTML = `<i class="fa-solid fa-diagram-project"></i> ${qtdProcessos} ${qtdProcessos === 1 ? "Processo" : "Processos"}`;
+
+    document.getElementById("kpiMetaPrevista").textContent = fmtBRL(totalMetaPrevista);
+    document.getElementById("subLinhasMeta").textContent = `${qtdLinhas} registros`;
+    document.getElementById("subProcessosMeta").textContent = `${qtdProcessos} processos`;
+
+    document.getElementById("kpiRealizado").textContent = fmtBRL(totalRealizado);
+    document.getElementById("kpiRealizadoSide").textContent = fmtBRL(totalRealizado);
+    document.getElementById("subMediaRealizado").textContent = `Média ${fmtCompacto(mediaRealizado)}/reg`;
+    const badgePct = document.getElementById("badgePctAting");
+    badgePct.textContent = `${pctAtingimento.toFixed(1).replace(".", ",")}%`;
+    badgePct.className = (pctAtingimento >= 100 ? "pill-up" : pctAtingimento >= 85 ? "pill-warn" : "pill-down") + " tabular";
+
+    document.getElementById("kpiFaturado").textContent = fmtBRL(totalFaturado);
+    document.getElementById("subFatVsReal").textContent = `${pctConversao.toFixed(1).replace(".", ",")}% vs. Realizado`;
+    const badgeFatMeta = document.getElementById("badgeFatVsMeta");
+    badgeFatMeta.textContent = `${pctFatVsMeta.toFixed(1).replace(".", ",")}% meta`;
+    badgeFatMeta.className = (pctFatVsMeta >= 100 ? "pill-up" : "pill-warn") + " tabular";
+
+    const kpiDifEl = document.getElementById("kpiDiferenca");
+    kpiDifEl.textContent = fmtBRL(totalDiferenca);
+    kpiDifEl.className = `kpi-val-main ${totalDiferenca >= 0 ? "c-emerald" : "c-rose"}`;
+    document.getElementById("subDifDetalhe").textContent = totalDiferenca >= 0 ? "Saldo positivo na coluna Diferença" : "Saldo negativo na coluna Diferença";
+    const badgeDif = document.getElementById("badgeStatusDif");
+    badgeDif.textContent = totalDiferenca >= 0 ? "POSITIVO" : "NEGATIVO";
+    badgeDif.className = (totalDiferenca >= 0 ? "pill-up" : "pill-down") + " tabular";
+
+    document.getElementById("kpiConversao").textContent = `${pctConversao.toFixed(1).replace(".", ",")}%`;
+    document.getElementById("subGapFatReal").textContent = `Fat. - Real.: ${fmtCompacto(deltaFatReal)}`;
+    const badgeAt = document.getElementById("badgeAtingidas");
+    badgeAt.textContent = `${qtdAtingidas}/${qtdLinhas} atingidas`;
+    badgeAt.className = "pill-up tabular";
+
+    document.getElementById("pctAtingSideTxt").textContent = `${pctAtingimento.toFixed(1).replace(".", ",")}% ating.`;
+
+    const arcoLen = 314;
+    const fracGauge = Math.min(Math.max(pctAtingimento / 100, 0), 1);
+    document.getElementById("gaugeArcPath").style.strokeDashoffset = (arcoLen * (1 - fracGauge)).toFixed(1);
+    document.getElementById("gaugePctValue").textContent = `${pctAtingimento.toFixed(0)}%`;
+    document.getElementById("gaugeMetaTxt").textContent = fmtCompacto(totalMetaPrevista);
+    document.getElementById("gaugeFatTxt").textContent = fmtCompacto(totalFaturado);
+
+    ultimoEstado = {
+      dados, totalMetaPrevista, totalRealizado, totalFaturado, totalDiferenca,
+      pctAtingimento, pctFatVsMeta, pctConversao, qtdLinhas, qtdProcessos, qtdAtingidas
+    };
+
+    atualizarTextoIA();
+    renderizarGraficoPrincipal(dados, totalRealizado, pctAtingimento);
+    renderizarAneisProcessos(dados);
+    renderizarBarrasProcessos(dados);
+    renderizarProcComparativo(dados);
+    renderizarMesComparativo(dados);
+    renderizarListaStatus(dados);
+    renderizarTabelaMedicao(dados, totalMetaPrevista, totalRealizado, totalFaturado, totalDiferenca, pctAtingimento);
+  }
+
+  function atualizarTextoIA() {
+    if (!ultimoEstado) return;
+    const { dados, totalMetaPrevista, totalRealizado, totalFaturado, totalDiferenca, pctAtingimento, pctConversao, qtdAtingidas, qtdLinhas } = ultimoEstado;
+
+    const porProc = {};
+    dados.forEach(r => {
+      porProc[r.processo] = (porProc[r.processo] || 0) + r.realizado;
+    });
+    const topProc = Object.entries(porProc).sort((a, b) => b[1] - a[1])[0];
+    const nomeTopProc = topProc ? `${topProc[0]} (${fmtCompacto(topProc[1])})` : "sem dados";
+
+    const leituras = [
+      `<strong>Executivo • Atingimento &amp; Faturamento:</strong> No recorte selecionado, o Realizado soma <strong>${fmtCompacto(totalRealizado)}</strong> frente à Meta Prevista de <strong>${fmtCompacto(totalMetaPrevista)}</strong> (<strong>${pctAtingimento.toFixed(1).replace(".", ",")}%</strong>). O Faturado atinge <strong>${fmtCompacto(totalFaturado)}</strong> (<strong>${pctConversao.toFixed(1).replace(".", ",")}%</strong> do realizado).`,
+      `<strong>Executivo • Destaque por Processo:</strong> O processo com maior volume realizado no período é <strong>${nomeTopProc}</strong>, com <strong>${qtdAtingidas}</strong> de <strong>${qtdLinhas}</strong> linhas marcadas como atingidas.`,
+      `<strong>Executivo • Diferença &amp; Controle:</strong> A soma da coluna Diferença está em <strong>${fmtBRL(totalDiferenca)}</strong>. Acompanhe mensalmente os processos com status <em>Em Alerta</em> ou <em>Abaixo</em> para reduzir desvios.`
+    ];
+
+    document.getElementById("textoInsightIA").innerHTML = leituras[variacaoIA % leituras.length];
+  }
+
+  function criarDegradeNeonVertical(ctx) {
+    const pal = getPalette();
+    const { ctx: c, chartArea } = ctx.chart;
+    if (!chartArea) return pal.royal;
+    const g = c.createLinearGradient(0, chartArea.bottom, 0, chartArea.top);
+    g.addColorStop(0, pal.midBlue);
+    g.addColorStop(0.55, pal.royal);
+    g.addColorStop(1, pal.glow);
+    return g;
+  }
+
+  function criarDegradeNeonHorizontal(ctx) {
+    const pal = getPalette();
+    const { ctx: c, chartArea } = ctx.chart;
+    if (!chartArea) return pal.royal;
+    const g = c.createLinearGradient(chartArea.left, 0, chartArea.right, 0);
+    g.addColorStop(0, pal.midBlue);
+    g.addColorStop(0.55, pal.royal);
+    g.addColorStop(1, pal.glow);
+    return g;
+  }
+
+  function criarDegradePrevistoVertical(ctx) {
+    const pal = getPalette();
+    const { ctx: c, chartArea } = ctx.chart;
+    if (!chartArea) return pal.prevBar1;
+    const g = c.createLinearGradient(0, chartArea.bottom, 0, chartArea.top);
+    g.addColorStop(0, pal.prevBar0);
+    g.addColorStop(0.55, pal.prevBar1);
+    g.addColorStop(1, pal.prevBar2);
+    return g;
+  }
+
+  function renderizarGraficoPrincipal(dados, totalRealizado, pctAtingimento) {
+    const ctx = document.getElementById("chartMedicaoPrincipal");
+    const pal = getPalette();
+
+    let labels = [];
+    let serieMeta = [];
+    let serieReal = [];
+    let serieFat = [];
+
+    if (serieAtiva === "processo") {
+      const mapa = {};
+      dados.forEach(r => {
+        if (!mapa[r.processo]) mapa[r.processo] = { meta: 0, real: 0, fat: 0 };
+        mapa[r.processo].meta += r.metaPrevista;
+        mapa[r.processo].real += r.realizado;
+        mapa[r.processo].fat += r.faturado;
+      });
+      const entries = Object.entries(mapa).sort((a, b) => b[1].real - a[1].real);
+      labels = entries.map(e => e[0]);
+      serieMeta = entries.map(e => e[1].meta);
+      serieReal = entries.map(e => e[1].real);
+      serieFat = entries.map(e => e[1].fat);
+      document.getElementById("tituloCurva").textContent = "Meta Prevista vs. Realizado & Faturado por Processo";
+    } else {
+      const mapaMes = new Map();
+      dados.forEach(r => {
+        const chave = `${r.ano}-${String(r.mesNum).padStart(2, "0")}`;
+        const rotulo = `${r.mes.slice(0, 3).toUpperCase()}/${String(r.ano).slice(-2)}`;
+        if (!mapaMes.has(chave)) mapaMes.set(chave, { rotulo, meta: 0, real: 0, fat: 0 });
+        const item = mapaMes.get(chave);
+        item.meta += r.metaPrevista;
+        item.real += r.realizado;
+        item.fat += r.faturado;
+      });
+      const ordenados = [...mapaMes.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+      labels = ordenados.map(([, v]) => v.rotulo);
+
+      let accMeta = 0, accReal = 0, accFat = 0;
+      ordenados.forEach(([, v]) => {
+        if (serieAtiva === "acumulado") {
+          accMeta += v.meta; accReal += v.real; accFat += v.fat;
+          serieMeta.push(accMeta); serieReal.push(accReal); serieFat.push(accFat);
+        } else {
+          serieMeta.push(v.meta); serieReal.push(v.real); serieFat.push(v.fat);
+        }
+      });
+
+      document.getElementById("tituloCurva").textContent = serieAtiva === "acumulado"
+        ? "Evolução Acumulada — Meta Prevista, Realizado & Faturado"
+        : "Evolução Mensal — Meta Prevista, Realizado & Faturado";
+    }
+
+    document.getElementById("valorDestaqueCurva").textContent = fmtBRL(totalRealizado);
+    const badgeDelta = document.getElementById("badgeDeltaCurva");
+    badgeDelta.textContent = `${pctAtingimento.toFixed(1).replace(".", ",")}% meta`;
+    badgeDelta.className = (pctAtingimento >= 100 ? "pill-up" : "pill-warn") + " tabular";
+
+    const maxVal = Math.max(0, ...serieMeta, ...serieReal, ...serieFat);
+
+    if (charts.principal) charts.principal.destroy();
+    charts.principal = new Chart(ctx, {
+      type: "line",
+      data: {
+        labels,
+        datasets: [
+          {
+            label: "Realizado",
+            data: serieReal,
+            borderColor: pal.glow,
+            backgroundColor: pal.areaTop,
+            fill: true,
+            borderWidth: 2.5,
+            tension: 0.4,
+            pointRadius: 3,
+            pointHoverRadius: 6
+          },
+          {
+            label: "Faturado",
+            data: serieFat,
+            borderColor: pal.emerald,
+            backgroundColor: "transparent",
+            fill: false,
+            borderWidth: 2.2,
+            tension: 0.4,
+            pointRadius: 2.5,
+            pointHoverRadius: 5.5
+          },
+          {
+            label: "Meta Prevista",
+            data: serieMeta,
+            borderColor: pal.prevStroke,
+            backgroundColor: pal.prevFillTop,
+            fill: false,
+            borderWidth: 1.7,
+            borderDash: [5, 4],
+            tension: 0.4,
+            pointRadius: 0,
+            pointHoverRadius: 4.5
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: "index", intersect: false },
+        layout: { padding: { top: 24, right: 16, left: 6, bottom: 4 } },
+        plugins: {
+          legend: { display: false },
+          datalabels: {
+            display: (c) => rotulosAtivos.principal && c.datasetIndex === 0 && serieReal.length <= 16,
+            align: "top",
+            offset: 5,
+            color: pal.textPrimary,
+            font: { size: 9, weight: "700" },
+            formatter: v => v > 0 ? fmtCompacto(v) : ""
+          },
+          tooltip: { enabled: false, external: externalModernTooltip }
+        },
+        scales: {
+          x: { border: { display: false }, ticks: { color: pal.textMuted, font: { size: 10 }, padding: 6 }, grid: { display: false } },
+          y: {
+            border: { display: false },
+            beginAtZero: true,
+            suggestedMax: maxVal * 1.22 || 1000,
+            ticks: { color: pal.textMuted, font: { size: 10 }, padding: 8, callback: v => (v / 1000).toFixed(0) + "k" },
+            grid: { display: false }
+          }
+        }
+      }
+    });
+  }
+
+  function renderizarAneisProcessos(dados) {
+    const pal = getPalette();
+    const mapa = {};
+    dados.forEach(r => { mapa[r.processo] = (mapa[r.processo] || 0) + r.realizado; });
+    const entries = Object.entries(mapa).sort((a, b) => b[1] - a[1]);
+    const top3 = entries.slice(0, 3);
+    const totalGeral = entries.reduce((s, e) => s + e[1], 0) || 1;
+
+    document.getElementById("ringsTotalCenter").textContent = fmtCompacto(totalGeral);
+
+    const datasets = [0, 1, 2].map(idx => {
+      const item = top3[idx];
+      const val = item ? item[1] : 0;
+      const resto = Math.max(totalGeral - val, 0);
+      return {
+        label: item ? item[0] : "Sem dados",
+        data: [val, resto || (val === 0 ? 1 : 0)],
+        backgroundColor: [pal.ringColors[idx], pal.ringTrack],
+        borderColor: [pal.ringBorders[idx], pal.ringSliceBorder],
+        borderWidth: 1,
+        borderRadius: [14, 0]
+      };
+    });
+
+    document.getElementById("ringsLegendBottom").innerHTML = [0, 1, 2].map(idx => {
+      const item = top3[idx];
+      const nome = item ? item[0] : "—";
+      const val = item ? fmtCompacto(item[1]) : "R$ 0";
+      return `
+        <div>
+          <div class="ring-leg-val">${val}</div>
+          <div class="ring-leg-name" title="${nome}">
+            <span class="ring-dot" style="background:${pal.ringColors[idx]};"></span>
+            <span>${nome}</span>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    if (charts.pizza) charts.pizza.destroy();
+    charts.pizza = new Chart(document.getElementById("chartAneisProcessos"), {
+      type: "doughnut",
+      data: { labels: ["Realizado", "Restante"], datasets },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        rotation: -115,
+        cutout: "46%",
+        plugins: {
+          legend: { display: false },
+          datalabels: { display: false },
+          tooltip: { enabled: false, external: externalModernTooltip }
+        }
+      }
+    });
+  }
+
+  function renderizarBarrasProcessos(dados) {
+    const pal = getPalette();
+    const mapa = {};
+    dados.forEach(r => { mapa[r.processo] = (mapa[r.processo] || 0) + r.realizado; });
+    const entries = Object.entries(mapa).sort((a, b) => b[1] - a[1]);
+    const maxVal = Math.max(0, ...entries.map(e => e[1]));
+
+    if (charts.barrasProc) charts.barrasProc.destroy();
+    charts.barrasProc = new Chart(document.getElementById("chartBarrasProcessos"), {
+      type: "bar",
+      data: {
+        labels: entries.map(e => e[0]),
+        datasets: [{
+          label: "Realizado",
+          data: entries.map(e => e[1]),
+          backgroundColor: (c) => criarDegradeNeonHorizontal(c),
+          borderColor: pal.glow,
+          borderWidth: 0.6,
+          borderRadius: 8,
+          borderSkipped: false
+        }]
+      },
+      options: {
+        indexAxis: "y",
+        responsive: true,
+        maintainAspectRatio: false,
+        layout: { padding: { top: 8, right: 56, left: 6, bottom: 4 } },
+        plugins: {
+          legend: { display: false },
+          datalabels: {
+            display: () => rotulosAtivos.barrasProc,
+            anchor: "end",
+            align: "right",
+            offset: 6,
+            color: pal.textPrimary,
+            font: { size: 9.5, weight: "700" },
+            formatter: v => fmtCompacto(v)
+          },
+          tooltip: { enabled: false, external: externalModernTooltip }
+        },
+        scales: {
+          x: {
+            border: { display: false },
+            beginAtZero: true,
+            suggestedMax: maxVal * 1.26 || 1000,
+            ticks: { color: pal.textMuted, font: { size: 9.5 }, padding: 6, callback: v => (v / 1000).toFixed(0) + "k" },
+            grid: { display: false }
+          },
+          y: { border: { display: false }, ticks: { color: pal.textPrimary, font: { size: 10, weight: "600" }, padding: 6 }, grid: { display: false } }
+        }
+      }
+    });
+  }
+
+  function renderizarProcComparativo(dados) {
+    const pal = getPalette();
+    const mapa = {};
+    dados.forEach(r => {
+      if (!mapa[r.processo]) mapa[r.processo] = { meta: 0, real: 0 };
+      mapa[r.processo].meta += r.metaPrevista;
+      mapa[r.processo].real += r.realizado;
+    });
+    const entries = Object.entries(mapa).sort((a, b) => b[1].real - a[1].real);
+    const maxVal = Math.max(0, ...entries.flatMap(e => [e[1].meta, e[1].real]));
+
+    if (charts.procComp) charts.procComp.destroy();
+    charts.procComp = new Chart(document.getElementById("chartProcComparativo"), {
+      type: "bar",
+      data: {
+        labels: entries.map(e => e[0]),
+        datasets: [
+          {
+            label: "Meta Prevista",
+            data: entries.map(e => e[1].meta),
+            backgroundColor: (c) => criarDegradePrevistoVertical(c),
+            borderColor: pal.prevStroke,
+            borderWidth: 0.7,
+            borderRadius: 7,
+            borderSkipped: false
+          },
+          {
+            label: "Realizado",
+            data: entries.map(e => e[1].real),
+            backgroundColor: (c) => criarDegradeNeonVertical(c),
+            borderColor: pal.glow,
+            borderWidth: 0.6,
+            borderRadius: 7,
+            borderSkipped: false
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: "index", intersect: false },
+        layout: { padding: { top: 22, right: 12, left: 6, bottom: 4 } },
+        plugins: {
+          legend: { labels: { color: pal.textPrimary, font: { size: 10 }, padding: 12 } },
+          datalabels: {
+            display: (c) => rotulosAtivos.procComp && c.datasetIndex === 1,
+            anchor: "end",
+            align: "top",
+            offset: 4,
+            color: pal.textPrimary,
+            font: { size: 9, weight: "700" },
+            formatter: v => v > 0 ? fmtCompacto(v) : ""
+          },
+          tooltip: { enabled: false, external: externalModernTooltip }
+        },
+        scales: {
+          x: { border: { display: false }, ticks: { color: pal.textMuted, font: { size: 9.5 }, padding: 6 }, grid: { display: false } },
+          y: {
+            border: { display: false },
+            beginAtZero: true,
+            suggestedMax: maxVal * 1.22 || 1000,
+            ticks: { color: pal.textMuted, font: { size: 10 }, padding: 8, callback: v => (v / 1000).toFixed(0) + "k" },
+            grid: { display: false }
+          }
+        }
+      }
+    });
+  }
+
+  function renderizarMesComparativo(dados) {
+    const pal = getPalette();
+    const mapaMes = new Map();
+    dados.forEach(r => {
+      const chave = `${r.ano}-${String(r.mesNum).padStart(2, "0")}`;
+      const rotulo = `${r.mes.slice(0, 3).toUpperCase()}/${String(r.ano).slice(-2)}`;
+      if (!mapaMes.has(chave)) mapaMes.set(chave, { rotulo, real: 0, fat: 0 });
+      const item = mapaMes.get(chave);
+      item.real += r.realizado;
+      item.fat += r.faturado;
+    });
+    const ordenados = [...mapaMes.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+    const maxVal = Math.max(0, ...ordenados.flatMap(([, v]) => [v.real, v.fat]));
+
+    if (charts.mesComp) charts.mesComp.destroy();
+    charts.mesComp = new Chart(document.getElementById("chartMesComparativo"), {
+      type: "bar",
+      data: {
+        labels: ordenados.map(([, v]) => v.rotulo),
+        datasets: [
+          {
+            label: "Realizado",
+            data: ordenados.map(([, v]) => v.real),
+            backgroundColor: (c) => criarDegradeNeonVertical(c),
+            borderColor: pal.glow,
+            borderWidth: 0.6,
+            borderRadius: 7,
+            borderSkipped: false
+          },
+          {
+            label: "Faturado",
+            data: ordenados.map(([, v]) => v.fat),
+            backgroundColor: pal.emerald,
+            borderRadius: 7,
+            borderSkipped: false
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: "index", intersect: false },
+        layout: { padding: { top: 22, right: 12, left: 6, bottom: 4 } },
+        plugins: {
+          legend: { labels: { color: pal.textPrimary, font: { size: 10 }, padding: 12 } },
+          datalabels: {
+            display: (c) => rotulosAtivos.mesComp && c.datasetIndex === 0 && ordenados.length <= 12,
+            anchor: "end",
+            align: "top",
+            offset: 4,
+            color: pal.textPrimary,
+            font: { size: 9, weight: "700" },
+            formatter: v => v > 0 ? fmtCompacto(v) : ""
+          },
+          tooltip: { enabled: false, external: externalModernTooltip }
+        },
+        scales: {
+          x: { border: { display: false }, ticks: { color: pal.textMuted, font: { size: 9.5 }, padding: 6 }, grid: { display: false } },
+          y: {
+            border: { display: false },
+            beginAtZero: true,
+            suggestedMax: maxVal * 1.22 || 1000,
+            ticks: { color: pal.textMuted, font: { size: 10 }, padding: 8, callback: v => (v / 1000).toFixed(0) + "k" },
+            grid: { display: false }
+          }
+        }
+      }
+    });
+  }
+
+  function renderizarListaStatus(dados) {
+    const porStatus = {};
+    dados.forEach(r => {
+      const k = r.status || "SEM STATUS";
+      if (!porStatus[k]) porStatus[k] = { qtd: 0, meta: 0, real: 0, fat: 0 };
+      porStatus[k].qtd += 1;
+      porStatus[k].meta += r.metaPrevista;
+      porStatus[k].real += r.realizado;
+      porStatus[k].fat += r.faturado;
+    });
+
+    const stStatus = multiFiltros.status;
+    const linhas = Object.entries(porStatus).sort((a, b) => b[1].real - a[1].real);
+    const totalReal = linhas.reduce((s, [, v]) => s + v.real, 0);
+
+    document.getElementById("spotlightStatusVal").textContent = fmtCompacto(totalReal);
+
+    const wrap = document.getElementById("listaStatusRight");
+    wrap.innerHTML = linhas.map(([st, v]) => {
+      const isAtivo = stStatus.selecionados.size < stStatus.disponiveis.length && stStatus.selecionados.has(st);
+      const pct = v.meta > 0 ? ((v.real / v.meta) * 100).toFixed(0) + "%" : "—";
+      const cls = st.toUpperCase().includes("ATING") ? "c-emerald" : st.toUpperCase().includes("ALERT") ? "c-amber" : "c-rose";
+      return `
+        <div class="status-item ${isAtivo ? "active" : ""}" data-status="${st}">
+          <div>
+            <div class="status-item-name ${cls}" style="font-size:12px; font-weight:800;">${st}</div>
+            <div style="font-size:10px; color:var(--bp-muted);">${v.qtd} linhas · Meta ${fmtCompacto(v.meta)}</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:12px; font-weight:800; color:var(--bp-gelo);">${fmtCompacto(v.real)}</div>
+            <div style="font-size:10px; color:var(--bp-azul-glow); font-weight:700;">${pct} ating.</div>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    wrap.querySelectorAll(".status-item").forEach(row => {
+      row.addEventListener("click", () => {
+        const st = row.getAttribute("data-status");
+        if (stStatus.selecionados.size === 1 && stStatus.selecionados.has(st)) {
+          stStatus.selecionados = new Set(stStatus.disponiveis.map(o => String(o.valor)));
+        } else {
+          stStatus.selecionados = new Set([st]);
+        }
+        sincronizarCheckboxesMulti("status");
+        atualizarDashboard();
+      });
+    });
+  }
+
+  document.querySelectorAll("thead th[data-sort]").forEach(th => {
+    th.addEventListener("click", () => {
+      const col = th.getAttribute("data-sort");
+      if (sortColuna === col) sortAsc = !sortAsc;
+      else {
+        sortColuna = col;
+        sortAsc = ["mes", "processo", "status"].includes(col);
+      }
+      if (ultimoEstado && ultimoEstado.dados) {
+        renderizarTabelaMedicao(
+          ultimoEstado.dados, ultimoEstado.totalMetaPrevista, ultimoEstado.totalRealizado,
+          ultimoEstado.totalFaturado, ultimoEstado.totalDiferenca, ultimoEstado.pctAtingimento
+        );
+      }
+    });
+  });
+
+  function renderizarTabelaMedicao(dados, totMeta, totReal, totFat, totDif, totPct) {
+    const ordenadas = [...dados].sort((a, b) => {
+      if (sortColuna === "mes") return sortAsc ? a.mesNum - b.mesNum : b.mesNum - a.mesNum;
+      const va = a[sortColuna];
+      const vb = b[sortColuna];
+      if (typeof va === "number" && typeof vb === "number") return sortAsc ? va - vb : vb - va;
+      return sortAsc ? String(va || "").localeCompare(String(vb || ""), "pt-BR") : String(vb || "").localeCompare(String(va || ""), "pt-BR");
+    });
+
+    document.getElementById("qtdLinhasTabela").textContent = `${ordenadas.length} registros`;
+
+    document.getElementById("tbodyMedicao").innerHTML = ordenadas.map(r => {
+      const stUp = r.statusUpper;
+      const chipCls = stUp.includes("ATING") ? "atingida" : stUp.includes("ALERT") ? "alerta" : "abaixo";
+      const atingCls = r.pctAtingimento >= 100 ? "c-emerald" : r.pctAtingimento >= 85 ? "c-amber" : "c-rose";
+      const difCls = r.diferenca >= 0 ? "c-emerald" : "c-rose";
+      return `
+        <tr>
+          <td>${r.ano}</td>
+          <td style="text-transform:capitalize;">${r.mes}</td>
+          <td><strong>${r.processo}</strong></td>
+          <td class="num">${fmtBRL(r.metaPrevista)}</td>
+          <td class="num c-blue" style="font-weight:700;">${fmtBRL(r.realizado)}</td>
+          <td class="num c-emerald" style="font-weight:700;">${fmtBRL(r.faturado)}</td>
+          <td class="num ${difCls}">${fmtBRL(r.diferenca)}</td>
+          <td class="num ${atingCls}" style="font-weight:800;">${r.pctAtingimento.toFixed(1).replace(".", ",")}%</td>
+          <td><span class="status-chip ${chipCls}">${r.status}</span></td>
+        </tr>
+      `;
+    }).join("");
+
+    document.getElementById("tfootMedicao").innerHTML = `
+      <tr>
+        <td colspan="3">TOTAL CONSOLIDADO</td>
+        <td class="num">${fmtBRL(totMeta)}</td>
+        <td class="num c-blue">${fmtBRL(totReal)}</td>
+        <td class="num c-emerald">${fmtBRL(totFat)}</td>
+        <td class="num ${totDif >= 0 ? "c-emerald" : "c-rose"}">${fmtBRL(totDif)}</td>
+        <td class="num">${totPct.toFixed(1).replace(".", ",")}%</td>
+        <td>—</td>
+      </tr>
+    `;
+  }
+
+  /* ================= EXPORTAÇÃO CSV & RELATÓRIO PDF A4 (1 PÁGINA) ================= */
+  document.getElementById("btnBaixarPlanilha").addEventListener("click", () => {
+    const lista = (ultimoEstado && ultimoEstado.dados) || [];
+    if (!lista.length) { alert("Não há dados filtrados para exportar."); return; }
+    const cab = ["ANO", "MES", "PROCESSO", "META_PREVISTA", "REALIZADO", "FATURADO", "DIFERENCA", "PCT_ATINGIMENTO", "STATUS"];
+    const linhas = lista.map(r => [
+      r.ano, r.mes, r.processo,
+      r.metaPrevista.toFixed(2).replace(".", ","),
+      r.realizado.toFixed(2).replace(".", ","),
+      r.faturado.toFixed(2).replace(".", ","),
+      r.diferenca.toFixed(2).replace(".", ","),
+      r.pctAtingimento.toFixed(1).replace(".", ","),
+      r.status
+    ].map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(";"));
+
+    const csv = "\uFEFF" + [cab.join(";"), ...linhas].join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `medicao_gerencial_ellca_${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  function resumirFiltroSelecionado(campo, rotuloTodos) {
+    const st = multiFiltros[campo];
+    if (!st || st.disponiveis.length === 0 || st.selecionados.size === 0 || st.selecionados.size === st.disponiveis.length) return rotuloTodos;
+    const nomes = st.disponiveis.filter(o => st.selecionados.has(String(o.valor))).map(o => o.rotulo);
+    return nomes.length <= 4 ? nomes.join(", ") : `${nomes.slice(0, 3).join(", ")} (+${nomes.length - 3})`;
+  }
+
+  function montarConteudoRelatorioExecutivo() {
+    if (!ultimoEstado) return "";
+    const { dados, totalMetaPrevista, totalRealizado, totalFaturado, totalDiferenca, pctAtingimento, pctFatVsMeta, pctConversao, qtdLinhas, qtdProcessos, qtdAtingidas } = ultimoEstado;
+
+    const agora = new Date();
+    const dataHora = `${agora.toLocaleDateString("pt-BR")} às ${agora.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}`;
+
+    const porProc = {};
+    dados.forEach(r => {
+      if (!porProc[r.processo]) porProc[r.processo] = { linhas: 0, meta: 0, real: 0, fat: 0, dif: 0 };
+      porProc[r.processo].linhas += 1;
+      porProc[r.processo].meta += r.metaPrevista;
+      porProc[r.processo].real += r.realizado;
+      porProc[r.processo].fat += r.faturado;
+      porProc[r.processo].dif += r.diferenca;
+    });
+
+    const linhasProc = Object.entries(porProc).sort((a, b) => b[1].real - a[1].real).map(([proc, v]) => {
+      const pct = v.meta > 0 ? ((v.real / v.meta) * 100).toFixed(1).replace(".", ",") + "%" : "—";
+      return `
+        <tr>
+          <td><strong>${proc}</strong></td>
+          <td class="rep-center">${v.linhas}</td>
+          <td class="rep-num">${fmtBRL(v.meta)}</td>
+          <td class="rep-num" style="font-weight:800; color:#0284c7 !important;">${fmtBRL(v.real)}</td>
+          <td class="rep-num" style="font-weight:800; color:#059669 !important;">${fmtBRL(v.fat)}</td>
+          <td class="rep-num" style="font-weight:700; color:${v.dif >= 0 ? "#059669" : "#dc2626"} !important;">${fmtBRL(v.dif)}</td>
+          <td class="rep-num" style="font-weight:800;">${pct}</td>
+        </tr>
+      `;
+    }).join("");
+
+    const linhasDetalhe = dados.map(r => `
+      <tr>
+        <td>${r.ano}</td>
+        <td style="text-transform:capitalize;">${r.mes}</td>
+        <td><strong>${r.processo}</strong></td>
+        <td class="rep-num">${fmtBRL(r.metaPrevista)}</td>
+        <td class="rep-num" style="color:#0284c7 !important; font-weight:700;">${fmtBRL(r.realizado)}</td>
+        <td class="rep-num" style="color:#059669 !important; font-weight:700;">${fmtBRL(r.faturado)}</td>
+        <td class="rep-num" style="color:${r.diferenca >= 0 ? "#059669" : "#dc2626"} !important;">${fmtBRL(r.diferenca)}</td>
+        <td class="rep-num">${r.pctAtingimento.toFixed(1).replace(".", ",")}%</td>
+        <td>${r.status}</td>
+      </tr>
+    `).join("");
+
+    return `
+      <div class="rep-fit-inner">
+        <div class="rep-header">
+          <div class="rep-brand-box">
+            <img src="img/logo_ellca.png" alt="ELLCA" crossorigin="anonymous" onerror="this.style.display='none';" />
+            <div>
+              <div class="rep-title">Relatório Executivo de Medição Gerencial</div>
+              <div class="rep-sub">ELLCA Engenharia • Aba Medição: Meta Prevista vs. Realizado, Faturado &amp; Diferença</div>
+            </div>
+          </div>
+          <div class="rep-meta-right">
+            <div><strong>Emissão:</strong> ${dataHora}</div>
+            <div><strong>Processos:</strong> ${qtdProcessos} ativos</div>
+            <div><strong>Registros:</strong> ${qtdLinhas} linhas</div>
+          </div>
+        </div>
+
+        <div class="rep-filters-bar">
+          <strong>Filtros Aplicados:</strong>
+          Ano: <strong>${resumirFiltroSelecionado("ano", "Todos os Anos")}</strong> •
+          Mês: <strong>${resumirFiltroSelecionado("mes", "Todos os Meses")}</strong> •
+          Processo: <strong>${resumirFiltroSelecionado("processo", "Todos os Processos")}</strong> •
+          Status: <strong>${resumirFiltroSelecionado("status", "Todos os Status")}</strong>
+        </div>
+
+        <div class="rep-kpi-grid">
+          <div class="rep-kpi-card">
+            <div class="rep-kpi-lbl">1. Meta Prevista (R$)</div>
+            <div class="rep-kpi-val">${fmtBRL(totalMetaPrevista)}</div>
+            <div class="rep-kpi-sub">${qtdLinhas} registros • ${qtdProcessos} processos</div>
+          </div>
+          <div class="rep-kpi-card accent-cyan">
+            <div class="rep-kpi-lbl">2. Realizado (R$)</div>
+            <div class="rep-kpi-val" style="color:#0284c7 !important;">${fmtBRL(totalRealizado)}</div>
+            <div class="rep-kpi-sub">${pctAtingimento.toFixed(1).replace(".", ",")}% de atingimento da meta</div>
+          </div>
+          <div class="rep-kpi-card accent-emerald">
+            <div class="rep-kpi-lbl">3. Faturado (R$)</div>
+            <div class="rep-kpi-val" style="color:#059669 !important;">${fmtBRL(totalFaturado)}</div>
+            <div class="rep-kpi-sub">${pctConversao.toFixed(1).replace(".", ",")}% vs. Realizado • ${pctFatVsMeta.toFixed(1).replace(".", ",")}% meta</div>
+          </div>
+          <div class="rep-kpi-card ${totalDiferenca >= 0 ? "accent-emerald" : "accent-amber"}">
+            <div class="rep-kpi-lbl">4. Diferença Consolidada (R$)</div>
+            <div class="rep-kpi-val" style="color:${totalDiferenca >= 0 ? "#059669" : "#dc2626"} !important;">${fmtBRL(totalDiferenca)}</div>
+            <div class="rep-kpi-sub">Soma da coluna Diferença (R$)</div>
+          </div>
+          <div class="rep-kpi-card accent-cyan">
+            <div class="rep-kpi-lbl">5. Linhas Atingidas</div>
+            <div class="rep-kpi-val">${qtdAtingidas} / ${qtdLinhas}</div>
+            <div class="rep-kpi-sub">Registros com status Atingida</div>
+          </div>
+          <div class="rep-kpi-card">
+            <div class="rep-kpi-lbl">6. Conversão Fat. / Real.</div>
+            <div class="rep-kpi-val">${pctConversao.toFixed(1).replace(".", ",")}%</div>
+            <div class="rep-kpi-sub">Eficiência de faturamento sobre o realizado</div>
+          </div>
+        </div>
+
+        <div class="rep-ai-summary">${document.getElementById("textoInsightIA").innerHTML}</div>
+
+        <div class="rep-section-title">1. Consolidação por Processo</div>
+        <table class="rep-table">
+          <colgroup>
+            <col style="width:24%;" /><col style="width:7%;" /><col style="width:14%;" />
+            <col style="width:15%;" /><col style="width:15%;" /><col style="width:15%;" /><col style="width:10%;" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th>Processo</th><th class="rep-center">Lin.</th><th class="rep-num">Meta Prevista</th>
+              <th class="rep-num">Realizado</th><th class="rep-num">Faturado</th><th class="rep-num">Diferença</th><th class="rep-num">% Ating.</th>
+            </tr>
+          </thead>
+          <tbody>${linhasProc}</tbody>
+        </table>
+
+        <div class="rep-section-title">2. Detalhamento Mês a Mês (${dados.length} linhas)</div>
+        <table class="rep-table">
+          <colgroup>
+            <col style="width:7%;" /><col style="width:11%;" /><col style="width:18%;" />
+            <col style="width:12%;" /><col style="width:12%;" /><col style="width:12%;" />
+            <col style="width:12%;" /><col style="width:8%;" /><col style="width:14%;" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th>Ano</th><th>Mês</th><th>Processo</th><th class="rep-num">Meta Prev.</th>
+              <th class="rep-num">Realizado</th><th class="rep-num">Faturado</th><th class="rep-num">Diferença</th>
+              <th class="rep-num">%Ating</th><th>Status</th>
+            </tr>
+          </thead>
+          <tbody>${linhasDetalhe}</tbody>
+          <tfoot>
+            <tr>
+              <td colspan="3">TOTAL CONSOLIDADO</td>
+              <td class="rep-num">${fmtBRL(totalMetaPrevista)}</td>
+              <td class="rep-num" style="color:#0284c7 !important;">${fmtBRL(totalRealizado)}</td>
+              <td class="rep-num" style="color:#059669 !important;">${fmtBRL(totalFaturado)}</td>
+              <td class="rep-num">${fmtBRL(totalDiferenca)}</td>
+              <td class="rep-num">${pctAtingimento.toFixed(1).replace(".", ",")}%</td>
+              <td>—</td>
+            </tr>
+          </tfoot>
+        </table>
+
+        <div class="rep-signatures">
+          <div class="rep-sign-line">Medição / Controle Operacional • Conferência</div>
+          <div class="rep-sign-line">Gerência de Operações / Diretoria ELLCA</div>
+        </div>
+      </div>
+    `;
+  }
+
+  function ajustarEscalaUnicaPaginaA4(containerEl, alturaMaxPx = 1035) {
+    const inner = containerEl.querySelector(".rep-fit-inner");
+    if (!inner) return;
+    inner.style.transform = "";
+    inner.style.transformOrigin = "top left";
+    inner.style.width = "100%";
+    const alturaReal = inner.scrollHeight;
+    if (alturaReal > alturaMaxPx) {
+      const escala = Math.max(0.45, alturaMaxPx / alturaReal);
+      inner.style.transform = `scale(${escala.toFixed(4)})`;
+      inner.style.width = `${(100 / escala).toFixed(2)}%`;
+      containerEl.style.height = `${Math.ceil(alturaReal * escala)}px`;
+      containerEl.style.overflow = "hidden";
+    } else {
+      containerEl.style.height = "auto";
+      containerEl.style.overflow = "visible";
+    }
+  }
+
+  async function baixarRelatorioPdfColorido() {
+    if (!ultimoEstado || !ultimoEstado.dados.length) { alert("Aguarde o carregamento dos dados antes de baixar o PDF."); return; }
+    const btnPdf = document.getElementById("btnBaixarRelatorioPdf");
+    const htmlOriginal = btnPdf.innerHTML;
+    btnPdf.disabled = true;
+    btnPdf.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i> GERANDO PDF...`;
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "rep-doc-root";
+    wrapper.style.width = "760px";
+    wrapper.style.padding = "10px 14px";
+    wrapper.style.background = "#ffffff";
+    wrapper.innerHTML = montarConteudoRelatorioExecutivo();
+
+    const host = document.createElement("div");
+    host.style.position = "fixed";
+    host.style.left = "-10000px";
+    host.style.top = "0";
+    host.style.zIndex = "-1";
+    host.appendChild(wrapper);
+    document.body.appendChild(host);
+    ajustarEscalaUnicaPaginaA4(wrapper, 1035);
+
+    const nomeArquivo = `relatorio_medicao_ellca_${new Date().toISOString().slice(0, 10)}.pdf`;
+    try {
+      if (typeof html2pdf !== "undefined") {
+        await html2pdf().set({
+          margin: [5, 5, 5, 5],
+          filename: nomeArquivo,
+          image: { type: "jpeg", quality: 0.98 },
+          html2canvas: { scale: 2, useCORS: true, allowTaint: true, backgroundColor: "#ffffff", logging: false },
+          jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
+        }).from(wrapper).save();
+      } else {
+        prepararEImprimirRelatorio();
+      }
+    } catch (err) {
+      prepararEImprimirRelatorio();
+    } finally {
+      if (host.parentNode) host.parentNode.removeChild(host);
+      btnPdf.disabled = false;
+      btnPdf.innerHTML = htmlOriginal;
+    }
+  }
+
+  function prepararEImprimirRelatorio() {
+    if (!ultimoEstado || !ultimoEstado.dados.length) { alert("Aguarde o carregamento dos dados antes de imprimir."); return; }
+    const sheet = document.getElementById("printExecutiveSheet");
+    sheet.innerHTML = montarConteudoRelatorioExecutivo();
+    sheet.style.display = "block";
+    ajustarEscalaUnicaPaginaA4(sheet, 1035);
+    setTimeout(() => { window.print(); sheet.style.display = ""; }, 120);
+  }
+
+  function baixarRelatorioHtmlStandalone() {
+    if (!ultimoEstado || !ultimoEstado.dados.length) { alert("Aguarde o carregamento dos dados antes de baixar o relatório."); return; }
+    const corpo = montarConteudoRelatorioExecutivo();
+    const html = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8" /><title>Relatório Medição — ELLCA</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+<style>@page{size:A4 portrait;margin:7mm;}*{box-sizing:border-box;margin:0;padding:0;font-family:'Inter',sans-serif;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;}body{background:#fff;color:#0f172a;padding:14px 18px;max-width:960px;margin:0 auto;font-size:8.5pt;}.toolbar-no-print{display:flex;justify-content:flex-end;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid #e2e8f0;}.btn-print-doc{background:linear-gradient(135deg,#0284c7,#1d4ed8);color:#fff;border:none;padding:8px 14px;border-radius:6px;font-weight:800;font-size:11px;cursor:pointer;}.rep-header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 11px;margin-bottom:6px;border-radius:7px;background:linear-gradient(135deg,#0a1b38 0%,#102a56 65%,#1d4ed8 100%);color:#fff;border-bottom:2.5px solid #38bdf8;}.rep-brand-box{display:flex;align-items:center;gap:8px;}.rep-brand-box img{height:22px;}.rep-title{font-size:10.5pt;font-weight:900;text-transform:uppercase;color:#fff;}.rep-sub{font-size:6.4pt;color:#bae6fd;margin-top:1px;}.rep-meta-right{text-align:right;font-size:6.1pt;color:#e0f2fe;line-height:1.28;background:rgba(4,7,14,0.28);padding:4px 7px;border-radius:5px;border:1px solid rgba(56,189,248,0.35);}.rep-filters-bar{background:#eff6ff;border:1px solid #bfdbfe;border-left:3.5px solid #2563eb;border-radius:5px;padding:4px 8px;font-size:6.3pt;color:#1e3a8a;margin-bottom:6px;}.rep-kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:6px;}.rep-kpi-card{border:1px solid #cbd5e1;border-top:2.5px solid #2563eb;border-radius:6px;padding:4px 7px;background:#f8fafc;}.rep-kpi-card.accent-cyan{border-top-color:#0284c7;background:#f0f9ff;}.rep-kpi-card.accent-emerald{border-top-color:#059669;background:#ecfdf5;}.rep-kpi-card.accent-amber{border-top-color:#d97706;background:#fffbeb;}.rep-kpi-lbl{font-size:5.7pt;font-weight:800;text-transform:uppercase;color:#475569;}.rep-kpi-val{font-size:9.8pt;font-weight:900;margin:1px 0;}.rep-kpi-sub{font-size:5.7pt;color:#475569;}.rep-ai-summary{background:#f0f9ff;border:1px solid #bae6fd;border-left:3.5px solid #0284c7;padding:5px 8px;border-radius:0 5px 5px 0;margin-bottom:6px;font-size:6.5pt;line-height:1.3;}.rep-section-title{font-size:7.2pt;font-weight:800;text-transform:uppercase;color:#0a1b38;margin:6px 0 3px 0;padding:2.5px 7px;background:#e0f2fe;border-left:3.5px solid #0284c7;border-radius:0 4px 4px 0;}.rep-table{width:100%;table-layout:fixed;border-collapse:collapse;margin-bottom:6px;font-size:6pt;}.rep-table th{background:#0a1b38;color:#fff;padding:3px;text-align:left;border:1px solid #0a1b38;word-wrap:break-word;}.rep-table td{padding:2.2px 3px;border:1px solid #cbd5e1;word-wrap:break-word;background:#fff;}.rep-table tr:nth-child(even) td{background:#f1f5f9;}.rep-table tfoot td{background:#dbeafe;color:#0a1b38;font-weight:900;border-top:1.5px solid #1d4ed8;border-bottom:1.5px solid #1d4ed8;}.rep-num{text-align:right;}.rep-center{text-align:center;}.rep-signatures{display:grid;grid-template-columns:repeat(2,1fr);gap:32px;margin-top:24px;padding-top:8px;}.rep-sign-line{border-top:1px solid #334155;padding-top:4px;text-align:center;font-size:6.4pt;font-weight:700;color:#1e293b;}@media print{.toolbar-no-print{display:none!important;}body{padding:0;max-width:100%;}}</style>
+</head><body><div class="toolbar-no-print"><button class="btn-print-doc" onclick="window.print()">IMPRIMIR / SALVAR PDF COLORIDO (A4)</button></div>${corpo}</body></html>`;
+    const blob = new Blob([html], { type: "text/html;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `relatorio_medicao_ellca_${new Date().toISOString().slice(0, 10)}.html`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  document.getElementById("btnBaixarRelatorioPdf").addEventListener("click", baixarRelatorioPdfColorido);
+  document.getElementById("btnGerarRelatorioExec").addEventListener("click", prepararEImprimirRelatorio);
+  document.getElementById("btnBaixarRelatorioHtml").addEventListener("click", baixarRelatorioHtmlStandalone);
+
+  document.getElementById("btnSuporteFooter").addEventListener("click", (e) => {
+    e.preventDefault();
+    alert("Suporte TI / BI Ellca — Portal Gerencial v3.5.0");
+  });
+
+  document.querySelectorAll("[data-chart-label]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const chave = btn.getAttribute("data-chart-label");
+      rotulosAtivos[chave] = !rotulosAtivos[chave];
+      btn.classList.toggle("off", !rotulosAtivos[chave]);
+      if (charts[chave]) charts[chave].update();
+    });
+  });
+
+  document.getElementById("btnToggleMenu").addEventListener("click", () => {
+    const oculto = document.body.classList.toggle("menu-hidden");
+    const ico = document.getElementById("iconToggleMenu");
+    const txt = document.getElementById("txtToggleMenu");
+    ico.className = oculto ? "fa-solid fa-eye" : "fa-solid fa-eye-slash";
+    txt.textContent = oculto ? "MOSTRAR MENU" : "OCULTAR MENU";
+  });
+
+  document.querySelectorAll("#seletorSerie .seg-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#seletorSerie .seg-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      serieAtiva = btn.getAttribute("data-serie");
+      atualizarDashboard();
+    });
+  });
+
+  document.getElementById("btnGerarInsightIA").addEventListener("click", () => {
+    variacaoIA += 1;
+    atualizarTextoIA();
+  });
+
+  document.getElementById("btnAtualizarDados").addEventListener("click", carregarDados);
+
+  carregarDados();
+</script>
+</body>
+</html>

@@ -10,8 +10,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"><\/script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"><\/script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"><\/script>
 
   <style>
     /* ================= TEMA 1: EXECUTIVE OBSIDIAN & EMERALD-CYAN (DARK) ================= */
@@ -769,6 +770,17 @@
     .hero-btn.emerald-solid:hover {
       background: #047857;
       border-color: #047857;
+      color: #ffffff;
+    }
+
+    .hero-btn.pdf-solid {
+      background: linear-gradient(135deg, #0284c7, #1d4ed8);
+      color: #ffffff;
+      border-color: #38bdf8;
+    }
+
+    .hero-btn.pdf-solid:hover {
+      background: linear-gradient(135deg, #0369a1, #1e40af);
       color: #ffffff;
     }
 
@@ -1825,8 +1837,257 @@
       color: var(--bp-azul-glow);
     }
 
-    /* ================= FOLHA DE RELATÓRIO EXECUTIVO (A4 RETRATO - SEM CORTES) ================= */
+    /* ================= ESTILOS DO RELATÓRIO EXECUTIVO COLORIDO (IMPRESSÃO A4 + PDF) ================= */
     #printExecutiveSheet { display: none; }
+
+    .rep-doc-root {
+      color: #0f172a;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #ffffff;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+      color-adjust: exact !important;
+    }
+
+    .rep-doc-root * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+      color-adjust: exact !important;
+    }
+
+    .rep-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #0a1b38 0%, #102a56 65%, #1d4ed8 100%) !important;
+      color: #ffffff !important;
+      border-bottom: 3px solid #38bdf8;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .rep-brand-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rep-brand-box img {
+      height: 28px;
+      width: auto;
+    }
+
+    .rep-title {
+      font-size: 12.5pt;
+      font-weight: 900;
+      color: #ffffff !important;
+      letter-spacing: -0.2px;
+      text-transform: uppercase;
+      line-height: 1.15;
+    }
+
+    .rep-sub {
+      font-size: 7.4pt;
+      color: #bae6fd !important;
+      margin-top: 2px;
+    }
+
+    .rep-meta-right {
+      text-align: right;
+      font-size: 7pt;
+      color: #e0f2fe !important;
+      line-height: 1.4;
+      flex-shrink: 0;
+      background: rgba(4, 7, 14, 0.28) !important;
+      padding: 6px 9px;
+      border-radius: 6px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .rep-meta-right strong {
+      color: #ffffff !important;
+    }
+
+    .rep-filters-bar {
+      background: #eff6ff !important;
+      border: 1px solid #bfdbfe !important;
+      border-left: 4px solid #2563eb !important;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 7.2pt;
+      color: #1e3a8a !important;
+      margin-bottom: 10px;
+      line-height: 1.38;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .rep-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .rep-kpi-card {
+      border: 1px solid #cbd5e1;
+      border-top: 3px solid #2563eb;
+      border-radius: 7px;
+      padding: 7px 9px;
+      background: #f8fafc !important;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .rep-kpi-card.accent-cyan {
+      border-top-color: #0284c7;
+      background: #f0f9ff !important;
+    }
+
+    .rep-kpi-card.accent-emerald {
+      border-top-color: #059669;
+      background: #ecfdf5 !important;
+    }
+
+    .rep-kpi-card.accent-amber {
+      border-top-color: #d97706;
+      background: #fffbeb !important;
+    }
+
+    .rep-kpi-lbl {
+      font-size: 6.5pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #475569 !important;
+    }
+
+    .rep-kpi-val {
+      font-size: 11.8pt;
+      font-weight: 900;
+      color: #0f172a !important;
+      margin: 2px 0;
+    }
+
+    .rep-kpi-sub {
+      font-size: 6.6pt;
+      color: #475569 !important;
+      line-height: 1.25;
+    }
+
+    .rep-ai-summary {
+      background: #f0f9ff !important;
+      border: 1px solid #bae6fd !important;
+      border-left: 4px solid #0284c7 !important;
+      padding: 7px 10px;
+      border-radius: 0 6px 6px 0;
+      margin-bottom: 10px;
+      font-size: 7.5pt;
+      line-height: 1.42;
+      color: #0f172a !important;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .rep-ai-summary strong {
+      color: #0369a1 !important;
+    }
+
+    .rep-section-title {
+      font-size: 8.5pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #0a1b38 !important;
+      margin: 10px 0 5px 0;
+      padding: 4px 8px;
+      background: #e0f2fe !important;
+      border-left: 4px solid #0284c7 !important;
+      border-radius: 0 5px 5px 0;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .rep-table {
+      width: 100%;
+      max-width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+      margin-bottom: 10px;
+      font-size: 6.8pt;
+    }
+
+    .rep-table thead {
+      display: table-header-group;
+    }
+
+    .rep-table tr {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .rep-table th {
+      background: #0a1b38 !important;
+      color: #ffffff !important;
+      padding: 5px 4px;
+      text-align: left;
+      font-weight: 700;
+      text-transform: uppercase;
+      border: 1px solid #0a1b38 !important;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      line-height: 1.15;
+    }
+
+    .rep-table td {
+      padding: 4px 4px;
+      border: 1px solid #cbd5e1 !important;
+      color: #0f172a !important;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      line-height: 1.22;
+      background: #ffffff !important;
+    }
+
+    .rep-table tr:nth-child(even) td {
+      background: #f1f5f9 !important;
+    }
+
+    .rep-table tfoot td {
+      background: #dbeafe !important;
+      color: #0a1b38 !important;
+      font-weight: 900;
+      border-top: 2px solid #1d4ed8 !important;
+      border-bottom: 2px solid #1d4ed8 !important;
+    }
+
+    .rep-num { text-align: right !important; }
+    .rep-center { text-align: center !important; }
+
+    /* ESPAÇAMENTO AMPLIADO ENTRE A ÚLTIMA LINHA E AS ASSINATURAS */
+    .rep-signatures {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 36px;
+      margin-top: 56px;
+      padding-top: 20px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .rep-sign-line {
+      border-top: 1.2px solid #334155 !important;
+      padding-top: 6px;
+      text-align: center;
+      font-size: 7.4pt;
+      font-weight: 700;
+      color: #1e293b !important;
+    }
 
     @media print {
       @page {
@@ -1845,6 +2106,7 @@
         font-size: 9pt !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
+        color-adjust: exact !important;
         overflow: visible !important;
       }
 
@@ -1865,208 +2127,6 @@
         margin: 0 auto !important;
         padding: 0 !important;
         box-sizing: border-box !important;
-        color: #0f172a !important;
-        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
-      }
-
-      #printExecutiveSheet * {
-        box-sizing: border-box !important;
-      }
-
-      .rep-header {
-        display: flex !important;
-        justify-content: space-between !important;
-        align-items: flex-start !important;
-        gap: 10px !important;
-        padding-bottom: 8px !important;
-        margin-bottom: 10px !important;
-        border-bottom: 2px solid #0f172a !important;
-        break-inside: avoid !important;
-        page-break-inside: avoid !important;
-      }
-
-      .rep-brand-box {
-        display: flex !important;
-        align-items: center !important;
-        gap: 9px !important;
-      }
-
-      .rep-brand-box img {
-        height: 26px !important;
-        width: auto !important;
-        filter: invert(1) hue-rotate(180deg) contrast(1.1) !important;
-      }
-
-      .rep-title {
-        font-size: 13pt !important;
-        font-weight: 900 !important;
-        color: #0f172a !important;
-        letter-spacing: -0.2px !important;
-        text-transform: uppercase !important;
-        line-height: 1.15 !important;
-      }
-
-      .rep-sub {
-        font-size: 7.5pt !important;
-        color: #475569 !important;
-        margin-top: 2px !important;
-      }
-
-      .rep-meta-right {
-        text-align: right !important;
-        font-size: 7pt !important;
-        color: #334155 !important;
-        line-height: 1.35 !important;
-        flex-shrink: 0 !important;
-      }
-
-      .rep-filters-bar {
-        background: #f1f5f9 !important;
-        border: 1px solid #cbd5e1 !important;
-        border-radius: 5px !important;
-        padding: 5px 8px !important;
-        font-size: 7pt !important;
-        color: #1e293b !important;
-        margin-bottom: 10px !important;
-        line-height: 1.35 !important;
-        break-inside: avoid !important;
-        page-break-inside: avoid !important;
-      }
-
-      .rep-kpi-grid {
-        display: grid !important;
-        grid-template-columns: repeat(3, 1fr) !important;
-        gap: 7px !important;
-        margin-bottom: 10px !important;
-        break-inside: avoid !important;
-        page-break-inside: avoid !important;
-      }
-
-      .rep-kpi-card {
-        border: 1px solid #cbd5e1 !important;
-        border-radius: 6px !important;
-        padding: 7px 9px !important;
-        background: #ffffff !important;
-        break-inside: avoid !important;
-        page-break-inside: avoid !important;
-      }
-
-      .rep-kpi-lbl {
-        font-size: 6.5pt !important;
-        font-weight: 800 !important;
-        text-transform: uppercase !important;
-        color: #64748b !important;
-      }
-
-      .rep-kpi-val {
-        font-size: 12pt !important;
-        font-weight: 900 !important;
-        color: #0f172a !important;
-        margin: 2px 0 !important;
-      }
-
-      .rep-kpi-sub {
-        font-size: 6.5pt !important;
-        color: #475569 !important;
-        line-height: 1.25 !important;
-      }
-
-      .rep-ai-summary {
-        background: #f8fafc !important;
-        border-left: 3.5px solid #0284c7 !important;
-        border-top: 1px solid #e2e8f0 !important;
-        border-right: 1px solid #e2e8f0 !important;
-        border-bottom: 1px solid #e2e8f0 !important;
-        padding: 7px 10px !important;
-        border-radius: 0 5px 5px 0 !important;
-        margin-bottom: 10px !important;
-        font-size: 7.5pt !important;
-        line-height: 1.4 !important;
-        color: #1e293b !important;
-        break-inside: avoid !important;
-        page-break-inside: avoid !important;
-      }
-
-      .rep-section-title {
-        font-size: 8.5pt !important;
-        font-weight: 800 !important;
-        text-transform: uppercase !important;
-        color: #0f172a !important;
-        margin: 10px 0 4px 0 !important;
-        padding-bottom: 2px !important;
-        border-bottom: 1px solid #cbd5e1 !important;
-        break-after: avoid !important;
-        page-break-after: avoid !important;
-      }
-
-      .rep-table {
-        width: 100% !important;
-        max-width: 100% !important;
-        table-layout: fixed !important;
-        border-collapse: collapse !important;
-        margin-bottom: 10px !important;
-        font-size: 6.7pt !important;
-      }
-
-      .rep-table thead {
-        display: table-header-group !important;
-      }
-
-      .rep-table tr {
-        break-inside: avoid !important;
-        page-break-inside: avoid !important;
-      }
-
-      .rep-table th {
-        background: #0f172a !important;
-        color: #ffffff !important;
-        padding: 4px 3px !important;
-        text-align: left !important;
-        font-weight: 700 !important;
-        text-transform: uppercase !important;
-        border: 1px solid #0f172a !important;
-        word-wrap: break-word !important;
-        overflow-wrap: break-word !important;
-        line-height: 1.15 !important;
-      }
-
-      .rep-table td {
-        padding: 3.5px 3px !important;
-        border: 1px solid #cbd5e1 !important;
-        color: #0f172a !important;
-        word-wrap: break-word !important;
-        overflow-wrap: break-word !important;
-        line-height: 1.2 !important;
-      }
-
-      .rep-table tr:nth-child(even) td {
-        background: #f8fafc !important;
-      }
-
-      .rep-table tfoot td {
-        background: #e2e8f0 !important;
-        font-weight: 900 !important;
-        border-top: 1.5px solid #0f172a !important;
-      }
-
-      .rep-num { text-align: right !important; }
-      .rep-center { text-align: center !important; }
-
-      .rep-signatures {
-        display: grid !important;
-        grid-template-columns: repeat(2, 1fr) !important;
-        gap: 24px !important;
-        margin-top: 22px !important;
-        break-inside: avoid !important;
-        page-break-inside: avoid !important;
-      }
-
-      .rep-sign-line {
-        border-top: 1px solid #475569 !important;
-        padding-top: 4px !important;
-        text-align: center !important;
-        font-size: 7pt !important;
-        color: #475569 !important;
       }
     }
 
@@ -2124,8 +2184,8 @@
           <p><strong>Gap:</strong> Diferença financeira entre Previsto e Realizado (valores negativos/verdes indicam superávit).<br><strong>Projeção:</strong> Ritmo médio diário extrapolado para todos os dias úteis do mês.</p>
         </div>
         <div class="guide-item-card">
-          <h4><i class="fa-solid fa-file-pdf"></i> Relatório Executivo A4</h4>
-          <p>O botão <strong>Relatório Executivo</strong> gera uma folha A4 Retrato pronta para imprimir, salvar em PDF ou baixar em HTML, contendo resumo de filtros, KPIs, leitura gerencial, ranking por supervisão e tabela completa por equipe.</p>
+          <h4><i class="fa-solid fa-file-pdf"></i> Relatório Executivo A4 Colorido</h4>
+          <p>O botão <strong>Baixar PDF Colorido</strong> gera e baixa diretamente o PDF A4 com todas as cores preservadas, e <strong>Imprimir Relatório</strong> abre a visualização de impressão A4 com resumo de filtros, KPIs, leitura gerencial, ranking por supervisão e tabela completa por equipe.</p>
         </div>
       </div>
 
@@ -2138,7 +2198,7 @@
   </div>
 
   <!-- FOLHA EXECUTIVA PARA IMPRESSÃO / PDF (A4) -->
-  <section id="printExecutiveSheet" aria-hidden="true"></section>
+  <section id="printExecutiveSheet" class="rep-doc-root" aria-hidden="true"></section>
 
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
 
@@ -2233,12 +2293,16 @@
           <i class="fa-solid fa-rotate"></i> ATUALIZAR
         </button>
 
-        <button type="button" class="hero-btn emerald-solid" id="btnGerarRelatorioExec" title="Gerar relatório executivo A4 para impressão / PDF">
-          <i class="fa-solid fa-file-pdf"></i> GERAR RELATÓRIO
+        <button type="button" class="hero-btn pdf-solid" id="btnBaixarRelatorioPdf" title="Gerar e baixar diretamente o relatório executivo em PDF colorido (A4)">
+          <i class="fa-solid fa-file-pdf"></i> BAIXAR PDF COLORIDO
+        </button>
+
+        <button type="button" class="hero-btn emerald-solid" id="btnGerarRelatorioExec" title="Abrir visualização de impressão A4 colorida">
+          <i class="fa-solid fa-print"></i> IMPRIMIR RELATÓRIO
         </button>
 
         <button type="button" class="hero-btn" id="btnBaixarRelatorioHtml" title="Baixar arquivo HTML do relatório executivo consolidado">
-          <i class="fa-solid fa-file-code"></i> BAIXAR RELATÓRIO
+          <i class="fa-solid fa-file-code"></i> BAIXAR HTML
         </button>
 
         <button type="button" class="hero-btn gelo-solid" id="btnBaixarPlanilha">
@@ -2902,7 +2966,7 @@
       titulo: "Detalhamento Gerencial por Equipe",
       desc: "Visão analítica completa com Supervisor, Equipe, Processo, Tipo, Veículos, Meta, Previsto, Realizado, % Previsto e Gap.",
       formula: "<strong>Ordenação:</strong> Clique em qualquer cabeçalho de coluna para ordenar",
-      dica: "Os mesmos dados alimentam o Relatório Executivo A4 e a exportação CSV."
+      dica: "Os mesmos dados alimentam o Relatório Executivo A4 Colorido e a exportação CSV."
     }
   };
 
@@ -3176,7 +3240,7 @@
     if (!nome) return "";
     if (FOTOS_SUPERVISORES[nome]) return FOTOS_SUPERVISORES[nome];
     const slug = nome
-      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .normalize("NFD").replace(/[̀-ͯ]/g, "")
       .toLowerCase().trim().replace(/[^a-z0-9]+/g, "_");
     return `img/supervisores/${slug}.jpg`;
   }
@@ -3190,7 +3254,7 @@
   atualizarRelogioAoVivo();
   setInterval(atualizarRelogioAoVivo, 30000);
 
-  /* ================= RELATÓRIO EXECUTIVO (IMPRESSÃO A4 + DOWNLOAD HTML) ================= */
+  /* ================= RELATÓRIO EXECUTIVO COLORIDO (PDF DIRETO + IMPRESSÃO A4 + DOWNLOAD HTML) ================= */
   function resumirFiltroSelecionado(campo, rotuloTodos) {
     const st = multiFiltros[campo];
     if (!st || st.disponiveis.length === 0 || st.selecionados.size === 0 || st.selecionados.size === st.disponiveis.length) {
@@ -3221,7 +3285,6 @@
     const filtroTipo = resumirFiltroSelecionado("tipo", "Todos os Tipos");
     const buscaTxt = document.getElementById("buscaRapida").value.trim();
 
-    // Agrupamento por Supervisor
     const porSup = {};
     listaEquipes.forEach(e => {
       const sup = e.supervisor || "NÃO INFORMADO";
@@ -3245,15 +3308,14 @@
             <td class="rep-center">${v.equipes}</td>
             <td class="rep-num">${fmtBRL(v.meta)}</td>
             <td class="rep-num">${fmtBRL(v.previsto)}</td>
-            <td class="rep-num" style="font-weight:800; color:#0284c7;">${fmtBRL(v.realizado)}</td>
-            <td class="rep-num" style="font-weight:800;">${aderPrev}</td>
+            <td class="rep-num" style="font-weight:800; color:#0284c7 !important;">${fmtBRL(v.realizado)}</td>
+            <td class="rep-num" style="font-weight:800; color:${v.realizado >= v.previsto ? "#059669" : "#dc2626"} !important;">${aderPrev}</td>
             <td class="rep-num">${pctMeta}</td>
-            <td class="rep-num" style="font-weight:700; color:${corDelta};">${fmtBRL(v.delta)}</td>
+            <td class="rep-num" style="font-weight:700; color:${corDelta} !important;">${fmtBRL(v.delta)}</td>
           </tr>
         `;
       }).join("");
 
-    // Equipes ordenadas conforme tabela atual
     const ordenadas = [...listaEquipes].sort((a, b) => {
       const va = a[sortColuna];
       const vb = b[sortColuna];
@@ -3275,9 +3337,9 @@
           <td>${e.tipo}</td>
           <td class="rep-num">${fmtBRL(e.metaMensal)}</td>
           <td class="rep-num">${fmtBRL(e.previsto)}</td>
-          <td class="rep-num" style="font-weight:800; color:#0284c7;">${fmtBRL(e.realizado)}</td>
-          <td class="rep-num" style="font-weight:800; color:${corAder};">${aderTxt}</td>
-          <td class="rep-num" style="font-weight:700; color:${corDelta};">${fmtBRL(e.delta)}</td>
+          <td class="rep-num" style="font-weight:800; color:#0284c7 !important;">${fmtBRL(e.realizado)}</td>
+          <td class="rep-num" style="font-weight:800; color:${corAder} !important;">${aderTxt}</td>
+          <td class="rep-num" style="font-weight:700; color:${corDelta} !important;">${fmtBRL(e.delta)}</td>
         </tr>
       `;
     }).join("");
@@ -3287,7 +3349,7 @@
     return `
       <div class="rep-header">
         <div class="rep-brand-box">
-          <img src="img/logo_ellca.png" alt="ELLCA" onerror="this.style.display='none';" />
+          <img src="img/logo_ellca.png" alt="ELLCA" crossorigin="anonymous" onerror="this.style.display='none';" />
           <div>
             <div class="rep-title">Relatório Executivo de Faturamento Gerencial</div>
             <div class="rep-sub">ELLCA Engenharia • Acompanhamento de Receita, Aderência Linear, Gap &amp; Projeção</div>
@@ -3321,24 +3383,24 @@
           <div class="rep-kpi-val">${fmtBRL(totalPrevisto)}</div>
           <div class="rep-kpi-sub">Proporcional a ${diasTrabalhados} dias trabalhados</div>
         </div>
-        <div class="rep-kpi-card">
+        <div class="rep-kpi-card accent-cyan">
           <div class="rep-kpi-lbl">3. Faturamento Realizado</div>
-          <div class="rep-kpi-val" style="color:#0284c7;">${fmtBRL(totalRealizado)}</div>
+          <div class="rep-kpi-val" style="color:#0284c7 !important;">${fmtBRL(totalRealizado)}</div>
           <div class="rep-kpi-sub">${pctPrevisto.toFixed(1).replace(".", ",")}% do previsto • ${fmtCompacto(fatEquipeDia)}/eq/dia</div>
         </div>
-        <div class="rep-kpi-card">
+        <div class="rep-kpi-card ${totalDelta <= 0 ? "accent-emerald" : "accent-amber"}">
           <div class="rep-kpi-lbl">4. Desvio / Gap vs. Previsto</div>
-          <div class="rep-kpi-val" style="color:${totalDelta <= 0 ? "#059669" : "#dc2626"};">${fmtBRL(Math.abs(totalDelta))}</div>
+          <div class="rep-kpi-val" style="color:${totalDelta <= 0 ? "#059669" : "#dc2626"} !important;">${fmtBRL(Math.abs(totalDelta))}</div>
           <div class="rep-kpi-sub">${totalDelta <= 0 ? "Superávit acima do ritmo linear" : "Déficit a recuperar no período"}</div>
         </div>
-        <div class="rep-kpi-card">
+        <div class="rep-kpi-card accent-cyan">
           <div class="rep-kpi-lbl">5. Projeção de Fechamento</div>
-          <div class="rep-kpi-val">${fmtBRL(projecaoMensal)}</div>
+          <div class="rep-kpi-val" style="color:#1d4ed8 !important;">${fmtBRL(projecaoMensal)}</div>
           <div class="rep-kpi-sub">${pctProjecaoMeta.toFixed(1).replace(".", ",")}% da Meta Mensal projetada</div>
         </div>
-        <div class="rep-kpi-card">
+        <div class="rep-kpi-card accent-emerald">
           <div class="rep-kpi-lbl">6. Atingimento Meta Mensal</div>
-          <div class="rep-kpi-val" style="color:#059669;">${pctMetaMensal.toFixed(1).replace(".", ",")}%</div>
+          <div class="rep-kpi-val" style="color:#059669 !important;">${pctMetaMensal.toFixed(1).replace(".", ",")}%</div>
           <div class="rep-kpi-sub">Evolução acumulada frente ao mês fechado</div>
         </div>
       </div>
@@ -3406,7 +3468,7 @@
             <td colspan="4">TOTAL CONSOLIDADO DO PERÍODO</td>
             <td class="rep-num">${fmtBRL(totalMetaMensal)}</td>
             <td class="rep-num">${fmtBRL(totalPrevisto)}</td>
-            <td class="rep-num">${fmtBRL(totalRealizado)}</td>
+            <td class="rep-num" style="color:#0284c7 !important;">${fmtBRL(totalRealizado)}</td>
             <td class="rep-num">${pctPrevisto.toFixed(1).replace(".", ",")}%</td>
             <td class="rep-num">${fmtBRL(totalDelta)}</td>
           </tr>
@@ -3418,6 +3480,64 @@
         <div class="rep-sign-line">Gerência de Operações / Diretoria ELLCA</div>
       </div>
     `;
+  }
+
+  async function baixarRelatorioPdfColorido() {
+    if (!ultimoEstado || !ultimoEstado.listaEquipes.length) {
+      alert("Aguarde o carregamento dos dados antes de baixar o PDF.");
+      return;
+    }
+
+    const btnPdf = document.getElementById("btnBaixarRelatorioPdf");
+    const htmlOriginal = btnPdf.innerHTML;
+    btnPdf.disabled = true;
+    btnPdf.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i> GERANDO PDF...`;
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "rep-doc-root";
+    wrapper.style.width = "794px";
+    wrapper.style.padding = "22px 26px";
+    wrapper.style.background = "#ffffff";
+    wrapper.innerHTML = montarConteudoRelatorioExecutivo();
+
+    const host = document.createElement("div");
+    host.style.position = "fixed";
+    host.style.left = "-10000px";
+    host.style.top = "0";
+    host.style.zIndex = "-1";
+    host.appendChild(wrapper);
+    document.body.appendChild(host);
+
+    const nomeArquivo = `relatorio_executivo_faturamento_ellca_${new Date().toISOString().slice(0, 10)}.pdf`;
+
+    try {
+      if (typeof html2pdf !== "undefined") {
+        const opt = {
+          margin: [8, 8, 10, 8],
+          filename: nomeArquivo,
+          image: { type: "jpeg", quality: 0.98 },
+          html2canvas: {
+            scale: 2,
+            useCORS: true,
+            allowTaint: true,
+            backgroundColor: "#ffffff",
+            logging: false
+          },
+          jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
+          pagebreak: { mode: ["css", "legacy"], avoid: ["tr", ".rep-kpi-card", ".rep-header", ".rep-signatures"] }
+        };
+        await html2pdf().set(opt).from(wrapper).save();
+      } else {
+        prepararEImprimirRelatorio();
+      }
+    } catch (err) {
+      console.error("Erro ao gerar PDF direto, abrindo impressão A4 colorida:", err);
+      prepararEImprimirRelatorio();
+    } finally {
+      if (host.parentNode) host.parentNode.removeChild(host);
+      btnPdf.disabled = false;
+      btnPdf.innerHTML = htmlOriginal;
+    }
   }
 
   function prepararEImprimirRelatorio() {
@@ -3444,41 +3564,44 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     @page { size: A4 portrait; margin: 10mm; }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; color-adjust: exact !important; }
     body { background: #ffffff; color: #0f172a; padding: 18px 22px; max-width: 960px; margin: 0 auto; font-size: 9pt; }
     .toolbar-no-print { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid #e2e8f0; }
-    .btn-print-doc { background: #0284c7; color: #fff; border: none; padding: 8px 14px; border-radius: 6px; font-weight: 800; font-size: 11px; cursor: pointer; }
-    .rep-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding-bottom: 8px; margin-bottom: 10px; border-bottom: 2px solid #0f172a; break-inside: avoid; }
-    .rep-brand-box { display: flex; align-items: center; gap: 9px; }
-    .rep-brand-box img { height: 26px; filter: invert(1) hue-rotate(180deg) contrast(1.1); }
-    .rep-title { font-size: 13pt; font-weight: 900; text-transform: uppercase; }
-    .rep-sub { font-size: 7.5pt; color: #475569; margin-top: 2px; }
-    .rep-meta-right { text-align: right; font-size: 7pt; color: #334155; line-height: 1.35; }
-    .rep-filters-bar { background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 5px; padding: 6px 9px; font-size: 7.2pt; margin-bottom: 10px; break-inside: avoid; }
+    .btn-print-doc { background: linear-gradient(135deg, #0284c7, #1d4ed8); color: #fff; border: none; padding: 8px 14px; border-radius: 6px; font-weight: 800; font-size: 11px; cursor: pointer; }
+    .rep-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 14px; margin-bottom: 10px; border-radius: 8px; background: linear-gradient(135deg, #0a1b38 0%, #102a56 65%, #1d4ed8 100%); color: #ffffff; border-bottom: 3px solid #38bdf8; break-inside: avoid; }
+    .rep-brand-box { display: flex; align-items: center; gap: 10px; }
+    .rep-brand-box img { height: 28px; }
+    .rep-title { font-size: 12.5pt; font-weight: 900; text-transform: uppercase; color: #ffffff; }
+    .rep-sub { font-size: 7.4pt; color: #bae6fd; margin-top: 2px; }
+    .rep-meta-right { text-align: right; font-size: 7pt; color: #e0f2fe; line-height: 1.4; background: rgba(4, 7, 14, 0.28); padding: 6px 9px; border-radius: 6px; border: 1px solid rgba(56, 189, 248, 0.35); }
+    .rep-filters-bar { background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid #2563eb; border-radius: 6px; padding: 6px 10px; font-size: 7.2pt; color: #1e3a8a; margin-bottom: 10px; break-inside: avoid; }
     .rep-kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; break-inside: avoid; }
-    .rep-kpi-card { border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 10px; break-inside: avoid; }
-    .rep-kpi-lbl { font-size: 6.5pt; font-weight: 800; text-transform: uppercase; color: #64748b; }
+    .rep-kpi-card { border: 1px solid #cbd5e1; border-top: 3px solid #2563eb; border-radius: 7px; padding: 8px 10px; background: #f8fafc; break-inside: avoid; }
+    .rep-kpi-card.accent-cyan { border-top-color: #0284c7; background: #f0f9ff; }
+    .rep-kpi-card.accent-emerald { border-top-color: #059669; background: #ecfdf5; }
+    .rep-kpi-card.accent-amber { border-top-color: #d97706; background: #fffbeb; }
+    .rep-kpi-lbl { font-size: 6.5pt; font-weight: 800; text-transform: uppercase; color: #475569; }
     .rep-kpi-val { font-size: 12pt; font-weight: 900; margin: 2px 0; }
     .rep-kpi-sub { font-size: 6.8pt; color: #475569; }
-    .rep-ai-summary { background: #f8fafc; border-left: 3.5px solid #0284c7; border: 1px solid #e2e8f0; border-left-width: 3.5px; padding: 8px 10px; border-radius: 0 5px 5px 0; margin-bottom: 12px; font-size: 7.8pt; line-height: 1.45; break-inside: avoid; }
-    .rep-section-title { font-size: 8.5pt; font-weight: 800; text-transform: uppercase; margin: 12px 0 5px 0; padding-bottom: 3px; border-bottom: 1px solid #cbd5e1; break-after: avoid; }
+    .rep-ai-summary { background: #f0f9ff; border: 1px solid #bae6fd; border-left: 4px solid #0284c7; padding: 8px 10px; border-radius: 0 6px 6px 0; margin-bottom: 12px; font-size: 7.8pt; line-height: 1.45; break-inside: avoid; }
+    .rep-section-title { font-size: 8.5pt; font-weight: 800; text-transform: uppercase; color: #0a1b38; margin: 12px 0 5px 0; padding: 4px 8px; background: #e0f2fe; border-left: 4px solid #0284c7; border-radius: 0 5px 5px 0; break-after: avoid; }
     .rep-table { width: 100%; table-layout: fixed; border-collapse: collapse; margin-bottom: 12px; font-size: 7pt; }
     .rep-table thead { display: table-header-group; }
     .rep-table tr { break-inside: avoid; }
-    .rep-table th { background: #0f172a; color: #fff; padding: 5px 4px; text-align: left; border: 1px solid #0f172a; word-wrap: break-word; }
-    .rep-table td { padding: 4px; border: 1px solid #cbd5e1; word-wrap: break-word; }
-    .rep-table tr:nth-child(even) td { background: #f8fafc; }
-    .rep-table tfoot td { background: #e2e8f0; font-weight: 900; border-top: 1.5px solid #0f172a; }
+    .rep-table th { background: #0a1b38; color: #fff; padding: 5px 4px; text-align: left; border: 1px solid #0a1b38; word-wrap: break-word; }
+    .rep-table td { padding: 4px; border: 1px solid #cbd5e1; word-wrap: break-word; background: #ffffff; }
+    .rep-table tr:nth-child(even) td { background: #f1f5f9; }
+    .rep-table tfoot td { background: #dbeafe; color: #0a1b38; font-weight: 900; border-top: 2px solid #1d4ed8; border-bottom: 2px solid #1d4ed8; }
     .rep-num { text-align: right; }
     .rep-center { text-align: center; }
-    .rep-signatures { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; margin-top: 28px; break-inside: avoid; }
-    .rep-sign-line { border-top: 1px solid #475569; padding-top: 4px; text-align: center; font-size: 7.2pt; color: #475569; }
+    .rep-signatures { display: grid; grid-template-columns: repeat(2, 1fr); gap: 36px; margin-top: 56px; padding-top: 20px; break-inside: avoid; }
+    .rep-sign-line { border-top: 1.2px solid #334155; padding-top: 6px; text-align: center; font-size: 7.4pt; font-weight: 700; color: #1e293b; }
     @media print { .toolbar-no-print { display: none !important; } body { padding: 0; max-width: 100%; } }
   </style>
 </head>
 <body>
   <div class="toolbar-no-print">
-    <button class="btn-print-doc" onclick="window.print()">IMPRIMIR / SALVAR PDF (A4)</button>
+    <button class="btn-print-doc" onclick="window.print()">IMPRIMIR / SALVAR PDF COLORIDO (A4)</button>
   </div>
   ${corpoRelatorio}
 </body>
@@ -3493,6 +3616,7 @@
     URL.revokeObjectURL(url);
   }
 
+  document.getElementById("btnBaixarRelatorioPdf").addEventListener("click", baixarRelatorioPdfColorido);
   document.getElementById("btnGerarRelatorioExec").addEventListener("click", prepararEImprimirRelatorio);
   document.getElementById("btnBaixarRelatorioHtml").addEventListener("click", baixarRelatorioHtmlStandalone);
 
@@ -3523,7 +3647,8 @@
         ].map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(";");
       });
 
-      const csv = "\uFEFF" + [cabecalho.join(";"), ...linhas].join("\n");
+      const csv = "﻿" + [cabecalho.join(";"), ...linhas].join("
+");
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -4637,7 +4762,7 @@
   document.getElementById("btnAtualizarDados").addEventListener("click", carregarDados);
 
   carregarDados();
-</script>
+<\/script>
 </body>
 
 </html>

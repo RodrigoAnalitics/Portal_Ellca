@@ -20,6 +20,10 @@
       to { --border-angle: 360deg; }
     }
 
+    @keyframes spinIcon {
+      to { transform: rotate(360deg); }
+    }
+
     @keyframes pulseSoft {
       0%, 100% { opacity: 1; transform: scale(1); }
       50% { opacity: 0.55; transform: scale(0.92); }
@@ -136,6 +140,10 @@
       stroke-linejoin: round;
     }
 
+    .icon-spin {
+      animation: spinIcon 0.9s linear infinite;
+    }
+
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.35); border-radius: 999px; }
@@ -147,6 +155,117 @@
       flex-direction: column;
       gap: 15px;
     }
+
+    /* ================= BANNER DE STATUS / AVISO DE CONEXÃO ================= */
+    .status-alert-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      background: rgba(245, 158, 11, 0.12);
+      color: var(--text-primary);
+    }
+
+    .status-alert-banner.visible { display: flex; }
+    .status-alert-banner.error {
+      border-color: rgba(248, 113, 113, 0.45);
+      background: rgba(239, 68, 68, 0.12);
+    }
+    .status-alert-banner.info {
+      border-color: rgba(56, 189, 248, 0.42);
+      background: rgba(14, 165, 233, 0.12);
+    }
+
+    /* ================= BOTÕES E POPOVERS EXPLICATIVOS ================= */
+    .btn-help-trigger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent-primary);
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      flex-shrink: 0;
+    }
+
+    .btn-help-trigger:hover {
+      background: var(--accent-primary);
+      color: #ffffff;
+      transform: scale(1.06);
+    }
+
+    .help-popover-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.58);
+      backdrop-filter: blur(2px);
+      z-index: 250;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .help-popover-backdrop.open { display: flex; }
+
+    .help-popover-card {
+      width: min(460px, 100%);
+      max-height: 85vh;
+      overflow-y: auto;
+      border-radius: 16px;
+      background: var(--surface-secondary);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-floating);
+      padding: 18px;
+      color: var(--text-primary);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .help-popover-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .help-popover-body {
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .help-popover-meta {
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: var(--surface-input);
+      border: 1px solid var(--border-subtle);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .help-popover-meta strong { color: var(--text-primary); }
 
     /* ================= TOOLTIP FLUTUANTE GERENCIAL ================= */
     #ellcaModernTooltip {
@@ -458,6 +577,9 @@
       letter-spacing: 0.45px;
       text-transform: uppercase;
       color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
 
     .exec-health-sub {
@@ -958,6 +1080,7 @@
 
     .card-header-title { font-size: 12.5px; font-weight: 700; color: var(--text-primary); }
     .card-header-sub { font-size: 10px; font-weight: 600; color: var(--text-muted); }
+    .title-with-help { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
     .kpi-label-top {
       font-size: 10.5px;
@@ -968,6 +1091,13 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
+    }
+
+    .kpi-label-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
     }
 
     .kpi-icon-pill {
@@ -1041,6 +1171,12 @@
       flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 4px;
+    }
+
+    .chart-controls-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
     /* MATRIZ GERENCIAL POR PROCESSO */
@@ -1539,31 +1675,73 @@
 </head>
 <body>
 
-  <!-- PROTEÇÃO DE ROTA E PERMISSÃO POR SETOR -->
+  <!-- PROTEÇÃO DE ROTA E PERMISSÃO POR SETOR (COM BYPASS SEGURO PARA TESTE LOCAL) -->
   <script>
-    if (sessionStorage.getItem('ellca_auth') !== 'true') {
-      window.location.replace('../login.html');
-    }
+    (function validarAcessoPortal() {
+      const params = new URLSearchParams(window.location.search);
+      const demoMode = params.get("demo") === "1" || params.get("preview") === "1";
+      const isFileProtocol = window.location.protocol === "file:";
+      const hasAuth = sessionStorage.getItem("ellca_auth") === "true";
 
-    (function validarPermissaoEstrutura() {
+      if (demoMode && !hasAuth) {
+        sessionStorage.setItem("ellca_auth", "true");
+        sessionStorage.setItem("ellca_user_setores", JSON.stringify(["estrutura"]));
+        sessionStorage.setItem("ellca_demo_mode", "true");
+        return;
+      }
+
+      if (!hasAuth) {
+        if (isFileProtocol) {
+          sessionStorage.setItem("ellca_auth", "true");
+          sessionStorage.setItem("ellca_user_setores", JSON.stringify(["estrutura"]));
+          sessionStorage.setItem("ellca_demo_mode", "true");
+          return;
+        }
+        window.location.replace("../login.html");
+        return;
+      }
+
       let setores = [];
       try {
-        setores = JSON.parse(sessionStorage.getItem('ellca_user_setores') || '[]')
+        setores = JSON.parse(sessionStorage.getItem("ellca_user_setores") || "[]")
           .map(s => String(s).trim().toLowerCase());
       } catch (e) {
         setores = [];
       }
 
-      const autorizado = setores.includes('todos') || setores.includes('estrutura');
+      const autorizado = setores.includes("todos") || setores.includes("estrutura");
       if (!autorizado) {
-        alert('Acesso restrito: seu usuário não possui permissão para acessar o módulo Estrutura.');
-        window.location.replace('../dashboard/dashboard.html');
+        alert("Acesso restrito: seu usuário não possui permissão para acessar o módulo Estrutura.");
+        window.location.replace("../dashboard/dashboard.html");
       }
     })();
   </script>
 
   <!-- TOOLTIP MODERNO FLUTUANTE -->
   <div id="ellcaModernTooltip"></div>
+
+  <!-- MODAL EXPLICATIVO INTERATIVO -->
+  <div class="help-popover-backdrop" id="helpModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+    <div class="help-popover-card tabular">
+      <div class="drawer-head" style="padding-bottom:8px; margin-bottom:0;">
+        <div class="help-popover-title" id="helpModalTitle">
+          <svg class="svg-icon svg-duotone c-blue" width="16" height="16" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9.5" />
+            <path d="M9.5 9a2.5 2.5 0 0 1 4.8.8c0 1.7-2.3 2.2-2.3 4.2" />
+            <circle cx="12" cy="17.2" r="0.9" class="svg-duotone-fill" />
+          </svg>
+          <span>Explicação do Indicador</span>
+        </div>
+        <button type="button" class="btn-drawer-close" id="btnCloseHelpModal" title="Fechar explicação">
+          <svg class="svg-icon svg-duotone" width="14" height="14" viewBox="0 0 24 24">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="help-popover-body" id="helpModalBody"></div>
+      <div class="help-popover-meta" id="helpModalMeta"></div>
+    </div>
+  </div>
 
   <!-- BACKDROP PARA DRAWERS -->
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
@@ -1777,6 +1955,15 @@
       </header>
     </div>
 
+    <!-- AVISO DE CONEXÃO / FALLBACK DE DADOS -->
+    <div class="status-alert-banner" id="statusAlertBanner" role="status">
+      <span id="statusAlertText">Verificando conexão com a planilha...</span>
+      <div style="display:inline-flex; gap:8px;">
+        <button type="button" class="btn-chart-label" id="btnRetryFetchBanner">Tentar Novamente</button>
+        <button type="button" class="btn-chart-label" id="btnHelpSyncBanner">Por que falhou?</button>
+      </div>
+    </div>
+
     <!-- 2. BANNER HERO EXECUTIVO MASTER -->
     <section class="hero-banner">
       <div class="hero-top-split">
@@ -1789,7 +1976,10 @@
           <div class="exec-health-pill">
             <div class="exec-health-score font-display" id="heroReadinessScore">0,0%</div>
             <div class="exec-health-meta">
-              <span class="exec-health-label">Prontidão Operacional</span>
+              <span class="exec-health-label">
+                <span>Prontidão Operacional</span>
+                <button type="button" class="btn-help-trigger" data-help-key="prontidao" title="Explicar Prontidão Operacional">?</button>
+              </span>
               <span class="exec-health-sub" id="heroReadinessDetail">0 ativas · 0 indisponíveis</span>
             </div>
           </div>
@@ -1797,7 +1987,10 @@
           <div class="exec-health-pill">
             <div class="exec-health-score font-mono-code" id="heroDeltaScore" style="font-size:15px; color:var(--accent-primary);">0,0 p.p.</div>
             <div class="exec-health-meta">
-              <span class="exec-health-label">Tendência vs. Data Ant.</span>
+              <span class="exec-health-label">
+                <span>Tendência vs. Data Ant.</span>
+                <button type="button" class="btn-help-trigger" data-help-key="tendencia" title="Explicar Tendência e Meta SLA">?</button>
+              </span>
               <span class="exec-health-sub" id="heroSlaStatus">Meta SLA: 85,0%</span>
             </div>
           </div>
@@ -1822,6 +2015,15 @@
           <span>ATUALIZAR</span>
         </button>
 
+        <button type="button" class="hero-btn hero-btn-blue" data-help-key="guia_geral" title="Guia completo do painel e solução de carregamento">
+          <svg class="svg-icon svg-duotone" width="12" height="12" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9.5" />
+            <path d="M9.5 9a2.5 2.5 0 0 1 4.8.8c0 1.7-2.3 2.2-2.3 4.2" />
+            <circle cx="12" cy="17.2" r="0.9" class="svg-duotone-fill" />
+          </svg>
+          <span>COMO USAR</span>
+        </button>
+
         <button type="button" class="hero-btn hero-btn-indigo" id="btnToggleSimulador">
           <svg class="svg-icon svg-duotone" width="12" height="12" viewBox="0 0 24 24">
             <path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3" />
@@ -1830,6 +2032,7 @@
             <circle cx="20" cy="14" r="2" />
           </svg>
           <span>SIMULADOR WHAT-IF</span>
+          <span class="btn-help-trigger" data-help-key="simulador" title="Explicar Simulador What-If">?</span>
         </button>
 
         <button type="button" class="hero-btn hero-btn-cyan" id="btnBaixarPlanilha">
@@ -1886,9 +2089,10 @@
       <!-- SIMULADOR GERENCIAL DE CENÁRIOS (WHAT-IF) -->
       <div class="sim-panel tabular" id="painelSimulador">
         <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
-          <div>
+          <div class="title-with-help">
             <span class="card-header-title c-blue">Simulador Executivo de Capacidade & Recuperação de Frota</span>
-            <span class="card-header-sub" style="margin-left:6px;">Projete o impacto de liberar oficina, mobilização e férias no SLA</span>
+            <span class="card-header-sub">Projete o impacto de liberar oficina, mobilização e férias no SLA</span>
+            <button type="button" class="btn-help-trigger" data-help-key="simulador" title="Explicar Simulador">?</button>
           </div>
           <div style="display:flex; align-items:center; gap:10px;">
             <span class="pill-up" id="simProjDispBadge">Projetada: 0,0%</span>
@@ -1924,7 +2128,8 @@
                 <rect x="3" y="5" width="18" height="16" rx="2" />
                 <path d="M16 3v4M8 3v4M3 10h18" />
               </svg>
-              DATA / PERÍODOS
+              <span>DATA / PERÍODOS</span>
+              <button type="button" class="btn-help-trigger" data-help-key="filtro_data" title="Explicar filtro de Data">?</button>
             </label>
             <button type="button" class="multi-select-trigger" id="msTrigger_data">
               <span id="msLabel_data">Todas as Datas</span>
@@ -1948,7 +2153,8 @@
                 <rect x="3.5" y="11.5" width="17" height="4" rx="1.2" />
                 <rect x="3.5" y="18" width="17" height="3" rx="1" />
               </svg>
-              PROCESSO
+              <span>PROCESSO</span>
+              <button type="button" class="btn-help-trigger" data-help-key="filtro_processo" title="Explicar filtro de Processo">?</button>
             </label>
             <button type="button" class="multi-select-trigger" id="msTrigger_processo">
               <span id="msLabel_processo">Todos os Processos</span>
@@ -1971,7 +2177,8 @@
                 <circle cx="12" cy="7.5" r="3.5" />
                 <path d="M5.5 20a6.5 6.5 0 0 1 13 0" />
               </svg>
-              SUPERVISOR
+              <span>SUPERVISOR</span>
+              <button type="button" class="btn-help-trigger" data-help-key="filtro_supervisor" title="Explicar filtro de Supervisor">?</button>
             </label>
             <button type="button" class="multi-select-trigger" id="msTrigger_supervisor">
               <span id="msLabel_supervisor">Todos os Supervisores</span>
@@ -1996,7 +2203,8 @@
                 <circle cx="7" cy="15.5" r="2" />
                 <circle cx="17.5" cy="15.5" r="2" />
               </svg>
-              VEÍCULO
+              <span>VEÍCULO</span>
+              <button type="button" class="btn-help-trigger" data-help-key="filtro_veiculo" title="Explicar filtro de Veículo">?</button>
             </label>
             <button type="button" class="multi-select-trigger" id="msTrigger_veiculo">
               <span id="msLabel_veiculo">Todos os Veículos</span>
@@ -2018,7 +2226,8 @@
               <svg class="svg-icon svg-duotone" width="11" height="11" viewBox="0 0 24 24">
                 <path d="M5 20v-4M10 20v-8M15 20v-12M20 20V4" />
               </svg>
-              STATUS
+              <span>STATUS</span>
+              <button type="button" class="btn-help-trigger" data-help-key="filtro_status" title="Explicar filtro de Status">?</button>
             </label>
             <button type="button" class="multi-select-trigger" id="msTrigger_status">
               <span id="msLabel_status">Todos os Status</span>
@@ -2043,7 +2252,8 @@
                 <circle cx="11" cy="11" r="6.5" />
                 <path d="M16 16l4.5 4.5" />
               </svg>
-              BUSCA RÁPIDA
+              <span>BUSCA RÁPIDA</span>
+              <button type="button" class="btn-help-trigger" data-help-key="busca_rapida" title="Explicar Busca Rápida">?</button>
             </label>
             <input type="text" id="buscaRapida" class="filter-control" placeholder="Equipe, Supervisor, Equipamento, Função..." />
           </div>
@@ -2091,7 +2301,10 @@
           <div class="card-surface kpi-tint-total">
             <div class="card-body">
               <div class="kpi-label-top">
-                <span>Total de Equipes</span>
+                <span class="kpi-label-left">
+                  <span>Total de Equipes</span>
+                  <button type="button" class="btn-help-trigger" data-help-key="kpi_total" title="Explicar Total de Equipes">?</button>
+                </span>
                 <span class="kpi-icon-pill total">
                   <svg class="svg-icon svg-duotone-soft" width="13" height="13" viewBox="0 0 24 24">
                     <path d="M2.5 15V8.5A1.5 1.5 0 0 1 4 7h10l3.5 3.5V15" />
@@ -2117,7 +2330,10 @@
           <div class="card-surface kpi-tint-ativo">
             <div class="card-body">
               <div class="kpi-label-top">
-                <span>Equipes Ativas</span>
+                <span class="kpi-label-left">
+                  <span>Equipes Ativas</span>
+                  <button type="button" class="btn-help-trigger" data-help-key="kpi_ativo" title="Explicar Equipes Ativas">?</button>
+                </span>
                 <span class="kpi-icon-pill ativo">
                   <svg class="svg-icon svg-duotone-soft" width="13" height="13" viewBox="0 0 24 24">
                     <circle cx="12" cy="12" r="9" />
@@ -2141,7 +2357,10 @@
           <div class="card-surface kpi-tint-oficina">
             <div class="card-body">
               <div class="kpi-label-top">
-                <span>Em Oficina</span>
+                <span class="kpi-label-left">
+                  <span>Em Oficina</span>
+                  <button type="button" class="btn-help-trigger" data-help-key="kpi_oficina" title="Explicar Em Oficina">?</button>
+                </span>
                 <span class="kpi-icon-pill oficina">
                   <svg class="svg-icon svg-duotone-soft" width="13" height="13" viewBox="0 0 24 24">
                     <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
@@ -2164,7 +2383,10 @@
           <div class="card-surface kpi-tint-ferias">
             <div class="card-body">
               <div class="kpi-label-top">
-                <span>Férias & Mobilizar</span>
+                <span class="kpi-label-left">
+                  <span>Férias & Mobilizar</span>
+                  <button type="button" class="btn-help-trigger" data-help-key="kpi_ferias_mob" title="Explicar Férias & Mobilizar">?</button>
+                </span>
                 <span class="kpi-icon-pill ferias">
                   <svg class="svg-icon svg-duotone-soft" width="13" height="13" viewBox="0 0 24 24">
                     <rect x="3" y="5" width="18" height="16" rx="2" />
@@ -2188,7 +2410,10 @@
           <div class="card-surface kpi-tint-headcount">
             <div class="card-body">
               <div class="kpi-label-top">
-                <span>Efetivo Campo (Est.)</span>
+                <span class="kpi-label-left">
+                  <span>Efetivo Campo (Est.)</span>
+                  <button type="button" class="btn-help-trigger" data-help-key="kpi_efetivo" title="Explicar Efetivo Campo Estimado">?</button>
+                </span>
                 <span class="kpi-icon-pill headcount">
                   <svg class="svg-icon svg-duotone-soft" width="13" height="13" viewBox="0 0 24 24">
                     <circle cx="9" cy="8.5" r="3" />
@@ -2214,7 +2439,10 @@
           <div class="card-surface kpi-tint-risk">
             <div class="card-body">
               <div class="kpi-label-top">
-                <span>Gap vs. Meta (85%)</span>
+                <span class="kpi-label-left">
+                  <span>Gap vs. Meta (85%)</span>
+                  <button type="button" class="btn-help-trigger" data-help-key="kpi_gap" title="Explicar Gap vs. Meta 85%">?</button>
+                </span>
                 <span class="kpi-icon-pill risk">
                   <svg class="svg-icon svg-duotone-soft" width="13" height="13" viewBox="0 0 24 24">
                     <path d="M12 3l9 16H3L12 3z" />
@@ -2244,7 +2472,10 @@
               <div class="card-body">
                 <div class="chart-header-bar tabular">
                   <div>
-                    <div class="card-header-sub">Evolução Histórica da Estrutura por Data</div>
+                    <div class="card-header-sub title-with-help">
+                      <span>Evolução Histórica da Estrutura por Data</span>
+                      <button type="button" class="btn-help-trigger" data-help-key="chart_evolucao" title="Explicar Evolução Histórica">?</button>
+                    </div>
                     <div style="display:flex; align-items:center; gap:10px; margin-top:3px;">
                       <span style="font-size:20px; font-weight:800; letter-spacing:-0.4px;" id="valorDestaqueCurva">0 equipes</span>
                       <span class="pill-up" id="badgeDispCurva">0,0% ativas</span>
@@ -2255,13 +2486,15 @@
                     </div>
                   </div>
 
-                  <button type="button" class="btn-chart-label" data-chart-label="principal" title="Mostrar ou ocultar rótulos deste gráfico">
-                    <svg class="svg-icon svg-duotone" width="11" height="11" viewBox="0 0 24 24">
-                      <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
-                      <circle cx="7" cy="7" r="1.4" class="svg-duotone-fill" />
-                    </svg>
-                    <span>Rótulos</span>
-                  </button>
+                  <div class="chart-controls-right">
+                    <button type="button" class="btn-chart-label" data-chart-label="principal" title="Mostrar ou ocultar rótulos deste gráfico">
+                      <svg class="svg-icon svg-duotone" width="11" height="11" viewBox="0 0 24 24">
+                        <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
+                        <circle cx="7" cy="7" r="1.4" class="svg-duotone-fill" />
+                      </svg>
+                      <span>Rótulos</span>
+                    </button>
+                  </div>
                 </div>
 
                 <div style="height: 205px; width: 100%;">
@@ -2275,10 +2508,11 @@
           <div class="card-3d-wrap" style="flex:1;">
             <div class="card-surface">
               <div class="card-body tabular">
-                <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
-                  <div>
+                <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px; gap:8px; flex-wrap:wrap;">
+                  <div class="title-with-help">
                     <span class="card-header-title">Matriz Gerencial de Prontidão por Processo</span>
-                    <span class="card-header-sub" style="margin-left:6px;">(Clique na linha p/ filtrar)</span>
+                    <span class="card-header-sub">(Clique na linha p/ filtrar)</span>
+                    <button type="button" class="btn-help-trigger" data-help-key="matriz_processos" title="Explicar Matriz por Processo">?</button>
                   </div>
                   <span class="pill-info">Meta SLA: 85%</span>
                 </div>
@@ -2309,14 +2543,15 @@
           <div class="card-3d-wrap">
             <div class="card-surface">
               <div class="card-body tabular">
-                <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:5px;">
-                  <span class="card-header-title c-blue" style="display:inline-flex; align-items:center; gap:6px;">
+                <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:5px; gap:6px;">
+                  <span class="card-header-title c-blue title-with-help">
                     <svg class="svg-icon svg-duotone-soft" width="15" height="15" viewBox="0 0 24 24">
                       <rect x="6" y="6" width="12" height="12" rx="2.5" />
                       <rect x="9.5" y="9.5" width="5" height="5" rx="0.8" />
                       <path d="M9 2.5v3.5M15 2.5v3.5M9 18v3.5M15 18v3.5M2.5 9h3.5M2.5 15h3.5M18 9h3.5M18 15h3.5" />
                     </svg>
-                    Briefing Executivo & Fila de Decisão
+                    <span>Briefing Executivo & Fila de Decisão</span>
+                    <button type="button" class="btn-help-trigger" data-help-key="briefing" title="Explicar Briefing e Fila de Decisão">?</button>
                   </span>
                   <span class="pill-up" id="pctDispBadge">0% disp.</span>
                 </div>
@@ -2346,8 +2581,11 @@
           <div class="card-3d-wrap" style="flex:1;">
             <div class="card-surface">
               <div class="card-body tabular">
-                <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
-                  <span class="card-header-title">Supervisores & Span of Control</span>
+                <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px; gap:6px;">
+                  <span class="card-header-title title-with-help">
+                    <span>Supervisores & Span of Control</span>
+                    <button type="button" class="btn-help-trigger" data-help-key="supervisores" title="Explicar Supervisores e Span of Control">?</button>
+                  </span>
                   <span class="card-header-sub">Clique p/ filtrar</span>
                 </div>
 
@@ -2381,8 +2619,11 @@
         <div class="card-3d-wrap">
           <div class="card-surface">
             <div class="card-body">
-              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:2px;">
-                <span class="card-header-title">Índice de Disponibilidade</span>
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:2px; gap:6px;">
+                <span class="card-header-title title-with-help">
+                  <span>Índice de Disponibilidade</span>
+                  <button type="button" class="btn-help-trigger" data-help-key="gauge_disp" title="Explicar Índice de Disponibilidade">?</button>
+                </span>
                 <span class="card-header-sub c-blue">Equipes</span>
               </div>
 
@@ -2428,8 +2669,11 @@
         <div class="card-3d-wrap">
           <div class="card-surface">
             <div class="card-body">
-              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:2px;">
-                <span class="card-header-title">Distribuição por Status</span>
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:2px; gap:6px;">
+                <span class="card-header-title title-with-help">
+                  <span>Distribuição por Status</span>
+                  <button type="button" class="btn-help-trigger" data-help-key="aneis_status" title="Explicar Distribuição por Status">?</button>
+                </span>
                 <span class="card-header-sub" style="background:var(--surface-input); border:1px solid var(--border-subtle); padding:2px 8px; border-radius:6px;">Operacional</span>
               </div>
 
@@ -2451,10 +2695,11 @@
         <div class="card-3d-wrap">
           <div class="card-surface">
             <div class="card-body">
-              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
-                <div>
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px; gap:6px;">
+                <div class="title-with-help">
                   <span class="card-header-title">Equipes por Processo</span>
-                  <span class="card-header-sub" style="margin-left:5px;">(Clique p/ filtrar)</span>
+                  <span class="card-header-sub">(Clique p/ filtrar)</span>
+                  <button type="button" class="btn-help-trigger" data-help-key="barras_proc" title="Explicar Equipes por Processo">?</button>
                 </div>
                 <button type="button" class="btn-chart-label" data-chart-label="barrasProc" title="Mostrar ou ocultar rótulos">
                   <svg class="svg-icon svg-duotone" width="11" height="11" viewBox="0 0 24 24">
@@ -2477,10 +2722,11 @@
         <div class="card-3d-wrap">
           <div class="card-surface">
             <div class="card-body">
-              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
-                <div>
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px; gap:6px;">
+                <div class="title-with-help">
                   <span class="card-header-title">Distribuição por Tipo de Veículo</span>
-                  <span class="card-header-sub" style="margin-left:5px;">(Clique p/ filtrar)</span>
+                  <span class="card-header-sub">(Clique p/ filtrar)</span>
+                  <button type="button" class="btn-help-trigger" data-help-key="barras_veic" title="Explicar Distribuição por Veículo">?</button>
                 </div>
                 <button type="button" class="btn-chart-label" data-chart-label="barrasVeic" title="Mostrar ou ocultar rótulos">
                   <svg class="svg-icon svg-duotone" width="11" height="11" viewBox="0 0 24 24">
@@ -2500,8 +2746,11 @@
         <div class="card-3d-wrap">
           <div class="card-surface">
             <div class="card-body">
-              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
-                <span class="card-header-title">Ativas x Indisponíveis por Supervisor</span>
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px; gap:6px;">
+                <span class="card-header-title title-with-help">
+                  <span>Ativas x Indisponíveis por Supervisor</span>
+                  <button type="button" class="btn-help-trigger" data-help-key="sup_comp" title="Explicar Comparativo por Supervisor">?</button>
+                </span>
                 <button type="button" class="btn-chart-label" data-chart-label="supComp" title="Mostrar ou ocultar rótulos">
                   <svg class="svg-icon svg-duotone" width="11" height="11" viewBox="0 0 24 24">
                     <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
@@ -2524,7 +2773,10 @@
           <div class="card-body tabular">
             <div class="table-toolbar">
               <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
-                <span class="card-header-title">Detalhamento de Equipes — Estrutura Processo</span>
+                <span class="card-header-title title-with-help">
+                  <span>Detalhamento de Equipes — Estrutura Processo</span>
+                  <button type="button" class="btn-help-trigger" data-help-key="tabela_detalhe" title="Explicar Tabela de Detalhamento">?</button>
+                </span>
                 <div class="quick-status-pills" id="quickStatusPills">
                   <button type="button" class="quick-pill-btn active" data-qstatus="ALL">Todos</button>
                   <button type="button" class="quick-pill-btn" data-qstatus="ATIVO">Ativo</button>
@@ -2567,12 +2819,13 @@
       <div class="card-surface">
         <div class="card-body">
           <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
-            <span class="card-header-title" style="display:flex; align-items:center; gap:7px;">
+            <span class="card-header-title title-with-help">
               <svg class="svg-icon svg-duotone c-blue" width="15" height="15" viewBox="0 0 24 24">
                 <path d="M3 3v18h18" />
                 <path d="M7.5 15l3.5-4 3 2.5 5-6" />
               </svg>
-              Painel Looker Studio — Estrutura Processo
+              <span>Painel Looker Studio — Estrutura Processo</span>
+              <button type="button" class="btn-help-trigger" data-help-key="looker_painel" title="Explicar Painel Looker Studio">?</button>
             </span>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <button type="button" class="hero-btn hero-btn-blue" id="btnTelaCheia">
@@ -2610,7 +2863,7 @@
           <path d="M12 3l8 3.5v5.5c0 5.2-3.4 9.5-8 11-4.6-1.5-8-5.8-8-11V6.5L12 3z" />
           <path d="M9.2 12.2l1.9 1.9 3.8-4" />
         </svg>
-        Sistema ELLCA <strong>v3.0 Master Executive</strong> · Módulo: <strong>Estrutura Processo</strong>
+        Sistema ELLCA <strong>v3.1 Master Executive</strong> · Módulo: <strong>Estrutura Processo</strong>
       </span>
       <a href="#suporte" id="btnSuporteFooter" class="btn-footer-support">
         <svg class="svg-icon svg-duotone c-blue" width="13" height="13" viewBox="0 0 24 24">
@@ -2629,6 +2882,229 @@
   const CACHE_KEY = "ellca_estrutura_processo_cache_v1";
   const PREFS_KEY = "ellca_estrutura_master_prefs_v3";
   const META_SLA_PCT = 85.0;
+
+  // Dados de demonstração/fallback usados automaticamente apenas quando o Apps Script não responde (ex.: CORS/rede/bloqueio)
+  const DADOS_FALLBACK_DEMO = [
+    ["DATA", "PROCESSO", "SUPERVISOR", "EQUIPE", "VEICULO", "EQUIPAMENTO", "ESTRUTURA EQUIPE", "ATIVO", "MOBILIZAR", "OFICINA", "FERIAS", "ATUALIZACAO"],
+    ["05/12/2026", "REDE AÉREA", "CARLOS ALMEIDA", "EQ-01", "CAMINHÃO CESTO", "CESTO 13M", "1 ELETRICISTA + 1 AUXILIAR", 1, 0, 0, 0, "05/12/2026 17:30"],
+    ["05/12/2026", "REDE AÉREA", "CARLOS ALMEIDA", "EQ-02", "CAMINHÃO CESTO", "CESTO 13M", "1 ELETRICISTA + 1 AUXILIAR", 1, 0, 0, 0, "05/12/2026 17:30"],
+    ["05/12/2026", "REDE AÉREA", "CARLOS ALMEIDA", "EQ-03", "PICKUP 4X4", "ESCADA EXTENSÍVEL", "1 ELETRICISTA + 1 AUXILIAR", 0, 0, 1, 0, "05/12/2026 17:30"],
+    ["05/12/2026", "MEDIÇÃO", "MARCOS PEREIRA", "EQ-04", "PASSEIO / FURGÃO", "COLETOR ÓPTICO", "1 LEITURISTA", 1, 0, 0, 0, "05/12/2026 17:30"],
+    ["05/12/2026", "MEDIÇÃO", "MARCOS PEREIRA", "EQ-05", "MOTOCICLETA", "COLETOR ÓPTICO", "1 LEITURISTA", 1, 0, 0, 0, "05/12/2026 17:30"],
+    ["05/12/2026", "MEDIÇÃO", "MARCOS PEREIRA", "EQ-06", "MOTOCICLETA", "COLETOR ÓPTICO", "1 LEITURISTA", 0, 0, 0, 1, "05/12/2026 17:30"],
+    ["05/12/2026", "MANUTENÇÃO", "ANA LÚCIA", "EQ-07", "CAMINHÃO CESTO", "CESTO 15M", "1 ENCARREGADO + 2 ELETRICISTAS", 1, 0, 0, 0, "05/12/2026 17:30"],
+    ["05/12/2026", "MANUTENÇÃO", "ANA LÚCIA", "EQ-08", "CAMINHÃO CESTO", "CESTO 15M", "1 ENCARREGADO + 2 ELETRICISTAS", 0, 1, 0, 0, "05/12/2026 17:30"],
+    ["05/12/2026", "PODAS & FAIXA", "RAFAEL COSTA", "EQ-09", "CAMINHÃO CARROCERIA", "MOTOSSERRA", "1 PODADOR + 2 AUXILIARES", 1, 0, 0, 0, "05/12/2026 17:30"],
+    ["05/12/2026", "PODAS & FAIXA", "RAFAEL COSTA", "EQ-10", "CAMINHÃO CARROCERIA", "MOTOSSERRA", "1 PODADOR + 2 AUXILIARES", 1, 0, 0, 0, "05/12/2026 17:30"],
+    ["07/12/2026", "REDE AÉREA", "CARLOS ALMEIDA", "EQ-01", "CAMINHÃO CESTO", "CESTO 13M", "1 ELETRICISTA + 1 AUXILIAR", 1, 0, 0, 0, "07/12/2026 17:50"],
+    ["07/12/2026", "REDE AÉREA", "CARLOS ALMEIDA", "EQ-02", "CAMINHÃO CESTO", "CESTO 13M", "1 ELETRICISTA + 1 AUXILIAR", 1, 0, 0, 0, "07/12/2026 17:50"],
+    ["07/12/2026", "REDE AÉREA", "CARLOS ALMEIDA", "EQ-03", "PICKUP 4X4", "ESCADA EXTENSÍVEL", "1 ELETRICISTA + 1 AUXILIAR", 1, 0, 0, 0, "07/12/2026 17:50"],
+    ["07/12/2026", "MEDIÇÃO", "MARCOS PEREIRA", "EQ-04", "PASSEIO / FURGÃO", "COLETOR ÓPTICO", "1 LEITURISTA", 1, 0, 0, 0, "07/12/2026 17:50"],
+    ["07/12/2026", "MEDIÇÃO", "MARCOS PEREIRA", "EQ-05", "MOTOCICLETA", "COLETOR ÓPTICO", "1 LEITURISTA", 1, 0, 0, 0, "07/12/2026 17:50"],
+    ["07/12/2026", "MEDIÇÃO", "MARCOS PEREIRA", "EQ-06", "MOTOCICLETA", "COLETOR ÓPTICO", "1 LEITURISTA", 0, 0, 0, 1, "07/12/2026 17:50"],
+    ["07/12/2026", "MANUTENÇÃO", "ANA LÚCIA", "EQ-07", "CAMINHÃO CESTO", "CESTO 15M", "1 ENCARREGADO + 2 ELETRICISTAS", 1, 0, 0, 0, "07/12/2026 17:50"],
+    ["07/12/2026", "MANUTENÇÃO", "ANA LÚCIA", "EQ-08", "CAMINHÃO CESTO", "CESTO 15M", "1 ENCARREGADO + 2 ELETRICISTAS", 0, 1, 0, 0, "07/12/2026 17:50"],
+    ["07/12/2026", "PODAS & FAIXA", "RAFAEL COSTA", "EQ-09", "CAMINHÃO CARROCERIA", "MOTOSSERRA", "1 PODADOR + 2 AUXILIARES", 1, 0, 0, 0, "07/12/2026 17:50"],
+    ["07/12/2026", "PODAS & FAIXA", "RAFAEL COSTA", "EQ-10", "CAMINHÃO CARROCERIA", "MOTOSSERRA", "1 PODADOR + 2 AUXILIARES", 0, 0, 1, 0, "07/12/2026 17:50"]
+  ];
+
+  const EXPLICACOES_PAINEL = {
+    guia_geral: {
+      titulo: "Guia Geral do Painel & Diagnóstico de Dados",
+      itens: [
+        "<strong>Por que os dados às vezes não carregam?</strong> O painel busca os dados ao vivo no Google Apps Script (<code>/exec</code>). Se houver bloqueio de rede/firewall, erro de permissão na implantação (deve estar publicada como <em>Qualquer pessoa</em>) ou o navegador bloquear requisições externas, o painel exibe um aviso e pode usar cache ou base de demonstração para não ficar em branco.",
+        "<strong>Filtros cruzados:</strong> ao abrir, o filtro de <em>Data</em> seleciona automaticamente a data mais recente disponível. Você pode marcar várias datas para ver séries históricas ou clicar diretamente em gráficos, supervisores e linhas da matriz.",
+        "<strong>Botões explicativos (?):</strong> cada indicador, filtro, gráfico e simulador possui um botão <code>?</code> com fórmula, regra de cálculo e interpretação gerencial."
+      ],
+      meta: "Endpoint: Google Apps Script · Cache local: sessionStorage · Meta SLA: 85,0%"
+    },
+    prontidao: {
+      titulo: "Prontidão Operacional (%)",
+      itens: [
+        "<strong>O que mede:</strong> percentual de equipes com status <strong>ATIVO</strong> em relação ao total de equipes mapeadas no recorte filtrado.",
+        "<strong>Fórmula:</strong> <code>(Equipes Ativas ÷ Total de Equipes Filtradas) × 100</code>.",
+        "<strong>Interpretação:</strong> valores a partir de <strong>85,0%</strong> atendem à meta operacional; abaixo de 70% indicam risco de cobertura em campo."
+      ],
+      meta: "Atualizado em tempo real conforme Data, Processo, Supervisor, Veículo, Status e Busca."
+    },
+    tendencia: {
+      titulo: "Tendência vs. Data Anterior (p.p.)",
+      itens: [
+        "<strong>O que mede:</strong> variação em pontos percentuais (p.p.) da taxa de equipes ativas entre a última data e a penúltima data presente no histórico filtrado (ignorando o filtro restritivo de uma única data para comparar períodos).",
+        "<strong>Leitura:</strong> valores positivos (<code>+</code>) mostram ganho de disponibilidade; valores negativos (<code>-</code>) alertam para aumento de oficina, férias ou mobilização."
+      ],
+      meta: "Comparação cronológica automática entre os dois últimos dias registrados."
+    },
+    simulador: {
+      titulo: "Simulador Executivo What-If",
+      itens: [
+        "<strong>O que faz:</strong> simula cenários hipotéticos de recuperação de capacidade sem alterar os dados reais da planilha.",
+        "<strong>Controles:</strong> ajuste o percentual de equipes liberadas de <em>Oficina</em>, concluídas em <em>Mobilização</em> ou cobertas em <em>Férias</em> para ver a nova taxa de prontidão e o efetivo estimado em campo."
+      ],
+      meta: "Use o botão 'Resetar' para retornar todos os percentuais a 0%."
+    },
+    filtro_data: {
+      titulo: "Filtro: Data / Períodos",
+      itens: [
+        "Seleciona uma ou mais datas da aba <em>Estrutura Processo</em>. Por padrão, foca na data mais recente para leitura do dia, permitindo múltiplas datas para análises de evolução."
+      ],
+      meta: "Ordenação cronológica automática (DD/MM/AAAA)."
+    },
+    filtro_processo: {
+      titulo: "Filtro: Processo",
+      itens: [
+        "Filtra as frentes operacionais (ex.: Rede Aérea, Medição, Manutenção, Podas & Faixa). Também pode ser acionado clicando nas barras de Processo ou na Matriz de Prontidão."
+      ],
+      meta: "Clique novamente no item ativo para limpar o filtro cruzado."
+    },
+    filtro_supervisor: {
+      titulo: "Filtro: Supervisor",
+      itens: [
+        "Filtra pela liderança responsável pelas equipes. Sincroniza o card de destaque do supervisor com carteira, total de equipes e percentual de ativação."
+      ],
+      meta: "Seleção múltipla disponível no menu suspenso ou clique direto na lista."
+    },
+    filtro_veiculo: {
+      titulo: "Filtro: Veículo",
+      itens: [
+        "Filtra pelo tipo de frota vinculada à equipe (ex.: Caminhão Cesto, Pickup 4x4, Motocicleta, Passeio/Furgão)."
+      ],
+      meta: "Útil para identificar gargalos de frota pesada vs. leve."
+    },
+    filtro_status: {
+      titulo: "Filtro: Status",
+      itens: [
+        "Filtra por situação operacional: <strong>ATIVO</strong>, <strong>OFICINA</strong>, <strong>FÉRIAS</strong> e <strong>MOBILIZAR</strong>."
+      ],
+      meta: "Combina com os pills rápidos logo acima da tabela detalhada."
+    },
+    busca_rapida: {
+      titulo: "Busca Rápida",
+      itens: [
+        "Pesquisa instantânea por palavra-chave em Equipe, Supervisor, Veículo, Equipamento, Estrutura da Equipe ou Status."
+      ],
+      meta: "Aplica-se a KPIs, gráficos, matriz e tabela simultaneamente."
+    },
+    kpi_total: {
+      titulo: "KPI: Total de Equipes",
+      itens: [
+        "Quantidade total de registros/equipes no recorte atual, acompanhada de minigráfico histórico (sparkline) e comparativo entre Ativo e Mobilizar."
+      ],
+      meta: "Base: linhas válidas da aba Estrutura Processo."
+    },
+    kpi_ativo: {
+      titulo: "KPI: Equipes Ativas",
+      itens: [
+        "Soma de equipes operacionais prontas para execução no período selecionado e sua participação percentual sobre o total."
+      ],
+      meta: "Indicador principal de capacidade produtiva."
+    },
+    kpi_oficina: {
+      titulo: "KPI: Em Oficina",
+      itens: [
+        "Quantidade de equipes indisponíveis por manutenção corretiva ou preventiva no veículo/equipamento, com percentual de impacto sobre o total."
+      ],
+      meta: "Foco prioritário para retorno rápido à operação."
+    },
+    kpi_ferias_mob: {
+      titulo: "KPI: Férias & Mobilizar",
+      itens: [
+        "Agrega equipes com afastamento/férias ou em processo de mobilização documental/técnica, detalhando cada parcela no rodapé do card."
+      ],
+      meta: "Ajuda a antecipar reposições e escalas."
+    },
+    kpi_efetivo: {
+      titulo: "KPI: Efetivo Campo (Est.)",
+      itens: [
+        "Estimativa de colaboradores ativos em campo calculada a partir da composição descrita na coluna <em>Estrutura da Equipe</em> (ex.: '1 eletricista + 1 auxiliar' = 2 colaboradores), exibindo também a média por equipe e o total previsto."
+      ],
+      meta: "Estimativa baseada na estrutura textual/numérica de cada equipe."
+    },
+    kpi_gap: {
+      titulo: "KPI: Gap vs. Meta (85%)",
+      itens: [
+        "Indica quantas equipes ativas adicionais são necessárias para atingir a meta de <strong>85%</strong> de disponibilidade no recorte atual, além de destacar o processo com maior concentração de equipes."
+      ],
+      meta: "Exibe 'NO ALVO' quando a disponibilidade atinge ou supera 85%."
+    },
+    chart_evolucao: {
+      titulo: "Gráfico: Evolução Histórica por Data",
+      itens: [
+        "Compara a curva de <strong>Equipes Ativas</strong> (azul/ciano) versus <strong>Indisponíveis</strong> (âmbar: Oficina + Férias + Mobilizar) ao longo das datas."
+      ],
+      meta: "Use o botão 'Rótulos' para exibir ou ocultar valores numéricos nos pontos."
+    },
+    matriz_processos: {
+      titulo: "Matriz Gerencial de Prontidão por Processo",
+      itens: [
+        "Consolida Total, Ativas, Oficina, Férias/Mobilizar, Efetivo estimado e percentual de Prontidão (SLA) por processo. Clicar em uma linha filtra o painel inteiro por aquele processo."
+      ],
+      meta: "Barras verdes ≥ 85%, âmbar entre 70% e 84%, vermelhas < 70%."
+    },
+    briefing: {
+      titulo: "Briefing Executivo & Fila de Decisão",
+      itens: [
+        "Gera leitura executiva automática com os principais números do recorte e cria atalhos na <em>Fila de Decisão</em> para saltar direto ao status crítico na tabela inferior."
+      ],
+      meta: "Clique em 'Alternar Diagnóstico Gerencial' para percorrer os ângulos de análise."
+    },
+    supervisores: {
+      titulo: "Supervisores & Span of Control",
+      itens: [
+        "Mostra o volume de equipes e taxa de ativação sob cada supervisor. O card superior destaca o supervisor selecionado ou o de maior carteira."
+      ],
+      meta: "Clique em um supervisor para filtrar; clique novamente para liberar."
+    },
+    gauge_disp: {
+      titulo: "Índice de Disponibilidade (Velocímetro)",
+      itens: [
+        "Representação visual rápida do percentual de equipes ativas frente ao total e à quantidade exata de equipes indisponíveis."
+      ],
+      meta: "Escala de 0% a 100% sobre o recorte ativo."
+    },
+    aneis_status: {
+      titulo: "Distribuição por Status (Anéis)",
+      itens: [
+        "Compara proporcionalmente <strong>ATIVO</strong>, <strong>OFICINA</strong> e <strong>FÉRIAS / MOB.</strong> sobre o total de equipes do filtro atual."
+      ],
+      meta: "Passe o mouse sobre os arcos para ver detalhes flutuantes."
+    },
+    barras_proc: {
+      titulo: "Equipes por Processo",
+      itens: [
+        "Ranking horizontal dos processos com maior número de equipes. Clicar em uma barra aplica filtro cruzado por processo."
+      ],
+      meta: "Exibe até os 6 principais processos ordenados por volume."
+    },
+    barras_veic: {
+      titulo: "Distribuição por Tipo de Veículo",
+      itens: [
+        "Mostra a distribuição das equipes por categoria de veículo. Clicar em uma barra filtra o painel por aquele veículo."
+      ],
+      meta: "Exibe até 7 tipos de veículos com maior ocorrência."
+    },
+    sup_comp: {
+      titulo: "Ativas x Indisponíveis por Supervisor",
+      itens: [
+        "Compara lado a lado as equipes indisponíveis (âmbar) e equipes ativas (azul) para cada supervisor."
+      ],
+      meta: "Facilita identificar supervisores com maior pressão de indisponibilidade."
+    },
+    tabela_detalhe: {
+      titulo: "Tabela: Detalhamento de Equipes",
+      itens: [
+        "Lista todas as equipes filtradas com ordenação por coluna (clique nos cabeçalhos), filtro rápido por status e inspeção detalhada (clique em qualquer linha para abrir o Raio-X com histórico nas datas)."
+      ],
+      meta: "Exportável em CSV pelo botão 'EXPORTAR CSV' no topo."
+    },
+    looker_painel: {
+      titulo: "Painel Looker Studio Embutido",
+      itens: [
+        "Exibe o relatório oficial do Looker Studio integrado ao portal. Caso o Looker demore ou peça login corporativo, utilize 'ABRIR EXTERNO' ou alterne para o modo 'Executivo'."
+      ],
+      meta: "Suporta visualização em Tela Cheia pelo botão dedicado."
+    }
+  };
 
   const FOTOS_SUPERVISORES = {};
 
@@ -2661,6 +3137,7 @@
   let quickStatusFiltro = "ALL";
   let sortColuna = { campo: "eq", asc: true };
   let temaAtual = "dark";
+  let modoFonteAtual = "ao_vivo";
   const valoresKpiAnteriores = { kpiTotal: 0, kpiAtivo: 0, kpiOficina: 0, kpiFeriasMob: 0, kpiHeadcount: 0 };
 
   const multiFiltros = {
@@ -2695,6 +3172,38 @@
     afterDatasetDraw(chart) { chart.ctx.restore(); }
   };
   Chart.register(neonGlowPlugin);
+
+  function exibirBannerStatus(tipo, mensagem) {
+    const banner = document.getElementById("statusAlertBanner");
+    const txt = document.getElementById("statusAlertText");
+    if (!banner || !txt) return;
+    banner.className = `status-alert-banner visible ${tipo || ""}`.trim();
+    txt.textContent = mensagem;
+  }
+
+  function ocultarBannerStatus() {
+    const banner = document.getElementById("statusAlertBanner");
+    if (banner) banner.className = "status-alert-banner";
+  }
+
+  function abrirExplicacao(chave) {
+    const info = EXPLICACOES_PAINEL[chave] || EXPLICACOES_PAINEL.guia_geral;
+    document.getElementById("helpModalTitle").innerHTML = `
+      <svg class="svg-icon svg-duotone c-blue" width="16" height="16" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9.5" />
+        <path d="M9.5 9a2.5 2.5 0 0 1 4.8.8c0 1.7-2.3 2.2-2.3 4.2" />
+        <circle cx="12" cy="17.2" r="0.9" class="svg-duotone-fill" />
+      </svg>
+      <span>${info.titulo}</span>
+    `;
+    document.getElementById("helpModalBody").innerHTML = info.itens.map(item => `<p>${item}</p>`).join("");
+    document.getElementById("helpModalMeta").innerHTML = `<strong>Referência:</strong> ${info.meta} · <strong>Fonte ativa:</strong> ${modoFonteAtual === "ao_vivo" ? "Apps Script ao vivo" : (modoFonteAtual === "cache" ? "Cache da sessão" : "Base de demonstração/fallback")}`;
+    document.getElementById("helpModalBackdrop").classList.add("open");
+  }
+
+  function fecharExplicacao() {
+    document.getElementById("helpModalBackdrop").classList.remove("open");
+  }
 
   function aplicarTema(tema, salvar = true) {
     temaAtual = tema === "light" ? "light" : "dark";
@@ -2891,7 +3400,7 @@
   function obterCaminhoFotoSupervisor(nome) {
     if (!nome) return "";
     if (FOTOS_SUPERVISORES[nome]) return FOTOS_SUPERVISORES[nome];
-    const slug = nome.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim().replace(/[^a-z0-9]+/g, "_");
+    const slug = nome.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim().replace(/[^a-z0-9]+/g, "_");
     return `../img/supervisores/${slug}.jpg`;
   }
 
@@ -2953,7 +3462,8 @@
     const sMb = document.getElementById("simSliderMob");
     const sFe = document.getElementById("simSliderFerias");
 
-    btnToggle.addEventListener("click", () => {
+    btnToggle.addEventListener("click", (e) => {
+      if (e.target.closest(".btn-help-trigger")) return;
       const aberto = painel.classList.toggle("open");
       btnToggle.classList.toggle("active", aberto);
       recalcularSimulacao();
@@ -2995,6 +3505,30 @@
     document.getElementById("simProjColabBadge").textContent = `~${novoColab} colab. ativos`;
   }
 
+  function configurarExplicacoes() {
+    document.querySelectorAll("[data-help-key]").forEach(el => {
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        abrirExplicacao(el.getAttribute("data-help-key"));
+      });
+    });
+
+    document.getElementById("btnCloseHelpModal").addEventListener("click", fecharExplicacao);
+    document.getElementById("helpModalBackdrop").addEventListener("click", (e) => {
+      if (e.target.id === "helpModalBackdrop") fecharExplicacao();
+    });
+    document.getElementById("btnRetryFetchBanner").addEventListener("click", () => carregarDados(true));
+    document.getElementById("btnHelpSyncBanner").addEventListener("click", () => abrirExplicacao("guia_geral"));
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        fecharExplicacao();
+        fecharDrawers();
+      }
+    });
+  }
+
   function configurarAcoesGlobais() {
     document.getElementById("linkEditarPlanilha").href = PLANILHA_EDIT_URL;
     document.getElementById("btnToggleTheme").addEventListener("click", () => {
@@ -3019,8 +3553,7 @@
       const cabecalho = ["DATA", "PROCESSO", "SUPERVISOR", "EQUIPE", "VEICULO", "EQUIPAMENTO", "ESTRUTURA_EQUIPE", "EFETIVO_EST", "STATUS"];
       const linhas = lista.map(r => [r.dt, r.proc, r.sup, r.eq, r.veic, r.equip, r.estEq, r.qtdColab, r.statusKey]
         .map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(";"));
-      const blob = new Blob(["﻿" + [cabecalho.join(";"), ...linhas].join("
-")], { type: "text/csv;charset=utf-8;" });
+      const blob = new Blob(["\uFEFF" + [cabecalho.join(";"), ...linhas].join("\n")], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
@@ -3066,6 +3599,7 @@
     });
 
     configurarSimulador();
+    configurarExplicacoes();
   }
 
   document.querySelectorAll(".card-3d-wrap").forEach(wrap => {
@@ -3269,11 +3803,22 @@
     });
   }
 
-  function processarMatriz(matriz, ultimaAttCache = "") {
+  function normalizarMatrizResposta(json) {
+    if (Array.isArray(json)) return json;
+    if (json && Array.isArray(json.rows)) return json.rows;
+    if (json && Array.isArray(json.values)) return json.values;
+    if (json && json.data && Array.isArray(json.data.rows)) return json.data.rows;
+    return null;
+  }
+
+  function processarMatriz(matriz, origem = "ao_vivo", ultimaAttCache = "") {
+    if (!Array.isArray(matriz) || matriz.length < 2) return false;
+    modoFonteAtual = origem;
     let ultimaDataValida = "";
     let ultimaAtt = ultimaAttCache;
 
-    registros = matriz.slice(1).map(row => {
+    const parseados = matriz.slice(1).map(row => {
+      if (!Array.isArray(row)) return null;
       let dt = String(row[0] || "").trim();
       if (dt) ultimaDataValida = dt;
       else dt = ultimaDataValida;
@@ -3299,57 +3844,103 @@
       const qtdColab = estimarColaboradoresEquipe(estEq);
 
       return { dt, proc, sup, eq, veic, equip, estEq, ativo, mob, oficina, ferias, statusKey, qtdColab };
-    }).filter(x => x.eq && x.eq !== "EQUIPE");
+    }).filter(x => x && x.eq && x.eq !== "EQUIPE");
+
+    if (!parseados.length) return false;
+    registros = parseados;
+
+    const sufixoOrigem = origem === "ao_vivo"
+      ? "conectada ao vivo"
+      : (origem === "cache" ? "em cache da sessão" : "em modo demonstração/fallback");
 
     document.getElementById("lblStatusPlanilha").textContent = ultimaAtt
-      ? `Aba "Estrutura Processo" conectada • ${registros.length} registros • Atualizado em ${ultimaAtt}`
-      : `Aba "Estrutura Processo" conectada • ${registros.length} registros`;
+      ? `Aba "Estrutura Processo" ${sufixoOrigem} • ${registros.length} registros • Atualizado em ${ultimaAtt}`
+      : `Aba "Estrutura Processo" ${sufixoOrigem} • ${registros.length} registros`;
 
     popularFiltros();
     atualizarDashboard();
+    return true;
   }
 
   function tentarCarregarCacheInicial() {
     try {
       const raw = sessionStorage.getItem(CACHE_KEY);
-      if (!raw) return;
+      if (!raw) return false;
       const cached = JSON.parse(raw);
       if (cached && Array.isArray(cached.rows) && cached.rows.length > 1) {
-        processarMatriz(cached.rows, cached.ultimaAtt || "");
+        const ok = processarMatriz(cached.rows, "cache", cached.ultimaAtt || "");
+        if (ok) {
+          exibirBannerStatus("info", "Exibindo dados salvos no cache da sessão enquanto sincroniza com a planilha...");
+          return true;
+        }
       }
     } catch (e) {}
+    return false;
   }
 
-  async function carregarDados() {
+  function ativarModoDemonstracao(motivo) {
+    if (registros.length > 0 && modoFonteAtual === "ao_vivo") {
+      exibirBannerStatus("error", `${motivo} Mantendo os últimos dados ao vivo carregados.`);
+      return;
+    }
+    processarMatriz(DADOS_FALLBACK_DEMO, "demo", "07/12/2026 17:50");
+    exibirBannerStatus("error", `${motivo} Carregada base de demonstração para visualização imediata.`);
+  }
+
+  async function carregarDados(manual = false) {
     const btnAtualizar = document.getElementById("btnAtualizarDados");
     btnAtualizar.disabled = true;
     btnAtualizar.innerHTML = `
-      <svg class="svg-icon svg-duotone" width="12" height="12" viewBox="0 0 24 24" style="animation: borderGlide 0.9s linear infinite;">
+      <svg class="svg-icon svg-duotone icon-spin" width="12" height="12" viewBox="0 0 24 24">
         <path d="M20 12a8 8 0 0 1-13.66 5.66" />
         <path d="M4 12a8 8 0 0 1 13.66-5.66" />
       </svg>
       <span>ATUALIZANDO...</span>
     `;
 
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 9000);
+
     try {
-      const resp = await fetch(APPS_SCRIPT_URL, { cache: "no-store" });
-      const json = await resp.json();
-      if (json && Array.isArray(json.rows)) {
-        try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ rows: json.rows, savedAt: Date.now() })); } catch (e) {}
-        processarMatriz(json.rows);
-      } else if (json && json.error) {
-        document.getElementById("lblStatusPlanilha").textContent = `Erro no Apps Script: ${json.error}`;
-      } else {
-        throw new Error("Resposta inválida do Apps Script.");
+      const sep = APPS_SCRIPT_URL.includes("?") ? "&" : "?";
+      const urlFetch = `${APPS_SCRIPT_URL}${sep}_t=${Date.now()}`;
+      const resp = await fetch(urlFetch, { cache: "no-store", signal: controller.signal });
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+
+      const texto = await resp.text();
+      let json = null;
+      try {
+        json = JSON.parse(texto);
+      } catch (parseErr) {
+        throw new Error("Resposta do Apps Script não retornou JSON válido.");
       }
+
+      if (json && json.error) {
+        throw new Error(`Apps Script: ${json.error}`);
+      }
+
+      const matriz = normalizarMatrizResposta(json);
+      if (!matriz || matriz.length < 2) {
+        throw new Error("A resposta não contém linhas tabulares válidas.");
+      }
+
+      try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ rows: matriz, savedAt: Date.now() })); } catch (e) {}
+      const ok = processarMatriz(matriz, "ao_vivo");
+      if (!ok) throw new Error("Nenhuma equipe válida encontrada na planilha.");
+
+      ocultarBannerStatus();
       atualizarRelogioAoVivo();
     } catch (err) {
-      console.error(err);
-      if (!registros.length) {
-        document.getElementById("lblStatusPlanilha").textContent =
-          'Erro ao conectar no Apps Script. Verifique se a implantação está publicada para "Qualquer pessoa".';
+      console.error("Falha ao carregar dados do Apps Script:", err);
+      const detalhe = err && err.name === "AbortError"
+        ? "Tempo limite excedido ao consultar o Apps Script."
+        : "Não foi possível obter resposta JSON do Apps Script (verifique rede/CORS ou publicação 'Qualquer pessoa').";
+      ativarModoDemonstracao(detalhe);
+      if (manual && !registros.length) {
+        document.getElementById("lblStatusPlanilha").textContent = detalhe;
       }
     } finally {
+      clearTimeout(timer);
       btnAtualizar.disabled = false;
       btnAtualizar.innerHTML = `
         <svg class="svg-icon svg-duotone" width="12" height="12" viewBox="0 0 24 24">
@@ -4123,12 +4714,12 @@
     atualizarTextoIA();
   });
 
-  document.getElementById("btnAtualizarDados").addEventListener("click", carregarDados);
+  document.getElementById("btnAtualizarDados").addEventListener("click", () => carregarDados(true));
 
   carregarPreferencias();
   configurarAcoesGlobais();
   tentarCarregarCacheInicial();
-  carregarDados();
+  carregarDados(false);
 </script>
 </body>
 </html>

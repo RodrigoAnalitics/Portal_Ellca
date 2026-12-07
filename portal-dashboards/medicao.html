@@ -108,7 +108,6 @@
       gap: 14px;
     }
 
-    /* Oculta barra superior e filtros quando o usuário ativa "OCULTAR MENU" */
     body.menu-hidden .top-navbar-collapse,
     body.menu-hidden .filters-collapse { display: none !important; }
 
@@ -442,7 +441,7 @@
     }
 
     /* =========================================================================
-       6. ESTRUTURA EM GRADE, KPIS, GRÁFICOS E LEITURA GERENCIAL
+       6. ESTRUTURA EM GRADE, KPIS, ANÁLISES E GRÁFICOS
        ========================================================================= */
     .main-grid { display: grid; grid-template-columns: 1.85fr 1fr; gap: 16px; align-items: stretch; }
     .left-column, .right-column { display: flex; flex-direction: column; gap: 14px; }
@@ -450,6 +449,7 @@
     .exec-strip-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     .mid-charts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
     .bottom-two-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .insights-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 
     .card-3d-wrap { perspective: 1000px; display: flex; flex-direction: column; }
 
@@ -555,7 +555,7 @@
       background: rgba(56, 189, 248, 0.08);
       border-left: 3px solid var(--bp-azul-glow);
       font-size: 12px;
-      line-height: 1.5;
+      line-height: 1.55;
       color: var(--bp-gelo-soft);
     }
 
@@ -573,6 +573,52 @@
       align-items: center;
       justify-content: center;
       gap: 7px;
+    }
+
+    /* Cards analíticos didáticos adicionais */
+    .analysis-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.35px;
+      color: var(--bp-azul-glow);
+      margin-bottom: 6px;
+    }
+
+    .analysis-headline {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--bp-gelo);
+      margin-bottom: 6px;
+    }
+
+    .analysis-copy {
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--bp-gelo-soft);
+      margin-bottom: 10px;
+    }
+
+    .analysis-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: auto;
+    }
+
+    .analysis-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.05);
+      border: 1px solid var(--bp-borda-gelo);
+      font-size: 11.5px;
     }
 
     /* Resumo interativo por status na coluna direita */
@@ -634,9 +680,18 @@
     .ring-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
 
     /* =========================================================================
-       7. TABELA GERENCIAL CONSOLIDADA
+       7. TABELA GERENCIAL CONSOLIDADA (ALTURA FIXA COM BARRA DE ROLAGEM)
        ========================================================================= */
-    .table-wrap { position: relative; overflow-x: auto; border-radius: 11px; border: 1px solid var(--bp-borda-gelo); }
+    .table-wrap {
+      position: relative;
+      height: 360px;
+      max-height: 360px;
+      overflow-y: auto;
+      overflow-x: auto;
+      border-radius: 11px;
+      border: 1px solid var(--bp-borda-gelo);
+    }
+
     .table-watermark { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; opacity: 0.04; z-index: 0; }
     .table-watermark-inner img { max-height: 130px; }
     .table-watermark-fallback { font-size: 56px; font-weight: 900; letter-spacing: 6px; }
@@ -644,7 +699,10 @@
     table { width: 100%; border-collapse: collapse; font-size: 11.5px; position: relative; z-index: 1; }
 
     thead th {
-      background: rgba(16, 42, 86, 0.55);
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      background: #0d1f3d;
       color: var(--bp-azul-glow);
       font-weight: 800;
       text-transform: uppercase;
@@ -663,13 +721,18 @@
     tbody tr:hover { background: rgba(56, 189, 248, 0.07); }
 
     tfoot td {
+      position: sticky;
+      bottom: 0;
+      z-index: 3;
       padding: 10px 10px;
       font-weight: 900;
-      background: rgba(37, 99, 235, 0.14);
+      background: #0d2347;
       color: var(--bp-gelo);
       border-top: 1px solid var(--bp-borda-glow);
       white-space: nowrap;
     }
+
+    :root[data-theme="glacier"] tfoot td { background: #dbeafe; color: #0f172a; }
 
     th.num, td.num { text-align: right; }
 
@@ -992,7 +1055,7 @@
 
     @media (max-width: 1120px) {
       .filters-grid-top { grid-template-columns: repeat(2, 1fr); }
-      .main-grid, .mid-charts-grid, .bottom-two-grid, .exec-strip-grid { grid-template-columns: 1fr !important; }
+      .main-grid, .mid-charts-grid, .bottom-two-grid, .exec-strip-grid, .insights-grid { grid-template-columns: 1fr !important; }
       .top-kpis-grid { grid-template-columns: 1fr; }
     }
 
@@ -1013,38 +1076,38 @@
     <div class="guide-modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:10px; border-bottom:1px solid var(--bp-borda-gelo);">
         <div>
-          <span class="module-pill" style="margin-bottom:4px;"><span class="dot"></span> CENTRAL DE ENTENDIMENTO • ABA MEDIÇÃO</span>
-          <h2 style="font-size:16px; font-weight:900; color:var(--bp-gelo);">Como ler o Painel de Medição Gerencial</h2>
+          <span class="module-pill" style="margin-bottom:4px;"><span class="dot"></span> GUIA DE LEITURA GERENCIAL</span>
+          <h2 style="font-size:16px; font-weight:900; color:var(--bp-gelo);">Como interpretar o andamento da medição</h2>
         </div>
         <button type="button" class="btn-back-circle" id="btnCloseGuideModal"><i class="fa-solid fa-xmark"></i></button>
       </div>
 
       <p style="font-size:12px; line-height:1.55; color:var(--bp-gelo-soft);">
-        Este painel lê exclusivamente a aba <strong>Medicao</strong>, consolidando <strong>META PREVISTA (R$)</strong>, <strong>REALIZADO (R$)</strong>, <strong>FATURADO (R$)</strong>, <strong>DIFERENÇA (R$)</strong>, <strong>% ATINGIMENTO</strong> e <strong>STATUS</strong> por Ano, Mês e Processo.
+        Este painel reúne o desempenho operacional e financeiro da medição para mostrar onde a operação está avançando, onde há risco de meta e quanto do trabalho executado já virou faturamento.
       </p>
 
       <div class="guide-grid">
         <div class="guide-item-card">
-          <h4><i class="fa-solid fa-bullseye"></i> Meta Prevista &amp; Realizado</h4>
-          <p><strong>Meta Prevista (R$):</strong> Meta mensal definida para o processo na competência.<br><strong>Realizado (R$):</strong> Volume apurado/medido no período selecionado.</p>
+          <h4><i class="fa-solid fa-bullseye"></i> Ritmo vs. Meta</h4>
+          <p>Compara o volume planejado para o período com o que foi efetivamente entregue/medido, apontando se a operação está no ritmo esperado ou defasada.</p>
         </div>
         <div class="guide-item-card">
-          <h4><i class="fa-solid fa-file-invoice-dollar"></i> Faturado &amp; % Atingimento</h4>
-          <p><strong>Faturado (R$):</strong> Valor efetivamente faturado/emitido na aba Medicao.<br><strong>% Atingimento:</strong> Percentual de alcance da meta prevista por linha/processo.</p>
+          <h4><i class="fa-solid fa-file-invoice-dollar"></i> Execução em Faturamento</h4>
+          <p>Mostra o quanto do trabalho realizado já foi convertido em cobrança/faturamento e qual parcela ainda aguarda fechamento ou emissão.</p>
         </div>
         <div class="guide-item-card">
-          <h4><i class="fa-solid fa-scale-balanced"></i> Diferença (R$) &amp; Status</h4>
-          <p><strong>Diferença (R$):</strong> Saldo financeiro registrado na coluna Diferença.<br><strong>Status:</strong> Classificação gerencial (<em>Atingida</em>, <em>Em Alerta</em>, <em>Abaixo</em>).</p>
+          <h4><i class="fa-solid fa-scale-balanced"></i> Saldo &amp; Situação</h4>
+          <p>Resume o resultado líquido do período e classifica o andamento de cada entrega entre atingida, em atenção ou abaixo do esperado.</p>
         </div>
         <div class="guide-item-card">
           <h4><i class="fa-solid fa-file-pdf"></i> Relatório PDF A4</h4>
-          <p>Baixa o PDF colorido em página única A4 com filtros ativos, 6 KPIs de medição, resumo por processo e tabela detalhada mês a mês.</p>
+          <p>Gera um resumo executivo em página única A4 com os filtros ativos, indicadores principais, leitura por processo e tabela detalhada.</p>
         </div>
       </div>
 
       <div style="display:flex; justify-content:flex-end; margin-top:4px;">
         <button type="button" class="hero-btn gelo-solid" id="btnOkGuideModal">
-          <i class="fa-solid fa-check"></i> ENTENDI O PAINEL
+          <i class="fa-solid fa-check"></i> ENTENDI
         </button>
       </div>
     </div>
@@ -1091,7 +1154,7 @@
 
           <span class="module-pill">
             <span class="dot"></span>
-            MEDIÇÃO GERENCIAL · ABA MEDIÇÃO
+            MEDIÇÃO GERENCIAL · VISÃO EXECUTIVA
           </span>
 
           <span class="user-avatar-ring" title="Rodrigo Lopes">RL</span>
@@ -1121,7 +1184,7 @@
           </div>
           <div>
             <h1 class="hero-main-title">MEDIÇÃO GERENCIAL — META PREVISTA VS. REALIZADO &amp; FATURADO</h1>
-            <p class="hero-subtitle">Acompanhamento mensal por processo, atingimento de meta, faturamento medido, diferença e status operacional</p>
+            <p class="hero-subtitle">Diagnóstico executivo do avanço contra metas, conversão em faturamento e pontos de atenção por processo</p>
           </div>
         </div>
 
@@ -1132,7 +1195,7 @@
       </div>
 
       <div class="hero-actions-row">
-        <button type="button" class="hero-btn guide-btn" id="btnAbrirGuiaGeral" title="Entenda cada métrica e gráfico do painel">
+        <button type="button" class="hero-btn guide-btn" id="btnAbrirGuiaGeral" title="Entenda a leitura gerencial deste painel">
           <i class="fa-solid fa-circle-question"></i> GUIA EXPLICATIVO
         </button>
 
@@ -1168,12 +1231,12 @@
 
         <a href="https://docs.google.com/spreadsheets/d/1ubU0AoJJBgZ0gxreF0_XSK_-AhYgz003id5Vg1AMbpk/edit?gid=1563998288#gid=1563998288"
            id="linkEditarPlanilha" target="_blank" rel="noopener noreferrer" class="hero-btn amber-outline">
-          <i class="fa-solid fa-pen-to-square"></i> ABRIR ABA MEDIÇÃO
+          <i class="fa-solid fa-pen-to-square"></i> ABRIR PLANILHA
         </a>
       </div>
     </section>
 
-    <!-- 3. PAINEL DE FILTROS (ABA MEDIÇÃO) -->
+    <!-- 3. PAINEL DE FILTROS -->
     <div class="filters-collapse">
       <div class="filters-panel">
         <div class="filters-grid-top">
@@ -1252,7 +1315,7 @@
 
           <div class="dias-badges-group tabular">
             <div class="dias-badge-item" id="badgeQtdRegistros">
-              <i class="fa-solid fa-table-list"></i> 0 Linhas
+              <i class="fa-solid fa-table-list"></i> 0 Lançamentos
             </div>
             <div class="dias-badge-item worked" id="badgeProcessosAtivos">
               <i class="fa-solid fa-diagram-project"></i> 0 Processos
@@ -1279,7 +1342,7 @@
                 </div>
                 <div class="kpi-val-main" id="kpiMetaPrevista">R$ 0,00</div>
                 <div class="kpi-footer-meta">
-                  <span id="subLinhasMeta">0 registros</span>
+                  <span id="subLinhasMeta">0 lançamentos</span>
                   <span id="subProcessosMeta">0 processos</span>
                 </div>
               </div>
@@ -1298,7 +1361,7 @@
                 </div>
                 <div class="kpi-val-main" id="kpiRealizado">R$ 0,00</div>
                 <div class="kpi-footer-meta">
-                  <span id="subMediaRealizado">Média R$ 0/reg</span>
+                  <span id="subMediaRealizado">Média R$ 0/lanç.</span>
                   <span class="pill-up tabular" id="badgePctAting">0,0%</span>
                 </div>
               </div>
@@ -1317,30 +1380,30 @@
                 </div>
                 <div class="kpi-val-main" id="kpiFaturado">R$ 0,00</div>
                 <div class="kpi-footer-meta">
-                  <span id="subFatVsReal">0,0% vs. Realizado</span>
-                  <span class="pill-up tabular" id="badgeFatVsMeta">0,0% meta</span>
+                  <span id="subFatVsReal">0,0% do realizado</span>
+                  <span class="pill-up tabular" id="badgeFatVsMeta">0,0% da meta</span>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- FAIXA GERENCIAL: DIFERENÇA (R$) & CONVERSÃO FATURADO VS. REALIZADO -->
+        <!-- FAIXA GERENCIAL: SALDO CONSOLIDADO & CONVERSÃO EM FATURAMENTO -->
         <div class="exec-strip-grid tabular">
           <div class="card-3d-wrap">
             <div class="card-surface kpi-card">
               <div class="card-body">
                 <div class="kpi-label-top">
-                  <span>Diferença Consolidada (R$)</span>
+                  <span>Saldo / Diferença (R$)</span>
                   <div style="display:inline-flex; align-items:center; gap:5px;">
-                    <button type="button" class="help-trigger-btn" data-help="kpi_diferenca" aria-label="Explicação Diferença">?</button>
+                    <button type="button" class="help-trigger-btn" data-help="kpi_diferenca" aria-label="Explicação Saldo">?</button>
                     <span class="kpi-icon-pill amber"><i class="fa-solid fa-scale-balanced"></i></span>
                   </div>
                 </div>
                 <div class="kpi-val-main" id="kpiDiferenca">R$ 0,00</div>
                 <div class="kpi-footer-meta">
-                  <span id="subDifDetalhe">Saldo da coluna Diferença</span>
-                  <span class="pill-up" id="badgeStatusDif">CONSOLIDADO</span>
+                  <span id="subDifDetalhe">Resultado líquido apurado</span>
+                  <span class="pill-up" id="badgeStatusDif">FAVORÁVEL</span>
                 </div>
               </div>
             </div>
@@ -1350,7 +1413,7 @@
             <div class="card-surface kpi-card">
               <div class="card-body">
                 <div class="kpi-label-top">
-                  <span>Conversão Faturado / Realizado</span>
+                  <span>Conversão em Faturamento</span>
                   <div style="display:inline-flex; align-items:center; gap:5px;">
                     <button type="button" class="help-trigger-btn" data-help="kpi_conversao" aria-label="Explicação Conversão">?</button>
                     <span class="kpi-icon-pill"><i class="fa-solid fa-arrows-rotate"></i></span>
@@ -1358,7 +1421,7 @@
                 </div>
                 <div class="kpi-val-main" id="kpiConversao">0,0%</div>
                 <div class="kpi-footer-meta">
-                  <span id="subGapFatReal">Delta Fat. vs. Real.: R$ 0</span>
+                  <span id="subGapFatReal">A faturar vs. realizado: R$ 0</span>
                   <span class="pill-up" id="badgeAtingidas">0 atingidas</span>
                 </div>
               </div>
@@ -1378,7 +1441,7 @@
                   </div>
                   <div style="display:flex; align-items:center; gap:10px; margin-top:4px;">
                     <span style="font-size:22px; font-weight:900; letter-spacing:-0.4px;" id="valorDestaqueCurva">R$ 0,00</span>
-                    <span class="pill-up" id="badgeDeltaCurva">0,0%</span>
+                    <span class="pill-up" id="badgeDeltaCurva">0,0% da meta</span>
                   </div>
                   <div class="line-legend-inline">
                     <span><i class="dot-blue"></i> Realizado</span>
@@ -1415,23 +1478,23 @@
             <div class="card-body tabular">
               <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
                 <span class="card-header-title" style="color:var(--bp-azul-glow); display:inline-flex; align-items:center; gap:7px;">
-                  <i class="fa-solid fa-microchip"></i> Leitura Gerencial (IA)
+                  <i class="fa-solid fa-microchip"></i> Leitura Gerencial
                   <button type="button" class="help-trigger-btn" data-help="card_ia" aria-label="Explicação Leitura Gerencial">?</button>
                 </span>
-                <span class="pill-up" id="pctAtingSideTxt">0,0% ating.</span>
+                <span class="pill-up" id="pctAtingSideTxt">0,0% da meta</span>
               </div>
 
               <div style="display:flex; align-items:baseline; gap:10px;">
                 <span style="font-size:22px; font-weight:900; letter-spacing:-0.4px;" id="kpiRealizadoSide">R$ 0,00</span>
-                <span style="font-size:11px; color:var(--bp-muted);" id="statusGeralSideTxt">Realizado acumulado</span>
+                <span style="font-size:11px; color:var(--bp-muted);" id="statusGeralSideTxt">Entregue no período</span>
               </div>
 
               <div class="ai-box" id="textoInsightIA">
-                Carregando leitura gerencial da medição por processo, status, realizado e faturamento...
+                Analisando o ritmo das entregas, a conversão em faturamento e os pontos de atenção da operação...
               </div>
 
               <button type="button" class="btn-ai-refresh" id="btnGerarInsightIA">
-                <i class="fa-solid fa-wand-magic-sparkles"></i> Alternar Ângulo Gerencial
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Ver Outra Análise Gerencial
               </button>
             </div>
           </div>
@@ -1443,15 +1506,15 @@
             <div class="card-body tabular">
               <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
                 <span class="card-header-title" style="display:inline-flex; align-items:center; gap:7px;">
-                  Resumo por Status
-                  <button type="button" class="help-trigger-btn" data-help="card_status" aria-label="Explicação Resumo por Status">?</button>
+                  Situação das Entregas
+                  <button type="button" class="help-trigger-btn" data-help="card_status" aria-label="Explicação Situação das Entregas">?</button>
                 </span>
                 <span class="card-header-sub">Clique p/ filtrar</span>
               </div>
 
               <div class="status-spotlight">
                 <div>
-                  <div style="font-size:12.5px; font-weight:800; color:var(--bp-gelo);" id="spotlightStatusTitle">Visão Geral de Status</div>
+                  <div style="font-size:12.5px; font-weight:800; color:var(--bp-gelo);" id="spotlightStatusTitle">Panorama de Status</div>
                   <div style="font-size:10.5px; color:var(--bp-muted);" id="spotlightStatusSub">Atingida, Em Alerta e Abaixo</div>
                 </div>
                 <div style="text-align:right;">
@@ -1467,6 +1530,42 @@
       </div>
     </div>
 
+    <!-- 4B. BLOCO DE ANÁLISES GERENCIAIS DIDÁTICAS -->
+    <div class="insights-grid tabular">
+      <div class="card-3d-wrap">
+        <div class="card-surface">
+          <div class="card-body">
+            <div class="analysis-tag"><i class="fa-solid fa-gauge-high"></i> Diagnóstico de Ritmo</div>
+            <div class="analysis-headline" id="diagRitmoTitulo">Avaliando desempenho frente à meta</div>
+            <p class="analysis-copy" id="diagRitmoTexto">Carregando leitura sobre o avanço das entregas em relação ao planejado.</p>
+            <div class="analysis-list" id="diagRitmoLista"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-3d-wrap">
+        <div class="card-surface">
+          <div class="card-body">
+            <div class="analysis-tag"><i class="fa-solid fa-receipt"></i> Ciclo de Faturamento</div>
+            <div class="analysis-headline" id="diagFatTitulo">Avaliando conversão em receita</div>
+            <p class="analysis-copy" id="diagFatTexto">Carregando leitura sobre quanto do trabalho medido já foi faturado e o que ainda está em aberto.</p>
+            <div class="analysis-list" id="diagFatLista"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-3d-wrap">
+        <div class="card-surface">
+          <div class="card-body">
+            <div class="analysis-tag"><i class="fa-solid fa-triangle-exclamation"></i> Atenção &amp; Prioridade</div>
+            <div class="analysis-headline" id="diagRiscoTitulo">Identificando gargalos operacionais</div>
+            <p class="analysis-copy" id="diagRiscoTexto">Carregando leitura sobre processos com menor aderência à meta ou maior volume em alerta.</p>
+            <div class="analysis-list" id="diagRiscoLista"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- 5. GRADE MÉDIA: VELOCÍMETRO, TOP 3 PROCESSOS E RANKING -->
     <div class="mid-charts-grid tabular">
       <div class="card-3d-wrap">
@@ -1477,7 +1576,7 @@
                 Velocímetro de Atingimento
                 <button type="button" class="help-trigger-btn" data-help="chart_gauge" aria-label="Explicação Velocímetro">?</button>
               </span>
-              <span class="card-header-sub" style="color:var(--bp-azul-glow);">Realizado / Meta</span>
+              <span class="card-header-sub" style="color:var(--bp-azul-glow);">Realizado vs. Meta</span>
             </div>
 
             <div class="gauge-box">
@@ -1523,7 +1622,7 @@
           <div class="card-body">
             <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
               <span class="card-header-title" style="display:inline-flex; align-items:center; gap:7px;">
-                Realizado por Processo
+                Participação por Processo
                 <button type="button" class="help-trigger-btn" data-help="chart_aneis" aria-label="Explicação Anéis por Processo">?</button>
               </span>
               <span class="card-header-sub" style="background:var(--bp-surface-solid); border:1px solid var(--bp-borda-gelo); padding:3px 9px; border-radius:7px;">Top 3 processos</span>
@@ -1605,19 +1704,19 @@
       </div>
     </div>
 
-    <!-- 7. TABELA GERENCIAL CONSOLIDADA -->
+    <!-- 7. TABELA GERENCIAL CONSOLIDADA (ALTURA FIXA COM ROLAGEM) -->
     <div class="card-3d-wrap">
       <div class="card-surface chart-card">
         <div class="card-body tabular">
           <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
             <div>
               <div style="display:flex; align-items:center; gap:7px;">
-                <span class="card-header-title">Detalhamento Gerencial — Aba Medição</span>
-                <button type="button" class="help-trigger-btn" data-help="tabela_medicao" aria-label="Explicação Tabela Medição">?</button>
+                <span class="card-header-title">Detalhamento Gerencial de Medição</span>
+                <button type="button" class="help-trigger-btn" data-help="tabela_medicao" aria-label="Explicação Tabela">?</button>
               </div>
-              <div class="card-header-sub">Clique nos títulos das colunas para ordenar</div>
+              <div class="card-header-sub">Altura fixa com barra de rolagem • Clique nas colunas para ordenar</div>
             </div>
-            <span class="card-header-sub" id="qtdLinhasTabela">0 registros</span>
+            <span class="card-header-sub" id="qtdLinhasTabela">0 lançamentos</span>
           </div>
 
           <div class="table-wrap">
@@ -1670,7 +1769,6 @@
      CONFIGURAÇÃO E CONSTANTES DO MÓDULO
      ========================================================================= */
   const API_URL = "https://script.google.com/macros/s/AKfycbxohydkk2FK1VvJIBWHsy7w1hHW6iw4GyJASSpE305AaTWqlF_Fqp6ZVtHttu_wVQou/exec";
-  const PLANILHA_EDIT_URL = "https://docs.google.com/spreadsheets/d/1ubU0AoJJBgZ0gxreF0_XSK_-AhYgz003id5Vg1AMbpk/edit?gid=1563998288#gid=1563998288";
 
   // Mapeamento de meses para ordenação cronológica independentemente de acentos ou caixa alta
   const ORDEM_MESES = {
@@ -1679,105 +1777,105 @@
     "OUTUBRO": 10, "NOVEMBRO": 11, "DEZEMBRO": 12
   };
 
-  // Conteúdo dos popovers contextuais (?) vinculados a cada indicador ou gráfico
+  // Explicações gerenciais e didáticas para os botões (?) sem citar nomes técnicos de colunas
   const AJUDA_METRICAS = {
     kpi_meta: {
-      categoria: "KPI Medição • Meta Contratual",
-      titulo: "Meta Prevista (R$)",
-      desc: "Soma da coluna META PREVISTA (R$) da aba Medição para os anos, meses, processos e status selecionados.",
-      formula: "<strong>Fórmula:</strong> Σ META PREVISTA (R$)",
-      dica: "Use os filtros de Ano, Mês e Processo para comparar períodos ou frentes específicas."
+      categoria: "Planejamento",
+      titulo: "Meta Prevista",
+      desc: "Mostra o volume financeiro planejado para os períodos e processos selecionados.",
+      formula: "<strong>Leitura:</strong> Referência de entrega esperada para o recorte.",
+      dica: "Compare este valor com o Realizado para saber se a operação está no ritmo certo."
     },
     kpi_realizado: {
-      categoria: "KPI Medição • Desempenho Apurado",
-      titulo: "Realizado (R$)",
-      desc: "Soma da coluna REALIZADO (R$) acompanhada do percentual de atingimento consolidado frente à Meta Prevista.",
-      formula: "<strong>Fórmula:</strong> Σ REALIZADO (R$) | % Ating. = (Realizado ÷ Meta Prevista) × 100",
-      dica: "Valores ≥ 100% indicam meta batida ou superada no recorte filtrado."
+      categoria: "Entrega Operacional",
+      titulo: "Realizado",
+      desc: "Indica o quanto foi efetivamente executado e medido no período, junto com o percentual alcançado sobre a meta.",
+      formula: "<strong>Leitura:</strong> Volume entregue e percentual de cobertura da meta.",
+      dica: "Abaixo de 85% pede atenção; acima de 100% indica superação do planejado."
     },
     kpi_faturado: {
-      categoria: "KPI Medição • Faturamento Emitido",
-      titulo: "Faturado (R$)",
-      desc: "Soma da coluna FATURADO (R$), mostrando quanto do volume medido/realizado já foi faturado.",
-      formula: "<strong>Fórmula:</strong> Σ FATURADO (R$)",
-      dica: "Ajuda a identificar defasagens entre o realizado operacional e o valor faturado."
+      categoria: "Receita & Cobrança",
+      titulo: "Faturado",
+      desc: "Exibe o valor já faturado no recorte selecionado e o quanto isso representa frente ao realizado e à meta.",
+      formula: "<strong>Leitura:</strong> Parcela convertida em faturamento até o momento.",
+      dica: "Se o realizado for bem maior que o faturado, há medição aguardando emissão."
     },
     kpi_diferenca: {
-      categoria: "KPI Medição • Saldo / Gap",
-      titulo: "Diferença Consolidada (R$)",
-      desc: "Soma da coluna DIFERENÇA (R$) da aba Medição no recorte filtrado.",
-      formula: "<strong>Fórmula:</strong> Σ DIFERENÇA (R$)",
-      dica: "Valores negativos indicam saldo pendente/abaixo; valores positivos indicam ganho acima."
+      categoria: "Resultado do Período",
+      titulo: "Saldo / Diferença",
+      desc: "Mostra o saldo líquido consolidado das medições no período filtrado.",
+      formula: "<strong>Leitura:</strong> Saldo positivo indica folga/ganho; negativo indica defasagem.",
+      dica: "Acompanhe junto com o status das entregas para priorizar planos de ação."
     },
     kpi_conversao: {
-      categoria: "KPI Medição • Eficiência de Faturamento",
-      titulo: "Conversão Faturado / Realizado",
-      desc: "Relação percentual entre o Faturado e o Realizado, além da contagem de linhas com status Atingida.",
-      formula: "<strong>Fórmula:</strong> (Faturado ÷ Realizado) × 100",
-      dica: "Útil para acompanhar a velocidade de conversão de medição em faturamento."
+      categoria: "Eficiência Financeira",
+      titulo: "Conversão em Faturamento",
+      desc: "Indica qual proporção do trabalho realizado já foi faturada e quantas entregas atingiram a meta.",
+      formula: "<strong>Leitura:</strong> Velocidade de transformação da entrega em faturamento.",
+      dica: "Uma conversão alta mostra alinhamento entre medição e fechamento financeiro."
     },
     chart_principal: {
-      categoria: "Série Mensal • Medição",
-      titulo: "Evolução Mensal (Meta Prevista, Realizado e Faturado)",
-      desc: "Compara a evolução mês a mês ou acumulada entre Meta Prevista, Realizado e Faturado.",
+      categoria: "Evolução Temporal & Processos",
+      titulo: "Curva de Desempenho",
+      desc: "Permite acompanhar a evolução mês a mês, o acumulado do período ou a comparação direta entre processos.",
       formula: "<strong>Modos:</strong> Mensal • Acumulado • Por Processo",
-      dica: "Alterne os modos no topo direito do gráfico e ligue/desligue os rótulos."
+      dica: "Use o modo Acumulado para avaliar a trajetória ao longo do ano ou do semestre."
     },
     card_ia: {
-      categoria: "Inteligência Executiva • Medição",
+      categoria: "Síntese Executiva",
       titulo: "Leitura Gerencial",
-      desc: "Síntese executiva dinâmica sobre atingimento da meta, conversão de faturamento, processos líderes e status.",
-      formula: "<strong>Ângulos:</strong> 1) Atingimento & Faturamento • 2) Destaque por Processo • 3) Diferença & Risco",
-      dica: "Clique em 'Alternar Ângulo Gerencial' para percorrer as três perspectivas executivas."
+      desc: "Traduz os números em uma leitura direta sobre ritmo de entrega, faturamento e prioridades.",
+      formula: "<strong>Perspectivas:</strong> Ritmo & Faturamento • Líderes • Pontos de Atenção",
+      dica: "Clique no botão abaixo para alternar entre três focos executivos."
     },
     card_status: {
-      categoria: "Classificação Operacional",
-      titulo: "Resumo por Status",
-      desc: "Agrupa o valor realizado, meta e quantidade de registros por STATUS (ex.: Atingida, Em Alerta, Abaixo).",
-      formula: "<strong>Ação Rápida:</strong> Clique em um status para filtrar todo o dashboard",
-      dica: "Clique novamente no status ativo para voltar à seleção completa."
+      categoria: "Acompanhamento de Entregas",
+      titulo: "Situação das Entregas",
+      desc: "Agrupa o volume realizado conforme a situação de cada entrega (atingida, em alerta ou abaixo).",
+      formula: "<strong>Interação:</strong> Clique em qualquer situação para filtrar o painel",
+      dica: "Clique novamente na mesma situação para voltar a ver todas."
     },
     chart_gauge: {
-      categoria: "Indicador de Atingimento",
+      categoria: "Indicador de Meta",
       titulo: "Velocímetro de Atingimento",
-      desc: "Exibe o percentual de atingimento do Realizado frente à Meta Prevista no recorte selecionado.",
-      formula: "<strong>Fórmula:</strong> (Realizado ÷ Meta Prevista) × 100",
-      dica: "Compara diretamente Meta Prevista e Faturado na base inferior."
+      desc: "Mostra de forma visual o percentual de atingimento da meta no recorte atual.",
+      formula: "<strong>Leitura:</strong> Alcance percentual da meta prevista.",
+      dica: "Na base você vê o confronto direto entre a meta prevista e o valor faturado."
     },
     chart_aneis: {
-      categoria: "Concentração por Processo",
-      titulo: "Realizado por Processo (Top 3)",
-      desc: "Anéis concêntricos mostrando a participação dos 3 principais processos no total realizado.",
-      formula: "<strong>Anéis:</strong> Externo = 1º • Intermediário = 2º • Interno = 3º",
-      dica: "Passe o mouse sobre os anéis para ver os valores exatos."
+      categoria: "Concentração",
+      titulo: "Participação por Processo",
+      desc: "Destaca os 3 processos com maior volume realizado e seu peso no total entregue.",
+      formula: "<strong>Leitura:</strong> Quem puxa o maior volume da operação.",
+      dica: "Passe o cursor sobre os anéis para ver os valores de cada processo."
     },
     chart_procbarras: {
-      categoria: "Ranking de Processos",
-      titulo: "Ranking de Processos por Realizado",
-      desc: "Ordena os processos pelo volume realizado no recorte selecionado.",
-      formula: "<strong>Critério:</strong> Σ REALIZADO (R$) por Processo",
-      dica: "Identifica de imediato quais processos concentram maior volume."
+      categoria: "Comparativo de Volume",
+      titulo: "Ranking de Processos",
+      desc: "Ordena os processos do maior para o menor volume realizado no período.",
+      formula: "<strong>Leitura:</strong> Hierarquia de contribuição por processo.",
+      dica: "Ajuda a identificar onde está o maior esforço operacional."
     },
     chart_proccomp: {
-      categoria: "Comparativo por Processo",
+      categoria: "Aderência à Meta",
       titulo: "Meta Prevista vs. Realizado por Processo",
-      desc: "Compara lado a lado a Meta Prevista e o Realizado de cada processo.",
-      formula: "<strong>Barras:</strong> Meta Prevista vs. Realizado",
-      dica: "Destaca processos abaixo da meta ou em alerta."
+      desc: "Compara o que foi planejado com o que foi realizado em cada processo.",
+      formula: "<strong>Leitura:</strong> Identifica processos acima ou abaixo do esperado.",
+      dica: "Ótimo para reuniões de alinhamento com lideranças de processo."
     },
     chart_mescomp: {
-      categoria: "Evolução de Faturamento",
+      categoria: "Ritmo Mensal de Receita",
       titulo: "Realizado vs. Faturado por Mês",
-      desc: "Compara o Realizado e o Faturado mês a mês na ordem cronológica.",
-      formula: "<strong>Barras:</strong> Realizado vs. Faturado por competência",
-      dica: "Facilita identificar meses com faturamento pendente ou antecipado."
+      desc: "Compara mês a mês o volume realizado com o faturado na ordem cronológica.",
+      formula: "<strong>Leitura:</strong> Mostra meses com faturamento em dia ou represado.",
+      dica: "Ajuda a antecipar gargalos de fechamento no fim do mês."
     },
     tabela_medicao: {
-      categoria: "Auditoria • Aba Medição",
-      titulo: "Detalhamento Gerencial — Aba Medição",
-      desc: "Lista todas as linhas filtradas da aba Medição com ordenação por qualquer coluna e linha de totais.",
-      formula: "<strong>Colunas:</strong> Ano, Mês, Processo, Meta Prevista, Realizado, Faturado, Diferença, % Atingimento, Status",
-      dica: "Use o botão 'Relatório PDF' para baixar tudo em 1 página A4."
+      categoria: "Visão Detalhada",
+      titulo: "Detalhamento Gerencial",
+      desc: "Reúne todos os lançamentos do filtro atual em uma tabela com rolagem fixa e ordenação por coluna.",
+      formula: "<strong>Interação:</strong> Clique no cabeçalho para ordenar e role para navegar",
+      dica: "A linha inferior fixa mantém sempre o total consolidado visível."
     }
   };
 
@@ -1902,7 +2000,6 @@
 
     document.getElementById("btnCloseHpInner").addEventListener("click", (e) => { e.stopPropagation(); fecharHelpPopover(); });
 
-    // Posiciona o popover dentro dos limites da viewport sem estourar bordas
     const rect = btn.getBoundingClientRect();
     const popW = Math.min(355, window.innerWidth - 24);
     const popH = 215;
@@ -1992,7 +2089,6 @@
   const fmtBRL = (v) => Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
   const fmtCompacto = (v) => Math.abs(v) >= 1000 ? "R$ " + (v / 1000).toFixed(1).replace(".", ",") + "k" : fmtBRL(v);
 
-  // Converte valores vindos da planilha (números ou strings em pt-BR/EN) para float seguro
   function parseNumero(val) {
     if (typeof val === "number") return Number.isFinite(val) ? val : 0;
     if (!val) return 0;
@@ -2171,7 +2267,6 @@
     else labelEl.textContent = `${qtdSel} selecionados`;
   }
 
-  // Quando nenhum item está marcado explicitamente, considera todas as opções disponíveis como ativas
   function obterValoresAtivosMulti(campo) {
     const st = multiFiltros[campo];
     if (st.selecionados.size === 0 || st.selecionados.size === st.disponiveis.length) {
@@ -2181,7 +2276,7 @@
   }
 
   /* =========================================================================
-     CARREGAMENTO DE DADOS (ENDPOINT APPS SCRIPT -> ABA MEDIÇÃO)
+     CARREGAMENTO DE DADOS (ENDPOINT APPS SCRIPT)
      ========================================================================= */
   async function carregarDados() {
     const btnAtualizar = document.getElementById("btnAtualizarDados");
@@ -2228,8 +2323,8 @@
       atualizarDashboard();
       atualizarRelogioAoVivo();
     } catch (err) {
-      console.error("Erro ao carregar aba Medição:", err);
-      alert("Não foi possível carregar os dados da aba Medição. Verifique a implantação do Apps Script.");
+      console.error("Erro ao carregar dados de medição:", err);
+      alert("Não foi possível carregar os dados da medição. Verifique a conexão com a fonte.");
     } finally {
       btnAtualizar.innerHTML = `<i class="fa-solid fa-rotate"></i> ATUALIZAR`;
     }
@@ -2267,7 +2362,7 @@
   }
 
   /* =========================================================================
-     CONSOLIDAÇÃO DE KPIS, SÍNTESE GERENCIAL E RENDERIZAÇÃO DOS COMPONENTES
+     CONSOLIDAÇÃO DE KPIS, ANÁLISES DIDÁTICAS E RENDERIZAÇÃO DOS COMPONENTES
      ========================================================================= */
   function atualizarDashboard() {
     const anosAtivos = obterValoresAtivosMulti("ano");
@@ -2290,8 +2385,7 @@
     const totalDiferenca = dados.reduce((s, r) => s + r.diferenca, 0);
 
     const qtdLinhas = dados.length;
-    const processosUnicos = new Set(dados.map(r => r.processo));
-    const qtdProcessos = processosUnicos.size;
+    const qtdProcessos = new Set(dados.map(r => r.processo)).size;
     const pctAtingimento = totalMetaPrevista > 0 ? (totalRealizado / totalMetaPrevista) * 100 : 0;
     const pctFatVsMeta = totalMetaPrevista > 0 ? (totalFaturado / totalMetaPrevista) * 100 : 0;
     const pctConversao = totalRealizado > 0 ? (totalFaturado / totalRealizado) * 100 : 0;
@@ -2299,47 +2393,48 @@
     const deltaFatReal = totalFaturado - totalRealizado;
     const qtdAtingidas = dados.filter(r => r.statusUpper.includes("ATING")).length;
 
-    // Badges de resumo do filtro
-    document.getElementById("badgeQtdRegistros").innerHTML = `<i class="fa-solid fa-table-list"></i> ${qtdLinhas} ${qtdLinhas === 1 ? "Linha" : "Linhas"}`;
+    document.getElementById("badgeQtdRegistros").innerHTML = `<i class="fa-solid fa-table-list"></i> ${qtdLinhas} ${qtdLinhas === 1 ? "Lançamento" : "Lançamentos"}`;
     document.getElementById("badgeProcessosAtivos").innerHTML = `<i class="fa-solid fa-diagram-project"></i> ${qtdProcessos} ${qtdProcessos === 1 ? "Processo" : "Processos"}`;
 
     // KPI 1: Meta Prevista
     document.getElementById("kpiMetaPrevista").textContent = fmtBRL(totalMetaPrevista);
-    document.getElementById("subLinhasMeta").textContent = `${qtdLinhas} registros`;
+    document.getElementById("subLinhasMeta").textContent = `${qtdLinhas} lançamentos`;
     document.getElementById("subProcessosMeta").textContent = `${qtdProcessos} processos`;
 
     // KPI 2: Realizado + % Atingimento
     document.getElementById("kpiRealizado").textContent = fmtBRL(totalRealizado);
     document.getElementById("kpiRealizadoSide").textContent = fmtBRL(totalRealizado);
-    document.getElementById("subMediaRealizado").textContent = `Média ${fmtCompacto(mediaRealizado)}/reg`;
+    document.getElementById("subMediaRealizado").textContent = `Média ${fmtCompacto(mediaRealizado)}/lanç.`;
     const badgePct = document.getElementById("badgePctAting");
     badgePct.textContent = `${pctAtingimento.toFixed(1).replace(".", ",")}%`;
     badgePct.className = (pctAtingimento >= 100 ? "pill-up" : pctAtingimento >= 85 ? "pill-warn" : "pill-down") + " tabular";
 
     // KPI 3: Faturado
     document.getElementById("kpiFaturado").textContent = fmtBRL(totalFaturado);
-    document.getElementById("subFatVsReal").textContent = `${pctConversao.toFixed(1).replace(".", ",")}% vs. Realizado`;
+    document.getElementById("subFatVsReal").textContent = `${pctConversao.toFixed(1).replace(".", ",")}% do realizado`;
     const badgeFatMeta = document.getElementById("badgeFatVsMeta");
-    badgeFatMeta.textContent = `${pctFatVsMeta.toFixed(1).replace(".", ",")}% meta`;
+    badgeFatMeta.textContent = `${pctFatVsMeta.toFixed(1).replace(".", ",")}% da meta`;
     badgeFatMeta.className = (pctFatVsMeta >= 100 ? "pill-up" : "pill-warn") + " tabular";
 
-    // KPI 4: Diferença Consolidada
+    // KPI 4: Saldo / Diferença
     const kpiDifEl = document.getElementById("kpiDiferenca");
     kpiDifEl.textContent = fmtBRL(totalDiferenca);
     kpiDifEl.className = `kpi-val-main ${totalDiferenca >= 0 ? "c-emerald" : "c-rose"}`;
-    document.getElementById("subDifDetalhe").textContent = totalDiferenca >= 0 ? "Saldo positivo na coluna Diferença" : "Saldo negativo na coluna Diferença";
+    document.getElementById("subDifDetalhe").textContent = totalDiferenca >= 0 ? "Desempenho acima da referência" : "Defasagem frente à referência";
     const badgeDif = document.getElementById("badgeStatusDif");
-    badgeDif.textContent = totalDiferenca >= 0 ? "POSITIVO" : "NEGATIVO";
+    badgeDif.textContent = totalDiferenca >= 0 ? "FAVORÁVEL" : "DEFASADO";
     badgeDif.className = (totalDiferenca >= 0 ? "pill-up" : "pill-down") + " tabular";
 
-    // KPI 5: Conversão Faturado / Realizado
+    // KPI 5: Conversão em Faturamento
     document.getElementById("kpiConversao").textContent = `${pctConversao.toFixed(1).replace(".", ",")}%`;
-    document.getElementById("subGapFatReal").textContent = `Fat. - Real.: ${fmtCompacto(deltaFatReal)}`;
+    document.getElementById("subGapFatReal").textContent = deltaFatReal >= 0
+      ? `Faturado além do realizado: ${fmtCompacto(deltaFatReal)}`
+      : `Realizado ainda não faturado: ${fmtCompacto(Math.abs(deltaFatReal))}`;
     const badgeAt = document.getElementById("badgeAtingidas");
     badgeAt.textContent = `${qtdAtingidas}/${qtdLinhas} atingidas`;
     badgeAt.className = "pill-up tabular";
 
-    document.getElementById("pctAtingSideTxt").textContent = `${pctAtingimento.toFixed(1).replace(".", ",")}% ating.`;
+    document.getElementById("pctAtingSideTxt").textContent = `${pctAtingimento.toFixed(1).replace(".", ",")}% da meta`;
 
     // Velocímetro SVG (0% a 100% no arco)
     const arcoLen = 314;
@@ -2351,10 +2446,11 @@
 
     ultimoEstado = {
       dados, totalMetaPrevista, totalRealizado, totalFaturado, totalDiferenca,
-      pctAtingimento, pctFatVsMeta, pctConversao, qtdLinhas, qtdProcessos, qtdAtingidas
+      pctAtingimento, pctFatVsMeta, pctConversao, qtdLinhas, qtdProcessos, qtdAtingidas, deltaFatReal
     };
 
     atualizarTextoIA();
+    renderizarAnalisesGerenciais(dados, ultimoEstado);
     renderizarGraficoPrincipal(dados, totalRealizado, pctAtingimento);
     renderizarAneisProcessos(dados);
     renderizarBarrasProcessos(dados);
@@ -2364,30 +2460,148 @@
     renderizarTabelaMedicao(dados, totalMetaPrevista, totalRealizado, totalFaturado, totalDiferenca, pctAtingimento);
   }
 
-  // Gera 3 ângulos executivos baseados nos dados filtrados atuais
+  // Síntese executiva em linguagem simples, focada no que está acontecendo na operação
   function atualizarTextoIA() {
     if (!ultimoEstado) return;
-    const { dados, totalMetaPrevista, totalRealizado, totalFaturado, totalDiferenca, pctAtingimento, pctConversao, qtdAtingidas, qtdLinhas } = ultimoEstado;
+    const { dados, totalMetaPrevista, totalRealizado, totalFaturado, totalDiferenca, pctAtingimento, pctConversao, qtdAtingidas, qtdLinhas, deltaFatReal } = ultimoEstado;
 
     const porProc = {};
     dados.forEach(r => {
       porProc[r.processo] = (porProc[r.processo] || 0) + r.realizado;
     });
     const topProc = Object.entries(porProc).sort((a, b) => b[1] - a[1])[0];
-    const nomeTopProc = topProc ? `${topProc[0]} (${fmtCompacto(topProc[1])})` : "sem dados";
+    const nomeTopProc = topProc ? `${topProc[0]} (${fmtCompacto(topProc[1])})` : "sem dados no recorte";
 
-    const qtdCriticas = dados.filter(r => {
+    const qtdAtencao = dados.filter(r => {
       const s = r.statusUpper;
       return s.includes("ALERT") || s.includes("ABAIXO") || s.includes("PEND");
     }).length;
 
+    const leituraFaturamento = deltaFatReal < 0
+      ? `Há <strong>${fmtCompacto(Math.abs(deltaFatReal))}</strong> entregues que ainda não viraram faturamento.`
+      : `O faturamento já superou o realizado em <strong>${fmtCompacto(deltaFatReal)}</strong> (inclui fechamentos ou antecipações).`;
+
     const leituras = [
-      `<strong>Síntese • Meta, Realizado &amp; Faturamento:</strong> Realizado em <strong>${fmtCompacto(totalRealizado)}</strong> contra Meta Prevista de <strong>${fmtCompacto(totalMetaPrevista)}</strong> (<strong>${pctAtingimento.toFixed(1).replace(".", ",")}%</strong>). O Faturado soma <strong>${fmtCompacto(totalFaturado)}</strong>, representando <strong>${pctConversao.toFixed(1).replace(".", ",")}%</strong> de conversão sobre o realizado.`,
-      `<strong>Síntese • Concentração por Processo:</strong> <strong>${nomeTopProc}</strong> lidera o volume realizado no recorte, com <strong>${qtdAtingidas}</strong> de <strong>${qtdLinhas}</strong> registros em status atingido.`,
-      `<strong>Síntese • Desvios &amp; Acompanhamento:</strong> Diferença consolidada em <strong>${fmtBRL(totalDiferenca)}</strong>, com <strong>${qtdCriticas}</strong> ${qtdCriticas === 1 ? "linha" : "linhas"} em alerta, abaixo ou pendente exigindo priorização gerencial.`
+      `<strong>O que está acontecendo:</strong> A operação entregou <strong>${fmtCompacto(totalRealizado)}</strong> frente à meta de <strong>${fmtCompacto(totalMetaPrevista)}</strong> (<strong>${pctAtingimento.toFixed(1).replace(".", ",")}%</strong>). O faturamento alcançou <strong>${fmtCompacto(totalFaturado)}</strong> (<strong>${pctConversao.toFixed(1).replace(".", ",")}%</strong> do realizado). ${leituraFaturamento}`,
+      `<strong>Onde está o maior volume:</strong> O processo <strong>${nomeTopProc}</strong> concentra a principal entrega do período, e <strong>${qtdAtingidas}</strong> de <strong>${qtdLinhas}</strong> lançamentos já atingiram a meta prevista.`,
+      `<strong>Onde exige olhar gerencial:</strong> O saldo líquido do período está em <strong>${fmtBRL(totalDiferenca)}</strong>, com <strong>${qtdAtencao}</strong> ${qtdAtencao === 1 ? "lançamento" : "lançamentos"} em atenção ou abaixo do esperado que merecem acompanhamento próximo.`
     ];
 
     document.getElementById("textoInsightIA").innerHTML = leituras[variacaoIA % leituras.length];
+  }
+
+  // Constrói 3 blocos analíticos didáticos para ampliar a leitura gerencial do painel
+  function renderizarAnalisesGerenciais(dados, estado) {
+    const { totalMetaPrevista, totalRealizado, totalFaturado, pctAtingimento, pctConversao, qtdAtingidas, qtdLinhas, deltaFatReal } = estado;
+
+    // Agrupa por processo para avaliar desempenho e aderência à meta
+    const porProc = {};
+    dados.forEach(r => {
+      if (!porProc[r.processo]) porProc[r.processo] = { meta: 0, real: 0, fat: 0, linhas: 0, atencao: 0 };
+      porProc[r.processo].meta += r.metaPrevista;
+      porProc[r.processo].real += r.realizado;
+      porProc[r.processo].fat += r.faturado;
+      porProc[r.processo].linhas += 1;
+      const s = r.statusUpper;
+      if (s.includes("ALERT") || s.includes("ABAIXO") || s.includes("PEND")) {
+        porProc[r.processo].atencao += 1;
+      }
+    });
+
+    const listaProc = Object.entries(porProc).map(([nome, v]) => ({
+      nome,
+      ...v,
+      pctMeta: v.meta > 0 ? (v.real / v.meta) * 100 : 0,
+      pendenteFat: Math.max(v.real - v.fat, 0)
+    }));
+
+    // 1. Diagnóstico de Ritmo
+    const ritmoTitulo = document.getElementById("diagRitmoTitulo");
+    const ritmoTexto = document.getElementById("diagRitmoTexto");
+    const ritmoLista = document.getElementById("diagRitmoLista");
+
+    if (pctAtingimento >= 100) {
+      ritmoTitulo.textContent = "Operação acima da meta no período";
+      ritmoTexto.textContent = `O volume entregue supera o planejado em ${fmtCompacto(totalRealizado - totalMetaPrevista)}, mostrando boa tração das equipes.`;
+    } else if (pctAtingimento >= 85) {
+      ritmoTitulo.textContent = "Ritmo próximo da meta, com espaço de avanço";
+      ritmoTexto.textContent = `Faltam ${fmtCompacto(Math.max(totalMetaPrevista - totalRealizado, 0))} para atingir 100% da meta prevista no recorte atual.`;
+    } else {
+      ritmoTitulo.textContent = "Abaixo da meta prevista no período";
+      ritmoTexto.textContent = `A entrega está ${fmtCompacto(Math.max(totalMetaPrevista - totalRealizado, 0))} abaixo da meta, indicando necessidade de acelerar execuções ou medições.`;
+    }
+
+    const top2Meta = [...listaProc].sort((a, b) => b.pctMeta - a.pctMeta).slice(0, 2);
+    ritmoLista.innerHTML = `
+      <div class="analysis-row">
+        <span>Entregas no objetivo</span>
+        <strong class="c-emerald">${qtdAtingidas} de ${qtdLinhas}</strong>
+      </div>
+      ${top2Meta.map(p => `
+        <div class="analysis-row">
+          <span>Maior aderência: ${p.nome}</span>
+          <strong class="c-blue">${p.pctMeta.toFixed(1).replace(".", ",")}%</strong>
+        </div>
+      `).join("")}
+    `;
+
+    // 2. Ciclo de Faturamento
+    const fatTitulo = document.getElementById("diagFatTitulo");
+    const fatTexto = document.getElementById("diagFatTexto");
+    const fatLista = document.getElementById("diagFatLista");
+
+    if (deltaFatReal < 0) {
+      fatTitulo.textContent = "Parte do realizado ainda aguarda faturamento";
+      fatTexto.textContent = `${pctConversao.toFixed(1).replace(".", ",")}% do valor realizado já foi faturado; restam ${fmtCompacto(Math.abs(deltaFatReal))} em andamento ou pendentes de emissão.`;
+    } else {
+      fatTitulo.textContent = "Faturamento acompanha ou supera o realizado";
+      fatTexto.textContent = `${pctConversao.toFixed(1).replace(".", ",")}% do realizado foi faturado, com saldo adicional de ${fmtCompacto(deltaFatReal)} registrado no período.`;
+    }
+
+    const maiorPendenteFat = [...listaProc].sort((a, b) => b.pendenteFat - a.pendenteFat)[0];
+    fatLista.innerHTML = `
+      <div class="analysis-row">
+        <span>Total faturado</span>
+        <strong class="c-emerald">${fmtCompacto(totalFaturado)}</strong>
+      </div>
+      <div class="analysis-row">
+        <span>Maior valor a faturar</span>
+        <strong class="${maiorPendenteFat && maiorPendenteFat.pendenteFat > 0 ? "c-amber" : "c-emerald"}">
+          ${maiorPendenteFat && maiorPendenteFat.pendenteFat > 0 ? `${maiorPendenteFat.nome} (${fmtCompacto(maiorPendenteFat.pendenteFat)})` : "Sem pendência relevante"}
+        </strong>
+      </div>
+    `;
+
+    // 3. Atenção & Prioridade
+    const riscoTitulo = document.getElementById("diagRiscoTitulo");
+    const riscoTexto = document.getElementById("diagRiscoTexto");
+    const riscoLista = document.getElementById("diagRiscoLista");
+
+    const menorAderencia = [...listaProc].filter(p => p.meta > 0).sort((a, b) => a.pctMeta - b.pctMeta)[0];
+    const maisAlertas = [...listaProc].sort((a, b) => b.atencao - a.atencao)[0];
+
+    if (menorAderencia && menorAderencia.pctMeta < 100) {
+      riscoTitulo.textContent = `${menorAderencia.nome} pede atenção à meta`;
+      riscoTexto.textContent = `Este processo apresenta o menor atingimento do recorte (${menorAderencia.pctMeta.toFixed(1).replace(".", ",")}%), sendo o principal ponto de apoio gerencial.`;
+    } else {
+      riscoTitulo.textContent = "Processos dentro do padrão esperado";
+      riscoTexto.textContent = "Os processos avaliados apresentam bom nível de aderência sem desvios críticos de meta no recorte atual.";
+    }
+
+    riscoLista.innerHTML = `
+      <div class="analysis-row">
+        <span>Menor atingimento</span>
+        <strong class="${menorAderencia && menorAderencia.pctMeta < 85 ? "c-rose" : "c-amber"}">
+          ${menorAderencia ? `${menorAderencia.nome} (${menorAderencia.pctMeta.toFixed(1).replace(".", ",")}%)` : "—"}
+        </strong>
+      </div>
+      <div class="analysis-row">
+        <span>Mais itens em atenção</span>
+        <strong class="${maisAlertas && maisAlertas.atencao > 0 ? "c-amber" : "c-emerald"}">
+          ${maisAlertas && maisAlertas.atencao > 0 ? `${maisAlertas.nome} (${maisAlertas.atencao})` : "Nenhum item"}
+        </strong>
+      </div>
+    `;
   }
 
   /* =========================================================================
@@ -2480,7 +2694,7 @@
 
     document.getElementById("valorDestaqueCurva").textContent = fmtBRL(totalRealizado);
     const badgeDelta = document.getElementById("badgeDeltaCurva");
-    badgeDelta.textContent = `${pctAtingimento.toFixed(1).replace(".", ",")}% meta`;
+    badgeDelta.textContent = `${pctAtingimento.toFixed(1).replace(".", ",")}% da meta`;
     badgeDelta.className = (pctAtingimento >= 100 ? "pill-up" : "pill-warn") + " tabular";
 
     const maxVal = Math.max(0, ...serieMeta, ...serieReal, ...serieFat);
@@ -2837,7 +3051,7 @@
         <div class="status-item ${isAtivo ? "active" : ""}" data-status="${st}">
           <div>
             <div class="status-item-name ${cls}" style="font-size:12px; font-weight:800;">${st}</div>
-            <div style="font-size:10px; color:var(--bp-muted);">${v.qtd} linhas · Meta ${fmtCompacto(v.meta)}</div>
+            <div style="font-size:10px; color:var(--bp-muted);">${v.qtd} entregas · Meta ${fmtCompacto(v.meta)}</div>
           </div>
           <div style="text-align:right;">
             <div style="font-size:12px; font-weight:800; color:var(--bp-gelo);">${fmtCompacto(v.real)}</div>
@@ -2847,7 +3061,6 @@
       `;
     }).join("");
 
-    // Alterna o filtro de status ao clicar no item
     wrap.querySelectorAll(".status-item").forEach(row => {
       row.addEventListener("click", () => {
         const st = row.getAttribute("data-status");
@@ -2888,7 +3101,7 @@
       return sortAsc ? String(va || "").localeCompare(String(vb || ""), "pt-BR") : String(vb || "").localeCompare(String(va || ""), "pt-BR");
     });
 
-    document.getElementById("qtdLinhasTabela").textContent = `${ordenadas.length} registros`;
+    document.getElementById("qtdLinhasTabela").textContent = `${ordenadas.length} lançamentos`;
 
     document.getElementById("tbodyMedicao").innerHTML = ordenadas.map(r => {
       const stUp = r.statusUpper;
@@ -3010,13 +3223,13 @@
             <img src="img/logo_ellca.png" alt="ELLCA" crossorigin="anonymous" onerror="this.style.display='none';" />
             <div>
               <div class="rep-title">Relatório Executivo de Medição Gerencial</div>
-              <div class="rep-sub">ELLCA Engenharia • Aba Medição: Meta Prevista vs. Realizado, Faturado &amp; Diferença</div>
+              <div class="rep-sub">ELLCA Engenharia • Desempenho vs. Meta, Realizado, Faturado &amp; Saldo</div>
             </div>
           </div>
           <div class="rep-meta-right">
             <div><strong>Emissão:</strong> ${dataHora}</div>
             <div><strong>Processos:</strong> ${qtdProcessos} ativos</div>
-            <div><strong>Registros:</strong> ${qtdLinhas} linhas</div>
+            <div><strong>Lançamentos:</strong> ${qtdLinhas} itens</div>
           </div>
         </div>
 
@@ -3032,7 +3245,7 @@
           <div class="rep-kpi-card">
             <div class="rep-kpi-lbl">1. Meta Prevista (R$)</div>
             <div class="rep-kpi-val">${fmtBRL(totalMetaPrevista)}</div>
-            <div class="rep-kpi-sub">${qtdLinhas} registros • ${qtdProcessos} processos</div>
+            <div class="rep-kpi-sub">${qtdLinhas} lançamentos • ${qtdProcessos} processos</div>
           </div>
           <div class="rep-kpi-card accent-cyan">
             <div class="rep-kpi-lbl">2. Realizado (R$)</div>
@@ -3042,22 +3255,22 @@
           <div class="rep-kpi-card accent-emerald">
             <div class="rep-kpi-lbl">3. Faturado (R$)</div>
             <div class="rep-kpi-val" style="color:#059669 !important;">${fmtBRL(totalFaturado)}</div>
-            <div class="rep-kpi-sub">${pctConversao.toFixed(1).replace(".", ",")}% vs. Realizado • ${pctFatVsMeta.toFixed(1).replace(".", ",")}% meta</div>
+            <div class="rep-kpi-sub">${pctConversao.toFixed(1).replace(".", ",")}% do realizado • ${pctFatVsMeta.toFixed(1).replace(".", ",")}% da meta</div>
           </div>
           <div class="rep-kpi-card ${totalDiferenca >= 0 ? "accent-emerald" : "accent-amber"}">
-            <div class="rep-kpi-lbl">4. Diferença Consolidada (R$)</div>
+            <div class="rep-kpi-lbl">4. Saldo / Diferença (R$)</div>
             <div class="rep-kpi-val" style="color:${totalDiferenca >= 0 ? "#059669" : "#dc2626"} !important;">${fmtBRL(totalDiferenca)}</div>
-            <div class="rep-kpi-sub">Soma da coluna Diferença (R$)</div>
+            <div class="rep-kpi-sub">Resultado consolidado do recorte</div>
           </div>
           <div class="rep-kpi-card accent-cyan">
-            <div class="rep-kpi-lbl">5. Linhas Atingidas</div>
+            <div class="rep-kpi-lbl">5. Entregas Atingidas</div>
             <div class="rep-kpi-val">${qtdAtingidas} / ${qtdLinhas}</div>
-            <div class="rep-kpi-sub">Registros com status Atingida</div>
+            <div class="rep-kpi-sub">Lançamentos com meta alcançada</div>
           </div>
           <div class="rep-kpi-card">
-            <div class="rep-kpi-lbl">6. Conversão Fat. / Real.</div>
+            <div class="rep-kpi-lbl">6. Conversão em Faturamento</div>
             <div class="rep-kpi-val">${pctConversao.toFixed(1).replace(".", ",")}%</div>
-            <div class="rep-kpi-sub">Eficiência de faturamento sobre o realizado</div>
+            <div class="rep-kpi-sub">Proporção do realizado já faturada</div>
           </div>
         </div>
 
@@ -3078,7 +3291,7 @@
           <tbody>${linhasProc}</tbody>
         </table>
 
-        <div class="rep-section-title">2. Detalhamento Mês a Mês (${dados.length} linhas)</div>
+        <div class="rep-section-title">2. Detalhamento Mês a Mês (${dados.length} lançamentos)</div>
         <table class="rep-table">
           <colgroup>
             <col style="width:7%;" /><col style="width:11%;" /><col style="width:18%;" />
@@ -3114,7 +3327,6 @@
     `;
   }
 
-  // Reduz proporcionalmente o conteúdo do relatório quando ultrapassa a altura útil de 1 página A4
   function ajustarEscalaUnicaPaginaA4(containerEl, alturaMaxPx = 1035) {
     const inner = containerEl.querySelector(".rep-fit-inner");
     if (!inner) return;
@@ -3249,7 +3461,7 @@
 
   document.getElementById("btnAtualizarDados").addEventListener("click", carregarDados);
 
-  // Carga inicial dos dados da aba Medição
+  // Carga inicial dos dados de medição
   carregarDados();
 </script>
 </body>

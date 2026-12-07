@@ -9,6 +9,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
   <style>
     @property --border-angle {
       syntax: "<angle>";
@@ -643,6 +645,22 @@
 
     .hero-btn-cyan:hover { background: var(--accent-primary); color: #ffffff; }
 
+    .hero-btn-emerald {
+      background: rgba(16, 185, 129, 0.13);
+      border: 1px solid rgba(52, 211, 153, 0.38);
+      color: var(--accent-emerald);
+    }
+
+    .hero-btn-emerald:hover { background: var(--accent-emerald); color: #06281e; }
+
+    .hero-btn-rose {
+      background: rgba(244, 63, 94, 0.13);
+      border: 1px solid rgba(251, 113, 133, 0.38);
+      color: var(--accent-rose);
+    }
+
+    .hero-btn-rose:hover { background: var(--accent-rose); color: #ffffff; }
+
     .hero-btn-indigo {
       background: rgba(99, 102, 241, 0.14);
       border: 1px solid rgba(129, 140, 248, 0.38);
@@ -670,39 +688,6 @@
     }
 
     .hero-btn-gold:hover { background: var(--accent-amber); color: #0f172a; }
-
-    .mode-switch-group {
-      margin-left: auto;
-      display: inline-flex;
-      background: var(--surface-input);
-      border: 1px solid var(--border-subtle);
-      border-radius: 9px;
-      padding: 2px;
-      gap: 2px;
-    }
-
-    .mode-btn {
-      height: 26px;
-      padding: 0 11px;
-      border: none;
-      border-radius: 7px;
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.35px;
-      text-transform: uppercase;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      transition: all 0.18s ease;
-    }
-
-    .mode-btn.active {
-      background: linear-gradient(90deg, var(--accent-secondary), var(--accent-primary));
-      color: #ffffff;
-    }
 
     .btn-chart-label {
       height: 22px;
@@ -1464,6 +1449,38 @@
       cursor: pointer;
     }
 
+    /* RESUMO OPERACIONAL EXTRA */
+    .extra-summary-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .extra-mini-stat {
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: var(--surface-input);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .extra-mini-label {
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--text-muted);
+    }
+
+    .extra-mini-val {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
     /* TABELA */
     .table-toolbar {
       display: flex;
@@ -1610,20 +1627,6 @@
       color: var(--accent-primary);
     }
 
-    /* LOOKER STUDIO */
-    .looker-frame-wrap {
-      position: relative;
-      width: 100%;
-      height: 66vh;
-      min-height: 460px;
-      border-radius: 11px;
-      overflow: hidden;
-      border: 1px solid var(--border-strong);
-      background: var(--surface-input);
-    }
-
-    .looker-frame-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
-    .hidden-section { display: none !important; }
     .c-blue { color: var(--accent-primary) !important; }
     .c-emerald { color: var(--accent-emerald) !important; }
 
@@ -1660,6 +1663,7 @@
 
     @media (max-width: 1340px) {
       .top-kpis-grid { grid-template-columns: repeat(3, 1fr); }
+      .extra-summary-strip { grid-template-columns: repeat(2, 1fr); }
     }
 
     @media (max-width: 1120px) {
@@ -1668,8 +1672,41 @@
     }
 
     @media (max-width: 680px) {
-      .filters-grid-top { grid-template-columns: repeat(2, 1fr); }
+      .filters-grid-top, .extra-summary-strip { grid-template-columns: repeat(2, 1fr); }
       .top-kpis-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        padding: 8px !important;
+      }
+      .top-navbar-collapse,
+      .filters-collapse,
+      .hero-actions-row,
+      .btn-help-trigger,
+      .btn-chart-label,
+      .btn-ai-refresh,
+      .quick-status-pills,
+      #statusAlertBanner,
+      .drawer-backdrop,
+      .side-drawer,
+      .help-popover-backdrop,
+      #ellcaModernTooltip {
+        display: none !important;
+      }
+      .card-surface, .hero-banner {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .table-wrap {
+        max-height: none !important;
+        overflow: visible !important;
+      }
     }
   </style>
 </head>
@@ -1960,7 +1997,7 @@
       <span id="statusAlertText">Verificando conexão com a planilha...</span>
       <div style="display:inline-flex; gap:8px;">
         <button type="button" class="btn-chart-label" id="btnRetryFetchBanner">Tentar Novamente</button>
-        <button type="button" class="btn-chart-label" id="btnHelpSyncBanner">Por que falhou?</button>
+        <button type="button" class="btn-chart-label" id="btnHelpSyncBanner">Diagnóstico</button>
       </div>
     </div>
 
@@ -2015,13 +2052,21 @@
           <span>ATUALIZAR</span>
         </button>
 
-        <button type="button" class="hero-btn hero-btn-blue" data-help-key="guia_geral" title="Guia completo do painel e solução de carregamento">
+        <button type="button" class="hero-btn hero-btn-emerald" id="btnImprimirRelatorio" title="Imprimir relatório operacional">
           <svg class="svg-icon svg-duotone" width="12" height="12" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="9.5" />
-            <path d="M9.5 9a2.5 2.5 0 0 1 4.8.8c0 1.7-2.3 2.2-2.3 4.2" />
-            <circle cx="12" cy="17.2" r="0.9" class="svg-duotone-fill" />
+            <path d="M6 9V4h12v5" />
+            <rect x="4" y="9" width="16" height="8" rx="2" />
+            <path d="M6 14h12v6H6z" />
           </svg>
-          <span>COMO USAR</span>
+          <span>IMPRIMIR RELATÓRIO</span>
+        </button>
+
+        <button type="button" class="hero-btn hero-btn-rose" id="btnBaixarPdf" title="Baixar relatório executivo em PDF">
+          <svg class="svg-icon svg-duotone" width="12" height="12" viewBox="0 0 24 24">
+            <path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" />
+            <path d="M14 3v6h6M12 12v6M9.5 15.5L12 18l2.5-2.5" />
+          </svg>
+          <span>BAIXAR RELATÓRIO PDF</span>
         </button>
 
         <button type="button" class="hero-btn hero-btn-indigo" id="btnToggleSimulador">
@@ -2060,29 +2105,25 @@
           </svg>
           PREENCHER NA PLANILHA
         </a>
+      </div>
 
-        <div class="mode-switch-group" id="seletorModoView">
-          <button type="button" class="mode-btn active" data-mode="ambos">
-            <svg class="svg-icon svg-duotone" width="11" height="11" viewBox="0 0 24 24">
-              <rect x="3" y="3" width="8" height="8" rx="1.5" />
-              <rect x="13" y="3" width="8" height="8" rx="1.5" />
-              <rect x="3" y="13" width="18" height="8" rx="1.5" />
-            </svg>
-            Tudo
-          </button>
-          <button type="button" class="mode-btn" data-mode="resumo">
-            <svg class="svg-icon svg-duotone" width="11" height="11" viewBox="0 0 24 24">
-              <path d="M5 20V11M12 20V5M19 20v-7" />
-            </svg>
-            Executivo
-          </button>
-          <button type="button" class="mode-btn" data-mode="looker">
-            <svg class="svg-icon svg-duotone" width="11" height="11" viewBox="0 0 24 24">
-              <path d="M21.21 15.89A10 10 0 1 1 8.11 2.99" />
-              <path d="M22 12A10 10 0 0 0 12 2v10z" />
-            </svg>
-            Looker
-          </button>
+      <!-- FAIXA COMPLEMENTAR DE INFORMAÇÕES OPERACIONAIS -->
+      <div class="extra-summary-strip tabular">
+        <div class="extra-mini-stat">
+          <span class="extra-mini-label">Supervisores Ativos no Recorte</span>
+          <span class="extra-mini-val" id="infoSupAtivos">0 lideranças</span>
+        </div>
+        <div class="extra-mini-stat">
+          <span class="extra-mini-label">Frota Pesada / Cesto & Apoio</span>
+          <span class="extra-mini-val" id="infoFrotaResumo">0 pesadas · 0 leves</span>
+        </div>
+        <div class="extra-mini-stat">
+          <span class="extra-mini-label">Equipes com Equipamento Especial</span>
+          <span class="extra-mini-val" id="infoEquipEspecial">0 equipes</span>
+        </div>
+        <div class="extra-mini-stat">
+          <span class="extra-mini-label">Status Predominante (Indisp.)</span>
+          <span class="extra-mini-val" id="infoMaiorGargalo">Sem gargalo crítico</span>
         </div>
       </div>
 
@@ -2717,8 +2758,8 @@
         </div>
       </div>
 
-      <!-- GRADE INFERIOR -->
-      <div class="bottom-two-grid">
+      <!-- GRADE INFERIOR (3 COLUNAS COM EFETIVO POR PROCESSO) -->
+      <div class="bottom-two-grid" style="grid-template-columns: repeat(3, 1fr);">
         <div class="card-3d-wrap">
           <div class="card-surface">
             <div class="card-body">
@@ -2765,6 +2806,29 @@
             </div>
           </div>
         </div>
+
+        <div class="card-3d-wrap">
+          <div class="card-surface">
+            <div class="card-body">
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px; gap:6px;">
+                <span class="card-header-title title-with-help">
+                  <span>Efetivo Estimado por Processo</span>
+                  <button type="button" class="btn-help-trigger" data-help-key="efetivo_proc" title="Explicar Efetivo Estimado por Processo">?</button>
+                </span>
+                <button type="button" class="btn-chart-label" data-chart-label="efetivoProc" title="Mostrar ou ocultar rótulos">
+                  <svg class="svg-icon svg-duotone" width="11" height="11" viewBox="0 0 24 24">
+                    <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
+                    <circle cx="7" cy="7" r="1.4" class="svg-duotone-fill" />
+                  </svg>
+                  <span>Rótulos</span>
+                </button>
+              </div>
+              <div style="height: 195px; width: 100%;">
+                <canvas id="chartEfetivoProcesso"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- TABELA CONSOLIDADA -->
@@ -2798,11 +2862,12 @@
                     <th data-sort="veic">Veículo</th>
                     <th data-sort="equip">Equipamento</th>
                     <th data-sort="estEq">Estrutura da Equipe</th>
+                    <th data-sort="qtdColab">Efetivo</th>
                     <th data-sort="statusKey">Status</th>
                   </tr>
                 </thead>
                 <tbody id="corpoTabela">
-                  <tr><td colspan="8" style="text-align:center; padding:16px; color:var(--text-muted);">Carregando dados da planilha...</td></tr>
+                  <tr><td colspan="9" style="text-align:center; padding:16px; color:var(--text-muted);">Carregando dados da planilha...</td></tr>
                 </tbody>
               </table>
             </div>
@@ -2812,50 +2877,6 @@
 
     </div>
 
-    <!-- ===========================================================
-         SEÇÃO 2 — PAINEL INTERATIVO LOOKER STUDIO
-         =========================================================== -->
-    <div class="card-3d-wrap" id="blocoLooker">
-      <div class="card-surface">
-        <div class="card-body">
-          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
-            <span class="card-header-title title-with-help">
-              <svg class="svg-icon svg-duotone c-blue" width="15" height="15" viewBox="0 0 24 24">
-                <path d="M3 3v18h18" />
-                <path d="M7.5 15l3.5-4 3 2.5 5-6" />
-              </svg>
-              <span>Painel Looker Studio — Estrutura Processo</span>
-              <button type="button" class="btn-help-trigger" data-help-key="looker_painel" title="Explicar Painel Looker Studio">?</button>
-            </span>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="hero-btn hero-btn-blue" id="btnTelaCheia">
-                <svg class="svg-icon svg-duotone" width="12" height="12" viewBox="0 0 24 24">
-                  <path d="M8 3H4v4M16 3h4v4M8 21H4v-4M16 21h4v-4" />
-                </svg>
-                TELA CHEIA
-              </button>
-              <a href="https://lookerstudio.google.com/reporting/8e7e6849-5e2a-4e2a-aad7-83d4735c05cd/page/5jm7F"
-                 target="_blank" rel="noopener noreferrer" class="hero-btn hero-btn-cyan" id="linkAbrirExterno">
-                <svg class="svg-icon svg-duotone" width="12" height="12" viewBox="0 0 24 24">
-                  <path d="M14 4h6v6M20 4l-9 9" />
-                  <path d="M19 14v5a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 19V7.5A1.5 1.5 0 0 1 6 6h5" />
-                </svg>
-                ABRIR EXTERNO
-              </a>
-            </div>
-          </div>
-
-          <div class="looker-frame-wrap" id="lookerContainer">
-            <iframe id="lookerIframe"
-                    src="https://lookerstudio.google.com/embed/reporting/8e7e6849-5e2a-4e2a-aad7-83d4735c05cd/page/5jm7F"
-                    allowfullscreen
-                    sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox">
-            </iframe>
-          </div>
-        </div>
-      </div>
-    </div>
-
     <!-- RODAPÉ OFICIAL -->
     <footer class="ellca-official-footer">
       <span class="footer-system-text" style="display:inline-flex; align-items:center; gap:6px;">
@@ -2863,7 +2884,7 @@
           <path d="M12 3l8 3.5v5.5c0 5.2-3.4 9.5-8 11-4.6-1.5-8-5.8-8-11V6.5L12 3z" />
           <path d="M9.2 12.2l1.9 1.9 3.8-4" />
         </svg>
-        Sistema ELLCA <strong>v3.1 Master Executive</strong> · Módulo: <strong>Estrutura Processo</strong>
+        Sistema ELLCA <strong>v3.2 Master Executive</strong> · Módulo: <strong>Estrutura Processo</strong>
       </span>
       <a href="#suporte" id="btnSuporteFooter" class="btn-footer-support">
         <svg class="svg-icon svg-duotone c-blue" width="13" height="13" viewBox="0 0 24 24">
@@ -2880,10 +2901,9 @@
   const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzHybDzDjWlikLTZuehRMGzKYiWjPzydHXJ0yLprFA0t17WZCt40tkqhm78XMmuFyk/exec";
   const PLANILHA_EDIT_URL = "https://docs.google.com/spreadsheets/d/1RrdaiA8uhiflOJ9Eag0sv0Oa6hoM-D28knNZRYbjtTo/edit?gid=369952144#gid=369952144";
   const CACHE_KEY = "ellca_estrutura_processo_cache_v1";
-  const PREFS_KEY = "ellca_estrutura_master_prefs_v3";
+  const PREFS_KEY = "ellca_estrutura_master_prefs_v4";
   const META_SLA_PCT = 85.0;
 
-  // Dados de demonstração/fallback usados automaticamente apenas quando o Apps Script não responde (ex.: CORS/rede/bloqueio)
   const DADOS_FALLBACK_DEMO = [
     ["DATA", "PROCESSO", "SUPERVISOR", "EQUIPE", "VEICULO", "EQUIPAMENTO", "ESTRUTURA EQUIPE", "ATIVO", "MOBILIZAR", "OFICINA", "FERIAS", "ATUALIZACAO"],
     ["05/12/2026", "REDE AÉREA", "CARLOS ALMEIDA", "EQ-01", "CAMINHÃO CESTO", "CESTO 13M", "1 ELETRICISTA + 1 AUXILIAR", 1, 0, 0, 0, "05/12/2026 17:30"],
@@ -2910,199 +2930,149 @@
 
   const EXPLICACOES_PAINEL = {
     guia_geral: {
-      titulo: "Guia Geral do Painel & Diagnóstico de Dados",
+      titulo: "Diagnóstico de Conexão & Fonte de Dados",
       itens: [
-        "<strong>Por que os dados às vezes não carregam?</strong> O painel busca os dados ao vivo no Google Apps Script (<code>/exec</code>). Se houver bloqueio de rede/firewall, erro de permissão na implantação (deve estar publicada como <em>Qualquer pessoa</em>) ou o navegador bloquear requisições externas, o painel exibe um aviso e pode usar cache ou base de demonstração para não ficar em branco.",
-        "<strong>Filtros cruzados:</strong> ao abrir, o filtro de <em>Data</em> seleciona automaticamente a data mais recente disponível. Você pode marcar várias datas para ver séries históricas ou clicar diretamente em gráficos, supervisores e linhas da matriz.",
-        "<strong>Botões explicativos (?):</strong> cada indicador, filtro, gráfico e simulador possui um botão <code>?</code> com fórmula, regra de cálculo e interpretação gerencial."
+        "O painel consome a aba <strong>Estrutura Processo</strong> via Google Apps Script. Se houver falha de rede, bloqueio CORS ou permissão pendente, ele exibe o aviso superior e recorre ao cache da sessão ou base de demonstração.",
+        "Utilize <strong>IMPRIMIR RELATÓRIO</strong> para impressão limpa ou <strong>BAIXAR RELATÓRIO PDF</strong> para gerar um documento executivo consolidado com os filtros ativos."
       ],
-      meta: "Endpoint: Google Apps Script · Cache local: sessionStorage · Meta SLA: 85,0%"
+      meta: "Endpoint: Google Apps Script · Cache: sessionStorage · Meta SLA: 85,0%"
     },
     prontidao: {
       titulo: "Prontidão Operacional (%)",
       itens: [
-        "<strong>O que mede:</strong> percentual de equipes com status <strong>ATIVO</strong> em relação ao total de equipes mapeadas no recorte filtrado.",
-        "<strong>Fórmula:</strong> <code>(Equipes Ativas ÷ Total de Equipes Filtradas) × 100</code>.",
-        "<strong>Interpretação:</strong> valores a partir de <strong>85,0%</strong> atendem à meta operacional; abaixo de 70% indicam risco de cobertura em campo."
+        "Percentual de equipes com status <strong>ATIVO</strong> sobre o total de equipes filtradas: <code>(Ativas ÷ Total) × 100</code>.",
+        "A meta de referência é <strong>85,0%</strong>."
       ],
-      meta: "Atualizado em tempo real conforme Data, Processo, Supervisor, Veículo, Status e Busca."
+      meta: "Atualizado em tempo real conforme os filtros ativos."
     },
     tendencia: {
       titulo: "Tendência vs. Data Anterior (p.p.)",
       itens: [
-        "<strong>O que mede:</strong> variação em pontos percentuais (p.p.) da taxa de equipes ativas entre a última data e a penúltima data presente no histórico filtrado (ignorando o filtro restritivo de uma única data para comparar períodos).",
-        "<strong>Leitura:</strong> valores positivos (<code>+</code>) mostram ganho de disponibilidade; valores negativos (<code>-</code>) alertam para aumento de oficina, férias ou mobilização."
+        "Variação em pontos percentuais (p.p.) da disponibilidade entre a última data e a penúltima data disponível no recorte histórico."
       ],
-      meta: "Comparação cronológica automática entre os dois últimos dias registrados."
+      meta: "Comparação cronológica automática entre dias."
     },
     simulador: {
       titulo: "Simulador Executivo What-If",
       itens: [
-        "<strong>O que faz:</strong> simula cenários hipotéticos de recuperação de capacidade sem alterar os dados reais da planilha.",
-        "<strong>Controles:</strong> ajuste o percentual de equipes liberadas de <em>Oficina</em>, concluídas em <em>Mobilização</em> ou cobertas em <em>Férias</em> para ver a nova taxa de prontidão e o efetivo estimado em campo."
+        "Simula o impacto de liberar equipes em <em>Oficina</em>, concluir <em>Mobilização</em> ou cobrir <em>Férias</em> sem alterar a planilha real."
       ],
-      meta: "Use o botão 'Resetar' para retornar todos os percentuais a 0%."
+      meta: "Use 'Resetar' para voltar aos valores reais do filtro."
     },
     filtro_data: {
       titulo: "Filtro: Data / Períodos",
-      itens: [
-        "Seleciona uma ou mais datas da aba <em>Estrutura Processo</em>. Por padrão, foca na data mais recente para leitura do dia, permitindo múltiplas datas para análises de evolução."
-      ],
-      meta: "Ordenação cronológica automática (DD/MM/AAAA)."
+      itens: ["Seleciona uma ou mais datas da aba Estrutura Processo. Por padrão, abre na data mais recente."],
+      meta: "Ordenação cronológica DD/MM/AAAA."
     },
     filtro_processo: {
       titulo: "Filtro: Processo",
-      itens: [
-        "Filtra as frentes operacionais (ex.: Rede Aérea, Medição, Manutenção, Podas & Faixa). Também pode ser acionado clicando nas barras de Processo ou na Matriz de Prontidão."
-      ],
-      meta: "Clique novamente no item ativo para limpar o filtro cruzado."
+      itens: ["Filtra pelas frentes operacionais (ex.: Rede Aérea, Medição, Manutenção, Podas & Faixa)."],
+      meta: "Seleção múltipla ou clique cruzado."
     },
     filtro_supervisor: {
       titulo: "Filtro: Supervisor",
-      itens: [
-        "Filtra pela liderança responsável pelas equipes. Sincroniza o card de destaque do supervisor com carteira, total de equipes e percentual de ativação."
-      ],
-      meta: "Seleção múltipla disponível no menu suspenso ou clique direto na lista."
+      itens: ["Filtra pelas equipes sob responsabilidade de cada supervisor."],
+      meta: "Atualiza também o card de destaque e o comparativo por supervisor."
     },
     filtro_veiculo: {
       titulo: "Filtro: Veículo",
-      itens: [
-        "Filtra pelo tipo de frota vinculada à equipe (ex.: Caminhão Cesto, Pickup 4x4, Motocicleta, Passeio/Furgão)."
-      ],
-      meta: "Útil para identificar gargalos de frota pesada vs. leve."
+      itens: ["Filtra pelo tipo de veículo vinculado às equipes."],
+      meta: "Permite comparar frota pesada/cesto e frota leve."
     },
     filtro_status: {
       titulo: "Filtro: Status",
-      itens: [
-        "Filtra por situação operacional: <strong>ATIVO</strong>, <strong>OFICINA</strong>, <strong>FÉRIAS</strong> e <strong>MOBILIZAR</strong>."
-      ],
-      meta: "Combina com os pills rápidos logo acima da tabela detalhada."
+      itens: ["Filtra por ATIVO, OFICINA, FÉRIAS ou MOBILIZAR."],
+      meta: "Combina com os filtros rápidos da tabela."
     },
     busca_rapida: {
       titulo: "Busca Rápida",
-      itens: [
-        "Pesquisa instantânea por palavra-chave em Equipe, Supervisor, Veículo, Equipamento, Estrutura da Equipe ou Status."
-      ],
-      meta: "Aplica-se a KPIs, gráficos, matriz e tabela simultaneamente."
+      itens: ["Pesquisa por texto livre em equipe, supervisor, veículo, equipamento ou estrutura da equipe."],
+      meta: "Aplica-se a todo o painel."
     },
     kpi_total: {
       titulo: "KPI: Total de Equipes",
-      itens: [
-        "Quantidade total de registros/equipes no recorte atual, acompanhada de minigráfico histórico (sparkline) e comparativo entre Ativo e Mobilizar."
-      ],
-      meta: "Base: linhas válidas da aba Estrutura Processo."
+      itens: ["Total de equipes no recorte filtrado, com sparkline histórica e comparativo Ativo x Mobilizar."],
+      meta: "Base: aba Estrutura Processo."
     },
     kpi_ativo: {
       titulo: "KPI: Equipes Ativas",
-      itens: [
-        "Soma de equipes operacionais prontas para execução no período selecionado e sua participação percentual sobre o total."
-      ],
-      meta: "Indicador principal de capacidade produtiva."
+      itens: ["Quantidade e percentual de equipes operacionais prontas para execução."],
+      meta: "Indicador central de disponibilidade."
     },
     kpi_oficina: {
       titulo: "KPI: Em Oficina",
-      itens: [
-        "Quantidade de equipes indisponíveis por manutenção corretiva ou preventiva no veículo/equipamento, com percentual de impacto sobre o total."
-      ],
-      meta: "Foco prioritário para retorno rápido à operação."
+      itens: ["Equipes indisponíveis por manutenção corretiva ou preventiva no veículo/equipamento."],
+      meta: "Exibe o percentual de impacto sobre o total."
     },
     kpi_ferias_mob: {
       titulo: "KPI: Férias & Mobilizar",
-      itens: [
-        "Agrega equipes com afastamento/férias ou em processo de mobilização documental/técnica, detalhando cada parcela no rodapé do card."
-      ],
-      meta: "Ajuda a antecipar reposições e escalas."
+      itens: ["Soma de equipes em férias/afastamento ou em processo de mobilização."],
+      meta: "Detalhado no rodapé do card."
     },
     kpi_efetivo: {
       titulo: "KPI: Efetivo Campo (Est.)",
-      itens: [
-        "Estimativa de colaboradores ativos em campo calculada a partir da composição descrita na coluna <em>Estrutura da Equipe</em> (ex.: '1 eletricista + 1 auxiliar' = 2 colaboradores), exibindo também a média por equipe e o total previsto."
-      ],
-      meta: "Estimativa baseada na estrutura textual/numérica de cada equipe."
+      itens: ["Estimativa de colaboradores ativos em campo com base na coluna Estrutura da Equipe."],
+      meta: "Inclui média por equipe ativa e total previsto."
     },
     kpi_gap: {
       titulo: "KPI: Gap vs. Meta (85%)",
-      itens: [
-        "Indica quantas equipes ativas adicionais são necessárias para atingir a meta de <strong>85%</strong> de disponibilidade no recorte atual, além de destacar o processo com maior concentração de equipes."
-      ],
-      meta: "Exibe 'NO ALVO' quando a disponibilidade atinge ou supera 85%."
+      itens: ["Quantidade de equipes ativas necessárias para atingir 85% de disponibilidade no recorte atual."],
+      meta: "Exibe 'NO ALVO' quando ≥ 85%."
     },
     chart_evolucao: {
       titulo: "Gráfico: Evolução Histórica por Data",
-      itens: [
-        "Compara a curva de <strong>Equipes Ativas</strong> (azul/ciano) versus <strong>Indisponíveis</strong> (âmbar: Oficina + Férias + Mobilizar) ao longo das datas."
-      ],
-      meta: "Use o botão 'Rótulos' para exibir ou ocultar valores numéricos nos pontos."
+      itens: ["Compara a evolução de equipes ativas e indisponíveis ao longo das datas."],
+      meta: "Clique em 'Rótulos' para alternar valores nos pontos."
     },
     matriz_processos: {
       titulo: "Matriz Gerencial de Prontidão por Processo",
-      itens: [
-        "Consolida Total, Ativas, Oficina, Férias/Mobilizar, Efetivo estimado e percentual de Prontidão (SLA) por processo. Clicar em uma linha filtra o painel inteiro por aquele processo."
-      ],
-      meta: "Barras verdes ≥ 85%, âmbar entre 70% e 84%, vermelhas < 70%."
+      itens: ["Consolida volume, ativas, oficina, férias/mobilizar, efetivo e SLA por processo. Clique na linha para filtrar."],
+      meta: "Meta SLA: 85%."
     },
     briefing: {
       titulo: "Briefing Executivo & Fila de Decisão",
-      itens: [
-        "Gera leitura executiva automática com os principais números do recorte e cria atalhos na <em>Fila de Decisão</em> para saltar direto ao status crítico na tabela inferior."
-      ],
-      meta: "Clique em 'Alternar Diagnóstico Gerencial' para percorrer os ângulos de análise."
+      itens: ["Resumo executivo automático e atalhos diretos para os status com maior atenção na tabela."],
+      meta: "Clique em 'Alternar Diagnóstico Gerencial' para mudar o ângulo."
     },
     supervisores: {
       titulo: "Supervisores & Span of Control",
-      itens: [
-        "Mostra o volume de equipes e taxa de ativação sob cada supervisor. O card superior destaca o supervisor selecionado ou o de maior carteira."
-      ],
-      meta: "Clique em um supervisor para filtrar; clique novamente para liberar."
+      itens: ["Carteira e taxa de ativação por supervisor. Clique para filtrar."],
+      meta: "Seleção única alterna; seleção múltipla pelo filtro superior."
     },
     gauge_disp: {
-      titulo: "Índice de Disponibilidade (Velocímetro)",
-      itens: [
-        "Representação visual rápida do percentual de equipes ativas frente ao total e à quantidade exata de equipes indisponíveis."
-      ],
-      meta: "Escala de 0% a 100% sobre o recorte ativo."
+      titulo: "Índice de Disponibilidade",
+      itens: ["Velocímetro com percentual de equipes ativas, indisponíveis e razão ativas/total."],
+      meta: "Escala de 0% a 100%."
     },
     aneis_status: {
-      titulo: "Distribuição por Status (Anéis)",
-      itens: [
-        "Compara proporcionalmente <strong>ATIVO</strong>, <strong>OFICINA</strong> e <strong>FÉRIAS / MOB.</strong> sobre o total de equipes do filtro atual."
-      ],
-      meta: "Passe o mouse sobre os arcos para ver detalhes flutuantes."
+      titulo: "Distribuição por Status",
+      itens: ["Anéis comparativos de ATIVO, OFICINA e FÉRIAS / MOB."],
+      meta: "Passe o mouse para detalhes."
     },
     barras_proc: {
       titulo: "Equipes por Processo",
-      itens: [
-        "Ranking horizontal dos processos com maior número de equipes. Clicar em uma barra aplica filtro cruzado por processo."
-      ],
-      meta: "Exibe até os 6 principais processos ordenados por volume."
+      itens: ["Ranking dos processos por quantidade de equipes. Clique na barra para filtrar."],
+      meta: "Top 6 processos."
     },
     barras_veic: {
       titulo: "Distribuição por Tipo de Veículo",
-      itens: [
-        "Mostra a distribuição das equipes por categoria de veículo. Clicar em uma barra filtra o painel por aquele veículo."
-      ],
-      meta: "Exibe até 7 tipos de veículos com maior ocorrência."
+      itens: ["Quantidade de equipes por tipo de veículo. Clique na barra para filtrar."],
+      meta: "Top 7 tipos de veículos."
     },
     sup_comp: {
       titulo: "Ativas x Indisponíveis por Supervisor",
-      itens: [
-        "Compara lado a lado as equipes indisponíveis (âmbar) e equipes ativas (azul) para cada supervisor."
-      ],
-      meta: "Facilita identificar supervisores com maior pressão de indisponibilidade."
+      itens: ["Comparativo de equipes ativas e indisponíveis por supervisor."],
+      meta: "Top 6 supervisores por volume ativo."
+    },
+    efetivo_proc: {
+      titulo: "Efetivo Estimado por Processo",
+      itens: ["Total de colaboradores estimados por processo com base na composição de cada equipe."],
+      meta: "Clique na barra para filtrar pelo processo."
     },
     tabela_detalhe: {
-      titulo: "Tabela: Detalhamento de Equipes",
-      itens: [
-        "Lista todas as equipes filtradas com ordenação por coluna (clique nos cabeçalhos), filtro rápido por status e inspeção detalhada (clique em qualquer linha para abrir o Raio-X com histórico nas datas)."
-      ],
-      meta: "Exportável em CSV pelo botão 'EXPORTAR CSV' no topo."
-    },
-    looker_painel: {
-      titulo: "Painel Looker Studio Embutido",
-      itens: [
-        "Exibe o relatório oficial do Looker Studio integrado ao portal. Caso o Looker demore ou peça login corporativo, utilize 'ABRIR EXTERNO' ou alterne para o modo 'Executivo'."
-      ],
-      meta: "Suporta visualização em Tela Cheia pelo botão dedicado."
+      titulo: "Detalhamento de Equipes",
+      itens: ["Tabela completa das equipes filtradas com ordenação por coluna, filtro rápido por status e raio-x ao clicar na linha."],
+      meta: "Exportável em CSV e PDF."
     }
   };
 
@@ -3152,7 +3122,8 @@
     principal: true,
     barrasProc: true,
     barrasVeic: true,
-    supComp: true
+    supComp: true,
+    efetivoProc: true
   };
 
   Chart.register(ChartDataLabels);
@@ -3245,7 +3216,6 @@
         document.body.classList.add("menu-hidden");
         atualizarIconeMenu(true);
       }
-      if (p.viewMode) aplicarModoVisualizacao(p.viewMode);
       if (p.theme) aplicarTema(p.theme, false);
     } catch (e) {}
   }
@@ -3253,24 +3223,14 @@
   function salvarPreferencias(extra = {}) {
     try {
       const atual = JSON.parse(localStorage.getItem(PREFS_KEY) || "{}");
-      const modeAtivo = document.querySelector("#seletorModoView .mode-btn.active")?.getAttribute("data-mode") || "ambos";
       localStorage.setItem(PREFS_KEY, JSON.stringify({
         ...atual,
         rotulos: rotulosAtivos,
         menuHidden: document.body.classList.contains("menu-hidden"),
-        viewMode: modeAtivo,
         theme: temaAtual,
         ...extra
       }));
     } catch (e) {}
-  }
-
-  function aplicarModoVisualizacao(mode) {
-    document.querySelectorAll("#seletorModoView .mode-btn").forEach(b => {
-      b.classList.toggle("active", b.getAttribute("data-mode") === mode);
-    });
-    document.getElementById("blocoResumo").classList.toggle("hidden-section", mode === "looker");
-    document.getElementById("blocoLooker").classList.toggle("hidden-section", mode === "resumo");
   }
 
   function animarNumero(el, alvo, sufixo = "") {
@@ -3340,6 +3300,9 @@
     const dataPoints = tooltip.dataPoints || [];
     if (!dataPoints.length) return;
 
+    const isColabChart = chart.canvas && chart.canvas.id === "chartEfetivoProcesso";
+    const unidade = isColabChart ? "colab." : "equipes";
+
     let rowsHtml = "";
     let totalItem = 0;
 
@@ -3360,13 +3323,13 @@
             <span class="tt-dot" style="background:${dotColor};"></span>
             <span>${label}</span>
           </span>
-          <span class="tt-val">${rawVal} equipes</span>
+          <span class="tt-val">${rawVal} ${unidade}</span>
         </div>
       `;
     });
 
     const footerHtml = (dataPoints.length > 1 && totalItem > 0)
-      ? `<div class="tt-footer-pill"><span>Total no Grupo</span><strong class="c-blue">${totalItem} equipes</strong></div>`
+      ? `<div class="tt-footer-pill"><span>Total no Grupo</span><strong class="c-blue">${totalItem} ${unidade}</strong></div>`
       : "";
 
     el.innerHTML = `
@@ -3455,6 +3418,93 @@
     document.getElementById("teamDrawer").classList.add("open");
   }
 
+  function gerarRelatorioPdf() {
+    if (!ultimoEstado || !ultimoEstado.filtrados.length) {
+      alert("Não há dados filtrados para gerar o relatório em PDF.");
+      return;
+    }
+
+    const jspdfLib = window.jspdf && window.jspdf.jsPDF;
+    if (!jspdfLib) {
+      window.print();
+      return;
+    }
+
+    const { jsPDF } = jspdfLib;
+    const doc = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
+    const { filtrados, total, ativo, oficina, ferias, mob, indisp, dispNum, colabAtivos, colabTotal } = ultimoEstado;
+    const agoraStr = new Date().toLocaleString("pt-BR");
+
+    doc.setFillColor(15, 23, 42);
+    doc.rect(0, 0, 297, 22, "F");
+    doc.setTextColor(255, 255, 255);
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(13);
+    doc.text("ELLCA — RELATÓRIO EXECUTIVO DE ESTRUTURA OPERACIONAL", 12, 10);
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(8.5);
+    doc.text(`Gerado em: ${agoraStr}  |  Meta SLA: ${META_SLA_PCT.toFixed(1)}%  |  Fonte: ${modoFonteAtual.toUpperCase()}`, 12, 16.5);
+
+    doc.setTextColor(15, 23, 42);
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(9.5);
+    doc.text(
+      `Resumo do Recorte: Total ${total} equipes | Ativas ${ativo} (${dispNum.toFixed(1)}%) | Oficina ${oficina} | Férias ${ferias} | Mobilizar ${mob} | Indisponíveis ${indisp} | Efetivo Estimado ${colabAtivos} de ${colabTotal} colab.`,
+      12,
+      29
+    );
+
+    const porProc = {};
+    filtrados.forEach(r => {
+      const p = r.proc || "OUTROS";
+      if (!porProc[p]) porProc[p] = { total: 0, ativas: 0, oficina: 0, feriasMob: 0, colab: 0 };
+      porProc[p].total += 1;
+      porProc[p].ativas += r.ativo;
+      porProc[p].oficina += r.oficina;
+      porProc[p].feriasMob += (r.ferias + r.mob);
+      porProc[p].colab += r.qtdColab;
+    });
+
+    const linhasProc = Object.entries(porProc).sort((a, b) => b[1].total - a[1].total).map(([proc, d]) => {
+      const sla = d.total > 0 ? `${((d.ativas / d.total) * 100).toFixed(1)}%` : "0.0%";
+      return [proc, d.total, d.ativas, d.oficina, d.feriasMob, d.colab, sla];
+    });
+
+    if (typeof doc.autoTable === "function") {
+      doc.autoTable({
+        startY: 33,
+        head: [["Processo", "Total", "Ativas", "Oficina", "Férias/Mob.", "Efetivo Est.", "Prontidão (SLA)"]],
+        body: linhasProc,
+        styles: { fontSize: 8, cellPadding: 2 },
+        headStyles: { fillColor: [29, 78, 216], textColor: 255 },
+        margin: { left: 12, right: 12 }
+      });
+
+      const linhasEquipes = filtrados.slice(0, 80).map(r => [
+        r.dt,
+        r.proc,
+        r.sup,
+        r.eq,
+        r.veic,
+        r.equip,
+        r.estEq,
+        r.qtdColab,
+        r.statusKey
+      ]);
+
+      doc.autoTable({
+        startY: (doc.lastAutoTable ? doc.lastAutoTable.finalY + 6 : 80),
+        head: [["Data", "Processo", "Supervisor", "Equipe", "Veículo", "Equipamento", "Estrutura", "Efetivo", "Status"]],
+        body: linhasEquipes,
+        styles: { fontSize: 7.5, cellPadding: 1.8 },
+        headStyles: { fillColor: [15, 23, 42], textColor: 255 },
+        margin: { left: 12, right: 12 }
+      });
+    }
+
+    doc.save(`relatorio_estrutura_operacional_ellca_${new Date().toISOString().slice(0, 10)}.pdf`);
+  }
+
   function configurarSimulador() {
     const btnToggle = document.getElementById("btnToggleSimulador");
     const painel = document.getElementById("painelSimulador");
@@ -3539,6 +3589,12 @@
     document.getElementById("btnCloseTeamDrawer").addEventListener("click", fecharDrawers);
     document.getElementById("drawerBackdrop").addEventListener("click", fecharDrawers);
 
+    document.getElementById("btnImprimirRelatorio").addEventListener("click", () => {
+      window.print();
+    });
+
+    document.getElementById("btnBaixarPdf").addEventListener("click", gerarRelatorioPdf);
+
     document.getElementById("btnVoltarNav").addEventListener("click", () => {
       if (window.history.length > 1) window.history.back();
       else window.location.href = "../dashboard/dashboard.html";
@@ -3565,19 +3621,6 @@
     document.getElementById("btnSuporteFooter").addEventListener("click", (e) => {
       e.preventDefault();
       alert("Suporte TI / BI Ellca — Rodrigo.lopes@ellca2.com.br");
-    });
-
-    document.querySelectorAll("#seletorModoView .mode-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const mode = btn.getAttribute("data-mode");
-        aplicarModoVisualizacao(mode);
-        salvarPreferencias({ viewMode: mode });
-      });
-    });
-
-    document.getElementById("btnTelaCheia").addEventListener("click", () => {
-      const wrap = document.getElementById("lookerContainer");
-      if (wrap.requestFullscreen) wrap.requestFullscreen();
     });
 
     document.querySelectorAll("table.detail-table thead th[data-sort]").forEach(th => {
@@ -3681,7 +3724,6 @@
     });
 
     document.getElementById("buscaRapida").addEventListener("input", atualizarDashboard);
-
     document.getElementById("btnLimparFiltros").addEventListener("click", resetarFiltrosPadrao);
   }
 
@@ -4003,6 +4045,25 @@
     const oficinaPct = total > 0 ? (oficina / total) * 100 : 0;
     const datasUnicasFiltradas = [...new Set(filtrados.map(r => r.dt).filter(Boolean))];
 
+    // Informações complementares na faixa superior
+    const supsUnicosRecorte = new Set(filtrados.map(r => r.sup).filter(Boolean));
+    const pesadasQtd = filtrados.filter(r => /CAMINH|CESTO|CARROC|GUINDA|MUNCK|PESAD/i.test(r.veic)).length;
+    const levesQtd = Math.max(0, total - pesadasQtd);
+    const equipEspecialQtd = filtrados.filter(r => r.equip && !/SEM|NENHUM|COLETOR/i.test(r.equip)).length;
+
+    const gargalos = [
+      { nome: "Oficina", qtd: oficina },
+      { nome: "Férias", qtd: ferias },
+      { nome: "Mobilizar", qtd: mob }
+    ].sort((a, b) => b.qtd - a.qtd);
+
+    document.getElementById("infoSupAtivos").textContent = `${supsUnicosRecorte.size} ${supsUnicosRecorte.size === 1 ? "liderança" : "lideranças"}`;
+    document.getElementById("infoFrotaResumo").textContent = `${pesadasQtd} pesadas · ${levesQtd} leves/outras`;
+    document.getElementById("infoEquipEspecial").textContent = `${equipEspecialQtd} de ${total} equipes`;
+    document.getElementById("infoMaiorGargalo").textContent = gargalos[0] && gargalos[0].qtd > 0
+      ? `${gargalos[0].nome} (${gargalos[0].qtd} eq.)`
+      : "Sem gargalo crítico";
+
     const baseHistorica = registros.filter(r =>
       procsAtivos.has(r.proc) &&
       supsAtivos.has(r.sup) &&
@@ -4109,11 +4170,12 @@
     renderizarBarrasProcessos(filtrados);
     renderizarBarrasVeiculos(filtrados);
     renderizarSupComparativo(filtrados);
+    renderizarEfetivoProcesso(filtrados);
     renderizarListaSupervisores(filtrados);
     renderizarTabela(filtrados);
   }
 
-  function renderizarFilaDecisao(filtrados, oficina, mob, ferias, gapEquipes) {
+  function renderizarFilaDecisao(filtrados, oficina, mob, ferias) {
     const fila = document.getElementById("filaDecisaoGerencial");
     const itens = [];
 
@@ -4226,7 +4288,7 @@
     const leituras = [
       `<strong>Síntese Executiva:</strong> Capacidade ativa de <strong>${ativo} equipes</strong> (~<strong>${colabAtivos} colaboradores</strong> em campo), atingindo <strong>${dispNum.toFixed(1).replace(".", ",")}%</strong> de prontidão sobre ${total} mapeadas. O processo <strong>${nomeTopProc}</strong> concentra ${qtdTopProc} frentes.`,
       `<strong>Gargalos Operacionais & Mobilização:</strong> Existem <strong>${oficina} veículos em oficina</strong>, <strong>${ferias} equipes em férias</strong> e <strong>${mob} em mobilização</strong>. Use o <em>Simulador What-If</em> no topo para projetar o ganho de SLA.`,
-      `<strong>Governança & Supervisão:</strong> Clique em qualquer linha da <em>Matriz por Processo</em> ou em um <em>Supervisor</em> para isolar o desempenho da carteira e inspecionar cada equipe.`
+      `<strong>Governança & Relatórios:</strong> Clique em qualquer linha da <em>Matriz por Processo</em> ou em um <em>Supervisor</em> para isolar o desempenho, ou baixe/imprima o relatório executivo no topo.`
     ];
 
     document.getElementById("textoInsightIA").innerHTML = leituras[variacaoIA % leituras.length];
@@ -4251,6 +4313,16 @@
     g.addColorStop(0, "#1d4ed8");
     g.addColorStop(0.55, "#2563eb");
     g.addColorStop(1, "#38bdf8");
+    return g;
+  }
+
+  function criarDegradeEsmeraldaVertical(ctx) {
+    const { chart } = ctx;
+    const { ctx: c, chartArea } = chart;
+    if (!chartArea) return "#059669";
+    const g = c.createLinearGradient(0, chartArea.bottom, 0, chartArea.top);
+    g.addColorStop(0, "#047857");
+    g.addColorStop(1, "#34d399");
     return g;
   }
 
@@ -4577,6 +4649,56 @@
     });
   }
 
+  function renderizarEfetivoProcesso(filtrados) {
+    const isLight = temaAtual === "light";
+    const tickColor = isLight ? "#64748b" : "#94a3b8";
+    const labelColor = isLight ? "#0f172a" : "#e0f2fe";
+
+    const mapa = {};
+    filtrados.forEach(r => {
+      const p = r.proc || "OUTROS";
+      mapa[p] = (mapa[p] || 0) + r.qtdColab;
+    });
+    const entries = Object.entries(mapa).sort((a, b) => b[1] - a[1]).slice(0, 6);
+    const maxVal = Math.max(0, ...entries.map(e => e[1]));
+
+    if (charts.efetivoProc) charts.efetivoProc.destroy();
+    charts.efetivoProc = new Chart(document.getElementById("chartEfetivoProcesso"), {
+      type: "bar",
+      data: {
+        labels: entries.map(e => e[0]),
+        datasets: [{
+          label: "Efetivo Estimado",
+          data: entries.map(e => e[1]),
+          backgroundColor: (c) => criarDegradeEsmeraldaVertical(c),
+          borderColor: "rgba(52, 211, 153, 0.42)",
+          borderWidth: 0.8,
+          borderRadius: 7,
+          borderSkipped: false
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        onClick: (_, elements) => {
+          if (!elements.length) return;
+          const idx = elements[0].index;
+          if (entries[idx]) alternarFiltroCross("processo", entries[idx][0]);
+        },
+        layout: { padding: { top: 20, right: 10, left: 4, bottom: 2 } },
+        plugins: {
+          legend: { display: false },
+          datalabels: { display: () => rotulosAtivos.efetivoProc, anchor: "end", align: "top", offset: 4, color: labelColor, font: { size: 9, weight: "700" }, formatter: v => v > 0 ? v : "" },
+          tooltip: { enabled: false, external: externalModernTooltip }
+        },
+        scales: {
+          x: { border: { display: false }, ticks: { color: tickColor, font: { size: 9.5 }, padding: 5 }, grid: { display: false } },
+          y: { border: { display: false }, beginAtZero: true, suggestedMax: maxVal * 1.24 || 5, ticks: { color: tickColor, font: { size: 9.5 }, padding: 6, precision: 0 }, grid: { display: false } }
+        }
+      }
+    });
+  }
+
   function renderizarListaSupervisores(filtrados) {
     const porSup = {};
     filtrados.forEach(r => {
@@ -4651,46 +4773,53 @@
 
   function renderizarTabela(filtrados) {
     let lista = quickStatusFiltro === "ALL" ? [...filtrados] : filtrados.filter(r => r.statusKey === quickStatusFiltro);
+    const { campo, asc } = sortColuna;
     lista.sort((a, b) => {
-      const va = String(a[sortColuna.campo] || "");
-      const vb = String(b[sortColuna.campo] || "");
-      return sortColuna.asc ? va.localeCompare(vb) : vb.localeCompare(va);
+      let va = a[campo] ?? "";
+      let vb = b[campo] ?? "";
+      if (campo === "dt") { va = chaveDataIso(va); vb = chaveDataIso(vb); }
+      if (typeof va === "number" && typeof vb === "number") return asc ? va - vb : vb - va;
+      return asc ? String(va).localeCompare(String(vb), "pt-BR", { numeric: true }) : String(vb).localeCompare(String(va), "pt-BR", { numeric: true });
     });
 
-    document.getElementById("lblQtdLinhas").textContent = `${lista.length} registros · Clique p/ inspecionar`;
+    document.getElementById("lblQtdLinhas").textContent = `${lista.length} ${lista.length === 1 ? "linha" : "linhas"} · Clique p/ inspecionar`;
     const tbody = document.getElementById("corpoTabela");
+
     if (!lista.length) {
-      tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:16px; color:var(--text-muted);">Nenhum registro encontrado para os filtros selecionados.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:16px; color:var(--text-muted);">Nenhuma equipe encontrada para os filtros selecionados.</td></tr>`;
       return;
     }
 
-    tbody.innerHTML = lista.map((r, idx) => {
-      let st = `<span class="pill-up">ATIVO</span>`;
-      if (r.statusKey === "OFICINA") st = `<span class="pill-warn">OFICINA</span>`;
-      else if (r.statusKey === "FERIAS") st = `<span class="pill-info">FÉRIAS</span>`;
-      else if (r.statusKey === "MOBILIZAR") st = `<span class="pill-down">MOBILIZAR</span>`;
+    tbody.innerHTML = "";
+    lista.slice(0, 250).forEach(r => {
+      let badge = `<span class="pill-up">ATIVO</span>`;
+      if (r.statusKey === "OFICINA") badge = `<span class="pill-warn">OFICINA</span>`;
+      else if (r.statusKey === "FERIAS") badge = `<span class="pill-info">FÉRIAS</span>`;
+      else if (r.statusKey === "MOBILIZAR") badge = `<span class="pill-down">MOBILIZAR</span>`;
 
-      return `
-        <tr data-row-idx="${idx}" title="Clique para ver o raio-x e histórico desta equipe">
-          <td>${r.dt}</td>
-          <td><strong style="color:var(--text-primary);">${r.proc}</strong></td>
-          <td>${r.sup}</td>
-          <td class="c-blue" style="font-weight:800;">${r.eq}</td>
-          <td>${r.veic}</td>
-          <td>${r.equip}</td>
-          <td>${r.estEq}</td>
-          <td>${st}</td>
-        </tr>
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${r.dt}</td>
+        <td>${r.proc}</td>
+        <td>${r.sup}</td>
+        <td><strong style="color:var(--text-primary);">${r.eq}</strong></td>
+        <td>${r.veic}</td>
+        <td>${r.equip}</td>
+        <td>${r.estEq}</td>
+        <td>${r.qtdColab} colab.</td>
+        <td>${badge}</td>
       `;
-    }).join("");
-
-    tbody.querySelectorAll("tr[data-row-idx]").forEach(tr => {
-      tr.addEventListener("click", () => {
-        const i = Number(tr.getAttribute("data-row-idx"));
-        if (lista[i]) abrirDrawerEquipe(lista[i]);
-      });
+      tr.addEventListener("click", () => abrirDrawerEquipe(r));
+      tbody.appendChild(tr);
     });
   }
+
+  document.getElementById("btnGerarInsightIA").addEventListener("click", () => {
+    variacaoIA += 1;
+    atualizarTextoIA();
+  });
+
+  document.getElementById("btnAtualizarDados").addEventListener("click", () => carregarDados(true));
 
   document.querySelectorAll("[data-chart-label]").forEach(btn => {
     const chave = btn.getAttribute("data-chart-label");
@@ -4698,8 +4827,8 @@
     btn.addEventListener("click", () => {
       rotulosAtivos[chave] = !rotulosAtivos[chave];
       btn.classList.toggle("off", !rotulosAtivos[chave]);
-      if (charts[chave]) charts[chave].update();
-      salvarPreferencias();
+      salvarPreferencias({ rotulos: rotulosAtivos });
+      if (ultimoEstado) atualizarDashboard();
     });
   });
 
@@ -4709,17 +4838,11 @@
     salvarPreferencias({ menuHidden: oculto });
   });
 
-  document.getElementById("btnGerarInsightIA").addEventListener("click", () => {
-    variacaoIA += 1;
-    atualizarTextoIA();
-  });
-
-  document.getElementById("btnAtualizarDados").addEventListener("click", () => carregarDados(true));
-
   carregarPreferencias();
   configurarAcoesGlobais();
   tentarCarregarCacheInicial();
   carregarDados(false);
+  setInterval(() => carregarDados(false), 300000);
 </script>
 </body>
 </html>

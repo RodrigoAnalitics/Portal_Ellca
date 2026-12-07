@@ -5,16 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Medição Gerencial — Meta Prevista vs. Realizado &amp; Faturado | ELLCA</title>
 
+  <!-- Fontes e ícones -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 
+  <!-- Bibliotecas de gráficos (Chart.js + DataLabels) e exportação PDF (html2pdf) -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
   <style>
+    /* =========================================================================
+       1. TOKENS DE TEMA (OBSIDIAN DARK & GLACIER LIGHT)
+       ========================================================================= */
     :root,
     :root[data-theme="obsidian"] {
       --bp-bg-deep: #04070e;
@@ -74,6 +79,9 @@
       --bp-shadow-card: 0 10px 26px rgba(15, 23, 42, 0.08);
     }
 
+    /* =========================================================================
+       2. RESET E UTILITÁRIOS DE BASE
+       ========================================================================= */
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
@@ -100,10 +108,13 @@
       gap: 14px;
     }
 
+    /* Oculta barra superior e filtros quando o usuário ativa "OCULTAR MENU" */
     body.menu-hidden .top-navbar-collapse,
     body.menu-hidden .filters-collapse { display: none !important; }
 
-    /* TOP NAVBAR */
+    /* =========================================================================
+       3. CABEÇALHO SUPERIOR (TOP NAVBAR)
+       ========================================================================= */
     .top-navbar {
       display: flex;
       justify-content: space-between;
@@ -209,7 +220,9 @@
       font-size: 12px;
     }
 
-    /* HERO BANNER */
+    /* =========================================================================
+       4. BANNER EXECUTIVO & BARRA DE AÇÕES
+       ========================================================================= */
     .hero-banner {
       padding: 16px 20px;
       border-radius: 16px;
@@ -284,7 +297,9 @@
     .hero-btn.gelo-solid { background: linear-gradient(135deg, var(--bp-azul-royal), var(--bp-azul-glow)); border-color: transparent; color: #ffffff; }
     .hero-btn.amber-outline { border-color: rgba(245, 158, 11, 0.45); color: var(--bp-amber-glow); }
 
-    /* FILTERS PANEL */
+    /* =========================================================================
+       5. PAINEL DE FILTROS MULTISSELEÇÃO
+       ========================================================================= */
     .filters-panel {
       padding: 14px 16px;
       border-radius: 14px;
@@ -426,7 +441,9 @@
       color: var(--bp-emerald-glow);
     }
 
-    /* MAIN GRID & CARDS */
+    /* =========================================================================
+       6. ESTRUTURA EM GRADE, KPIS, GRÁFICOS E LEITURA GERENCIAL
+       ========================================================================= */
     .main-grid { display: grid; grid-template-columns: 1.85fr 1fr; gap: 16px; align-items: stretch; }
     .left-column, .right-column { display: flex; flex-direction: column; gap: 14px; }
     .top-kpis-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
@@ -477,7 +494,7 @@
     .kpi-icon-pill.amber { background: rgba(245, 158, 11, 0.16); color: var(--bp-amber-glow); }
 
     .kpi-val-main { font-size: 21px; font-weight: 900; letter-spacing: -0.4px; color: var(--bp-gelo); margin-bottom: 8px; }
-    .kpi-footer-meta { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--bp-muted); margin-top: auto; }
+    .kpi-footer-meta { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--bp-muted); margin-top: auto; gap: 6px; }
 
     .pill-up { padding: 2px 8px; border-radius: 999px; background: rgba(16, 185, 129, 0.16); color: var(--bp-emerald-glow); font-size: 10.5px; font-weight: 800; }
     .pill-warn { padding: 2px 8px; border-radius: 999px; background: rgba(245, 158, 11, 0.16); color: var(--bp-amber-glow); font-size: 10.5px; font-weight: 800; }
@@ -530,7 +547,7 @@
 
     .seg-btn.active { background: linear-gradient(135deg, var(--bp-azul-royal), var(--bp-azul-glow)); color: #ffffff; }
 
-    /* AI BOX */
+    /* Caixa de síntese executiva */
     .ai-box {
       margin: 10px 0 12px 0;
       padding: 11px 12px;
@@ -558,7 +575,7 @@
       gap: 7px;
     }
 
-    /* STATUS / PROCESSOS PAINEL LATERAL */
+    /* Resumo interativo por status na coluna direita */
     .status-spotlight {
       display: flex;
       justify-content: space-between;
@@ -587,7 +604,7 @@
     .status-item:hover { background: rgba(56, 189, 248, 0.09); border-color: var(--bp-borda-glow); }
     .status-item.active { background: rgba(56, 189, 248, 0.16); border-color: var(--bp-azul-glow); }
 
-    /* GAUGE & RINGS */
+    /* Velocímetro SVG e anéis concêntricos */
     .gauge-box { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
     .gauge-svg-wrap { position: relative; display: flex; justify-content: center; align-items: center; }
     #gaugeArcPath { transition: stroke-dashoffset 0.6s ease; }
@@ -616,7 +633,9 @@
     .ring-leg-name { display: flex; align-items: center; gap: 5px; font-size: 10px; color: var(--bp-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .ring-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
 
-    /* TABLE */
+    /* =========================================================================
+       7. TABELA GERENCIAL CONSOLIDADA
+       ========================================================================= */
     .table-wrap { position: relative; overflow-x: auto; border-radius: 11px; border: 1px solid var(--bp-borda-gelo); }
     .table-watermark { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; opacity: 0.04; z-index: 0; }
     .table-watermark-inner img { max-height: 130px; }
@@ -635,6 +654,7 @@
       border-bottom: 1px solid var(--bp-borda-gelo);
       cursor: pointer;
       white-space: nowrap;
+      user-select: none;
     }
 
     :root[data-theme="glacier"] thead th { background: #e2e8f0; color: #0f172a; }
@@ -665,7 +685,9 @@
     .status-chip.alerta { background: rgba(245, 158, 11, 0.16); color: var(--bp-amber-glow); }
     .status-chip.abaixo { background: rgba(244, 63, 94, 0.16); color: var(--bp-rose); }
 
-    /* TOOLTIP & POPOVER (?) */
+    /* =========================================================================
+       8. TOOLTIPS, POPOVERS DE AJUDA, MODAIS E DRAWER
+       ========================================================================= */
     #ellcaModernTooltip {
       position: fixed;
       z-index: 9999;
@@ -747,7 +769,6 @@
     .hp-formula { padding: 6px 8px; border-radius: 7px; background: rgba(56, 189, 248, 0.1); border-left: 2.5px solid var(--bp-azul-glow); font-size: 10.5px; color: var(--bp-gelo); margin-bottom: 7px; }
     .hp-tip { display: flex; align-items: flex-start; gap: 6px; font-size: 10.5px; color: var(--bp-amber-glow); }
 
-    /* MODAL & DRAWER */
     .guide-modal-backdrop, .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -814,7 +835,9 @@
 
     .portal-nav-card:hover { border-color: var(--bp-azul-glow); background: rgba(56, 189, 248, 0.14); }
 
-    /* FOOTER */
+    /* =========================================================================
+       9. RODAPÉ OFICIAL
+       ========================================================================= */
     .ellca-official-footer {
       display: flex;
       justify-content: space-between;
@@ -831,7 +854,9 @@
 
     .btn-footer-support { text-decoration: none; color: var(--bp-gelo); font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
 
-    /* FOLHA EXECUTIVA A4 */
+    /* =========================================================================
+       10. FOLHA EXECUTIVA PARA PDF / IMPRESSÃO A4 (1 PÁGINA)
+       ========================================================================= */
     #printExecutiveSheet { display: none; }
 
     .rep-doc-root {
@@ -940,6 +965,9 @@
     .rep-signatures { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; margin-top: 24px; padding-top: 8px; }
     .rep-sign-line { border-top: 1px solid #334155 !important; padding-top: 4px; text-align: center; font-size: 6.4pt; font-weight: 700; color: #1e293b !important; }
 
+    /* =========================================================================
+       11. REGRAS DE IMPRESSÃO E RESPONSIVIDADE
+       ========================================================================= */
     @media print {
       @page { size: A4 portrait; margin: 7mm; }
       html, body {
@@ -976,6 +1004,7 @@
 </head>
 
 <body>
+  <!-- Elementos flutuantes de apoio visual: tooltip de gráficos e popover de explicação (?) -->
   <div id="ellcaModernTooltip"></div>
   <div id="ellcaHelpPopover" role="dialog" aria-live="polite"></div>
 
@@ -1021,9 +1050,11 @@
     </div>
   </div>
 
+  <!-- Contêiner oculto usado para gerar o PDF/impressão executiva em A4 -->
   <section id="printExecutiveSheet" class="rep-doc-root" aria-hidden="true"></section>
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
 
+  <!-- Gaveta lateral de atalhos entre módulos do portal -->
   <aside class="side-drawer" id="portalDrawer" aria-label="Navegação do Portal">
     <div style="display:flex; justify-content:space-between; align-items:flex-start; padding-bottom:var(--space-sm); border-bottom:1px solid var(--bp-borda-gelo);">
       <div>
@@ -1234,6 +1265,7 @@
     <!-- 4. GRADE PRINCIPAL GERENCIAL -->
     <div class="main-grid">
       <div class="left-column">
+        <!-- 3 KPIs financeiros principais: Meta Prevista, Realizado e Faturado -->
         <div class="top-kpis-grid tabular">
           <div class="card-3d-wrap">
             <div class="card-surface kpi-card">
@@ -1334,7 +1366,7 @@
           </div>
         </div>
 
-        <!-- GRÁFICO PRINCIPAL -->
+        <!-- GRÁFICO PRINCIPAL (MENSAL / ACUMULADO / POR PROCESSO) -->
         <div class="card-3d-wrap" style="flex:1;">
           <div class="card-surface chart-card">
             <div class="card-body">
@@ -1376,7 +1408,7 @@
         </div>
       </div>
 
-      <!-- COLUNA DIREITA: IA + STATUS / PROCESSOS -->
+      <!-- COLUNA DIREITA: SÍNTESE GERENCIAL + FILTRO RÁPIDO POR STATUS -->
       <div class="right-column">
         <div class="card-3d-wrap">
           <div class="card-surface chart-card">
@@ -1435,7 +1467,7 @@
       </div>
     </div>
 
-    <!-- 5. GRADE MÉDIA -->
+    <!-- 5. GRADE MÉDIA: VELOCÍMETRO, TOP 3 PROCESSOS E RANKING -->
     <div class="mid-charts-grid tabular">
       <div class="card-3d-wrap">
         <div class="card-surface chart-card">
@@ -1532,7 +1564,7 @@
       </div>
     </div>
 
-    <!-- 6. GRADE INFERIOR -->
+    <!-- 6. GRADE INFERIOR: COMPARATIVOS POR PROCESSO E POR MÊS -->
     <div class="bottom-two-grid">
       <div class="card-3d-wrap">
         <div class="card-surface chart-card">
@@ -1634,15 +1666,20 @@
   </div>
 
 <script>
+  /* =========================================================================
+     CONFIGURAÇÃO E CONSTANTES DO MÓDULO
+     ========================================================================= */
   const API_URL = "https://script.google.com/macros/s/AKfycbxohydkk2FK1VvJIBWHsy7w1hHW6iw4GyJASSpE305AaTWqlF_Fqp6ZVtHttu_wVQou/exec";
   const PLANILHA_EDIT_URL = "https://docs.google.com/spreadsheets/d/1ubU0AoJJBgZ0gxreF0_XSK_-AhYgz003id5Vg1AMbpk/edit?gid=1563998288#gid=1563998288";
 
+  // Mapeamento de meses para ordenação cronológica independentemente de acentos ou caixa alta
   const ORDEM_MESES = {
     "JANEIRO": 1, "FEVEREIRO": 2, "MARÇO": 3, "MARCO": 3, "ABRIL": 4,
     "MAIO": 5, "JUNHO": 6, "JULHO": 7, "AGOSTO": 8, "SETEMBRO": 9,
     "OUTUBRO": 10, "NOVEMBRO": 11, "DEZEMBRO": 12
   };
 
+  // Conteúdo dos popovers contextuais (?) vinculados a cada indicador ou gráfico
   const AJUDA_METRICAS = {
     kpi_meta: {
       categoria: "KPI Medição • Meta Contratual",
@@ -1688,10 +1725,10 @@
     },
     card_ia: {
       categoria: "Inteligência Executiva • Medição",
-      titulo: "Leitura Gerencial (IA)",
-      desc: "Resumo executivo dinâmico sobre atingimento da meta, conversão de faturamento, processos líderes e status.",
-      formula: "<strong>Ângulos:</strong> 1) Atingimento & Faturamento • 2) Destaque por Processo • 3) Status & Diferença",
-      dica: "Clique em 'Alternar Ângulo Gerencial' para ver os 3 pontos de vista."
+      titulo: "Leitura Gerencial",
+      desc: "Síntese executiva dinâmica sobre atingimento da meta, conversão de faturamento, processos líderes e status.",
+      formula: "<strong>Ângulos:</strong> 1) Atingimento & Faturamento • 2) Destaque por Processo • 3) Diferença & Risco",
+      dica: "Clique em 'Alternar Ângulo Gerencial' para percorrer as três perspectivas executivas."
     },
     card_status: {
       categoria: "Classificação Operacional",
@@ -1717,7 +1754,7 @@
     chart_procbarras: {
       categoria: "Ranking de Processos",
       titulo: "Ranking de Processos por Realizado",
-      desc: "Ordena os processos (Sustentação, Receita, SMC - Avanço, SMC - Disponibilidade, Viagem etc.) pelo Realizado.",
+      desc: "Ordena os processos pelo volume realizado no recorte selecionado.",
       formula: "<strong>Critério:</strong> Σ REALIZADO (R$) por Processo",
       dica: "Identifica de imediato quais processos concentram maior volume."
     },
@@ -1744,11 +1781,14 @@
     }
   };
 
+  /* =========================================================================
+     ESTADO GLOBAL DA APLICAÇÃO
+     ========================================================================= */
   let rawMedicao = [];
-  let serieAtiva = "mensal";
-  let variacaoIA = 0;
-  let charts = {};
-  let ultimoEstado = null;
+  let serieAtiva = "mensal";       // "mensal" | "acumulado" | "processo"
+  let variacaoIA = 0;               // índice do ângulo executivo exibido na síntese
+  let charts = {};                  // instâncias ativas de Chart.js por chave
+  let ultimoEstado = null;          // snapshot dos totais e linhas filtradas atuais
   let sortColuna = "ano";
   let sortAsc = false;
   let activeHelpBtn = null;
@@ -1768,6 +1808,9 @@
     mesComp: true
   };
 
+  /* =========================================================================
+     TEMA, CORES E EFEITOS VISUAIS
+     ========================================================================= */
   function getTemaAtual() { return document.documentElement.getAttribute("data-theme") || "obsidian"; }
 
   function getPalette() {
@@ -1818,7 +1861,9 @@
     aplicarTema(getTemaAtual() === "obsidian" ? "glacier" : "obsidian", true);
   });
 
-  /* ================= POPOVER (?) NO HOVER & FECHAMENTO AUTOMÁTICO ================= */
+  /* =========================================================================
+     POPOVER DE AJUDA (?), MODAIS, DRAWER E INCLINAÇÃO 3D SUAVE
+     ========================================================================= */
   function cancelarFechamentoHelp() {
     if (helpHideTimer) { clearTimeout(helpHideTimer); helpHideTimer = null; }
   }
@@ -1857,6 +1902,7 @@
 
     document.getElementById("btnCloseHpInner").addEventListener("click", (e) => { e.stopPropagation(); fecharHelpPopover(); });
 
+    // Posiciona o popover dentro dos limites da viewport sem estourar bordas
     const rect = btn.getBoundingClientRect();
     const popW = Math.min(355, window.innerWidth - 24);
     const popH = 215;
@@ -1920,6 +1966,9 @@
     });
   });
 
+  /* =========================================================================
+     PLUGINS, FORMATAÇÃO MONETÁRIA E TOOLTIP CUSTOMIZADO DO CHART.JS
+     ========================================================================= */
   Chart.register(ChartDataLabels);
 
   const neonGlowPlugin = {
@@ -1943,6 +1992,7 @@
   const fmtBRL = (v) => Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
   const fmtCompacto = (v) => Math.abs(v) >= 1000 ? "R$ " + (v / 1000).toFixed(1).replace(".", ",") + "k" : fmtBRL(v);
 
+  // Converte valores vindos da planilha (números ou strings em pt-BR/EN) para float seguro
   function parseNumero(val) {
     if (typeof val === "number") return Number.isFinite(val) ? val : 0;
     if (!val) return 0;
@@ -2023,7 +2073,9 @@
     el.classList.add("visible");
   }
 
-  /* ================= MULTI-SELECT FILTROS ================= */
+  /* =========================================================================
+     CONTROLE DE FILTROS MULTISSELEÇÃO
+     ========================================================================= */
   function configurarDropdownsMultiSelect() {
     Object.keys(multiFiltros).forEach(campo => {
       const trigger = document.getElementById(`msTrigger_${campo}`);
@@ -2119,6 +2171,7 @@
     else labelEl.textContent = `${qtdSel} selecionados`;
   }
 
+  // Quando nenhum item está marcado explicitamente, considera todas as opções disponíveis como ativas
   function obterValoresAtivosMulti(campo) {
     const st = multiFiltros[campo];
     if (st.selecionados.size === 0 || st.selecionados.size === st.disponiveis.length) {
@@ -2127,7 +2180,9 @@
     return st.selecionados;
   }
 
-  /* ================= CARREGAMENTO EXCLUSIVO DA ABA MEDIÇÃO ================= */
+  /* =========================================================================
+     CARREGAMENTO DE DADOS (ENDPOINT APPS SCRIPT -> ABA MEDIÇÃO)
+     ========================================================================= */
   async function carregarDados() {
     const btnAtualizar = document.getElementById("btnAtualizarDados");
     btnAtualizar.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i> ATUALIZANDO...`;
@@ -2211,7 +2266,9 @@
     renderizarOpcoesMulti("status", statuses.map(s => ({ valor: s, rotulo: s })));
   }
 
-  /* ================= CÁLCULO E RENDERIZAÇÃO DO DASHBOARD ================= */
+  /* =========================================================================
+     CONSOLIDAÇÃO DE KPIS, SÍNTESE GERENCIAL E RENDERIZAÇÃO DOS COMPONENTES
+     ========================================================================= */
   function atualizarDashboard() {
     const anosAtivos = obterValoresAtivosMulti("ano");
     const mesesAtivos = obterValoresAtivosMulti("mes");
@@ -2242,13 +2299,16 @@
     const deltaFatReal = totalFaturado - totalRealizado;
     const qtdAtingidas = dados.filter(r => r.statusUpper.includes("ATING")).length;
 
+    // Badges de resumo do filtro
     document.getElementById("badgeQtdRegistros").innerHTML = `<i class="fa-solid fa-table-list"></i> ${qtdLinhas} ${qtdLinhas === 1 ? "Linha" : "Linhas"}`;
     document.getElementById("badgeProcessosAtivos").innerHTML = `<i class="fa-solid fa-diagram-project"></i> ${qtdProcessos} ${qtdProcessos === 1 ? "Processo" : "Processos"}`;
 
+    // KPI 1: Meta Prevista
     document.getElementById("kpiMetaPrevista").textContent = fmtBRL(totalMetaPrevista);
     document.getElementById("subLinhasMeta").textContent = `${qtdLinhas} registros`;
     document.getElementById("subProcessosMeta").textContent = `${qtdProcessos} processos`;
 
+    // KPI 2: Realizado + % Atingimento
     document.getElementById("kpiRealizado").textContent = fmtBRL(totalRealizado);
     document.getElementById("kpiRealizadoSide").textContent = fmtBRL(totalRealizado);
     document.getElementById("subMediaRealizado").textContent = `Média ${fmtCompacto(mediaRealizado)}/reg`;
@@ -2256,12 +2316,14 @@
     badgePct.textContent = `${pctAtingimento.toFixed(1).replace(".", ",")}%`;
     badgePct.className = (pctAtingimento >= 100 ? "pill-up" : pctAtingimento >= 85 ? "pill-warn" : "pill-down") + " tabular";
 
+    // KPI 3: Faturado
     document.getElementById("kpiFaturado").textContent = fmtBRL(totalFaturado);
     document.getElementById("subFatVsReal").textContent = `${pctConversao.toFixed(1).replace(".", ",")}% vs. Realizado`;
     const badgeFatMeta = document.getElementById("badgeFatVsMeta");
     badgeFatMeta.textContent = `${pctFatVsMeta.toFixed(1).replace(".", ",")}% meta`;
     badgeFatMeta.className = (pctFatVsMeta >= 100 ? "pill-up" : "pill-warn") + " tabular";
 
+    // KPI 4: Diferença Consolidada
     const kpiDifEl = document.getElementById("kpiDiferenca");
     kpiDifEl.textContent = fmtBRL(totalDiferenca);
     kpiDifEl.className = `kpi-val-main ${totalDiferenca >= 0 ? "c-emerald" : "c-rose"}`;
@@ -2270,6 +2332,7 @@
     badgeDif.textContent = totalDiferenca >= 0 ? "POSITIVO" : "NEGATIVO";
     badgeDif.className = (totalDiferenca >= 0 ? "pill-up" : "pill-down") + " tabular";
 
+    // KPI 5: Conversão Faturado / Realizado
     document.getElementById("kpiConversao").textContent = `${pctConversao.toFixed(1).replace(".", ",")}%`;
     document.getElementById("subGapFatReal").textContent = `Fat. - Real.: ${fmtCompacto(deltaFatReal)}`;
     const badgeAt = document.getElementById("badgeAtingidas");
@@ -2278,6 +2341,7 @@
 
     document.getElementById("pctAtingSideTxt").textContent = `${pctAtingimento.toFixed(1).replace(".", ",")}% ating.`;
 
+    // Velocímetro SVG (0% a 100% no arco)
     const arcoLen = 314;
     const fracGauge = Math.min(Math.max(pctAtingimento / 100, 0), 1);
     document.getElementById("gaugeArcPath").style.strokeDashoffset = (arcoLen * (1 - fracGauge)).toFixed(1);
@@ -2300,6 +2364,7 @@
     renderizarTabelaMedicao(dados, totalMetaPrevista, totalRealizado, totalFaturado, totalDiferenca, pctAtingimento);
   }
 
+  // Gera 3 ângulos executivos baseados nos dados filtrados atuais
   function atualizarTextoIA() {
     if (!ultimoEstado) return;
     const { dados, totalMetaPrevista, totalRealizado, totalFaturado, totalDiferenca, pctAtingimento, pctConversao, qtdAtingidas, qtdLinhas } = ultimoEstado;
@@ -2311,15 +2376,23 @@
     const topProc = Object.entries(porProc).sort((a, b) => b[1] - a[1])[0];
     const nomeTopProc = topProc ? `${topProc[0]} (${fmtCompacto(topProc[1])})` : "sem dados";
 
+    const qtdCriticas = dados.filter(r => {
+      const s = r.statusUpper;
+      return s.includes("ALERT") || s.includes("ABAIXO") || s.includes("PEND");
+    }).length;
+
     const leituras = [
-      `<strong>Executivo • Atingimento &amp; Faturamento:</strong> No recorte selecionado, o Realizado soma <strong>${fmtCompacto(totalRealizado)}</strong> frente à Meta Prevista de <strong>${fmtCompacto(totalMetaPrevista)}</strong> (<strong>${pctAtingimento.toFixed(1).replace(".", ",")}%</strong>). O Faturado atinge <strong>${fmtCompacto(totalFaturado)}</strong> (<strong>${pctConversao.toFixed(1).replace(".", ",")}%</strong> do realizado).`,
-      `<strong>Executivo • Destaque por Processo:</strong> O processo com maior volume realizado no período é <strong>${nomeTopProc}</strong>, com <strong>${qtdAtingidas}</strong> de <strong>${qtdLinhas}</strong> linhas marcadas como atingidas.`,
-      `<strong>Executivo • Diferença &amp; Controle:</strong> A soma da coluna Diferença está em <strong>${fmtBRL(totalDiferenca)}</strong>. Acompanhe mensalmente os processos com status <em>Em Alerta</em> ou <em>Abaixo</em> para reduzir desvios.`
+      `<strong>Síntese • Meta, Realizado &amp; Faturamento:</strong> Realizado em <strong>${fmtCompacto(totalRealizado)}</strong> contra Meta Prevista de <strong>${fmtCompacto(totalMetaPrevista)}</strong> (<strong>${pctAtingimento.toFixed(1).replace(".", ",")}%</strong>). O Faturado soma <strong>${fmtCompacto(totalFaturado)}</strong>, representando <strong>${pctConversao.toFixed(1).replace(".", ",")}%</strong> de conversão sobre o realizado.`,
+      `<strong>Síntese • Concentração por Processo:</strong> <strong>${nomeTopProc}</strong> lidera o volume realizado no recorte, com <strong>${qtdAtingidas}</strong> de <strong>${qtdLinhas}</strong> registros em status atingido.`,
+      `<strong>Síntese • Desvios &amp; Acompanhamento:</strong> Diferença consolidada em <strong>${fmtBRL(totalDiferenca)}</strong>, com <strong>${qtdCriticas}</strong> ${qtdCriticas === 1 ? "linha" : "linhas"} em alerta, abaixo ou pendente exigindo priorização gerencial.`
     ];
 
     document.getElementById("textoInsightIA").innerHTML = leituras[variacaoIA % leituras.length];
   }
 
+  /* =========================================================================
+     GRADIENTES E RENDERIZAÇÃO DOS GRÁFICOS (CHART.JS)
+     ========================================================================= */
   function criarDegradeNeonVertical(ctx) {
     const pal = getPalette();
     const { ctx: c, chartArea } = ctx.chart;
@@ -2735,6 +2808,9 @@
     });
   }
 
+  /* =========================================================================
+     LISTA INTERATIVA POR STATUS E TABELA ORDENÁVEL
+     ========================================================================= */
   function renderizarListaStatus(dados) {
     const porStatus = {};
     dados.forEach(r => {
@@ -2771,6 +2847,7 @@
       `;
     }).join("");
 
+    // Alterna o filtro de status ao clicar no item
     wrap.querySelectorAll(".status-item").forEach(row => {
       row.addEventListener("click", () => {
         const st = row.getAttribute("data-status");
@@ -2846,7 +2923,9 @@
     `;
   }
 
-  /* ================= EXPORTAÇÃO CSV & RELATÓRIO PDF A4 (1 PÁGINA) ================= */
+  /* =========================================================================
+     EXPORTAÇÃO CSV E RELATÓRIO EXECUTIVO (PDF A4, IMPRESSÃO E HTML)
+     ========================================================================= */
   document.getElementById("btnBaixarPlanilha").addEventListener("click", () => {
     const lista = (ultimoEstado && ultimoEstado.dados) || [];
     if (!lista.length) { alert("Não há dados filtrados para exportar."); return; }
@@ -3035,6 +3114,7 @@
     `;
   }
 
+  // Reduz proporcionalmente o conteúdo do relatório quando ultrapassa a altura útil de 1 página A4
   function ajustarEscalaUnicaPaginaA4(containerEl, alturaMaxPx = 1035) {
     const inner = containerEl.querySelector(".rep-fit-inner");
     if (!inner) return;
@@ -3124,6 +3204,9 @@
     URL.revokeObjectURL(url);
   }
 
+  /* =========================================================================
+     EVENTOS GERAIS DE CONTROLE E INICIALIZAÇÃO
+     ========================================================================= */
   document.getElementById("btnBaixarRelatorioPdf").addEventListener("click", baixarRelatorioPdfColorido);
   document.getElementById("btnGerarRelatorioExec").addEventListener("click", prepararEImprimirRelatorio);
   document.getElementById("btnBaixarRelatorioHtml").addEventListener("click", baixarRelatorioHtmlStandalone);
@@ -3166,6 +3249,7 @@
 
   document.getElementById("btnAtualizarDados").addEventListener("click", carregarDados);
 
+  // Carga inicial dos dados da aba Medição
   carregarDados();
 </script>
 </body>

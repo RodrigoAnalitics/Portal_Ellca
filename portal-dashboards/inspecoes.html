@@ -50,7 +50,7 @@
       --bp-thead-bg: rgba(6, 16, 34, 0.96);
       --bp-tfoot-bg: rgba(8, 24, 51, 0.95);
       --bp-table-wrap-bg: #040812;
-      --bp-tooltip-bg: linear-gradient(155deg, rgba(8, 24, 51, 0.96) 0%, rgba(4, 6, 12, 0.98) 100%);
+      --bp-tooltip-bg: linear-gradient(155deg, rgba(8, 24, 51, 0.97) 0%, rgba(4, 6, 12, 0.99) 100%);
       --bp-accent-contrast: #04060c;
       --bp-gauge-track: rgba(241, 245, 249, 0.08);
     }
@@ -217,7 +217,7 @@
       transform: translateY(0);
     }
 
-    /* ================= TOOLTIP FLUTUANTE ================= */
+    /* ================= TOOLTIP FLUTUANTE DE GRÁFICOS ================= */
     #ellcaModernTooltip {
       position: fixed;
       pointer-events: none;
@@ -299,6 +299,122 @@
       font-size: 10px;
       color: var(--bp-muted);
       font-weight: 600;
+    }
+
+    /* ================= SISTEMA DE GUIA EXPLICATIVO (HOVER / CLICK) ================= */
+    .info-tip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid var(--bp-borda-azul);
+      color: var(--bp-azul-glow);
+      font-size: 10px;
+      font-weight: 900;
+      font-style: normal;
+      line-height: 1;
+      cursor: help;
+      flex-shrink: 0;
+      margin-left: 4px;
+      vertical-align: middle;
+      transition: all 0.18s ease;
+      user-select: none;
+    }
+
+    .info-tip:hover,
+    .info-tip.active-tip {
+      background: var(--bp-azul-glow);
+      color: #ffffff;
+      transform: scale(1.12);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.45);
+    }
+
+    body.help-hidden .info-tip {
+      display: none !important;
+    }
+
+    #ellcaGuidePopover {
+      position: fixed;
+      pointer-events: none;
+      z-index: 10000;
+      width: 315px;
+      max-width: calc(100vw - 24px);
+      padding: 13px 15px;
+      border-radius: 14px;
+      background: var(--bp-tooltip-bg);
+      backdrop-filter: blur(20px) saturate(165%);
+      -webkit-backdrop-filter: blur(20px) saturate(165%);
+      border: 1px solid var(--bp-azul-glow);
+      box-shadow: var(--bp-shadow-hover);
+      color: var(--bp-gelo);
+      font-size: 11.5px;
+      line-height: 1.48;
+      opacity: 0;
+      transform: translateY(6px) scale(0.97);
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+
+    #ellcaGuidePopover.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .gp-title {
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: var(--bp-azul-glow);
+      padding-bottom: 7px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--bp-borda-gelo);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .gp-section {
+      margin-bottom: 7px;
+    }
+
+    .gp-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .gp-tag {
+      display: inline-block;
+      font-size: 9.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.35px;
+      padding: 1px 6px;
+      border-radius: 5px;
+      margin-bottom: 2px;
+    }
+
+    .gp-tag.oque {
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--bp-azul-glow);
+    }
+
+    .gp-tag.como {
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--bp-amber-dark);
+    }
+
+    .gp-tag.interp {
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--bp-emerald-bright);
+    }
+
+    .gp-text {
+      display: block;
+      color: var(--bp-gelo-soft);
+      font-size: 11px;
     }
 
     /* ================= NAVBAR ================= */
@@ -666,6 +782,12 @@
       background: linear-gradient(135deg, var(--bp-azul-mid), var(--bp-azul-dark));
       border-color: var(--bp-borda-azul);
       color: var(--bp-gelo);
+    }
+
+    .hero-btn.guide-active {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--bp-azul-glow);
+      color: var(--bp-azul-glow);
     }
 
     .hero-btn.amber-outline {
@@ -1164,7 +1286,7 @@
       color: var(--bp-gelo);
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
     }
 
     .card-header-sub {
@@ -1182,6 +1304,12 @@
       align-items: center;
       justify-content: space-between;
       gap: var(--space-xs);
+    }
+
+    .kpi-title-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
 
     .kpi-icon-pill {
@@ -1968,6 +2096,7 @@
 
       .dashboard-container,
       #ellcaModernTooltip,
+      #ellcaGuidePopover,
       #ellcaToast,
       .drawer-backdrop,
       .side-drawer,
@@ -2211,6 +2340,8 @@
 <body>
   <div id="ellcaToast" role="status" aria-live="polite"></div>
   <div id="ellcaModernTooltip"></div>
+  <!-- POPOVER DO GUIA EXPLICATIVO (O QUE É / COMO É / COMO INTERPRETAR) -->
+  <div id="ellcaGuidePopover" role="tooltip" aria-hidden="true"></div>
 
   <!-- MODAL DE OPÇÕES DO RELATÓRIO -->
   <div class="drawer-backdrop" id="relatorioModalBackdrop"></div>
@@ -2501,7 +2632,7 @@
         </div>
 
         <div class="hero-status-cluster tabular">
-          <span class="source-badge is-fallback" id="origemDadosBadge" title="Origem dos dados e status da API">
+          <span class="source-badge is-fallback" id="origemDadosBadge" data-guide="origem_dados">
             <svg class="ui-ico" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
             <span id="origemDadosTxt">Base Local / Fallback</span>
           </span>
@@ -2519,6 +2650,11 @@
             <svg class="ui-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           </span>
           <span id="txtToggleTheme">TEMA LIGHT</span>
+        </button>
+
+        <button type="button" class="hero-btn guide-active" id="btnToggleGuide" title="Ativar ou ocultar os ícones (?) de explicação">
+          <svg class="ui-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span id="txtToggleGuide">GUIA: ON</span>
         </button>
 
         <button type="button" class="hero-btn" id="btnAtualizarDados" title="Sincronizar com API_URL ou recarregar base">
@@ -2559,6 +2695,7 @@
           <div class="filter-field" data-ms-field="ano">
             <label>
               <svg class="ui-ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> ANO
+              <i class="info-tip" data-guide="filtro_geral">?</i>
             </label>
             <button type="button" class="multi-select-trigger" id="msTrigger_ano">
               <span id="msLabel_ano">Todos os Anos</span>
@@ -2610,6 +2747,7 @@
           <div class="filter-field">
             <label>
               <svg class="ui-ico" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg> TIPO / VISÃO
+              <i class="info-tip" data-guide="filtro_visao">?</i>
             </label>
             <select id="filtroModalidade" class="filter-control">
               <option value="TODOS">Total (Campo + Base)</option>
@@ -2621,6 +2759,7 @@
           <div class="filter-field">
             <label>
               <svg class="ui-ico" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7"/></svg> STATUS
+              <i class="info-tip" data-guide="filtro_status">?</i>
             </label>
             <select id="filtroStatus" class="filter-control">
               <option value="TODOS">Todos os Status</option>
@@ -2637,10 +2776,11 @@
             <strong style="color:var(--bp-gelo); font-size:var(--fs-xs); text-transform:uppercase; letter-spacing:0.4px; display:inline-flex; align-items:center; gap:5px;">
               <svg class="ui-ico" style="color:var(--bp-azul-glow);" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
               % do Período Decorrido (Ritmo / Run-Rate):
+              <i class="info-tip" data-guide="run_rate">?</i>
             </strong>
             <input type="range" id="sliderPeriodoDecorrido" class="runrate-slider" min="10" max="100" step="1" value="100" />
             <input type="number" id="inputPeriodoDecorrido" class="runrate-num-input" min="10" max="100" step="1" value="100" aria-label="% do período decorrido" />
-            <button type="button" class="multi-select-mini-btn" id="btnAutoPeriodo" style="flex:0 0 auto; padding:0 8px;" title="Aplicar referência automática do calendário (04/12/2026 = ~13% em Dezembro ou 100% fechado)">
+            <button type="button" class="multi-select-mini-btn" id="btnAutoPeriodo" style="flex:0 0 auto; padding:0 8px;">
               Auto (04/12)
             </button>
           </div>
@@ -2691,7 +2831,7 @@
             <div class="card-surface kpi-card" style="--seq-delay: 0s;">
               <div class="card-body">
                 <div class="kpi-label-top">
-                  <span>Meta do Período</span>
+                  <span class="kpi-title-group">Meta do Período <i class="info-tip" data-guide="kpi_meta">?</i></span>
                   <span class="kpi-icon-pill royal">
                     <svg class="ui-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
                   </span>
@@ -2711,7 +2851,7 @@
             <div class="card-surface kpi-card" id="cardKpiRealizado" style="--seq-delay: -9.3s;">
               <div class="card-body">
                 <div class="kpi-label-top">
-                  <span>Realizado Total</span>
+                  <span class="kpi-title-group">Realizado Total <i class="info-tip" data-guide="kpi_realizado">?</i></span>
                   <span class="kpi-icon-pill" id="icoKpiRealizado">
                     <svg class="ui-ico" viewBox="0 0 24 24"><path d="M18 6 7 17l-5-5M22 10l-7.5 7.5L13 16"/></svg>
                   </span>
@@ -2731,7 +2871,7 @@
             <div class="card-surface kpi-card state-gap" id="cardKpiSaldo" style="--seq-delay: -4.6s;">
               <div class="card-body">
                 <div class="kpi-label-top">
-                  <span>Saldo &amp; Esforço Recuperação</span>
+                  <span class="kpi-title-group">Saldo &amp; Recuperação <i class="info-tip" data-guide="kpi_saldo">?</i></span>
                   <span class="kpi-icon-pill rose" id="icoKpiSaldo">
                     <svg class="ui-ico" viewBox="0 0 24 24"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1ZM2 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1ZM7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
                   </span>
@@ -2753,7 +2893,7 @@
             <div class="card-surface kpi-card state-surplus" id="cardKpiCampo" style="--seq-delay: -2.2s;">
               <div class="card-body">
                 <div class="kpi-label-top">
-                  <span>Inspeções de Campo</span>
+                  <span class="kpi-title-group">Inspeções de Campo <i class="info-tip" data-guide="kpi_campo">?</i></span>
                   <span class="kpi-icon-pill emerald" id="icoKpiCampo">
                     <svg class="ui-ico" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
                   </span>
@@ -2772,7 +2912,7 @@
             <div class="card-surface kpi-card state-gap" id="cardKpiBase" style="--seq-delay: -7.1s;">
               <div class="card-body">
                 <div class="kpi-label-top">
-                  <span>Inspeções de Base</span>
+                  <span class="kpi-title-group">Inspeções de Base <i class="info-tip" data-guide="kpi_base">?</i></span>
                   <span class="kpi-icon-pill rose" id="icoKpiBase">
                     <svg class="ui-ico" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
                   </span>
@@ -2794,7 +2934,10 @@
             <div class="card-body">
               <div class="chart-header-bar tabular">
                 <div>
-                  <div class="card-header-sub" id="tituloCurva">Comparativo Meta vs. Realizado por Supervisor</div>
+                  <div class="card-header-sub" style="display:inline-flex; align-items:center; gap:4px;">
+                    <span id="tituloCurva">Comparativo Meta vs. Realizado por Supervisor</span>
+                    <i class="info-tip" data-guide="chart_principal">?</i>
+                  </div>
                   <div style="display:flex; align-items:center; gap:10px; margin-top:4px; flex-wrap:wrap;">
                     <span style="font-size:22px; font-weight:900; letter-spacing:-0.4px;" id="valorDestaqueCurva">247 insp.</span>
                     <span class="pill-down" id="badgeDeltaCurva">95,0% (-13)</span>
@@ -2838,6 +2981,7 @@
                 <span class="card-header-title" style="color:var(--bp-azul-glow);">
                   <svg class="ui-ico" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
                   Leitura Gerencial (IA)
+                  <i class="info-tip" data-guide="leitura_ia">?</i>
                 </span>
                 <span class="pill-down" id="pctGlobalSideTxt">95,0% global</span>
               </div>
@@ -2875,7 +3019,10 @@
           <div class="card-surface chart-card">
             <div class="card-body tabular">
               <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
-                <span class="card-header-title">Supervisores</span>
+                <span class="card-header-title">
+                  Supervisores
+                  <i class="info-tip" data-guide="card_supervisores">?</i>
+                </span>
                 <span class="card-header-sub" id="lblContagemSupCard">2/7 ≥ Meta · Clique p/ filtrar</span>
               </div>
 
@@ -2910,7 +3057,10 @@
         <div class="card-surface chart-card" id="cardGaugeAderencia">
           <div class="card-body">
             <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
-              <span class="card-header-title">Velocímetro de Aderência</span>
+              <span class="card-header-title">
+                Velocímetro de Aderência
+                <i class="info-tip" data-guide="chart_gauge">?</i>
+              </span>
               <span class="card-header-sub" style="color:var(--bp-azul-glow);" id="gaugePeriodoTag">Período 100%</span>
             </div>
 
@@ -2948,7 +3098,10 @@
         <div class="card-surface chart-card">
           <div class="card-body">
             <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
-              <span class="card-header-title">Participação Campo vs. Base</span>
+              <span class="card-header-title">
+                Participação Campo vs. Base
+                <i class="info-tip" data-guide="chart_aneis">?</i>
+              </span>
               <span class="card-header-sub" style="background:var(--bp-surface-solid); border:1px solid var(--bp-borda-gelo); padding:3px 9px; border-radius:7px;">Realizado</span>
             </div>
 
@@ -2971,7 +3124,10 @@
         <div class="card-surface chart-card">
           <div class="card-body">
             <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
-              <span class="card-header-title">Ranking Supervisores (Realizado)</span>
+              <span class="card-header-title">
+                Ranking Supervisores
+                <i class="info-tip" data-guide="chart_ranking">?</i>
+              </span>
               <button type="button" class="btn-chart-label" data-chart-label="barrasSup" title="Mostrar ou ocultar rótulos deste gráfico">
                 <svg class="ui-ico" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
                 <span>Rótulos</span>
@@ -2991,7 +3147,10 @@
         <div class="card-surface chart-card">
           <div class="card-body">
             <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
-              <span class="card-header-title">Evolução Mensal: Campo vs. Base</span>
+              <span class="card-header-title">
+                Evolução Mensal: Campo vs. Base
+                <i class="info-tip" data-guide="chart_evolucao">?</i>
+              </span>
               <button type="button" class="btn-chart-label" data-chart-label="evolMensal" title="Mostrar ou ocultar rótulos deste gráfico">
                 <svg class="ui-ico" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
                 <span>Rótulos</span>
@@ -3008,7 +3167,10 @@
         <div class="card-surface chart-card">
           <div class="card-body">
             <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
-              <span class="card-header-title">% Aderência por Supervisor (Linha Meta 100%)</span>
+              <span class="card-header-title">
+                % Aderência por Supervisor
+                <i class="info-tip" data-guide="chart_aderencia_sup">?</i>
+              </span>
               <button type="button" class="btn-chart-label" data-chart-label="aderSup" title="Mostrar ou ocultar rótulos deste gráfico">
                 <svg class="ui-ico" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
                 <span>Rótulos</span>
@@ -3028,7 +3190,10 @@
         <div class="card-body tabular">
           <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
             <div>
-              <span class="card-header-title">Detalhamento Gerencial, Esforço de Recuperação &amp; Run-Rate</span>
+              <span class="card-header-title">
+                Detalhamento Gerencial, Esforço de Recuperação &amp; Run-Rate
+                <i class="info-tip" data-guide="tabela_geral">?</i>
+              </span>
               <div class="card-header-sub">Maior superávit e maior gap sinalizados automaticamente · Clique nos títulos para ordenar</div>
             </div>
             <span class="card-header-sub" id="qtdLinhasTabela">0 registros</span>
@@ -3059,8 +3224,8 @@
                   <th class="num" data-sort="realTotal">Real Total</th>
                   <th class="num" data-sort="pctTotal">% Total</th>
                   <th class="num" data-sort="saldoTotal">Saldo</th>
-                  <th class="num" data-sort="esforcoRecPct">% Recuperação</th>
-                  <th class="num" data-sort="runRate">Run-Rate</th>
+                  <th class="num" data-sort="esforcoRecPct">% Recuperação <i class="info-tip" data-guide="col_recuperacao">?</i></th>
+                  <th class="num" data-sort="runRate">Run-Rate <i class="info-tip" data-guide="col_runrate">?</i></th>
                   <th class="center" data-sort="status">Status / Desvio</th>
                 </tr>
               </thead>
@@ -3089,8 +3254,6 @@
 <script>
   /**
    * URL configurável da API / WebApp (Google Apps Script / endpoint JSON).
-   * Quando vazia ou indisponível, o painel utiliza automaticamente a base local embutida
-   * e sinaliza no cabeçalho ("Base Local / Fallback").
    */
   const API_URL = "";
 
@@ -3106,11 +3269,255 @@
     trendDown: `<svg class="ui-ico" viewBox="0 0 24 24"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></svg>`
   };
 
+  /* =========================================================================
+     DICIONÁRIO DO GUIA EXPLICATIVO (O QUE É · COMO É · COMO INTERPRETAR)
+     ========================================================================= */
+  const GUIA_EXPLICATIVO = {
+    origem_dados: {
+      titulo: "Governança & Origem dos Dados",
+      oque: "Indica se o painel está lendo dados ao vivo da planilha (API) ou da base local embutida.",
+      como: "Testa a conexão com o endpoint configurado em API_URL. Se falhar ou estiver vazio, ativa o modo Fallback automaticamente.",
+      interpretar: "Badge verde = dados online em tempo real. Badge âmbar = usando base local de contingência."
+    },
+    filtro_geral: {
+      titulo: "Filtros Multisseleção (Ano, Mês, Supervisor)",
+      oque: "Permite cruzar um ou vários meses (acumulado), anos e supervisores simultaneamente.",
+      como: "Todos os KPIs, gráficos, leituras da IA e relatórios são recalculados instantaneamente conforme a seleção.",
+      interpretar: "Se nenhum item ficar marcado, o painel volta automaticamente para 'Todos' para evitar tela zerada."
+    },
+    filtro_visao: {
+      titulo: "Tipo / Visão (Total, Campo ou Base)",
+      oque: "Isola a análise entre inspeções externas (Campo), internas (Base) ou a soma consolidada.",
+      como: "Alterna as metas, realizados e saldos de referência dos cards principais, gráficos e alertas.",
+      interpretar: "Use 'Campo' ou 'Base' para descobrir qual frente está puxando o resultado para cima ou para baixo."
+    },
+    filtro_status: {
+      titulo: "Filtro por Situação da Meta",
+      oque: "Segmenta apenas os registros/supervisores que bateram a meta ou que estão com déficit.",
+      como: "Compara Realizado contra Meta (≥ 100% = Superávit; < 100% = Gap Negativo).",
+      interpretar: "Ideal para gerar uma lista focada apenas nos supervisores que precisam de plano de ação."
+    },
+    run_rate: {
+      titulo: "Ritmo do Período & Run-Rate",
+      oque: "Simula se o ritmo atual de entregas é suficiente para bater a meta até o fechamento do mês.",
+      como: "Meta Prop. = Meta × (% Decorrido). Run-Rate = Realizado ÷ (% Decorrido).",
+      interpretar: "Se o Run-Rate Projetado for maior ou igual à Meta Total, o ritmo atual garante o batimento da meta no fim do período."
+    },
+    kpi_meta: {
+      titulo: "Meta do Período & Meta Proporcional",
+      oque: "Volume total de inspeções planejadas para o escopo filtrado (Campo + Base).",
+      como: "Soma das metas cadastradas na planilha. Abaixo, mostra a meta proporcional ao % do período decorrido.",
+      interpretar: "Serve como régua principal de cobrança e base para o cálculo de aderência."
+    },
+    kpi_realizado: {
+      titulo: "Realizado Total & Consistência",
+      oque: "Quantidade efetiva de inspeções concluídas e registradas no período filtrado.",
+      como: "Soma das entregas de Campo e Base, acompanhada de quantos supervisores atingiram ≥ 100%.",
+      interpretar: "Observe não só o volume total, mas quantos supervisores da equipe sustentam a meta individualmente."
+    },
+    kpi_saldo: {
+      titulo: "Saldo & Esforço de Recuperação (%)",
+      oque: "Diferença líquida entre Realizado e Meta, somada ao esforço percentual para zerar o déficit.",
+      como: "Saldo = Realizado - Meta. % Recuperação = ((Meta - Realizado) ÷ Realizado) × 100.",
+      interpretar: "Card verde = superávit (folga). Card vermelho = gap negativo; o percentual indica quanto a equipe precisa acelerar sobre o que já fez."
+    },
+    kpi_campo: {
+      titulo: "Desempenho Exclusivo: Campo",
+      oque: "Indicador dedicado às inspeções realizadas nas frentes externas / operacionais de campo.",
+      como: "% Aderência = (Realizado Campo ÷ Meta Campo) × 100.",
+      interpretar: "Verde indica frente de campo operando acima da meta; vermelho sinaliza necessidade de reforço externo."
+    },
+    kpi_base: {
+      titulo: "Desempenho Exclusivo: Base",
+      oque: "Indicador dedicado às inspeções internas realizadas na base operacional / pátio.",
+      como: "% Aderência = (Realizado Base ÷ Meta Base) × 100, com cálculo automático de % de recuperação.",
+      interpretar: "Permite identificar rapidamente se o gargalo está na rotina interna de base mesmo quando o campo vai bem."
+    },
+    chart_principal: {
+      titulo: "Gráfico Comparativo Principal",
+      oque: "Visão central de Meta vs. Realizado por Supervisor, por Mês ou Saldo Líquido.",
+      como: "Barra escura = Meta; barra verde = Realizado ≥ Meta; barra vermelha = Realizado < Meta.",
+      interpretar: "Use os botões no canto superior direito do card para alternar entre supervisores, evolução mensal ou saldo líquido."
+    },
+    leitura_ia: {
+      titulo: "Leitura Gerencial & Desvios Críticos",
+      oque: "Resumo executivo automático destacando o melhor desempenho, o maior gargalo e o ritmo.",
+      como: "Cruza os saldos de Campo/Base, esforço de recuperação e run-rate em tempo real.",
+      interpretar: "Clique em 'Alternar Ângulo Gerencial' para girar entre visão de Desvios, Consistência da Equipe e Ritmo (Run-Rate)."
+    },
+    card_supervisores: {
+      titulo: "Painel Interativo de Supervisores",
+      oque: "Lista ranqueada dos supervisores com saldo, % de aderência e esforço de recuperação individual.",
+      como: "Ordenado pelo maior volume realizado dentro dos filtros ativos.",
+      interpretar: "Clique em qualquer supervisor da lista para filtrar o dashboard inteiro apenas para ele; clique novamente para voltar a todos."
+    },
+    chart_gauge: {
+      titulo: "Velocímetro de Aderência",
+      oque: "Termômetro visual do percentual global de atingimento da meta no recorte atual.",
+      como: "Preenchimento proporcional de 0% a 100% da meta, acompanhado do saldo e do Run-Rate projetado.",
+      interpretar: "Arco verde significa meta batida (≥ 100%); arco vermelho indica meta ainda em aberto (< 100%)."
+    },
+    chart_aneis: {
+      titulo: "Participação Campo vs. Base",
+      oque: "Mostra o peso proporcional de cada modalidade dentro do total de inspeções realizadas.",
+      como: "Anel externo = Campo; anel interno = Base, comparados ao volume total concluído.",
+      interpretar: "Ajuda a visualizar o equilíbrio operacional entre fiscalização de campo e rotina de base."
+    },
+    chart_ranking: {
+      titulo: "Ranking Horizontal de Volume",
+      oque: "Classificação dos supervisores pelo volume absoluto de inspeções entregues.",
+      como: "Barras horizontais ordenadas do maior para o menor realizado, exibindo o saldo entre parênteses.",
+      interpretar: "Barras verdes bateram a própria meta; barras vermelhas entregaram abaixo da meta estipulada."
+    },
+    chart_evolucao: {
+      titulo: "Evolução Mensal: Campo vs. Base",
+      oque: "Compara lado a lado o volume realizado de Campo e Base ao longo dos meses filtrados.",
+      como: "Agrupa as entregas por mês em ordem cronológica e colore cada barra conforme o batimento da meta daquele mês.",
+      interpretar: "Permite enxergar tendências de queda ou recuperação de um mês para o outro."
+    },
+    chart_aderencia_sup: {
+      titulo: "% Aderência por Supervisor vs. Linha Meta 100%",
+      oque: "Compara a eficiência relativa (%) de cada supervisor em pé de igualdade, independente do tamanho da meta.",
+      como: "Calcula (Realizado ÷ Meta) × 100 para cada supervisor e traça a linha pontilhada de referência em 100%.",
+      interpretar: "Qualquer barra que ultrapasse a linha pontilhada 'Meta 100%' atingiu ou superou o objetivo."
+    },
+    tabela_geral: {
+      titulo: "Tabela Analítica Consolidada",
+      oque: "Base detalhada linha a linha por mês e supervisor, com totais automáticos no rodapé.",
+      como: "Exibe metas, realizados, percentuais, saldo, % de recuperação e run-rate projetado.",
+      interpretar: "Clique no cabeçalho de qualquer coluna para ordenar os dados; linhas com borda lateral destacam o maior superávit e o maior gap."
+    },
+    col_recuperacao: {
+      titulo: "Coluna: % Recuperação",
+      oque: "Percentual de crescimento necessário sobre o realizado atual para eliminar o déficit da linha.",
+      como: "Fórmula: ((Meta - Realizado) ÷ Realizado) × 100. Quando já bateu a meta, exibe 0,0%.",
+      interpretar: "Quanto maior esse percentual, mais crítico é o atraso proporcional daquele supervisor/mês."
+    },
+    col_runrate: {
+      titulo: "Coluna: Run-Rate",
+      oque: "Projeção de quantas inspeções o supervisor entregará ao final do período mantendo o ritmo atual.",
+      como: "Fórmula: Realizado ÷ (% do Período Decorrido definido no controle superior).",
+      interpretar: "Compare este número com a coluna 'Meta Total' para saber se o supervisor fechará o mês no azul ou no vermelho."
+    }
+  };
+
+  let guiaAtivo = true;
+
+  function configurarGuiaExplicativo() {
+    const popover = document.getElementById("ellcaGuidePopover");
+    let tipAtual = null;
+
+    function posicionarPopover(targetEl) {
+      const rect = targetEl.getBoundingClientRect();
+      const popW = popover.offsetWidth || 315;
+      const popH = popover.offsetHeight || 165;
+
+      let left = rect.left + rect.width / 2 - popW / 2;
+      let top = rect.bottom + 10;
+
+      if (left < 12) left = 12;
+      if (left + popW > window.innerWidth - 12) left = window.innerWidth - popW - 12;
+
+      if (top + popH > window.innerHeight - 12) {
+        top = rect.top - popH - 10;
+      }
+      if (top < 12) top = 12;
+
+      popover.style.left = `${left}px`;
+      popover.style.top = `${top}px`;
+    }
+
+    function abrirGuia(el) {
+      if (!guiaAtivo) return;
+      const key = el.getAttribute("data-guide");
+      const info = GUIA_EXPLICATIVO[key];
+      if (!info) return;
+
+      if (tipAtual && tipAtual !== el) tipAtual.classList.remove("active-tip");
+      tipAtual = el;
+      el.classList.add("active-tip");
+
+      popover.innerHTML = `
+        <div class="gp-title">
+          <span>${info.titulo}</span>
+          <span style="font-size:9px; color:var(--bp-muted);">GUIA ELLCA</span>
+        </div>
+        <div class="gp-section">
+          <span class="gp-tag oque">O que é</span>
+          <span class="gp-text">${info.oque}</span>
+        </div>
+        <div class="gp-section">
+          <span class="gp-tag como">Como é calculado</span>
+          <span class="gp-text">${info.como}</span>
+        </div>
+        <div class="gp-section">
+          <span class="gp-tag interp">Como interpretar</span>
+          <span class="gp-text">${info.interpretar}</span>
+        </div>
+      `;
+
+      popover.classList.add("visible");
+      popover.setAttribute("aria-hidden", "false");
+      posicionarPopover(el);
+    }
+
+    function fecharGuia() {
+      if (tipAtual) {
+        tipAtual.classList.remove("active-tip");
+        tipAtual = null;
+      }
+      popover.classList.remove("visible");
+      popover.setAttribute("aria-hidden", "true");
+    }
+
+    document.addEventListener("mouseover", (e) => {
+      const target = e.target.closest("[data-guide]");
+      if (target) abrirGuia(target);
+    });
+
+    document.addEventListener("mouseout", (e) => {
+      const target = e.target.closest("[data-guide]");
+      if (target && !target.contains(e.relatedTarget)) {
+        fecharGuia();
+      }
+    });
+
+    document.addEventListener("click", (e) => {
+      const target = e.target.closest(".info-tip[data-guide]");
+      if (target) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (tipAtual === target && popover.classList.contains("visible")) {
+          fecharGuia();
+        } else {
+          abrirGuia(target);
+        }
+        return;
+      }
+      if (!e.target.closest("[data-guide]")) {
+        fecharGuia();
+      }
+    });
+
+    window.addEventListener("scroll", fecharGuia, true);
+    window.addEventListener("resize", fecharGuia);
+
+    const btnToggleGuide = document.getElementById("btnToggleGuide");
+    const txtToggleGuide = document.getElementById("txtToggleGuide");
+    btnToggleGuide.addEventListener("click", () => {
+      guiaAtivo = !guiaAtivo;
+      document.body.classList.toggle("help-hidden", !guiaAtivo);
+      btnToggleGuide.classList.toggle("guide-active", guiaAtivo);
+      txtToggleGuide.textContent = guiaAtivo ? "GUIA: ON" : "GUIA: OFF";
+      if (!guiaAtivo) fecharGuia();
+      mostrarToast(guiaAtivo
+        ? "Guia explicativo ativado — passe o mouse nos ícones (?) para ler."
+        : "Ícones do guia explicativo ocultados.");
+    });
+  }
+
   /**
-   * Dataset embutido (NOVEMBRO e DEZEMBRO 2026):
-   * Campo: Meta 158 / Real 159 (Saldo +1)
-   * Base:  Meta 102 / Real 88  (Saldo -14)
-   * Total: Meta 260 / Real 247 (Saldo -13)
+   * Dataset embutido (NOVEMBRO e DEZEMBRO 2026)
    */
   const DADOS_INICIAIS_INSPECOES = [
     { ano: 2026, mes: "NOVEMBRO", supervisor: "AMIEL",         metaCampo: 7,  realCampo: 7,  metaBase: 7, realBase: 7 },
@@ -3135,7 +3542,7 @@
   let origemDadosAtual = "Base Local / Fallback";
   let isDadosApiConectada = false;
   let ultimaSincronizacaoStr = "--:--:--";
-  let periodoDecorridoPct = 100; // 10% a 100%
+  let periodoDecorridoPct = 100;
 
   let serieAtiva = "supervisor";
   let variacaoIA = 0;
@@ -3233,10 +3640,6 @@
   const fmtPct = (v) => `${fmtDec1(v)}%`;
   const fmtSaldo = (v) => `${Number(v) > 0 ? "+" : ""}${Number(v || 0).toLocaleString("pt-BR")}`;
 
-  /**
-   * Calcula o percentual de esforço necessário sobre o realizado atual para zerar o gap:
-   * ((Meta - Realizado) / Realizado) * 100 quando Realizado > 0 e Meta > Realizado.
-   */
   function calcularEsforcoRecuperacaoPct(meta, realizado) {
     const m = Number(meta || 0);
     const r = Number(realizado || 0);
@@ -3619,7 +4022,6 @@
     const mesesSel = multiFiltros.mes.selecionados;
     const todosMeses = mesesSel.size === 0 || mesesSel.size === multiFiltros.mes.disponiveis.length;
     if (!todosMeses && mesesSel.size === 1 && mesesSel.has("DEZEMBRO")) {
-      // Data de referência: 04/12/2026 (~13% do mês decorrido)
       definirPeriodoDecorrido(13);
       mostrarToast("Ritmo ajustado para 13% (referência 04/12/2026 em DEZEMBRO).");
     } else {
@@ -3709,14 +4111,12 @@
       saldoExibido = realizadoExibido - metaExibida;
     }
 
-    // Ritmo / Run-rate proporcional ao % do período decorrido
     const fracPeriodo = periodoDecorridoPct / 100;
     const metaProporcional = metaExibida * fracPeriodo;
     const runRateProjetado = fracPeriodo > 0 ? realizadoExibido / fracPeriodo : realizadoExibido;
     const deltaRitmoVsMetaProp = realizadoExibido - metaProporcional;
     const pctRitmoVsMetaProp = metaProporcional > 0 ? (realizadoExibido / metaProporcional) * 100 : 0;
 
-    // Esforço percentual necessário para zerar o gap
     const esforcoRecuperacaoGeral = calcularEsforcoRecuperacaoPct(metaExibida, realizadoExibido);
     const esforcoRecuperacaoCampo = calcularEsforcoRecuperacaoPct(sumMetaCampo, sumRealCampo);
     const esforcoRecuperacaoBase  = calcularEsforcoRecuperacaoPct(sumMetaBase, sumRealBase);
@@ -3726,7 +4126,6 @@
     const isSuperavitBase  = saldoBase >= 0;
     const isRitmoOk        = deltaRitmoVsMetaProp >= 0;
 
-    // Agregar por supervisor
     const porSupMap = new Map();
     filtrados.forEach(r => {
       if (!porSupMap.has(r.supervisor)) {
@@ -3778,18 +4177,15 @@
       };
     });
 
-    // Contagem de supervisores acima vs abaixo da meta
     const qtdSupTotal = listaSupervisores.length;
     const qtdSupAcima = listaSupervisores.filter(s => s.acimaMeta).length;
     const qtdSupAbaixo = Math.max(0, qtdSupTotal - qtdSupAcima);
 
-    // Desvios críticos (maior superávit e maior gap negativo)
     const comSuperavit = listaSupervisores.filter(s => s.saldoMod > 0).sort((a, b) => b.saldoMod - a.saldoMod);
     const comGap = listaSupervisores.filter(s => s.saldoMod < 0).sort((a, b) => a.saldoMod - b.saldoMod);
     const maiorSuperavitSup = comSuperavit[0] || null;
     const maiorGapSup = comGap[0] || null;
 
-    // Badges superiores
     const badgeCampoEl = document.getElementById("badgeCampoResumo");
     badgeCampoEl.className = `dias-badge-item ${isSuperavitCampo ? "is-surplus" : "is-gap"}`;
     const campoRecSuffix = !isSuperavitCampo && esforcoRecuperacaoCampo > 0 ? ` · +${fmtDec1(esforcoRecuperacaoCampo)}% rec.` : "";
@@ -3807,7 +4203,6 @@
     document.getElementById("lblContagemSupCard").textContent =
       `${qtdSupAcima}/${qtdSupTotal} ≥ Meta · Clique p/ filtrar`;
 
-    // Barra de Ritmo / Run-Rate
     document.getElementById("lblMetaProporcional").textContent =
       `Meta Prop. (${fmtDec1(periodoDecorridoPct)}%): ${fmtDec1(metaProporcional)}`;
     document.getElementById("lblRunRateProjetado").textContent =
@@ -3817,7 +4212,6 @@
       `Ritmo vs. Meta Prop.: ${deltaRitmoVsMetaProp >= 0 ? "+" : ""}${fmtDec1(deltaRitmoVsMetaProp)} (${fmtPct(pctRitmoVsMetaProp)})`;
     deltaRitmoEl.style.color = isRitmoOk ? "var(--bp-emerald-bright)" : "var(--bp-rose-bright)";
 
-    // KPI Cards
     document.getElementById("kpiMeta").textContent = fmtInt(metaExibida);
     document.getElementById("subMetaProporcional").textContent =
       `Meta prop. (${fmtDec1(periodoDecorridoPct)}%): ${fmtDec1(metaProporcional)} · Proj.: ${fmtDec1(runRateProjetado)}`;
@@ -3834,7 +4228,6 @@
     badgeAder.textContent = fmtPct(aderenciaExibida);
     badgeAder.className = (isSuperavitGeral ? "pill-up" : "pill-down") + " tabular";
 
-    // Card Saldo & Esforço de Recuperação
     const cardSaldo = document.getElementById("cardKpiSaldo");
     cardSaldo.classList.remove("state-surplus", "state-gap");
     cardSaldo.classList.add(isSuperavitGeral ? "state-surplus" : "state-gap");
@@ -3856,7 +4249,6 @@
       : (esforcoRecuperacaoGeral > 0 ? `+${fmtDec1(esforcoRecuperacaoGeral)}% REC.` : "GAP NEGATIVO");
     badgeStatusEl.className = (isSuperavitGeral ? "pill-up" : "pill-down") + " tabular";
 
-    // Card Campo
     const cardCampo = document.getElementById("cardKpiCampo");
     cardCampo.classList.remove("state-surplus", "state-gap");
     cardCampo.classList.add(isSuperavitCampo ? "state-surplus" : "state-gap");
@@ -3871,7 +4263,6 @@
     bCampo.textContent = `${fmtSaldo(saldoCampo)} ${isSuperavitCampo ? "SUPERÁVIT" : "GAP"}`;
     bCampo.className = (isSuperavitCampo ? "pill-up" : "pill-down") + " tabular";
 
-    // Card Base
     const cardBase = document.getElementById("cardKpiBase");
     cardBase.classList.remove("state-surplus", "state-gap");
     cardBase.classList.add(isSuperavitBase ? "state-surplus" : "state-gap");
@@ -3886,7 +4277,6 @@
     bBase.textContent = `${fmtSaldo(saldoBase)} ${isSuperavitBase ? "SUPERÁVIT" : "GAP"}`;
     bBase.className = (isSuperavitBase ? "pill-up" : "pill-down") + " tabular";
 
-    // Side IA & Desvios Críticos
     document.getElementById("pctGlobalSideTxt").textContent = `${fmtPct(aderenciaExibida)} global`;
     document.getElementById("pctGlobalSideTxt").className = (isSuperavitGeral ? "pill-up" : "pill-down") + " tabular";
     document.getElementById("statusRitmoTxt").textContent =
@@ -3900,7 +4290,6 @@
       ? `${maiorGapSup.supervisor} (${fmtSaldo(maiorGapSup.saldoMod)}${maiorGapSup.esforcoRecSup > 0 ? ` · +${fmtDec1(maiorGapSup.esforcoRecSup)}% rec.` : ""})`
       : "Nenhum gap negativo";
 
-    // Velocímetro
     document.getElementById("gaugePeriodoTag").textContent = `Período ${fmtDec1(periodoDecorridoPct)}%`;
     const arcoLen = 314;
     const fracAder = Math.min(Math.max(aderenciaExibida / 100, 0), 1);
@@ -3990,9 +4379,6 @@
     document.getElementById("textoInsightIA").innerHTML = leituras[variacaoIA % leituras.length];
   }
 
-  /* =========================================================================
-     GERAÇÃO DO RELATÓRIO EXECUTIVO (BAIXAR OU IMPRIMIR)
-     ========================================================================= */
   function prepararConteudoRelatorioOS() {
     if (!ultimoEstado || !ultimoEstado.filtrados.length) {
       mostrarToast("Não há dados filtrados para gerar o relatório.");
@@ -4475,22 +4861,22 @@
     charts.barrasSup = new Chart(document.getElementById("chartBarrasSupervisores"), {
       type: "bar",
       data: {
-        labels: top.map(s => s.supervisor),
+        labels: top.map(s => s.supervisor.split(" ")[0]),
         datasets: [{
           label: "Realizado",
           data: top.map(s => s.realMod),
           backgroundColor: (c) => gradienteBarraHorizontal(c, top[c.dataIndex].saldoMod >= 0),
           borderColor: top.map(s => s.saldoMod >= 0 ? pal.emeraldLight : pal.roseLight),
-          borderWidth: 0.8,
-          borderRadius: 8,
-          borderSkipped: false
+          borderWidth: 0.75,
+          borderRadius: 6,
+          barThickness: 16
         }]
       },
       options: {
         indexAxis: "y",
         responsive: true,
         maintainAspectRatio: false,
-        layout: { padding: { top: 6, right: 54, left: 6, bottom: 4 } },
+        layout: { padding: { top: 4, right: 56, left: 4, bottom: 4 } },
         plugins: {
           legend: { display: false },
           datalabels: {
@@ -4506,16 +4892,16 @@
         },
         scales: {
           x: {
-            border: { display: false },
             beginAtZero: true,
-            suggestedMax: maxVal * 1.24 || 10,
-            ticks: { color: pal.textMuted, font: { size: 9.5 } },
-            grid: { display: false }
+            suggestedMax: maxVal * 1.28 || 20,
+            ticks: { color: pal.textMuted, font: { size: 9.5 }, padding: 6 },
+            grid: { display: false },
+            border: { display: false }
           },
           y: {
-            border: { display: false },
-            ticks: { color: pal.textPrimary, font: { size: 10, weight: "600" } },
-            grid: { display: false }
+            ticks: { color: pal.textPrimary, font: { size: 10.5, weight: "700" }, padding: 6 },
+            grid: { display: false },
+            border: { display: false }
           }
         }
       }
@@ -4526,15 +4912,17 @@
     const pal = getPalette();
     const porMes = {};
     filtrados.forEach(r => {
-      if (!porMes[r.mes]) porMes[r.mes] = { campo: 0, metaCampo: 0, base: 0, metaBase: 0 };
-      porMes[r.mes].campo += r.realCampo;
+      if (!porMes[r.mes]) porMes[r.mes] = { realCampo: 0, metaCampo: 0, realBase: 0, metaBase: 0 };
+      porMes[r.mes].realCampo += r.realCampo;
       porMes[r.mes].metaCampo += r.metaCampo;
-      porMes[r.mes].base += r.realBase;
-      porMes[r.mes].metaBase += r.metaBase;
+      porMes[r.mes].realBase  += r.realBase;
+      porMes[r.mes].metaBase  += r.metaBase;
     });
     const meses = Object.keys(porMes).sort((a, b) => ORDEM_MESES.indexOf(a) - ORDEM_MESES.indexOf(b));
-    const valsCampo = meses.map(m => porMes[m].campo);
-    const valsBase = meses.map(m => porMes[m].base);
+    const valsCampo = meses.map(m => porMes[m].realCampo);
+    const metasCampo = meses.map(m => porMes[m].metaCampo);
+    const valsBase = meses.map(m => porMes[m].realBase);
+    const metasBase = meses.map(m => porMes[m].metaBase);
     const maxVal = Math.max(0, ...valsCampo, ...valsBase);
 
     if (charts.evolMensal) charts.evolMensal.destroy();
@@ -4544,131 +4932,122 @@
         labels: meses,
         datasets: [
           {
-            label: "Campo Realizado",
+            label: "Campo",
             data: valsCampo,
-            backgroundColor: (c) => gradienteBarraVertical(c, porMes[meses[c.dataIndex]].campo >= porMes[meses[c.dataIndex]].metaCampo),
-            borderColor: meses.map(m => porMes[m].campo >= porMes[m].metaCampo ? pal.emeraldLight : pal.roseLight),
-            borderWidth: 0.8,
-            borderRadius: 7,
-            borderSkipped: false
+            backgroundColor: (c) => gradienteBarraVertical(c, valsCampo[c.dataIndex] >= metasCampo[c.dataIndex]),
+            borderColor: valsCampo.map((v, idx) => v >= metasCampo[idx] ? pal.emeraldLight : pal.roseLight),
+            borderWidth: 0.75,
+            borderRadius: 6
           },
           {
-            label: "Base Realizado",
+            label: "Base",
             data: valsBase,
-            backgroundColor: (c) => gradienteBarraVertical(c, porMes[meses[c.dataIndex]].base >= porMes[meses[c.dataIndex]].metaBase),
-            borderColor: meses.map(m => porMes[m].base >= porMes[m].metaBase ? pal.emeraldLight : pal.roseLight),
-            borderWidth: 0.8,
-            borderRadius: 7,
-            borderSkipped: false
+            backgroundColor: (c) => gradienteBarraVertical(c, valsBase[c.dataIndex] >= metasBase[c.dataIndex]),
+            borderColor: valsBase.map((v, idx) => v >= metasBase[idx] ? pal.emeraldLight : pal.roseLight),
+            borderWidth: 0.75,
+            borderRadius: 6
           }
         ]
       },
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        layout: { padding: { top: 22, right: 12, left: 6, bottom: 4 } },
+        interaction: { mode: "index", intersect: false },
+        layout: { padding: { top: 24, right: 12, left: 6, bottom: 4 } },
         plugins: {
-          legend: { labels: { color: pal.textPrimary, font: { size: 10 }, padding: 12 } },
+          legend: { labels: { color: pal.textPrimary, font: { size: 10.5 } } },
           datalabels: {
             display: () => rotulosAtivos.evolMensal,
             anchor: "end",
             align: "top",
-            offset: 4,
-            color: pal.textPrimary,
-            font: { size: 9.5, weight: "700" },
+            offset: 3,
+            color: (c) => {
+              const isSup = c.datasetIndex === 0
+                ? valsCampo[c.dataIndex] >= metasCampo[c.dataIndex]
+                : valsBase[c.dataIndex] >= metasBase[c.dataIndex];
+              return isSup ? pal.emeraldLight : pal.roseLight;
+            },
+            font: { size: 9.5, weight: "800" },
             formatter: v => fmtInt(v)
           },
           tooltip: { enabled: false, external: externalModernTooltip }
         },
         scales: {
           x: {
-            border: { display: false },
-            ticks: { color: pal.textMuted, font: { size: 10 } },
-            grid: { display: false }
+            ticks: { color: pal.textMuted, font: { size: 10.5 }, padding: 6 },
+            grid: { display: false },
+            border: { display: false }
           },
           y: {
-            border: { display: false },
             beginAtZero: true,
             suggestedMax: maxVal * 1.24 || 20,
-            ticks: { color: pal.textMuted, font: { size: 10 } },
-            grid: { display: false }
+            ticks: { color: pal.textMuted, font: { size: 10 }, padding: 8 },
+            grid: { display: false },
+            border: { display: false }
           }
         }
       }
     });
   }
 
-  /**
-   * Plugin customizado de linha de referência horizontal em 100% (Meta 100%)
-   * para o gráfico de % Aderência por Supervisor.
-   */
-  const linhaMeta100Plugin = {
-    id: "linhaMeta100",
-    afterDatasetsDraw(chart, _args, pluginOpts) {
-      if (!pluginOpts || pluginOpts.enabled === false) return;
-      const { ctx, chartArea, scales } = chart;
-      if (!chartArea || !scales || !scales.y) return;
-      const y100 = scales.y.getPixelForValue(100);
-      if (y100 < chartArea.top - 4 || y100 > chartArea.bottom + 4) return;
-
-      ctx.save();
-      ctx.beginPath();
-      ctx.setLineDash([6, 5]);
-      ctx.lineWidth = 1.6;
-      ctx.strokeStyle = pluginOpts.lineColor || "#38bdf8";
-      ctx.moveTo(chartArea.left, y100);
-      ctx.lineTo(chartArea.right, y100);
-      ctx.stroke();
-
-      ctx.setLineDash([]);
-      ctx.font = "800 9.5px Inter, sans-serif";
-      ctx.fillStyle = pluginOpts.labelColor || "#38bdf8";
-      ctx.textAlign = "right";
-      ctx.textBaseline = "bottom";
-      ctx.fillText("Meta 100%", chartArea.right - 2, y100 - 3);
-      ctx.restore();
-    }
-  };
-
   function renderizarAderenciaSupervisor(listaSupervisores) {
     const pal = getPalette();
     const ordenados = [...listaSupervisores].sort((a, b) => b.pctMod - a.pctMod);
-    const valsPct = ordenados.map(s => Number(s.pctMod.toFixed(1)));
-    const maxVal = Math.max(120, ...valsPct);
+    const pcts = ordenados.map(s => Number(s.pctMod.toFixed(1)));
+    const maxPct = Math.max(100, ...pcts);
+
+    const linhaMetaPlugin = {
+      id: "linhaMeta100",
+      afterDatasetsDraw(chart) {
+        const { ctx, chartArea, scales } = chart;
+        if (!chartArea || !scales.y) return;
+        const y100 = scales.y.getPixelForValue(100);
+        if (y100 < chartArea.top || y100 > chartArea.bottom) return;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.setLineDash([5, 4]);
+        ctx.lineWidth = 1.4;
+        ctx.strokeStyle = pal.glow;
+        ctx.moveTo(chartArea.left, y100);
+        ctx.lineTo(chartArea.right, y100);
+        ctx.stroke();
+
+        ctx.fillStyle = pal.glow;
+        ctx.font = "800 9.5px Inter, sans-serif";
+        ctx.textAlign = "right";
+        ctx.fillText("Meta 100%", chartArea.right - 4, y100 - 4);
+        ctx.restore();
+      }
+    };
 
     if (charts.aderSup) charts.aderSup.destroy();
     charts.aderSup = new Chart(document.getElementById("chartAderenciaSupervisor"), {
       type: "bar",
-      plugins: [linhaMeta100Plugin],
       data: {
         labels: ordenados.map(s => s.supervisor.split(" ")[0]),
         datasets: [{
           label: "% Aderência",
-          data: valsPct,
-          backgroundColor: (c) => gradienteBarraVertical(c, valsPct[c.dataIndex] >= 100),
-          borderColor: valsPct.map(v => v >= 100 ? pal.emeraldLight : pal.roseLight),
-          borderWidth: 0.8,
-          borderRadius: 7,
-          borderSkipped: false
+          data: pcts,
+          backgroundColor: (c) => gradienteBarraVertical(c, pcts[c.dataIndex] >= 100),
+          borderColor: pcts.map(v => v >= 100 ? pal.emeraldLight : pal.roseLight),
+          borderWidth: 0.75,
+          borderRadius: 6
         }]
       },
+      plugins: [linhaMetaPlugin],
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        layout: { padding: { top: 24, right: 14, left: 6, bottom: 4 } },
+        layout: { padding: { top: 24, right: 12, left: 6, bottom: 4 } },
         plugins: {
           legend: { display: false },
-          linhaMeta100: {
-            enabled: true,
-            lineColor: pal.glow,
-            labelColor: pal.glow
-          },
           datalabels: {
             display: () => rotulosAtivos.aderSup,
             anchor: "end",
             align: "top",
-            offset: 4,
-            color: (c) => valsPct[c.dataIndex] >= 100 ? pal.emeraldLight : pal.roseLight,
+            offset: 3,
+            color: (c) => pcts[c.dataIndex] >= 100 ? pal.emeraldLight : pal.roseLight,
             font: { size: 9, weight: "800" },
             formatter: v => `${String(v).replace(".", ",")}%`
           },
@@ -4676,122 +5055,252 @@
         },
         scales: {
           x: {
-            border: { display: false },
-            ticks: { color: pal.textMuted, font: { size: 10 } },
-            grid: { display: false }
+            ticks: { color: pal.textMuted, font: { size: 10 }, padding: 6 },
+            grid: { display: false },
+            border: { display: false }
           },
           y: {
-            border: { display: false },
             beginAtZero: true,
-            suggestedMax: maxVal * 1.15,
-            ticks: { color: pal.textMuted, font: { size: 10 }, callback: v => `${v}%` },
-            grid: { display: false }
+            suggestedMax: maxPct * 1.18,
+            ticks: { color: pal.textMuted, font: { size: 10 }, padding: 8 },
+            grid: { display: false },
+            border: { display: false }
           }
         }
       }
     });
   }
 
-  function renderizarListaSupervisores(listaSupervisores, maiorSuperavitSup, maiorGapSup) {
-    const stSup = multiFiltros.supervisor;
-    const isUnicoSup = stSup.selecionados.size === 1;
-    const supUnico = isUnicoSup ? [...stSup.selecionados][0] : null;
-    const linhas = [...listaSupervisores].sort((a, b) => b.realMod - a.realMod);
-
-    const destaque = supUnico
-      ? linhas.find(x => x.supervisor === supUnico) || linhas[0]
-      : linhas[0];
-
+  function atualizarSpotlightSupervisor(supObj, listaSupervisores) {
     const imgEl = document.getElementById("supPhotoImg");
     const initEl = document.getElementById("supPhotoInitials");
+    const nameEl = document.getElementById("supSpotlightName");
+    const roleEl = document.getElementById("supSpotlightRole");
+    const metaEl = document.getElementById("supSpotlightMeta");
+    const valEl = document.getElementById("supSpotlightVal");
+    const badgeEl = document.getElementById("supSpotlightBadge");
 
-    if (destaque) {
-      const iniciais = destaque.supervisor.split(" ").slice(0, 2).map(p => p[0]).join("") || "SP";
-      const isSupSurplus = destaque.saldoMod >= 0;
-      document.getElementById("supSpotlightName").textContent = destaque.supervisor;
-      document.getElementById("supSpotlightRole").textContent = supUnico
-        ? `Supervisor Selecionado · ${isSupSurplus ? "Acima da Meta" : "Abaixo da Meta"}`
-        : `Maior Volume · ${isSupSurplus ? "Acima da Meta" : "Abaixo da Meta"}`;
-      const recDestaque = !isSupSurplus && destaque.esforcoRecSup > 0
-        ? ` · +${fmtDec1(destaque.esforcoRecSup)}% rec.`
-        : "";
-      document.getElementById("supSpotlightMeta").textContent =
-        `Saldo ${fmtSaldo(destaque.saldoMod)}${recDestaque} · Campo ${fmtSaldo(destaque.saldoCampo)} · Base ${fmtSaldo(destaque.saldoBase)}`;
-      document.getElementById("supSpotlightVal").textContent = `${fmtInt(destaque.realMod)} (${fmtSaldo(destaque.saldoMod)})`;
-      const spBadge = document.getElementById("supSpotlightBadge");
-      spBadge.textContent = fmtPct(destaque.pctMod);
-      spBadge.style.background = isSupSurplus ? "var(--bp-emerald)" : "var(--bp-rose)";
-
-      initEl.textContent = iniciais;
-      initEl.style.display = "inline";
+    if (!supObj) {
+      const totMeta = listaSupervisores.reduce((s, x) => s + x.metaMod, 0);
+      const totReal = listaSupervisores.reduce((s, x) => s + x.realMod, 0);
+      const pct = totMeta > 0 ? (totReal / totMeta) * 100 : 0;
+      const saldo = totReal - totMeta;
+      const isOk = saldo >= 0;
       imgEl.style.display = "none";
-      imgEl.onload = () => { imgEl.style.display = "block"; initEl.style.display = "none"; };
-      imgEl.onerror = () => { imgEl.style.display = "none"; initEl.style.display = "inline"; };
-      imgEl.src = obterCaminhoFotoSupervisor(destaque.supervisor);
+      initEl.style.display = "inline";
+      initEl.textContent = "SP";
+      nameEl.textContent = `Supervisão (${listaSupervisores.length} ativos)`;
+      roleEl.textContent = "Inspeções Campo & Base · Ellca";
+      metaEl.textContent = `Meta: ${fmtInt(totMeta)} · Saldo: ${fmtSaldo(saldo)}`;
+      valEl.textContent = `${fmtInt(totReal)} insp.`;
+      badgeEl.textContent = `${fmtPct(pct)} (${fmtSaldo(saldo)})`;
+      badgeEl.style.background = isOk ? "var(--bp-emerald)" : "var(--bp-rose)";
+      return;
     }
 
-    const wrap = document.getElementById("listaSupervisoresRight");
-    wrap.innerHTML = linhas.map(s => {
-      const iniciais = s.supervisor.split(" ").slice(0, 2).map(p => p[0]).join("") || "SP";
+    const iniciais = supObj.supervisor.split(" ").map(p => p[0]).slice(0, 2).join("");
+    const fotoSrc = obterCaminhoFotoSupervisor(supObj.supervisor);
+    initEl.textContent = iniciais;
+    initEl.style.display = "inline";
+    imgEl.style.display = "none";
+    imgEl.onload = () => { imgEl.style.display = "block"; initEl.style.display = "none"; };
+    imgEl.onerror = () => { imgEl.style.display = "none"; initEl.style.display = "inline"; };
+    imgEl.src = fotoSrc;
+
+    const isOk = supObj.saldoMod >= 0;
+    const recTxt = !isOk && supObj.esforcoRecSup > 0 ? ` · +${fmtDec1(supObj.esforcoRecSup)}% rec.` : "";
+
+    nameEl.textContent = supObj.supervisor;
+    roleEl.textContent = `Campo: ${fmtInt(supObj.realCampo)}/${fmtInt(supObj.metaCampo)} · Base: ${fmtInt(supObj.realBase)}/${fmtInt(supObj.metaBase)}`;
+    metaEl.textContent = `Meta: ${fmtInt(supObj.metaMod)} · Saldo: ${fmtSaldo(supObj.saldoMod)}${recTxt}`;
+    valEl.textContent = `${fmtInt(supObj.realMod)} insp.`;
+    badgeEl.textContent = `${fmtPct(supObj.pctMod)} (${fmtSaldo(supObj.saldoMod)})`;
+    badgeEl.style.background = isOk ? "var(--bp-emerald)" : "var(--bp-rose)";
+  }
+
+  function renderizarListaSupervisores(listaSupervisores, maiorSuperavitSup, maiorGapSup) {
+    const container = document.getElementById("listaSupervisoresRight");
+    const sups = [...listaSupervisores].sort((a, b) => b.realMod - a.realMod);
+
+    const selSet = multiFiltros.supervisor.selecionados;
+    const todosMarcados = selSet.size === 0 || selSet.size === multiFiltros.supervisor.disponiveis.length;
+    const unicoSel = !todosMarcados && selSet.size === 1 ? Array.from(selSet)[0] : "";
+
+    const supSelecionadoObj = unicoSel ? sups.find(s => s.supervisor === unicoSel) : null;
+    atualizarSpotlightSupervisor(supSelecionadoObj || null, sups);
+
+    container.innerHTML = sups.map(s => {
+      const iniciais = s.supervisor.split(" ").map(p => p[0]).slice(0, 2).join("");
       const fotoSrc = obterCaminhoFotoSupervisor(s.supervisor);
-      const isAtivo = stSup.selecionados.size < stSup.disponiveis.length && stSup.selecionados.has(s.supervisor);
-      const isSupSurplus = s.saldoMod >= 0;
-      const isMaiorSup = maiorSuperavitSup && s.supervisor === maiorSuperavitSup.supervisor;
-      const isMaiorGap = maiorGapSup && s.supervisor === maiorGapSup.supervisor;
-      const critBadge = isMaiorSup
-        ? `<span class="crit-tag maior-sup">★ Maior Sup.</span>`
-        : (isMaiorGap ? `<span class="crit-tag maior-gap">▼ Maior Gap</span>` : "");
+      const isOk = s.saldoMod >= 0;
+      const isActive = unicoSel === s.supervisor;
+
+      let critBadge = "";
+      if (maiorSuperavitSup && s.supervisor === maiorSuperavitSup.supervisor) {
+        critBadge = `<span class="crit-tag maior-sup">★ Top +</span>`;
+      } else if (maiorGapSup && s.supervisor === maiorGapSup.supervisor) {
+        critBadge = `<span class="crit-tag maior-gap">▼ Gap</span>`;
+      }
+
+      const recShort = !isOk && s.esforcoRecSup > 0 ? ` · +${fmtDec1(s.esforcoRecSup)}% rec.` : "";
 
       return `
-        <div class="sup-item ${isAtivo ? "active" : ""}" data-sup="${s.supervisor}">
-          <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+        <div class="sup-item ${isActive ? "active" : ""}" data-sup="${s.supervisor}">
+          <div style="display:flex; align-items:center; gap:9px; min-width:0;">
             <div class="sup-avatar">
-              <img src="${fotoSrc}" alt="${s.supervisor}" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
-              <span style="display:none;">${iniciais}</span>
+              <img src="${fotoSrc}" alt="" style="display:none;"
+                   onload="this.style.display='block'; this.nextElementSibling.style.display='none';"
+                   onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
+              <span>${iniciais}</span>
             </div>
             <div style="min-width:0;">
-              <div style="font-size:12px; font-weight:700; color:var(--bp-gelo); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+              <div style="font-size:11.5px; font-weight:800; color:var(--bp-gelo); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
                 ${s.supervisor}${critBadge}
               </div>
-              <div style="font-size:10px; color:var(--bp-muted);">
-                Meta: ${fmtInt(s.metaMod)} ·
-                <strong class="${isSupSurplus ? "c-emerald" : "c-rose"}">${fmtSaldo(s.saldoMod)}</strong>
-                ${!isSupSurplus && s.esforcoRecSup > 0 ? `<span class="c-rose"> (+${fmtDec1(s.esforcoRecSup)}% rec.)</span>` : ""}
-              </div>
+              <div style="font-size:10px; color:var(--bp-muted);">Meta: ${fmtInt(s.metaMod)} · Saldo: ${fmtSaldo(s.saldoMod)}${recShort}</div>
             </div>
           </div>
           <div style="text-align:right; flex-shrink:0;">
-            <div style="font-size:12px; font-weight:800; color:var(--bp-gelo);">${fmtInt(s.realMod)}</div>
-            <div style="font-size:10px; color:${isSupSurplus ? "var(--bp-emerald-bright)" : "var(--bp-rose-bright)"}; font-weight:800;">${fmtPct(s.pctMod)}</div>
+            <div style="font-size:11.5px; font-weight:900;">${fmtInt(s.realMod)}</div>
+            <div style="font-size:10px; font-weight:800;" class="${isOk ? "c-emerald" : "c-rose"}">${fmtPct(s.pctMod)}</div>
           </div>
         </div>
       `;
     }).join("");
 
-    wrap.querySelectorAll(".sup-item").forEach(row => {
-      row.addEventListener("click", () => {
-        const sup = row.getAttribute("data-sup");
-        if (stSup.selecionados.size === 1 && stSup.selecionados.has(sup)) {
-          stSup.selecionados = new Set(stSup.disponiveis.map(o => String(o.valor)));
+    container.querySelectorAll(".sup-item").forEach(el => {
+      el.addEventListener("click", () => {
+        const nome = el.getAttribute("data-sup");
+        const st = multiFiltros.supervisor;
+        const jaUnico = st.selecionados.size === 1 && st.selecionados.has(nome);
+
+        if (jaUnico) {
+          st.selecionados = new Set(st.disponiveis.map(o => String(o.valor)));
         } else {
-          stSup.selecionados = new Set([sup]);
+          st.selecionados = new Set([nome]);
         }
         sincronizarCheckboxesMulti("supervisor");
         atualizarDashboard();
       });
+
+      el.addEventListener("mouseenter", () => {
+        if (!unicoSel) {
+          const nome = el.getAttribute("data-sup");
+          const hovered = sups.find(x => x.supervisor === nome);
+          if (hovered) atualizarSpotlightSupervisor(hovered, sups);
+        }
+      });
+    });
+
+    container.addEventListener("mouseleave", () => {
+      if (!unicoSel) atualizarSpotlightSupervisor(null, sups);
     });
   }
 
+  function renderizarTabelaInspecoes(filtrados, modalidade, maiorSuperavitSup, maiorGapSup) {
+    const tbody = document.getElementById("tbodyInspecoes");
+    const tfoot = document.getElementById("tfootInspecoes");
+    document.getElementById("qtdLinhasTabela").textContent = `${filtrados.length} registros`;
+
+    const fracPeriodo = periodoDecorridoPct / 100;
+
+    const enriquecidos = filtrados.map(r => {
+      const mRef = modalidade === "CAMPO" ? r.metaCampo : (modalidade === "BASE" ? r.metaBase : r.metaTotal);
+      const rRef = modalidade === "CAMPO" ? r.realCampo : (modalidade === "BASE" ? r.realBase : r.realTotal);
+      const sRef = rRef - mRef;
+      return {
+        ...r,
+        saldoRef: sRef,
+        esforcoRecPct: calcularEsforcoRecuperacaoPct(mRef, rRef),
+        runRate: fracPeriodo > 0 ? rRef / fracPeriodo : rRef
+      };
+    });
+
+    const ordenados = [...enriquecidos].sort((a, b) => {
+      let va = a[sortColuna];
+      let vb = b[sortColuna];
+      if (typeof va === "string") {
+        return sortAsc ? va.localeCompare(vb) : vb.localeCompare(va);
+      }
+      return sortAsc ? va - vb : vb - va;
+    });
+
+    let tMC = 0, tRC = 0, tMB = 0, tRB = 0, tMT = 0, tRT = 0, tST = 0;
+
+    tbody.innerHTML = ordenados.map(r => {
+      tMC += r.metaCampo; tRC += r.realCampo;
+      tMB += r.metaBase;  tRB += r.realBase;
+      tMT += r.metaTotal; tRT += r.realTotal;
+      tST += r.saldoTotal;
+
+      const isSurplusLinha = r.saldoRef >= 0;
+      const chipCls = isSurplusLinha ? "status-atingida" : (r.pctTotal >= 80 ? "status-parcial" : "status-nao-atingida");
+
+      const isMaiorSup = maiorSuperavitSup && r.supervisor === maiorSuperavitSup.supervisor && r.saldoRef > 0;
+      const isMaiorGap = maiorGapSup && r.supervisor === maiorGapSup.supervisor && r.saldoRef < 0;
+      const rowCls = isMaiorSup ? "row-crit-surplus" : (isMaiorGap ? "row-crit-gap" : "");
+      const critHtml = isMaiorSup
+        ? `<span class="crit-tag maior-sup">Maior Sup.</span>`
+        : (isMaiorGap ? `<span class="crit-tag maior-gap">Maior Gap</span>` : "");
+
+      return `
+        <tr class="${rowCls}">
+          <td><strong>${r.mes}</strong></td>
+          <td><strong>${r.supervisor}</strong>${critHtml}</td>
+          <td class="num">${fmtInt(r.metaCampo)}</td>
+          <td class="num c-blue"><strong>${fmtInt(r.realCampo)}</strong></td>
+          <td class="num ${r.saldoCampo >= 0 ? "c-emerald" : "c-rose"}">${fmtPct(r.pctCampo)}</td>
+          <td class="num">${fmtInt(r.metaBase)}</td>
+          <td class="num c-blue"><strong>${fmtInt(r.realBase)}</strong></td>
+          <td class="num ${r.saldoBase >= 0 ? "c-emerald" : "c-rose"}">${fmtPct(r.pctBase)}</td>
+          <td class="num">${fmtInt(r.metaTotal)}</td>
+          <td class="num"><strong>${fmtInt(r.realTotal)}</strong></td>
+          <td class="num ${r.saldoTotal >= 0 ? "c-emerald" : "c-rose"}"><strong>${fmtPct(r.pctTotal)}</strong></td>
+          <td class="num ${r.saldoTotal >= 0 ? "c-emerald" : "c-rose"}"><strong>${fmtSaldo(r.saldoTotal)}</strong></td>
+          <td class="num ${r.esforcoRecPct > 0 ? "c-rose" : ""}">${r.esforcoRecPct > 0 ? `+${fmtDec1(r.esforcoRecPct)}%` : "0,0%"}</td>
+          <td class="num c-blue">${fmtDec1(r.runRate)}</td>
+          <td class="center"><span class="status-chip ${chipCls}">${isSurplusLinha ? "Superávit" : "Gap"}</span></td>
+        </tr>
+      `;
+    }).join("");
+
+    const pC = tMC > 0 ? (tRC / tMC) * 100 : 0;
+    const pB = tMB > 0 ? (tRB / tMB) * 100 : 0;
+    const pT = tMT > 0 ? (tRT / tMT) * 100 : 0;
+    const recTot = calcularEsforcoRecuperacaoPct(tMT, tRT);
+    const runTot = fracPeriodo > 0 ? tRT / fracPeriodo : tRT;
+
+    tfoot.innerHTML = `
+      <tr>
+        <td colspan="2">TOTAL CONSOLIDADO</td>
+        <td class="num">${fmtInt(tMC)}</td>
+        <td class="num c-blue">${fmtInt(tRC)}</td>
+        <td class="num ${tRC >= tMC ? "c-emerald" : "c-rose"}">${fmtPct(pC)}</td>
+        <td class="num">${fmtInt(tMB)}</td>
+        <td class="num c-blue">${fmtInt(tRB)}</td>
+        <td class="num ${tRB >= tMB ? "c-emerald" : "c-rose"}">${fmtPct(pB)}</td>
+        <td class="num">${fmtInt(tMT)}</td>
+        <td class="num">${fmtInt(tRT)}</td>
+        <td class="num ${tST >= 0 ? "c-emerald" : "c-rose"}">${fmtPct(pT)}</td>
+        <td class="num ${tST >= 0 ? "c-emerald" : "c-rose"}">${fmtSaldo(tST)}</td>
+        <td class="num ${recTot > 0 ? "c-rose" : ""}">${recTot > 0 ? `+${fmtDec1(recTot)}%` : "0,0%"}</td>
+        <td class="num c-blue">${fmtDec1(runTot)}</td>
+        <td class="center">${tST >= 0 ? "Superávit" : "Gap Negativo"}</td>
+      </tr>
+    `;
+  }
+
   document.querySelectorAll("thead th[data-sort]").forEach(th => {
-    th.addEventListener("click", () => {
+    th.addEventListener("click", (e) => {
+      if (e.target.closest(".info-tip")) return;
       const col = th.getAttribute("data-sort");
       if (sortColuna === col) {
         sortAsc = !sortAsc;
       } else {
         sortColuna = col;
-        sortAsc = ["mes", "supervisor", "status"].includes(col);
+        sortAsc = false;
       }
-      if (ultimoEstado && ultimoEstado.filtrados) {
+      if (ultimoEstado) {
         renderizarTabelaInspecoes(
           ultimoEstado.filtrados,
           ultimoEstado.modalidade,
@@ -4802,124 +5311,33 @@
     });
   });
 
-  function badgeStatusHtml(saldo, isMaiorSup = false, isMaiorGap = false) {
-    const baseChip = saldo >= 0
-      ? `<span class="status-chip status-atingida">Superávit</span>`
-      : `<span class="status-chip status-nao-atingida">Gap Negativo</span>`;
-    if (isMaiorSup) return `${baseChip}<span class="crit-tag maior-sup">★ Maior Sup.</span>`;
-    if (isMaiorGap) return `${baseChip}<span class="crit-tag maior-gap">▼ Maior Gap</span>`;
-    return baseChip;
-  }
-
-  function renderizarTabelaInspecoes(filtrados, modalidade, maiorSuperavitSup, maiorGapSup) {
-    const fracPeriodo = (ultimoEstado ? ultimoEstado.periodoDecorridoPct : periodoDecorridoPct) / 100;
-
-    const enriquecidas = filtrados.map(r => {
-      const metaRef = modalidade === "CAMPO" ? r.metaCampo : (modalidade === "BASE" ? r.metaBase : r.metaTotal);
-      const realRef = modalidade === "CAMPO" ? r.realCampo : (modalidade === "BASE" ? r.realBase : r.realTotal);
-      const saldoLinha = realRef - metaRef;
-      const esforcoRecPct = calcularEsforcoRecuperacaoPct(metaRef, realRef);
-      const runRate = fracPeriodo > 0 ? realRef / fracPeriodo : realRef;
-      return {
-        ...r,
-        saldoLinha,
-        esforcoRecPct,
-        runRate
-      };
-    });
-
-    const ordenadas = [...enriquecidas].sort((a, b) => {
-      const va = a[sortColuna];
-      const vb = b[sortColuna];
-      if (typeof va === "number" && typeof vb === "number") {
-        return sortAsc ? va - vb : vb - va;
-      }
-      return sortAsc
-        ? String(va || "").localeCompare(String(vb || ""))
-        : String(vb || "").localeCompare(String(va || ""));
-    });
-
-    document.getElementById("qtdLinhasTabela").textContent = `${ordenadas.length} registros`;
-
-    let tMC = 0, tRC = 0, tMB = 0, tRB = 0, tMT = 0, tRT = 0, tST = 0, tRR = 0;
-
-    document.getElementById("tbodyInspecoes").innerHTML = ordenadas.map(r => {
-      tMC += r.metaCampo; tRC += r.realCampo;
-      tMB += r.metaBase;  tRB += r.realBase;
-      tMT += r.metaTotal; tRT += r.realTotal;
-      tST += r.saldoTotal;
-      tRR += r.runRate;
-
-      const isMaiorSup = maiorSuperavitSup && r.supervisor === maiorSuperavitSup.supervisor && r.saldoLinha > 0;
-      const isMaiorGap = maiorGapSup && r.supervisor === maiorGapSup.supervisor && r.saldoLinha < 0;
-      const rowClass = isMaiorSup ? "row-crit-surplus" : (isMaiorGap ? "row-crit-gap" : "");
-
-      return `
-        <tr class="${rowClass}">
-          <td>${r.mes}</td>
-          <td><strong>${r.supervisor}</strong></td>
-          <td class="num">${fmtInt(r.metaCampo)}</td>
-          <td class="num">${fmtInt(r.realCampo)}</td>
-          <td class="num ${r.saldoCampo >= 0 ? "c-emerald" : "c-rose"}" style="font-weight:700;">${fmtPct(r.pctCampo)}</td>
-          <td class="num">${fmtInt(r.metaBase)}</td>
-          <td class="num">${fmtInt(r.realBase)}</td>
-          <td class="num ${r.saldoBase >= 0 ? "c-emerald" : "c-rose"}" style="font-weight:700;">${fmtPct(r.pctBase)}</td>
-          <td class="num">${fmtInt(r.metaTotal)}</td>
-          <td class="num" style="font-weight:800;">${fmtInt(r.realTotal)}</td>
-          <td class="num ${r.saldoTotal >= 0 ? "c-emerald" : "c-rose"}" style="font-weight:800;">${fmtPct(r.pctTotal)}</td>
-          <td class="num ${r.saldoTotal >= 0 ? "c-emerald" : "c-rose"}" style="font-weight:800;">${fmtSaldo(r.saldoTotal)}</td>
-          <td class="num ${r.esforcoRecPct > 0 ? "c-rose" : "c-muted"}" style="font-weight:700;">
-            ${r.esforcoRecPct > 0 ? `+${fmtDec1(r.esforcoRecPct)}%` : "0,0%"}
-          </td>
-          <td class="num c-blue" style="font-weight:700;">${fmtDec1(r.runRate)}</td>
-          <td class="center">${badgeStatusHtml(r.saldoLinha, isMaiorSup, isMaiorGap)}</td>
-        </tr>
-      `;
-    }).join("");
-
-    const pC = tMC > 0 ? (tRC / tMC) * 100 : 0;
-    const pB = tMB > 0 ? (tRB / tMB) * 100 : 0;
-    const pT = tMT > 0 ? (tRT / tMT) * 100 : 0;
-    const recTotal = calcularEsforcoRecuperacaoPct(
-      modalidade === "CAMPO" ? tMC : (modalidade === "BASE" ? tMB : tMT),
-      modalidade === "CAMPO" ? tRC : (modalidade === "BASE" ? tRB : tRT)
-    );
-
-    document.getElementById("tfootInspecoes").innerHTML = `
-      <tr>
-        <td colspan="2">TOTAL GERAL</td>
-        <td class="num">${fmtInt(tMC)}</td>
-        <td class="num">${fmtInt(tRC)}</td>
-        <td class="num ${tRC >= tMC ? "c-emerald" : "c-rose"}">${fmtPct(pC)}</td>
-        <td class="num">${fmtInt(tMB)}</td>
-        <td class="num">${fmtInt(tRB)}</td>
-        <td class="num ${tRB >= tMB ? "c-emerald" : "c-rose"}">${fmtPct(pB)}</td>
-        <td class="num">${fmtInt(tMT)}</td>
-        <td class="num">${fmtInt(tRT)}</td>
-        <td class="num ${tST >= 0 ? "c-emerald" : "c-rose"}">${fmtPct(pT)}</td>
-        <td class="num ${tST >= 0 ? "c-emerald" : "c-rose"}">${fmtSaldo(tST)}</td>
-        <td class="num ${recTotal > 0 ? "c-rose" : ""}">${recTotal > 0 ? `+${fmtDec1(recTotal)}%` : "0,0%"}</td>
-        <td class="num c-blue">${fmtDec1(tRR)}</td>
-        <td class="center">${badgeStatusHtml(tST)}</td>
-      </tr>
-    `;
-  }
-
   document.querySelectorAll("#seletorSerie .seg-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       document.querySelectorAll("#seletorSerie .seg-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
       serieAtiva = btn.getAttribute("data-serie");
-      atualizarDashboard();
+      if (ultimoEstado) {
+        renderizarGraficoPrincipal(
+          ultimoEstado.filtrados,
+          ultimoEstado.listaSupervisores,
+          ultimoEstado.modalidade,
+          ultimoEstado.realizadoExibido,
+          ultimoEstado.aderenciaExibida,
+          ultimoEstado.saldoExibido,
+          ultimoEstado.runRateProjetado
+        );
+      }
     });
   });
 
   document.querySelectorAll("[data-chart-label]").forEach(btn => {
-    const key = btn.getAttribute("data-chart-label");
     btn.addEventListener("click", () => {
+      const key = btn.getAttribute("data-chart-label");
       rotulosAtivos[key] = !rotulosAtivos[key];
       btn.classList.toggle("off", !rotulosAtivos[key]);
-      atualizarDashboard();
+
+      const chartObj = charts[key];
+      if (chartObj) chartObj.update();
     });
   });
 
@@ -4928,100 +5346,61 @@
     atualizarTextoIA();
   });
 
-  document.getElementById("btnAtualizarDados").addEventListener("click", carregarDados);
-
-  document.getElementById("btnToggleMenu").addEventListener("click", () => {
-    const hidden = document.body.classList.toggle("menu-hidden");
-    document.getElementById("iconToggleMenuWrap").innerHTML = hidden ? SVG_ICONS.eye : SVG_ICONS.eyeOff;
-    document.getElementById("txtToggleMenu").textContent = hidden ? "MOSTRAR MENU" : "OCULTAR MENU";
-  });
-
-  /**
-   * Exportação CSV com bloco de metadados, filtros ativos, ritmo do período,
-   * origem dos dados e colunas calculadas prontas para Excel / Power BI.
-   */
   document.getElementById("btnExportarCSV").addEventListener("click", () => {
-    if (!ultimoEstado || !ultimoEstado.filtrados.length) {
-      mostrarToast("Sem dados para exportar.");
-      return;
-    }
-
+    if (!ultimoEstado || !ultimoEstado.filtrados.length) return;
     const {
-      filtrados, modalidade, periodoDecorridoPct: pDec,
-      metaProporcional: mProp, runRateProjetado: rRate,
-      qtdSupAcima: qAcima, qtdSupTotal: qTotal,
-      maiorSuperavitSup: mSup, maiorGapSup: mGap
+      filtrados, periodoDecorridoPct: pDec, metaProporcional: mProp, runRateProjetado: rRate,
+      esforcoRecuperacaoGeral: eRecGeral, qtdSupAcima: qAcima, qtdSupTotal: qTotal
     } = ultimoEstado;
 
-    const agora = new Date();
-    const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-
-    const metaBloco = [
-      [esc("RELATÓRIO"), esc("Gestão Ellca — Painel Gerencial de Inspeções (Campo & Base)")].join(";"),
-      [esc("DATA/HORA EXPORTAÇÃO"), esc(`${agora.toLocaleDateString("pt-BR")} ${agora.toLocaleTimeString("pt-BR")}`)].join(";"),
-      [esc("ORIGEM DOS DADOS"), esc(origemDadosAtual)].join(";"),
-      [esc("ÚLTIMA SINCRONIZAÇÃO"), esc(ultimaSincronizacaoStr)].join(";"),
-      [esc("FILTRO ANO"), esc(document.getElementById("msLabel_ano").textContent)].join(";"),
-      [esc("FILTRO MÊS"), esc(document.getElementById("msLabel_mes").textContent)].join(";"),
-      [esc("FILTRO SUPERVISOR"), esc(document.getElementById("msLabel_supervisor").textContent)].join(";"),
-      [esc("FILTRO VISÃO/TIPO"), esc(document.getElementById("filtroModalidade").selectedOptions[0].text)].join(";"),
-      [esc("FILTRO STATUS"), esc(document.getElementById("filtroStatus").selectedOptions[0].text)].join(";"),
-      [esc("% PERÍODO DECORRIDO"), esc(`${fmtDec1(pDec)}%`)].join(";"),
-      [esc("META PROPORCIONAL"), esc(fmtDec1(mProp))].join(";"),
-      [esc("RUN-RATE PROJETADO"), esc(fmtDec1(rRate))].join(";"),
-      [esc("SUPERVISORES ACIMA DA META"), esc(`${qAcima} de ${qTotal}`)].join(";"),
-      [esc("MAIOR SUPERÁVIT"), esc(mSup ? `${mSup.supervisor} (${fmtSaldo(mSup.saldoMod)})` : "Nenhum")].join(";"),
-      [esc("MAIOR GAP NEGATIVO"), esc(mGap ? `${mGap.supervisor} (${fmtSaldo(mGap.saldoMod)})` : "Nenhum")].join(";"),
-      ""
-    ];
-
-    const headers = [
-      "Ano", "Mês", "Supervisor",
-      "Meta Campo", "Realizado Campo", "% Campo", "Saldo Campo", "% Rec. Campo",
-      "Meta Base", "Realizado Base", "% Base", "Saldo Base", "% Rec. Base",
-      "Meta Total", "Realizado Total", "% Total", "Saldo Total", "% Rec. Total",
-      "Meta Prop. Período", "Run-Rate Projetado", "Status", "Destaque Crítico"
-    ];
-
     const frac = pDec / 100;
-    const rows = filtrados.map(r => {
-      const recC = calcularEsforcoRecuperacaoPct(r.metaCampo, r.realCampo);
-      const recB = calcularEsforcoRecuperacaoPct(r.metaBase, r.realBase);
-      const recT = calcularEsforcoRecuperacaoPct(r.metaTotal, r.realTotal);
-      const metaRef = modalidade === "CAMPO" ? r.metaCampo : (modalidade === "BASE" ? r.metaBase : r.metaTotal);
-      const realRef = modalidade === "CAMPO" ? r.realCampo : (modalidade === "BASE" ? r.realBase : r.realTotal);
-      const metaPropRow = metaRef * frac;
-      const runRateRow = frac > 0 ? realRef / frac : realRef;
+    const metaLinhas = [
+      `# GESTAO ELLCA - PAINEL GERENCIAL DE INSPECOES (CAMPO & BASE)`,
+      `# Exportado em: ${new Date().toLocaleString("pt-BR")} | Origem: ${origemDadosAtual}`,
+      `# Filtros -> Ano: ${document.getElementById("msLabel_ano").textContent} | Mes: ${document.getElementById("msLabel_mes").textContent} | Supervisor: ${document.getElementById("msLabel_supervisor").textContent} | Visao: ${document.getElementById("filtroModalidade").value} | Status: ${document.getElementById("filtroStatus").value}`,
+      `# Parametros Ritmo -> % Periodo Decorrido: ${pDec}% | Meta Proporcional: ${mProp.toFixed(1)} | Run-Rate Projetado: ${rRate.toFixed(1)} | Supervisores >= Meta: ${qAcima}/${qTotal} | Esforco Recuperacao Global: +${eRecGeral.toFixed(1)}%`
+    ];
 
-      let destaque = "Normal";
-      if (mSup && r.supervisor === mSup.supervisor && (realRef - metaRef) > 0) destaque = "Maior Superávit";
-      if (mGap && r.supervisor === mGap.supervisor && (realRef - metaRef) < 0) destaque = "Maior Gap Negativo";
-
+    const header = ["Ano", "Mes", "Supervisor", "Meta_Campo", "Real_Campo", "Pct_Campo", "Meta_Base", "Real_Base", "Pct_Base", "Meta_Total", "Real_Total", "Pct_Total", "Saldo_Total", "Pct_Esforco_Recuperacao", "Run_Rate_Projetado", "Status"];
+    const linhas = filtrados.map(r => {
+      const rr = frac > 0 ? r.realTotal / frac : r.realTotal;
       return [
-        r.ano, r.mes, r.supervisor,
-        r.metaCampo, r.realCampo, fmtDec1(r.pctCampo), r.saldoCampo, fmtDec1(recC),
-        r.metaBase, r.realBase, fmtDec1(r.pctBase), r.saldoBase, fmtDec1(recB),
-        r.metaTotal, r.realTotal, fmtDec1(r.pctTotal), r.saldoTotal, fmtDec1(recT),
-        fmtDec1(metaPropRow), fmtDec1(runRateRow), r.status, destaque
-      ].map(esc).join(";");
+        r.ano, r.mes, `"${r.supervisor}"`,
+        r.metaCampo, r.realCampo, r.pctCampo.toFixed(1),
+        r.metaBase, r.realBase, r.pctBase.toFixed(1),
+        r.metaTotal, r.realTotal, r.pctTotal.toFixed(1),
+        r.saldoTotal, r.esforcoRecPct.toFixed(1), rr.toFixed(1),
+        r.saldoTotal >= 0 ? "Superavit" : "Gap Negativo"
+      ].join(";");
     });
 
-    const csvContent = "\uFEFF" + [...metaBloco, headers.map(esc).join(";"), ...rows].join("\n");
-    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    const csv = "\uFEFF" + [...metaLinhas, header.join(";"), ...linhas].join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `Inspecoes_Ellca_Campo_Base_${agora.toISOString().slice(0, 10)}.csv`;
+    a.download = `inspecoes_campo_base_ellca_${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
     URL.revokeObjectURL(url);
-    mostrarToast("CSV exportado com metadados, filtros ativos e colunas calculadas.");
+    mostrarToast("CSV exportado com metadados, filtros e colunas calculadas.");
   });
+
+  document.getElementById("btnAtualizarDados").addEventListener("click", carregarDados);
 
   document.getElementById("btnSuporteFooter").addEventListener("click", (e) => {
     e.preventDefault();
-    mostrarToast("Suporte Técnico Ellca — TI / Operações");
+    mostrarToast("Suporte Técnico Ellca: acione a coordenação de TI / BI operacional.");
   });
 
+  let menuOculto = false;
+  document.getElementById("btnToggleMenu").addEventListener("click", () => {
+    menuOculto = !menuOculto;
+    document.body.classList.toggle("menu-hidden", menuOculto);
+    document.getElementById("iconToggleMenuWrap").innerHTML = menuOculto ? SVG_ICONS.eye : SVG_ICONS.eyeOff;
+    document.getElementById("txtToggleMenu").textContent = menuOculto ? "EXIBIR MENU" : "OCULTAR MENU";
+  });
+
+  configurarGuiaExplicativo();
   carregarDados();
 </script>
 </body>

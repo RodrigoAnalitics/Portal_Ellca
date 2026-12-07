@@ -1728,75 +1728,6 @@
     .c-emerald { color: var(--bp-emerald-glow) !important; }
     .c-rose    { color: var(--bp-rose) !important; }
 
-    /* ================= PAINEL LOOKER STUDIO ================= */
-    .looker-gerencial-section { display: block; }
-    .looker-gerencial-section.collapsed .looker-frame-container { display: none; }
-
-    .looker-header-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    .looker-gerencial-section.collapsed .looker-header-bar { margin-bottom: 0; }
-
-    .looker-title-group {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-    }
-
-    .looker-icon-badge {
-      width: 36px;
-      height: 36px;
-      border-radius: var(--radius-md);
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid var(--bp-borda-azul);
-      color: var(--bp-azul-glow);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 15px;
-      flex-shrink: 0;
-    }
-
-    .looker-controls-group {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .looker-frame-container {
-      position: relative;
-      width: 100%;
-      height: 78vh;
-      min-height: 620px;
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      background: var(--bp-surface-solid);
-      border: 1px solid var(--bp-borda-azul);
-    }
-
-    .looker-frame-container iframe {
-      width: 100%;
-      height: 100%;
-      border: 0;
-      display: block;
-    }
-
-    .looker-gerencial-section:fullscreen {
-      background: var(--bp-black);
-      padding: 16px;
-    }
-
-    .looker-gerencial-section:fullscreen .looker-frame-container {
-      height: calc(100vh - 96px);
-    }
-
     /* ================= DRAWER PORTAL ================= */
     .drawer-backdrop {
       position: fixed;
@@ -2153,7 +2084,6 @@
 
     @media (max-width: 680px) {
       .filters-grid-top { grid-template-columns: repeat(2, 1fr); }
-      .looker-frame-container { height: 68vh; min-height: 460px; }
     }
   </style>
 </head>
@@ -2314,10 +2244,6 @@
         <button type="button" class="hero-btn gelo-solid" id="btnBaixarPlanilha">
           <i class="fa-solid fa-file-csv"></i> EXPORTAR CSV
         </button>
-
-        <a href="#secLookerGerencial" class="hero-btn" id="btnIrLookerGerencial">
-          <i class="fa-solid fa-display"></i> LOOKER GERENCIAL
-        </a>
 
         <button type="button" class="hero-btn" id="btnToggleMenu">
           <i class="fa-solid fa-eye-slash" id="iconToggleMenu"></i>
@@ -2843,60 +2769,6 @@
       </div>
     </div>
 
-    <!-- 8. PAINEL INTEGRADO LOOKER STUDIO — DASHBOARD GERENCIAL -->
-    <section class="looker-gerencial-section" id="secLookerGerencial">
-      <div class="card-3d-wrap">
-        <div class="card-surface chart-card">
-          <div class="card-body">
-            <div class="looker-header-bar">
-              <div class="looker-title-group">
-                <span class="looker-icon-badge">
-                  <i class="fa-solid fa-crown"></i>
-                </span>
-                <div>
-                  <div class="card-header-title" style="display:flex; align-items:center; gap:8px;">
-                    <span>Dashboard Gerencial Consolidado — Looker Studio</span>
-                    <span class="module-pill" style="padding:2px 9px; font-size:9.5px;">
-                      <span class="dot"></span> BI GERENCIAL
-                    </span>
-                  </div>
-                  <div class="card-header-sub" style="margin-top:2px;">
-                    Visualização executiva interativa integrada diretamente à tela de Faturamento Gerencial
-                  </div>
-                </div>
-              </div>
-
-              <div class="looker-controls-group">
-                <button type="button" class="hero-btn" id="btnReloadLooker" title="Recarregar relatório Looker Studio">
-                  <i class="fa-solid fa-rotate"></i> RECARREGAR BI
-                </button>
-                <button type="button" class="hero-btn" id="btnToggleLookerBox" title="Recolher ou expandir painel Looker">
-                  <i class="fa-solid fa-chevron-up" id="iconToggleLookerBox"></i>
-                  <span id="txtToggleLookerBox">RECOLHER</span>
-                </button>
-                <button type="button" class="hero-btn" id="btnFullscreenLooker" title="Abrir Looker em Tela Cheia">
-                  <i class="fa-solid fa-expand"></i> TELA CHEIA
-                </button>
-                <a href="https://datastudio.google.com/u/0/reporting/4b7c0acb-cc34-4ca8-b97b-214087f992b5/page/p_7j6wdmil3d"
-                   target="_blank" rel="noopener noreferrer" class="hero-btn amber-outline" title="Abrir relatório no Looker Studio">
-                  <i class="fa-solid fa-arrow-up-right-from-square"></i> ABRIR NO LOOKER
-                </a>
-              </div>
-            </div>
-
-            <div class="looker-frame-container">
-              <iframe
-                id="iframeLookerGerencial"
-                src="https://datastudio.google.com/embed/reporting/4b7c0acb-cc34-4ca8-b97b-214087f992b5/page/p_7j6wdmil3d"
-                allowfullscreen
-                sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox">
-              </iframe>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- 9. RODAPÉ OFICIAL -->
     <footer class="ellca-official-footer">
       <span class="footer-system-text">
@@ -3304,7 +3176,7 @@
     if (!nome) return "";
     if (FOTOS_SUPERVISORES[nome]) return FOTOS_SUPERVISORES[nome];
     const slug = nome
-      .normalize("NFD").replace(/[̀-ͯ]/g, "")
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
       .toLowerCase().trim().replace(/[^a-z0-9]+/g, "_");
     return `img/supervisores/${slug}.jpg`;
   }
@@ -3651,8 +3523,7 @@
         ].map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(";");
       });
 
-      const csv = "﻿" + [cabecalho.join(";"), ...linhas].join("
-");
+      const csv = "\uFEFF" + [cabecalho.join(";"), ...linhas].join("\n");
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -3667,54 +3538,6 @@
       alert("Suporte TI / BI Ellca — Portal Gerencial v3.5.0");
     });
   }
-
-  function configurarLookerGerencial() {
-    const secLooker = document.getElementById("secLookerGerencial");
-    const iframeLooker = document.getElementById("iframeLookerGerencial");
-    const btnReload = document.getElementById("btnReloadLooker");
-    const btnToggleBox = document.getElementById("btnToggleLookerBox");
-    const iconToggleBox = document.getElementById("iconToggleLookerBox");
-    const txtToggleBox = document.getElementById("txtToggleLookerBox");
-    const btnFullscreen = document.getElementById("btnFullscreenLooker");
-    const btnIrLooker = document.getElementById("btnIrLookerGerencial");
-
-    btnReload?.addEventListener("click", () => {
-      if (iframeLooker) iframeLooker.src = iframeLooker.src;
-    });
-
-    btnToggleBox?.addEventListener("click", () => {
-      const recolhido = secLooker.classList.toggle("collapsed");
-      if (recolhido) {
-        iconToggleBox.className = "fa-solid fa-chevron-down";
-        txtToggleBox.textContent = "EXPANDIR";
-      } else {
-        iconToggleBox.className = "fa-solid fa-chevron-up";
-        txtToggleBox.textContent = "RECOLHER";
-      }
-    });
-
-    btnFullscreen?.addEventListener("click", () => {
-      if (!secLooker) return;
-      secLooker.classList.remove("collapsed");
-      if (iconToggleBox) iconToggleBox.className = "fa-solid fa-chevron-up";
-      if (txtToggleBox) txtToggleBox.textContent = "RECOLHER";
-
-      if (!document.fullscreenElement) {
-        secLooker.requestFullscreen?.();
-      } else {
-        document.exitFullscreen?.();
-      }
-    });
-
-    btnIrLooker?.addEventListener("click", (e) => {
-      e.preventDefault();
-      secLooker.classList.remove("collapsed");
-      if (iconToggleBox) iconToggleBox.className = "fa-solid fa-chevron-up";
-      if (txtToggleBox) txtToggleBox.textContent = "RECOLHER";
-      secLooker.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-  }
-  configurarLookerGerencial();
 
   const backdrop = document.getElementById("drawerBackdrop");
   const pDrawer = document.getElementById("portalDrawer");
@@ -3920,36 +3743,44 @@
     }
   }
 
+  let filtrosInicializados = false;
+  let ultimasOpcoesFiltros = { processos: [], anos: [], supervisores: [], tipos: [], procPadrao: [], anoPadrao: [] };
+
   function popularFiltros() {
     const processos = [...new Set(rawFaturamento.map(r => r.processo).filter(Boolean))].sort();
     const anos = [...new Set(rawFaturamento.map(r => r.ano))].sort((a, b) => b - a);
     const supervisores = [...new Set(rawFaturamento.map(r => r.supervisor).filter(Boolean))].sort();
     const tipos = [...new Set(rawFaturamento.map(r => r.tipo).filter(Boolean))].sort();
 
-    configurarDropdownsMultiSelect();
-
     const procPadrao = processos.includes("SUSTENTAÇÃO") ? ["SUSTENTAÇÃO"] : processos;
-    renderizarOpcoesMulti("processo", processos.map(p => ({ valor: p, rotulo: p })), procPadrao);
-
     const anoPadrao = anos.length ? [anos[0]] : [];
-    renderizarOpcoesMulti("ano", anos.map(a => ({ valor: a, rotulo: String(a) })), anoPadrao);
+    ultimasOpcoesFiltros = { processos, anos, supervisores, tipos, procPadrao, anoPadrao };
 
+    if (!filtrosInicializados) {
+      configurarDropdownsMultiSelect();
+
+      document.getElementById("buscaRapida").addEventListener("input", atualizarDashboard);
+
+      document.getElementById("btnLimparFiltros").addEventListener("click", () => {
+        const { processos: pList, anos: aList, supervisores: sList, tipos: tList, procPadrao: pDef, anoPadrao: aDef } = ultimasOpcoesFiltros;
+        renderizarOpcoesMulti("processo", pList.map(p => ({ valor: p, rotulo: p })), pDef);
+        renderizarOpcoesMulti("ano", aList.map(a => ({ valor: a, rotulo: String(a) })), aDef);
+        renderizarOpcoesMulti("supervisor", sList.map(s => ({ valor: s, rotulo: s })));
+        renderizarOpcoesMulti("tipo", tList.map(t => ({ valor: t, rotulo: t })));
+        atualizarOpcoesMes(true);
+        document.getElementById("buscaRapida").value = "";
+        atualizarDashboard();
+      });
+
+      filtrosInicializados = true;
+    }
+
+    renderizarOpcoesMulti("processo", processos.map(p => ({ valor: p, rotulo: p })), procPadrao);
+    renderizarOpcoesMulti("ano", anos.map(a => ({ valor: a, rotulo: String(a) })), anoPadrao);
     renderizarOpcoesMulti("supervisor", supervisores.map(s => ({ valor: s, rotulo: s })));
     renderizarOpcoesMulti("tipo", tipos.map(t => ({ valor: t, rotulo: t })));
 
     atualizarOpcoesMes(true);
-
-    document.getElementById("buscaRapida").addEventListener("input", atualizarDashboard);
-
-    document.getElementById("btnLimparFiltros").addEventListener("click", () => {
-      renderizarOpcoesMulti("processo", processos.map(p => ({ valor: p, rotulo: p })), procPadrao);
-      renderizarOpcoesMulti("ano", anos.map(a => ({ valor: a, rotulo: String(a) })), anoPadrao);
-      renderizarOpcoesMulti("supervisor", supervisores.map(s => ({ valor: s, rotulo: s })));
-      renderizarOpcoesMulti("tipo", tipos.map(t => ({ valor: t, rotulo: t })));
-      atualizarOpcoesMes(true);
-      document.getElementById("buscaRapida").value = "";
-      atualizarDashboard();
-    });
   }
 
   function atualizarOpcoesMes(selecionarMaisRecente = false) {

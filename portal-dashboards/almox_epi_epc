@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestão Ellca • Dashboard Gerencial EPI / EPC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg-canvas: #040711;
+      --bg-surface: rgba(10, 16, 30, 0.86);
+      --bg-surface-elevated: rgba(15, 23, 42, 0.94);
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-accent: rgba(59, 130, 246, 0.36);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-blue: #3b82f6;
+      --accent-cyan: #22d3ee;
+      --accent-emerald: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-rose: #f43f5e;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-card: 0 14px 34px rgba(0, 0, 0, 0.52);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100dvh;
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 12% 0%, rgba(30, 64, 175, 0.24) 0%, transparent 65%),
+        radial-gradient(ellipse 65% 45% at 88% 8%, rgba(6, 182, 212, 0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 80% 55% at 50% 100%, rgba(15, 23, 42, 0.72) 0%, transparent 75%);
+      color: var(--text-primary);
+      padding: 18px clamp(12px, 2vw, 28px) 28px;
+    }
+
+    .app-shell {
+      max-width: 1680px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Topbar & Hero */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(16px);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1d4ed8, #06b6d4);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 14px;
+      color: #fff;
+      box-shadow: 0 0 18px rgba(59, 130, 246, 0.35);
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.25px;
+      text-transform: uppercase;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: #6ee7b7;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 8px #34d399;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      height: 34px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.18s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--border-accent);
+      background: rgba(30, 41, 59, 0.95);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, #1d4ed8, #3b82f6);
+      border-color: rgba(191, 219, 254, 0.55);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 6px 18px rgba(59, 130, 246, 0.38);
+    }
+
+    .btn-ai {
+      background: linear-gradient(90deg, rgba(6, 182, 212, 0.2), rgba(59, 130, 246, 0.25));
+      border-color: rgba(34, 211, 238, 0.45);
+      color: #cffafe;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      padding: 14px 16px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.45px;
+      color: var(--text-secondary);
+    }
+
+    .field select,
+    .field input {
+      height: 36px;
+      padding: 0 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: rgba(4, 8, 18, 0.92);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      outline: none;
+    }
+
+    .field select:focus,
+    .field input:focus {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 12px;
+    }
+
+    .kpi-card {
+      position: relative;
+      padding: 16px 18px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(160deg, rgba(15, 23, 42, 0.92), rgba(6, 10, 20, 0.96));
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 3.5px;
+      background: var(--kpi-accent, var(--accent-blue));
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.45px;
+      color: var(--text-secondary);
+    }
+
+    .kpi-value {
+      font-size: clamp(20px, 2.2vw, 28px);
+      font-weight: 800;
+      margin-top: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-meta {
+      margin-top: 6px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Main Content Layout */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    @media (max-width: 1180px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      border-radius: var(--radius-lg);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .panel-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.35px;
+    }
+
+    .panel-sub {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    .charts-subgrid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .charts-subgrid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .chart-box {
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: rgba(5, 9, 19, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      min-height: 250px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .chart-box h4 {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.35px;
+    }
+
+    .chart-canvas-wrap {
+      position: relative;
+      flex: 1;
+      min-height: 195px;
+    }
+
+    /* AI Executive Copilot */
+    .ai-box {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ai-summary-card {
+      padding: 13px 14px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(145deg, rgba(6, 182, 212, 0.09), rgba(29, 78, 216, 0.11));
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #e2e8f0;
+    }
+
+    .ai-insights-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ai-insights-list li {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(5, 9, 19, 0.82);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      font-size: 12px;
+      line-height: 1.45;
+      color: #cbd5e1;
+    }
+
+    .ai-insights-list li strong {
+      color: #f8fafc;
+    }
+
+    .ai-chat-log {
+      max-height: 230px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      background: rgba(4, 7, 15, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .msg {
+      padding: 9px 11px;
+      border-radius: 9px;
+      font-size: 12px;
+      line-height: 1.48;
+      white-space: pre-line;
+    }
+
+    .msg-user {
+      align-self: flex-end;
+      background: rgba(59, 130, 246, 0.24);
+      border: 1px solid rgba(96, 165, 250, 0.4);
+      color: #eff6ff;
+      max-width: 88%;
+    }
+
+    .msg-ai {
+      align-self: flex-start;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(34, 211, 238, 0.28);
+      color: #e2e8f0;
+      max-width: 95%;
+    }
+
+    .ai-input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .ai-input-row input {
+      flex: 1;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: rgba(4, 8, 18, 0.92);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      outline: none;
+    }
+
+    .ai-input-row input:focus {
+      border-color: var(--accent-cyan);
+    }
+
+    .quick-prompts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip-btn {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: rgba(15, 23, 42, 0.75);
+      color: #cbd5e1;
+      font-size: 11px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--accent-cyan);
+      color: #cffafe;
+    }
+
+    /* Data Table */
+    .table-wrap {
+      overflow: auto;
+      max-height: 460px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: rgba(4, 8, 18, 0.82);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    thead th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: #0b1222;
+      color: var(--text-secondary);
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    thead th:hover {
+      color: var(--text-primary);
+    }
+
+    tbody td {
+      padding: 9px 12px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+      color: #e2e8f0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    tbody tr:hover {
+      background: rgba(59, 130, 246, 0.08);
+    }
+
+    .num {
+      text-align: right;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .badge-ruptura {
+      background: rgba(244, 63, 94, 0.16);
+      color: #fda4af;
+      border: 1px solid rgba(244, 63, 94, 0.35);
+    }
+
+    .badge-critico {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .badge-saudavel {
+      background: rgba(16, 185, 129, 0.15);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .badge-sem-custo {
+      background: rgba(148, 163, 184, 0.14);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+    }
+
+    /* Modal / Import Drawer */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(2, 6, 15, 0.78);
+      backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 720px;
+      border-radius: var(--radius-lg);
+      background: #091020;
+      border: 1px solid var(--border-accent);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-card textarea {
+      width: 100%;
+      min-height: 210px;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: #040711;
+      color: #e2e8f0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      resize: vertical;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .footer-note {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand-badge">EL</div>
+        <div>
+          <div class="brand-title">Gestão Ellca • Almoxarifado EPI &amp; EPC</div>
+          <div class="brand-sub" id="datasetInfo">Aba EPI_EPC • Base gerencial de estoque, ruptura e valor imobilizado</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span class="status-pill"><span class="status-dot"></span>Painel Gerencial Ativo</span>
+        <div class="topbar-actions">
+          <button class="btn btn-ai" id="btnImportarDados" type="button">Importar CSV / Colar Planilha</button>
+          <button class="btn" id="btnExportarCsv" type="button">Exportar Visão (CSV)</button>
+          <button class="btn btn-primary" id="btnLimparFiltros" type="button">Resetar Filtros</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="filter-bar" aria-label="Filtros do Dashboard">
+      <div class="field">
+        <label for="filtroFamilia">Família de Material</label>
+        <select id="filtroFamilia">
+          <option value="TODAS">Todas as famílias</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="filtroStatus">Status de Cobertura</label>
+        <select id="filtroStatus">
+          <option value="TODOS">Todos os status</option>
+          <option value="RUPTURA">Ruptura (Estoque = 0)</option>
+          <option value="CRITICO">Baixo / Crítico (1 a 3 un.)</option>
+          <option value="SAUDAVEL">Saudável (4+ un.)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="filtroCusto">Qualidade de Custo</label>
+        <select id="filtroCusto">
+          <option value="TODOS">Todos os itens</option>
+          <option value="COM_CUSTO">Com valor cadastrado (&gt; R$ 0)</option>
+          <option value="SEM_CUSTO">Sem valor cadastrado (R$ 0,00)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="filtroBusca">Buscar Código ou Descrição</label>
+        <input id="filtroBusca" type="text" placeholder="Ex.: luva, bastão, bota, 742, ENEL..." />
+      </div>
+    </section>
+
+    <section class="kpi-grid" aria-label="Indicadores Gerenciais">
+      <article class="kpi-card" style="--kpi-accent:#3b82f6;">
+        <div class="kpi-label">SKUs Monitorados</div>
+        <div class="kpi-value" id="kpiSkus">0</div>
+        <div class="kpi-meta">
+          <span id="kpiSkusDetalhe">0 unidades físicas</span>
+          <span>Filtro ativo</span>
+        </div>
+      </article>
+      <article class="kpi-card" style="--kpi-accent:#10b981;">
+        <div class="kpi-label">Valor Total Imobilizado</div>
+        <div class="kpi-value" id="kpiValorTotal">R$ 0,00</div>
+        <div class="kpi-meta">
+          <span id="kpiTicketMedio">Ticket médio: R$ 0,00</span>
+          <span>Estoque × Valor</span>
+        </div>
+      </article>
+      <article class="kpi-card" style="--kpi-accent:#f43f5e;">
+        <div class="kpi-label">Itens em Ruptura (Qtd = 0)</div>
+        <div class="kpi-value" id="kpiRuptura">0</div>
+        <div class="kpi-meta">
+          <span id="kpiPercRuptura">0,0% do recorte</span>
+          <span>Ação imediata</span>
+        </div>
+      </article>
+      <article class="kpi-card" style="--kpi-accent:#f59e0b;">
+        <div class="kpi-label">Estoque Crítico / Baixo</div>
+        <div class="kpi-value" id="kpiCritico">0</div>
+        <div class="kpi-meta">
+          <span id="kpiSemCusto">0 itens sem valor (R$ 0)</span>
+          <span>1 a 3 unidades</span>
+        </div>
+      </article>
+    </section>
+
+    <main class="main-grid">
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">Análise Visual por Família e Risco</div>
+            <div class="panel-sub">Distribuição de capital imobilizado, rupturas e itens com maior valor em estoque</div>
+          </div>
+          <span class="panel-sub" id="resumoRecorte">Mostrando 0 registros</span>
+        </div>
+
+        <div class="charts-subgrid">
+          <div class="chart-box">
+            <h4>Valor Imobilizado por Família (R$)</h4>
+            <div class="chart-canvas-wrap">
+              <canvas id="chartValorFamilia"></canvas>
+            </div>
+          </div>
+          <div class="chart-box">
+            <h4>Ruptura vs. Crítico vs. Saudável (Qtd. SKUs)</h4>
+            <div class="chart-canvas-wrap">
+              <canvas id="chartStatusEstoque"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-box">
+          <h4>Top 8 Itens com Maior Capital Imobilizado no Recorte (R$)</h4>
+          <div class="chart-canvas-wrap" style="min-height:220px;">
+            <canvas id="chartTopItens"></canvas>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-sort="codigo">Código</th>
+                <th data-sort="descricao">Descrição do Material</th>
+                <th data-sort="familia">Família</th>
+                <th class="num" data-sort="estoque">Estoque</th>
+                <th class="num" data-sort="valorUnitario">Valor Unit.</th>
+                <th class="num" data-sort="valorTotal">Valor Total</th>
+                <th data-sort="status">Status</th>
+              </tr>
+            </thead>
+            <tbody id="tabelaCorpo"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <aside class="panel ai-box">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">Copiloto Gerencial com IA</div>
+            <div class="panel-sub">Diagnóstico executivo automático e perguntas sobre o estoque atual</div>
+          </div>
+          <span class="badge badge-saudavel">Análise Ativa</span>
+        </div>
+
+        <div class="ai-summary-card" id="aiResumoExecutivo">
+          Carregando diagnóstico executivo...
+        </div>
+
+        <div>
+          <div class="field" style="margin-bottom:8px;">
+            <label>Destaques Automáticos do Recorte</label>
+          </div>
+          <ul class="ai-insights-list" id="aiInsightsLista"></ul>
+        </div>
+
+        <div class="quick-prompts">
+          <button class="chip-btn" type="button" data-q="Quais são as rupturas mais críticas de EPI e EPC?">Rupturas EPI/EPC</button>
+          <button class="chip-btn" type="button" data-q="Qual família concentra mais valor imobilizado?">Maior capital por família</button>
+          <button class="chip-btn" type="button" data-q="Quais itens estão com valor unitário zerado?">Itens sem custo (R$ 0)</button>
+          <button class="chip-btn" type="button" data-q="Gere um plano de ação gerencial resumido para hoje">Plano de ação</button>
+        </div>
+
+        <div class="ai-chat-log" id="aiChatLog">
+          <div class="msg msg-ai">Olá! Sou o copiloto gerencial da base EPI/EPC. Selecione um atalho acima ou pergunte sobre rupturas, concentração de valor por família, itens sem custo ou prioridades de compra.</div>
+        </div>
+
+        <form class="ai-input-row" id="aiForm">
+          <input id="aiInput" type="text" placeholder="Pergunte à IA gerencial sobre os dados filtrados..." autocomplete="off" />
+          <button class="btn btn-primary" type="submit">Perguntar</button>
+        </form>
+      </aside>
+    </main>
+
+    <footer class="footer-note">
+      <span>Fonte: Planilha Gestão Ellca - EPI/EPC (Aba EPI_EPC) • Cálculos realizados dinamicamente no cliente.</span>
+      <span id="timestampAtualizacao"></span>
+    </footer>
+  </div>
+
+  <!-- Modal para colar CSV/TSV direto da planilha -->
+  <div class="modal-backdrop" id="modalImportar">
+    <div class="modal-card">
+      <div class="panel-header">
+        <div>
+          <div class="panel-title">Importar / Atualizar Dados da Planilha</div>
+          <div class="panel-sub">Cole linhas separadas por tabulação (copiar direto do Google Sheets/Excel) ou vírgula/ponto-e-vírgula</div>
+        </div>
+        <button class="btn" id="btnFecharModal" type="button">Fechar</button>
+      </div>
+      <textarea id="textareaImportar" placeholder="CÓDIGO DO MATERIAL	DESCRIÇÃO DO MATERIAL	FAMÍLIA	ESTOQUE ATUAL	VALOR PRODUTO (R$)
+4888	CARREGADOR COMPLETO COM CABO TIPO V8	T.I	6	R$ 15,00"></textarea>
+      <div class="modal-actions">
+        <button class="btn" id="btnRestaurarBase" type="button">Restaurar Base Lida</button>
+        <button class="btn btn-primary" id="btnAplicarImportacao" type="button">Aplicar ao Dashboard</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Base extraída da planilha "Gestão Ellca - EPI/EPC" (aba EPI_EPC)
+    const DADOS_INICIAIS = [
+      ["4888", "CARREGADOR COMPLETO COM CABO TIPO V8", "T.I", 6, 15.00],
+      ["4887", "CARREGADOR COMPLETO COM CABO TIPO C", "T.I", 14, 18.00],
+      ["7299", "BATERIA DE LITHIUM 3V", "FERRAMENTAL", 3, 20.00],
+      ["6645", "TINTA BRANCO FOSCO 3,6L", "MATERIAL DE INFRA", 1, 50.00],
+      ["1501", "ROLO DE LÃ 23CM", "MATERIAL DE INFRA", 1, 40.00],
+      ["2902", "MASSA  ACRILICA", "MATERIAL DE INFRA", 1, 50.00],
+      ["875", "BASTAO GARRA PEGA TUDO 2,65MT", "EPC", 1, 532.50],
+      ["987", "SUPORTE TEMPORARIO P/ CHAVE FUSIVEL", "EPC", 6, 0.00],
+      ["2998", "ABAFADOR DE RUÍDO PARA CAPACETE", "EPI", 4, 0.00],
+      ["3555", "CABEÇOTE 2 DE ALUMINIO", "FERRAMENTAL", 22, 72.22],
+      ["2442", "BUCHA  08 COM PARAFUSOS", "MATERIAL DE INFRA", 50, 0.12],
+      ["944", "QUADRO BRANCO 80X60", "ESCRITÓRIO", 0, 112.91],
+      ["6629", "QUADRO BRANCO 120X100", "MATERIAL DE INFRA", 1, 289.68],
+      ["2732", "FITA DUPLA FACE", "MATERIAL DE INFRA", 0, 34.10],
+      ["65", "BASTAO GARRA PEGA TUDO 2,04MT", "EPC", 5, 778.28],
+      ["79", "BASTAO TELESCOPICO 7 ESTAGIOS", "EPC", 6, 1752.03],
+      ["2575", "LANTERNA PARA CAPACETE PADRAO ENEL", "EPC", 0, 34.19],
+      ["1217", "BASTAO MASTRO PEQUENO 1,63MT", "EPC", 2, 0.00],
+      ["1707", "CAIXA  PLÁSTICA  HORTIFRUTI", "MATERIAL DE INFRA", 10, 45.60],
+      ["742", "LUVA DE BORRACHA CLASSE 3 TAM: 10", "EPI", 2, 729.00],
+      ["3177", "LUVA DE BORRACHA CLASSE 2 TAM: 10,5", "EPI", 0, 495.33],
+      ["767", "MANGA DE BORRACHA CLASSE 03", "EPI", 0, 983.96],
+      ["3048", "CAMISA OPERADOR MOTOSERRA G", "UNIFORME", 2, 280.00],
+      ["7093", "SABÃO EM BARRA", "LIMPEZA", 0, 8.47],
+      ["4478", "RODO DE 30 CM", "LIMPEZA", 1, 6.37],
+      ["878", "RESMA DE PAPEL SULFITE A3", "ESCRITÓRIO", 3, 62.01],
+      ["7094", "LIMPA ALUMINIO", "LIMPEZA", 0, 2.57],
+      ["2789", "COBERTURA FLEXIVEL CLASSE 3 TAM: 1,36", "EPC", 9, 1255.00],
+      ["7101", "DETECTOR DE TENSÃO P/APROXIMAÇÃO 1KV A 15KV", "EPC", 1, 0.00],
+      ["7095", "DETECTOR DE AUSENCIA DE TENSAO 3,8 A 36 KV", "EPC", 1, 0.00],
+      ["7098", "COLETE REFLETIVO 2 BOLSO", "EPI", 2, 0.00],
+      ["7097", "SERRA COPO 75MM", "FERRAMENTAL", 16, 0.00],
+      ["7096", "SERRA COPO 53MM", "FERRAMENTAL", 4, 0.00],
+      ["31", "ALICATE Y-35", "FERRAMENTAL", 1, 4436.33],
+      ["3945", "BOTA SEGURANÇA TAM 39 (PADRÃO ENEL / EQUATORIAL)", "EPI", 4, 122.31],
+      ["3949", "BOTA SEGURANÇA TAM 43 (PADRÃO ENEL / EQUATORIAL)", "EPI", 14, 220.00],
+      ["3950", "BOTA SEGURANÇA TAM 44 (PADRÃO ENEL / EQUATORIAL)", "EPI", 6, 220.00],
+      ["12", "ALCOOL 70 LIQUIDO 1LT", "LIMPEZA", 15, 9.15],
+      ["16", "ALICATE AMPERIMETRO FLUKE 303", "FERRAMENTAL", 0, 490.00],
+      ["17", "ALICATE AMPERIMETRO MINIPA ET-3111 1000A CAT III", "FERRAMENTAL", 14, 285.00],
+      ["19", "ALICATE AMPERIMETRO MINIPAET-3200 1000A", "FERRAMENTAL", 8, 182.00],
+      ["20", "ALICATE BOMBA D AGUA 12 POLEGADAS ISOLADO 1000V", "FERRAMENTAL", 6, 180.00],
+      ["24", "ALICATE DE BICO 6 POLEGADAS ISOLADO 1000V", "FERRAMENTAL", 7, 45.00],
+      ["25", "ALICATE DE CORTE 6 POLEGADAS ISOLADO 1000V", "FERRAMENTAL", 12, 45.00],
+      ["30", "ALICATE UNIVERSAL 8 POLEGADAS ISOLADO 1000V", "FERRAMENTAL", 15, 45.00],
+      ["33", "ANTICORROSIVO", "FERRAMENTAL", 15, 7.30],
+      ["34", "APAGADOR PARA QUADRO BRANCO", "ESCRITÓRIO", 2, 5.53],
+      ["36", "APOIO PARA PES", "ESCRITÓRIO", 13, 70.00],
+      ["37", "APONTADOR", "ESCRITÓRIO", 5, 0.78],
+      ["41", "ARCO DE SERRA FIXO 12 POLEGADAS", "FERRAMENTAL", 4, 10.32],
+      ["42", "ARCO DE SERRA ISOLADO 12 POLEGADAS", "FERRAMENTAL", 7, 48.00],
+      ["47", "BAINHA PARA FACAO DE 18 POLEGADAS", "EPC", 4, 22.00],
+      ["48", "BALACLAVA RF COM RESPIRADOR PADRÃO ENEL", "EPI", 0, 200.00],
+      ["53", "BANDEIROLA PARA ESCADA 4 ILHOS (PADRAO LIGHT)", "EPC", 19, 10.00],
+      ["55", "BANDOLA DE FERRO P/ POSTE", "FERRAMENTAL", 9, 890.00],
+      ["57", "BASTAO CRUZETA AUX. PEQUENO Ø 64 MM X 1,35 M", "EPC", 6, 0.00],
+      ["58", "BASTAO CRUZETA AUX.GRANDE Ø 64 mm x 2,39 m", "EPC", 7, 3247.03],
+      ["60", "BASTAO DE TRAÇÃO COM GARRA 38MM (RITIZ)", "EPC", 1, 2368.81],
+      ["61", "BASTAO DE TRAÇÃO COM GARRA 64MM", "EPC", 0, 5735.32],
+      ["62", "BASTAO DE TRAÇAO COM TORNIQUETE", "EPC", 0, 2247.30],
+      ["67", "BASTAO GARRA PEGA TUDO 3,87MT", "EPC", 4, 991.15],
+      ["72", "BASTAO MASTRO PEQUENO 1,50MT", "EPC", 3, 3041.37],
+      ["74", "BASTAO PODADOR", "EPC", 6, 876.16],
+      ["75", "BASTAO PRENDEDOR DE CONDUTOR (MÃO DE ROBÔ)", "EPC", 0, 2486.43],
+      ["77", "BASTAO SUPORTE P/ BAY PASS (CABIDE)", "EPC", 11, 358.54],
+      ["81", "BATERIA 9V", "ESCRITÓRIO", 49, 14.90],
+      ["85", "BLOCO DE ANOTAÇAO GRANDE POST-IT 76X76MM", "ESCRITÓRIO", 0, 3.85],
+      ["87", "BOBINA DE PAPEL DE PONTO", "ESCRITÓRIO", 13, 3.66],
+      ["90", "BOLSA BALDE GRANDE (300 X 350)", "FERRAMENTAL", 3, 33.00],
+      ["91", "BOLSA BALDE PEQUENA (190 X 240)", "FERRAMENTAL", 0, 30.00],
+      ["92", "BOLSA DE MATERIAIS/FERRAMENTAS COM PORTA CADEADO", "EPI", 23, 53.00],
+      ["97", "BOLSA PARA BASTAO SECCIONAVEL 6 ELEMENTOS", "EPC", 0, 125.00],
+      ["103", "BOLSA PARA KIT LINHA DE VIDA", "EPC", 0, 60.00],
+      ["105", "BOLSA PARA MANGA", "EPI", 60, 60.00],
+      ["108", "BOLSA PARA MANTA (GRANDE) 47X92CM", "EPC", 8, 85.00],
+      ["111", "BORRACHA", "ESCRITÓRIO", 8, 0.50],
+      ["112", "BORRIFADOR 500ML", "LIMPEZA", 6, 8.00],
+      ["127", "BOTA PVC TAM: 38 (GALOCHA)", "EPI", 10, 33.13],
+      ["128", "BOTA PVC TAM: 39 (GALOCHA)", "EPI", 4, 49.00],
+      ["129", "BOTA PVC TAM: 40 (GALOCHA)", "EPI", 10, 43.00],
+      ["130", "BOTA PVC TAM: 41 (GALOCHA)", "EPI", 15, 41.82],
+      ["131", "BOTA PVC TAM: 42 (GALOCHA)", "EPI", 7, 43.00],
+      ["132", "BOTA PVC TAM: 43 (GALOCHA)", "EPI", 8, 43.26],
+      ["133", "BOTA PVC TAM: 44 (GALOCHA)", "EPI", 12, 43.00],
+      ["134", "BOTA PVC TAM: 45 (GALOCHA)", "EPI", 5, 43.00],
+      ["136", "BOTA SEGURANÇA TAM 35 PADRÃO LIGHT", "EPI", 0, 185.00],
+      ["137", "BOTA SEGURANÇA TAM 36 PADRÃO LIGHT", "EPI", 0, 185.00],
+      ["138", "BOTA SEGURANÇA TAM 37 PADRÃO LIGHT", "EPI", 0, 185.00],
+      ["139", "BOTA SEGURANÇA TAM 38 PADRÃO LIGHT", "EPI", 0, 185.00],
+      ["140", "BOTA SEGURANÇA TAM 39 PADRÃO LIGHT", "EPI", 0, 185.00],
+      ["141", "BOTA SEGURANÇA TAM 40 PADRÃO LIGHT", "EPI", 0, 185.00],
+      ["142", "BOTA SEGURANÇA TAM 41 PADRÃO LIGHT", "EPI", 0, 185.00],
+      ["143", "BOTA SEGURANÇA TAM 42 PADRÃO LIGHT", "EPI", 0, 185.00],
+      ["144", "BOTA SEGURANÇA TAM 43 PADRÃO LIGHT", "EPI", 0, 185.00],
+      ["145", "BOTA SEGURANÇA TAM 44 PADRÃO LIGHT", "EPI", 0, 185.00],
+      ["146", "BOTA SEGURANÇA TAM 45 PADRÃO LIGHT", "EPI", 0, 185.00],
+      ["151", "BOTA SEGURANÇA PARA MOTOCICLISTA TAM: 39", "EPI", 2, 295.00],
+      ["152", "BOTA SEGURANÇA PARA MOTOCICLISTA TAM: 40", "EPI", 0, 295.00],
+      ["153", "BOTA SEGURANÇA PARA MOTOCICLISTA TAM: 41", "EPI", 2, 295.00],
+      ["154", "BOTA SEGURANÇA PARA MOTOCICLISTA TAM: 42", "EPI", 1, 295.00],
+      ["159", "BROCA 10MM VIDEA", "FERRAMENTAL", 14, 12.00],
+      ["164", "BROCA 7MM VIDEA", "FERRAMENTAL", 0, 9.50],
+      ["165", "BROCA DE AÇO 10MM", "FERRAMENTAL", 8, 27.60],
+      ["167", "BROCA DE AÇO 6MM", "FERRAMENTAL", 20, 7.50],
+      ["168", "BROCA DE AÇO 7MM", "FERRAMENTAL", 4, 12.90],
+      ["169", "BROCA DE AÇO 8MM", "FERRAMENTAL", 9, 8.42],
+      ["170", "BROCA 8MM VIDEA", "FERRAMENTAL", 12, 7.92],
+      ["171", "BY PASS DE 200A (RITZ)", "FERRAMENTAL", 25, 1284.41],
+      ["172", "BY PASS DE 400A (RITZ)", "FERRAMENTAL", 19, 2100.15],
+      ["177", "CABEÇOTE ANTI QUEDA P/ REMOÇÃO DO CARTUCHO CHAVE (PLASTICO)", "FERRAMENTAL", 19, 65.88],
+      ["180", "CABEÇOTE OLHAL", "FERRAMENTAL", 4, 646.93],
+      ["181", "CABEÇOTE OLHAL SEM ISOLADOR (RITS)", "FERRAMENTAL", 1, 646.93],
+      ["182", "CABEÇOTE (KS) DE BRONZE PARA MANOBRA CHAVE FUSÍVEL", "FERRAMENTAL", 9, 23.80],
+      ["189", "CABO PARA BANDEIROLA", "EPC", 2, 1.16],
+      ["204", "CADERNO GRANDE", "ESCRITÓRIO", 2, 11.02],
+      ["205", "CADERNO PEQUENO", "ESCRITÓRIO", 3, 9.15],
+      ["206", "CADERNO UNIVERSITARIO CAPA DURA ESPIRAL ZIP PRETO TILIBRA - 1M 80FLS", "ESCRITÓRIO", 0, 18.69],
+      ["207", "CAIXA BOX", "ESCRITÓRIO", 15, 6.26],
+      ["210", "CAIXA DE FIBRA", "FERRAMENTAL", 5, 369.00],
+      ["216", "CALÇA BRIM TAM: G", "UNIFORME", 0, 65.93],
+      ["217", "CALÇA BRIM TAM: GG", "UNIFORME", 0, 65.93],
+      ["218", "CALÇA BRIM TAM: M", "UNIFORME", 8, 83.95],
+      ["219", "CALÇA BRIM TAM: P", "UNIFORME", 9, 65.93],
+      ["222", "CALÇA DE CHUVA PARA MOTOCICLISTA TAM: G", "UNIFORME", 24, 138.00],
+      ["223", "CALÇA DE CHUVA PARA MOTOCICLISTA TAM: GG", "UNIFORME", 1, 138.00],
+      ["224", "CALÇA DE CHUVA PARA MOTOCICLISTA TAM: M", "UNIFORME", 1, 138.00],
+      ["258", "CALÇA RF TAM: G", "UNIFORME", 1, 353.30],
+      ["259", "CALÇA RF TAM: GG", "UNIFORME", 45, 150.00],
+      ["260", "CALÇA RF TAM: M", "UNIFORME", 0, 353.30],
+      ["261", "CALÇA RF TAM: P", "UNIFORME", 0, 353.30],
+      ["262", "BOTA PVC TAM: 35 (GALOCHA)", "EPI", 0, 44.73],
+      ["265", "CALÇO DE BORRACHA PARA RODA (GRANDE 6KG)", "EPC", 5, 290.00],
+      ["266", "CALÇO DE BORRACHA PARA RODA (PEQUENO)", "EPC", 7, 70.00],
+      ["267", "CALÇO DE BORRACHA PARA SAPATA", "EPC", 4, 255.00],
+      ["270", "CALCULADORA", "ESCRITÓRIO", 1, 18.93],
+      ["272", "CAMISA DE CHUVA PARA MOTOCICLISTA TAM: G", "UNIFORME", 16, 218.00],
+      ["273", "CAMISA DE CHUVA PARA MOTOCICLISTA TAM: GG", "UNIFORME", 2, 218.00],
+      ["274", "CAMISA DE CHUVA PARA MOTOCICLISTA TAM: M", "UNIFORME", 1, 218.00],
+      ["284", "CAMISA DE MALHA MANGA LONGA TAM: G", "UNIFORME", 0, 46.00],
+      ["285", "CAMISA DE MALHA MANGA LONGA TAM: GG", "UNIFORME", 6, 88.35],
+      ["286", "CAMISA DE MALHA MANGA LONGA TAM: M", "UNIFORME", 9, 46.00],
+      ["287", "CAMISA DE MALHA MANGA LONGA TAM: P", "UNIFORME", 14, 46.00],
+      ["290", "CAMISA DE MALHA TAM: G", "UNIFORME", 9, 54.65],
+      ["291", "CAMISA DE MALHA TAM: GG", "UNIFORME", 7, 54.65],
+      ["292", "CAMISA DE MALHA TAM: M", "UNIFORME", 22, 54.65],
+      ["293", "CAMISA DE MALHA TAM: P", "UNIFORME", 22, 49.50],
+      ["308", "CAMISA POLO FEMININA TAM: G", "UNIFORME", 42, 65.80],
+      ["309", "CAMISA POLO FEMININA TAM: GG", "UNIFORME", 10, 65.80],
+      ["310", "CAMISA POLO FEMININA TAM: M", "UNIFORME", 4, 71.66],
+      ["311", "CAMISA POLO FEMININA TAM: P", "UNIFORME", 5, 71.66],
+      ["312", "CAMISA POLO FEMININA TAM: XG", "UNIFORME", 1, 49.80],
+      ["314", "CAMISA POLO MASCULINA TAM: G", "UNIFORME", 3, 71.66],
+      ["315", "CAMISA POLO MASCULINA TAM: GG", "UNIFORME", 0, 71.66],
+      ["316", "CAMISA POLO MASCULINA TAM: M", "UNIFORME", 5, 71.66],
+      ["317", "CAMISA POLO MASCULINA TAM: P", "UNIFORME", 4, 68.25],
+      ["338", "CAMISA RF TAM: G", "UNIFORME", 0, 382.72],
+      ["339", "CAMISA RF TAM: GG", "UNIFORME", 0, 382.72],
+      ["340", "CAMISA RF TAM: M", "UNIFORME", 0, 382.72],
+      ["341", "CAMISA RF TAM: P", "UNIFORME", 0, 382.72],
+      ["344", "CAMISA SOCIAL FEMININA TAM: G", "UNIFORME", 10, 99.61],
+      ["345", "CAMISA SOCIAL FEMININA TAM: GG", "UNIFORME", 3, 79.20],
+      ["346", "CAMISA SOCIAL FEMININA TAM: M", "UNIFORME", 10, 99.61],
+      ["347", "CAMISA SOCIAL FEMININA TAM: P", "UNIFORME", 7, 99.61],
+      ["350", "CAMISA SOCIAL MASCULINO TAM: G", "UNIFORME", 12, 99.61],
+      ["351", "CAMISA SOCIAL MASCULINO TAM: GG", "UNIFORME", 13, 99.61],
+      ["352", "CAMISA SOCIAL MASCULINO TAM: M", "UNIFORME", 8, 108.60],
+      ["353", "CAMISA SOCIAL MASCULINO TAM: P", "UNIFORME", 2, 99.61],
+      ["354", "CAMISA SOCIAL MASCULINO TAM: XG", "UNIFORME", 4, 79.20],
+      ["355", "CAMISA SOCIAL MASCULINO TAM: XXG", "UNIFORME", 7, 79.20],
+      ["356", "CANETA  AZUL", "ESCRITÓRIO", 73, 0.72],
+      ["357", "CANETA DE TESTE CAT IV (MINIPA)", "FERRAMENTAL", 10, 64.53],
+      ["358", "CANETA PRETA", "ESCRITÓRIO", 10, 0.82],
+      ["359", "CANETA VERMELHA", "ESCRITÓRIO", 8, 0.82],
+      ["367", "CAPACETE ABA FRONTAL AZUL", "EPI", 2, 75.00],
+      ["368", "CAPACETE ABA FRONTAL BRANCO MSA", "EPI", 9, 75.00],
+      ["371", "CAPACETE PARA MOTOCICLISTA Nº60", "EPI", 0, 155.00],
+      ["373", "CARNEIRA", "EPI", 0, 32.00],
+      ["377", "CARRETILHA COM GANCHO E TRAVA", "FERRAMENTAL", 13, 668.51],
+      ["379", "CARRETILHA PARA FITA DE SINALIZAÇÃO", "FERRAMENTAL", 9, 52.00],
+      ["381", "CARRINHO DE MAO", "FERRAMENTAL", 0, 360.00],
+      ["387", "CATRACA DE AMARRAÇÃO DE CARGA 3TON", "FERRAMENTAL", 2, 50.80],
+      ["388", "CATRACA DE AMARRAÇÃO DE CARGA 5TON", "FERRAMENTAL", 5, 117.45],
+      ["392", "CATRACA ISOLADA 1500KG", "FERRAMENTAL", 6, 590.00],
+      ["393", "CATRACA ISOLADA 750KG", "FERRAMENTAL", 0, 795.00],
+      ["395", "CAVADEIRA ARTICULADA 2,30MT (PACETA)", "FERRAMENTAL", 6, 126.84],
+      ["396", "CAVADEIRA RETA 2,30MT (CORTA CHÃO)", "FERRAMENTAL", 0, 195.00],
+      ["399", "CHAVE ALLEN 10MM ISOLADA (TRAMONTINA)", "FERRAMENTAL", 2, 26.60],
+      ["407", "CHAVE ALLEN T 5mm ISOLADA", "FERRAMENTAL", 8, 24.00],
+      ["408", "CHAVE ALLEN T 6mm ISOLADA", "FERRAMENTAL", 10, 62.70],
+      ["409", "CHAVE ALLEN T 8mm ISOLADA", "FERRAMENTAL", 10, 0.00],
+      ["411", "CHAVE CANHAO 10mm ISOLADA", "FERRAMENTAL", 10, 52.60],
+      ["418", "CHAVE CANHAO 8mm ISOLADA", "FERRAMENTAL", 9, 46.70],
+      ["419", "CHAVE CATRACA 1/2 POL ISOLADA", "FERRAMENTAL", 12, 45.00],
+      ["420", "BOTA PVC TAM: 36 (GALOCHA)", "EPI", 0, 0.00],
+      ["440", "CHAVE DE FENDA  M(1/4) ISOLADA", "FERRAMENTAL", 15, 27.00],
+      ["441", "CHAVE DE FENDA  PP (1/8) ISOLADA", "FERRAMENTAL", 2, 12.69],
+      ["442", "CHAVE DE FENDA  P (3/16) ISOLADA", "FERRAMENTAL", 27, 16.10],
+      ["443", "CHAVE DE FENDA G (5/16) ISOLADA", "FERRAMENTAL", 26, 28.00],
+      ["445", "CHAVE DE REG 10 ISOLADA", "FERRAMENTAL", 22, 55.83],
+      ["446", "CHAVE DE REG 12 ISOLADA", "FERRAMENTAL", 20, 67.00],
+      ["447", "CHAVE DE REG 8 ISOLADA", "FERRAMENTAL", 14, 47.00],
+      ["449", "CHAVE ESTRIA 13MM ISOLADA", "FERRAMENTAL", 18, 33.00],
+      ["451", "CHAVE ESTRIA 15MM ISOLADA", "FERRAMENTAL", 10, 27.89],
+      ["455", "CHAVE ESTRIA 19MM ISOLADA", "FERRAMENTAL", 10, 33.00],
+      ["456", "CHAVE ESTRIA 24MM ISOLADA", "FERRAMENTAL", 6, 46.50],
+      ["458", "CHAVE ESTRIA COM CATRACA 13MM ISOLADA", "FERRAMENTAL", 21, 65.00],
+      ["461", "CHAVE PARA MANDRIL", "FERRAMENTAL", 0, 0.00],
+      ["462", "CHAVE PHILIPS M (1/4X6X150MM) ISOLADA (MEDIA)", "FERRAMENTAL", 18, 22.00],
+      ["463", "CHAVE PHILIPS P (3/16X6) ISOLADA (PEQUENA)", "FERRAMENTAL", 27, 16.41],
+      ["465", "CHAVE PHILIPS G (5/16X6) ISOLADA (GRANDE)", "FERRAMENTAL", 44, 26.00],
+      ["468", "PICARETA CHIBANCA COM CABO", "FERRAMENTAL", 1, 83.00],
+      ["477", "CINTA PARA CATRACA DE AMARRAÇÃO DE CARGA 3TON / 9MT", "FERRAMENTAL", 12, 120.00],
+      ["478", "CINTA PARA CATRACA DE AMARRAÇÃO DE CARGA 5TON", "FERRAMENTAL", 2, 115.00],
+      ["479", "CINTA PARA ELEVAÇÃO 1,5MT", "FERRAMENTAL", 0, 249.61],
+      ["482", "CINTA PARA ELEVAÇÃO 2MT", "FERRAMENTAL", 0, 329.93],
+      ["483", "CINTA PARA MÃO FRANCESA 64mm", "FERRAMENTAL", 4, 983.88],
+      ["488", "CLIPS 2/0", "ESCRITÓRIO", 4, 2.26],
+      ["490", "CLIPS 4/0", "ESCRITÓRIO", 3, 2.34]
+    ];
+
+    function classificarStatus(estoque) {
+      if (estoque <= 0) return "RUPTURA";
+      if (estoque <= 3) return "CRITICO";
+      return "SAUDAVEL";
+    }
+
+    function normalizarRegistros(rawRows) {
+      return rawRows.map(([codigo, descricao, familia, estoque, valorUnitario]) => {
+        const qtd = Number.isFinite(Number(estoque)) ? Number(estoque) : 0;
+        const unit = Number.isFinite(Number(valorUnitario)) ? Number(valorUnitario) : 0;
+        const descLimpa = String(descricao || "").replace(/\s+/g, " ").trim();
+        const famLimpa = String(familia || "OUTROS").replace(/\s+/g, " ").trim().toUpperCase();
+        return {
+          codigo: String(codigo || "").trim(),
+          descricao: descLimpa,
+          familia: famLimpa,
+          estoque: qtd,
+          valorUnitario: unit,
+          valorTotal: qtd * unit,
+          status: classificarStatus(qtd)
+        };
+      });
+    }
+
+    let baseAtual = normalizarRegistros(DADOS_INICIAIS);
+    let sortKey = "valorTotal";
+    let sortAsc = false;
+    let charts = {};
+
+    const fmtBRL = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    const fmtInt = (v) => Math.round(v).toLocaleString("pt-BR");
+
+    function popularFamilias() {
+      const select = document.getElementById("filtroFamilia");
+      const atual = select.value || "TODAS";
+      const familias = [...new Set(baseAtual.map((d) => d.familia))].sort();
+      select.innerHTML = `<option value="TODAS">Todas as famílias (${familias.length})</option>` +
+        familias.map((f) => `<option value="${f}">${f}</option>`).join("");
+      if ([...select.options].some((o) => o.value === atual)) {
+        select.value = atual;
+      }
+    }
+
+    function obterFiltrados() {
+      const fam = document.getElementById("filtroFamilia").value;
+      const st = document.getElementById("filtroStatus").value;
+      const custo = document.getElementById("filtroCusto").value;
+      const busca = document.getElementById("filtroBusca").value.trim().toLowerCase();
+
+      return baseAtual.filter((item) => {
+        if (fam !== "TODAS" && item.familia !== fam) return false;
+        if (st !== "TODOS" && item.status !== st) return false;
+        if (custo === "COM_CUSTO" && item.valorUnitario <= 0) return false;
+        if (custo === "SEM_CUSTO" && item.valorUnitario > 0) return false;
+        if (busca) {
+          const alvo = `${item.codigo} ${item.descricao} ${item.familia}`.toLowerCase();
+          if (!alvo.includes(busca)) return false;
+        }
+        return true;
+      });
+    }
+
+    function ordenarDados(lista) {
+      return [...lista].sort((a, b) => {
+        const va = a[sortKey];
+        const vb = b[sortKey];
+        if (typeof va === "number" && typeof vb === "number") {
+          return sortAsc ? va - vb : vb - va;
+        }
+        return sortAsc
+          ? String(va).localeCompare(String(vb), "pt-BR", { numeric: true })
+          : String(vb).localeCompare(String(va), "pt-BR", { numeric: true });
+      });
+    }
+
+    function atualizarKPIs(lista) {
+      const totalSkus = lista.length;
+      const totalUnidades = lista.reduce((acc, d) => acc + d.estoque, 0);
+      const valorTotal = lista.reduce((acc, d) => acc + d.valorTotal, 0);
+      const ruptura = lista.filter((d) => d.status === "RUPTURA").length;
+      const critico = lista.filter((d) => d.status === "CRITICO").length;
+      const semCusto = lista.filter((d) => d.valorUnitario <= 0).length;
+      const ticketMedio = totalUnidades > 0 ? valorTotal / totalUnidades : 0;
+      const percRuptura = totalSkus > 0 ? ((ruptura / totalSkus) * 100).toFixed(1) : "0.0";
+
+      document.getElementById("kpiSkus").textContent = fmtInt(totalSkus);
+      document.getElementById("kpiSkusDetalhe").textContent = `${fmtInt(totalUnidades)} unidades físicas`;
+      document.getElementById("kpiValorTotal").textContent = fmtBRL(valorTotal);
+      document.getElementById("kpiTicketMedio").textContent = `Média/un.: ${fmtBRL(ticketMedio)}`;
+      document.getElementById("kpiRuptura").textContent = fmtInt(ruptura);
+      document.getElementById("kpiPercRuptura").textContent = `${percRuptura}% do recorte`;
+      document.getElementById("kpiCritico").textContent = fmtInt(critico);
+      document.getElementById("kpiSemCusto").textContent = `${fmtInt(semCusto)} itens sem valor (R$ 0)`;
+      document.getElementById("resumoRecorte").textContent = `Mostrando ${fmtInt(totalSkus)} SKUs (${fmtInt(totalUnidades)} un.)`;
+    }
+
+    function renderGraficos(lista) {
+      // 1. Valor por família
+      const mapaFamilia = new Map();
+      for (const d of lista) {
+        mapaFamilia.set(d.familia, (mapaFamilia.get(d.familia) || 0) + d.valorTotal);
+      }
+      const familiasOrdenadas = [...mapaFamilia.entries()].sort((a, b) => b[1] - a[1]);
+
+      if (charts.valorFamilia) charts.valorFamilia.destroy();
+      charts.valorFamilia = new Chart(document.getElementById("chartValorFamilia"), {
+        type: "bar",
+        data: {
+          labels: familiasOrdenadas.map(([k]) => k),
+          datasets: [{
+            label: "Valor Imobilizado (R$)",
+            data: familiasOrdenadas.map(([, v]) => Number(v.toFixed(2))),
+            backgroundColor: "rgba(59, 130, 246, 0.72)",
+            borderColor: "#93c5fd",
+            borderWidth: 1,
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { ticks: { color: "#cbd5e1", font: { size: 10 } }, grid: { display: false } },
+            y: {
+              ticks: {
+                color: "#94a3b8",
+                font: { size: 10 },
+                callback: (val) => `R$ ${Number(val).toLocaleString("pt-BR")}`
+              },
+              grid: { color: "rgba(148,163,184,0.12)" }
+            }
+          }
+        }
+      });
+
+      // 2. Status do estoque
+      const qtdRuptura = lista.filter((d) => d.status === "RUPTURA").length;
+      const qtdCritico = lista.filter((d) => d.status === "CRITICO").length;
+      const qtdSaudavel = lista.filter((d) => d.status === "SAUDAVEL").length;
+
+      if (charts.statusEstoque) charts.statusEstoque.destroy();
+      charts.statusEstoque = new Chart(document.getElementById("chartStatusEstoque"), {
+        type: "doughnut",
+        data: {
+          labels: ["Ruptura (0 un.)", "Crítico (1–3 un.)", "Saudável (4+ un.)"],
+          datasets: [{
+            data: [qtdRuptura, qtdCritico, qtdSaudavel],
+            backgroundColor: ["#f43f5e", "#f59e0b", "#10b981"],
+            borderColor: "#091020",
+            borderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: "bottom",
+              labels: { color: "#cbd5e1", boxWidth: 12, font: { size: 10.5 } }
+            }
+          }
+        }
+      });
+
+      // 3. Top 8 itens por valor total
+      const topItens = [...lista]
+        .sort((a, b) => b.valorTotal - a.valorTotal)
+        .slice(0, 8);
+
+      if (charts.topItens) charts.topItens.destroy();
+      charts.topItens = new Chart(document.getElementById("chartTopItens"), {
+        type: "bar",
+        data: {
+          labels: topItens.map((d) => d.descricao.length > 34 ? d.descricao.slice(0, 34) + "…" : d.descricao),
+          datasets: [{
+            label: "Capital Imobilizado (R$)",
+            data: topItens.map((d) => Number(d.valorTotal.toFixed(2))),
+            backgroundColor: "rgba(34, 211, 238, 0.68)",
+            borderColor: "#cffafe",
+            borderWidth: 1,
+            borderRadius: 6
+          }]
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: {
+              ticks: {
+                color: "#94a3b8",
+                font: { size: 10 },
+                callback: (val) => `R$ ${Number(val).toLocaleString("pt-BR")}`
+              },
+              grid: { color: "rgba(148,163,184,0.12)" }
+            },
+            y: { ticks: { color: "#e2e8f0", font: { size: 10 } }, grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    function badgeHtml(status) {
+      if (status === "RUPTURA") return `<span class="badge badge-ruptura">Ruptura (0)</span>`;
+      if (status === "CRITICO") return `<span class="badge badge-critico">Crítico (1–3)</span>`;
+      return `<span class="badge badge-saudavel">Saudável (4+)</span>`;
+    }
+
+    function renderTabela(lista) {
+      const ordenados = ordenarDados(lista);
+      const tbody = document.getElementById("tabelaCorpo");
+      if (!ordenados.length) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:24px;color:#94a3b8;">Nenhum item encontrado com os filtros aplicados.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = ordenados.map((d) => {
+        const custoFlag = d.valorUnitario <= 0 ? ` <span class="badge badge-sem-custo">R$ 0</span>` : "";
+        return `
+          <tr>
+            <td><strong>${d.codigo}</strong></td>
+            <td>${d.descricao}</td>
+            <td>${d.familia}</td>
+            <td class="num">${fmtInt(d.estoque)}</td>
+            <td class="num">${fmtBRL(d.valorUnitario)}${custoFlag}</td>
+            <td class="num"><strong>${fmtBRL(d.valorTotal)}</strong></td>
+            <td>${badgeHtml(d.status)}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function atualizarCopilotoIA(lista) {
+      const totalSkus = lista.length;
+      const valorTotal = lista.reduce((acc, d) => acc + d.valorTotal, 0);
+      const rupturas = lista.filter((d) => d.status === "RUPTURA");
+      const criticos = lista.filter((d) => d.status === "CRITICO");
+      const semCusto = lista.filter((d) => d.valorUnitario <= 0);
+
+      const mapaFam = new Map();
+      for (const d of lista) {
+        mapaFam.set(d.familia, (mapaFam.get(d.familia) || 0) + d.valorTotal);
+      }
+      const topFam = [...mapaFam.entries()].sort((a, b) => b[1] - a[1])[0];
+
+      const epiEpcRuptura = rupturas.filter((d) => d.familia === "EPI" || d.familia === "EPC");
+      const maiorItem = [...lista].sort((a, b) => b.valorTotal - a.valorTotal)[0];
+
+      document.getElementById("aiResumoExecutivo").innerHTML =
+        `No recorte atual de <strong>${fmtInt(totalSkus)} SKUs</strong>, o estoque soma <strong>${fmtBRL(valorTotal)}</strong>. ` +
+        `Há <strong>${fmtInt(rupturas.length)} itens em ruptura</strong> (${fmtInt(epiEpcRuptura.length)} em EPI/EPC) ` +
+        `e <strong>${fmtInt(criticos.length)} itens críticos</strong> (1 a 3 unidades).` +
+        (topFam ? ` A família com maior capital imobilizado é <strong>${topFam[0]}</strong> (${fmtBRL(topFam[1])}).` : "");
+
+      const insights = [];
+      if (epiEpcRuptura.length > 0) {
+        const exemplos = epiEpcRuptura.slice(0, 3).map((i) => `${i.descricao} (cód. ${i.codigo})`).join("; ");
+        insights.push(`<strong>Risco Operacional (EPI/EPC):</strong> ${epiEpcRuptura.length} itens de proteção individual/coletiva estão zerados — ex.: ${exemplos}.`);
+      }
+      if (maiorItem && maiorItem.valorTotal > 0) {
+        insights.push(`<strong>Concentração de Capital:</strong> "${maiorItem.descricao}" lidera o estoque em valor com ${fmtBRL(maiorItem.valorTotal)} (${fmtInt(maiorItem.estoque)} un. × ${fmtBRL(maiorItem.valorUnitario)}).`);
+      }
+      if (semCusto.length > 0) {
+        insights.push(`<strong>Saneamento de Cadastro:</strong> ${semCusto.length} itens possuem valor unitário igual a R$ 0,00, subestimando o valor patrimonial real.`);
+      }
+      if (!insights.length) {
+        insights.push(`<strong>Recorte Estável:</strong> Nenhum alerta crítico adicional identificado no filtro selecionado.`);
+      }
+
+      document.getElementById("aiInsightsLista").innerHTML = insights.map((txt) => `<li>${txt}</li>`).join("");
+    }
+
+    function responderPerguntaIA(pergunta) {
+      const lista = obterFiltrados();
+      const q = pergunta.toLowerCase();
+
+      if (q.includes("ruptura") || q.includes("epi") || q.includes("epc") || q.includes("zerad")) {
+        const alvo = lista.filter((d) => d.status === "RUPTURA" && (q.includes("epi") || q.includes("epc") ? (d.familia === "EPI" || d.familia === "EPC") : true));
+        if (!alvo.length) return "Não há itens em ruptura nesse recorte com o filtro atual.";
+        const top = alvo.slice(0, 8).map((i) => `• [${i.codigo}] ${i.descricao} (${i.familia}) — Ref. unit.: ${fmtBRL(i.valorUnitario)}`).join("\n");
+        return `Encontrei ${alvo.length} item(ns) em ruptura:\n${top}\n\nRecomendação: priorizar cotação de itens de segurança em campo (luvas, mangas, botas, bastões, detectores e balaclavas).`;
+      }
+
+      if (q.includes("família") || q.includes("familia") || q.includes("capital") || q.includes("valor")) {
+        const mapa = new Map();
+        for (const d of lista) mapa.set(d.familia, (mapa.get(d.familia) || 0) + d.valorTotal);
+        const rank = [...mapa.entries()].sort((a, b) => b[1] - a[1]);
+        if (!rank.length) return "Sem dados no recorte atual para calcular por família.";
+        const linhas = rank.map(([fam, val], idx) => `${idx + 1}. ${fam}: ${fmtBRL(val)}`).join("\n");
+        return `Ranking de valor imobilizado por família:\n${linhas}`;
+      }
+
+      if (q.includes("custo") || q.includes("zero") || q.includes("r$ 0") || q.includes("cadastro")) {
+        const semCusto = lista.filter((d) => d.valorUnitario <= 0);
+        if (!semCusto.length) return "Todos os itens do recorte atual possuem valor unitário maior que R$ 0,00.";
+        const amostra = semCusto.slice(0, 7).map((i) => `• [${i.codigo}] ${i.descricao} (${i.familia}, Est.: ${i.estoque})`).join("\n");
+        return `Há ${semCusto.length} item(ns) com valor R$ 0,00:\n${amostra}\n\nRecomendação: revisar notas fiscais/tabela de preços para evitar subavaliação de estoque.`;
+      }
+
+      const rupturasEpiEpc = lista.filter((d) => d.status === "RUPTURA" && (d.familia === "EPI" || d.familia === "EPC")).length;
+      const semCustoQtd = lista.filter((d) => d.valorUnitario <= 0).length;
+      const valorTotal = lista.reduce((acc, d) => acc + d.valorTotal, 0);
+      return [
+        `Plano Gerencial Sugerido (${lista.length} SKUs | ${fmtBRL(valorTotal)}):`,
+        `1. Imediato (0–48h): Tratar ${rupturasEpiEpc} ruptura(s) de EPI/EPC para não expor equipes de campo.`,
+        `2. Curto prazo (3–7 dias): Reabastecer itens críticos (1 a 3 un.) de alto giro e itens de alto valor unitário.`,
+        `3. Governança de dados: Saneamento de ${semCustoQtd} item(ns) com valor R$ 0,00 e padronização de descrições/unidades.`
+      ].join("\n");
+    }
+
+    function renderTudo() {
+      const filtrados = obterFiltrados();
+      atualizarKPIs(filtrados);
+      renderGraficos(filtrados);
+      renderTabela(filtrados);
+      atualizarCopilotoIA(filtrados);
+      document.getElementById("timestampAtualizacao").textContent =
+        `Atualizado em ${new Date().toLocaleString("pt-BR")}`;
+    }
+
+    function parseTextoColado(texto) {
+      const linhas = texto.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      if (!linhas.length) return [];
+
+      const separador = linhas[0].includes("\t") ? "\t" : (linhas[0].includes(";") ? ";" : ",");
+      const registros = [];
+
+      for (let i = 0; i < linhas.length; i++) {
+        const cols = linhas[i].split(separador).map((c) => c.trim().replace(/^"|"$/g, ""));
+        if (i === 0 && /c[oó]digo/i.test(cols[0] || "")) continue;
+        if (cols.length < 4) continue;
+
+        const codigo = cols[0];
+        const descricao = cols[1] || "SEM DESCRIÇÃO";
+        const familia = cols[2] || "OUTROS";
+        const estoque = Number(String(cols[3] || "0").replace(/\./g, "").replace(",", "."));
+        const rawValor = String(cols[4] || "0")
+          .replace(/R\$/gi, "")
+          .replace(/\s+/g, "")
+          .replace(/\./g, "")
+          .replace(",", ".");
+        const valor = Number(rawValor);
+
+        registros.push([
+          codigo,
+          descricao,
+          familia,
+          Number.isFinite(estoque) ? estoque : 0,
+          Number.isFinite(valor) ? valor : 0
+        ]);
+      }
+      return registros;
+    }
+
+    function exportarCsv() {
+      const linhas = ordenarDados(obterFiltrados());
+      const header = ["CODIGO_DO_MATERIAL", "DESCRICAO_DO_MATERIAL", "FAMILIA", "ESTOQUE_ATUAL", "VALOR_UNITARIO_BRL", "VALOR_TOTAL_BRL", "STATUS"];
+      const csvRows = [
+        header.join(";"),
+        ...linhas.map((d) => [
+          `"${d.codigo.replace(/"/g, '""')}"`,
+          `"${d.descricao.replace(/"/g, '""')}"`,
+          `"${d.familia.replace(/"/g, '""')}"`,
+          d.estoque,
+          d.valorUnitario.toFixed(2).replace(".", ","),
+          d.valorTotal.toFixed(2).replace(".", ","),
+          d.status
+        ].join(";"))
+      ];
+      const blob = new Blob(["\uFEFF" + csvRows.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "gestao_ellca_epi_epc_visao.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // Eventos
+    ["filtroFamilia", "filtroStatus", "filtroCusto", "filtroBusca"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", renderTudo);
+      document.getElementById(id).addEventListener("change", renderTudo);
+    });
+
+    document.getElementById("btnLimparFiltros").addEventListener("click", () => {
+      document.getElementById("filtroFamilia").value = "TODAS";
+      document.getElementById("filtroStatus").value = "TODOS";
+      document.getElementById("filtroCusto").value = "TODOS";
+      document.getElementById("filtroBusca").value = "";
+      renderTudo();
+    });
+
+    document.querySelectorAll("thead th[data-sort]").forEach((th) => {
+      th.addEventListener("click", () => {
+        const key = th.dataset.sort;
+        if (sortKey === key) {
+          sortAsc = !sortAsc;
+        } else {
+          sortKey = key;
+          sortAsc = key === "codigo" || key === "descricao" || key === "familia";
+        }
+        renderTabela(obterFiltrados());
+      });
+    });
+
+    document.getElementById("aiForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("aiInput");
+      const texto = input.value.trim();
+      if (!texto) return;
+
+      const log = document.getElementById("aiChatLog");
+      log.innerHTML += `<div class="msg msg-user">${texto}</div>`;
+      const resposta = responderPerguntaIA(texto);
+      log.innerHTML += `<div class="msg msg-ai">${resposta}</div>`;
+      log.scrollTop = log.scrollHeight;
+      input.value = "";
+    });
+
+    document.querySelectorAll(".chip-btn[data-q]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const q = btn.dataset.q;
+        const log = document.getElementById("aiChatLog");
+        log.innerHTML += `<div class="msg msg-user">${q}</div>`;
+        log.innerHTML += `<div class="msg msg-ai">${responderPerguntaIA(q)}</div>`;
+        log.scrollTop = log.scrollHeight;
+      });
+    });
+
+    const modal = document.getElementById("modalImportar");
+    document.getElementById("btnImportarDados").addEventListener("click", () => modal.classList.add("open"));
+    document.getElementById("btnFecharModal").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("open");
+    });
+
+    document.getElementById("btnAplicarImportacao").addEventListener("click", () => {
+      const raw = document.getElementById("textareaImportar").value;
+      const parsed = parseTextoColado(raw);
+      if (!parsed.length) {
+        alert("Não foi possível reconhecer linhas válidas. Verifique se há pelo menos 4 colunas (Código, Descrição, Família, Estoque).");
+        return;
+      }
+      baseAtual = normalizarRegistros(parsed);
+      popularFamilias();
+      renderTudo();
+      modal.classList.remove("open");
+      document.getElementById("datasetInfo").textContent =
+        `Base personalizada importada (${baseAtual.length} itens) • Cálculos gerenciais ativos`;
+    });
+
+    document.getElementById("btnRestaurarBase").addEventListener("click", () => {
+      baseAtual = normalizarRegistros(DADOS_INICIAIS);
+      popularFamilias();
+      renderTudo();
+      modal.classList.remove("open");
+      document.getElementById("datasetInfo").textContent =
+        "Aba EPI_EPC • Base gerencial de estoque, ruptura e valor imobilizado";
+    });
+
+    document.getElementById("btnExportarCsv").addEventListener("click", exportarCsv);
+
+    // Inicialização
+    popularFamilias();
+    renderTudo();
+  </script>
+</body>
+</html>

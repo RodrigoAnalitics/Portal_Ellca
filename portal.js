@@ -369,7 +369,7 @@
       urlDestino: "../gerencia/gerencia.html",
       itens: [
         {
-          {
+          
           titulo: "Almoxarifado EPI / EPC",
           desc: "Controle gerencial de estoque, rupturas críticas, valor imobilizado e apoio de IA por família.",
           classificacao: "OPERACIONAL",

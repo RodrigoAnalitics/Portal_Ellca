@@ -760,7 +760,8 @@
     "inspecoes.html",
     "faturamento.html",
     "medicao.html",
-    "instalacao.html"
+    "instalacao.html",
+    "almox_epi_epc.html"
   ]);
 
   const MAPA_PASTAS_PORTAL = CFG_GLOBAL.mapaPastas || {

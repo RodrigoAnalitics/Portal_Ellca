@@ -45,7 +45,7 @@ window.ELLCA_ACCESS = (function () {
       navbar: ["home.html", "dashboard.html", "planilha.html", "supervisor.html", "supervisao.html"],
       cards: ["PROGRAMAÇÃO DE CAMPO", "PRODUÇÃO DE CAMPO", "ESTRUTURA OPERACIONAL", "PRODUTIVIDADE", "ESTRUTURA", "PROGRAMAÇÃO"]
     },
-    "Fabio Lima": {
+    "Fábio Lima": {
       navbar: ["home.html", "dashboard.html", "planilha.html", "supervisor.html", "supervisao.html"],
       cards: ["PROGRAMAÇÃO DE CAMPO", "PROJETO", "PROGRAMAÇÃO"]
     },
@@ -57,7 +57,7 @@ window.ELLCA_ACCESS = (function () {
       navbar: ["home.html", "dashboard.html", "planilha.html"],
       cards: ["BACKOFFICE"]
     },
-    "Danel Pantoja": {
+    "Daniel Pantoja": {
       navbar: ["home.html", "dashboard.html", "planilha.html"],
       cards: ["BACKOFFICE"]
     },

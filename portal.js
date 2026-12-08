@@ -1502,7 +1502,7 @@
       <div class="card-3d-wrap ${bloqueado ? "card-sem-acesso" : ""} ${escaparHtml(slotClass)}" data-slot-idx="${slotIdx}" data-mod-key="${escaparHtml(mod.key)}">
         <div class="card-surface" style="--relay-delay: ${relayDelay};">
           <div class="card-body">
-            <div class="card-img-banner" style="background-image: url('${escaparHtml(mod.imagem)}');">
+            <div class="card-img-banner" style="background-image: url('${escaparHtml(mod.imagem)}'); filter: none;">
               ${overlayBloqueioHtml}
               <span class="card-badge-tag ${mod.badgeGold ? "gold" : ""}">
                 ${escaparHtml(mod.badge)} ${svg(mod.icone)}
@@ -1707,7 +1707,7 @@
   }
 
   function aplicarTilt3D() {
-    document.querySelectorAll(".card-3d-wrap:not(.slot-left):not(.slot-right):not(.slot-hidden):not(.card-sem-acesso)").forEach(wrap => {
+    document.querySelectorAll(".card-3d-wrap:not(.slot-left):not(.slot-right):not(.slot-hidden)").forEach(wrap => {
       const surface = wrap.querySelector(".card-surface");
       if (!surface || wrap.dataset.tiltBound) return;
       wrap.dataset.tiltBound = "1";

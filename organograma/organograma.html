@@ -1,128 +1,45 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ELLCA | ORGANOGRAMA & ESTRUTURA • CENTRAL DE CONTROLE</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-
-  <script>
-    if (sessionStorage.getItem('ellca_auth') !== 'true') {
-      window.location.replace('login.html');
-    }
-  </script>
-
+  <title>ELLCA • Governança & Organograma Executivo</title>
   <style>
     :root {
-      /* Largura e espaçamento externo padronizados com o Dashboard */
-      --page-max-w: clamp(300px, 99vw, 1780px);
-      --page-pad-y: clamp(8px, 1.5vh, 18px);
-      --page-pad-x: clamp(8px, 1.1vw, 18px);
-      --page-gap: clamp(8px, 1.2vh, 13px);
-
-      /* ========================================================================
-         PALETA OFICIAL DE CORES ELLCA (DARK GLASSMORPHISM)
-         ======================================================================== */
-      --bg-base: #050811;
-      --bg-surface: rgba(10, 16, 30, 0.65);
-      --bg-surface-strong: rgba(13, 22, 42, 0.98);
-      --bg-card-grad-start: rgba(17, 35, 68, 0.46);
-      --bg-card-grad-end: rgba(7, 15, 32, 0.58);
-      --bg-card-active-start: rgba(24, 52, 98, 0.74);
-      --bg-card-active-end: rgba(9, 21, 44, 0.82);
-
-      --primary: #38bdf8;
+      --bg-950: #040914;
+      --bg-900: #071022;
+      --bg-850: #0b1730;
+      --card-bg: rgba(12, 23, 46, 0.86);
+      --card-hover: rgba(17, 33, 66, 0.96);
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-cyan: rgba(56, 189, 248, 0.36);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-cyan: #38bdf8;
       --accent-blue: #2563eb;
-      --brand-royal: #2563eb;
-      --brand-cyan: #38bdf8;
-      --brand-sky: #7dd3fc;
-      --brand-ice: #bae6fd;
-
-      --status-online: #34d399;
-      --status-online-soft: #6ee7b7;
       --accent-gold: #facc15;
-      --accent-gold-soft: #fde047;
-      --accent-danger: #fca5a5;
-
-      --text-primary: #ffffff;
-      --text-secondary: #f8fafc;
-      --text-muted: #cbd5e1;
-      --text-subtle: #94a3b8;
-
-      --border-subtle: rgba(255, 255, 255, 0.12);
-      --border-cyan: rgba(56, 189, 248, 0.38);
-      --border-cyan-strong: rgba(56, 189, 248, 0.62);
-
-      --gold-border: rgba(250, 204, 21, 0.48);
-      --silver-border: rgba(203, 213, 225, 0.44);
-      --bronze-border: rgba(251, 146, 60, 0.46);
+      --accent-emerald: #34d399;
+      --connector-color: rgba(56, 189, 248, 0.42);
     }
 
-    @keyframes pulseDot {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.35); opacity: 0.65; }
-    }
-
-    @keyframes fadeInOrg {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes pulseVertical {
-      0% { top: -100%; }
-      100% { top: 120%; }
-    }
-
-    @keyframes pulseHorizontal {
-      0% { left: -35%; }
-      50% { left: 100%; }
-      100% { left: -35%; }
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
       min-height: 100%;
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(37, 99, 235, 0.18) 0%, transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(56, 189, 248, 0.14) 0%, transparent 40%),
+        linear-gradient(160deg, var(--bg-950) 0%, var(--bg-900) 52%, #050b18 100%);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
     }
 
     body {
-      background-color: var(--bg-base);
-      background-image:
-        radial-gradient(ellipse 75% 55% at 15% 4%, rgba(37, 99, 235, 0.25) 0%, transparent 65%),
-        radial-gradient(ellipse 65% 48% at 88% 12%, rgba(56, 189, 248, 0.18) 0%, transparent 60%),
-        radial-gradient(ellipse 65% 50% at 50% 55%, rgba(29, 78, 216, 0.12) 0%, transparent 70%),
-        radial-gradient(ellipse 75% 50% at 50% 98%, rgba(30, 64, 175, 0.18) 0%, transparent 65%);
-      color: var(--text-secondary);
-      min-height: 100vh;
-      min-height: 100dvh;
-      padding:
-        calc(var(--page-pad-y) + env(safe-area-inset-top, 0px))
-        calc(var(--page-pad-x) + env(safe-area-inset-right, 0px))
-        calc(var(--page-pad-y) + env(safe-area-inset-bottom, 0px))
-        calc(var(--page-pad-x) + env(safe-area-inset-left, 0px));
+      padding: 14px 18px 20px;
       display: flex;
       flex-direction: column;
-      overflow-y: auto;
-      overflow-x: hidden;
-    }
-
-    body.fit-screen-mode {
-      overflow: hidden;
-      padding: 0;
-      background-color: #03060f;
-      background-image:
-        radial-gradient(ellipse 75% 55% at 18% 12%, rgba(37, 99, 235, 0.22) 0%, transparent 65%),
-        radial-gradient(ellipse 65% 50% at 84% 20%, rgba(56, 189, 248, 0.14) 0%, transparent 62%),
-        radial-gradient(ellipse 70% 55% at 50% 88%, rgba(29, 78, 216, 0.15) 0%, transparent 70%);
     }
 
     .tabular { font-variant-numeric: tabular-nums; }
@@ -130,64 +47,33 @@
     .ico-svg {
       width: 14px;
       height: 14px;
+      display: inline-block;
+      vertical-align: -2px;
       stroke: currentColor;
       fill: none;
       stroke-width: 2;
       stroke-linecap: round;
       stroke-linejoin: round;
       flex-shrink: 0;
-      display: inline-block;
-      vertical-align: middle;
     }
-
-    .ellipsis-single {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #050811; }
-    ::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.38); border-radius: 999px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(56, 189, 248, 0.65); }
 
     .page-container {
-      max-width: var(--page-max-w);
       width: 100%;
-      min-height: calc(100dvh - (var(--page-pad-y) * 2));
+      max-width: 1520px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: var(--page-gap);
+      gap: 14px;
+      flex: 1 0 auto;
     }
 
-    body.fit-screen-mode .page-container {
-      max-width: 100%;
-      width: 100vw;
-      height: 100dvh;
-      min-height: 100dvh;
-      margin: 0;
-      gap: 0;
-      overflow: hidden;
-    }
-
-    body.fit-screen-mode .top-navbar-collapse,
-    body.fit-screen-mode .hero-banner,
-    body.fit-screen-mode .filter-toolbar,
-    body.fit-screen-mode .org-shell-header,
-    body.fit-screen-mode .ellca-official-footer {
-      display: none !important;
-    }
-
-    /* ================= BARRA SUPERIOR RECOLHÍVEL E MENU SUSPENSO MOBILE ================= */
+    /* ================= NAVBAR SUPERIOR ================= */
     .top-navbar-collapse {
-      max-height: clamp(64px, 16vh, 130px);
+      max-height: 140px;
       opacity: 1;
       transform: translateY(0);
       overflow: hidden;
-      flex-shrink: 0;
-      transition: max-height 0.28s ease, opacity 0.22s ease, transform 0.25s ease, margin 0.25s ease;
+      transition: max-height 0.28s ease, opacity 0.22s ease, transform 0.28s ease, margin-bottom 0.28s ease;
     }
 
     body.menu-hidden .top-navbar-collapse {
@@ -195,42 +81,40 @@
       opacity: 0;
       transform: translateY(-10px);
       pointer-events: none;
-      margin-bottom: -10px;
+      margin-bottom: -14px;
     }
 
     .top-navbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: clamp(4px, 0.8vw, 10px);
-      padding: clamp(1px, 0.25vh, 3px) 2px;
-      width: 100%;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 14px;
+      background: rgba(9, 17, 36, 0.84);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
     }
 
     .nav-brand-side {
       display: flex;
       align-items: center;
-      gap: clamp(5px, 0.8vw, 10px);
-      flex-shrink: 0;
+      gap: 10px;
       min-width: 0;
     }
 
     .brand-logo {
       display: inline-flex;
       align-items: center;
-      gap: clamp(5px, 0.7vw, 8px);
+      gap: 8px;
       text-decoration: none;
-      color: var(--text-primary);
-      font-weight: 800;
-      font-size: clamp(14px, 1.5vw, 18px);
       flex-shrink: 0;
     }
 
     .brand-logo img {
-      height: clamp(22px, 2.8vw, 32px);
+      height: 30px;
       width: auto;
-      max-width: clamp(92px, 14vw, 140px);
       object-fit: contain;
       display: block;
     }
@@ -239,176 +123,136 @@
       display: none;
       align-items: center;
       gap: 6px;
-      font-weight: 800;
-      font-size: clamp(14px, 1.5vw, 18px);
-      color: #60a5fa;
+      font-weight: 900;
+      font-size: 14px;
+      color: #38bdf8;
+      letter-spacing: 0.4px;
     }
 
     .module-pill {
       display: inline-flex;
       align-items: center;
-      gap: clamp(4px, 0.5vw, 6px);
-      padding: clamp(2.5px, 0.4vh, 4.5px) clamp(6px, 0.85vw, 11px);
+      gap: 7px;
+      padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(14, 165, 233, 0.14);
-      border: 1px solid var(--border-cyan);
-      color: var(--brand-cyan);
-      font-size: clamp(7.5px, 0.8vw, 9.5px);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: #bae6fd;
+      font-size: 9.5px;
       font-weight: 800;
-      letter-spacing: clamp(0.15px, 0.03vw, 0.4px);
-      text-transform: uppercase;
+      letter-spacing: 0.5px;
       white-space: nowrap;
     }
 
     .module-pill .dot {
-      width: clamp(4.5px, 0.5vw, 6px);
-      height: clamp(4.5px, 0.5vw, 6px);
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
-      background: var(--status-online);
-      box-shadow: 0 0 8px var(--status-online);
-      animation: pulseDot 2s infinite;
+      background: #34d399;
+      box-shadow: 0 0 8px #34d399;
       flex-shrink: 0;
     }
 
     .user-avatar-ring {
-      width: clamp(24px, 2.5vw, 30px);
-      height: clamp(24px, 2.5vw, 30px);
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
-      border: 1.5px solid var(--brand-cyan);
-      background: rgba(15, 23, 42, 0.85);
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.32);
-      color: var(--brand-sky);
-      font-size: clamp(8.5px, 0.9vw, 10.5px);
-      font-weight: 800;
+      background: linear-gradient(135deg, #2563eb, #38bdf8);
+      color: #040d1e;
+      font-size: 10.5px;
+      font-weight: 900;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      border: 1.5px solid rgba(186, 230, 253, 0.7);
       flex-shrink: 0;
-    }
-
-    .mobile-menu-actions {
-      display: none;
-      align-items: center;
-      gap: 6px;
-      margin-left: auto;
-    }
-
-    .btn-mobile-dropdown {
-      height: 30px;
-      padding: 0 11px;
-      border-radius: 999px;
-      border: 1px solid rgba(56, 189, 248, 0.55);
-      background: linear-gradient(135deg, rgba(37, 99, 235, 0.32), rgba(15, 23, 42, 0.92));
-      color: #e0f2fe;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-      text-transform: uppercase;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.22);
-      transition: all 0.2s ease;
-    }
-
-    .btn-mobile-dropdown.open {
-      background: linear-gradient(90deg, var(--brand-royal), var(--brand-cyan));
-      border-color: var(--brand-ice);
-      color: #040d1e;
     }
 
     .nav-links-side {
       display: flex;
       align-items: center;
-      flex-wrap: wrap;
-      gap: clamp(2px, 0.4vw, 5px);
+      gap: 5px;
     }
 
     .top-nav-link {
-      text-decoration: none;
-      color: var(--text-muted);
-      font-size: clamp(8px, 0.84vw, 10px);
-      font-weight: 700;
-      letter-spacing: clamp(0.1px, 0.03vw, 0.3px);
-      text-transform: uppercase;
       display: inline-flex;
       align-items: center;
-      gap: clamp(3px, 0.4vw, 5px);
-      padding: clamp(3px, 0.45vh, 5px) clamp(5px, 0.65vw, 8px);
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
       border: 1px solid transparent;
-      border-radius: clamp(5px, 0.6vw, 8px);
+      transition: all 0.18s ease;
       white-space: nowrap;
-      transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
     }
 
     .top-nav-link:hover {
-      color: var(--brand-cyan);
-      background: rgba(56, 189, 248, 0.14);
+      color: #ffffff;
+      background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.28);
     }
 
     .top-nav-link.active {
-      color: var(--brand-sky) !important;
-      background: linear-gradient(90deg, rgba(37, 99, 235, 0.28), rgba(56, 189, 248, 0.16)) !important;
-      border: 1px solid var(--border-cyan-strong) !important;
-      box-shadow: 0 0 14px rgba(56, 189, 248, 0.26), inset 0 1px 0 rgba(186, 230, 253, 0.28) !important;
-    }
-
-    .top-nav-link.active .ico-svg {
-      color: var(--brand-cyan) !important;
-      filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.45));
+      color: #040d1e;
+      background: linear-gradient(90deg, #38bdf8, #7dd3fc);
+      border-color: #bae6fd;
     }
 
     .btn-back-circle {
-      position: relative;
-      overflow: hidden;
-      width: clamp(24px, 2.6vw, 32px);
-      height: clamp(24px, 2.6vw, 32px);
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
-      border: 1px solid rgba(56, 189, 248, 0.72);
-      background: linear-gradient(145deg, rgba(37, 99, 235, 0.28), rgba(15, 23, 42, 0.94));
-      color: var(--brand-sky);
-      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.24), inset 0 1px 0 rgba(186, 230, 253, 0.35);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(15, 23, 42, 0.85);
+      color: #7dd3fc;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      text-decoration: none;
-      font-size: clamp(9px, 0.95vw, 11px);
       cursor: pointer;
+      transition: all 0.18s ease;
       flex-shrink: 0;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, background 0.22s ease, box-shadow 0.25s ease, color 0.2s ease;
     }
 
-    .btn-back-circle::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(120deg, transparent 20%, rgba(186, 230, 253, 0.45) 50%, transparent 80%);
-      transform: translateX(-140%);
-      transition: transform 0.52s ease;
-      pointer-events: none;
+    .btn-back-circle:hover {
+      background: rgba(56, 189, 248, 0.2);
+      color: #ffffff;
+      border-color: #38bdf8;
     }
 
-    .btn-back-circle:hover:not(:disabled) {
-      transform: translateX(-2px) scale(1.06);
-      border-color: #e0f2fe;
-      background: linear-gradient(135deg, var(--brand-royal), var(--brand-cyan));
-      color: #040d1e;
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.62), 0 6px 18px rgba(37, 99, 235, 0.38);
+    /* Menu mobile */
+    .mobile-menu-actions {
+      display: none;
+      align-items: center;
+      gap: 6px;
     }
 
-    .btn-back-circle:hover:not(:disabled)::before { transform: translateX(140%); }
-    .btn-back-circle:active:not(:disabled) { transform: translateX(-1px) scale(0.95); }
+    .btn-mobile-dropdown {
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      background: rgba(14, 165, 233, 0.16);
+      color: #e0f2fe;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
 
-    /* ================= PAINEL SUSPENSO MOBILE ================= */
     .mobile-dropdown-backdrop {
       display: none;
       position: fixed;
       inset: 0;
       z-index: 9970;
-      background: rgba(2, 6, 15, 0.65);
+      background: rgba(2, 6, 15, 0.68);
       backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
     }
 
     .mobile-dropdown-backdrop.open { display: block; }
@@ -416,51 +260,47 @@
     .mobile-dropdown-panel {
       display: none;
       position: fixed;
-      top: calc(48px + env(safe-area-inset-top, 0px));
-      left: 10px;
-      right: 10px;
-      z-index: 9980;
+      top: 58px;
+      left: 12px;
+      right: 12px;
+      z-index: 9975;
       border-radius: 14px;
       background: linear-gradient(165deg, rgba(13, 24, 48, 0.98) 0%, rgba(6, 12, 26, 0.99) 100%);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.75);
       padding: 12px;
       flex-direction: column;
       gap: 10px;
-      transform: translateY(-10px);
       opacity: 0;
+      transform: translateY(-8px) scale(0.98);
       pointer-events: none;
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+      transition: opacity 0.2s ease, transform 0.2s ease;
     }
 
     .mobile-dropdown-panel.open {
-      transform: translateY(0);
       opacity: 1;
+      transform: translateY(0) scale(1);
       pointer-events: auto;
     }
 
     .mobile-dd-section-title {
       font-size: 9px;
       font-weight: 800;
-      letter-spacing: 0.8px;
       text-transform: uppercase;
-      color: var(--brand-sky);
-      padding-left: 2px;
+      letter-spacing: 0.8px;
+      color: #94a3b8;
     }
 
     .mobile-dd-nav-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 6px;
     }
 
     .mobile-dd-nav-grid .top-nav-link {
-      justify-content: flex-start;
-      padding: 8px 10px;
-      font-size: 10px;
-      border-radius: 9px;
-      background: rgba(15, 23, 42, 0.72);
-      border: 1px solid rgba(148, 163, 184, 0.18);
+      justify-content: center;
+      background: rgba(15, 23, 42, 0.75);
+      border-color: rgba(148, 163, 184, 0.16);
     }
 
     .mobile-dd-controls-grid {
@@ -469,71 +309,41 @@
       gap: 6px;
     }
 
-    .mobile-dd-controls-grid .hero-btn {
-      width: 100%;
-      justify-content: center;
-      height: 31px;
-      font-size: 9px;
-    }
-
-    /* ================= HERO BANNER EXECUTIVO ================= */
+    /* ================= HERO BANNER ================= */
     .hero-banner {
-      position: relative;
       border-radius: 16px;
-      padding: 13px 20px;
+      padding: 16px 18px;
       background:
-        linear-gradient(135deg, rgba(15, 34, 68, 0.48) 0%, rgba(10, 20, 42, 0.56) 55%, rgba(15, 32, 64, 0.46) 100%),
-        url('img/estrutura.jpg') center/cover no-repeat;
-      backdrop-filter: blur(22px) saturate(150%);
-      -webkit-backdrop-filter: blur(22px) saturate(150%);
-      border: 1px solid rgba(125, 211, 252, 0.28);
-      box-shadow:
-        0 14px 32px rgba(0, 0, 0, 0.45),
-        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+        linear-gradient(135deg, rgba(15, 30, 60, 0.92) 0%, rgba(8, 16, 34, 0.95) 100%);
+      border: 1px solid var(--border-cyan);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
       display: flex;
       flex-direction: column;
-      gap: 9px;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-
-    .hero-banner::after {
-      content: "";
-      position: absolute;
-      top: -60px;
-      right: -40px;
-      width: 280px;
-      height: 200px;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.20) 0%, transparent 70%);
-      pointer-events: none;
+      gap: 12px;
     }
 
     .hero-top-split {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 14px;
-      position: relative;
-      z-index: 2;
     }
 
     .hero-title-row {
       display: flex;
       align-items: flex-start;
       gap: 12px;
-      max-width: 980px;
+      flex: 1 1 460px;
     }
 
     .hero-icon-box {
       width: 42px;
       height: 42px;
       border-radius: 12px;
-      background: linear-gradient(145deg, rgba(250, 204, 21, 0.18), rgba(37, 99, 235, 0.22));
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(250, 204, 21, 0.42);
-      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-      color: #facc15;
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.2), rgba(56, 189, 248, 0.18));
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      color: #fde047;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -541,336 +351,304 @@
       margin-top: 2px;
     }
 
-    .hero-icon-box .ico-svg {
-      width: 19px;
-      height: 19px;
-    }
+    .hero-icon-box .ico-svg { width: 20px; height: 20px; }
 
     .hero-greeting-pill {
       display: inline-flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 7px;
-      padding: 4px 12px;
+      gap: 6px;
+      padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(15, 23, 42, 0.42);
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(250, 204, 21, 0.34);
-      color: #fde047;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.2px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.26);
+      font-size: 10.5px;
+      color: #e2e8f0;
       margin-bottom: 6px;
     }
 
-    .hero-greeting-pill .pill-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      color: #e2e8f0;
-    }
-
-    .hero-greeting-pill .pill-item:first-child {
-      color: #fde047;
-    }
-
-    .hero-greeting-pill .pill-sep {
-      opacity: 0.45;
-      color: #94a3b8;
-    }
-
-    .hero-greeting-pill .pill-temp {
-      color: #38bdf8;
-      font-weight: 800;
-    }
-
-    .hero-greeting-pill .pill-clock {
-      color: #34d399;
-      font-weight: 800;
-    }
+    .pill-item { display: inline-flex; align-items: center; gap: 4px; }
+    .pill-sep { color: #64748b; }
+    .pill-temp { color: #fde047; font-weight: 800; }
+    .pill-clock { color: #7dd3fc; font-weight: 700; }
 
     .hero-main-title {
-      font-size: clamp(16px, 1.5vw, 18px);
+      font-size: clamp(17px, 2.1vw, 23px);
       font-weight: 900;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.4px;
       color: #ffffff;
-      text-transform: uppercase;
+      line-height: 1.2;
     }
 
-    .hero-main-title span { color: #38bdf8; }
+    .hero-main-title span {
+      background: linear-gradient(90deg, #38bdf8, #fde047);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
 
     .hero-subtitle {
-      font-size: 11.5px;
-      color: #cbd5e1;
-      margin-top: 3px;
-      line-height: 1.35;
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.45;
+      max-width: 780px;
     }
 
     .hero-right-stats {
       display: flex;
-      align-items: center;
+      align-items: stretch;
       flex-wrap: wrap;
       gap: 8px;
     }
 
     .quick-stat-pill {
-      padding: 6px 12px;
-      border-radius: 10px;
-      background: rgba(8, 15, 32, 0.42);
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(125, 211, 252, 0.24);
       min-width: 112px;
+      padding: 8px 12px;
+      border-radius: 11px;
+      background: rgba(7, 14, 30, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
     }
 
     .quick-stat-pill small {
-      display: block;
-      font-size: 9px;
+      font-size: 9.5px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: #94a3b8;
+      letter-spacing: 0.4px;
+      color: var(--text-muted);
     }
 
     .quick-stat-pill strong {
-      display: block;
-      font-size: 12.5px;
-      font-weight: 800;
+      font-size: 13.5px;
+      font-weight: 900;
       color: #ffffff;
-      margin-top: 2px;
     }
 
-    /* Faixa ELLCA IA • INSIGHT */
+    /* Faixa IA */
     .exec-ai-strip {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 10px;
-      padding: 7px 12px;
-      border-radius: 10px;
-      background: rgba(8, 16, 36, 0.40);
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(125, 211, 252, 0.22);
-      position: relative;
-      z-index: 2;
+      padding: 9px 12px;
+      border-radius: 11px;
+      background: rgba(8, 16, 34, 0.82);
+      border: 1px solid rgba(56, 189, 248, 0.24);
     }
 
     .exec-ai-msg-wrap {
       display: flex;
       align-items: center;
-      gap: 9px;
       flex-wrap: wrap;
-      font-size: 11px;
-      color: #e2e8f0;
+      gap: 8px;
+      flex: 1 1 380px;
+      min-width: 0;
     }
 
     .exec-ai-badge {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 2px 8px;
+      padding: 3px 8px;
       border-radius: 6px;
-      background: rgba(37, 99, 235, 0.24);
-      border: 1px solid rgba(96, 165, 250, 0.42);
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.35);
       color: #7dd3fc;
       font-size: 9.5px;
       font-weight: 800;
       letter-spacing: 0.5px;
-      text-transform: uppercase;
       white-space: nowrap;
     }
 
     .exec-ai-text {
-      transition: opacity 0.16s ease;
+      font-size: 11.5px;
+      color: #e2e8f0;
+      transition: opacity 0.2s ease;
     }
 
     .exec-ai-actions {
-      display: inline-flex;
+      display: flex;
       align-items: center;
       gap: 6px;
-      flex-shrink: 0;
     }
 
-    .btn-ai-next {
-      width: 26px;
-      height: 26px;
+    .btn-ai-next, .btn-ai-trigger {
+      height: 28px;
       border-radius: 7px;
-      border: 1px solid rgba(148, 163, 184, 0.26);
-      background: rgba(15, 23, 42, 0.45);
-      backdrop-filter: blur(10px);
-      color: #cbd5e1;
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      background: rgba(14, 165, 233, 0.16);
+      color: #e0f2fe;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.2s ease;
+      gap: 5px;
+      padding: 0 10px;
+      transition: all 0.18s ease;
     }
 
-    .btn-ai-next:hover {
-      border-color: #38bdf8;
-      color: #38bdf8;
-    }
+    .btn-ai-next { width: 28px; padding: 0; }
 
-    .btn-ai-trigger {
-      height: 26px;
-      padding: 0 11px;
-      border-radius: 7px;
-      border: 1px solid rgba(125, 211, 252, 0.65);
-      background: linear-gradient(90deg, rgba(37, 99, 235, 0.88), rgba(59, 130, 246, 0.88));
-      color: #ffffff;
-      font-size: 9.5px;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.30);
-      transition: all 0.2s ease;
-    }
-
-    .btn-ai-trigger:hover {
-      filter: brightness(1.1);
-    }
-
-    .hero-actions-row {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 7px;
-      padding-top: 8px;
-      border-top: 1px solid rgba(255, 255, 255, 0.10);
-      position: relative;
-      z-index: 2;
-    }
-
-    .live-badge {
-      height: 29px;
-      padding: 0 11px;
-      border-radius: 8px;
-      background: rgba(16, 185, 129, 0.12);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(52, 211, 153, 0.34);
-      color: #34d399;
-      font-size: 10.5px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .hero-btn {
-      height: 29px;
-      padding: 0 11px;
-      border-radius: 8px;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-      text-transform: uppercase;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      text-decoration: none;
-      backdrop-filter: blur(12px);
-      transition: all 0.2s ease;
-    }
-
-    .btn-exit-pure-fit {
-      position: fixed;
-      top: 14px;
-      right: 16px;
-      z-index: 950;
-      height: 38px;
-      padding: 0 16px;
-      border-radius: 11px;
-      border: 1px solid rgba(125, 211, 252, 0.45);
-      background: rgba(12, 22, 46, 0.46);
-      backdrop-filter: blur(18px) saturate(150%);
-      -webkit-backdrop-filter: blur(18px) saturate(150%);
-      color: #e0f2fe;
-      font-size: 11px;
-      font-weight: 900;
-      letter-spacing: 0.55px;
-      text-transform: uppercase;
-      cursor: pointer;
-      display: none;
-      align-items: center;
-      gap: 8px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-      transition: all 0.2s ease;
-    }
-
-    body.fit-screen-mode .btn-exit-pure-fit {
-      display: inline-flex;
-    }
-
-    .btn-exit-pure-fit:hover {
+    .btn-ai-next:hover, .btn-ai-trigger:hover {
       background: linear-gradient(90deg, #2563eb, #38bdf8);
       color: #040d1e;
       border-color: #bae6fd;
     }
 
-    .hero-btn-blue {
-      background: rgba(37, 99, 235, 0.18);
-      border: 1px solid rgba(96, 165, 250, 0.40);
-      color: #93c5fd;
+    /* Botões Hero */
+    .hero-actions-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
     }
 
-    .hero-btn-blue:hover,
-    .hero-btn-blue.active {
-      background: linear-gradient(90deg, #2563eb, #38bdf8);
-      border-color: #7dd3fc;
-      color: #040d1e;
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 8px;
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.32);
+      color: #6ee7b7;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+
+    .hero-btn {
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 8px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.45px;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.18s ease;
+      white-space: nowrap;
     }
 
     .hero-btn-cyan {
-      background: linear-gradient(90deg, rgba(37, 99, 235, 0.9), rgba(56, 189, 248, 0.9));
-      border: 1px solid #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      background: rgba(14, 165, 233, 0.14);
+      color: #bae6fd;
+    }
+
+    .hero-btn-cyan:hover, .hero-btn-cyan.active {
+      background: linear-gradient(90deg, #0284c7, #38bdf8);
       color: #040d1e;
+      border-color: #bae6fd;
+    }
+
+    .hero-btn-blue {
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(15, 23, 42, 0.78);
+      color: #e2e8f0;
+    }
+
+    .hero-btn-blue:hover, .hero-btn-blue.active {
+      border-color: #38bdf8;
+      background: rgba(56, 189, 248, 0.2);
+      color: #ffffff;
     }
 
     .hero-btn-gold {
-      background: rgba(234, 179, 8, 0.12);
-      border: 1px solid rgba(250, 204, 21, 0.40);
+      border: 1px solid rgba(250, 204, 21, 0.4);
+      background: rgba(250, 204, 21, 0.12);
       color: #fde047;
     }
 
-    .hero-btn-gold:hover,
-    .hero-btn-gold.active {
-      background: rgba(234, 179, 8, 0.30);
-      color: #fef08a;
+    .hero-btn-gold:hover, .hero-btn-gold.active {
+      background: linear-gradient(90deg, #eab308, #fde047);
+      color: #090d16;
+      border-color: #fef08a;
     }
 
     .hero-btn-menu-toggle {
-      background: rgba(52, 211, 153, 0.88);
-      border: 1px solid #6ee7b7;
-      color: #042f2e;
-      box-shadow: 0 4px 14px rgba(52, 211, 153, 0.24);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(15, 23, 42, 0.72);
+      color: #cbd5e1;
     }
 
-    body.menu-hidden .hero-btn-menu-toggle {
-      background: rgba(30, 58, 138, 0.36);
-      border: 1px solid rgba(96, 165, 250, 0.40);
-      color: #e0f2fe;
-      box-shadow: none;
+    .hero-btn-menu-toggle:hover {
+      border-color: #38bdf8;
+      color: #ffffff;
     }
 
-    /* ================= BARRA DE FILTROS & PESQUISA ================= */
+    .btn-exit-pure-fit {
+      display: none;
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      z-index: 9985;
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.6);
+      background: rgba(7, 15, 34, 0.92);
+      color: #7dd3fc;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+    }
+
+    body.fit-screen-mode {
+      padding: 8px;
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    body.fit-screen-mode .page-container > :not(.org-shell) { display: none !important; }
+    body.fit-screen-mode .btn-exit-pure-fit { display: inline-flex !important; }
+
+    body.fit-screen-mode .org-shell {
+      height: calc(100vh - 16px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    body.fit-screen-mode .org-stage {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    body.fit-screen-mode #organogramaContainer {
+      transform-origin: center center;
+      display: inline-flex;
+      justify-content: center;
+    }
+
+    /* ================= BARRA DE FILTROS ================= */
     .filter-toolbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 10px;
-      padding: 8px 14px;
-      border-radius: 13px;
-      background: rgba(13, 22, 42, 0.42);
-      border: 1px solid rgba(125, 211, 252, 0.18);
-      backdrop-filter: blur(18px) saturate(140%);
-      -webkit-backdrop-filter: blur(18px) saturate(140%);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
-      flex-shrink: 0;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(9, 17, 36, 0.82);
+      border: 1px solid var(--border-subtle);
     }
 
     .category-pills {
@@ -881,27 +659,31 @@
     }
 
     .cat-btn {
-      height: 28px;
+      height: 30px;
       padding: 0 11px;
       border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.10);
-      background: rgba(8, 15, 30, 0.44);
-      backdrop-filter: blur(10px);
-      color: #94a3b8;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: rgba(15, 23, 42, 0.75);
+      color: var(--text-secondary);
       font-size: 10.5px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      transition: all 0.2s ease;
+      gap: 5px;
+      transition: all 0.18s ease;
+      white-space: nowrap;
     }
 
-    .cat-btn:hover { color: #e0f2fe; border-color: rgba(56, 189, 248, 0.38); }
+    .cat-btn:hover {
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #ffffff;
+    }
+
     .cat-btn.active {
       background: linear-gradient(90deg, #2563eb, #38bdf8);
-      border-color: #7dd3fc;
       color: #040d1e;
+      border-color: #bae6fd;
       font-weight: 800;
     }
 
@@ -915,288 +697,186 @@
     }
 
     .sector-select {
-      height: 29px;
+      height: 32px;
       padding: 0 10px;
       border-radius: 8px;
-      background: rgba(8, 15, 30, 0.48);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(125, 211, 252, 0.26);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(15, 23, 42, 0.9);
       color: #e2e8f0;
       font-size: 11px;
       font-weight: 600;
       outline: none;
       cursor: pointer;
+      min-width: 185px;
     }
+
+    .sector-select:focus { border-color: var(--accent-cyan); }
 
     .search-box-wrap {
       position: relative;
+      display: inline-flex;
+      align-items: center;
       min-width: 220px;
-      flex: 0 1 310px;
+      flex: 0 1 280px;
     }
 
     .search-box-wrap .search-ico {
       position: absolute;
-      left: 11px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: #38bdf8;
+      left: 10px;
+      color: #64748b;
       pointer-events: none;
     }
 
     .search-input {
       width: 100%;
-      height: 29px;
+      height: 32px;
       padding: 0 12px 0 32px;
       border-radius: 8px;
-      background: rgba(8, 15, 30, 0.48);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(125, 211, 252, 0.26);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(15, 23, 42, 0.9);
       color: #f8fafc;
       font-size: 11.5px;
       outline: none;
+      transition: border-color 0.18s ease;
     }
 
-    .search-input:focus {
-      border-color: #38bdf8;
-      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.18);
-    }
+    .search-input:focus { border-color: var(--accent-cyan); }
+    .search-input::placeholder { color: #64748b; }
 
-    /* ================= PALCO DO ORGANOGRAMA ================= */
+    /* ================= ÁREA DO ORGANOGRAMA ================= */
     .org-shell {
-      position: relative;
       border-radius: 16px;
-      background: rgba(12, 22, 42, 0.36);
-      border: 1px solid rgba(125, 211, 252, 0.20);
-      padding: 14px 18px 16px;
-      backdrop-filter: blur(18px) saturate(145%);
-      -webkit-backdrop-filter: blur(18px) saturate(145%);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.10);
-      flex: 1 1 auto;
-      min-height: 392px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    body.fit-screen-mode .org-shell {
-      width: 100%;
-      height: 100%;
-      min-height: 100%;
-      max-height: 100%;
-      border-radius: 0;
-      border: none;
-      background: transparent;
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      box-shadow: none;
-      padding: 18px 24px;
-      gap: 0;
-      overflow: hidden;
+      padding: 14px 16px 18px;
+      background: rgba(8, 15, 32, 0.82);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
     }
 
     .org-shell-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      flex-shrink: 0;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
     }
 
     .org-status-label {
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      color: #7dd3fc;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .org-shell-actions {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
-    }
-
-    .btn-mini-pill {
-      height: 27px;
-      padding: 0 10px;
-      border-radius: 8px;
-      border: 1px solid rgba(125, 211, 252, 0.30);
-      background: rgba(15, 23, 42, 0.45);
-      backdrop-filter: blur(12px);
-      color: #e0f2fe;
-      font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: all 0.2s ease;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      color: #7dd3fc;
+      text-transform: uppercase;
     }
 
-    .btn-mini-pill:hover,
-    .btn-mini-pill.active {
-      background: linear-gradient(90deg, #2563eb, #38bdf8);
-      border-color: #7dd3fc;
-      color: #040d1e;
-    }
-
-    .org-stage {
-      width: 100%;
-      flex: 1 1 auto;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-      position: relative;
-      min-height: 0;
-    }
-
-    body.fit-screen-mode .org-stage {
-      align-items: center;
-      justify-content: center;
+    .ellipsis-single {
+      white-space: nowrap;
       overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
     }
 
-    #organogramaContainer {
-      width: 100%;
-      display: flex;
-      justify-content: center;
+    .btn-mini-pill {
+      height: 26px;
+      padding: 0 10px;
+      border-radius: 7px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(15, 23, 42, 0.8);
+      color: #cbd5e1;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.45px;
+      cursor: pointer;
+      display: inline-flex;
       align-items: center;
-      transform-origin: center center;
-      transition: transform 0.25s ease;
+      gap: 5px;
+      transition: all 0.18s ease;
+    }
+
+    .btn-mini-pill:hover {
+      border-color: #38bdf8;
+      color: #ffffff;
+      background: rgba(56, 189, 248, 0.16);
     }
 
     .org-tree {
       display: flex;
       flex-direction: column;
       align-items: center;
-      width: 100%;
-      animation: fadeInOrg 0.35s ease;
     }
 
     .org-level {
       display: flex;
-      justify-content: center;
       flex-wrap: wrap;
-      gap: 16px;
+      justify-content: center;
+      gap: 14px;
       width: 100%;
-      position: relative;
     }
 
-    .org-tree.fit-single-row { width: max-content; }
-    .org-tree.fit-single-row .org-level { flex-wrap: nowrap; width: max-content; }
-    .org-tree.fit-single-row .org-connector-bar { width: 94%; max-width: none; }
-
-    .org-tree.fit-two-rows { width: 1620px; }
-    .org-tree.fit-two-rows .org-level { flex-wrap: wrap; width: 1620px; }
-    .org-tree.fit-two-rows .org-connector-bar { width: 92%; max-width: none; }
-
-    .org-tree.fit-three-rows { width: 1120px; }
-    .org-tree.fit-three-rows .org-level { flex-wrap: wrap; width: 1120px; }
-    .org-tree.fit-three-rows .org-connector-bar { width: 92%; max-width: none; }
-
-    /* Conectores luminosos */
     .org-connector-v {
       width: 2px;
-      height: 22px;
-      background: rgba(56, 189, 248, 0.24);
-      box-shadow: 0 0 10px rgba(56, 189, 248, 0.35);
-      margin: 0 auto;
-      position: relative;
-      overflow: hidden;
-      border-radius: 2px;
-    }
-
-    .org-connector-v::after {
-      content: '';
-      position: absolute;
-      top: -100%;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(180deg, transparent, #ffffff, #38bdf8, transparent);
-      animation: pulseVertical 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      height: 18px;
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.65), rgba(56, 189, 248, 0.25));
     }
 
     .org-connector-bar {
-      width: 86%;
-      max-width: 1280px;
+      width: min(86%, 1180px);
       height: 2px;
-      background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.28) 15%, rgba(56, 189, 248, 0.28) 85%, transparent);
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.3);
+      background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.55) 15%, rgba(56, 189, 248, 0.55) 85%, transparent);
       margin-bottom: 14px;
-      position: relative;
-      overflow: hidden;
-      border-radius: 4px;
     }
 
-    .org-connector-bar::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -35%;
-      width: 35%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.85), #ffffff, rgba(56, 189, 248, 0.85), transparent);
-      box-shadow: 0 0 14px #38bdf8;
-      animation: pulseHorizontal 3.4s ease-in-out infinite;
-    }
+    .org-tree.fit-single-row .org-level:last-child { flex-wrap: nowrap; gap: 8px; }
+    .org-tree.fit-single-row .org-card { width: 148px; min-width: 148px; max-width: 148px; }
 
-    /* Cards em vidro transparente */
+    .org-tree.fit-two-rows .org-level:last-child { max-width: 1120px; gap: 10px; }
+    .org-tree.fit-two-rows .org-card { width: 172px; min-width: 172px; max-width: 172px; }
+
+    .org-tree.fit-three-rows .org-level:last-child { max-width: 820px; gap: 10px; }
+    .org-tree.fit-three-rows .org-card { width: 184px; min-width: 184px; max-width: 184px; }
+
+    /* ================= CARDS ================= */
     .org-card {
-      --stroke-color: #38bdf8;
-      width: 242px;
+      position: relative;
+      width: 214px;
       min-height: 256px;
-      padding: 15px 14px 13px 14px;
       border-radius: 16px;
-      background: linear-gradient(160deg, rgba(19, 38, 74, 0.34) 0%, rgba(9, 18, 38, 0.44) 100%);
-      backdrop-filter: blur(20px) saturate(150%);
-      -webkit-backdrop-filter: blur(20px) saturate(150%);
-      border: 1px solid rgba(147, 197, 253, 0.22);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      padding: 12px 12px 11px;
       display: flex;
       flex-direction: column;
-      align-items: center;
       justify-content: space-between;
-      text-align: center;
-      position: relative;
+      gap: 10px;
       cursor: pointer;
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      overflow: hidden;
     }
 
     .org-card:hover {
-      transform: translateY(-4px);
-      background: linear-gradient(160deg, rgba(24, 48, 92, 0.44) 0%, rgba(11, 22, 46, 0.54) 100%);
-      border-color: rgba(125, 211, 252, 0.68);
-      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.52), 0 0 22px rgba(56, 189, 248, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.20);
+      transform: translateY(-3px);
+      background: var(--card-hover);
+      border-color: rgba(56, 189, 248, 0.45);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.5);
     }
 
     .org-card.tier-gold {
-      --stroke-color: #facc15;
-      width: 268px;
-      background: linear-gradient(155deg, rgba(245, 190, 65, 0.11) 0%, rgba(16, 22, 38, 0.44) 100%);
-      border-color: var(--gold-border);
+      border-color: rgba(250, 204, 21, 0.45);
+      background: linear-gradient(160deg, rgba(44, 33, 8, 0.88) 0%, rgba(15, 23, 42, 0.92) 100%);
     }
 
     .org-card.tier-silver {
-      --stroke-color: #e2e8f0;
-      width: 260px;
-      background: linear-gradient(155deg, rgba(148, 163, 184, 0.11) 0%, rgba(14, 22, 38, 0.44) 100%);
-      border-color: var(--silver-border);
+      border-color: rgba(203, 213, 225, 0.42);
+      background: linear-gradient(160deg, rgba(30, 41, 59, 0.92) 0%, rgba(12, 20, 38, 0.94) 100%);
     }
 
     .org-card.tier-bronze {
-      --stroke-color: #fb923c;
-      width: 252px;
-      background: linear-gradient(155deg, rgba(234, 88, 12, 0.10) 0%, rgba(16, 20, 36, 0.44) 100%);
-      border-color: var(--bronze-border);
+      border-color: rgba(251, 146, 60, 0.42);
+      background: linear-gradient(160deg, rgba(43, 22, 9, 0.88) 0%, rgba(14, 22, 40, 0.94) 100%);
     }
 
     .card-border-svg {
@@ -1205,45 +885,26 @@
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 2;
-      overflow: visible;
+      opacity: 0;
+      transition: opacity 0.25s ease;
     }
+
+    .org-card.active-trace .card-border-svg { opacity: 1; }
 
     .card-border-rect {
       fill: none;
-      stroke: var(--stroke-color);
-      stroke-width: 1.25;
-      stroke-linecap: round;
-      pathLength: 100;
-      stroke-dasharray: 28 100;
+      stroke: #38bdf8;
+      stroke-width: 1.6;
+      stroke-dasharray: 24 104;
       stroke-dashoffset: 128;
-      opacity: 0;
-      filter: drop-shadow(0 0 4px var(--stroke-color));
-      transition: opacity 0.12s ease;
-    }
-
-    .org-card.active-trace .card-border-rect {
-      opacity: 1;
-    }
-
-    .org-card-top,
-    .org-card-bottom {
-      position: relative;
-      z-index: 1;
-      width: 100%;
     }
 
     .org-card-top {
       display: flex;
       flex-direction: column;
       align-items: center;
-    }
-
-    .org-card-bottom {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin-top: 10px;
+      text-align: center;
+      gap: 6px;
     }
 
     .card-top-meta {
@@ -1251,146 +912,127 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
-      margin-bottom: 9px;
+      gap: 4px;
+      min-height: 20px;
     }
 
     .org-badge {
       font-size: 9px;
       font-weight: 800;
-      letter-spacing: 0.6px;
       text-transform: uppercase;
-      padding: 3px 9px;
-      border-radius: 20px;
-      background: rgba(14, 165, 233, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.32);
+      letter-spacing: 0.45px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.3);
       color: #7dd3fc;
-      max-width: 185px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      max-width: 162px;
     }
 
     .tier-gold .org-badge {
-      background: rgba(250, 204, 21, 0.12);
-      border-color: rgba(250, 204, 21, 0.38);
+      background: rgba(250, 204, 21, 0.16);
+      border-color: rgba(250, 204, 21, 0.42);
       color: #fde047;
     }
 
-    .tier-silver .org-badge {
-      background: rgba(226, 232, 240, 0.10);
-      border-color: rgba(203, 213, 225, 0.36);
-      color: #e2e8f0;
-    }
-
     .tier-bronze .org-badge {
-      background: rgba(251, 146, 60, 0.12);
-      border-color: rgba(251, 146, 60, 0.38);
+      background: rgba(251, 146, 60, 0.16);
+      border-color: rgba(251, 146, 60, 0.42);
       color: #fdba74;
     }
 
     .btn-fav-mini {
-      width: 24px;
-      height: 24px;
-      border-radius: 7px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(8, 15, 30, 0.42);
-      color: #cbd5e1;
-      cursor: pointer;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: rgba(15, 23, 42, 0.75);
+      color: #94a3b8;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
       flex-shrink: 0;
-      transition: all 0.2s ease;
     }
 
-    .btn-fav-mini .ico-svg {
-      width: 12px;
-      height: 12px;
-    }
-
-    .btn-fav-mini:hover {
-      border-color: #facc15;
+    .btn-fav-mini:hover, .btn-fav-mini.favorited {
       color: #fde047;
-    }
-
-    .btn-fav-mini.favorited {
-      background: rgba(234, 179, 8, 0.92);
-      border-color: #fef08a;
-      color: #1c1402;
+      border-color: rgba(250, 204, 21, 0.5);
+      background: rgba(250, 204, 21, 0.14);
     }
 
     .org-avatar {
-      width: 62px;
-      height: 62px;
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
       object-fit: cover;
-      border: 2px solid rgba(56, 189, 248, 0.58);
-      background: rgba(15, 23, 42, 0.55);
-      margin-bottom: 9px;
+      border: 2px solid rgba(56, 189, 248, 0.55);
+      background: #0f172a;
+      margin-top: 2px;
     }
 
-    .tier-gold .org-avatar { border-color: rgba(250, 204, 21, 0.78); }
-    .tier-silver .org-avatar { border-color: rgba(226, 232, 240, 0.78); }
-    .tier-bronze .org-avatar { border-color: rgba(251, 146, 60, 0.78); }
+    .tier-gold .org-avatar { border-color: #facc15; }
+    .tier-silver .org-avatar { border-color: #cbd5e1; }
+    .tier-bronze .org-avatar { border-color: #fb923c; }
 
     .org-name {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 800;
       color: #ffffff;
-      margin-bottom: 2px;
       line-height: 1.25;
-      text-transform: lowercase;
+      text-transform: capitalize;
     }
 
     .org-role {
       font-size: 10.5px;
       font-weight: 700;
-      color: #bae6fd;
-      margin-bottom: 6px;
-      line-height: 1.3;
+      color: #7dd3fc;
+      line-height: 1.25;
     }
 
     .org-desc {
-      font-size: 10.5px;
-      line-height: 1.38;
-      color: #94a3b8;
+      font-size: 10px;
+      color: var(--text-muted);
+      line-height: 1.35;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
 
-    .org-contact-actions {
+    .org-card-bottom {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
+      flex-direction: column;
+      gap: 6px;
       width: 100%;
     }
 
+    .org-contact-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+    }
+
     .btn-contact {
-      flex: 1;
-      padding: 6px 7px;
-      border-radius: 8px;
-      font-size: 10px;
-      font-weight: 700;
+      height: 26px;
+      border-radius: 7px;
       text-decoration: none;
+      font-size: 9.5px;
+      font-weight: 800;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
-      transition: all 0.2s ease;
-    }
-
-    .btn-contact .ico-svg {
-      width: 12px;
-      height: 12px;
+      gap: 4px;
+      transition: all 0.16s ease;
     }
 
     .btn-contact.wpp {
-      background: rgba(34, 197, 94, 0.12);
-      border: 1px solid rgba(34, 197, 94, 0.36);
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.35);
       color: #86efac;
     }
 
@@ -1400,9 +1042,9 @@
     }
 
     .btn-contact.mail {
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.36);
-      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
     }
 
     .btn-contact.mail:hover {
@@ -1411,89 +1053,156 @@
     }
 
     .card-footer-actions {
-      margin-top: 8px;
-      padding-top: 7px;
-      width: 100%;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 4px;
+      gap: 5px;
+      width: 100%;
     }
 
     .btn-card-action {
-      background: transparent;
-      border: none;
-      color: #94a3b8;
+      flex: 1 1 auto;
+      height: 26px;
+      padding: 0 7px;
+      border-radius: 7px;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      background: rgba(15, 23, 42, 0.85);
+      color: #e2e8f0;
       font-size: 9.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
+      font-weight: 800;
       cursor: pointer;
-      padding: 3px 6px;
-      border-radius: 6px;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 4px;
-      transition: all 0.2s ease;
-    }
-
-    .btn-card-action .ico-svg {
-      width: 12px;
-      height: 12px;
+      transition: all 0.16s ease;
+      white-space: nowrap;
     }
 
     .btn-card-action:hover {
-      color: #fff;
-      background: rgba(255, 255, 255, 0.08);
+      border-color: #38bdf8;
+      color: #ffffff;
+      background: rgba(56, 189, 248, 0.18);
     }
 
     .btn-card-action.equipe-btn {
-      color: #38bdf8;
+      border-color: rgba(250, 204, 21, 0.35);
+      color: #fde047;
+      background: rgba(250, 204, 21, 0.08);
     }
 
     .btn-card-action.equipe-btn:hover {
-      background: rgba(56, 189, 248, 0.14);
-      color: #bae6fd;
+      background: #eab308;
+      color: #090d16;
+      border-color: #fef08a;
     }
+
+    /* ================= MATRIZ EXECUTIVA ================= */
+    .exec-matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 12px;
+    }
+
+    .matrix-sector-card {
+      border-radius: 14px;
+      padding: 14px;
+      background: rgba(13, 25, 50, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .matrix-sector-card:hover {
+      border-color: rgba(56, 189, 248, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .matrix-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .matrix-headcount-pill {
+      font-size: 10px;
+      font-weight: 800;
+      color: #fde047;
+      background: rgba(250, 204, 21, 0.12);
+      border: 1px solid rgba(250, 204, 21, 0.3);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .matrix-leader-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .matrix-leader-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #38bdf8;
+      flex-shrink: 0;
+    }
+
+    .matrix-bar-track {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.15);
+    }
+
+    .matrix-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #2563eb, #38bdf8);
+    }
+
+    .matrix-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+    }
+
+    .matrix-actions .btn-contact { padding: 0 9px; }
 
     .org-empty-state {
       width: 100%;
-      max-width: 520px;
-      margin: 18px auto;
-      padding: 26px 22px;
-      border-radius: 16px;
+      padding: 36px 18px;
       text-align: center;
-      background: rgba(10, 18, 36, 0.46);
-      backdrop-filter: blur(16px);
-      border: 1px solid rgba(125, 211, 252, 0.24);
-      color: #cbd5e1;
+      color: var(--text-secondary);
+      font-size: 13px;
     }
 
     /* ================= MODAL DE PERFIL ================= */
     .perfil-modal-overlay {
+      display: none;
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 15, 0.68);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      z-index: 9999;
-      display: none;
+      z-index: 9992;
+      background: rgba(2, 6, 15, 0.76);
+      backdrop-filter: blur(6px);
       align-items: center;
       justify-content: center;
-      padding: 18px;
+      padding: 16px;
     }
 
-    .perfil-modal-overlay.active {
-      display: flex;
-      animation: fadeInOrg 0.22s ease;
-    }
+    .perfil-modal-overlay.active { display: flex; }
 
     .perfil-modal-box {
       width: 100%;
-      max-width: 400px;
+      max-width: 390px;
       border-radius: 20px;
-      background: linear-gradient(145deg, rgba(16, 28, 54, 0.78) 0%, rgba(7, 14, 30, 0.86) 100%);
+      background: linear-gradient(145deg, rgba(16, 28, 54, 0.92) 0%, rgba(7, 14, 30, 0.97) 100%);
       backdrop-filter: blur(22px) saturate(150%);
       -webkit-backdrop-filter: blur(22px) saturate(150%);
       border: 1px solid rgba(125, 211, 252, 0.36);
@@ -1543,7 +1252,7 @@
       margin-bottom: 8px;
     }
 
-    .modal-name { font-size: 17px; font-weight: 900; margin-bottom: 3px; text-transform: lowercase; }
+    .modal-name { font-size: 17px; font-weight: 900; margin-bottom: 3px; text-transform: capitalize; }
     .modal-role { font-size: 11.5px; font-weight: 700; color: #cbd5e1; margin-bottom: 12px; }
 
     .modal-bio {
@@ -1579,9 +1288,7 @@
       transition: all 0.2s ease;
     }
 
-    .btn-ver-equipe-modal:hover {
-      filter: brightness(1.08);
-    }
+    .btn-ver-equipe-modal:hover { filter: brightness(1.08); }
 
     /* ================= DRAWER BRIEFING IA ================= */
     .details-drawer-backdrop {
@@ -1878,25 +1585,24 @@
 
   <div class="page-container">
 
-    <!-- 1. BARRA SUPERIOR DE NAVEGAÇÃO (DESKTOP + BOTÃO SUSPENSO MOBILE) -->
+    <!-- 1. BARRA SUPERIOR DE NAVEGAÇÃO -->
     <div class="top-navbar-collapse">
       <header class="top-navbar">
         <div class="nav-brand-side">
-          <a href="home.html" class="brand-logo" title="ELLCA">
-            <img src="img/logo_ellca.png" alt="Logo ELLCA"
+          <a href="../index.html" class="brand-logo" title="ELLCA">
+            <img src="../logo_ellca.png" alt="Logo ELLCA"
                  onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='inline-flex';" />
             <span id="logoFallback" class="brand-fallback">🌀Ellca</span>
           </a>
 
           <span class="module-pill">
             <span class="dot"></span>
-            <span id="navOrgStatus">REDES ONLINE • 12ms · ORGANOGRAMA</span>
+            <span id="navOrgStatus">REDES ONLINE • 12ms · GOVERNANÇA EXECUTIVA</span>
           </span>
 
           <span class="user-avatar-ring" id="userAvatarInitials" title="Rodrigo Lopes">RL</span>
         </div>
 
-        <!-- Botões compactos exibidos apenas no mobile (Voltar + Menu Suspenso) -->
         <div class="mobile-menu-actions">
           <button type="button" class="btn-back-circle" id="btnVoltarMobile" title="Voltar para a aba anterior" aria-label="Voltar para a aba anterior"></button>
           <button type="button" class="btn-mobile-dropdown" id="btnToggleMobileDropdown" aria-expanded="false" aria-controls="mobileDropdownPanel">
@@ -1905,13 +1611,12 @@
           </button>
         </div>
 
-        <!-- Menu de navegação horizontal completo para desktop -->
         <nav class="nav-links-side" aria-label="Menu do Portal">
-          <a href="home.html" class="top-nav-link" data-svg="home">HOME</a>
-          <a href="dashboard.html" class="top-nav-link" data-svg="pie">DASHBOARD</a>
-          <a href="planilha.html" class="top-nav-link" data-svg="sheet">PLANILHAS</a>
-          <a href="supervisor.html" class="top-nav-link" data-svg="shieldUser">SUPERVISÃO</a>
-          <a href="gerencial.html" class="top-nav-link" data-svg="crown">GERÊNCIA</a>
+          <a href="../home/home.html" class="top-nav-link" data-svg="home">HOME</a>
+          <a href="../dashboard/dashboard.html" class="top-nav-link" data-svg="pie">DASHBOARD</a>
+          <a href="../planilha/planilha.html" class="top-nav-link" data-svg="sheet">PLANILHAS</a>
+          <a href="../supervisao/supervisao.html" class="top-nav-link" data-svg="shieldUser">SUPERVISÃO</a>
+          <a href="../gerencia/gerencia.html" class="top-nav-link" data-svg="crown">GERÊNCIA</a>
           <a href="organograma.html" class="top-nav-link active" data-svg="sitemap">ORGANOGRAMA</a>
           <button type="button" class="btn-back-circle" id="btnVoltarHome" title="Voltar para a aba anterior" aria-label="Voltar para a aba anterior"></button>
         </nav>
@@ -1923,23 +1628,21 @@
     <div class="mobile-dropdown-panel" id="mobileDropdownPanel" aria-hidden="true">
       <div class="mobile-dd-section-title">Navegação do Portal</div>
       <div class="mobile-dd-nav-grid">
-        <a href="home.html" class="top-nav-link" data-svg="home">HOME</a>
-        <a href="dashboard.html" class="top-nav-link" data-svg="pie">DASHBOARD</a>
-        <a href="planilha.html" class="top-nav-link" data-svg="sheet">PLANILHAS</a>
-        <a href="supervisor.html" class="top-nav-link" data-svg="shieldUser">SUPERVISÃO</a>
-        <a href="gerencial.html" class="top-nav-link" data-svg="crown">GERÊNCIA</a>
+        <a href="../home/home.html" class="top-nav-link" data-svg="home">HOME</a>
+        <a href="../dashboard/dashboard.html" class="top-nav-link" data-svg="pie">DASHBOARD</a>
+        <a href="../planilha/planilha.html" class="top-nav-link" data-svg="sheet">PLANILHAS</a>
+        <a href="../supervisao/supervisao.html" class="top-nav-link" data-svg="shieldUser">SUPERVISÃO</a>
+        <a href="../gerencia/gerencia.html" class="top-nav-link" data-svg="crown">GERÊNCIA</a>
         <a href="organograma.html" class="top-nav-link active" data-svg="sitemap">ORGANOGRAMA</a>
       </div>
 
-      <div class="mobile-dd-section-title">Controles do Organograma</div>
+      <div class="mobile-dd-section-title">Controles Executivos</div>
       <div class="mobile-dd-controls-grid">
-        <button type="button" class="hero-btn hero-btn-cyan active" id="btnVisaoGeralMob" data-svg="sitemap">VISÃO GERAL</button>
+        <button type="button" class="hero-btn hero-btn-cyan active" id="btnVisaoGeralMob" data-svg="sitemap">ÁRVORE GERAL</button>
+        <button type="button" class="hero-btn hero-btn-blue" id="btnVisaoMatrizMob" data-svg="layers">MATRIZ SETORIAL</button>
         <button type="button" class="hero-btn hero-btn-blue" id="btnToggleFitScreenMob">
           <span id="iconFitScreenWrapMob"></span>
           <span id="textFitScreenMob">AJUSTAR À TELA</span>
-        </button>
-        <button type="button" class="hero-btn hero-btn-blue" id="btnAutoPlayMob">
-          <span id="iconAutoPlayWrapMob"></span> <span id="txtAutoPlayMob">AUTOPLAY: ON</span>
         </button>
         <button type="button" class="hero-btn hero-btn-blue" id="btnBriefingOrgMob" data-svg="robot">BRIEFING IA</button>
       </div>
@@ -1955,25 +1658,29 @@
               <span id="orgGreetingIconWrap"></span>
               <span id="orgGreetingText">Olá, Bom dia, Rodrigo Lopes • Carregando local e clima...</span>
             </div>
-            <h1 class="hero-main-title" id="orgHeaderTitle">ORGANOGRAMA <span>CORPORATIVO</span></h1>
+            <h1 class="hero-main-title" id="orgHeaderTitle">GOVERNANÇA &amp; <span>ORGANOGRAMA EXECUTIVO</span></h1>
             <p class="hero-subtitle" id="orgHeaderSubtitle">
-              Hierarquia, liderança setorial e equipes operacionais com acesso rápido a contatos e perfis da empresa.
+              Cadeia de comando gerencial, amplitude de controle (Span of Control) e liderança setorial com acesso imediato às equipes.
             </p>
           </div>
         </div>
 
         <div class="hero-right-stats tabular">
           <div class="quick-stat-pill">
-            <small>Liderança &amp; Setores</small>
+            <small>Áreas &amp; Lideranças</small>
             <strong id="kpiTotalSetores">12 Áreas</strong>
           </div>
           <div class="quick-stat-pill">
-            <small>Estrutura Total</small>
-            <strong style="color:#fde047;" id="kpiTotalGeral">55 Pessoas</strong>
+            <small>Efetivo Mapeado</small>
+            <strong style="color:#fde047;" id="kpiTotalGeral">39 Pessoas</strong>
           </div>
           <div class="quick-stat-pill">
-            <small>Governança</small>
-            <strong style="color:#34d399;">Ativa</strong>
+            <small>Span of Control</small>
+            <strong style="color:#7dd3fc;" id="kpiSpanControl">2.0 / Líder</strong>
+          </div>
+          <div class="quick-stat-pill">
+            <small>Maior Contingente</small>
+            <strong style="color:#34d399;" id="kpiMaiorSetor">Almoxarifado</strong>
           </div>
         </div>
       </div>
@@ -1982,16 +1689,16 @@
       <div class="exec-ai-strip">
         <div class="exec-ai-msg-wrap">
           <span class="exec-ai-badge" id="execAiBadgeEl">
-            ELLCA IA • INSIGHT
+            ELLCA IA • DIAGNÓSTICO GERENCIAL
           </span>
           <span class="exec-ai-text" id="insightMessageTxt">
-            12 lideranças setoriais mapeadas e equipes integradas sob coordenação e gerência operacional.
+            12 lideranças setoriais respondendo à Coordenação Operacional e à Gerência de Contrato.
           </span>
         </div>
 
         <div class="exec-ai-actions">
-          <button type="button" class="btn-ai-next" id="btnCycleInsight" title="Próximo insight da estrutura" aria-label="Próximo insight"></button>
-          <button type="button" class="btn-ai-trigger" id="btnBriefingOrg" title="Abrir Briefing com Inteligência Artificial">
+          <button type="button" class="btn-ai-next" id="btnCycleInsight" title="Próximo insight executivo" aria-label="Próximo insight"></button>
+          <button type="button" class="btn-ai-trigger" id="btnBriefingOrg" title="Abrir Briefing Executivo com Inteligência Artificial">
             BRIEFING IA
           </button>
         </div>
@@ -2001,7 +1708,8 @@
       <div class="hero-actions-row">
         <span class="live-badge tabular" id="liveBadgeEl"></span>
 
-        <button type="button" class="hero-btn hero-btn-cyan active desktop-only-control" id="btnVisaoGeral" data-svg="sitemap">VISÃO GERAL</button>
+        <button type="button" class="hero-btn hero-btn-cyan active desktop-only-control" id="btnVisaoGeral" data-svg="sitemap">ÁRVORE HIERÁRQUICA</button>
+        <button type="button" class="hero-btn hero-btn-blue desktop-only-control" id="btnVisaoMatriz" data-svg="layers">MATRIZ EXECUTIVA</button>
 
         <button type="button" class="hero-btn hero-btn-blue desktop-only-control" id="btnToggleFitScreen">
           <span id="iconFitScreenWrap"></span>
@@ -2016,7 +1724,7 @@
           <span id="iconAutoPlayWrap"></span> <span id="txtAutoPlay">AUTOPLAY: ON</span>
         </button>
 
-        <button type="button" class="hero-btn hero-btn-blue" id="btnVoltarEquipeHeader" style="display:none;" data-svg="arrowLeft">VOLTAR AO GERAL</button>
+        <button type="button" class="hero-btn hero-btn-blue" id="btnVoltarEquipeHeader" style="display:none;" data-svg="arrowLeft">VOLTAR À ÁRVORE</button>
 
         <button type="button" class="hero-btn hero-btn-menu-toggle desktop-only-control" id="btnToggleMenu" style="margin-left:auto;">
           <span id="iconToggleMenuWrap"></span>
@@ -2030,9 +1738,9 @@
       <div class="category-pills" id="domainFilterGroup">
         <button type="button" class="cat-btn active" data-domain="TODOS" data-svg="layers">Todos (12)</button>
         <button type="button" class="cat-btn" data-domain="domain-operacao" data-svg="chartLine">Operação</button>
-        <button type="button" class="cat-btn" data-domain="domain-pessoas" data-svg="users">Pessoas</button>
+        <button type="button" class="cat-btn" data-domain="domain-pessoas" data-svg="users">Pessoas &amp; Adm</button>
         <button type="button" class="cat-btn" data-domain="domain-estoque" data-svg="boxes">Estoque &amp; EPI</button>
-        <button type="button" class="cat-btn" data-domain="domain-suporte" data-svg="server">Suporte &amp; BI</button>
+        <button type="button" class="cat-btn" data-domain="domain-suporte" data-svg="server">Suporte, SESMT &amp; BI</button>
       </div>
 
       <div class="toolbar-right-group">
@@ -2041,7 +1749,7 @@
         </select>
 
         <div class="search-box-wrap" id="searchBoxWrap">
-          <input type="text" id="orgSearchInput" class="search-input" placeholder="Pesquisar integrante, cargo ou setor..." />
+          <input type="text" id="orgSearchInput" class="search-input" placeholder="Pesquisar gestor, integrante, cargo ou setor..." />
         </div>
       </div>
     </div>
@@ -2064,9 +1772,9 @@
     <!-- 5. RODAPÉ OFICIAL -->
     <footer class="ellca-official-footer">
       <div class="footer-system-text" id="footerSysText">
-        <span>Sistema ELLCA <strong>v2.5.0 · Max Star 2.0</strong></span>
+        <span>Sistema ELLCA <strong>v2.5.0</strong></span>
         <span>•</span>
-        <span>Módulo: <strong>Organograma Corporativo</strong></span>
+        <span>Módulo: <strong>Organograma Executivo</strong></span>
       </div>
 
       <div class="footer-right-actions">
@@ -2102,7 +1810,7 @@
   <div class="details-drawer-backdrop" id="detailsBackdrop"></div>
   <aside class="details-drawer" id="aiCopilotDrawer" aria-hidden="true">
     <div class="details-drawer-top">
-      <h3><span id="aiDrawerTitleIco" style="color:#38bdf8;"></span> ELLCA IA • ESTRUTURA</h3>
+      <h3><span id="aiDrawerTitleIco" style="color:#38bdf8;"></span> ELLCA IA • GOVERNANÇA</h3>
       <button type="button" class="details-drawer-close" id="btnFecharAiDrawer" title="Fechar Assistente IA" aria-label="Fechar Assistente IA"></button>
     </div>
 
@@ -2111,18 +1819,18 @@
     </div>
 
     <div style="font-size:10px; font-weight:800; color:#fde047; text-transform:uppercase; letter-spacing:1px;">
-      Consultas Rápidas de Estrutura
+      Análises Executivas Rápidas
     </div>
 
     <div class="ai-prompt-chips">
-      <button type="button" class="ai-chip-btn" data-ai-topic="geral" data-chip-ico="sitemap" data-chip-color="#38bdf8" data-chip-label="Resumo Hierárquico Geral">
-        <span>Resumo Hierárquico Geral</span>
+      <button type="button" class="ai-chip-btn" data-ai-topic="geral" data-chip-ico="sitemap" data-chip-color="#38bdf8" data-chip-label="Resumo Hierárquico & Span of Control">
+        <span>Resumo Hierárquico &amp; Span of Control</span>
       </button>
-      <button type="button" class="ai-chip-btn" data-ai-topic="contingente" data-chip-ico="users" data-chip-color="#facc15" data-chip-label="Distribuição de Equipes por Setor">
-        <span>Distribuição de Equipes por Setor</span>
+      <button type="button" class="ai-chip-btn" data-ai-topic="contingente" data-chip-ico="users" data-chip-color="#facc15" data-chip-label="Ranking de Efetivo por Diretoria/Setor">
+        <span>Ranking de Efetivo por Diretoria/Setor</span>
       </button>
-      <button type="button" class="ai-chip-btn" data-ai-topic="liderancas" data-chip-ico="crown" data-chip-color="#34d399" data-chip-label="Mapa de Lideranças & Contatos">
-        <span>Mapa de Lideranças &amp; Contatos</span>
+      <button type="button" class="ai-chip-btn" data-ai-topic="liderancas" data-chip-ico="crown" data-chip-color="#34d399" data-chip-label="Cadeia de Comando & Alta Liderança">
+        <span>Cadeia de Comando &amp; Alta Liderança</span>
       </button>
     </div>
 
@@ -2131,7 +1839,6 @@
 
   <script>
     (function iniciarOrganogramaExecutivo() {
-      // ================= ESTADO GLOBAL INICIALIZADO NO TOPO =================
       let isFitScreen = false;
       let somenteFavoritos = false;
       let viewMode = 'geral';
@@ -2142,11 +1849,6 @@
       let animacaoSequencialId = null;
       let insightIdx = 0;
 
-      let modoIconeAtivo = 'nativo';
-      const cacheIconesSite = {};
-      let siteCdnDisponivel = null;
-
-      // ================= ÍCONES NATIVOS (FALLBACK LOCAL GARANTIDO) =================
       const SVG_MAP = {
         info: '<svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 16v-4.2"/><circle cx="12" cy="8.2" r="0.6" fill="currentColor" stroke="none"/></svg>',
         star: '<svg class="ico-svg" viewBox="0 0 24 24"><polygon points="12 2.4 15 8.5 21.7 9.5 16.85 14.2 18 20.9 12 17.75 6 20.9 7.15 14.2 2.3 9.5 9 8.5 12 2.4"/></svg>',
@@ -2195,111 +1897,11 @@
         copy: '<svg class="ico-svg" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>'
       };
 
-      // ================= ÍCONES DO SITE (LUCIDE CDN) COM FALLBACK NATIVO =================
-      const SITE_ICON_CDN = "https://unpkg.com/lucide-static@0.469.0/icons/";
-      const LUCIDE_NAME_MAP = {
-        info: "info",
-        star: "star",
-        starFilled: "star",
-        pin: "map-pin",
-        sun: "sun",
-        moon: "moon",
-        cloudSun: "cloud-sun",
-        cloud: "cloud",
-        rain: "cloud-rain",
-        bolt: "zap",
-        check: "check",
-        arrowLeft: "arrow-left",
-        layers: "layers",
-        pie: "pie-chart",
-        sheet: "file-spreadsheet",
-        crown: "crown",
-        shield: "shield",
-        shieldUser: "shield-check",
-        users: "users",
-        userCheck: "user-check",
-        userSlash: "user-x",
-        idCard: "id-card",
-        home: "home",
-        sitemap: "network",
-        pause: "pause",
-        play: "play",
-        eyeOff: "eye-off",
-        menu: "menu",
-        search: "search",
-        chevronRight: "chevron-right",
-        close: "x",
-        headset: "headphones",
-        logout: "log-out",
-        chartLine: "trending-up",
-        boxes: "boxes",
-        server: "server",
-        compress: "minimize-2",
-        expand: "maximize-2",
-        filterClear: "filter-x",
-        whatsapp: "message-circle",
-        mail: "mail",
-        sparkles: "sparkles",
-        robot: "bot",
-        rotate: "rotate-cw",
-        copy: "copy"
-      };
-
       function svg(name) {
-        if (modoIconeAtivo === 'site' && siteCdnDisponivel === true && cacheIconesSite[name]) {
-          return cacheIconesSite[name];
-        }
         return SVG_MAP[name] || SVG_MAP.info;
       }
 
-      function normalizarSvgExterno(rawSvg, name) {
-        if (!rawSvg || !rawSvg.includes('<svg')) return null;
-        const extraClass = name === 'search' ? 'ico-svg search-ico' : 'ico-svg';
-        const filledStyle = name === 'starFilled' ? ' style="fill:currentColor;"' : '';
-        return rawSvg
-          .replace(/<svg\b([^>]*)>/i, `<svg class="${extraClass}"${filledStyle} viewBox="0 0 24 24">`)
-          .replace(/class="[^"]*"/i, `class="${extraClass}"`);
-      }
-
-      async function tentarAtivarIconesDoSite() {
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 1400);
-
-        try {
-          const probeUrl = `${SITE_ICON_CDN}${LUCIDE_NAME_MAP.layers}.svg`;
-          const probeResp = await fetch(probeUrl, { signal: controller.signal, cache: 'force-cache' });
-          if (!probeResp.ok) throw new Error('HTTP ' + probeResp.status);
-
-          const probeText = await probeResp.text();
-          const parsedProbe = normalizarSvgExterno(probeText, 'layers');
-          if (!parsedProbe) throw new Error('SVG inválido');
-
-          cacheIconesSite['layers'] = parsedProbe;
-
-          const entries = Object.entries(LUCIDE_NAME_MAP).filter(([k]) => k !== 'layers');
-          await Promise.allSettled(
-            entries.map(async ([key, slug]) => {
-              const r = await fetch(`${SITE_ICON_CDN}${slug}.svg`, { signal: controller.signal, cache: 'force-cache' });
-              if (!r.ok) return;
-              const txt = await r.text();
-              const clean = normalizarSvgExterno(txt, key);
-              if (clean) cacheIconesSite[key] = clean;
-            })
-          );
-
-          clearTimeout(timer);
-          siteCdnDisponivel = true;
-          modoIconeAtivo = 'site';
-          reaplicarTodosOsIcones();
-          renderizarAtual();
-        } catch {
-          clearTimeout(timer);
-          siteCdnDisponivel = false;
-          modoIconeAtivo = 'nativo';
-        }
-      }
-
-      // ================= DADOS DO ORGANOGRAMA =================
+      // ================= DADOS DO ORGANOGRAMA (CAMINHOS: imagens/organograma/...) =================
       const ORGANOGRAMA_DADOS = {
         gerenciaContrato: {
           nivel: 'Gerência de Contrato',
@@ -2307,7 +1909,7 @@
           nome: 'Jean Francisquini',
           funcao: 'Gerente de Contrato',
           descricao: 'Gestão executiva do contrato, relacionamento institucional e direcionamento estratégico.',
-          foto: 'organograma/Jean.jpg',
+          foto: 'imagens/organograma/Jean.jpg',
           fallbackFoto: 'https://ui-avatars.com/api/?name=Jean+Francisquini&background=78350f&color=fde68a&size=128',
           whatsapp: '5591999990001',
           email: 'jean.francisquini@ellca2.com.br'
@@ -2318,7 +1920,7 @@
           nome: 'Arioston Paixão',
           funcao: 'Gerente Operacional',
           descricao: 'Supervisão geral das operações, cumprimento de metas contratuais e eficiência de campo.',
-          foto: 'organograma/Arioston.jpg',
+          foto: 'imagens/organograma/Arioston.jpg',
           fallbackFoto: 'https://ui-avatars.com/api/?name=Arioston+Paixao&background=334155&color=f1f5f9&size=128',
           whatsapp: '5591999990002',
           email: 'arioston.paixao@ellca2.com.br'
@@ -2329,7 +1931,7 @@
           nome: 'Jhonattan Alencar',
           funcao: 'Coordenador Operacional',
           descricao: 'Coordenação direta das frentes de serviço, planejamento diário e integração entre setores.',
-          foto: 'organograma/Jhonattan.jpg',
+          foto: 'imagens/organograma/Jhonattan.jpg',
           fallbackFoto: 'https://ui-avatars.com/api/?name=Jhonattan+Alencar&background=7c2d12&color=fdba74&size=128',
           whatsapp: '5591999990003',
           email: 'jhonattan.alencar@ellca2.com.br'
@@ -2342,15 +1944,15 @@
             nome: 'Lilianne Lima',
             funcao: 'Técnica de Segurança',
             descricao: 'Controle de estoque, inspeção, validade e entrega de EPIs e EPCs às equipes.',
-            foto: 'organograma/Lilianne.jpg',
+            foto: 'imagens/organograma/Lilianne.jpg',
             fallbackFoto: 'https://ui-avatars.com/api/?name=Lilianne+Lima&background=0c4a6e&color=7dd3fc&size=128',
             whatsapp: '5591999990011',
             email: 'lilianne.lima@ellca2.com.br',
             equipe: [
-              { nome: 'Ciro Santos', funcao: 'Almoxarife', descricao: 'Separação de kits de segurança, registro de fichas e controle de CA.', foto: 'organograma/Epi.jpg', fallbackFoto: 'https://ui-avatars.com/api/?name=Ciro+Santos&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990108', email: 'epi@ellca2.com.br' },
-              { nome: 'Ismael Pereira', funcao: 'Jovem Aprendiz', descricao: 'Separação de kits de segurança, registro de fichas e controle de CA.', foto: 'organograma/Epi.jpg', fallbackFoto: 'https://ui-avatars.com/api/?name=Ismael+Pereira&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990108', email: 'epi@ellca2.com.br' },
-              { nome: 'Lucas Palheta', funcao: 'Almoxarife', descricao: 'Separação de kits de segurança, registro de fichas e controle de CA.', foto: 'organograma/Epi.jpg', fallbackFoto: 'https://ui-avatars.com/api/?name=Lucas+Palheta&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990108', email: 'epi@ellca2.com.br' },
-              { nome: 'Victor Matos', funcao: 'Almoxarife', descricao: 'Separação de kits de segurança, registro de fichas e controle de CA.', foto: 'organograma/Epi.jpg', fallbackFoto: 'https://ui-avatars.com/api/?name=Victor+Matos&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990108', email: 'epi@ellca2.com.br' }
+              { nome: 'Ciro Santos', funcao: 'Almoxarife', descricao: 'Separação de kits de segurança, registro de fichas e controle de CA.', foto: 'imagens/organograma/Epi.jpg', fallbackFoto: 'https://ui-avatars.com/api/?name=Ciro+Santos&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990108', email: 'epi@ellca2.com.br' },
+              { nome: 'Ismael Pereira', funcao: 'Jovem Aprendiz', descricao: 'Separação de kits de segurança, registro de fichas e controle de CA.', foto: 'imagens/organograma/Epi.jpg', fallbackFoto: 'https://ui-avatars.com/api/?name=Ismael+Pereira&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990108', email: 'epi@ellca2.com.br' },
+              { nome: 'Lucas Palheta', funcao: 'Almoxarife', descricao: 'Separação de kits de segurança, registro de fichas e controle de CA.', foto: 'imagens/organograma/Epi.jpg', fallbackFoto: 'https://ui-avatars.com/api/?name=Lucas+Palheta&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990108', email: 'epi@ellca2.com.br' },
+              { nome: 'Victor Matos', funcao: 'Almoxarife', descricao: 'Separação de kits de segurança, registro de fichas e controle de CA.', foto: 'imagens/organograma/Epi.jpg', fallbackFoto: 'https://ui-avatars.com/api/?name=Victor+Matos&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990108', email: 'epi@ellca2.com.br' }
             ]
           },
           {
@@ -2360,23 +1962,23 @@
             nome: 'Adriana Souza',
             funcao: 'Supervisora de Almoxarifado',
             descricao: 'Gestão de estoque, recebimento, inventário e abastecimento de materiais operacionais.',
-            foto: 'organograma/Adriana.jpg',
+            foto: 'imagens/organograma/Adriana.jpg',
             fallbackFoto: 'https://ui-avatars.com/api/?name=Adriana+Souza&background=0c4a6e&color=7dd3fc&size=128',
             whatsapp: '5591999990012',
             email: 'adriana.souza@ellca2.com.br',
             equipe: [
-              { nome: 'Larissa Melo', funcao: 'Assistente Administrativo', descricao: 'Função Medição e Baixa de Material.', foto: 'organograma/Larissa_Melo.jpeg', fallbackFoto: 'https://ui-avatars.com/api/?name=Larissa+Melo&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990109', email: 'almoxarifado@ellca2.com.br' },
-              { nome: 'Ajozildo Teixeira', funcao: 'Eletricista', descricao: 'Função Medição e Baixa de Material.', foto: 'organograma/Ajozildo_Teixeira.jpeg', fallbackFoto: 'https://ui-avatars.com/api/?name=Ajozildo+Teixeira&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990109', email: 'almoxarifado@ellca2.com.br' },
-              { nome: 'Glauskelly Gomes', funcao: 'Analista Administrativo', descricao: 'Assistente SAP e controle de movimentações.', foto: 'organograma/Glauskelly_Gomes.jpeg', fallbackFoto: 'https://ui-avatars.com/api/?name=Glauskelly+Gomes&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990109', email: 'almoxarifado@ellca2.com.br' },
-              { nome: 'Elizangela Lima', funcao: 'Assistente Administrativo', descricao: 'Gestão de Material e Baixa de Materiais.', foto: 'organograma/Elizangela_Lima.jpeg', fallbackFoto: 'https://ui-avatars.com/api/?name=Elizangela+Lima&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990109', email: 'almoxarifado@ellca2.com.br' },
-              { nome: 'Eduarda Silva', funcao: 'Assistente Administrativo', descricao: 'Gestão de Material e Baixa de Materiais.', foto: 'organograma/Eduarda_Silva.jpeg', fallbackFoto: 'https://ui-avatars.com/api/?name=Eduarda+Silva&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990109', email: 'almoxarifado@ellca2.com.br' },
-              { nome: 'Lucas Lima', funcao: 'Eletricista', descricao: 'Parametrização de MTR e Montagem de CS.', foto: 'organograma/Lucas_Lima.jpg', fallbackFoto: 'https://ui-avatars.com/api/?name=Lucas+Lima&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990109', email: 'almoxarifado@ellca2.com.br' },
-              { nome: 'Willian Alencar', funcao: 'Eletricista', descricao: 'Parametrização de MTR e Montagem de CS.', foto: 'organograma/Willian_Alencar.jpg', fallbackFoto: 'https://ui-avatars.com/api/?name=Willian+Alencar&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990109', email: 'almoxarifado@ellca2.com.br' },
-              { nome: 'Eduardo Maia', funcao: 'Eletricista', descricao: 'Gestão de Material e Controle de Estoque.', foto: 'organograma/Eduardo_Maia.jpg', fallbackFoto: 'https://ui-avatars.com/api/?name=Eduardo+Maia&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990109', email: 'almoxarifado@ellca2.com.br' },
-              { nome: 'André Acacio', funcao: 'Almoxarife', descricao: 'Gestão de Materiais e Controle de Estoque.', foto: 'organograma/Andre_Acacio.jpeg', fallbackFoto: 'https://ui-avatars.com/api/?name=Andre+Acacio&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990109', email: 'almoxarifado@ellca2.com.br' },
-              { nome: 'Domingos Janiel', funcao: 'Almoxarife', descricao: 'Gestão de Materiais e Controle de Estoque.', foto: 'organograma/Domingos_Janiel.jpg', fallbackFoto: 'https://ui-avatars.com/api/?name=Domingos+Janiel&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990109', email: 'almoxarifado@ellca2.com.br' },
-              { nome: 'Lorhenzo Rodrigo', funcao: 'Auxiliar de Almoxarife', descricao: 'Gestão de Materiais e Controle de Estoque.', foto: 'organograma/Lorhenzo_Rodrigo.jpg', fallbackFoto: 'https://ui-avatars.com/api/?name=Lorhenzo+Rodrigo&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990109', email: 'almoxarifado@ellca2.com.br' },
-              { nome: 'Victor Matheus', funcao: 'Almoxarife', descricao: 'Gestão de Materiais e Controle de Estoque.', foto: 'organograma/Victor_Matheus.jpeg', fallbackFoto: 'https://ui-avatars.com/api/?name=Victor+Matheus&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990109', email: 'almoxarifado@ellca2.com.br' }
+              { nome: 'Larissa Melo', funcao: 'Assistente Administrativo', descricao: 'Função Medição e Baixa de Material.', foto: 'imagens/organograma/Larissa_Melo.jpeg', fallbackFoto: 'https://ui-avatars.com/api/?name=Larissa+Melo&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990109', email: 'almoxarifado@ellca2.com.br' },
+              { nome: 'Ajozildo Teixeira', funcao: 'Eletricista', descricao: 'Função Medição e Baixa de Material.', foto: 'imagens/organograma/Ajozildo_Teixeira.jpeg', fallbackFoto: 'https://ui-avatars.com/api/?name=Ajozildo+Teixeira&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990109', email: 'almoxarifado@ellca2.com.br' },
+              { nome: 'Glauskelly Gomes', funcao: 'Analista Administrativo', descricao: 'Assistente SAP e controle de movimentações.', foto: 'imagens/organograma/Glauskelly_Gomes.jpeg', fallbackFoto: 'https://ui-avatars.com/api/?name=Glauskelly+Gomes&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990109', email: 'almoxarifado@ellca2.com.br' },
+              { nome: 'Elizangela Lima', funcao: 'Assistente Administrativo', descricao: 'Gestão de Material e Baixa de Materiais.', foto: 'imagens/organograma/Elizangela_Lima.jpeg', fallbackFoto: 'https://ui-avatars.com/api/?name=Elizangela+Lima&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990109', email: 'almoxarifado@ellca2.com.br' },
+              { nome: 'Eduarda Silva', funcao: 'Assistente Administrativo', descricao: 'Gestão de Material e Baixa de Materiais.', foto: 'imagens/organograma/Eduarda_Silva.jpeg', fallbackFoto: 'https://ui-avatars.com/api/?name=Eduarda+Silva&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990109', email: 'almoxarifado@ellca2.com.br' },
+              { nome: 'Lucas Lima', funcao: 'Eletricista', descricao: 'Parametrização de MTR e Montagem de CS.', foto: 'imagens/organograma/Lucas_Lima.jpg', fallbackFoto: 'https://ui-avatars.com/api/?name=Lucas+Lima&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990109', email: 'almoxarifado@ellca2.com.br' },
+              { nome: 'Willian Alencar', funcao: 'Eletricista', descricao: 'Parametrização de MTR e Montagem de CS.', foto: 'imagens/organograma/Willian_Alencar.jpg', fallbackFoto: 'https://ui-avatars.com/api/?name=Willian+Alencar&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990109', email: 'almoxarifado@ellca2.com.br' },
+              { nome: 'Eduardo Maia', funcao: 'Eletricista', descricao: 'Gestão de Material e Controle de Estoque.', foto: 'imagens/organograma/Eduardo_Maia.jpg', fallbackFoto: 'https://ui-avatars.com/api/?name=Eduardo+Maia&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990109', email: 'almoxarifado@ellca2.com.br' },
+              { nome: 'André Acacio', funcao: 'Almoxarife', descricao: 'Gestão de Materiais e Controle de Estoque.', foto: 'imagens/organograma/Andre_Acacio.jpeg', fallbackFoto: 'https://ui-avatars.com/api/?name=Andre+Acacio&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990109', email: 'almoxarifado@ellca2.com.br' },
+              { nome: 'Domingos Janiel', funcao: 'Almoxarife', descricao: 'Gestão de Materiais e Controle de Estoque.', foto: 'imagens/organograma/Domingos_Janiel.jpg', fallbackFoto: 'https://ui-avatars.com/api/?name=Domingos+Janiel&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990109', email: 'almoxarifado@ellca2.com.br' },
+              { nome: 'Lorhenzo Rodrigo', funcao: 'Auxiliar de Almoxarife', descricao: 'Gestão de Materiais e Controle de Estoque.', foto: 'imagens/organograma/Lorhenzo_Rodrigo.jpg', fallbackFoto: 'https://ui-avatars.com/api/?name=Lorhenzo+Rodrigo&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990109', email: 'almoxarifado@ellca2.com.br' },
+              { nome: 'Victor Matheus', funcao: 'Almoxarife', descricao: 'Gestão de Materiais e Controle de Estoque.', foto: 'imagens/organograma/Victor_Matheus.jpeg', fallbackFoto: 'https://ui-avatars.com/api/?name=Victor+Matheus&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990109', email: 'almoxarifado@ellca2.com.br' }
             ]
           },
           {
@@ -2386,12 +1988,12 @@
             nome: 'Suellem Nunes',
             funcao: 'Analista Administrativo',
             descricao: 'Controle de processos administrativos, faturamento, medições e suporte operacional.',
-            foto: 'organograma/Suellem.jpg',
+            foto: 'imagens/organograma/Suellem.jpg',
             fallbackFoto: 'https://ui-avatars.com/api/?name=Suellem+Nunes&background=0c4a6e&color=7dd3fc&size=128',
             whatsapp: '5591999990005',
             email: 'suellem.nunes@ellca2.com.br',
             equipe: [
-              { nome: 'Colaborador Backoffice 01', funcao: 'Assistente Administrativo', descricao: 'Conferência documental, lançamento de notas e controle de arquivos.', foto: 'organograma/Backoffice.jpg', fallbackFoto: 'https://ui-avatars.com/api/?name=Backoffice+01&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990102', email: 'backoffice@ellca2.com.br' }
+              { nome: 'Colaborador Backoffice 01', funcao: 'Assistente Administrativo', descricao: 'Conferência documental, lançamento de notas e controle de arquivos.', foto: 'imagens/organograma/Backoffice.jpg', fallbackFoto: 'https://ui-avatars.com/api/?name=Backoffice+01&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990102', email: 'backoffice@ellca2.com.br' }
             ]
           },
           {
@@ -2401,12 +2003,12 @@
             nome: 'Rodrigo Lopes',
             funcao: 'Analista de Dados',
             descricao: 'Desenvolvimento de dashboards gerenciais, automações e inteligência de indicadores.',
-            foto: 'organograma/Rodrigo_Lopes.jpeg',
+            foto: 'imagens/organograma/Rodrigo_Lopes.jpeg',
             fallbackFoto: 'https://ui-avatars.com/api/?name=Rodrigo+Lopes&background=0c4a6e&color=7dd3fc&size=128',
             whatsapp: '5591999990013',
             email: 'Rodrigo.lopes@ellca2.com.br',
             equipe: [
-              { nome: 'Colaborador BI 01', funcao: 'Assistente de Dados', descricao: 'Atualização de bases operacionais, validação de registros e suporte aos painéis.', foto: 'organograma/Dados.jpg', fallbackFoto: 'https://ui-avatars.com/api/?name=Dados+01&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990110', email: 'dados@ellca2.com.br' }
+              { nome: 'Colaborador BI 01', funcao: 'Assistente de Dados', descricao: 'Atualização de bases operacionais, validação de registros e suporte aos painéis.', foto: 'imagens/organograma/Dados.jpg', fallbackFoto: 'https://ui-avatars.com/api/?name=Dados+01&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990110', email: 'dados@ellca2.com.br' }
             ]
           },
           {
@@ -2416,12 +2018,12 @@
             nome: 'Vanessa Soares',
             funcao: 'Analista Administrativo',
             descricao: 'Gestão de departamento pessoal, ponto eletrônico, folha de pagamento e benefícios.',
-            foto: 'organograma/Vanessa.jpg',
+            foto: 'imagens/organograma/Vanessa.jpg',
             fallbackFoto: 'https://ui-avatars.com/api/?name=Vanessa+Soares&background=0c4a6e&color=7dd3fc&size=128',
             whatsapp: '5591999990006',
             email: 'vanessa.soares@ellca2.com.br',
             equipe: [
-              { nome: 'Colaborador DP 01', funcao: 'Assistente de Depto. Pessoal', descricao: 'Apuração de frequência, controle de férias, atestados e admissões.', foto: 'organograma/Dp.jpg', fallbackFoto: 'https://ui-avatars.com/api/?name=DP+01&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990103', email: 'dp@ellca2.com.br' }
+              { nome: 'Colaborador DP 01', funcao: 'Assistente de Depto. Pessoal', descricao: 'Apuração de frequência, controle de férias, atestados e admissões.', foto: 'imagens/organograma/Dp.jpg', fallbackFoto: 'https://ui-avatars.com/api/?name=DP+01&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990103', email: 'dp@ellca2.com.br' }
             ]
           },
           {
@@ -2431,12 +2033,12 @@
             nome: 'Alex Caldeira',
             funcao: 'Supervisor de Frota',
             descricao: 'Controle de veículos, manutenções preventivas/corretivas, abastecimento e rastreamento.',
-            foto: 'organograma/Alex.jpg',
+            foto: 'imagens/organograma/Alex.jpg',
             fallbackFoto: 'https://ui-avatars.com/api/?name=Alex+Caldeira&background=0c4a6e&color=7dd3fc&size=128',
             whatsapp: '5591999990010',
             email: 'alex.caldeira@ellca2.com.br',
             equipe: [
-              { nome: 'Colaborador Frota 01', funcao: 'Assistente de Frota', descricao: 'Checklist veicular, agendamento de oficinas e controle de combustível.', foto: 'organograma/Frota.jpg', fallbackFoto: 'https://ui-avatars.com/api/?name=Frota+01&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990107', email: 'frota@ellca2.com.br' }
+              { nome: 'Colaborador Frota 01', funcao: 'Assistente de Frota', descricao: 'Checklist veicular, agendamento de oficinas e controle de combustível.', foto: 'imagens/organograma/Frota.jpg', fallbackFoto: 'https://ui-avatars.com/api/?name=Frota+01&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990107', email: 'frota@ellca2.com.br' }
             ]
           },
           {
@@ -2446,12 +2048,12 @@
             nome: 'Jacqueline Pimentel',
             funcao: 'Analista Administrativo',
             descricao: 'Gestão da infraestrutura predial, manutenção de bases operacionais e suporte logístico.',
-            foto: 'organograma/Jacqueline.jpg',
+            foto: 'imagens/organograma/Jacqueline.jpg',
             fallbackFoto: 'https://ui-avatars.com/api/?name=Jacqueline+Pimentel&background=0c4a6e&color=7dd3fc&size=128',
             whatsapp: '5591999990009',
             email: 'jacqueline.pimentel@ellca2.com.br',
             equipe: [
-              { nome: 'Colaborador Infra 01', funcao: 'Auxiliar de Infraestrutura', descricao: 'Manutenção predial, apoio operacional e controle de serviços gerais.', foto: 'organograma/Infra.jpg', fallbackFoto: 'https://ui-avatars.com/api/?name=Infra+01&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990106', email: 'infra@ellca2.com.br' }
+              { nome: 'Colaborador Infra 01', funcao: 'Auxiliar de Infraestrutura', descricao: 'Manutenção predial, apoio operacional e controle de serviços gerais.', foto: 'imagens/organograma/Infra.jpg', fallbackFoto: 'https://ui-avatars.com/api/?name=Infra+01&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990106', email: 'infra@ellca2.com.br' }
             ]
           },
           {
@@ -2461,12 +2063,12 @@
             nome: 'Jadison Santos',
             funcao: 'Técnico em Eletrotécnica',
             descricao: 'Planejamento, roteirização e programação diária das ordens de serviço e equipes.',
-            foto: 'organograma/Jadison.jpg',
+            foto: 'imagens/organograma/Jadison.jpg',
             fallbackFoto: 'https://ui-avatars.com/api/?name=Jadison+Santos&background=0c4a6e&color=7dd3fc&size=128',
             whatsapp: '5591999990015',
             email: 'jadison.santos@ellca2.com.br',
             equipe: [
-              { nome: 'Colaborador Programação 01', funcao: 'Programador de Serviços', descricao: 'Distribuição de OS, controle de prazos e acompanhamento de execução.', foto: 'organograma/Programacao.jpg', fallbackFoto: 'https://ui-avatars.com/api/?name=Programacao+01&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990112', email: 'programacao@ellca2.com.br' }
+              { nome: 'Colaborador Programação 01', funcao: 'Programador de Serviços', descricao: 'Distribuição de OS, controle de prazos e acompanhamento de execução.', foto: 'imagens/organograma/Programacao.jpg', fallbackFoto: 'https://ui-avatars.com/api/?name=Programacao+01&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990112', email: 'programacao@ellca2.com.br' }
             ]
           },
           {
@@ -2476,12 +2078,12 @@
             nome: 'Fabio de Lima',
             funcao: 'Técnico em Eletrotécnica',
             descricao: 'Elaboração, análise técnica e acompanhamento de projetos elétricos e obras.',
-            foto: 'organograma/Fabio_Lima.jpeg',
+            foto: 'imagens/organograma/Fabio_Lima.jpeg',
             fallbackFoto: 'https://ui-avatars.com/api/?name=Fabio+de+Lima&background=0c4a6e&color=7dd3fc&size=128',
             whatsapp: '5591999990014',
             email: 'fabio.lima@ellca2.com.br',
             equipe: [
-              { nome: 'Colaborador Projeto 01', funcao: 'Projetista / Cadista', descricao: 'Desenho técnico, levantamento em campo e atualização de croquis.', foto: 'organograma/Projeto.jpg', fallbackFoto: 'https://ui-avatars.com/api/?name=Projeto+01&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990111', email: 'projeto@ellca2.com.br' }
+              { nome: 'Colaborador Projeto 01', funcao: 'Projetista / Cadista', descricao: 'Desenho técnico, levantamento em campo e atualização de croquis.', foto: 'imagens/organograma/Projeto.jpg', fallbackFoto: 'https://ui-avatars.com/api/?name=Projeto+01&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990111', email: 'projeto@ellca2.com.br' }
             ]
           },
           {
@@ -2491,12 +2093,12 @@
             nome: 'Eduarda Ribeiro',
             funcao: 'Analista de RH',
             descricao: 'Recrutamento e seleção, integração de colaboradores, treinamentos e clima interno.',
-            foto: 'organograma/Eduarda.jpg',
+            foto: 'imagens/organograma/Eduarda.jpg',
             fallbackFoto: 'https://ui-avatars.com/api/?name=Eduarda+Ribeiro&background=0c4a6e&color=7dd3fc&size=128',
             whatsapp: '5591999990007',
             email: 'eduarda.ribeiro@ellca2.com.br',
             equipe: [
-              { nome: 'Colaborador RH 01', funcao: 'Assistente de RH', descricao: 'Triagem de candidatos, agendamento de entrevistas e integração.', foto: 'organograma/Rh.jpg', fallbackFoto: 'https://ui-avatars.com/api/?name=RH+01&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990104', email: 'rh@ellca2.com.br' }
+              { nome: 'Colaborador RH 01', funcao: 'Assistente de RH', descricao: 'Triagem de candidatos, agendamento de entrevistas e integração.', foto: 'imagens/organograma/Rh.jpg', fallbackFoto: 'https://ui-avatars.com/api/?name=RH+01&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990104', email: 'rh@ellca2.com.br' }
             ]
           },
           {
@@ -2506,12 +2108,12 @@
             nome: 'Vinicius Alves',
             funcao: 'Engenheiro de Segurança',
             descricao: 'Coordenação de segurança do trabalho, prevenção de acidentes, DSC e normas regulamentadoras.',
-            foto: 'organograma/Vinicius.jpg',
+            foto: 'imagens/organograma/Vinicius.jpg',
             fallbackFoto: 'https://ui-avatars.com/api/?name=Vinicius+Alves&background=0c4a6e&color=7dd3fc&size=128',
             whatsapp: '5591999990008',
             email: 'vinicius.alves@ellca2.com.br',
             equipe: [
-              { nome: 'Colaborador SESMT 01', funcao: 'Técnico de Segurança do Trabalho', descricao: 'Inspeções de campo, acompanhamento de equipes e controle de APR.', foto: 'organograma/Sesmt.jpg', fallbackFoto: 'https://ui-avatars.com/api/?name=SESMT+01&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990105', email: 'sesmt@ellca2.com.br' }
+              { nome: 'Colaborador SESMT 01', funcao: 'Técnico de Segurança do Trabalho', descricao: 'Inspeções de campo, acompanhamento de equipes e controle de APR.', foto: 'imagens/organograma/Sesmt.jpg', fallbackFoto: 'https://ui-avatars.com/api/?name=SESMT+01&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990105', email: 'sesmt@ellca2.com.br' }
             ]
           },
           {
@@ -2521,21 +2123,21 @@
             nome: 'Endel Amaral',
             funcao: 'Analista de TI',
             descricao: 'Gestão de infraestrutura de rede, sistemas internos, suporte técnico e hardware.',
-            foto: 'organograma/Endel.jpg',
+            foto: 'imagens/organograma/Endel.jpg',
             fallbackFoto: 'https://ui-avatars.com/api/?name=Endel+Amaral&background=0c4a6e&color=7dd3fc&size=128',
             whatsapp: '5591999990004',
             email: 'endel.amaral@ellca2.com.br',
             equipe: [
-              { nome: 'Colaborador TI 01', funcao: 'Técnico de Suporte de TI', descricao: 'Atendimento de chamados internos, manutenção de estações e redes.', foto: 'organograma/Suporte.jpg', fallbackFoto: 'https://ui-avatars.com/api/?name=Suporte+TI&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990101', email: 'ti@ellca2.com.br' }
+              { nome: 'Colaborador TI 01', funcao: 'Técnico de Suporte de TI', descricao: 'Atendimento de chamados internos, manutenção de estações e redes.', foto: 'imagens/organograma/Suporte.jpg', fallbackFoto: 'https://ui-avatars.com/api/?name=Suporte+TI&background=0f172a&color=38bdf8&size=128', whatsapp: '5591999990101', email: 'ti@ellca2.com.br' }
             ]
           }
         ]
       };
 
       const INSIGHTS_LISTA = [
-        "12 lideranças setoriais mapeadas e equipes integradas sob coordenação e gerência operacional.",
-        "Almoxarifado e EPI/EPC concentram o maior contingente de apoio logístico e controle de materiais.",
-        "Programação, Projeto e Frota sustentam o alinhamento diário das frentes em campo."
+        "12 lideranças setoriais respondendo à Coordenação Operacional e à Gerência de Contrato.",
+        "Almoxarifado (12 colaboradores) e Almox. EPI/EPC (4) lideram o contingente operacional de apoio.",
+        "Use a Matriz Executiva para comparar rapidamente o efetivo e acionar cada liderança setorial."
       ];
 
       function capitalizarPrimeira(texto) {
@@ -2564,7 +2166,6 @@
       document.getElementById('userAvatarInitials').textContent = obterIniciais(nomeExibicao);
       document.getElementById('userAvatarInitials').title = nomeExibicao;
 
-      // ================= SAUDAÇÃO + LOCAL + TEMPERATURA + HORÁRIO =================
       const estadoClima = {
         cidade: 'Ananindeua - PA',
         temperatura: '--°C',
@@ -2609,7 +2210,7 @@
             <span class="pill-item pill-clock">${hh}:${mm}:${ss}</span>
           `;
         }
-        if (clockEl) clockEl.textContent = `Organograma · ${hh}:${mm}`;
+        if (clockEl) clockEl.textContent = `Governança · ${hh}:${mm}`;
       }
 
       async function buscarClimaELocalizacao(lat, lon, cidadePadrao = null) {
@@ -2658,7 +2259,6 @@
         }
       }
 
-      // ================= REAPLICAÇÃO PADRONIZADA DOS ÍCONES =================
       function reaplicarTodosOsIcones() {
         try {
           document.querySelectorAll('[data-svg]').forEach(el => {
@@ -2667,21 +2267,19 @@
             el.insertAdjacentHTML('afterbegin', svg(el.getAttribute('data-svg')));
           });
 
-          const maxStarEl = document.getElementById('maxStarTagEl');
-          if (maxStarEl) maxStarEl.innerHTML = `${svg('starFilled')} MAX STAR 2.0`;
           document.getElementById('btnVoltarHome').innerHTML = svg('arrowLeft');
           const btnVoltarMobEl = document.getElementById('btnVoltarMobile');
           if (btnVoltarMobEl) btnVoltarMobEl.innerHTML = svg('arrowLeft');
           const iconMobBtn = document.getElementById('iconMobileMenuBtn');
           const mobPanel = document.getElementById('mobileDropdownPanel');
           if (iconMobBtn && mobPanel) iconMobBtn.innerHTML = svg(mobPanel.classList.contains('open') ? 'close' : 'menu');
-          document.getElementById('heroMainIconBox').innerHTML = svg('sitemap');
-          document.getElementById('execAiBadgeEl').innerHTML = `${svg('sparkles')} ELLCA IA • INSIGHT`;
+          document.getElementById('heroMainIconBox').innerHTML = svg('crown');
+          document.getElementById('execAiBadgeEl').innerHTML = `${svg('sparkles')} ELLCA IA • DIAGNÓSTICO GERENCIAL`;
           document.getElementById('btnCycleInsight').innerHTML = svg('rotate');
           document.getElementById('btnBriefingOrg').innerHTML = `${svg('robot')} BRIEFING IA`;
 
           const clockEl = document.getElementById('liveClockTxt');
-          const clockText = clockEl ? clockEl.textContent : 'Organograma · --:--';
+          const clockText = clockEl ? clockEl.textContent : 'Governança · --:--';
           document.getElementById('liveBadgeEl').innerHTML = `${svg('sitemap')}<span id="liveClockTxt">${clockText}</span>`;
 
           document.getElementById('iconFitScreenWrap').innerHTML = svg(isFitScreen ? 'expand' : 'compress');
@@ -2690,8 +2288,6 @@
           document.getElementById('exitPureFitIco').innerHTML = svg('expand');
           document.getElementById('favStarIcon').innerHTML = svg('starFilled');
           document.getElementById('iconAutoPlayWrap').innerHTML = svg(autoPlayAtivo ? 'pause' : 'play');
-          const iconAutoMob = document.getElementById('iconAutoPlayWrapMob');
-          if (iconAutoMob) iconAutoMob.innerHTML = svg(autoPlayAtivo ? 'pause' : 'play');
 
           const oculto = document.body.classList.contains('menu-hidden');
           document.getElementById('iconToggleMenuWrap').innerHTML = svg(oculto ? 'menu' : 'eyeOff');
@@ -2712,7 +2308,7 @@
           document.getElementById('btnFecharModal').innerHTML = svg('close');
           document.getElementById('btnFecharAiDrawer').innerHTML = svg('close');
           document.getElementById('aiDrawerTitleIco').innerHTML = svg('robot');
-          document.getElementById('btnCopiarBriefingIA').innerHTML = `COPIAR RESUMO DA ESTRUTURA ${svg('copy')}`;
+          document.getElementById('btnCopiarBriefingIA').innerHTML = `COPIAR RESUMO EXECUTIVO ${svg('copy')}`;
           document.getElementById('modalWpp').innerHTML = `${svg('whatsapp')} WhatsApp`;
           document.getElementById('modalMail').innerHTML = `${svg('mail')} E-mail`;
           document.getElementById('btnModalVerEquipe').innerHTML = `${svg('users')} Abrir Organograma da Equipe`;
@@ -2733,7 +2329,6 @@
         }
       }
 
-      // ================= INSIGHTS E DRAWER BRIEFING IA =================
       const detailsBackdrop = document.getElementById('detailsBackdrop');
       const aiCopilotDrawer = document.getElementById('aiCopilotDrawer');
 
@@ -2741,20 +2336,22 @@
         const saudacao = obterSaudacao(new Date().getHours());
         const totalSetores = ORGANOGRAMA_DADOS.lideres.length;
         const totalEquipe = ORGANOGRAMA_DADOS.lideres.reduce((acc, l) => acc + (l.equipe ? l.equipe.length : 0), 0);
+        const totalGeral = 3 + totalSetores + totalEquipe;
+        const spanMedia = (totalEquipe / totalSetores).toFixed(1);
         const cabecalho = `<strong>Olá, ${saudacao}, ${nomeExibicao}!</strong><br/><br/>`;
 
         if (topico === 'contingente') {
           const topSetores = [...ORGANOGRAMA_DADOS.lideres]
             .sort((a, b) => b.equipe.length - a.equipe.length)
-            .slice(0, 5)
-            .map(s => `• <strong>${s.setor}:</strong> ${s.equipe.length} colaborador(es) (${s.nome})`)
+            .slice(0, 6)
+            .map(s => `• <strong>${s.setor}:</strong> ${s.equipe.length} colaborador(es) — Líder: ${s.nome}`)
             .join('<br/>');
-          return `${cabecalho}<strong>Distribuição de Equipes (Maiores Setores):</strong><br/>${topSetores}<br/><br/>Total consolidado: <strong>${totalSetores} áreas</strong> e <strong>${totalEquipe + totalSetores + 3} integrantes</strong>.`;
+          return `${cabecalho}<strong>Ranking de Efetivo por Setor (Top 6):</strong><br/>${topSetores}<br/><br/>Total consolidado: <strong>${totalSetores} áreas</strong> e <strong>${totalGeral} integrantes</strong>.`;
         }
         if (topico === 'liderancas') {
-          return `${cabecalho}<strong>Alta Liderança &amp; Coordenação:</strong><br/>• <strong>Gerência de Contrato:</strong> ${ORGANOGRAMA_DADOS.gerenciaContrato.nome}<br/>• <strong>Gerência Operacional:</strong> ${ORGANOGRAMA_DADOS.gerenciaOperacional.nome}<br/>• <strong>Coordenação Operacional:</strong> ${ORGANOGRAMA_DADOS.coordenacaoOperacional.nome}<br/><br/>Clique em qualquer card para abrir WhatsApp, E-mail ou a equipe completa do setor.`;
+          return `${cabecalho}<strong>Cadeia de Comando &amp; Alta Liderança:</strong><br/>• <strong>Gerência de Contrato:</strong> ${ORGANOGRAMA_DADOS.gerenciaContrato.nome}<br/>• <strong>Gerência Operacional:</strong> ${ORGANOGRAMA_DADOS.gerenciaOperacional.nome}<br/>• <strong>Coordenação Operacional:</strong> ${ORGANOGRAMA_DADOS.coordenacaoOperacional.nome}<br/><br/>Clique em qualquer card para acionar WhatsApp, E-mail ou abrir a equipe completa.`;
         }
-        return `${cabecalho}<strong>Resumo Hierárquico Geral:</strong><br/>• Estrutura organizada em <strong>4 níveis</strong> (Contrato, Gerência Operacional, Coordenação e 12 Setores).<br/>• Contingente total mapeado: <strong>${totalEquipe + totalSetores + 3} pessoas</strong>.<br/>• Use os filtros por domínio ou a barra de busca para localizar qualquer integrante.`;
+        return `${cabecalho}<strong>Diagnóstico Gerencial da Estrutura:</strong><br/>• Governança organizada em <strong>4 níveis hierárquicos</strong> (Contrato, Gerência Operacional, Coordenação e ${totalSetores} Setores).<br/>• Efetivo total mapeado: <strong>${totalGeral} pessoas</strong>.<br/>• Amplitude média (Span of Control): <strong>${spanMedia} colaboradores por líder</strong>.`;
       }
 
       function abrirBriefingIA(topico = 'geral') {
@@ -2796,13 +2393,12 @@
             const btn = document.getElementById('btnCopiarBriefingIA');
             btn.innerHTML = `RESUMO COPIADO! ${svg('check')}`;
             setTimeout(() => {
-              btn.innerHTML = `COPIAR RESUMO DA ESTRUTURA ${svg('copy')}`;
+              btn.innerHTML = `COPIAR RESUMO EXECUTIVO ${svg('copy')}`;
             }, 2200);
           });
         }
       });
 
-      // ================= FAVORITOS =================
       function obterFavoritos() {
         try { return JSON.parse(localStorage.getItem('ellca_org_favs') || '[]'); }
         catch { return []; }
@@ -2814,7 +2410,6 @@
       }
       document.getElementById('favCountTxt').textContent = obterFavoritos().length;
 
-      // ================= CONTROLES E RENDERIZAÇÃO =================
       const container = document.getElementById('organogramaContainer');
       const stage = document.getElementById('orgStage');
       const headerTitle = document.getElementById('orgHeaderTitle');
@@ -2845,8 +2440,13 @@
         const totalSetores = ORGANOGRAMA_DADOS.lideres.length;
         const totalEquipe = ORGANOGRAMA_DADOS.lideres.reduce((acc, l) => acc + (l.equipe ? l.equipe.length : 0), 0);
         const totalGeral = 3 + totalSetores + totalEquipe;
+        const spanMedia = (totalEquipe / totalSetores).toFixed(1);
+        const maior = [...ORGANOGRAMA_DADOS.lideres].sort((a, b) => b.equipe.length - a.equipe.length)[0];
+
         document.getElementById('kpiTotalSetores').textContent = `${totalSetores} Áreas`;
         document.getElementById('kpiTotalGeral').textContent = `${totalGeral} Pessoas`;
+        document.getElementById('kpiSpanControl').textContent = `${spanMedia} / Líder`;
+        if (maior) document.getElementById('kpiMaiorSetor').textContent = `${maior.setor} (${maior.equipe.length})`;
 
         const ordenados = [...ORGANOGRAMA_DADOS.lideres].sort((a, b) => a.setor.localeCompare(b.setor, 'pt-BR'));
         sectorJumpSelect.innerHTML = '<option value="">Abrir equipe do setor...</option>' + ordenados.map(l =>
@@ -2984,10 +2584,6 @@
         const txt = autoPlayAtivo ? 'AUTOPLAY: ON' : 'AUTOPLAY: OFF';
         document.getElementById('iconAutoPlayWrap').innerHTML = icone;
         document.getElementById('txtAutoPlay').textContent = txt;
-        const iconMob = document.getElementById('iconAutoPlayWrapMob');
-        const txtMob = document.getElementById('txtAutoPlayMob');
-        if (iconMob) iconMob.innerHTML = icone;
-        if (txtMob) txtMob.textContent = txt;
         iniciarTracoSequencial();
       }
       document.getElementById('btnAutoPlay').addEventListener('click', alternarAutoPlayOrg);
@@ -3104,24 +2700,9 @@
         return `${pessoa.nome} ${pessoa.funcao} ${pessoa.descricao} ${extraSetor}`.toLowerCase().includes(searchTerm);
       }
 
-      function renderizarAtual() {
-        if (viewMode === 'equipe' && activeLeaderId) renderizarEquipe(activeLeaderId, false);
-        else renderizarGeral(false);
-      }
-
-      function renderizarGeral(scrollTop = false) {
-        viewMode = 'geral';
-        activeLeaderId = null;
-        sectorJumpSelect.value = '';
-        btnVoltarEquipeHeader.style.display = 'none';
-        document.getElementById('btnVisaoGeral').classList.add('active');
-
-        headerTitle.innerHTML = 'ORGANOGRAMA <span>CORPORATIVO</span>';
-        headerSubtitle.textContent = 'Hierarquia, liderança setorial e equipes operacionais com acesso rápido a contatos e perfis da empresa.';
-        navStatus.textContent = 'REDES ONLINE • 12ms · ORGANOGRAMA GERAL';
-
+      function filtrarLideres() {
         const favs = obterFavoritos();
-        const lideresFiltrados = [...ORGANOGRAMA_DADOS.lideres]
+        return [...ORGANOGRAMA_DADOS.lideres]
           .sort((a, b) => a.setor.localeCompare(b.setor, 'pt-BR'))
           .filter(lider => {
             const okDomain = activeDomain === 'TODOS' || lider.domainClass === activeDomain;
@@ -3130,9 +2711,40 @@
             const matchMembro = Array.isArray(lider.equipe) && lider.equipe.some(m => correspondeBusca(m, lider.setor));
             return okDomain && okFav && (matchLider || matchMembro);
           });
+      }
 
+      function atualizarBotoesModoVisao(modo) {
+        const btnArvore = document.getElementById('btnVisaoGeral');
+        const btnMatriz = document.getElementById('btnVisaoMatriz');
+        const btnArvoreMob = document.getElementById('btnVisaoGeralMob');
+        const btnMatrizMob = document.getElementById('btnVisaoMatrizMob');
+
+        if (btnArvore) btnArvore.classList.toggle('active', modo === 'geral');
+        if (btnMatriz) btnMatriz.classList.toggle('active', modo === 'matriz');
+        if (btnArvoreMob) btnArvoreMob.classList.toggle('active', modo === 'geral');
+        if (btnMatrizMob) btnMatrizMob.classList.toggle('active', modo === 'matriz');
+      }
+
+      function renderizarAtual() {
+        if (viewMode === 'equipe' && activeLeaderId) renderizarEquipe(activeLeaderId, false);
+        else if (viewMode === 'matriz') renderizarMatrizExecutiva(false);
+        else renderizarGeral(false);
+      }
+
+      function renderizarGeral(scrollTop = false) {
+        viewMode = 'geral';
+        activeLeaderId = null;
+        sectorJumpSelect.value = '';
+        btnVoltarEquipeHeader.style.display = 'none';
+        atualizarBotoesModoVisao('geral');
+
+        headerTitle.innerHTML = 'GOVERNANÇA &amp; <span>ORGANOGRAMA EXECUTIVO</span>';
+        headerSubtitle.textContent = 'Cadeia de comando gerencial, amplitude de controle (Span of Control) e liderança setorial com acesso imediato às equipes.';
+        navStatus.textContent = 'REDES ONLINE • 12ms · ÁRVORE EXECUTIVA';
+
+        const lideresFiltrados = filtrarLideres();
         document.getElementById('orgStatusLabel').innerHTML =
-          `${svg('sitemap')} EXIBINDO ${lideresFiltrados.length} DE ${ORGANOGRAMA_DADOS.lideres.length} SETORES · VISÃO GERAL`;
+          `${svg('sitemap')} EXIBINDO ${lideresFiltrados.length} DE ${ORGANOGRAMA_DADOS.lideres.length} SETORES · ÁRVORE HIERÁRQUICA`;
 
         if (lideresFiltrados.length === 0) {
           container.innerHTML = `
@@ -3196,6 +2808,85 @@
         if (scrollTop && !isFitScreen) window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
+      function renderizarMatrizExecutiva(scrollTop = false) {
+        viewMode = 'matriz';
+        activeLeaderId = null;
+        sectorJumpSelect.value = '';
+        btnVoltarEquipeHeader.style.display = 'none';
+        if (isFitScreen) definirModoAjusteTela(false);
+        atualizarBotoesModoVisao('matriz');
+
+        headerTitle.innerHTML = 'MATRIZ EXECUTIVA <span>DE LIDERANÇAS &amp; EFETIVO</span>';
+        headerSubtitle.textContent = 'Visão consolidada por setor com representatividade de equipe, liderança direta e acionamento rápido.';
+        navStatus.textContent = 'REDES ONLINE • 12ms · MATRIZ EXECUTIVA';
+
+        const lideresFiltrados = filtrarLideres();
+        const maxEquipe = Math.max(1, ...ORGANOGRAMA_DADOS.lideres.map(l => l.equipe.length));
+
+        document.getElementById('orgStatusLabel').innerHTML =
+          `${svg('layers')} MATRIZ GERENCIAL · ${lideresFiltrados.length} DE ${ORGANOGRAMA_DADOS.lideres.length} ÁREAS OPERACIONAIS`;
+
+        if (lideresFiltrados.length === 0) {
+          container.innerHTML = `
+            <div class="org-empty-state">
+              <span style="color:#38bdf8; font-size:24px; margin-bottom:8px; display:inline-block;">${svg('filterClear')}</span>
+              <strong style="display:block;">Nenhum setor encontrado para o filtro atual</strong>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = `
+          <div class="exec-matrix-grid">
+            ${lideresFiltrados.map(lider => {
+              const qtd = lider.equipe.length;
+              const pct = Math.max(12, Math.round((qtd / maxEquipe) * 100));
+              const wppLink = `https://wa.me/${lider.whatsapp}?text=${encodeURIComponent('Olá ' + lider.nome + ', tudo bem?')}`;
+              const mailLink = `mailto:${lider.email}`;
+              return `
+                <article class="matrix-sector-card">
+                  <div class="matrix-top-row">
+                    <span class="org-badge">${lider.setor}</span>
+                    <span class="matrix-headcount-pill tabular">${qtd} Colab. + 1 Líder</span>
+                  </div>
+
+                  <div class="matrix-leader-info">
+                    <img src="${lider.foto}" onerror="this.onerror=null;this.src='${lider.fallbackFoto}'" alt="${lider.nome}" class="matrix-leader-avatar">
+                    <div style="min-width:0;">
+                      <div style="font-size:13.5px; font-weight:800; color:#fff;">${lider.nome}</div>
+                      <div style="font-size:11px; font-weight:600; color:#7dd3fc;">${lider.funcao}</div>
+                    </div>
+                  </div>
+
+                  <p style="font-size:11px; color:#94a3b8; line-height:1.4;">${lider.descricao}</p>
+
+                  <div>
+                    <div style="display:flex; justify-content:space-between; font-size:9.5px; color:#94a3b8; margin-bottom:4px;">
+                      <span>Representatividade de Efetivo</span>
+                      <strong style="color:#bae6fd;">${pct}% do pico setorial</strong>
+                    </div>
+                    <div class="matrix-bar-track">
+                      <div class="matrix-bar-fill" style="width:${pct}%;"></div>
+                    </div>
+                  </div>
+
+                  <div class="matrix-actions">
+                    <a href="${wppLink}" target="_blank" rel="noopener noreferrer" class="btn-contact wpp">${svg('whatsapp')} WhatsApp</a>
+                    <a href="${mailLink}" class="btn-contact mail">${svg('mail')} E-mail</a>
+                    <button type="button" class="btn-card-action equipe-btn" data-leader-id="${lider.id}" style="margin-left:auto;">
+                      ${svg('users')} Equipe (${qtd})
+                    </button>
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        `;
+
+        vincularEventosCards();
+        if (scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
       function renderizarEquipe(leaderId, scrollTop = true) {
         const lider = ORGANOGRAMA_DADOS.lideres.find(l => l.id === leaderId);
         if (!lider) return;
@@ -3204,7 +2895,7 @@
         activeLeaderId = leaderId;
         sectorJumpSelect.value = leaderId;
         btnVoltarEquipeHeader.style.display = 'inline-flex';
-        document.getElementById('btnVisaoGeral').classList.remove('active');
+        atualizarBotoesModoVisao('equipe');
 
         headerTitle.innerHTML = `EQUIPE <span>${lider.setor.toUpperCase()}</span>`;
         headerSubtitle.textContent = `Liderança direta de ${lider.nome} (${lider.equipe.length} colaborador${lider.equipe.length > 1 ? 'es' : ''})`;
@@ -3251,6 +2942,7 @@
       }
 
       document.getElementById('btnVisaoGeral').addEventListener('click', () => renderizarGeral(true));
+      document.getElementById('btnVisaoMatriz').addEventListener('click', () => renderizarMatrizExecutiva(true));
       btnVoltarEquipeHeader.addEventListener('click', () => renderizarGeral(true));
 
       document.getElementById('btnFiltroFavoritos').addEventListener('click', () => {
@@ -3304,7 +2996,6 @@
         alert('E-mail de suporte: Rodrigo.lopes@ellca2.com.br');
       });
 
-      // ================= MENU SUSPENSO MOBILE E HISTÓRICO DE ABAS =================
       const btnToggleMobileDropdown = document.getElementById('btnToggleMobileDropdown');
       const mobileDropdownPanel = document.getElementById('mobileDropdownPanel');
       const mobileDropdownBackdrop = document.getElementById('mobileDropdownBackdrop');
@@ -3331,55 +3022,22 @@
         renderizarGeral(true);
         alternarMenuSuspensoMobile(false);
       });
+      document.getElementById('btnVisaoMatrizMob').addEventListener('click', () => {
+        renderizarMatrizExecutiva(true);
+        alternarMenuSuspensoMobile(false);
+      });
       document.getElementById('btnToggleFitScreenMob').addEventListener('click', () => {
         alternarMenuSuspensoMobile(false);
         definirModoAjusteTela(!isFitScreen);
-      });
-      document.getElementById('btnAutoPlayMob').addEventListener('click', () => {
-        alternarAutoPlayOrg();
-        alternarMenuSuspensoMobile(false);
       });
       document.getElementById('btnBriefingOrgMob').addEventListener('click', () => {
         alternarMenuSuspensoMobile(false);
         abrirBriefingIA('geral');
       });
 
-      const pilhaHistoricoAbas = ['organograma.html'];
-      function obterAbaAtual() {
-        const nome = (window.location.pathname || '').split('/').pop();
-        return nome || 'organograma.html';
-      }
-
-      try {
-        const salvo = JSON.parse(sessionStorage.getItem('ellca_tab_history') || 'null');
-        if (Array.isArray(salvo) && salvo.length > 0) {
-          pilhaHistoricoAbas.splice(0, pilhaHistoricoAbas.length, ...salvo);
-        }
-      } catch {}
-      if (pilhaHistoricoAbas[pilhaHistoricoAbas.length - 1] !== obterAbaAtual()) {
-        pilhaHistoricoAbas.push(obterAbaAtual());
-      }
-      try { sessionStorage.setItem('ellca_tab_history', JSON.stringify(pilhaHistoricoAbas)); } catch {}
-
-      document.querySelectorAll('.top-nav-link').forEach(link => {
-        link.addEventListener('click', () => {
-          alternarMenuSuspensoMobile(false);
-          const destino = (link.getAttribute('href') || '').split('/').pop();
-          if (destino && pilhaHistoricoAbas[pilhaHistoricoAbas.length - 1] !== destino) {
-            pilhaHistoricoAbas.push(destino);
-            try { sessionStorage.setItem('ellca_tab_history', JSON.stringify(pilhaHistoricoAbas)); } catch {}
-          }
-        });
-      });
-
       function executarVoltarAba() {
-        const atual = obterAbaAtual();
-        while (pilhaHistoricoAbas.length > 0 && pilhaHistoricoAbas[pilhaHistoricoAbas.length - 1] === atual) {
-          pilhaHistoricoAbas.pop();
-        }
-        const anterior = pilhaHistoricoAbas.pop() || 'home.html';
-        try { sessionStorage.setItem('ellca_tab_history', JSON.stringify(pilhaHistoricoAbas)); } catch {}
-        window.location.href = anterior;
+        if (window.history.length > 1) window.history.back();
+        else window.location.href = '../home/home.html';
       }
 
       document.getElementById('btnVoltarHome').addEventListener('click', executarVoltarAba);
@@ -3396,7 +3054,7 @@
         sessionStorage.removeItem('ellca_auth');
         sessionStorage.removeItem('ellca_user_name');
         sessionStorage.removeItem('ellca_user_setores');
-        window.location.href = 'login.html';
+        window.location.href = '../index.html';
       });
 
       document.addEventListener('keydown', (e) => {
@@ -3408,16 +3066,13 @@
         }
       });
 
-      // ================= INICIALIZAÇÃO ORDENADA =================
       preencherContadores();
       reaplicarTodosOsIcones();
       iniciarLocalizacaoClima();
       setInterval(renderizarSaudacaoCompleta, 1000);
       setInterval(iniciarLocalizacaoClima, 15 * 60 * 1000);
       renderizarGeral(false);
-      tentarAtivarIconesDoSite();
     })();
   </script>
 </body>
-
 </html>

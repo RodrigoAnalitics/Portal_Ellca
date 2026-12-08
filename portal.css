@@ -1393,6 +1393,64 @@ body.menu-hidden .hero-btn-menu-toggle {
 body.glow-paused .card-surface,
 body.glow-paused .card-surface::before { animation-play-state: paused !important; }
 
+/* ==========================================================================
+   7B. ESTADOS DE BLOQUEIO / SEM ACESSO NOS CARDS
+   ========================================================================== */
+.card-3d-wrap.card-sem-acesso,
+.cards-track.mode-3d .card-3d-wrap.card-sem-acesso.slot-left,
+.cards-track.mode-3d .card-3d-wrap.card-sem-acesso.slot-right,
+.cards-track.mode-3d .card-3d-wrap.card-sem-acesso.slot-center {
+  cursor: not-allowed !important;
+  pointer-events: none !important;
+}
+
+.card-3d-wrap.card-sem-acesso .card-surface,
+.card-3d-wrap.card-sem-acesso .card-surface:hover,
+.cards-track.mode-3d .card-3d-wrap.card-sem-acesso.slot-center .card-surface,
+.cards-track.mode-3d .card-3d-wrap.card-sem-acesso.slot-left .card-surface,
+.cards-track.mode-3d .card-3d-wrap.card-sem-acesso.slot-right .card-surface {
+  animation: none !important;
+  opacity: 0.30 !important;
+  filter: grayscale(0.82) saturate(0.35) !important;
+  background: rgba(6, 10, 19, 0.72) !important;
+  border-color: rgba(148, 163, 184, 0.18) !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45) !important;
+  pointer-events: none !important;
+  user-select: none !important;
+}
+
+.card-3d-wrap.card-sem-acesso .card-surface::before,
+.card-3d-wrap.card-sem-acesso .card-surface:hover::before {
+  animation: none !important;
+  opacity: 0 !important;
+}
+
+.card-3d-wrap.card-sem-acesso * {
+  pointer-events: none !important;
+  cursor: not-allowed !important;
+}
+
+.card-3d-wrap.card-sem-acesso .btn-fav-card {
+  display: none !important;
+}
+
+.card-3d-wrap.card-sem-acesso .card-surface::after {
+  content: "Sem acesso";
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 6;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.45px;
+  text-transform: uppercase;
+  background: rgba(9, 13, 22, 0.92);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  color: #cbd5e1;
+}
+
 /* Conteúdo interno do card com limitação de overflow para não empurrar os botões */
 .card-body {
   position: relative;

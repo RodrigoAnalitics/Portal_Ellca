@@ -450,6 +450,7 @@
         <button type="button" class="btn-top active-toggle" id="btnToggleLabels" title="Ativar ou desativar os rótulos numéricos dos gráficos">
           Rótulos: ON
         </button>
+        <button type="button" class="btn-top" id="btnSyncSheet" title="Atualizar dados diretamente da planilha Google">Atualizar Planilha</button>
         <button type="button" class="btn-top" id="btnAbrirImportar">Importar CSV / Colar Planilha</button>
         <button type="button" class="btn-top" id="btnExportarCsv">Exportar Visão (CSV)</button>
         <button type="button" class="btn-top primary" id="btnResetarFiltros">Resetar Filtros</button>
@@ -1787,8 +1788,107 @@
       a.click();
     });
 
+    /* ================= INTEGRAÇÃO COM GOOGLE APPS SCRIPT (ABA EPI_EPC) ================= */
+    const API_EPI_EPC_URL = "https://script.google.com/macros/s/AKfycbxQTTRVOV8Sep9TqjC57Xt9Ip8vGgmtcyy58A_OftjzBO0EhVRDRJt1yqevKLHJRLN6/exec";
+
+    function normalizarNumeroBR(val) {
+      if (typeof val === "number") return Number.isFinite(val) ? val : 0;
+      if (val === null || val === undefined) return 0;
+      let s = String(val).trim();
+      if (!s) return 0;
+      s = s.replace(/[R$\s]/g, "");
+      if (s.includes(",") && s.includes(".")) {
+        s = s.replace(/\./g, "").replace(",", ".");
+      } else if (s.includes(",")) {
+        s = s.replace(",", ".");
+      }
+      const n = Number(s);
+      return Number.isFinite(n) ? n : 0;
+    }
+
+    function mapearRegistroPlanilha(raw) {
+      if (Array.isArray(raw)) {
+        return [
+          raw[0] ?? "",
+          raw[1] ?? "",
+          raw[2] ?? "OUTROS",
+          normalizarNumeroBR(raw[3]),
+          normalizarNumeroBR(raw[4])
+        ];
+      }
+      const keys = Object.keys(raw || {});
+      const findVal = (candidates) => {
+        for (const cand of candidates) {
+          const foundKey = keys.find(k => k.toLowerCase().replace(/[^a-z0-9]/g, "") === cand);
+          if (foundKey !== undefined && raw[foundKey] !== "") return raw[foundKey];
+        }
+        return undefined;
+      };
+
+      const cod = findVal(["codigo", "cod", "id", "sku", "item"]) ?? "";
+      const desc = findVal(["descricao", "descrição", "material", "produto", "nome", "itemdesc"]) ?? "";
+      const fam = findVal(["familia", "família", "categoria", "grupo", "tipo"]) ?? "OUTROS";
+      const qtd = normalizarNumeroBR(findVal(["estoque", "qtd", "quantidade", "saldo", "qtde", "qtdatual"]) ?? 0);
+      const unit = normalizarNumeroBR(findVal(["valorunitario", "valorunit", "vlunit", "preco", "preço", "custo", "valor"]) ?? 0);
+
+      return [cod, desc, fam, qtd, unit];
+    }
+
+    function setSyncStatus(texto, tipo = "ok") {
+      const pill = document.querySelector(".status-pill-live");
+      if (!pill) return;
+      pill.innerHTML = `<span class="status-dot"></span> ${texto}`;
+      if (tipo === "sync") {
+        pill.style.background = "rgba(56, 189, 248, 0.14)";
+        pill.style.borderColor = "rgba(56, 189, 248, 0.35)";
+        pill.style.color = "var(--accent-sky)";
+      } else if (tipo === "warn") {
+        pill.style.background = "var(--accent-amber-soft)";
+        pill.style.borderColor = "rgba(245, 158, 11, 0.35)";
+        pill.style.color = "var(--accent-amber)";
+      } else {
+        pill.style.background = "var(--accent-emerald-soft)";
+        pill.style.borderColor = "rgba(16, 185, 129, 0.35)";
+        pill.style.color = "var(--accent-emerald)";
+      }
+    }
+
+    async function sincronizarPlanilhaAppsScript(silencioso = false) {
+      if (!API_EPI_EPC_URL) return;
+      if (!silencioso) setSyncStatus("SINCRONIZANDO PLANILHA...", "sync");
+      try {
+        const sep = API_EPI_EPC_URL.includes("?") ? "&" : "?";
+        const resp = await fetch(`${API_EPI_EPC_URL}${sep}_t=${Date.now()}`, { cache: "no-store" });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const payload = await resp.json();
+        const listaBruta = Array.isArray(payload)
+          ? payload
+          : (Array.isArray(payload.data) ? payload.data : (Array.isArray(payload.rows) ? payload.rows : []));
+
+        if (listaBruta.length > 0) {
+          const normalizados = listaBruta
+            .map(mapearRegistroPlanilha)
+            .filter(r => String(r[0]).trim() !== "" || String(r[1]).trim() !== "");
+
+          if (normalizados.length > 0) {
+            carregarBase(normalizados);
+            const hora = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+            setSyncStatus(`PLANILHA CONECTADA • ${hora}`, "ok");
+            return;
+          }
+        }
+        setSyncStatus("PLANILHA VAZIA • BASE LOCAL", "warn");
+      } catch (err) {
+        console.warn("Falha ao carregar Apps Script, mantendo base local:", err);
+        setSyncStatus("MODO OFFLINE / BASE LOCAL", "warn");
+      }
+    }
+
+    document.getElementById("btnSyncSheet").addEventListener("click", () => sincronizarPlanilhaAppsScript(false));
+
     iniciarPopoverGuia();
     carregarBase(BASE_INICIAL);
+    sincronizarPlanilhaAppsScript(true);
   </script>
 </body>
 </html>

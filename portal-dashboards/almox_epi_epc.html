@@ -1,825 +1,884 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gestão Ellca • Dashboard Gerencial EPI / EPC</title>
+  <title>Gestão Ellca • Almoxarifado EPI & EPC</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
   <style>
     :root {
-      --bg-canvas: #040711;
-      --bg-surface: rgba(10, 16, 30, 0.86);
-      --bg-surface-elevated: rgba(15, 23, 42, 0.94);
-      --border-subtle: rgba(148, 163, 184, 0.16);
-      --border-accent: rgba(59, 130, 246, 0.36);
-      --text-primary: #f8fafc;
-      --text-secondary: #94a3b8;
-      --text-muted: #64748b;
+      --bg-page: #070d19;
+      --bg-canvas: radial-gradient(ellipse 80% 45% at 50% -10%, rgba(37, 99, 235, 0.22), transparent 65%), linear-gradient(180deg, #060b16 0%, #091122 100%);
+      --bg-card: #0e1628;
+      --bg-card-alt: #121d33;
+      --bg-input: #09101f;
+      --bg-hover: #17243f;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(56, 189, 248, 0.34);
+      --text-title: #f8fafc;
+      --text-body: #e2e8f0;
+      --text-muted: #94a3b8;
       --accent-blue: #3b82f6;
-      --accent-cyan: #22d3ee;
+      --accent-sky: #38bdf8;
       --accent-emerald: #10b981;
+      --accent-emerald-soft: rgba(16, 185, 129, 0.14);
+      --accent-rose: #ef4444;
+      --accent-rose-soft: rgba(239, 68, 68, 0.14);
       --accent-amber: #f59e0b;
-      --accent-rose: #f43f5e;
-      --radius-lg: 16px;
-      --radius-md: 12px;
-      --radius-sm: 8px;
-      --shadow-card: 0 14px 34px rgba(0, 0, 0, 0.52);
+      --accent-amber-soft: rgba(245, 158, 11, 0.14);
+      --accent-violet: #8b5cf6;
+      --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.38);
+      --radius: 14px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    :root[data-theme="light"] {
+      --bg-page: #eef2f7;
+      --bg-canvas: radial-gradient(ellipse 80% 40% at 50% -10%, rgba(37, 99, 235, 0.10), transparent 65%), linear-gradient(180deg, #e8eef6 0%, #f1f5f9 100%);
+      --bg-card: #ffffff;
+      --bg-card-alt: #f8fafc;
+      --bg-input: #f1f5f9;
+      --bg-hover: #e2e8f0;
+      --border: rgba(15, 23, 42, 0.11);
+      --border-strong: rgba(37, 99, 235, 0.32);
+      --text-title: #0f172a;
+      --text-body: #1e293b;
+      --text-muted: #475569;
+      --accent-blue: #2563eb;
+      --accent-sky: #0284c7;
+      --accent-emerald: #059669;
+      --accent-emerald-soft: rgba(5, 150, 105, 0.11);
+      --accent-rose: #dc2626;
+      --accent-rose-soft: rgba(220, 38, 38, 0.10);
+      --accent-amber: #d97706;
+      --accent-amber-soft: rgba(217, 119, 6, 0.11);
+      --accent-violet: #7c3aed;
+      --shadow-card: 0 6px 20px rgba(15, 23, 42, 0.07);
     }
 
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      min-height: 100dvh;
-      background-color: var(--bg-canvas);
-      background-image:
-        radial-gradient(ellipse 80% 50% at 12% 0%, rgba(30, 64, 175, 0.24) 0%, transparent 65%),
-        radial-gradient(ellipse 65% 45% at 88% 8%, rgba(6, 182, 212, 0.12) 0%, transparent 60%),
-        radial-gradient(ellipse 80% 55% at 50% 100%, rgba(15, 23, 42, 0.72) 0%, transparent 75%);
-      color: var(--text-primary);
-      padding: 18px clamp(12px, 2vw, 28px) 28px;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-page);
+      background-image: var(--bg-canvas);
+      background-attachment: fixed;
+      color: var(--text-body);
+      min-height: 100vh;
+      line-height: 1.4;
+      transition: background-color 0.25s ease, color 0.2s ease;
     }
 
-    .app-shell {
-      max-width: 1680px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
+    .shell { max-width: 1520px; margin: 0 auto; padding: 14px 20px 36px; }
 
-    /* Topbar & Hero */
+    /* TOPBAR IDENTIDADE ORIGINAL */
     .topbar {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 18px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-card);
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 14px;
       flex-wrap: wrap;
-      gap: 12px;
-      padding: 10px 16px;
-      border-radius: var(--radius-md);
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      backdrop-filter: blur(16px);
     }
-
-    .brand-group {
-      display: flex;
-      align-items: center;
-      gap: 12px;
+    .brand-left { display: flex; align-items: center; gap: 12px; }
+    .brand-el {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      color: #fff; font-weight: 900; font-size: 14px;
+      display: grid; place-items: center;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+      flex-shrink: 0;
     }
+    .brand-title { font-size: 15px; font-weight: 900; color: var(--text-title); letter-spacing: -0.01em; text-transform: uppercase; }
+    .brand-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 1px; }
 
-    .brand-badge {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #1d4ed8, #06b6d4);
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 14px;
+    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .status-pill-live {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 999px;
+      background: var(--accent-emerald-soft);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: var(--accent-emerald);
+      font-size: 10.5px; font-weight: 800; letter-spacing: 0.4px;
+    }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+
+    .btn-top {
+      height: 34px; padding: 0 13px; border-radius: 9px;
+      background: var(--bg-card-alt); border: 1px solid var(--border);
+      color: var(--text-title); font-size: 11.5px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      transition: 0.16s ease; font-family: inherit;
+    }
+    .btn-top:hover { border-color: var(--accent-sky); background: var(--bg-hover); }
+    .btn-top.primary {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      border-color: rgba(59, 130, 246, 0.6);
       color: #fff;
-      box-shadow: 0 0 18px rgba(59, 130, 246, 0.35);
+    }
+    .btn-top.primary:hover { filter: brightness(1.08); }
+    .btn-top.active-toggle {
+      border-color: var(--accent-sky);
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent-sky);
     }
 
-    .brand-title {
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: 0.25px;
-      text-transform: uppercase;
-    }
-
-    .brand-sub {
-      font-size: 11.5px;
-      color: var(--text-secondary);
-    }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(52, 211, 153, 0.35);
-      color: #6ee7b7;
-    }
-
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #34d399;
-      box-shadow: 0 0 8px #34d399;
-    }
-
-    .topbar-actions {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .btn {
-      height: 34px;
-      padding: 0 14px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-subtle);
-      background: rgba(15, 23, 42, 0.9);
-      color: var(--text-primary);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      transition: all 0.18s ease;
-    }
-
-    .btn:hover {
-      border-color: var(--border-accent);
-      background: rgba(30, 41, 59, 0.95);
-      transform: translateY(-1px);
-    }
-
-    .btn-primary {
-      background: linear-gradient(90deg, #1d4ed8, #3b82f6);
-      border-color: rgba(191, 219, 254, 0.55);
-      color: #fff;
-      font-weight: 700;
-    }
-
-    .btn-primary:hover {
-      box-shadow: 0 6px 18px rgba(59, 130, 246, 0.38);
-    }
-
-    .btn-ai {
-      background: linear-gradient(90deg, rgba(6, 182, 212, 0.2), rgba(59, 130, 246, 0.25));
-      border-color: rgba(34, 211, 238, 0.45);
-      color: #cffafe;
-    }
-
-    /* Filter Bar */
+    /* FILTROS INCLUINDO MODO DARK / LIGHT */
     .filter-bar {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 10px;
-      padding: 14px 16px;
-      border-radius: var(--radius-lg);
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 12px;
       box-shadow: var(--shadow-card);
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .field label {
-      font-size: 10.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.45px;
-      color: var(--text-secondary);
-    }
-
-    .field select,
-    .field input {
-      height: 36px;
-      padding: 0 11px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-subtle);
-      background: rgba(4, 8, 18, 0.92);
-      color: var(--text-primary);
-      font-size: 12.5px;
-      outline: none;
-    }
-
-    .field select:focus,
-    .field input:focus {
-      border-color: var(--accent-blue);
-      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
-    }
-
-    /* KPI Grid */
-    .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 12px;
     }
-
-    .kpi-card {
-      position: relative;
-      padding: 16px 18px;
-      border-radius: var(--radius-lg);
-      background: linear-gradient(160deg, rgba(15, 23, 42, 0.92), rgba(6, 10, 20, 0.96));
-      border: 1px solid var(--border-subtle);
-      box-shadow: var(--shadow-card);
-      overflow: hidden;
+    .f-group { display: flex; flex-direction: column; gap: 5px; }
+    .f-label {
+      font-size: 10px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.6px; color: var(--text-muted);
+      display: flex; align-items: center; justify-content: space-between;
     }
-
-    .kpi-card::before {
-      content: "";
-      position: absolute;
-      inset: 0 auto 0 0;
-      width: 3.5px;
-      background: var(--kpi-accent, var(--accent-blue));
+    .f-control {
+      height: 36px; width: 100%; border-radius: 9px;
+      background: var(--bg-input); border: 1px solid var(--border);
+      color: var(--text-title); font-size: 12px; font-weight: 600;
+      padding: 0 11px; outline: none; font-family: inherit;
+      transition: 0.15s;
     }
+    .f-control:focus { border-color: var(--accent-sky); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14); }
 
-    .kpi-label {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.45px;
-      color: var(--text-secondary);
+    /* ÍCONE DE INTERROGAÇÃO (?) */
+    .q-tip {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 16px; height: 16px; border-radius: 50%;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      color: var(--accent-sky);
+      font-size: 10px; font-weight: 900;
+      cursor: help; user-select: none; flex-shrink: 0;
+      transition: transform 0.15s ease, background 0.15s ease;
     }
+    .q-tip:hover { background: var(--accent-sky); color: #06101f; transform: scale(1.12); }
 
-    .kpi-value {
-      font-size: clamp(20px, 2.2vw, 28px);
-      font-weight: 800;
-      margin-top: 6px;
-      font-variant-numeric: tabular-nums;
+    /* POPOVER EXPLICATIVO */
+    .guide-popover {
+      position: fixed; z-index: 99999; width: 320px; max-width: calc(100vw - 24px);
+      background: var(--bg-card); border: 1px solid var(--border-strong);
+      border-radius: 12px; padding: 12px 14px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+      pointer-events: none; opacity: 0; transform: translateY(6px);
+      transition: opacity 0.15s ease, transform 0.15s ease;
     }
-
-    .kpi-meta {
-      margin-top: 6px;
-      font-size: 11.5px;
-      color: var(--text-secondary);
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
+    .guide-popover.show { opacity: 1; transform: translateY(0); }
+    .gp-head {
+      font-size: 11.5px; font-weight: 800; color: var(--text-title);
+      padding-bottom: 6px; margin-bottom: 7px; border-bottom: 1px solid var(--border);
     }
+    .gp-row { font-size: 10.5px; margin-bottom: 6px; line-height: 1.42; color: var(--text-body); }
+    .gp-row:last-child { margin-bottom: 0; }
+    .gp-pill {
+      display: inline-block; font-size: 8.5px; font-weight: 800; text-transform: uppercase;
+      padding: 1px 6px; border-radius: 4px; margin-right: 5px;
+    }
+    .gp-pill.what { background: rgba(56, 189, 248, 0.18); color: var(--accent-sky); }
+    .gp-pill.how { background: rgba(16, 185, 129, 0.18); color: var(--accent-emerald); }
 
-    /* Main Content Layout */
-    .main-grid {
+    /* LINHA 1: 4 KPIS PRINCIPAIS (IDENTIDADE ORIGINAL) */
+    .kpi-grid-4 {
       display: grid;
-      grid-template-columns: 1.55fr 1fr;
-      gap: 14px;
-      align-items: start;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
     }
-
-    @media (max-width: 1180px) {
-      .main-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .panel {
-      border-radius: var(--radius-lg);
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
       box-shadow: var(--shadow-card);
-      padding: 16px 18px;
+      position: relative;
+      transition: transform 0.18s ease, border-color 0.2s ease;
+    }
+    .kpi-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+    .kpi-card.top-blue { border-top: 2px solid var(--accent-blue); }
+    .kpi-card.top-emerald { border-top: 2px solid var(--accent-emerald); }
+    .kpi-card.top-rose { border-top: 2px solid var(--accent-rose); }
+    .kpi-card.top-amber { border-top: 2px solid var(--accent-amber); }
+    .kpi-card.top-sky { border-top: 2px solid var(--accent-sky); }
+    .kpi-card.top-violet { border-top: 2px solid var(--accent-violet); }
+
+    .kpi-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;
+      color: var(--text-muted); margin-bottom: 6px;
+    }
+    .kpi-big {
+      font-size: 25px; font-weight: 900; color: var(--text-title);
+      letter-spacing: -0.025em; line-height: 1.12; margin-bottom: 8px;
+    }
+    .kpi-foot {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 11px; color: var(--text-muted); flex-wrap: wrap;
+    }
+
+    /* LINHA 2: CARDS DE QUANTIDADE E VALORES POR FAMÍLIA (EPI, EPC, FERRAMENTAL) + DESTAQUES % */
+    .family-section-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .fam-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 15px;
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.2s ease;
+    }
+    .fam-card:hover { transform: translateY(-2px); border-color: var(--accent-sky); }
+    .fam-card.selected-fam { border-color: var(--accent-sky); box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.22); }
+    .fam-metrics-split {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      margin: 7px 0; padding: 7px 9px; border-radius: 9px;
+      background: var(--bg-input); border: 1px solid var(--border);
+    }
+    .fam-metric-lbl { font-size: 9.5px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); }
+    .fam-metric-val { font-size: 14px; font-weight: 900; color: var(--text-title); margin-top: 1px; }
+
+    /* DESTAQUES DE MAIOR/MENOR E % */
+    .highlights-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .hl-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      box-shadow: var(--shadow-card);
+    }
+    .hl-tag { font-size: 9.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: var(--accent-sky); margin-bottom: 4px; display: flex; justify-content: space-between; align-items: center; }
+    .hl-main { font-size: 13.5px; font-weight: 900; color: var(--text-title); margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hl-sub { font-size: 11px; color: var(--text-muted); }
+
+    /* ÁREA PRINCIPAL: GRÁFICOS À ESQUERDA + COPILOTO GERENCIAL COM IA À DIREITA */
+    .main-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.85fr) minmax(330px, 1fr);
+      gap: 12px;
+      margin-bottom: 12px;
+      align-items: stretch;
+    }
+    .panel-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-card);
       display: flex;
       flex-direction: column;
-      gap: 14px;
     }
-
     .panel-header {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 10px; margin-bottom: 12px; flex-wrap: wrap;
+    }
+    .panel-title { font-size: 13px; font-weight: 900; text-transform: uppercase; color: var(--text-title); letter-spacing: 0.2px; }
+    .panel-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+    .dual-charts-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 12px;
+      flex: 1;
+    }
+    .sub-chart-card {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border-subtle);
+      flex-direction: column;
     }
-
-    .panel-title {
-      font-size: 13.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.35px;
+    .sub-chart-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      font-size: 10.5px; font-weight: 800; text-transform: uppercase;
+      color: var(--text-muted); margin-bottom: 8px;
     }
+    .canvas-box { position: relative; flex: 1; min-height: 250px; width: 100%; }
 
-    .panel-sub {
-      font-size: 11.5px;
-      color: var(--text-secondary);
+    /* COPILOTO GERENCIAL COM IA */
+    .ai-badge-active {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 10px; border-radius: 999px;
+      background: var(--accent-emerald-soft);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: var(--accent-emerald);
+      font-size: 10.5px; font-weight: 800; margin-bottom: 10px; width: fit-content;
     }
+    .ai-narrative {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent-blue);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 12px;
+      line-height: 1.52;
+      color: var(--text-body);
+      margin-bottom: 12px;
+    }
+    .ai-highlights-title {
+      font-size: 10px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.6px; color: var(--text-muted); margin-bottom: 7px;
+    }
+    .ai-list { display: flex; flex-direction: column; gap: 7px; margin-bottom: 12px; }
+    .ai-list-item {
+      background: var(--bg-input); border: 1px solid var(--border);
+      border-radius: 9px; padding: 8px 10px; font-size: 11px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .ai-ask-row { display: flex; gap: 6px; margin-top: auto; }
+    .ai-input {
+      flex: 1; height: 34px; border-radius: 8px;
+      background: var(--bg-input); border: 1px solid var(--border);
+      color: var(--text-title); font-size: 11.5px; padding: 0 10px; outline: none; font-family: inherit;
+    }
+    .ai-input:focus { border-color: var(--accent-sky); }
 
-    .charts-subgrid {
+    /* LINHA 3: RANKING POR FAMÍLIA E RANKING POR PRODUTO (GRÁFICOS + TABELAS) */
+    .rankings-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
+      margin-bottom: 12px;
     }
-
-    @media (max-width: 720px) {
-      .charts-subgrid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .chart-box {
-      padding: 12px;
-      border-radius: var(--radius-md);
-      background: rgba(5, 9, 19, 0.78);
-      border: 1px solid rgba(148, 163, 184, 0.12);
-      min-height: 250px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .chart-box h4 {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--text-secondary);
-      text-transform: uppercase;
-      letter-spacing: 0.35px;
-    }
-
-    .chart-canvas-wrap {
-      position: relative;
-      flex: 1;
-      min-height: 195px;
-    }
-
-    /* AI Executive Copilot */
-    .ai-box {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .ai-summary-card {
-      padding: 13px 14px;
-      border-radius: var(--radius-md);
-      background: linear-gradient(145deg, rgba(6, 182, 212, 0.09), rgba(29, 78, 216, 0.11));
-      border: 1px solid rgba(34, 211, 238, 0.25);
-      font-size: 12.5px;
-      line-height: 1.55;
-      color: #e2e8f0;
-    }
-
-    .ai-insights-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .ai-insights-list li {
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      background: rgba(5, 9, 19, 0.82);
-      border: 1px solid rgba(148, 163, 184, 0.14);
-      font-size: 12px;
-      line-height: 1.45;
-      color: #cbd5e1;
-    }
-
-    .ai-insights-list li strong {
-      color: #f8fafc;
-    }
-
-    .ai-chat-log {
+    .ranking-table-wrap {
+      margin-top: 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow-x: auto;
       max-height: 230px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      padding: 10px;
-      border-radius: var(--radius-sm);
-      background: rgba(4, 7, 15, 0.85);
-      border: 1px solid rgba(148, 163, 184, 0.14);
     }
-
-    .msg {
-      padding: 9px 11px;
-      border-radius: 9px;
-      font-size: 12px;
-      line-height: 1.48;
-      white-space: pre-line;
+    table.rk-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+    table.rk-table th {
+      position: sticky; top: 0; background: var(--bg-card-alt);
+      color: var(--text-muted); font-size: 9.5px; font-weight: 800; text-transform: uppercase;
+      padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--border);
     }
+    table.rk-table td { padding: 7px 10px; border-bottom: 1px solid var(--border); color: var(--text-body); }
+    table.rk-table tr:hover td { background: var(--bg-hover); }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
 
-    .msg-user {
-      align-self: flex-end;
-      background: rgba(59, 130, 246, 0.24);
-      border: 1px solid rgba(96, 165, 250, 0.4);
-      color: #eff6ff;
-      max-width: 88%;
+    .rank-pill {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 20px; height: 20px; border-radius: 6px;
+      font-size: 10px; font-weight: 900;
+      background: rgba(59, 130, 246, 0.16); color: var(--accent-sky);
     }
+    .rank-pill.top1 { background: rgba(16, 185, 129, 0.2); color: var(--accent-emerald); }
 
-    .msg-ai {
-      align-self: flex-start;
-      background: rgba(15, 23, 42, 0.95);
-      border: 1px solid rgba(34, 211, 238, 0.28);
-      color: #e2e8f0;
-      max-width: 95%;
-    }
-
-    .ai-input-row {
-      display: flex;
-      gap: 8px;
-    }
-
-    .ai-input-row input {
-      flex: 1;
-      height: 36px;
-      padding: 0 12px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-subtle);
-      background: rgba(4, 8, 18, 0.92);
-      color: var(--text-primary);
-      font-size: 12.5px;
-      outline: none;
-    }
-
-    .ai-input-row input:focus {
-      border-color: var(--accent-cyan);
-    }
-
-    .quick-prompts {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .chip-btn {
-      padding: 5px 10px;
-      border-radius: 999px;
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      background: rgba(15, 23, 42, 0.75);
-      color: #cbd5e1;
-      font-size: 11px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .chip-btn:hover {
-      border-color: var(--accent-cyan);
-      color: #cffafe;
-    }
-
-    /* Data Table */
-    .table-wrap {
+    /* TABELA COMPLETA DE MATERIAIS */
+    .full-table-wrap {
+      border: 1px solid var(--border);
+      border-radius: 10px;
       overflow: auto;
-      max-height: 460px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border-subtle);
-      background: rgba(4, 8, 18, 0.82);
+      max-height: 380px;
+    }
+    .badge-st {
+      display: inline-block; padding: 2px 8px; border-radius: 999px;
+      font-size: 9.5px; font-weight: 800;
+    }
+    .st-rup { background: var(--accent-rose-soft); color: var(--accent-rose); }
+    .st-crit { background: var(--accent-amber-soft); color: var(--accent-amber); }
+    .st-ok { background: var(--accent-emerald-soft); color: var(--accent-emerald); }
+
+    /* MODAL IMPORTAR */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(4px); z-index: 9990; display: none;
+      align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-box {
+      width: 100%; max-width: 600px; background: var(--bg-card);
+      border: 1px solid var(--border-strong); border-radius: 14px;
+      padding: 18px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .modal-ta {
+      width: 100%; min-height: 160px; border-radius: 9px;
+      background: var(--bg-input); border: 1px solid var(--border);
+      color: var(--text-title); font-family: monospace; font-size: 11px; padding: 10px;
     }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12px;
+    @media (max-width: 1200px) {
+      .filter-bar { grid-template-columns: repeat(2, 1fr); }
+      .kpi-grid-4, .family-section-grid, .highlights-strip { grid-template-columns: repeat(2, 1fr); }
+      .main-workspace, .rankings-grid, .dual-charts-grid { grid-template-columns: 1fr; }
     }
-
-    thead th {
-      position: sticky;
-      top: 0;
-      z-index: 2;
-      background: #0b1222;
-      color: var(--text-secondary);
-      font-size: 10.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      text-align: left;
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border-subtle);
-      cursor: pointer;
-      user-select: none;
-    }
-
-    thead th:hover {
-      color: var(--text-primary);
-    }
-
-    tbody td {
-      padding: 9px 12px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.08);
-      color: #e2e8f0;
-      font-variant-numeric: tabular-nums;
-    }
-
-    tbody tr:hover {
-      background: rgba(59, 130, 246, 0.08);
-    }
-
-    .num {
-      text-align: right;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.2px;
-    }
-
-    .badge-ruptura {
-      background: rgba(244, 63, 94, 0.16);
-      color: #fda4af;
-      border: 1px solid rgba(244, 63, 94, 0.35);
-    }
-
-    .badge-critico {
-      background: rgba(245, 158, 11, 0.16);
-      color: #fcd34d;
-      border: 1px solid rgba(245, 158, 11, 0.35);
-    }
-
-    .badge-saudavel {
-      background: rgba(16, 185, 129, 0.15);
-      color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.35);
-    }
-
-    .badge-sem-custo {
-      background: rgba(148, 163, 184, 0.14);
-      color: #cbd5e1;
-      border: 1px solid rgba(148, 163, 184, 0.28);
-    }
-
-    /* Modal / Import Drawer */
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 999;
-      background: rgba(2, 6, 15, 0.78);
-      backdrop-filter: blur(6px);
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-card {
-      width: 100%;
-      max-width: 720px;
-      border-radius: var(--radius-lg);
-      background: #091020;
-      border: 1px solid var(--border-accent);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .modal-card textarea {
-      width: 100%;
-      min-height: 210px;
-      padding: 12px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-subtle);
-      background: #040711;
-      color: #e2e8f0;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 11.5px;
-      resize: vertical;
-    }
-
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .footer-note {
-      font-size: 11px;
-      color: var(--text-muted);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
+    @media (max-width: 680px) {
+      .filter-bar, .kpi-grid-4, .family-section-grid, .highlights-strip { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <div class="app-shell">
+  <div class="shell">
+    <!-- TOPBAR -->
     <header class="topbar">
-      <div class="brand-group">
-        <div class="brand-badge">EL</div>
+      <div class="brand-left">
+        <div class="brand-el">EL</div>
         <div>
-          <div class="brand-title">Gestão Ellca • Almoxarifado EPI &amp; EPC</div>
-          <div class="brand-sub" id="datasetInfo">Aba EPI_EPC • Base gerencial de estoque, ruptura e valor imobilizado</div>
+          <div class="brand-title">GESTÃO ELLCA • ALMOXARIFADO EPI &amp; EPC</div>
+          <div class="brand-sub">Aba EPI_EPC • Base gerencial de estoque, ruptura e valor imobilizado</div>
         </div>
       </div>
-      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-        <span class="status-pill"><span class="status-dot"></span>Painel Gerencial Ativo</span>
-        <div class="topbar-actions">
-          <button class="btn btn-ai" id="btnImportarDados" type="button">Importar CSV / Colar Planilha</button>
-          <button class="btn" id="btnExportarCsv" type="button">Exportar Visão (CSV)</button>
-          <button class="btn btn-primary" id="btnLimparFiltros" type="button">Resetar Filtros</button>
-        </div>
+
+      <div class="topbar-actions">
+        <span class="status-pill-live"><span class="status-dot"></span> PAINEL GERENCIAL ATIVO</span>
+        <button type="button" class="btn-top active-toggle" id="btnToggleLabels" title="Ativar ou desativar os rótulos numéricos dos gráficos">
+          Rótulos: ON
+        </button>
+        <button type="button" class="btn-top" id="btnSyncSheet" title="Atualizar dados diretamente da planilha Google">Atualizar Planilha</button>
+        <button type="button" class="btn-top" id="btnAbrirImportar">Importar CSV / Colar Planilha</button>
+        <button type="button" class="btn-top" id="btnExportarCsv">Exportar Visão (CSV)</button>
+        <button type="button" class="btn-top primary" id="btnResetarFiltros">Resetar Filtros</button>
       </div>
     </header>
 
-    <section class="filter-bar" aria-label="Filtros do Dashboard">
-      <div class="field">
-        <label for="filtroFamilia">Família de Material</label>
-        <select id="filtroFamilia">
-          <option value="TODAS">Todas as famílias</option>
-        </select>
+    <!-- BARRA DE FILTROS (COM SELETOR DE MODO DARK / LIGHT) -->
+    <section class="filter-bar">
+      <div class="f-group">
+        <label class="f-label" for="filtroFamilia">
+          <span>FAMÍLIA DE MATERIAL</span>
+          <span class="q-tip" data-q="filtroFamilia">?</span>
+        </label>
+        <select id="filtroFamilia" class="f-control"></select>
       </div>
-      <div class="field">
-        <label for="filtroStatus">Status de Cobertura</label>
-        <select id="filtroStatus">
+
+      <div class="f-group">
+        <label class="f-label" for="filtroStatus">
+          <span>STATUS DE COBERTURA</span>
+          <span class="q-tip" data-q="filtroStatus">?</span>
+        </label>
+        <select id="filtroStatus" class="f-control">
           <option value="TODOS">Todos os status</option>
-          <option value="RUPTURA">Ruptura (Estoque = 0)</option>
-          <option value="CRITICO">Baixo / Crítico (1 a 3 un.)</option>
-          <option value="SAUDAVEL">Saudável (4+ un.)</option>
+          <option value="RUPTURA">Ruptura (Qtd = 0)</option>
+          <option value="CRITICO">Estoque Crítico (1 a 3 un.)</option>
+          <option value="SAUDAVEL">Estoque Saudável (&gt; 3 un.)</option>
         </select>
       </div>
-      <div class="field">
-        <label for="filtroCusto">Qualidade de Custo</label>
-        <select id="filtroCusto">
+
+      <div class="f-group">
+        <label class="f-label" for="filtroCusto">
+          <span>QUALIDADE DE CUSTO</span>
+          <span class="q-tip" data-q="filtroCusto">?</span>
+        </label>
+        <select id="filtroCusto" class="f-control">
           <option value="TODOS">Todos os itens</option>
-          <option value="COM_CUSTO">Com valor cadastrado (&gt; R$ 0)</option>
-          <option value="SEM_CUSTO">Sem valor cadastrado (R$ 0,00)</option>
+          <option value="COM_VALOR">Com valor cadastrado (&gt; R$ 0)</option>
+          <option value="SEM_VALOR">Sem valor cadastrado (R$ 0)</option>
         </select>
       </div>
-      <div class="field">
-        <label for="filtroBusca">Buscar Código ou Descrição</label>
-        <input id="filtroBusca" type="text" placeholder="Ex.: luva, bastão, bota, 742, ENEL..." />
+
+      <div class="f-group">
+        <label class="f-label" for="filtroTema">
+          <span>TEMA VISUAL (DARK / LIGHT)</span>
+          <span class="q-tip" data-q="filtroTema">?</span>
+        </label>
+        <select id="filtroTema" class="f-control">
+          <option value="dark">Modo Dark (Padrão Ellca)</option>
+          <option value="light">Modo Light (Claro)</option>
+        </select>
+      </div>
+
+      <div class="f-group">
+        <label class="f-label" for="filtroBusca">
+          <span>BUSCAR CÓDIGO OU DESCRIÇÃO</span>
+          <span class="q-tip" data-q="filtroBusca">?</span>
+        </label>
+        <input id="filtroBusca" type="text" class="f-control" placeholder="Ex.: luva, bastão, bota, 742, ENEL..." />
       </div>
     </section>
 
-    <section class="kpi-grid" aria-label="Indicadores Gerenciais">
-      <article class="kpi-card" style="--kpi-accent:#3b82f6;">
-        <div class="kpi-label">SKUs Monitorados</div>
-        <div class="kpi-value" id="kpiSkus">0</div>
-        <div class="kpi-meta">
-          <span id="kpiSkusDetalhe">0 unidades físicas</span>
+    <!-- 4 KPIS PRINCIPAIS -->
+    <section class="kpi-grid-4">
+      <div class="kpi-card top-blue">
+        <div class="kpi-head">
+          <span>SKUS MONITORADOS</span>
+          <span class="q-tip" data-q="kpiSkus">?</span>
+        </div>
+        <div class="kpi-big" id="kpiSkusVal">--</div>
+        <div class="kpi-foot">
+          <span id="kpiUnidadesSub">-- unidades físicas</span>
           <span>Filtro ativo</span>
         </div>
-      </article>
-      <article class="kpi-card" style="--kpi-accent:#10b981;">
-        <div class="kpi-label">Valor Total Imobilizado</div>
-        <div class="kpi-value" id="kpiValorTotal">R$ 0,00</div>
-        <div class="kpi-meta">
-          <span id="kpiTicketMedio">Ticket médio: R$ 0,00</span>
+      </div>
+
+      <div class="kpi-card top-emerald">
+        <div class="kpi-head">
+          <span>VALOR TOTAL IMOBILIZADO</span>
+          <span class="q-tip" data-q="kpiValor">?</span>
+        </div>
+        <div class="kpi-big" id="kpiValorTotal">R$ --</div>
+        <div class="kpi-foot">
+          <span id="kpiMediaUnit">Média/un.: R$ --</span>
           <span>Estoque × Valor</span>
         </div>
-      </article>
-      <article class="kpi-card" style="--kpi-accent:#f43f5e;">
-        <div class="kpi-label">Itens em Ruptura (Qtd = 0)</div>
-        <div class="kpi-value" id="kpiRuptura">0</div>
-        <div class="kpi-meta">
-          <span id="kpiPercRuptura">0,0% do recorte</span>
-          <span>Ação imediata</span>
+      </div>
+
+      <div class="kpi-card top-rose">
+        <div class="kpi-head">
+          <span>ITENS EM RUPTURA (QTD = 0)</span>
+          <span class="q-tip" data-q="kpiRuptura">?</span>
         </div>
-      </article>
-      <article class="kpi-card" style="--kpi-accent:#f59e0b;">
-        <div class="kpi-label">Estoque Crítico / Baixo</div>
-        <div class="kpi-value" id="kpiCritico">0</div>
-        <div class="kpi-meta">
-          <span id="kpiSemCusto">0 itens sem valor (R$ 0)</span>
+        <div class="kpi-big" id="kpiRupturaVal">--</div>
+        <div class="kpi-foot">
+          <span id="kpiRupturaPct">--% do recorte</span>
+          <span style="color:var(--accent-rose); font-weight:700;">Ação imediata</span>
+        </div>
+      </div>
+
+      <div class="kpi-card top-amber">
+        <div class="kpi-head">
+          <span>ESTOQUE CRÍTICO / BAIXO</span>
+          <span class="q-tip" data-q="kpiCritico">?</span>
+        </div>
+        <div class="kpi-big" id="kpiCriticoVal">--</div>
+        <div class="kpi-foot">
+          <span id="kpiSemValorSub">-- itens sem valor (R$ 0)</span>
           <span>1 a 3 unidades</span>
         </div>
-      </article>
+      </div>
     </section>
 
-    <main class="main-grid">
-      <section class="panel">
+    <!-- CARDS DE QUANTIDADE E VALORES POR FAMÍLIA (EPI, EPC, FERRAMENTAL E DEMAIS) -->
+    <section class="family-section-grid">
+      <div class="fam-card top-sky" data-fam-card="EPI">
+        <div class="kpi-head">
+          <span>EPI • QUANTIDADE &amp; VALOR</span>
+          <span class="q-tip" data-q="cardEpi">?</span>
+        </div>
+        <div class="fam-metrics-split">
+          <div>
+            <div class="fam-metric-lbl">Quantidade</div>
+            <div class="fam-metric-val" id="famEpiQtd">-- un.</div>
+          </div>
+          <div>
+            <div class="fam-metric-lbl">Valor Total</div>
+            <div class="fam-metric-val" style="color:var(--accent-sky);" id="famEpiVal">R$ --</div>
+          </div>
+        </div>
+        <div class="kpi-foot">
+          <span id="famEpiShare">--% do capital</span>
+          <span id="famEpiRup" style="color:var(--accent-rose); font-weight:700;">-- rupturas</span>
+        </div>
+      </div>
+
+      <div class="fam-card top-emerald" data-fam-card="EPC">
+        <div class="kpi-head">
+          <span>EPC • QUANTIDADE &amp; VALOR</span>
+          <span class="q-tip" data-q="cardEpc">?</span>
+        </div>
+        <div class="fam-metrics-split">
+          <div>
+            <div class="fam-metric-lbl">Quantidade</div>
+            <div class="fam-metric-val" id="famEpcQtd">-- un.</div>
+          </div>
+          <div>
+            <div class="fam-metric-lbl">Valor Total</div>
+            <div class="fam-metric-val" style="color:var(--accent-emerald);" id="famEpcVal">R$ --</div>
+          </div>
+        </div>
+        <div class="kpi-foot">
+          <span id="famEpcShare">--% do capital</span>
+          <span id="famEpcRup" style="color:var(--accent-rose); font-weight:700;">-- rupturas</span>
+        </div>
+      </div>
+
+      <div class="fam-card top-amber" data-fam-card="FERRAMENTAL">
+        <div class="kpi-head">
+          <span>FERRAMENTAL • QTD. &amp; VALOR</span>
+          <span class="q-tip" data-q="cardFerramental">?</span>
+        </div>
+        <div class="fam-metrics-split">
+          <div>
+            <div class="fam-metric-lbl">Quantidade</div>
+            <div class="fam-metric-val" id="famFerQtd">-- un.</div>
+          </div>
+          <div>
+            <div class="fam-metric-lbl">Valor Total</div>
+            <div class="fam-metric-val" style="color:var(--accent-amber);" id="famFerVal">R$ --</div>
+          </div>
+        </div>
+        <div class="kpi-foot">
+          <span id="famFerShare">--% do capital</span>
+          <span id="famFerRup" style="color:var(--accent-rose); font-weight:700;">-- rupturas</span>
+        </div>
+      </div>
+
+      <div class="fam-card top-violet" data-fam-card="OUTRAS">
+        <div class="kpi-head">
+          <span>DEMAIS FAMÍLIAS • QTD. &amp; VALOR</span>
+          <span class="q-tip" data-q="cardOutras">?</span>
+        </div>
+        <div class="fam-metrics-split">
+          <div>
+            <div class="fam-metric-lbl">Quantidade</div>
+            <div class="fam-metric-val" id="famOutQtd">-- un.</div>
+          </div>
+          <div>
+            <div class="fam-metric-lbl">Valor Total</div>
+            <div class="fam-metric-val" style="color:var(--accent-violet);" id="famOutVal">R$ --</div>
+          </div>
+        </div>
+        <div class="kpi-foot">
+          <span id="famOutShare">--% do capital</span>
+          <span id="famOutRup">-- rupturas</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- INDICADORES DE LIDERANÇA (% MAIOR FAMÍLIA, MAIOR MATERIAL, MAIOR E MENOR VOLUME) -->
+    <section class="highlights-strip">
+      <div class="hl-card">
+        <div class="hl-tag">
+          <span>FAMÍLIA COM MAIOR % DE CAPITAL</span>
+          <span class="q-tip" data-q="hlMaiorFam">?</span>
+        </div>
+        <div class="hl-main" id="hlMaiorFamNome">--</div>
+        <div class="hl-sub" id="hlMaiorFamSub">--% do valor total</div>
+      </div>
+
+      <div class="hl-card">
+        <div class="hl-tag">
+          <span>MATERIAL COM MAIOR % DE CAPITAL</span>
+          <span class="q-tip" data-q="hlMaiorMat">?</span>
+        </div>
+        <div class="hl-main" id="hlMaiorMatNome">--</div>
+        <div class="hl-sub" id="hlMaiorMatSub">--% do valor total</div>
+      </div>
+
+      <div class="hl-card">
+        <div class="hl-tag">
+          <span>FAMÍLIA COM MAIS UNIDADES</span>
+          <span class="q-tip" data-q="hlMaisQtd">?</span>
+        </div>
+        <div class="hl-main" id="hlMaisQtdNome">--</div>
+        <div class="hl-sub" id="hlMaisQtdSub">-- unidades em estoque</div>
+      </div>
+
+      <div class="hl-card">
+        <div class="hl-tag">
+          <span>FAMÍLIA COM MENOS UNIDADES</span>
+          <span class="q-tip" data-q="hlMenosQtd">?</span>
+        </div>
+        <div class="hl-main" id="hlMenosQtdNome">--</div>
+        <div class="hl-sub" id="hlMenosQtdSub">-- unidades em estoque</div>
+      </div>
+    </section>
+
+    <!-- BLOCO PRINCIPAL: GRÁFICOS SEM LINHAS DE GRADE + COPILOTO GERENCIAL COM IA -->
+    <section class="main-workspace">
+      <div class="panel-box">
         <div class="panel-header">
           <div>
-            <div class="panel-title">Análise Visual por Família e Risco</div>
-            <div class="panel-sub">Distribuição de capital imobilizado, rupturas e itens com maior valor em estoque</div>
+            <div class="panel-title">ANÁLISE VISUAL POR FAMÍLIA E RISCO</div>
+            <div class="panel-sub">Distribuição de capital imobilizado, rupturas e cobertura de estoque (sem linhas de grade)</div>
           </div>
-          <span class="panel-sub" id="resumoRecorte">Mostrando 0 registros</span>
+          <div style="font-size:11.5px; font-weight:700; color:var(--text-muted);" id="mostrandoResumo">Mostrando -- SKUs (-- un.)</div>
         </div>
 
-        <div class="charts-subgrid">
-          <div class="chart-box">
-            <h4>Valor Imobilizado por Família (R$)</h4>
-            <div class="chart-canvas-wrap">
+        <div class="dual-charts-grid">
+          <div class="sub-chart-card">
+            <div class="sub-chart-head">
+              <span>VALOR IMOBILIZADO POR FAMÍLIA (R$)</span>
+              <span class="q-tip" data-q="chartFamValor">?</span>
+            </div>
+            <div class="canvas-box">
               <canvas id="chartValorFamilia"></canvas>
             </div>
           </div>
-          <div class="chart-box">
-            <h4>Ruptura vs. Crítico vs. Saudável (Qtd. SKUs)</h4>
-            <div class="chart-canvas-wrap">
-              <canvas id="chartStatusEstoque"></canvas>
+
+          <div class="sub-chart-card">
+            <div class="sub-chart-head">
+              <span>RUPTURA VS. CRÍTICO VS. SAUDÁVEL (QTD. SKUS)</span>
+              <span class="q-tip" data-q="chartDonutStatus">?</span>
+            </div>
+            <div class="canvas-box">
+              <canvas id="chartStatusDonut"></canvas>
             </div>
           </div>
         </div>
+      </div>
 
-        <div class="chart-box">
-          <h4>Top 8 Itens com Maior Capital Imobilizado no Recorte (R$)</h4>
-          <div class="chart-canvas-wrap" style="min-height:220px;">
-            <canvas id="chartTopItens"></canvas>
-          </div>
-        </div>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th data-sort="codigo">Código</th>
-                <th data-sort="descricao">Descrição do Material</th>
-                <th data-sort="familia">Família</th>
-                <th class="num" data-sort="estoque">Estoque</th>
-                <th class="num" data-sort="valorUnitario">Valor Unit.</th>
-                <th class="num" data-sort="valorTotal">Valor Total</th>
-                <th data-sort="status">Status</th>
-              </tr>
-            </thead>
-            <tbody id="tabelaCorpo"></tbody>
-          </table>
-        </div>
-      </section>
-
-      <aside class="panel ai-box">
-        <div class="panel-header">
+      <!-- COPILOTO GERENCIAL COM IA -->
+      <aside class="panel-box">
+        <div class="panel-header" style="margin-bottom:6px;">
           <div>
-            <div class="panel-title">Copiloto Gerencial com IA</div>
+            <div class="panel-title">COPILOTO GERENCIAL COM IA</div>
             <div class="panel-sub">Diagnóstico executivo automático e perguntas sobre o estoque atual</div>
           </div>
-          <span class="badge badge-saudavel">Análise Ativa</span>
+          <span class="q-tip" data-q="copilotoIA">?</span>
         </div>
 
-        <div class="ai-summary-card" id="aiResumoExecutivo">
-          Carregando diagnóstico executivo...
+        <div class="ai-badge-active">Análise Ativa</div>
+
+        <div class="ai-narrative" id="aiNarrativeBox">
+          Calculando diagnóstico gerencial...
         </div>
 
-        <div>
-          <div class="field" style="margin-bottom:8px;">
-            <label>Destaques Automáticos do Recorte</label>
-          </div>
-          <ul class="ai-insights-list" id="aiInsightsLista"></ul>
-        </div>
+        <div class="ai-highlights-title">DESTAQUES AUTOMÁTICOS DO RECORTE</div>
+        <div class="ai-list" id="aiAutoHighlights"></div>
 
-        <div class="quick-prompts">
-          <button class="chip-btn" type="button" data-q="Quais são as rupturas mais críticas de EPI e EPC?">Rupturas EPI/EPC</button>
-          <button class="chip-btn" type="button" data-q="Qual família concentra mais valor imobilizado?">Maior capital por família</button>
-          <button class="chip-btn" type="button" data-q="Quais itens estão com valor unitário zerado?">Itens sem custo (R$ 0)</button>
-          <button class="chip-btn" type="button" data-q="Gere um plano de ação gerencial resumido para hoje">Plano de ação</button>
-        </div>
-
-        <div class="ai-chat-log" id="aiChatLog">
-          <div class="msg msg-ai">Olá! Sou o copiloto gerencial da base EPI/EPC. Selecione um atalho acima ou pergunte sobre rupturas, concentração de valor por família, itens sem custo ou prioridades de compra.</div>
-        </div>
-
-        <form class="ai-input-row" id="aiForm">
-          <input id="aiInput" type="text" placeholder="Pergunte à IA gerencial sobre os dados filtrados..." autocomplete="off" />
-          <button class="btn btn-primary" type="submit">Perguntar</button>
+        <form class="ai-ask-row" id="aiForm">
+          <input type="text" id="aiInput" class="ai-input" placeholder="Pergunte: maior %, rupturas, EPI, EPC..." />
+          <button type="submit" class="btn-top primary" style="height:34px;">Perguntar</button>
         </form>
       </aside>
-    </main>
+    </section>
 
-    <footer class="footer-note">
-      <span>Fonte: Planilha Gestão Ellca - EPI/EPC (Aba EPI_EPC) • Cálculos realizados dinamicamente no cliente.</span>
-      <span id="timestampAtualizacao"></span>
-    </footer>
-  </div>
+    <!-- RANKING POR FAMÍLIA E RANKING POR PRODUTO (COM % DE PARTICIPAÇÃO) -->
+    <section class="rankings-grid">
+      <div class="panel-box">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">RANKING POR FAMÍLIA (CAPITAL, QTD. E % PARTICIPAÇÃO)</div>
+            <div class="panel-sub">Comparativo de quem tem mais e quem tem menos em valor e quantidade</div>
+          </div>
+          <span class="q-tip" data-q="rankingFamilia">?</span>
+        </div>
 
-  <!-- Modal para colar CSV/TSV direto da planilha -->
-  <div class="modal-backdrop" id="modalImportar">
-    <div class="modal-card">
+        <div class="canvas-box" style="min-height:220px;">
+          <canvas id="chartRankingFamilia"></canvas>
+        </div>
+
+        <div class="ranking-table-wrap">
+          <table class="rk-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Família</th>
+                <th class="num">Qtd. (Un.)</th>
+                <th class="num">% Qtd.</th>
+                <th class="num">Valor (R$)</th>
+                <th class="num">% Valor</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyRankingFamilia"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel-box">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">RANKING POR PRODUTO (TOP 10 EM CAPITAL E % DO TOTAL)</div>
+            <div class="panel-sub">Materiais individuais com maior participação financeira no almoxarifado</div>
+          </div>
+          <span class="q-tip" data-q="rankingProduto">?</span>
+        </div>
+
+        <div class="canvas-box" style="min-height:220px;">
+          <canvas id="chartRankingProduto"></canvas>
+        </div>
+
+        <div class="ranking-table-wrap">
+          <table class="rk-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Material</th>
+                <th>Família</th>
+                <th class="num">Qtd.</th>
+                <th class="num">Valor Total</th>
+                <th class="num">% Total</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyRankingProduto"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TABELA ANALÍTICA COMPLETA -->
+    <section class="panel-box">
       <div class="panel-header">
         <div>
-          <div class="panel-title">Importar / Atualizar Dados da Planilha</div>
-          <div class="panel-sub">Cole linhas separadas por tabulação (copiar direto do Google Sheets/Excel) ou vírgula/ponto-e-vírgula</div>
+          <div class="panel-title">DETALHAMENTO COMPLETO DE MATERIAIS (EPI_EPC)</div>
+          <div class="panel-sub">Consulta completa por código, descrição, família, saldo físico, valor unitário, valor total e % de participação</div>
         </div>
-        <button class="btn" id="btnFecharModal" type="button">Fechar</button>
+        <span class="q-tip" data-q="tabelaGeral">?</span>
       </div>
-      <textarea id="textareaImportar" placeholder="CÓDIGO DO MATERIAL	DESCRIÇÃO DO MATERIAL	FAMÍLIA	ESTOQUE ATUAL	VALOR PRODUTO (R$)
-4888	CARREGADOR COMPLETO COM CABO TIPO V8	T.I	6	R$ 15,00"></textarea>
-      <div class="modal-actions">
-        <button class="btn" id="btnRestaurarBase" type="button">Restaurar Base Lida</button>
-        <button class="btn btn-primary" id="btnAplicarImportacao" type="button">Aplicar ao Dashboard</button>
+
+      <div class="full-table-wrap">
+        <table class="rk-table">
+          <thead>
+            <tr>
+              <th>Cód.</th>
+              <th>Descrição do Material</th>
+              <th>Família</th>
+              <th class="num">Qtd.</th>
+              <th class="num">Valor Unit.</th>
+              <th class="num">Valor Total</th>
+              <th class="num">% Capital</th>
+              <th style="text-align:center;">Status</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyTodosItens"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- POPOVER DE EXPLICAÇÃO (?) -->
+  <div class="guide-popover" id="guidePopover"></div>
+
+  <!-- MODAL IMPORTAÇÃO -->
+  <div class="modal-bg" id="modalImportar">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong style="font-size:14px; color:var(--text-title);">Importar CSV / Colar Planilha (Aba EPI_EPC)</strong>
+        <button type="button" class="btn-top" id="btnFecharModal">Fechar</button>
+      </div>
+      <p style="font-size:11.5px; color:var(--text-muted);">
+        Cole as linhas na ordem: <strong>Código, Descrição, Família, Estoque, Valor Unitário</strong> (separadas por Tab, ponto e vírgula ou vírgula).
+      </p>
+      <textarea id="textareaCsv" class="modal-ta" placeholder="742	LUVA DE BORRACHA CLASSE 3 TAM: 10	EPI	2	729,00"></textarea>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button type="button" class="btn-top" id="btnRestaurarPadrao">Restaurar Base Original</button>
+        <button type="button" class="btn-top primary" id="btnSalvarImportacao">Aplicar Dados</button>
       </div>
     </div>
   </div>
 
   <script>
-    // Base extraída da planilha "Gestão Ellca - EPI/EPC" (aba EPI_EPC)
-    const DADOS_INICIAIS = [
+    Chart.register(ChartDataLabels);
+
+    /* ================= BASE DE DADOS (ABA EPI_EPC) ================= */
+    const BASE_INICIAL = [
       ["4888", "CARREGADOR COMPLETO COM CABO TIPO V8", "T.I", 6, 15.00],
       ["4887", "CARREGADOR COMPLETO COM CABO TIPO C", "T.I", 14, 18.00],
       ["7299", "BATERIA DE LITHIUM 3V", "FERRAMENTAL", 3, 20.00],
       ["6645", "TINTA BRANCO FOSCO 3,6L", "MATERIAL DE INFRA", 1, 50.00],
       ["1501", "ROLO DE LÃ 23CM", "MATERIAL DE INFRA", 1, 40.00],
-      ["2902", "MASSA  ACRILICA", "MATERIAL DE INFRA", 1, 50.00],
+      ["2902", "MASSA ACRILICA", "MATERIAL DE INFRA", 1, 50.00],
       ["875", "BASTAO GARRA PEGA TUDO 2,65MT", "EPC", 1, 532.50],
       ["987", "SUPORTE TEMPORARIO P/ CHAVE FUSIVEL", "EPC", 6, 0.00],
       ["2998", "ABAFADOR DE RUÍDO PARA CAPACETE", "EPI", 4, 0.00],
       ["3555", "CABEÇOTE 2 DE ALUMINIO", "FERRAMENTAL", 22, 72.22],
-      ["2442", "BUCHA  08 COM PARAFUSOS", "MATERIAL DE INFRA", 50, 0.12],
+      ["2442", "BUCHA 08 COM PARAFUSOS", "MATERIAL DE INFRA", 50, 0.12],
       ["944", "QUADRO BRANCO 80X60", "ESCRITÓRIO", 0, 112.91],
       ["6629", "QUADRO BRANCO 120X100", "MATERIAL DE INFRA", 1, 289.68],
       ["2732", "FITA DUPLA FACE", "MATERIAL DE INFRA", 0, 34.10],
@@ -827,7 +886,7 @@
       ["79", "BASTAO TELESCOPICO 7 ESTAGIOS", "EPC", 6, 1752.03],
       ["2575", "LANTERNA PARA CAPACETE PADRAO ENEL", "EPC", 0, 34.19],
       ["1217", "BASTAO MASTRO PEQUENO 1,63MT", "EPC", 2, 0.00],
-      ["1707", "CAIXA  PLÁSTICA  HORTIFRUTI", "MATERIAL DE INFRA", 10, 45.60],
+      ["1707", "CAIXA PLÁSTICA HORTIFRUTI", "MATERIAL DE INFRA", 10, 45.60],
       ["742", "LUVA DE BORRACHA CLASSE 3 TAM: 10", "EPI", 2, 729.00],
       ["3177", "LUVA DE BORRACHA CLASSE 2 TAM: 10,5", "EPI", 0, 495.33],
       ["767", "MANGA DE BORRACHA CLASSE 03", "EPI", 0, 983.96],
@@ -978,7 +1037,7 @@
       ["353", "CAMISA SOCIAL MASCULINO TAM: P", "UNIFORME", 2, 99.61],
       ["354", "CAMISA SOCIAL MASCULINO TAM: XG", "UNIFORME", 4, 79.20],
       ["355", "CAMISA SOCIAL MASCULINO TAM: XXG", "UNIFORME", 7, 79.20],
-      ["356", "CANETA  AZUL", "ESCRITÓRIO", 73, 0.72],
+      ["356", "CANETA AZUL", "ESCRITÓRIO", 73, 0.72],
       ["357", "CANETA DE TESTE CAT IV (MINIPA)", "FERRAMENTAL", 10, 64.53],
       ["358", "CANETA PRETA", "ESCRITÓRIO", 10, 0.82],
       ["359", "CANETA VERMELHA", "ESCRITÓRIO", 8, 0.82],
@@ -1003,9 +1062,9 @@
       ["418", "CHAVE CANHAO 8mm ISOLADA", "FERRAMENTAL", 9, 46.70],
       ["419", "CHAVE CATRACA 1/2 POL ISOLADA", "FERRAMENTAL", 12, 45.00],
       ["420", "BOTA PVC TAM: 36 (GALOCHA)", "EPI", 0, 0.00],
-      ["440", "CHAVE DE FENDA  M(1/4) ISOLADA", "FERRAMENTAL", 15, 27.00],
-      ["441", "CHAVE DE FENDA  PP (1/8) ISOLADA", "FERRAMENTAL", 2, 12.69],
-      ["442", "CHAVE DE FENDA  P (3/16) ISOLADA", "FERRAMENTAL", 27, 16.10],
+      ["440", "CHAVE DE FENDA M(1/4) ISOLADA", "FERRAMENTAL", 15, 27.00],
+      ["441", "CHAVE DE FENDA PP (1/8) ISOLADA", "FERRAMENTAL", 2, 12.69],
+      ["442", "CHAVE DE FENDA P (3/16) ISOLADA", "FERRAMENTAL", 27, 16.10],
       ["443", "CHAVE DE FENDA G (5/16) ISOLADA", "FERRAMENTAL", 26, 28.00],
       ["445", "CHAVE DE REG 10 ISOLADA", "FERRAMENTAL", 22, 55.83],
       ["446", "CHAVE DE REG 12 ISOLADA", "FERRAMENTAL", 20, 67.00],
@@ -1029,187 +1088,526 @@
       ["490", "CLIPS 4/0", "ESCRITÓRIO", 3, 2.34]
     ];
 
-    function classificarStatus(estoque) {
-      if (estoque <= 0) return "RUPTURA";
-      if (estoque <= 3) return "CRITICO";
-      return "SAUDAVEL";
-    }
+    let dados = [];
+    let rotulosAtivos = true;
+    let charts = {};
+    let ultimoResumo = null;
 
-    function normalizarRegistros(rawRows) {
-      return rawRows.map(([codigo, descricao, familia, estoque, valorUnitario]) => {
-        const qtd = Number.isFinite(Number(estoque)) ? Number(estoque) : 0;
-        const unit = Number.isFinite(Number(valorUnitario)) ? Number(valorUnitario) : 0;
-        const descLimpa = String(descricao || "").replace(/\s+/g, " ").trim();
-        const famLimpa = String(familia || "OUTROS").replace(/\s+/g, " ").trim().toUpperCase();
-        return {
-          codigo: String(codigo || "").trim(),
-          descricao: descLimpa,
-          familia: famLimpa,
-          estoque: qtd,
-          valorUnitario: unit,
-          valorTotal: qtd * unit,
-          status: classificarStatus(qtd)
-        };
+    /* ================= TEXTOS DAS INTERROGAÇÕES (?) ================= */
+    const GUIA_TEXTOS = {
+      filtroFamilia: {
+        titulo: "Filtro por Família de Material",
+        oque: "Isola uma família específica (EPI, EPC, FERRAMENTAL, UNIFORME, ESCRITÓRIO, etc.) ou exibe todas.",
+        como: "Selecione no menu suspenso ou clique diretamente nos cards de EPI, EPC ou Ferramental."
+      },
+      filtroStatus: {
+        titulo: "Status de Cobertura",
+        oque: "Filtra itens em Ruptura (0 un.), Crítico (1 a 3 un.) ou Saudável (acima de 3 un.).",
+        como: "Use para gerar listas rápidas de compra urgente ou auditar itens zerados."
+      },
+      filtroCusto: {
+        titulo: "Qualidade de Custo",
+        oque: "Separa itens com preço unitário cadastrado (> R$ 0) dos itens sem preço (R$ 0).",
+        como: "Identifica lacunas cadastrais que precisam de cotação no sistema."
+      },
+      filtroTema: {
+        titulo: "Filtro de Tema: Modo Dark / Modo Light",
+        oque: "Alterna instantaneamente toda a paleta do dashboard e dos gráficos entre escuro e claro.",
+        como: "Escolha Modo Dark para salas de controle ou Modo Light para apresentações e impressão."
+      },
+      filtroBusca: {
+        titulo: "Busca Rápida",
+        oque: "Pesquisa por código numérico ou palavras da descrição do material.",
+        como: "Digite qualquer termo (ex: luva, bastão, bota, 742) para filtrar em tempo real."
+      },
+      kpiSkus: {
+        titulo: "SKUs Monitorados",
+        oque: "Total de códigos distintos de materiais e a soma de unidades físicas no recorte atual.",
+        como: "Conta cada item cadastrado e soma o saldo físico armazenado."
+      },
+      kpiValor: {
+        titulo: "Valor Total Imobilizado",
+        oque: "Patrimônio financeiro total em estoque (Quantidade × Valor Unitário).",
+        como: "Quanto maior este valor, maior o capital investido em materiais no almoxarifado."
+      },
+      kpiRuptura: {
+        titulo: "Itens em Ruptura (Qtd = 0)",
+        oque: "Materiais totalmente zerados no estoque físico e seu percentual sobre o total de SKUs.",
+        como: "Requer reposição imediata, principalmente quando pertence às famílias EPI ou EPC."
+      },
+      kpiCritico: {
+        titulo: "Estoque Crítico / Baixo",
+        oque: "Materiais com saldo entre 1 e 3 unidades físicas (alerta pré-ruptura).",
+        como: "Permite antecipar pedidos de compra antes que o item chegue a zero."
+      },
+      cardEpi: {
+        titulo: "Card EPI: Quantidade & Valor",
+        oque: "Consolida a quantidade física (unidades), valor imobilizado (R$), % do capital e rupturas da família EPI.",
+        como: "Clique neste card para filtrar apenas os itens de EPI."
+      },
+      cardEpc: {
+        titulo: "Card EPC: Quantidade & Valor",
+        oque: "Consolida a quantidade física (unidades), valor imobilizado (R$), % do capital e rupturas da família EPC.",
+        como: "Clique neste card para filtrar apenas os itens de Proteção Coletiva (EPC)."
+      },
+      cardFerramental: {
+        titulo: "Card Ferramental: Quantidade & Valor",
+        oque: "Consolida a quantidade física (unidades), valor imobilizado (R$), % do capital e rupturas de Ferramental.",
+        como: "Clique neste card para filtrar apenas ferramentas e equipamentos."
+      },
+      cardOutras: {
+        titulo: "Demais Famílias: Quantidade & Valor",
+        oque: "Agrupa Uniforme, Material de Infra, Escritório, Limpeza e T.I.",
+        como: "Mostra o peso conjunto das famílias de apoio operacional e administrativo."
+      },
+      hlMaiorFam: {
+        titulo: "Família com Maior % de Capital",
+        oque: "Indica qual família concentra a maior fatia percentual do valor financeiro total.",
+        como: "Calculado por (Valor da Família ÷ Valor Total do Recorte) × 100."
+      },
+      hlMaiorMat: {
+        titulo: "Material com Maior % de Capital",
+        oque: "Indica o produto individual que representa o maior percentual do valor total em estoque.",
+        como: "Calculado por (Valor Total do Item ÷ Valor Total do Recorte) × 100."
+      },
+      hlMaisQtd: {
+        titulo: "Família com Mais Unidades",
+        oque: "Mostra qual família possui o maior volume físico armazenado no almoxarifado.",
+        como: "Compara a soma de unidades físicas entre todas as famílias ativas."
+      },
+      hlMenosQtd: {
+        titulo: "Família com Menos Unidades",
+        oque: "Mostra qual família possui o menor saldo físico armazenado no recorte.",
+        como: "Ajuda a identificar categorias enxutas ou com baixa reposição."
+      },
+      chartFamValor: {
+        titulo: "Gráfico: Valor Imobilizado por Família (R$)",
+        oque: "Compara o capital imobilizado em reais de cada família, sem linhas de grade ao fundo.",
+        como: "As barras mais altas concentram o maior investimento financeiro do estoque."
+      },
+      chartDonutStatus: {
+        titulo: "Gráfico: Ruptura vs. Crítico vs. Saudável",
+        oque: "Proporção de SKUs zerados (vermelho), críticos (âmbar) e saudáveis (verde).",
+        como: "Quanto maior a fatia verde, melhor a saúde de disponibilidade do almoxarifado."
+      },
+      copilotoIA: {
+        titulo: "Copiloto Gerencial com IA",
+        oque: "Gera diagnóstico executivo automático e responde perguntas sobre rupturas, percentuais e famílias.",
+        como: "Digite qualquer dúvida abaixo (ex.: 'qual o maior %?', 'rupturas EPI') e clique em Perguntar."
+      },
+      rankingFamilia: {
+        titulo: "Ranking por Família",
+        oque: "Ordena todas as famílias do maior para o menor capital, exibindo unidades, % de quantidade e % de valor.",
+        como: "Permite visualizar rapidamente quem lidera e quem ocupa as últimas posições."
+      },
+      rankingProduto: {
+        titulo: "Ranking por Produto (Top 10)",
+        oque: "Lista os 10 materiais individuais com maior valor financeiro total e seu % sobre o estoque.",
+        como: "Destaca os itens da Curva A que exigem maior controle patrimonial."
+      },
+      tabelaGeral: {
+        titulo: "Detalhamento Completo de Materiais",
+        oque: "Tabela gerencial com todos os SKUs filtrados, valor total e % individual sobre o capital.",
+        como: "Use os filtros superiores para refinar e clique em Exportar Visão (CSV) para baixar."
+      }
+    };
+
+    function iniciarPopoverGuia() {
+      const pop = document.getElementById("guidePopover");
+      document.addEventListener("mouseover", (e) => {
+        const tip = e.target.closest(".q-tip");
+        if (!tip) return;
+        const info = GUIA_TEXTOS[tip.dataset.q];
+        if (!info) return;
+        pop.innerHTML = `
+          <div class="gp-head">${info.titulo}</div>
+          <div class="gp-row"><span class="gp-pill what">O que é</span>${info.oque}</div>
+          <div class="gp-row"><span class="gp-pill how">Como interpretar</span>${info.como}</div>
+        `;
+        pop.classList.add("show");
+        const r = tip.getBoundingClientRect();
+        let left = r.left - 140;
+        let top = r.bottom + 8;
+        if (left < 12) left = 12;
+        if (left + 320 > window.innerWidth - 12) left = window.innerWidth - 332;
+        if (top + 140 > window.innerHeight - 12) top = r.top - 135;
+        pop.style.left = left + "px";
+        pop.style.top = top + "px";
+      });
+      document.addEventListener("mouseout", (e) => {
+        if (e.target.closest(".q-tip")) pop.classList.remove("show");
       });
     }
 
-    let baseAtual = normalizarRegistros(DADOS_INICIAIS);
-    let sortKey = "valorTotal";
-    let sortAsc = false;
-    let charts = {};
+    /* ================= FORMATAÇÃO ================= */
+    const fmtInt = (v) => Math.round(Number(v || 0)).toLocaleString("pt-BR");
+    const fmtPct = (v) => `${Number(v || 0).toFixed(1).replace(".", ",")}%`;
+    const fmtBRL = (v) => Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    const fmtK = (v) => {
+      const n = Number(v || 0);
+      return n >= 1000 ? `R$ ${(n / 1000).toFixed(1).replace(".", ",")}k` : fmtBRL(n);
+    };
 
-    const fmtBRL = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-    const fmtInt = (v) => Math.round(v).toLocaleString("pt-BR");
-
-    function popularFamilias() {
-      const select = document.getElementById("filtroFamilia");
-      const atual = select.value || "TODAS";
-      const familias = [...new Set(baseAtual.map((d) => d.familia))].sort();
-      select.innerHTML = `<option value="TODAS">Todas as famílias (${familias.length})</option>` +
-        familias.map((f) => `<option value="${f}">${f}</option>`).join("");
-      if ([...select.options].some((o) => o.value === atual)) {
-        select.value = atual;
-      }
+    function isDark() {
+      return document.documentElement.getAttribute("data-theme") !== "light";
     }
 
-    function obterFiltrados() {
-      const fam = document.getElementById("filtroFamilia").value;
-      const st = document.getElementById("filtroStatus").value;
-      const custo = document.getElementById("filtroCusto").value;
+    function coresTema() {
+      const dark = isDark();
+      return {
+        texto: dark ? "#f8fafc" : "#0f172a",
+        muted: dark ? "#94a3b8" : "#475569",
+        azul: dark ? "#3b82f6" : "#2563eb",
+        sky: dark ? "#38bdf8" : "#0284c7",
+        emerald: dark ? "#10b981" : "#059669",
+        rose: dark ? "#ef4444" : "#dc2626",
+        amber: dark ? "#f59e0b" : "#d97706",
+        violet: dark ? "#8b5cf6" : "#7c3aed"
+      };
+    }
+
+    function carregarBase(linhas) {
+      dados = linhas.map(([cod, desc, fam, qtd, unit]) => {
+        const estoque = Number(qtd) || 0;
+        const valorUnit = Number(unit) || 0;
+        const valorTotal = estoque * valorUnit;
+        const status = estoque <= 0 ? "RUPTURA" : (estoque <= 3 ? "CRITICO" : "SAUDAVEL");
+        return {
+          codigo: String(cod).trim(),
+          descricao: String(desc).trim(),
+          familia: String(fam || "OUTROS").trim().toUpperCase(),
+          estoque,
+          valorUnit,
+          valorTotal,
+          status
+        };
+      });
+
+      const familias = [...new Set(dados.map(d => d.familia))].sort();
+      const sel = document.getElementById("filtroFamilia");
+      sel.innerHTML = `<option value="TODAS">Todas as famílias (${familias.length})</option>` +
+        familias.map(f => `<option value="${f}">${f}</option>`).join("");
+
+      atualizarPainel();
+    }
+
+    function atualizarPainel() {
+      const famSel = document.getElementById("filtroFamilia").value;
+      const statusSel = document.getElementById("filtroStatus").value;
+      const custoSel = document.getElementById("filtroCusto").value;
       const busca = document.getElementById("filtroBusca").value.trim().toLowerCase();
 
-      return baseAtual.filter((item) => {
-        if (fam !== "TODAS" && item.familia !== fam) return false;
-        if (st !== "TODOS" && item.status !== st) return false;
-        if (custo === "COM_CUSTO" && item.valorUnitario <= 0) return false;
-        if (custo === "SEM_CUSTO" && item.valorUnitario > 0) return false;
+      const filtrados = dados.filter(item => {
+        if (famSel !== "TODAS" && item.familia !== famSel) return false;
+        if (statusSel !== "TODOS" && item.status !== statusSel) return false;
+        if (custoSel === "COM_VALOR" && item.valorUnit <= 0) return false;
+        if (custoSel === "SEM_VALOR" && item.valorUnit > 0) return false;
         if (busca) {
           const alvo = `${item.codigo} ${item.descricao} ${item.familia}`.toLowerCase();
           if (!alvo.includes(busca)) return false;
         }
         return true;
       });
-    }
 
-    function ordenarDados(lista) {
-      return [...lista].sort((a, b) => {
-        const va = a[sortKey];
-        const vb = b[sortKey];
-        if (typeof va === "number" && typeof vb === "number") {
-          return sortAsc ? va - vb : vb - va;
-        }
-        return sortAsc
-          ? String(va).localeCompare(String(vb), "pt-BR", { numeric: true })
-          : String(vb).localeCompare(String(va), "pt-BR", { numeric: true });
-      });
-    }
+      const totalSkus = filtrados.length;
+      const totalUnidades = filtrados.reduce((s, d) => s + d.estoque, 0);
+      const valorTotal = filtrados.reduce((s, d) => s + d.valorTotal, 0);
+      const mediaUnit = totalUnidades > 0 ? valorTotal / totalUnidades : 0;
 
-    function atualizarKPIs(lista) {
-      const totalSkus = lista.length;
-      const totalUnidades = lista.reduce((acc, d) => acc + d.estoque, 0);
-      const valorTotal = lista.reduce((acc, d) => acc + d.valorTotal, 0);
-      const ruptura = lista.filter((d) => d.status === "RUPTURA").length;
-      const critico = lista.filter((d) => d.status === "CRITICO").length;
-      const semCusto = lista.filter((d) => d.valorUnitario <= 0).length;
-      const ticketMedio = totalUnidades > 0 ? valorTotal / totalUnidades : 0;
-      const percRuptura = totalSkus > 0 ? ((ruptura / totalSkus) * 100).toFixed(1) : "0.0";
+      const qtdRuptura = filtrados.filter(d => d.status === "RUPTURA").length;
+      const qtdCritico = filtrados.filter(d => d.status === "CRITICO").length;
+      const qtdSaudavel = filtrados.filter(d => d.status === "SAUDAVEL").length;
+      const qtdSemValor = filtrados.filter(d => d.valorUnit <= 0).length;
+      const pctRuptura = totalSkus > 0 ? (qtdRuptura / totalSkus) * 100 : 0;
 
-      document.getElementById("kpiSkus").textContent = fmtInt(totalSkus);
-      document.getElementById("kpiSkusDetalhe").textContent = `${fmtInt(totalUnidades)} unidades físicas`;
+      /* KPIS PRINCIPAIS */
+      document.getElementById("kpiSkusVal").textContent = fmtInt(totalSkus);
+      document.getElementById("kpiUnidadesSub").textContent = `${fmtInt(totalUnidades)} unidades físicas`;
       document.getElementById("kpiValorTotal").textContent = fmtBRL(valorTotal);
-      document.getElementById("kpiTicketMedio").textContent = `Média/un.: ${fmtBRL(ticketMedio)}`;
-      document.getElementById("kpiRuptura").textContent = fmtInt(ruptura);
-      document.getElementById("kpiPercRuptura").textContent = `${percRuptura}% do recorte`;
-      document.getElementById("kpiCritico").textContent = fmtInt(critico);
-      document.getElementById("kpiSemCusto").textContent = `${fmtInt(semCusto)} itens sem valor (R$ 0)`;
-      document.getElementById("resumoRecorte").textContent = `Mostrando ${fmtInt(totalSkus)} SKUs (${fmtInt(totalUnidades)} un.)`;
+      document.getElementById("kpiMediaUnit").textContent = `Média/un.: ${fmtBRL(mediaUnit)}`;
+      document.getElementById("kpiRupturaVal").textContent = fmtInt(qtdRuptura);
+      document.getElementById("kpiRupturaPct").textContent = `${fmtPct(pctRuptura)} do recorte`;
+      document.getElementById("kpiCriticoVal").textContent = fmtInt(qtdCritico);
+      document.getElementById("kpiSemValorSub").textContent = `${fmtInt(qtdSemValor)} itens sem valor (R$ 0)`;
+      document.getElementById("mostrandoResumo").textContent = `Mostrando ${fmtInt(totalSkus)} SKUs (${fmtInt(totalUnidades)} un.)`;
+
+      /* CARDS POR FAMÍLIA: EPI, EPC, FERRAMENTAL E OUTRAS */
+      const calcFam = (fn) => {
+        const arr = filtrados.filter(fn);
+        const q = arr.reduce((s, d) => s + d.estoque, 0);
+        const v = arr.reduce((s, d) => s + d.valorTotal, 0);
+        const r = arr.filter(d => d.status === "RUPTURA").length;
+        const share = valorTotal > 0 ? (v / valorTotal) * 100 : 0;
+        return { q, v, r, share };
+      };
+
+      const epi = calcFam(d => d.familia === "EPI");
+      const epc = calcFam(d => d.familia === "EPC");
+      const fer = calcFam(d => d.familia === "FERRAMENTAL");
+      const out = calcFam(d => !["EPI", "EPC", "FERRAMENTAL"].includes(d.familia));
+
+      document.getElementById("famEpiQtd").textContent = `${fmtInt(epi.q)} un.`;
+      document.getElementById("famEpiVal").textContent = fmtBRL(epi.v);
+      document.getElementById("famEpiShare").textContent = `${fmtPct(epi.share)} do capital`;
+      document.getElementById("famEpiRup").textContent = `${fmtInt(epi.r)} rupturas`;
+
+      document.getElementById("famEpcQtd").textContent = `${fmtInt(epc.q)} un.`;
+      document.getElementById("famEpcVal").textContent = fmtBRL(epc.v);
+      document.getElementById("famEpcShare").textContent = `${fmtPct(epc.share)} do capital`;
+      document.getElementById("famEpcRup").textContent = `${fmtInt(epc.r)} rupturas`;
+
+      document.getElementById("famFerQtd").textContent = `${fmtInt(fer.q)} un.`;
+      document.getElementById("famFerVal").textContent = fmtBRL(fer.v);
+      document.getElementById("famFerShare").textContent = `${fmtPct(fer.share)} do capital`;
+      document.getElementById("famFerRup").textContent = `${fmtInt(fer.r)} rupturas`;
+
+      document.getElementById("famOutQtd").textContent = `${fmtInt(out.q)} un.`;
+      document.getElementById("famOutVal").textContent = fmtBRL(out.v);
+      document.getElementById("famOutShare").textContent = `${fmtPct(out.share)} do capital`;
+      document.getElementById("famOutRup").textContent = `${fmtInt(out.r)} rupturas`;
+
+      document.querySelectorAll("[data-fam-card]").forEach(c => {
+        c.classList.toggle("selected-fam", c.dataset.famCard === famSel);
+      });
+
+      /* AGRUPAMENTO POR FAMÍLIA */
+      const mapFam = new Map();
+      filtrados.forEach(d => {
+        if (!mapFam.has(d.familia)) {
+          mapFam.set(d.familia, { familia: d.familia, skus: 0, unidades: 0, valor: 0, ruptura: 0 });
+        }
+        const obj = mapFam.get(d.familia);
+        obj.skus += 1;
+        obj.unidades += d.estoque;
+        obj.valor += d.valorTotal;
+        if (d.status === "RUPTURA") obj.ruptura += 1;
+      });
+
+      const listaFamilias = Array.from(mapFam.values()).map(f => ({
+        ...f,
+        pctValor: valorTotal > 0 ? (f.valor / valorTotal) * 100 : 0,
+        pctQtd: totalUnidades > 0 ? (f.unidades / totalUnidades) * 100 : 0
+      }));
+
+      const rankFamValor = [...listaFamilias].sort((a, b) => b.valor - a.valor);
+      const rankFamQtd = [...listaFamilias].sort((a, b) => b.unidades - a.unidades);
+      const rankProdutos = [...filtrados].sort((a, b) => b.valorTotal - a.valorTotal);
+
+      /* DESTAQUES DE MAIOR / MENOR E % */
+      const maiorFam = rankFamValor[0];
+      const maiorMat = rankProdutos[0];
+      const maisQtdFam = rankFamQtd[0];
+      const menosQtdFam = rankFamQtd[rankFamQtd.length - 1];
+
+      document.getElementById("hlMaiorFamNome").textContent = maiorFam ? maiorFam.familia : "--";
+      document.getElementById("hlMaiorFamSub").textContent = maiorFam
+        ? `${fmtPct(maiorFam.pctValor)} do valor total (${fmtBRL(maiorFam.valor)})`
+        : "--";
+
+      const pctMaiorMat = (maiorMat && valorTotal > 0) ? (maiorMat.valorTotal / valorTotal) * 100 : 0;
+      document.getElementById("hlMaiorMatNome").textContent = maiorMat ? maiorMat.descricao : "--";
+      document.getElementById("hlMaiorMatSub").textContent = maiorMat
+        ? `${fmtPct(pctMaiorMat)} do capital (${fmtBRL(maiorMat.valorTotal)})`
+        : "--";
+
+      document.getElementById("hlMaisQtdNome").textContent = maisQtdFam ? maisQtdFam.familia : "--";
+      document.getElementById("hlMaisQtdSub").textContent = maisQtdFam
+        ? `${fmtInt(maisQtdFam.unidades)} unidades (${fmtPct(maisQtdFam.pctQtd)} do volume)`
+        : "--";
+
+      document.getElementById("hlMenosQtdNome").textContent = menosQtdFam ? menosQtdFam.familia : "--";
+      document.getElementById("hlMenosQtdSub").textContent = menosQtdFam
+        ? `${fmtInt(menosQtdFam.unidades)} unidades (${fmtPct(menosQtdFam.pctQtd)} do volume)`
+        : "--";
+
+      ultimoResumo = {
+        totalSkus, totalUnidades, valorTotal, qtdRuptura, qtdCritico, qtdSaudavel,
+        epi, epc, fer, maiorFam, maiorMat, pctMaiorMat, maisQtdFam, menosQtdFam, rankFamValor
+      };
+
+      /* COPILOTO IA */
+      const rupEpiEpc = epi.r + epc.r;
+      document.getElementById("aiNarrativeBox").innerHTML = `
+        No recorte atual de <strong>${fmtInt(totalSkus)} SKUs</strong>, o estoque soma
+        <strong>${fmtBRL(valorTotal)}</strong>. Há <strong>${fmtInt(qtdRuptura)} itens em ruptura</strong> (${fmtInt(rupEpiEpc)} em EPI/EPC) e
+        <strong>${fmtInt(qtdCritico)} itens críticos</strong> (1 a 3 unidades). A família com maior capital imobilizado é
+        <strong>${maiorFam ? maiorFam.familia : "N/A"}</strong> (${maiorFam ? fmtBRL(maiorFam.valor) : "R$ 0,00"} • ${maiorFam ? fmtPct(maiorFam.pctValor) : "0%"}).
+      `;
+
+      document.getElementById("aiAutoHighlights").innerHTML = `
+        <div class="ai-list-item">
+          <span><strong>Maior % Produto:</strong> ${maiorMat ? maiorMat.descricao.slice(0, 28) + (maiorMat.descricao.length > 28 ? "…" : "") : "--"}</span>
+          <strong style="color:var(--accent-emerald);">${fmtPct(pctMaiorMat)}</strong>
+        </div>
+        <div class="ai-list-item">
+          <span><strong>EPI vs EPC (Capital):</strong> ${fmtK(epi.v)} vs ${fmtK(epc.v)}</span>
+          <strong style="color:var(--accent-sky);">${fmtPct(epi.share + epc.share)}</strong>
+        </div>
+        <div class="ai-list-item">
+          <span><strong>Mais vs Menos Unidades:</strong> ${maisQtdFam ? maisQtdFam.familia : "--"} vs ${menosQtdFam ? menosQtdFam.familia : "--"}</span>
+          <strong>${maisQtdFam ? fmtInt(maisQtdFam.unidades) : 0} / ${menosQtdFam ? fmtInt(menosQtdFam.unidades) : 0} un.</strong>
+        </div>
+      `;
+
+      renderizarGraficos(rankFamValor, rankProdutos, qtdRuptura, qtdCritico, qtdSaudavel, valorTotal);
+      renderizarTabelas(rankFamValor, rankProdutos, filtrados, valorTotal);
     }
 
-    function renderGraficos(lista) {
-      // 1. Valor por família
-      const mapaFamilia = new Map();
-      for (const d of lista) {
-        mapaFamilia.set(d.familia, (mapaFamilia.get(d.familia) || 0) + d.valorTotal);
-      }
-      const familiasOrdenadas = [...mapaFamilia.entries()].sort((a, b) => b[1] - a[1]);
+    /* ================= GRÁFICOS COM GRADIENTE E ZERO LINHAS DE GRADE ================= */
+    function gradVertical(ctx, c1, c2) {
+      const { ctx: c, chartArea } = ctx.chart;
+      if (!chartArea) return c1;
+      const g = c.createLinearGradient(0, chartArea.bottom, 0, chartArea.top);
+      g.addColorStop(0, c2);
+      g.addColorStop(1, c1);
+      return g;
+    }
 
-      if (charts.valorFamilia) charts.valorFamilia.destroy();
-      charts.valorFamilia = new Chart(document.getElementById("chartValorFamilia"), {
+    function gradHorizontal(ctx, c1, c2) {
+      const { ctx: c, chartArea } = ctx.chart;
+      if (!chartArea) return c1;
+      const g = c.createLinearGradient(chartArea.left, 0, chartArea.right, 0);
+      g.addColorStop(0, c2);
+      g.addColorStop(1, c1);
+      return g;
+    }
+
+    function renderizarGraficos(rankFamValor, rankProdutos, qtdRuptura, qtdCritico, qtdSaudavel, valorTotal) {
+      const c = coresTema();
+
+      Object.values(charts).forEach(ch => ch && ch.destroy());
+
+      /* 1. VALOR IMOBILIZADO POR FAMÍLIA (SEM LINHAS) */
+      charts.valorFam = new Chart(document.getElementById("chartValorFamilia"), {
         type: "bar",
         data: {
-          labels: familiasOrdenadas.map(([k]) => k),
+          labels: rankFamValor.map(f => f.familia),
           datasets: [{
             label: "Valor Imobilizado (R$)",
-            data: familiasOrdenadas.map(([, v]) => Number(v.toFixed(2))),
-            backgroundColor: "rgba(59, 130, 246, 0.72)",
-            borderColor: "#93c5fd",
-            borderWidth: 1,
-            borderRadius: 6
+            data: rankFamValor.map(f => Number(f.valor.toFixed(2))),
+            backgroundColor: (ctx) => gradVertical(ctx, "#38bdf8", "#1d4ed8"),
+            borderRadius: 8,
+            borderSkipped: false
           }]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          plugins: { legend: { display: false } },
-          scales: {
-            x: { ticks: { color: "#cbd5e1", font: { size: 10 } }, grid: { display: false } },
-            y: {
-              ticks: {
-                color: "#94a3b8",
-                font: { size: 10 },
-                callback: (val) => `R$ ${Number(val).toLocaleString("pt-BR")}`
-              },
-              grid: { color: "rgba(148,163,184,0.12)" }
+          animation: { duration: 650, easing: "easeOutQuart" },
+          layout: { padding: { top: 22 } },
+          plugins: {
+            legend: { display: false },
+            datalabels: {
+              display: () => rotulosAtivos,
+              anchor: "end",
+              align: "top",
+              color: c.texto,
+              font: { size: 9.5, weight: "800" },
+              formatter: (v) => fmtK(v)
+            },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => {
+                  const fam = rankFamValor[ctx.dataIndex];
+                  return ` ${fmtBRL(fam.valor)} (${fmtPct(fam.pctValor)}) • ${fmtInt(fam.unidades)} un.`;
+                }
+              }
             }
+          },
+          scales: {
+            x: { grid: { display: false }, border: { display: false }, ticks: { color: c.muted, font: { size: 9.5, weight: "600" } } },
+            y: { grid: { display: false }, border: { display: false }, ticks: { color: c.muted, font: { size: 9.5 }, callback: v => fmtK(v) } }
           }
         }
       });
 
-      // 2. Status do estoque
-      const qtdRuptura = lista.filter((d) => d.status === "RUPTURA").length;
-      const qtdCritico = lista.filter((d) => d.status === "CRITICO").length;
-      const qtdSaudavel = lista.filter((d) => d.status === "SAUDAVEL").length;
-
-      if (charts.statusEstoque) charts.statusEstoque.destroy();
-      charts.statusEstoque = new Chart(document.getElementById("chartStatusEstoque"), {
+      /* 2. DONUT RUPTURA VS CRÍTICO VS SAUDÁVEL */
+      charts.donut = new Chart(document.getElementById("chartStatusDonut"), {
         type: "doughnut",
         data: {
-          labels: ["Ruptura (0 un.)", "Crítico (1–3 un.)", "Saudável (4+ un.)"],
+          labels: ["Saudável (> 3 un.)", "Ruptura (0 un.)", "Crítico (1 a 3 un.)"],
           datasets: [{
-            data: [qtdRuptura, qtdCritico, qtdSaudavel],
-            backgroundColor: ["#f43f5e", "#f59e0b", "#10b981"],
-            borderColor: "#091020",
-            borderWidth: 2
+            data: [qtdSaudavel, qtdRuptura, qtdCritico],
+            backgroundColor: [c.emerald, c.rose, c.amber],
+            borderWidth: 0,
+            hoverOffset: 8
           }]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
+          cutout: "62%",
+          animation: { animateRotate: true, duration: 700 },
           plugins: {
             legend: {
               position: "bottom",
-              labels: { color: "#cbd5e1", boxWidth: 12, font: { size: 10.5 } }
+              labels: { color: c.texto, font: { size: 10, weight: "700" }, boxWidth: 10, padding: 10 }
+            },
+            datalabels: {
+              display: () => rotulosAtivos,
+              color: "#ffffff",
+              font: { size: 10.5, weight: "900" },
+              formatter: (v, ctx) => {
+                const tot = ctx.dataset.data.reduce((a, b) => a + b, 0) || 1;
+                return v > 0 ? `${v} (${Math.round((v / tot) * 100)}%)` : "";
+              }
             }
           }
         }
       });
 
-      // 3. Top 8 itens por valor total
-      const topItens = [...lista]
-        .sort((a, b) => b.valorTotal - a.valorTotal)
-        .slice(0, 8);
-
-      if (charts.topItens) charts.topItens.destroy();
-      charts.topItens = new Chart(document.getElementById("chartTopItens"), {
+      /* 3. RANKING POR FAMÍLIA (% CAPITAL E % QUANTIDADE) */
+      charts.rankFam = new Chart(document.getElementById("chartRankingFamilia"), {
         type: "bar",
         data: {
-          labels: topItens.map((d) => d.descricao.length > 34 ? d.descricao.slice(0, 34) + "…" : d.descricao),
+          labels: rankFamValor.map(f => f.familia),
+          datasets: [
+            {
+              label: "% do Capital (R$)",
+              data: rankFamValor.map(f => Number(f.pctValor.toFixed(1))),
+              backgroundColor: (ctx) => gradVertical(ctx, "#34d399", "#059669"),
+              borderRadius: 6
+            },
+            {
+              label: "% das Unidades",
+              data: rankFamValor.map(f => Number(f.pctQtd.toFixed(1))),
+              backgroundColor: (ctx) => gradVertical(ctx, "#60a5fa", "#2563eb"),
+              borderRadius: 6
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          layout: { padding: { top: 20 } },
+          plugins: {
+            legend: { labels: { color: c.texto, font: { size: 10, weight: "700" }, boxWidth: 10 } },
+            datalabels: {
+              display: () => rotulosAtivos,
+              anchor: "end",
+              align: "top",
+              color: c.texto,
+              font: { size: 9, weight: "800" },
+              formatter: (v) => v > 0 ? `${v.toFixed(1).replace(".", ",")}%` : ""
+            }
+          },
+          scales: {
+            x: { grid: { display: false }, border: { display: false }, ticks: { color: c.muted, font: { size: 9.5 } } },
+            y: { grid: { display: false }, border: { display: false }, ticks: { color: c.muted, font: { size: 9.5 }, callback: v => v + "%" } }
+          }
+        }
+      });
+
+      /* 4. RANKING POR PRODUTO (TOP 10 EM R$ E %) */
+      const top10 = rankProdutos.filter(p => p.valorTotal > 0).slice(0, 10);
+      charts.rankProd = new Chart(document.getElementById("chartRankingProduto"), {
+        type: "bar",
+        data: {
+          labels: top10.map(p => p.descricao.length > 26 ? p.descricao.slice(0, 26) + "…" : p.descricao),
           datasets: [{
-            label: "Capital Imobilizado (R$)",
-            data: topItens.map((d) => Number(d.valorTotal.toFixed(2))),
-            backgroundColor: "rgba(34, 211, 238, 0.68)",
-            borderColor: "#cffafe",
-            borderWidth: 1,
+            label: "Valor Total (R$)",
+            data: top10.map(p => Number(p.valorTotal.toFixed(2))),
+            backgroundColor: (ctx) => gradHorizontal(ctx, "#38bdf8", "#2563eb"),
             borderRadius: 6
           }]
         },
@@ -1217,285 +1615,280 @@
           indexAxis: "y",
           responsive: true,
           maintainAspectRatio: false,
-          plugins: { legend: { display: false } },
+          layout: { padding: { right: 56 } },
+          plugins: {
+            legend: { display: false },
+            datalabels: {
+              display: () => rotulosAtivos,
+              anchor: "end",
+              align: "right",
+              color: c.texto,
+              font: { size: 9, weight: "800" },
+              formatter: (v) => {
+                const pct = valorTotal > 0 ? (v / valorTotal) * 100 : 0;
+                return `${fmtK(v)} (${pct.toFixed(1).replace(".", ",")}%)`;
+              }
+            }
+          },
           scales: {
-            x: {
-              ticks: {
-                color: "#94a3b8",
-                font: { size: 10 },
-                callback: (val) => `R$ ${Number(val).toLocaleString("pt-BR")}`
-              },
-              grid: { color: "rgba(148,163,184,0.12)" }
-            },
-            y: { ticks: { color: "#e2e8f0", font: { size: 10 } }, grid: { display: false } }
+            x: { grid: { display: false }, border: { display: false }, ticks: { color: c.muted, font: { size: 9 }, callback: v => fmtK(v) } },
+            y: { grid: { display: false }, border: { display: false }, ticks: { color: c.texto, font: { size: 9.2 } } }
           }
         }
       });
     }
 
-    function badgeHtml(status) {
-      if (status === "RUPTURA") return `<span class="badge badge-ruptura">Ruptura (0)</span>`;
-      if (status === "CRITICO") return `<span class="badge badge-critico">Crítico (1–3)</span>`;
-      return `<span class="badge badge-saudavel">Saudável (4+)</span>`;
-    }
+    /* ================= TABELAS DE RANKING E DETALHAMENTO ================= */
+    function renderizarTabelas(rankFamValor, rankProdutos, filtrados, valorTotal) {
+      document.getElementById("tbodyRankingFamilia").innerHTML = rankFamValor.map((f, idx) => `
+        <tr>
+          <td><span class="rank-pill ${idx === 0 ? "top1" : ""}">${idx + 1}º</span></td>
+          <td><strong>${f.familia}</strong></td>
+          <td class="num">${fmtInt(f.unidades)} un.</td>
+          <td class="num">${fmtPct(f.pctQtd)}</td>
+          <td class="num" style="font-weight:800; color:var(--accent-emerald);">${fmtBRL(f.valor)}</td>
+          <td class="num"><strong>${fmtPct(f.pctValor)}</strong></td>
+        </tr>
+      `).join("");
 
-    function renderTabela(lista) {
-      const ordenados = ordenarDados(lista);
-      const tbody = document.getElementById("tabelaCorpo");
-      if (!ordenados.length) {
-        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:24px;color:#94a3b8;">Nenhum item encontrado com os filtros aplicados.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = ordenados.map((d) => {
-        const custoFlag = d.valorUnitario <= 0 ? ` <span class="badge badge-sem-custo">R$ 0</span>` : "";
+      const top15Prod = rankProdutos.slice(0, 15);
+      document.getElementById("tbodyRankingProduto").innerHTML = top15Prod.map((p, idx) => {
+        const pct = valorTotal > 0 ? (p.valorTotal / valorTotal) * 100 : 0;
         return `
           <tr>
-            <td><strong>${d.codigo}</strong></td>
-            <td>${d.descricao}</td>
-            <td>${d.familia}</td>
-            <td class="num">${fmtInt(d.estoque)}</td>
-            <td class="num">${fmtBRL(d.valorUnitario)}${custoFlag}</td>
-            <td class="num"><strong>${fmtBRL(d.valorTotal)}</strong></td>
-            <td>${badgeHtml(d.status)}</td>
+            <td><span class="rank-pill ${idx === 0 ? "top1" : ""}">${idx + 1}º</span></td>
+            <td>${p.descricao}</td>
+            <td>${p.familia}</td>
+            <td class="num">${fmtInt(p.estoque)}</td>
+            <td class="num" style="font-weight:800; color:var(--accent-sky);">${fmtBRL(p.valorTotal)}</td>
+            <td class="num"><strong>${fmtPct(pct)}</strong></td>
+          </tr>
+        `;
+      }).join("");
+
+      document.getElementById("tbodyTodosItens").innerHTML = rankProdutos.map(p => {
+        const pct = valorTotal > 0 ? (p.valorTotal / valorTotal) * 100 : 0;
+        const stCls = p.status === "RUPTURA" ? "st-rup" : (p.status === "CRITICO" ? "st-crit" : "st-ok");
+        const stTxt = p.status === "RUPTURA" ? "Ruptura (0)" : (p.status === "CRITICO" ? "Crítico" : "Saudável");
+        return `
+          <tr>
+            <td><strong>${p.codigo}</strong></td>
+            <td>${p.descricao}</td>
+            <td>${p.familia}</td>
+            <td class="num"><strong>${fmtInt(p.estoque)}</strong></td>
+            <td class="num">${fmtBRL(p.valorUnit)}</td>
+            <td class="num" style="font-weight:800; color:var(--accent-emerald);">${fmtBRL(p.valorTotal)}</td>
+            <td class="num">${fmtPct(pct)}</td>
+            <td style="text-align:center;"><span class="badge-st ${stCls}">${stTxt}</span></td>
           </tr>
         `;
       }).join("");
     }
 
-    function atualizarCopilotoIA(lista) {
-      const totalSkus = lista.length;
-      const valorTotal = lista.reduce((acc, d) => acc + d.valorTotal, 0);
-      const rupturas = lista.filter((d) => d.status === "RUPTURA");
-      const criticos = lista.filter((d) => d.status === "CRITICO");
-      const semCusto = lista.filter((d) => d.valorUnitario <= 0);
-
-      const mapaFam = new Map();
-      for (const d of lista) {
-        mapaFam.set(d.familia, (mapaFam.get(d.familia) || 0) + d.valorTotal);
-      }
-      const topFam = [...mapaFam.entries()].sort((a, b) => b[1] - a[1])[0];
-
-      const epiEpcRuptura = rupturas.filter((d) => d.familia === "EPI" || d.familia === "EPC");
-      const maiorItem = [...lista].sort((a, b) => b.valorTotal - a.valorTotal)[0];
-
-      document.getElementById("aiResumoExecutivo").innerHTML =
-        `No recorte atual de <strong>${fmtInt(totalSkus)} SKUs</strong>, o estoque soma <strong>${fmtBRL(valorTotal)}</strong>. ` +
-        `Há <strong>${fmtInt(rupturas.length)} itens em ruptura</strong> (${fmtInt(epiEpcRuptura.length)} em EPI/EPC) ` +
-        `e <strong>${fmtInt(criticos.length)} itens críticos</strong> (1 a 3 unidades).` +
-        (topFam ? ` A família com maior capital imobilizado é <strong>${topFam[0]}</strong> (${fmtBRL(topFam[1])}).` : "");
-
-      const insights = [];
-      if (epiEpcRuptura.length > 0) {
-        const exemplos = epiEpcRuptura.slice(0, 3).map((i) => `${i.descricao} (cód. ${i.codigo})`).join("; ");
-        insights.push(`<strong>Risco Operacional (EPI/EPC):</strong> ${epiEpcRuptura.length} itens de proteção individual/coletiva estão zerados — ex.: ${exemplos}.`);
-      }
-      if (maiorItem && maiorItem.valorTotal > 0) {
-        insights.push(`<strong>Concentração de Capital:</strong> "${maiorItem.descricao}" lidera o estoque em valor com ${fmtBRL(maiorItem.valorTotal)} (${fmtInt(maiorItem.estoque)} un. × ${fmtBRL(maiorItem.valorUnitario)}).`);
-      }
-      if (semCusto.length > 0) {
-        insights.push(`<strong>Saneamento de Cadastro:</strong> ${semCusto.length} itens possuem valor unitário igual a R$ 0,00, subestimando o valor patrimonial real.`);
-      }
-      if (!insights.length) {
-        insights.push(`<strong>Recorte Estável:</strong> Nenhum alerta crítico adicional identificado no filtro selecionado.`);
-      }
-
-      document.getElementById("aiInsightsLista").innerHTML = insights.map((txt) => `<li>${txt}</li>`).join("");
-    }
-
-    function responderPerguntaIA(pergunta) {
-      const lista = obterFiltrados();
-      const q = pergunta.toLowerCase();
-
-      if (q.includes("ruptura") || q.includes("epi") || q.includes("epc") || q.includes("zerad")) {
-        const alvo = lista.filter((d) => d.status === "RUPTURA" && (q.includes("epi") || q.includes("epc") ? (d.familia === "EPI" || d.familia === "EPC") : true));
-        if (!alvo.length) return "Não há itens em ruptura nesse recorte com o filtro atual.";
-        const top = alvo.slice(0, 8).map((i) => `• [${i.codigo}] ${i.descricao} (${i.familia}) — Ref. unit.: ${fmtBRL(i.valorUnitario)}`).join("\n");
-        return `Encontrei ${alvo.length} item(ns) em ruptura:\n${top}\n\nRecomendação: priorizar cotação de itens de segurança em campo (luvas, mangas, botas, bastões, detectores e balaclavas).`;
-      }
-
-      if (q.includes("família") || q.includes("familia") || q.includes("capital") || q.includes("valor")) {
-        const mapa = new Map();
-        for (const d of lista) mapa.set(d.familia, (mapa.get(d.familia) || 0) + d.valorTotal);
-        const rank = [...mapa.entries()].sort((a, b) => b[1] - a[1]);
-        if (!rank.length) return "Sem dados no recorte atual para calcular por família.";
-        const linhas = rank.map(([fam, val], idx) => `${idx + 1}. ${fam}: ${fmtBRL(val)}`).join("\n");
-        return `Ranking de valor imobilizado por família:\n${linhas}`;
-      }
-
-      if (q.includes("custo") || q.includes("zero") || q.includes("r$ 0") || q.includes("cadastro")) {
-        const semCusto = lista.filter((d) => d.valorUnitario <= 0);
-        if (!semCusto.length) return "Todos os itens do recorte atual possuem valor unitário maior que R$ 0,00.";
-        const amostra = semCusto.slice(0, 7).map((i) => `• [${i.codigo}] ${i.descricao} (${i.familia}, Est.: ${i.estoque})`).join("\n");
-        return `Há ${semCusto.length} item(ns) com valor R$ 0,00:\n${amostra}\n\nRecomendação: revisar notas fiscais/tabela de preços para evitar subavaliação de estoque.`;
-      }
-
-      const rupturasEpiEpc = lista.filter((d) => d.status === "RUPTURA" && (d.familia === "EPI" || d.familia === "EPC")).length;
-      const semCustoQtd = lista.filter((d) => d.valorUnitario <= 0).length;
-      const valorTotal = lista.reduce((acc, d) => acc + d.valorTotal, 0);
-      return [
-        `Plano Gerencial Sugerido (${lista.length} SKUs | ${fmtBRL(valorTotal)}):`,
-        `1. Imediato (0–48h): Tratar ${rupturasEpiEpc} ruptura(s) de EPI/EPC para não expor equipes de campo.`,
-        `2. Curto prazo (3–7 dias): Reabastecer itens críticos (1 a 3 un.) de alto giro e itens de alto valor unitário.`,
-        `3. Governança de dados: Saneamento de ${semCustoQtd} item(ns) com valor R$ 0,00 e padronização de descrições/unidades.`
-      ].join("\n");
-    }
-
-    function renderTudo() {
-      const filtrados = obterFiltrados();
-      atualizarKPIs(filtrados);
-      renderGraficos(filtrados);
-      renderTabela(filtrados);
-      atualizarCopilotoIA(filtrados);
-      document.getElementById("timestampAtualizacao").textContent =
-        `Atualizado em ${new Date().toLocaleString("pt-BR")}`;
-    }
-
-    function parseTextoColado(texto) {
-      const linhas = texto.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
-      if (!linhas.length) return [];
-
-      const separador = linhas[0].includes("\t") ? "\t" : (linhas[0].includes(";") ? ";" : ",");
-      const registros = [];
-
-      for (let i = 0; i < linhas.length; i++) {
-        const cols = linhas[i].split(separador).map((c) => c.trim().replace(/^"|"$/g, ""));
-        if (i === 0 && /c[oó]digo/i.test(cols[0] || "")) continue;
-        if (cols.length < 4) continue;
-
-        const codigo = cols[0];
-        const descricao = cols[1] || "SEM DESCRIÇÃO";
-        const familia = cols[2] || "OUTROS";
-        const estoque = Number(String(cols[3] || "0").replace(/\./g, "").replace(",", "."));
-        const rawValor = String(cols[4] || "0")
-          .replace(/R\$/gi, "")
-          .replace(/\s+/g, "")
-          .replace(/\./g, "")
-          .replace(",", ".");
-        const valor = Number(rawValor);
-
-        registros.push([
-          codigo,
-          descricao,
-          familia,
-          Number.isFinite(estoque) ? estoque : 0,
-          Number.isFinite(valor) ? valor : 0
-        ]);
-      }
-      return registros;
-    }
-
-    function exportarCsv() {
-      const linhas = ordenarDados(obterFiltrados());
-      const header = ["CODIGO_DO_MATERIAL", "DESCRICAO_DO_MATERIAL", "FAMILIA", "ESTOQUE_ATUAL", "VALOR_UNITARIO_BRL", "VALOR_TOTAL_BRL", "STATUS"];
-      const csvRows = [
-        header.join(";"),
-        ...linhas.map((d) => [
-          `"${d.codigo.replace(/"/g, '""')}"`,
-          `"${d.descricao.replace(/"/g, '""')}"`,
-          `"${d.familia.replace(/"/g, '""')}"`,
-          d.estoque,
-          d.valorUnitario.toFixed(2).replace(".", ","),
-          d.valorTotal.toFixed(2).replace(".", ","),
-          d.status
-        ].join(";"))
-      ];
-      const blob = new Blob(["\uFEFF" + csvRows.join("\n")], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "gestao_ellca_epi_epc_visao.csv";
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    // Eventos
-    ["filtroFamilia", "filtroStatus", "filtroCusto", "filtroBusca"].forEach((id) => {
-      document.getElementById(id).addEventListener("input", renderTudo);
-      document.getElementById(id).addEventListener("change", renderTudo);
+    /* ================= INTERAÇÕES E EVENTOS ================= */
+    document.getElementById("filtroTema").addEventListener("change", (e) => {
+      document.documentElement.setAttribute("data-theme", e.target.value);
+      atualizarPainel();
     });
 
-    document.getElementById("btnLimparFiltros").addEventListener("click", () => {
+    ["filtroFamilia", "filtroStatus", "filtroCusto"].forEach(id => {
+      document.getElementById(id).addEventListener("change", atualizarPainel);
+    });
+    document.getElementById("filtroBusca").addEventListener("input", atualizarPainel);
+
+    document.querySelectorAll("[data-fam-card]").forEach(card => {
+      card.addEventListener("click", () => {
+        const f = card.dataset.famCard;
+        if (f === "OUTRAS") return;
+        const sel = document.getElementById("filtroFamilia");
+        sel.value = (sel.value === f) ? "TODAS" : f;
+        atualizarPainel();
+      });
+    });
+
+    document.getElementById("btnToggleLabels").addEventListener("click", (e) => {
+      rotulosAtivos = !rotulosAtivos;
+      e.currentTarget.textContent = rotulosAtivos ? "Rótulos: ON" : "Rótulos: OFF";
+      e.currentTarget.classList.toggle("active-toggle", rotulosAtivos);
+      atualizarPainel();
+    });
+
+    document.getElementById("btnResetarFiltros").addEventListener("click", () => {
       document.getElementById("filtroFamilia").value = "TODAS";
       document.getElementById("filtroStatus").value = "TODOS";
       document.getElementById("filtroCusto").value = "TODOS";
       document.getElementById("filtroBusca").value = "";
-      renderTudo();
-    });
-
-    document.querySelectorAll("thead th[data-sort]").forEach((th) => {
-      th.addEventListener("click", () => {
-        const key = th.dataset.sort;
-        if (sortKey === key) {
-          sortAsc = !sortAsc;
-        } else {
-          sortKey = key;
-          sortAsc = key === "codigo" || key === "descricao" || key === "familia";
-        }
-        renderTabela(obterFiltrados());
-      });
+      document.getElementById("aiInput").value = "";
+      atualizarPainel();
     });
 
     document.getElementById("aiForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      const input = document.getElementById("aiInput");
-      const texto = input.value.trim();
-      if (!texto) return;
-
-      const log = document.getElementById("aiChatLog");
-      log.innerHTML += `<div class="msg msg-user">${texto}</div>`;
-      const resposta = responderPerguntaIA(texto);
-      log.innerHTML += `<div class="msg msg-ai">${resposta}</div>`;
-      log.scrollTop = log.scrollHeight;
-      input.value = "";
-    });
-
-    document.querySelectorAll(".chip-btn[data-q]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const q = btn.dataset.q;
-        const log = document.getElementById("aiChatLog");
-        log.innerHTML += `<div class="msg msg-user">${q}</div>`;
-        log.innerHTML += `<div class="msg msg-ai">${responderPerguntaIA(q)}</div>`;
-        log.scrollTop = log.scrollHeight;
-      });
-    });
-
-    const modal = document.getElementById("modalImportar");
-    document.getElementById("btnImportarDados").addEventListener("click", () => modal.classList.add("open"));
-    document.getElementById("btnFecharModal").addEventListener("click", () => modal.classList.remove("open"));
-    modal.addEventListener("click", (e) => {
-      if (e.target === modal) modal.classList.remove("open");
-    });
-
-    document.getElementById("btnAplicarImportacao").addEventListener("click", () => {
-      const raw = document.getElementById("textareaImportar").value;
-      const parsed = parseTextoColado(raw);
-      if (!parsed.length) {
-        alert("Não foi possível reconhecer linhas válidas. Verifique se há pelo menos 4 colunas (Código, Descrição, Família, Estoque).");
-        return;
+      if (!ultimoResumo) return;
+      const q = document.getElementById("aiInput").value.trim().toLowerCase();
+      if (!q) return;
+      const r = ultimoResumo;
+      let resp = "";
+      if (q.includes("maior") || q.includes("%") || q.includes("percent")) {
+        resp = `<strong>Análise de Percentual:</strong> A família líder é <strong>${r.maiorFam?.familia}</strong> com <strong>${fmtPct(r.maiorFam?.pctValor)}</strong> (${fmtBRL(r.maiorFam?.valor)}). Entre os materiais individuais, lidera <strong>${r.maiorMat?.descricao}</strong> com <strong>${fmtPct(r.pctMaiorMat)}</strong> (${fmtBRL(r.maiorMat?.valorTotal)}).`;
+      } else if (q.includes("epi") || q.includes("epc") || q.includes("ferramental")) {
+        resp = `<strong>Comparativo EPI / EPC / Ferramental:</strong> EPI soma <strong>${fmtInt(r.epi.q)} un.</strong> (${fmtBRL(r.epi.v)}), EPC soma <strong>${fmtInt(r.epc.q)} un.</strong> (${fmtBRL(r.epc.v)}) e Ferramental soma <strong>${fmtInt(r.fer.q)} un.</strong> (${fmtBRL(r.fer.v)}).`;
+      } else if (q.includes("mais") || q.includes("menos")) {
+        resp = `<strong>Mais vs. Menos Unidades:</strong> Quem tem mais unidades é <strong>${r.maisQtdFam?.familia}</strong> (${fmtInt(r.maisQtdFam?.unidades)} un.) e quem tem menos é <strong>${r.menosQtdFam?.familia}</strong> (${fmtInt(r.menosQtdFam?.unidades)} un.).`;
+      } else {
+        resp = `<strong>Resumo do Filtro:</strong> ${fmtInt(r.totalSkus)} SKUs, ${fmtInt(r.totalUnidades)} unidades físicas, capital de <strong>${fmtBRL(r.valorTotal)}</strong> e <strong>${fmtInt(r.qtdRuptura)} itens em ruptura</strong>.`;
       }
-      baseAtual = normalizarRegistros(parsed);
-      popularFamilias();
-      renderTudo();
-      modal.classList.remove("open");
-      document.getElementById("datasetInfo").textContent =
-        `Base personalizada importada (${baseAtual.length} itens) • Cálculos gerenciais ativos`;
+      document.getElementById("aiNarrativeBox").innerHTML = resp;
     });
 
-    document.getElementById("btnRestaurarBase").addEventListener("click", () => {
-      baseAtual = normalizarRegistros(DADOS_INICIAIS);
-      popularFamilias();
-      renderTudo();
+    /* IMPORTAR / EXPORTAR */
+    const modal = document.getElementById("modalImportar");
+    document.getElementById("btnAbrirImportar").addEventListener("click", () => modal.classList.add("open"));
+    document.getElementById("btnFecharModal").addEventListener("click", () => modal.classList.remove("open"));
+    document.getElementById("btnRestaurarPadrao").addEventListener("click", () => {
+      carregarBase(BASE_INICIAL);
       modal.classList.remove("open");
-      document.getElementById("datasetInfo").textContent =
-        "Aba EPI_EPC • Base gerencial de estoque, ruptura e valor imobilizado";
+    });
+    document.getElementById("btnSalvarImportacao").addEventListener("click", () => {
+      const txt = document.getElementById("textareaCsv").value.trim();
+      if (!txt) return;
+      const parsed = [];
+      txt.split(/\r?\n/).forEach(l => {
+        const sep = l.includes("\t") ? "\t" : (l.includes(";") ? ";" : ",");
+        const c = l.split(sep).map(x => x.trim().replace(/^"|"$/g, ""));
+        if (c.length >= 4 && !isNaN(Number(c[3].replace(",", ".")))) {
+          parsed.push([
+            c[0], c[1], c[2],
+            Number(c[3].replace(/\./g, "").replace(",", ".")),
+            c[4] ? Number(c[4].replace(/[R$\s.]/g, "").replace(",", ".")) : 0
+          ]);
+        }
+      });
+      if (parsed.length) {
+        carregarBase(parsed);
+        modal.classList.remove("open");
+      }
     });
 
-    document.getElementById("btnExportarCsv").addEventListener("click", exportarCsv);
+    document.getElementById("btnExportarCsv").addEventListener("click", () => {
+      const totalVal = dados.reduce((s, d) => s + d.valorTotal, 0) || 1;
+      const header = ["Codigo", "Descricao", "Familia", "Estoque", "Valor_Unitario", "Valor_Total", "Percentual_Capital", "Status"];
+      const rows = dados.map(d => [
+        `"${d.codigo}"`, `"${d.descricao}"`, `"${d.familia}"`,
+        d.estoque,
+        d.valorUnit.toFixed(2).replace(".", ","),
+        d.valorTotal.toFixed(2).replace(".", ","),
+        ((d.valorTotal / totalVal) * 100).toFixed(2).replace(".", ",") + "%",
+        d.status
+      ].join(";"));
+      const blob = new Blob(["\uFEFF" + [header.join(";"), ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "Gestao_Ellca_EPI_EPC.csv";
+      a.click();
+    });
 
-    // Inicialização
-    popularFamilias();
-    renderTudo();
+    /* ================= INTEGRAÇÃO COM GOOGLE APPS SCRIPT (ABA EPI_EPC) ================= */
+    const API_EPI_EPC_URL = "https://script.google.com/macros/s/AKfycbxQTTRVOV8Sep9TqjC57Xt9Ip8vGgmtcyy58A_OftjzBO0EhVRDRJt1yqevKLHJRLN6/exec";
+
+    function normalizarNumeroBR(val) {
+      if (typeof val === "number") return Number.isFinite(val) ? val : 0;
+      if (val === null || val === undefined) return 0;
+      let s = String(val).trim();
+      if (!s) return 0;
+      s = s.replace(/[R$\s]/g, "");
+      if (s.includes(",") && s.includes(".")) {
+        s = s.replace(/\./g, "").replace(",", ".");
+      } else if (s.includes(",")) {
+        s = s.replace(",", ".");
+      }
+      const n = Number(s);
+      return Number.isFinite(n) ? n : 0;
+    }
+
+    function mapearRegistroPlanilha(raw) {
+      if (Array.isArray(raw)) {
+        return [
+          raw[0] ?? "",
+          raw[1] ?? "",
+          raw[2] ?? "OUTROS",
+          normalizarNumeroBR(raw[3]),
+          normalizarNumeroBR(raw[4])
+        ];
+      }
+      const keys = Object.keys(raw || {});
+      const findVal = (candidates) => {
+        for (const cand of candidates) {
+          const foundKey = keys.find(k => k.toLowerCase().replace(/[^a-z0-9]/g, "") === cand);
+          if (foundKey !== undefined && raw[foundKey] !== "") return raw[foundKey];
+        }
+        return undefined;
+      };
+
+      const cod = findVal(["codigo", "cod", "id", "sku", "item"]) ?? "";
+      const desc = findVal(["descricao", "descrição", "material", "produto", "nome", "itemdesc"]) ?? "";
+      const fam = findVal(["familia", "família", "categoria", "grupo", "tipo"]) ?? "OUTROS";
+      const qtd = normalizarNumeroBR(findVal(["estoque", "qtd", "quantidade", "saldo", "qtde", "qtdatual"]) ?? 0);
+      const unit = normalizarNumeroBR(findVal(["valorunitario", "valorunit", "vlunit", "preco", "preço", "custo", "valor"]) ?? 0);
+
+      return [cod, desc, fam, qtd, unit];
+    }
+
+    function setSyncStatus(texto, tipo = "ok") {
+      const pill = document.querySelector(".status-pill-live");
+      if (!pill) return;
+      pill.innerHTML = `<span class="status-dot"></span> ${texto}`;
+      if (tipo === "sync") {
+        pill.style.background = "rgba(56, 189, 248, 0.14)";
+        pill.style.borderColor = "rgba(56, 189, 248, 0.35)";
+        pill.style.color = "var(--accent-sky)";
+      } else if (tipo === "warn") {
+        pill.style.background = "var(--accent-amber-soft)";
+        pill.style.borderColor = "rgba(245, 158, 11, 0.35)";
+        pill.style.color = "var(--accent-amber)";
+      } else {
+        pill.style.background = "var(--accent-emerald-soft)";
+        pill.style.borderColor = "rgba(16, 185, 129, 0.35)";
+        pill.style.color = "var(--accent-emerald)";
+      }
+    }
+
+    async function sincronizarPlanilhaAppsScript(silencioso = false) {
+      if (!API_EPI_EPC_URL) return;
+      if (!silencioso) setSyncStatus("SINCRONIZANDO PLANILHA...", "sync");
+      try {
+        const sep = API_EPI_EPC_URL.includes("?") ? "&" : "?";
+        const resp = await fetch(`${API_EPI_EPC_URL}${sep}_t=${Date.now()}`, { cache: "no-store" });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const payload = await resp.json();
+        const listaBruta = Array.isArray(payload)
+          ? payload
+          : (Array.isArray(payload.data) ? payload.data : (Array.isArray(payload.rows) ? payload.rows : []));
+
+        if (listaBruta.length > 0) {
+          const normalizados = listaBruta
+            .map(mapearRegistroPlanilha)
+            .filter(r => String(r[0]).trim() !== "" || String(r[1]).trim() !== "");
+
+          if (normalizados.length > 0) {
+            carregarBase(normalizados);
+            const hora = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+            setSyncStatus(`PLANILHA CONECTADA • ${hora}`, "ok");
+            return;
+          }
+        }
+        setSyncStatus("PLANILHA VAZIA • BASE LOCAL", "warn");
+      } catch (err) {
+        console.warn("Falha ao carregar Apps Script, mantendo base local:", err);
+        setSyncStatus("MODO OFFLINE / BASE LOCAL", "warn");
+      }
+    }
+
+    document.getElementById("btnSyncSheet").addEventListener("click", () => sincronizarPlanilhaAppsScript(false));
+
+    iniciarPopoverGuia();
+    carregarBase(BASE_INICIAL);
+    sincronizarPlanilhaAppsScript(true);
   </script>
 </body>
 </html>

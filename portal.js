@@ -38,7 +38,7 @@
           badge: "PLANILHA",
           badgeGold: true,
           icone: "database",
-          imagem: "../imagens/banco_de_dados.jpg",
+          imagem: "../imagens/banco_dados.jpg",
           kpiResumo: "92% · Período",
           url: "../planilha/planilha.html",
           recursos: [
@@ -369,7 +369,6 @@
       urlDestino: "../gerencia/gerencia.html",
       itens: [
         {
-          
           titulo: "Almoxarifado EPI / EPC",
           desc: "Controle gerencial de estoque, rupturas críticas, valor imobilizado e apoio de IA por família.",
           classificacao: "OPERACIONAL",
@@ -384,7 +383,7 @@
             "Capital imobilizado por família e SKU",
             "Copiloto de IA para prioridades e compras"
           ]
-        }
+        },
         {
           titulo: "Dashboard Gerencial",
           desc: "Visão executiva consolidada com os principais KPIs estratégicos e resultados da operação.",
@@ -410,7 +409,7 @@
           icone: "clipboardCheck",
           imagem: "../imagens/gerencia.jpg",
           kpiResumo: "Ativo · Contratos",
-          url: "../portal-dashboards/almox.epi_epc.html",
+          url: "../portal-dashboards/programacao.html",
           recursos: [
             "Backlog e SLA global de OS",
             "Desempenho por contrato/região",
@@ -902,6 +901,7 @@
     crown: '<svg class="ico-svg" viewBox="0 0 24 24"><path class="ico-fill-med" d="m2.5 4.8 2.8 11.4h13.4l2.8-11.4-5.7 6.5L12 4.8l-3.8 6.5-5.7-6.5z"/><path d="m2.5 4.8 2.8 11.4h13.4l2.8-11.4-5.7 6.5L12 4.8l-3.8 6.5-5.7-6.5z"/><line x1="5" y1="19.8" x2="19" y2="19.8"/></svg>',
     shield: '<svg class="ico-svg" viewBox="0 0 24 24"><path class="ico-fill-soft" d="M12 21.8s7.8-3.9 7.8-9.8V5.2L12 2.4 4.2 5.2V12c0 5.9 7.8 9.8 7.8 9.8z"/><path d="M12 21.8s7.8-3.9 7.8-9.8V5.2L12 2.4 4.2 5.2V12c0 5.9 7.8 9.8 7.8 9.8z"/></svg>',
     shieldUser: '<svg class="ico-svg" viewBox="0 0 24 24"><path class="ico-fill-soft" d="M12 21.8s7.8-3.9 7.8-9.8V5.2L12 2.4 4.2 5.2V12c0 5.9 7.8 9.8 7.8 9.8z"/><path d="M12 21.8s7.8-3.9 7.8-9.8V5.2L12 2.4 4.2 5.2V12c0 5.9 7.8 9.8 7.8 9.8z"/><polyline points="9 12.2 11.1 14.3 15.2 10.1"/></svg>',
+    shieldCheck: '<svg class="ico-svg" viewBox="0 0 24 24"><path class="ico-fill-soft" d="M12 21.8s7.8-3.9 7.8-9.8V5.2L12 2.4 4.2 5.2V12c0 5.9 7.8 9.8 7.8 9.8z"/><path d="M12 21.8s7.8-3.9 7.8-9.8V5.2L12 2.4 4.2 5.2V12c0 5.9 7.8 9.8 7.8 9.8z"/><polyline points="9 12.2 11.1 14.3 15.2 10.1"/></svg>',
     users: '<svg class="ico-svg" viewBox="0 0 24 24"><circle class="ico-fill-med" cx="9.2" cy="7.5" r="3.6"/><path class="ico-fill-soft" d="M16.5 20.5v-1.8a3.8 3.8 0 0 0-3.8-3.8H5.8A3.8 3.8 0 0 0 2 18.7v1.8"/><path d="M16.5 20.5v-1.8a3.8 3.8 0 0 0-3.8-3.8H5.8A3.8 3.8 0 0 0 2 18.7v1.8"/><circle cx="9.2" cy="7.5" r="3.6"/><path d="M22 20.5v-1.8a3.6 3.6 0 0 0-2.7-3.5"/><path d="M15.8 3.9a3.6 3.6 0 0 1 0 7.2"/></svg>',
     userCheck: '<svg class="ico-svg" viewBox="0 0 24 24"><circle class="ico-fill-med" cx="8.8" cy="7.5" r="3.6"/><path class="ico-fill-soft" d="M15.5 20.5v-1.8a3.8 3.8 0 0 0-3.8-3.8H5.8A3.8 3.8 0 0 0 2 18.7v1.8"/><path d="M15.5 20.5v-1.8a3.8 3.8 0 0 0-3.8-3.8H5.8A3.8 3.8 0 0 0 2 18.7v1.8"/><circle cx="8.8" cy="7.5" r="3.6"/><polyline points="17 11.2 19.2 13.4 22.8 9.4"/></svg>',
     idBadge: '<svg class="ico-svg" viewBox="0 0 24 24"><rect class="ico-fill-soft" x="4.2" y="2.4" width="15.6" height="19.2" rx="2.2"/><rect x="4.2" y="2.4" width="15.6" height="19.2" rx="2.2"/><circle class="ico-fill-med" cx="12" cy="9.2" r="2.4"/><circle cx="12" cy="9.2" r="2.4"/><path d="M8 16.5c0-1.8 1.8-3 4-3s4 1.2 4 3"/></svg>',
@@ -936,7 +936,7 @@
     rocket: "rocket", arrowLeft: "arrow-left", layers: "layers",
     pie: "chart-pie", chart: "bar-chart-3", trendUp: "trending-up", calendar: "calendar",
     database: "database", sheet: "file-spreadsheet", crown: "crown", shield: "shield",
-    shieldUser: "shield-check", users: "users", userCheck: "user-check", idBadge: "contact",
+    shieldUser: "shield-check", shieldCheck: "shield-check", users: "users", userCheck: "user-check", idBadge: "contact",
     clipboardCheck: "clipboard-check", home: "home", sitemap: "network",
     sliders: "sliders-horizontal", cube: "box", grid: "layout-grid",
     pause: "pause", play: "play", eyeOff: "eye-off", menu: "menu",

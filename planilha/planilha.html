@@ -6,6 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>ELLCA | PLANILHAS</title>
 
+  <!-- Proteção de rota e controle de acesso (na raiz em js/auth-guard.js) -->
+  <script src="../js/auth-guard.js"></script>
+
   <!-- Fonte principal do portal -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,6 +16,14 @@
 
   <!-- Folha de estilos separada (na raiz) -->
   <link rel="stylesheet" href="../portal.css" />
+
+  <style>
+    .top-nav-link.nav-sem-acesso {
+      opacity: 0.35;
+      pointer-events: none;
+      filter: grayscale(1);
+    }
+  </style>
 </head>
 
 <body data-clone="planilha" data-pagina="planilha">
@@ -35,7 +46,7 @@
             REDES ONLINE • 12ms · PLANILHAS
           </span>
 
-          <span class="user-avatar-ring" id="userAvatarInitials" title="Rodrigo Lopes">RL</span>
+          <span class="user-avatar-ring" id="userAvatarInitials" title="Usuário">EL</span>
         </div>
 
         <!-- Botões compactos exibidos apenas no mobile -->
@@ -96,7 +107,7 @@
           <div class="hero-title-col">
             <div class="hero-greeting-pill tabular" id="homeGreetingPill">
               <span id="homeGreetingIconWrap"></span>
-              <span id="homeGreetingText">Olá, Rodrigo Lopes • Carregando local e clima...</span>
+              <span id="homeGreetingText">Olá • Carregando local e clima...</span>
             </div>
             <h1 class="hero-main-title">CENTRAL DE <span>PLANILHAS ELLCA</span></h1>
             <p class="hero-subtitle">Bases de dados, controles operacionais e registros por área em ordem alfabética.</p>
@@ -189,8 +200,8 @@
 
       <div class="footer-right-actions">
         <button type="button" class="btn-footer-support" id="btnFooterSupport" title="Rodrigo.lopes@ellca2.com.br">Suporte</button>
-        <span style="color:#cbd5e1;" id="footerUserWrap">Olá, <strong id="footerUserName" style="color:#fff;">Rodrigo Lopes</strong></span>
-        <button type="button" class="btn-footer-sair" id="btnSairRodape" title="Voltar para o início">Sair</button>
+        <span style="color:#cbd5e1;" id="footerUserWrap">Olá, <strong id="footerUserName" style="color:#fff;">Usuário</strong></span>
+        <button type="button" class="btn-footer-sair" id="btnSairRodape" title="Encerrar sessão">Sair</button>
       </div>
     </footer>
 
@@ -222,6 +233,104 @@
   <!-- Scripts separados (na raiz) -->
   <script src="../portal-config.js"></script>
   <script src="../portal.js"></script>
+
+  <!-- Integração de Segurança e Perfil de Acesso -->
+  <script>
+    (function () {
+      const nomeUsuario = sessionStorage.getItem("ellca_user_name") || "Usuário";
+
+      function gerarIniciais(nome) {
+        const partes = String(nome || "").trim().split(/\s+/).filter(Boolean);
+        if (!partes.length) return "EL";
+        if (partes.length === 1) return partes[0].slice(0, 2).toUpperCase();
+        return (partes[0][0] + partes[partes.length - 1][0]).toUpperCase();
+      }
+
+      function aplicarIdentidadeUsuario() {
+        const avatarEl = document.getElementById("userAvatarInitials");
+        const footerNameEl = document.getElementById("footerUserName");
+        const greetingTextEl = document.getElementById("homeGreetingText");
+
+        if (avatarEl) {
+          avatarEl.textContent = gerarIniciais(nomeUsuario);
+          avatarEl.title = nomeUsuario;
+        }
+        if (footerNameEl) {
+          footerNameEl.textContent = nomeUsuario;
+        }
+        if (greetingTextEl && greetingTextEl.textContent.includes("Rodrigo Lopes")) {
+          greetingTextEl.textContent = greetingTextEl.textContent.replace("Rodrigo Lopes", nomeUsuario);
+        }
+      }
+
+      function filtrarCardsAutorizados() {
+        if (!window.ELLCA_ACCESS) return;
+
+        window.ELLCA_ACCESS.aplicarNavbar();
+
+        const wrapper = document.getElementById("cardsWrapper");
+        if (!wrapper) return;
+
+        const cards = Array.from(wrapper.children);
+        if (!cards.length) return;
+
+        let visiveis = 0;
+
+        cards.forEach((card) => {
+          const tituloEl = card.querySelector("h2, h3, .card-title, [data-card-title]");
+          const nomeCard =
+            card.getAttribute("data-card") ||
+            (tituloEl ? tituloEl.textContent.trim() : "");
+
+          const autorizado = nomeCard
+            ? window.ELLCA_ACCESS.podeAcessarCard(nomeCard)
+            : true;
+
+          if (!autorizado) {
+            card.style.display = "none";
+            card.setAttribute("aria-hidden", "true");
+          } else {
+            visiveis++;
+          }
+        });
+
+        const statModulos = document.getElementById("heroTotalModulos");
+        const catTodos = document.getElementById("catTodosCount");
+        if (statModulos) statModulos.textContent = `${visiveis} ${visiveis === 1 ? "Card" : "Cards"}`;
+        if (catTodos) catTodos.textContent = String(visiveis);
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        aplicarIdentidadeUsuario();
+        filtrarCardsAutorizados();
+
+        const wrapper = document.getElementById("cardsWrapper");
+        if (wrapper) {
+          const observer = new MutationObserver(() => {
+            filtrarCardsAutorizados();
+          });
+          observer.observe(wrapper, { childList: true });
+        }
+
+        const btnSair = document.getElementById("btnSairRodape");
+        if (btnSair) {
+          btnSair.addEventListener("click", (e) => {
+            e.preventDefault();
+            [
+              "ellca_auth",
+              "ellca_user_name",
+              "ellca_user_email",
+              "ellca_user_nivel",
+              "ellca_user_setores",
+              "ellca_navbar_permitido",
+              "ellca_cards_permitidos"
+            ].forEach((k) => sessionStorage.removeItem(k));
+            window.location.replace("../login.html");
+          });
+        }
+      });
+    })();
+  </script>
 </body>
 
 </html>

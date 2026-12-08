@@ -1,17 +1,8 @@
 (function iniciarPortalClone() {
   // ------------------------------------------------------------------------
   // 1. LISTAS DE CARDS POR PÁGINA (DESCRIÇÕES + CLASSIFICAÇÕES + CONTAGEM)
-  //    Dica: dentro de "itens", você pode usar um objeto { titulo, desc, ... }
-  //    ou apenas uma string simples (ex.: "Novo Módulo") que ele gera tudo
-  //    automaticamente.
-  // ========================================================
-  // CONSTRUÇÃO DOS CARDS
-  // ========================================================
-
+  // ------------------------------------------------------------------------
   const PAGINAS_CONFIG = {
-    // ========================================================
-    // PÁGINA HOME
-    // ========================================================
     home: {
       ordenarAlfabetico: false,
       badge: "PORTAL",
@@ -105,9 +96,6 @@
       ]
     },
 
-    // ========================================================
-    // PÁGINA DASHBOARDS
-    // ========================================================
     dashboard: {
       ordenarAlfabetico: true,
       badge: "DASHBOARD",
@@ -155,7 +143,7 @@
         },
         {
           titulo: "DSC",
-          desc: "Indicadores de participação no Diálogo Semanal do Cliente (DSC)",
+          desc: "Indicadores de participação no Diálogo Semanal do Cliente (DSC).",
           classificacao: "PESSOAS",
           badge: "DSC",
           icone: "idBadge",
@@ -227,9 +215,6 @@
       ]
     },
 
-    // ========================================================
-    // PÁGINA PLANILHAS
-    // ========================================================
     planilha: {
       ordenarAlfabetico: true,
       badge: "PLANILHA",
@@ -319,12 +304,6 @@
       ]
     },
 
-    // ========================================================
-    // PÁGINA SUPERVISOR
-    // IMPORTANTE: Confira se a pasta "../portal-dashboards/" existe exatamente
-    // com esse nome (minúsculo e com hífen) no repositório GitHub.
-    // Se os arquivos estiverem dentro de "../dashboard/", ajuste o caminho.
-    // ========================================================
     supervisor: {
       ordenarAlfabetico: true,
       badge: "SUPERVISÃO",
@@ -378,9 +357,6 @@
       ]
     },
 
-    // ========================================================
-    // PÁGINA GERÊNCIA
-    // ========================================================
     gerencia: {
       ordenarAlfabetico: true,
       badge: "GERÊNCIA",
@@ -437,7 +413,7 @@
           icone: "sitemap",
           imagem: "../imagens/gerencia.jpg",
           kpiResumo: "Ativo · Governança",
-           url: "../portal-dashboards/estrutura.html",
+          url: "../portal-dashboards/estrutura.html",
           recursos: [
             "Dimensionamento por contrato",
             "Custo e estrutura de equipes",
@@ -460,13 +436,13 @@
             "Análise de margem e crescimento"
           ]
         },
-   {
+        {
           titulo: "Inspeções",
           desc: "Acompanhamento de inspeções de campo e base, metas, aderência e saldo por supervisor.",
           classificacao: "GERENCIAL",
           badge: "CAMPO / BASE",
           badgeGold: true,
-          icone: "clipboard-check",
+          icone: "clipboardCheck", // Corrigido: era "clipboard-check"
           imagem: "../imagens/Inspecoes.jpg",
           kpiResumo: "Ativo · Campo & Base",
           url: "../portal-dashboards/inspecoes.html",
@@ -496,7 +472,9 @@
     }
   };
 
-  // Detecta qual chave de PAGINAS_CONFIG corresponde à página aberta
+  // ------------------------------------------------------------------------
+  // 2. DETECTAR PÁGINA ATUAL E PREPARAR LISTA DE CARDS
+  // ------------------------------------------------------------------------
   function detectarPaginaAtual() {
     const attrBody = (document.body.dataset.clone || document.body.dataset.pagina || "").trim().toLowerCase();
     if (PAGINAS_CONFIG[attrBody]) return attrBody;
@@ -538,7 +516,6 @@
     return `${PAGINA_KEY}_${base || "item"}_${idx + 1}`;
   }
 
-  // Monta e ordena (se configurado) a lista final de cards da página atual
   function montarListaCardsDaPagina() {
     const listaBruta = Array.isArray(CFG_PAGINA.itens) ? [...CFG_PAGINA.itens] : [];
     if (CFG_PAGINA.ordenarAlfabetico) {
@@ -584,16 +561,18 @@
   }
 
   const MODULOS_ATUAIS = montarListaCardsDaPagina();
+  const MODULOS_POR_KEY = new Map(MODULOS_ATUAIS.map(m => [m.key, m]));
   const TOTAL_CARDS_PAGINA = MODULOS_ATUAIS.length;
 
   // ------------------------------------------------------------------------
-  // 2. ESTADO GLOBAL DA INTERFACE E HELPERS SEGUROS DE DOM
+  // 3. ESTADO GLOBAL DA INTERFACE E HELPERS SEGUROS DE DOM
   // ------------------------------------------------------------------------
   let modoVisualizacao = "carrossel"; // "carrossel" | "3d" | "grade"
   let categoriaAtiva = "TODOS";
   let somenteFavoritos = false;
   let indiceCarrossel = 0;
   let autoPlayAtivo = true;
+  let mouseSobreCarrossel = false;
   let timerCarrossel = null;
   let itemAtualDrawer = null;
   let assinaturaDomAtual = "";
@@ -601,7 +580,6 @@
   let duracaoVoltaCacheSeg = 3.2;
   const pilhaHistoricoAbas = [`${PAGINA_KEY}.html`];
 
-  // Rotas reconhecidas pelo histórico e pelo botão Voltar
   const ROTAS_PORTAL = new Set([
     "index.html",
     "home.html",
@@ -615,6 +593,9 @@
     "programacao.html",
     "producao.html",
     "estrutura.html",
+    "inspecoes.html",
+    "faturamento.html",
+    "medicao.html",
     "instalacao.html"
   ]);
 
@@ -645,6 +626,14 @@
       .replace(/'/g, "&#39;");
   }
 
+  function debounce(fn, delay = 140) {
+    let t = null;
+    return (...args) => {
+      clearTimeout(t);
+      t = setTimeout(() => fn(...args), delay);
+    };
+  }
+
   function obterNomeArquivoRota(url, fallback = "home.html") {
     const arquivo = String(url || "")
       .split("/")
@@ -669,8 +658,6 @@
     return "../" + nomeArquivo;
   }
 
-  // Mantém caminhos relativos (ex.: "../portal-dashboards/programacao.html") intactos
-  // e resolve apenas nomes de arquivo soltos do portal
   function resolverCaminhoPaginaPortal(url) {
     const raw = String(url || "").trim();
     if (!raw || raw === "#") return "";
@@ -719,102 +706,60 @@
   }
 
   // ------------------------------------------------------------------------
-  // 3. MAPA DE ÍCONES SVG NATIVOS
+  // 4. MAPA DE ÍCONES SVG NATIVOS
   // ------------------------------------------------------------------------
   const SVG_MAP = {
     info: '<svg class="ico-svg" viewBox="0 0 24 24"><circle class="ico-fill-soft" cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="9.5"/><path d="M12 16.2v-4.6"/><circle cx="12" cy="8.2" r="1.15" fill="currentColor" stroke="none"/></svg>',
-
     star: '<svg class="ico-svg" viewBox="0 0 24 24"><polygon points="12 2.4 15.05 8.58 21.85 9.56 16.92 14.36 18.08 21.14 12 17.94 5.92 21.14 7.08 14.36 2.15 9.56 8.95 8.58 12 2.4"/></svg>',
-
     starFilled: '<svg class="ico-svg" viewBox="0 0 24 24"><polygon class="ico-fill-med" points="12 2.4 15.05 8.58 21.85 9.56 16.92 14.36 18.08 21.14 12 17.94 5.92 21.14 7.08 14.36 2.15 9.56 8.95 8.58 12 2.4"/><polygon points="12 2.4 15.05 8.58 21.85 9.56 16.92 14.36 18.08 21.14 12 17.94 5.92 21.14 7.08 14.36 2.15 9.56 8.95 8.58 12 2.4"/></svg>',
-
     pin: '<svg class="ico-svg" viewBox="0 0 24 24"><path class="ico-fill-soft" d="M20.5 10c0 6.8-8.5 12.2-8.5 12.2S3.5 16.8 3.5 10a8.5 8.5 0 0 1 17 0z"/><path d="M20.5 10c0 6.8-8.5 12.2-8.5 12.2S3.5 16.8 3.5 10a8.5 8.5 0 0 1 17 0z"/><circle cx="12" cy="10" r="2.8"/></svg>',
-
     sun: '<svg class="ico-svg" viewBox="0 0 24 24"><circle class="ico-fill-med" cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="4.6"/><path d="M12 2v2.2M12 19.8V22M4.93 4.93l1.55 1.55M17.52 17.52l1.55 1.55M2 12h2.2M19.8 12H22M4.93 19.07l1.55-1.55M17.52 6.48l1.55-1.55"/></svg>',
-
     moon: '<svg class="ico-svg" viewBox="0 0 24 24"><path class="ico-fill-soft" d="M20.5 13.2A8.8 8.8 0 1 1 10.8 3.5a7 7 0 0 0 9.7 9.7z"/><path d="M20.5 13.2A8.8 8.8 0 1 1 10.8 3.5a7 7 0 0 0 9.7 9.7z"/></svg>',
-
     cloudSun: '<svg class="ico-svg" viewBox="0 0 24 24"><circle class="ico-fill-med" cx="15.2" cy="8.2" r="3.4"/><path d="M12 2.2v1.8M20.2 8.2H22M18.6 3.6l-1.2 1.2"/><path class="ico-fill-soft" d="M14.5 19.5H7.2a4.8 4.8 0 1 1 4.7-5.8h1.1a3.25 3.25 0 0 1 1.5 5.8z"/><path d="M15.8 11.8a3.8 3.8 0 0 0-5.4-3.2"/><path d="M14.5 19.5H7.2a4.8 4.8 0 1 1 4.7-5.8h1.1a3.25 3.25 0 0 1 1.5 5.8z"/></svg>',
-
     cloud: '<svg class="ico-svg" viewBox="0 0 24 24"><path class="ico-fill-soft" d="M17.5 19H9a6.8 6.8 0 1 1 6.5-8.8h2a4.4 4.4 0 1 1 0 8.8Z"/><path d="M17.5 19H9a6.8 6.8 0 1 1 6.5-8.8h2a4.4 4.4 0 1 1 0 8.8Z"/></svg>',
-
     rain: '<svg class="ico-svg" viewBox="0 0 24 24"><path class="ico-fill-soft" d="M4.5 14.2A6.6 6.6 0 1 1 15.4 8h1.9a4.2 4.2 0 0 1 2.2 7.8"/><path d="M4.5 14.2A6.6 6.6 0 1 1 15.4 8h1.9a4.2 4.2 0 0 1 2.2 7.8"/><path d="M8.2 15.5v4.5M12 16.5v5M15.8 15.5v4.5"/></svg>',
-
     bolt: '<svg class="ico-svg" viewBox="0 0 24 24"><polygon class="ico-fill-med" points="13 2.2 3.5 13.8 11.8 13.8 11 21.8 20.5 10.2 12.2 10.2 13 2.2"/><polygon points="13 2.2 3.5 13.8 11.8 13.8 11 21.8 20.5 10.2 12.2 10.2 13 2.2"/></svg>',
-
     checkCircle: '<svg class="ico-svg" viewBox="0 0 24 24"><circle class="ico-fill-soft" cx="12" cy="12" r="9.5"/><path d="M21.5 11.2V12a9.5 9.5 0 1 1-5.6-8.7"/><polyline points="21.5 4.5 12 14 9 11"/></svg>',
-
     check: '<svg class="ico-svg" viewBox="0 0 24 24"><polyline points="20.2 6.5 9.6 17.2 4.2 11.8"/></svg>',
-
     rocket: '<svg class="ico-svg" viewBox="0 0 24 24"><path class="ico-fill-soft" d="m12 15-3-3a21 21 0 0 1 2-3.8A12.5 12.5 0 0 1 21.5 2.5c0 2.6-.75 7.2-5.7 10.5a21 21 0 0 1-3.8 2z"/><path d="M4.8 16.2c-1.4 1.2-1.8 4.6-1.8 4.6s3.4-.4 4.6-1.8c.65-.8.65-2-.08-2.72a2.05 2.05 0 0 0-2.72-.08z"/><path d="m12 15-3-3a21 21 0 0 1 2-3.8A12.5 12.5 0 0 1 21.5 2.5c0 2.6-.75 7.2-5.7 10.5a21 21 0 0 1-3.8 2z"/><circle cx="15.8" cy="8.2" r="1.4"/><path d="M9 12H4.5s.5-2.8 1.9-3.8c1.5-1 4.6 0 4.6 0"/><path d="M12 15v4.5s2.8-.5 3.8-1.9c1-1.5 0-4.6 0-4.6"/></svg>',
-
     arrowLeft: '<svg class="ico-svg" viewBox="0 0 24 24"><line x1="19.5" y1="12" x2="4.8" y2="12"/><polyline points="11.5 18.8 4.8 12 11.5 5.2"/></svg>',
-
     layers: '<svg class="ico-svg" viewBox="0 0 24 24"><polygon class="ico-fill-med" points="12 2.5 2.5 7.5 12 12.5 21.5 7.5 12 2.5"/><polygon points="12 2.5 2.5 7.5 12 12.5 21.5 7.5 12 2.5"/><polyline points="2.5 16.8 12 21.5 21.5 16.8"/><polyline points="2.5 12.2 12 17 21.5 12.2"/></svg>',
-
     pie: '<svg class="ico-svg" viewBox="0 0 24 24"><path class="ico-fill-soft" d="M21 15.8A9.5 9.5 0 1 1 8.2 3"/><path class="ico-fill-med" d="M21.5 12A9.5 9.5 0 0 0 12 2.5V12z"/><path d="M21 15.8A9.5 9.5 0 1 1 8.2 3"/><path d="M21.5 12A9.5 9.5 0 0 0 12 2.5V12z"/></svg>',
-
     chart: '<svg class="ico-svg" viewBox="0 0 24 24"><rect class="ico-fill-soft" x="4.5" y="13.5" width="3" height="6.5" rx="0.8"/><rect class="ico-fill-med" x="10.5" y="4.5" width="3" height="15.5" rx="0.8"/><rect class="ico-fill-soft" x="16.5" y="10" width="3" height="10" rx="0.8"/><path d="M3 20h18"/><rect x="4.5" y="13.5" width="3" height="6.5" rx="0.8"/><rect x="10.5" y="4.5" width="3" height="15.5" rx="0.8"/><rect x="16.5" y="10" width="3" height="10" rx="0.8"/></svg>',
-
     trendUp: '<svg class="ico-svg" viewBox="0 0 24 24"><polyline points="21.5 7 13.5 15 8.5 10 2.5 16"/><polyline points="15.5 7 21.5 7 21.5 13"/></svg>',
-
     calendar: '<svg class="ico-svg" viewBox="0 0 24 24"><rect class="ico-fill-soft" x="3.2" y="4.2" width="17.6" height="16.8" rx="2.4"/><path class="ico-fill-med" d="M3.2 6.6A2.4 2.4 0 0 1 5.6 4.2h12.8a2.4 2.4 0 0 1 2.4 2.4V10H3.2z"/><rect x="3.2" y="4.2" width="17.6" height="16.8" rx="2.4"/><line x1="16" y1="2.2" x2="16" y2="6.2"/><line x1="8" y1="2.2" x2="8" y2="6.2"/><line x1="3.2" y1="10" x2="20.8" y2="10"/></svg>',
-
     database: '<svg class="ico-svg" viewBox="0 0 24 24"><path class="ico-fill-soft" d="M3.5 5.2v13.6c0 1.65 3.8 3 8.5 3s8.5-1.35 8.5-3V5.2"/><ellipse class="ico-fill-med" cx="12" cy="5.2" rx="8.5" ry="3"/><ellipse cx="12" cy="5.2" rx="8.5" ry="3"/><path d="M20.5 12c0 1.65-3.8 3-8.5 3s-8.5-1.35-8.5-3"/><path d="M3.5 5.2v13.6c0 1.65 3.8 3 8.5 3s8.5-1.35 8.5-3V5.2"/></svg>',
-
     sheet: '<svg class="ico-svg" viewBox="0 0 24 24"><path class="ico-fill-soft" d="M14.2 2.5H6.2a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11.6a2 2 0 0 0 2-2V8z"/><path class="ico-fill-med" d="M14.2 2.5V8h5.6z"/><path d="M14.2 2.5H6.2a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11.6a2 2 0 0 0 2-2V8z"/><polyline points="14.2 2.5 14.2 8 19.8 8"/><line x1="8" y1="12.5" x2="16" y2="12.5"/><line x1="8" y1="16.5" x2="16" y2="16.5"/><line x1="12" y1="12.5" x2="12" y2="18.5"/></svg>',
-
     crown: '<svg class="ico-svg" viewBox="0 0 24 24"><path class="ico-fill-med" d="m2.5 4.8 2.8 11.4h13.4l2.8-11.4-5.7 6.5L12 4.8l-3.8 6.5-5.7-6.5z"/><path d="m2.5 4.8 2.8 11.4h13.4l2.8-11.4-5.7 6.5L12 4.8l-3.8 6.5-5.7-6.5z"/><line x1="5" y1="19.8" x2="19" y2="19.8"/></svg>',
-
     shield: '<svg class="ico-svg" viewBox="0 0 24 24"><path class="ico-fill-soft" d="M12 21.8s7.8-3.9 7.8-9.8V5.2L12 2.4 4.2 5.2V12c0 5.9 7.8 9.8 7.8 9.8z"/><path d="M12 21.8s7.8-3.9 7.8-9.8V5.2L12 2.4 4.2 5.2V12c0 5.9 7.8 9.8 7.8 9.8z"/></svg>',
-
     shieldUser: '<svg class="ico-svg" viewBox="0 0 24 24"><path class="ico-fill-soft" d="M12 21.8s7.8-3.9 7.8-9.8V5.2L12 2.4 4.2 5.2V12c0 5.9 7.8 9.8 7.8 9.8z"/><path d="M12 21.8s7.8-3.9 7.8-9.8V5.2L12 2.4 4.2 5.2V12c0 5.9 7.8 9.8 7.8 9.8z"/><polyline points="9 12.2 11.1 14.3 15.2 10.1"/></svg>',
-
     users: '<svg class="ico-svg" viewBox="0 0 24 24"><circle class="ico-fill-med" cx="9.2" cy="7.5" r="3.6"/><path class="ico-fill-soft" d="M16.5 20.5v-1.8a3.8 3.8 0 0 0-3.8-3.8H5.8A3.8 3.8 0 0 0 2 18.7v1.8"/><path d="M16.5 20.5v-1.8a3.8 3.8 0 0 0-3.8-3.8H5.8A3.8 3.8 0 0 0 2 18.7v1.8"/><circle cx="9.2" cy="7.5" r="3.6"/><path d="M22 20.5v-1.8a3.6 3.6 0 0 0-2.7-3.5"/><path d="M15.8 3.9a3.6 3.6 0 0 1 0 7.2"/></svg>',
-
     userCheck: '<svg class="ico-svg" viewBox="0 0 24 24"><circle class="ico-fill-med" cx="8.8" cy="7.5" r="3.6"/><path class="ico-fill-soft" d="M15.5 20.5v-1.8a3.8 3.8 0 0 0-3.8-3.8H5.8A3.8 3.8 0 0 0 2 18.7v1.8"/><path d="M15.5 20.5v-1.8a3.8 3.8 0 0 0-3.8-3.8H5.8A3.8 3.8 0 0 0 2 18.7v1.8"/><circle cx="8.8" cy="7.5" r="3.6"/><polyline points="17 11.2 19.2 13.4 22.8 9.4"/></svg>',
-
     idBadge: '<svg class="ico-svg" viewBox="0 0 24 24"><rect class="ico-fill-soft" x="4.2" y="2.4" width="15.6" height="19.2" rx="2.2"/><rect x="4.2" y="2.4" width="15.6" height="19.2" rx="2.2"/><circle class="ico-fill-med" cx="12" cy="9.2" r="2.4"/><circle cx="12" cy="9.2" r="2.4"/><path d="M8 16.5c0-1.8 1.8-3 4-3s4 1.2 4 3"/></svg>',
-
     clipboardCheck: '<svg class="ico-svg" viewBox="0 0 24 24"><rect class="ico-fill-soft" x="4.2" y="4.2" width="15.6" height="17.4" rx="2.2"/><path d="M16 4.2h1.8a2 2 0 0 1 2 2v13.6a2 2 0 0 1-2 2H6.2a2 2 0 0 1-2-2V6.2a2 2 0 0 1 2-2H8"/><rect class="ico-fill-med" x="8" y="2.2" width="8" height="4" rx="1.1"/><rect x="8" y="2.2" width="8" height="4" rx="1.1"/><polyline points="9 14 11.2 16.2 15.2 12"/></svg>',
-
     home: '<svg class="ico-svg" viewBox="0 0 24 24"><path class="ico-fill-soft" d="m3 9.5 9-7 9 7V20a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m3 9.5 9-7 9 7V20a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9.2 22 9.2 12.5 14.8 12.5 14.8 22"/></svg>',
-
     sitemap: '<svg class="ico-svg" viewBox="0 0 24 24"><rect class="ico-fill-med" x="9" y="2.4" width="6" height="4.8" rx="1.2"/><rect class="ico-fill-soft" x="2.4" y="16.8" width="6" height="4.8" rx="1.2"/><rect class="ico-fill-soft" x="15.6" y="16.8" width="6" height="4.8" rx="1.2"/><rect x="9" y="2.4" width="6" height="4.8" rx="1.2"/><rect x="2.4" y="16.8" width="6" height="4.8" rx="1.2"/><rect x="15.6" y="16.8" width="6" height="4.8" rx="1.2"/><path d="M12 7.2v4.8M5.4 16.8V12h13.2v4.8"/></svg>',
-
     sliders: '<svg class="ico-svg" viewBox="0 0 24 24"><line x1="4.5" y1="21" x2="4.5" y2="14"/><line x1="4.5" y1="10" x2="4.5" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="19.5" y1="21" x2="19.5" y2="16"/><line x1="19.5" y1="12" x2="19.5" y2="3"/><circle class="ico-fill-med" cx="4.5" cy="12" r="2.2"/><circle cx="4.5" cy="12" r="2.2"/><circle class="ico-fill-med" cx="12" cy="10" r="2.2"/><circle cx="12" cy="10" r="2.2"/><circle class="ico-fill-med" cx="19.5" cy="14" r="2.2"/><circle cx="19.5" cy="14" r="2.2"/></svg>',
-
     cube: '<svg class="ico-svg" viewBox="0 0 24 24"><polygon class="ico-fill-med" points="12 2.5 20.5 7.4 12 12.2 3.5 7.4 12 2.5"/><path class="ico-fill-soft" d="M3.5 7.4 12 12.2v9.4l-8.5-4.9z"/><path d="M20.8 16V8a2 2 0 0 0-1-1.73l-6.8-3.9a2 2 0 0 0-2 0l-6.8 3.9A2 2 0 0 0 3.2 8v8a2 2 0 0 0 1 1.73l6.8 3.9a2 2 0 0 0 2 0l6.8-3.9a2 2 0 0 0 1-1.73z"/><polyline points="3.5 7.1 12 12 20.5 7.1"/><line x1="12" y1="21.8" x2="12" y2="12"/></svg>',
-
     grid: '<svg class="ico-svg" viewBox="0 0 24 24"><rect class="ico-fill-soft" x="3.2" y="3.2" width="7" height="7" rx="1.4"/><rect class="ico-fill-med" x="13.8" y="3.2" width="7" height="7" rx="1.4"/><rect class="ico-fill-soft" x="13.8" y="13.8" width="7" height="7" rx="1.4"/><rect class="ico-fill-med" x="3.2" y="13.8" width="7" height="7" rx="1.4"/><rect x="3.2" y="3.2" width="7" height="7" rx="1.4"/><rect x="13.8" y="3.2" width="7" height="7" rx="1.4"/><rect x="13.8" y="13.8" width="7" height="7" rx="1.4"/><rect x="3.2" y="13.8" width="7" height="7" rx="1.4"/></svg>',
-
     pause: '<svg class="ico-svg" viewBox="0 0 24 24"><rect class="ico-fill-med" x="5.8" y="4" width="4.4" height="16" rx="1.2"/><rect class="ico-fill-med" x="13.8" y="4" width="4.4" height="16" rx="1.2"/><rect x="5.8" y="4" width="4.4" height="16" rx="1.2"/><rect x="13.8" y="4" width="4.4" height="16" rx="1.2"/></svg>',
-
     play: '<svg class="ico-svg" viewBox="0 0 24 24"><polygon class="ico-fill-med" points="6 3.6 19.8 12 6 20.4 6 3.6"/><polygon points="6 3.6 19.8 12 6 20.4 6 3.6"/></svg>',
-
     eyeOff: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M17.9 17.9A10 10 0 0 1 12 20c-6.8 0-10.5-8-10.5-8a18 18 0 0 1 4.9-5.8M9.9 4.3A9 9 0 0 1 12 4c6.8 0 10.5 8 10.5 8a18 18 0 0 1-2.1 3.1m-6.6-1a3 3 0 1 1-4.2-4.2"/><line x1="2.5" y1="2.5" x2="21.5" y2="21.5"/></svg>',
-
     menu: '<svg class="ico-svg" viewBox="0 0 24 24"><line x1="3.5" y1="6.5" x2="20.5" y2="6.5"/><line x1="3.5" y1="12" x2="20.5" y2="12"/><line x1="3.5" y1="17.5" x2="20.5" y2="17.5"/></svg>',
-
     search: '<svg class="ico-svg search-ico" viewBox="0 0 24 24"><circle class="ico-fill-soft" cx="11" cy="11" r="7.5"/><circle cx="11" cy="11" r="7.5"/><line x1="20.8" y1="20.8" x2="16.4" y2="16.4"/></svg>',
-
     chevronLeft: '<svg class="ico-svg" viewBox="0 0 24 24"><polyline points="14.8 18.2 8.8 12 14.8 5.8"/></svg>',
-
     chevronRight: '<svg class="ico-svg" viewBox="0 0 24 24"><polyline points="9.2 18.2 15.2 12 9.2 5.8"/></svg>',
-
     keyboard: '<svg class="ico-svg" viewBox="0 0 24 24"><rect class="ico-fill-soft" x="2.2" y="4.5" width="19.6" height="15" rx="2.4"/><rect x="2.2" y="4.5" width="19.6" height="15" rx="2.4"/><path d="M6.2 8.5h.01M10 8.5h.01M14 8.5h.01M17.8 8.5h.01M7.5 12h.01M11.2 12h.01M15 12h.01M18.2 12h.01M7.5 15.8h9"/></svg>',
-
     close: '<svg class="ico-svg" viewBox="0 0 24 24"><line x1="17.5" y1="6.5" x2="6.5" y2="17.5"/><line x1="6.5" y1="6.5" x2="17.5" y2="17.5"/></svg>',
-
     headset: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M3.2 17.5v-5.5a8.8 8.8 0 0 1 17.6 0v5.5"/><rect class="ico-fill-med" x="17.2" y="13.5" width="3.6" height="6.8" rx="1.5"/><rect class="ico-fill-med" x="3.2" y="13.5" width="3.6" height="6.8" rx="1.5"/><rect x="17.2" y="13.5" width="3.6" height="6.8" rx="1.5"/><rect x="3.2" y="13.5" width="3.6" height="6.8" rx="1.5"/></svg>',
-
     logout: '<svg class="ico-svg" viewBox="0 0 24 24"><path class="ico-fill-soft" d="M9.5 21H5.2a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4.3"/><path d="M9.5 21H5.2a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4.3"/><polyline points="16.2 16.8 21 12 16.2 7.2"/><line x1="21" y1="12" x2="9.5" y2="12"/></svg>'
   };
 
   // ------------------------------------------------------------------------
-  // 4. ÍCONES DO SITE (LUCIDE CDN) COM FALLBACK AUTOMÁTICO
+  // 5. ÍCONES DO SITE (LUCIDE CDN) COM CACHE EM LOCALSTORAGE E FALLBACK
   // ------------------------------------------------------------------------
   const SITE_ICON_CDN = "https://unpkg.com/lucide-static@0.469.0/icons/";
+  const LUCIDE_CACHE_KEY = "ellca_lucide_svg_cache_v1";
   const LUCIDE_NAME_MAP = {
     info: "info", star: "star", starFilled: "star", pin: "map-pin",
     sun: "sun", moon: "moon", cloudSun: "cloud-sun", cloud: "cloud",
@@ -848,6 +793,20 @@
 
   async function tentarAtivarIconesDoSite() {
     if (saindoParaIndex) return;
+
+    // Restaura cache persistido para evitar 40 requests repetidos entre páginas
+    try {
+      const salvo = JSON.parse(localStorage.getItem(LUCIDE_CACHE_KEY) || "null");
+      if (salvo && typeof salvo === "object" && salvo.layers) {
+        Object.assign(cacheIconesSite, salvo);
+        siteCdnDisponivel = true;
+        modoIconeAtivo = "site";
+        reaplicarTodosOsIcones();
+        renderizarCards(true);
+        return;
+      }
+    } catch {}
+
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 6000);
     try {
@@ -859,7 +818,7 @@
       const parsedProbe = normalizarSvgExterno(await probeResp.text(), "layers");
       if (!parsedProbe) throw new Error("SVG inválido");
 
-      cacheIconesSite["layers"] = parsedProbe;
+      cacheIconesSite.layers = parsedProbe;
       const entries = Object.entries(LUCIDE_NAME_MAP).filter(([k]) => k !== "layers");
       await Promise.allSettled(
         entries.map(async ([key, slug]) => {
@@ -877,6 +836,7 @@
       if (saindoParaIndex) return;
       siteCdnDisponivel = true;
       modoIconeAtivo = "site";
+      try { localStorage.setItem(LUCIDE_CACHE_KEY, JSON.stringify(cacheIconesSite)); } catch {}
       reaplicarTodosOsIcones();
       renderizarCards(true);
     } catch {
@@ -895,7 +855,7 @@
   }
 
   // ------------------------------------------------------------------------
-  // 5. IDENTIFICAÇÃO DO USUÁRIO E CONTADORES AUTOMÁTICOS
+  // 6. IDENTIFICAÇÃO DO USUÁRIO E CONTADORES AUTOMÁTICOS
   // ------------------------------------------------------------------------
   function capitalizarPrimeira(texto) {
     const limpo = String(texto || "").trim();
@@ -968,7 +928,7 @@
   }
 
   // ------------------------------------------------------------------------
-  // 6. CONTROLE DO MENU SUSPENSO MOBILE
+  // 7. CONTROLE DO MENU SUSPENSO MOBILE
   // ------------------------------------------------------------------------
   const btnToggleMobileDropdown = byId("btnToggleMobileDropdown");
   const mobileDropdownPanel = byId("mobileDropdownPanel");
@@ -996,7 +956,7 @@
   }
 
   // ------------------------------------------------------------------------
-  // 7. HISTÓRICO DE NAVEGAÇÃO ENTRE ABAS, BOTÃO VOLTAR E BOTÃO SAIR
+  // 8. HISTÓRICO DE NAVEGAÇÃO ENTRE ABAS, BOTÃO VOLTAR E BOTÃO SAIR
   // ------------------------------------------------------------------------
   const btnVoltarPortal = byId("btnVoltarHome");
   const btnVoltarMobile = byId("btnVoltarMobile");
@@ -1111,7 +1071,7 @@
   if (btnSairRodape) btnSairRodape.addEventListener("click", voltarParaIndexSemLoop);
 
   // ------------------------------------------------------------------------
-  // 8. SAUDAÇÃO DINÂMICA, RELÓGIO E CLIMA LOCAL
+  // 9. SAUDAÇÃO DINÂMICA, RELÓGIO E CLIMA LOCAL
   // ------------------------------------------------------------------------
   const estadoClima = { cidade: "Ananindeua - PA", temperatura: "--°C", icone: "cloudSun" };
 
@@ -1260,7 +1220,7 @@
   }
 
   // ------------------------------------------------------------------------
-  // 9. FAVORITOS, FILTROS, RITMO DE GIRO 360° E NAVEGAÇÃO DOS CARDS
+  // 10. FAVORITOS, FILTROS, RITMO DE GIRO 360° E NAVEGAÇÃO DOS CARDS
   // ------------------------------------------------------------------------
   function navegarParaModulo(mod) {
     if (!mod) return;
@@ -1301,18 +1261,19 @@
   function obterItensFiltrados() {
     const searchInput = byId("moduleSearch");
     const termo = searchInput ? searchInput.value.trim().toLowerCase() : "";
-    const favs = obterFavoritos();
+    const favSet = new Set(obterFavoritos());
+
     return MODULOS_ATUAIS
       .map((mod, idx) => ({ ...mod, origIdx: idx }))
       .filter(mod => {
         const okCat = categoriaAtiva === "TODOS" || mod.categoria === categoriaAtiva;
-        const okFav = !somenteFavoritos || favs.includes(mod.key);
+        const okFav = !somenteFavoritos || favSet.has(mod.key);
         const okBusca = !termo || `${mod.titulo} ${mod.desc} ${mod.classificacao} ${mod.searchTags}`.toLowerCase().includes(termo);
         return okCat && okFav && okBusca;
       })
       .sort((a, b) => {
-        const aFav = favs.includes(a.key) ? 0 : 1;
-        const bFav = favs.includes(b.key) ? 0 : 1;
+        const aFav = favSet.has(a.key) ? 0 : 1;
+        const bFav = favSet.has(b.key) ? 0 : 1;
         return aFav !== bFav ? aFav - bFav : a.origIdx - b.origIdx;
       });
   }
@@ -1346,10 +1307,10 @@
   }
 
   // ------------------------------------------------------------------------
-  // 10. RENDERIZAÇÃO DOS CARDS E INTERAÇÕES
+  // 11. RENDERIZAÇÃO DOS CARDS E INTERAÇÕES (EVENT DELEGATION)
   // ------------------------------------------------------------------------
-  function criarHtmlCard(mod, favs, slotIdx = 0, slotClass = "", duracaoVoltaSeg = 3.2) {
-    const isFav = favs.includes(mod.key);
+  function criarHtmlCard(mod, favSet, slotIdx = 0, slotClass = "", duracaoVoltaSeg = 3.2) {
+    const isFav = favSet.has(mod.key);
     const relayDelay = `${(slotIdx * duracaoVoltaSeg).toFixed(2)}s`;
     const hrefCard = resolverCaminhoPaginaPortal(mod.url) || "#";
     const isExterno = /^https?:\/\//i.test(hrefCard);
@@ -1447,6 +1408,7 @@
 
     if (indiceCarrossel >= totalFiltrado) indiceCarrossel = 0;
     const favs = obterFavoritos();
+    const favSet = new Set(favs);
 
     if (modoVisualizacao === "3d") {
       const prevIdx = (indiceCarrossel - 1 + totalFiltrado) % totalFiltrado;
@@ -1469,17 +1431,15 @@
           if (idx === indiceCarrossel) slotClass = "slot-center";
           else if (totalFiltrado > 1 && idx === prevIdx) slotClass = "slot-left";
           else if (totalFiltrado > 2 && idx === nextIdx) slotClass = "slot-right";
-          return criarHtmlCard(item, favs, idx, slotClass, duracaoVoltaSeg);
+          return criarHtmlCard(item, favSet, idx, slotClass, duracaoVoltaSeg);
         }).join("");
-        vincularEventosCards();
         aplicarTilt3D();
       }
     } else if (modoVisualizacao === "grade") {
       const novaAssinatura = `grade|${TOTAL_CARDS_PAGINA}|${modoIconeAtivo}|${duracaoVoltaSeg}|${itens.map(i => i.key).join(",")}|${favs.join(",")}`;
       if (forcarRebuild || assinaturaDomAtual !== novaAssinatura) {
         assinaturaDomAtual = novaAssinatura;
-        cardsWrapper.innerHTML = itens.map((item, i) => criarHtmlCard(item, favs, i, "", duracaoVoltaSeg)).join("");
-        vincularEventosCards();
+        cardsWrapper.innerHTML = itens.map((item, i) => criarHtmlCard(item, favSet, i, "", duracaoVoltaSeg)).join("");
         aplicarTilt3D();
       }
     } else {
@@ -1489,8 +1449,7 @@
       const novaAssinatura = `carrossel|${TOTAL_CARDS_PAGINA}|${modoIconeAtivo}|${duracaoVoltaSeg}|${listaExibida.map(i => i.key).join(",")}|${favs.join(",")}`;
       if (forcarRebuild || assinaturaDomAtual !== novaAssinatura) {
         assinaturaDomAtual = novaAssinatura;
-        cardsWrapper.innerHTML = listaExibida.map((item, i) => criarHtmlCard(item, favs, i, "", duracaoVoltaSeg)).join("");
-        vincularEventosCards();
+        cardsWrapper.innerHTML = listaExibida.map((item, i) => criarHtmlCard(item, favSet, i, "", duracaoVoltaSeg)).join("");
         aplicarTilt3D();
       }
     }
@@ -1499,71 +1458,74 @@
       paginationDots.innerHTML = itens.map((_, idx) => `
         <button type="button" class="p-dot ${idx === indiceCarrossel ? "active" : ""}" data-dot-idx="${idx}" aria-label="Slide ${idx + 1}"></button>
       `).join("");
-
-      paginationDots.querySelectorAll(".p-dot").forEach(dot => {
-        dot.addEventListener("click", () => {
-          indiceCarrossel = Number(dot.getAttribute("data-dot-idx"));
-          renderizarCards(false);
-        });
-      });
     }
   }
 
-  function vincularEventosCards() {
-    if (!cardsWrapper) return;
+  // Event Delegation único para todos os cliques dentro dos cards e paginação
+  if (cardsWrapper) {
+    cardsWrapper.addEventListener("click", (e) => {
+      const wrap = e.target.closest(".card-3d-wrap");
+      const isCardLateral3D = modoVisualizacao === "3d" && wrap && !wrap.classList.contains("slot-center");
 
-    // Botão/link ACESSAR: se estiver no modo 3D e não for o card central,
-    // cancela a navegação para deixar o clique centralizar o card primeiro
-    cardsWrapper.querySelectorAll(".btn-abrir-mod").forEach(link => {
-      link.addEventListener("click", (e) => {
-        const wrap = link.closest(".card-3d-wrap");
-        if (modoVisualizacao === "3d" && wrap && !wrap.classList.contains("slot-center")) {
-          e.preventDefault();
-          return;
-        }
+      // Favoritar
+      const btnFav = e.target.closest(".btn-fav-card");
+      if (btnFav) {
         e.stopPropagation();
-        const href = link.getAttribute("href") || "";
-        if (!href || href === "#") {
-          e.preventDefault();
-          const mod = MODULOS_ATUAIS.find(m => m.key === link.getAttribute("data-key"));
-          if (mod) abrirDrawerDetalhes(mod.key);
-          return;
-        }
-        if (!/^https?:\/\//i.test(href)) {
-          registrarVisitaAba(href);
-        }
-      });
-    });
-
-    cardsWrapper.querySelectorAll(".btn-detalhes-mod").forEach(btn => {
-      btn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        abrirDrawerDetalhes(btn.getAttribute("data-key"));
-      });
-    });
-
-    cardsWrapper.querySelectorAll(".btn-fav-card").forEach(btn => {
-      btn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        const key = btn.getAttribute("data-fav-key");
+        const key = btnFav.getAttribute("data-fav-key");
         let favs = obterFavoritos();
         if (favs.includes(key)) favs = favs.filter(x => x !== key);
         else favs.unshift(key);
         salvarFavoritos(favs);
         renderizarCards(true);
-      });
-    });
+        return;
+      }
 
-    // No modo 3D, clicar em um card lateral traz ele para o centro
-    cardsWrapper.querySelectorAll(".card-3d-wrap").forEach(wrap => {
-      wrap.addEventListener("click", () => {
-        if (modoVisualizacao !== "3d") return;
+      // No modo 3D, clicar em qualquer lugar de um card lateral apenas centraliza ele
+      if (isCardLateral3D) {
+        e.preventDefault();
         const slotIdx = Number(wrap.getAttribute("data-slot-idx"));
         if (!Number.isNaN(slotIdx) && slotIdx !== indiceCarrossel) {
           indiceCarrossel = slotIdx;
           renderizarCards(false);
         }
-      });
+        return;
+      }
+
+      // Botão/ícone Detalhes
+      const btnDet = e.target.closest(".btn-detalhes-mod");
+      if (btnDet) {
+        e.stopPropagation();
+        abrirDrawerDetalhes(btnDet.getAttribute("data-key"));
+        return;
+      }
+
+      // Link Acessar
+      const linkAbrir = e.target.closest(".btn-abrir-mod");
+      if (linkAbrir) {
+        e.stopPropagation();
+        const href = linkAbrir.getAttribute("href") || "";
+        if (!href || href === "#") {
+          e.preventDefault();
+          abrirDrawerDetalhes(linkAbrir.getAttribute("data-key"));
+          return;
+        }
+        if (!/^https?:\/\//i.test(href)) {
+          registrarVisitaAba(href);
+        }
+      }
+    });
+
+    // Pausa o AutoPlay enquanto o cursor estiver sobre os cards
+    cardsWrapper.addEventListener("mouseenter", () => { mouseSobreCarrossel = true; });
+    cardsWrapper.addEventListener("mouseleave", () => { mouseSobreCarrossel = false; });
+  }
+
+  if (paginationDots) {
+    paginationDots.addEventListener("click", (e) => {
+      const dot = e.target.closest(".p-dot");
+      if (!dot) return;
+      indiceCarrossel = Number(dot.getAttribute("data-dot-idx"));
+      renderizarCards(false);
     });
   }
 
@@ -1589,10 +1551,10 @@
   }
 
   // ------------------------------------------------------------------------
-  // 11. DRAWER LATERAL DE DETALHES
+  // 12. DRAWER LATERAL DE DETALHES
   // ------------------------------------------------------------------------
   function abrirDrawerDetalhes(key) {
-    const mod = MODULOS_ATUAIS.find(m => m.key === key);
+    const mod = MODULOS_POR_KEY.get(key);
     if (!mod) return;
     itemAtualDrawer = mod;
     const rotaResolvida = resolverCaminhoPaginaPortal(mod.url);
@@ -1651,7 +1613,7 @@
   }
 
   // ------------------------------------------------------------------------
-  // 12. CONTROLES DE NAVEGAÇÃO (SETAS, TOUCH SWIPE, TECLADO E MODOS)
+  // 13. CONTROLES DE NAVEGAÇÃO (SETAS, TOUCH SWIPE, TECLADO E MODOS)
   // ------------------------------------------------------------------------
   function avancarCarrossel(passo) {
     const total = obterItensFiltrados().length;
@@ -1684,15 +1646,26 @@
     }, { passive: true });
   }
 
+  function podeAvancarAutomaticamente() {
+    if (!autoPlayAtivo || saindoParaIndex || mouseSobreCarrossel || document.hidden) return false;
+    if (detailsDrawer && detailsDrawer.classList.contains("open")) return false;
+    if (mobileDropdownPanel && mobileDropdownPanel.classList.contains("open")) return false;
+    return true;
+  }
+
   function iniciarAutoPlay() {
     clearInterval(timerCarrossel);
     timerCarrossel = null;
     document.body.classList.toggle("glow-paused", !autoPlayAtivo);
     if (!autoPlayAtivo || saindoParaIndex) return;
+
     if (modoVisualizacao === "3d") {
-      timerCarrossel = setInterval(() => avancarCarrossel(1), 13000);
+      timerCarrossel = setInterval(() => {
+        if (podeAvancarAutomaticamente()) avancarCarrossel(1);
+      }, 13000);
     } else if (modoVisualizacao === "carrossel") {
       timerCarrossel = setInterval(() => {
+        if (!podeAvancarAutomaticamente()) return;
         const total = obterItensFiltrados().length;
         if (total > obterQtdVisivelCarrossel()) {
           avancarCarrossel(1);
@@ -1805,10 +1778,10 @@
 
   const moduleSearch = byId("moduleSearch");
   if (moduleSearch) {
-    moduleSearch.addEventListener("input", () => {
+    moduleSearch.addEventListener("input", debounce(() => {
       indiceCarrossel = 0;
       renderizarCards(true);
-    });
+    }, 130));
   }
 
   const btnToggleMenu = byId("btnToggleMenu");
@@ -1820,16 +1793,16 @@
     });
   }
 
-  window.addEventListener("resize", () => {
+  window.addEventListener("resize", debounce(() => {
     duracaoVoltaCacheSeg = lerDuracaoVoltaCssSegundos();
     if (window.innerWidth > 640 && mobileDropdownPanel && mobileDropdownPanel.classList.contains("open")) {
       alternarMenuSuspensoMobile(false);
     }
     if (modoVisualizacao === "carrossel") renderizarCards(true);
-  });
+  }, 150));
 
   // ------------------------------------------------------------------------
-  // 13. INICIALIZAÇÃO GERAL DO PORTAL
+  // 14. INICIALIZAÇÃO GERAL DO PORTAL
   // ------------------------------------------------------------------------
   reaplicarTodosOsIcones();
   iniciarLocalizacaoClima();

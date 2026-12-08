@@ -704,7 +704,7 @@
       link.setAttribute("aria-disabled", String(!permitido));
       if (!permitido) {
         link.dataset.bloqueado = "1";
-        link.title = "🔒 Acesso restrito para o seu perfil";
+        link.title = "Acesso restrito para o seu perfil";
       } else {
         delete link.dataset.bloqueado;
       }
@@ -1477,12 +1477,18 @@
     const relayDelay = `${(slotIdx * duracaoVoltaSeg).toFixed(2)}s`;
     const hrefCard = bloqueado ? "#bloqueado" : (resolverCaminhoPaginaPortal(mod.url) || "#");
     const isExterno = !bloqueado && /^https?:\/\//i.test(hrefCard);
-    const lockBadgeHtml = bloqueado
-      ? `<span class="card-lock-badge" title="Acesso restrito para o seu perfil">${svg("lock")} BLOQUEADO</span>`
+
+    const overlayBloqueioHtml = bloqueado
+      ? `
+          <span class="card-ribbon-bloqueado">Sem acesso</span>
+          <div class="card-center-lock" aria-hidden="true">
+            <span class="card-center-lock-ring">${svg("lock")}</span>
+          </div>
+        `
       : "";
 
     const btnAcessarHtml = bloqueado
-      ? `<span class="btn-primary-card btn-abrir-mod" data-key="${escaparHtml(mod.key)}" aria-disabled="true" title="Acesso restrito">${svg("lock")} BLOQUEADO</span>`
+      ? `<span class="btn-primary-card btn-abrir-mod" data-key="${escaparHtml(mod.key)}" aria-disabled="true" title="Acesso restrito">${svg("lock")} SEM ACESSO</span>`
       : `<a href="${escaparHtml(hrefCard)}"
              ${isExterno ? 'target="_blank" rel="noopener noreferrer"' : ""}
              class="btn-primary-card btn-abrir-mod"
@@ -1497,10 +1503,10 @@
         <div class="card-surface" style="--relay-delay: ${relayDelay};">
           <div class="card-body">
             <div class="card-img-banner" style="background-image: url('${escaparHtml(mod.imagem)}');">
+              ${overlayBloqueioHtml}
               <span class="card-badge-tag ${mod.badgeGold ? "gold" : ""}">
                 ${escaparHtml(mod.badge)} ${svg(mod.icone)}
               </span>
-              ${lockBadgeHtml}
               <button type="button" class="btn-fav-card ${isFav ? "favorited" : ""}" data-fav-key="${escaparHtml(mod.key)}" title="Fixar nos favoritos" aria-label="Fixar nos favoritos">
                 ${isFav ? svg("starFilled") : svg("star")}
               </button>

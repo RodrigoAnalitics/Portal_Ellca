@@ -117,14 +117,14 @@ window.ELLCA_ACCESS = (function () {
     return (partes.pop() || "").toLowerCase();
   }
 
-  function resolverCaminhoRaiz(arquivoAlvo) {
+function resolverCaminhoRaiz(arquivoAlvo) {
     const pathname = String(window.location.pathname || "/");
     const partes = pathname.split("/").filter(Boolean);
     const ultimoSegmento = partes[partes.length - 1] || "";
     const estaEmArquivo = /\.[a-z0-9]+$/i.test(ultimoSegmento);
     const diretorios = estaEmArquivo ? partes.slice(0, -1) : partes;
 
-    const subpastasConhecidas = ["supervisao", "gerencia", "organograma", "js", "css"];
+    const subpastasConhecidas = ["home", "dashboard", "planilha", "supervisao", "gerencia", "organograma", "js", "css"];
     const indiceSubpasta = diretorios.findIndex(dir =>
       subpastasConhecidas.includes(String(dir).toLowerCase())
     );
@@ -135,6 +135,7 @@ window.ELLCA_ACCESS = (function () {
     }
 
     return arquivoAlvo;
+  }
   }
 
   function getUsuarioAtual() {

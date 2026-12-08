@@ -622,7 +622,14 @@
     const cards = lerArraySessao("ellca_cards_permitidos");
     const navbar = lerArraySessao("ellca_navbar_permitido");
 
+    const semRestricaoDefinida =
+      !nivel &&
+      (!Array.isArray(setores) || setores.length === 0) &&
+      (!Array.isArray(cards) || cards.length === 0) &&
+      (!Array.isArray(navbar) || navbar.length === 0);
+
     const acessoTotal =
+      semRestricaoDefinida ||
       nivel === "GERENCIAL" ||
       (Array.isArray(setores) && (setores.includes("TODOS") || setores.includes("*"))) ||
       (Array.isArray(cards) && cards.includes("*"));
@@ -679,66 +686,13 @@
 
   function usuarioTemAcessoAoLinkNavbar(href) {
     const perm = obterPermissoesSessao();
-    if (perm.acessoTotal || !Array.isArray(perm.navbar) || perm.navbar.includes("*")) {
+    if (perm.acessoTotal || !Array.isArray(perm.navbar) || perm.navbar.length === 0 || perm.navbar.includes("*")) {
       return true;
     }
     const arq = normAcesso(String(href || "").split("/").pop().split("?")[0]);
     if (!arq) return true;
     const permitidosSet = new Set(perm.navbar.map(n => normAcesso(String(n).split("/").pop())));
     return permitidosSet.has(arq);
-  }
-
-  function injetarEstilosBloqueioVisual() {
-    if (document.getElementById("ellca-bloqueio-visual-style")) return;
-    const style = document.createElement("style");
-    style.id = "ellca-bloqueio-visual-style";
-    style.textContent = `
-      .top-nav-link.nav-bloqueado {
-        filter: grayscale(100%) contrast(0.9);
-        opacity: 0.42;
-        cursor: not-allowed;
-        border-style: dashed;
-      }
-      .top-nav-link.nav-bloqueado:hover {
-        color: #94a3b8;
-        border-color: rgba(148, 163, 184, 0.35);
-        background: rgba(5, 12, 26, 0.55);
-      }
-      .card-3d-wrap.card-bloqueado .card-surface {
-        filter: grayscale(100%) contrast(0.92);
-        opacity: 0.52;
-      }
-      .card-3d-wrap.card-bloqueado:hover .card-surface {
-        opacity: 0.62;
-      }
-      .card-lock-badge {
-        position: absolute;
-        bottom: 8px;
-        left: 10px;
-        z-index: 4;
-        display: inline-flex;
-        align-items: center;
-        gap: 5px;
-        padding: 3px 8px;
-        border-radius: 999px;
-        font-size: 9px;
-        font-weight: 800;
-        letter-spacing: 0.5px;
-        text-transform: uppercase;
-        color: #e2e8f0;
-        background: rgba(15, 23, 42, 0.88);
-        border: 1px solid rgba(203, 213, 225, 0.35);
-        backdrop-filter: blur(6px);
-      }
-      .card-3d-wrap.card-bloqueado .btn-primary-card.btn-bloqueado-acao {
-        background: rgba(30, 41, 59, 0.85);
-        border-color: rgba(148, 163, 184, 0.35);
-        color: #cbd5e1;
-        box-shadow: none;
-        cursor: not-allowed;
-      }
-    `;
-    document.head.appendChild(style);
   }
 
   function aplicarEstadoVisualNavbar() {
@@ -750,7 +704,7 @@
       link.setAttribute("aria-disabled", String(!permitido));
       if (!permitido) {
         link.dataset.bloqueado = "1";
-        link.title = "Acesso restrito para o seu perfil";
+        link.title = "🔒 Acesso restrito para o seu perfil";
       } else {
         delete link.dataset.bloqueado;
       }
@@ -1095,7 +1049,6 @@
     }
   }
 
-  injetarEstilosBloqueioVisual();
   aplicarEstadoVisualNavbar();
   sincronizarContadoresTotais();
   setText("footerUserName", usuarioAtual);
@@ -1529,7 +1482,7 @@
       : "";
 
     const btnAcessarHtml = bloqueado
-      ? `<span class="btn-primary-card btn-abrir-mod btn-bloqueado-acao" data-key="${escaparHtml(mod.key)}" aria-disabled="true" title="Acesso restrito">${svg("lock")} BLOQUEADO</span>`
+      ? `<span class="btn-primary-card btn-abrir-mod" data-key="${escaparHtml(mod.key)}" aria-disabled="true" title="Acesso restrito">${svg("lock")} BLOQUEADO</span>`
       : `<a href="${escaparHtml(hrefCard)}"
              ${isExterno ? 'target="_blank" rel="noopener noreferrer"' : ""}
              class="btn-primary-card btn-abrir-mod"
@@ -1540,7 +1493,7 @@
           </a>`;
 
     return `
-      <div class="card-3d-wrap ${bloqueado ? "card-bloqueado" : ""} ${escaparHtml(slotClass)}" data-slot-idx="${slotIdx}" data-mod-key="${escaparHtml(mod.key)}">
+      <div class="card-3d-wrap ${bloqueado ? "card-sem-acesso" : ""} ${escaparHtml(slotClass)}" data-slot-idx="${slotIdx}" data-mod-key="${escaparHtml(mod.key)}">
         <div class="card-surface" style="--relay-delay: ${relayDelay};">
           <div class="card-body">
             <div class="card-img-banner" style="background-image: url('${escaparHtml(mod.imagem)}');">
@@ -1687,6 +1640,7 @@
       const btnFav = e.target.closest(".btn-fav-card");
       if (btnFav) {
         e.stopPropagation();
+        if (wrap && wrap.classList.contains("card-sem-acesso")) return;
         const key = btnFav.getAttribute("data-fav-key");
         let favs = obterFavoritos();
         if (favs.includes(key)) favs = favs.filter(x => x !== key);
@@ -1747,7 +1701,7 @@
   }
 
   function aplicarTilt3D() {
-    document.querySelectorAll(".card-3d-wrap:not(.slot-left):not(.slot-right):not(.slot-hidden):not(.card-bloqueado)").forEach(wrap => {
+    document.querySelectorAll(".card-3d-wrap:not(.slot-left):not(.slot-right):not(.slot-hidden):not(.card-sem-acesso)").forEach(wrap => {
       const surface = wrap.querySelector(".card-surface");
       if (!surface || wrap.dataset.tiltBound) return;
       wrap.dataset.tiltBound = "1";

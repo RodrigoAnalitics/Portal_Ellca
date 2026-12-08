@@ -1415,7 +1415,7 @@ body.glow-paused .card-surface,
 body.glow-paused .card-surface::before { animation-play-state: paused !important; }
 
 /* ==========================================================================
-   7B. ESTADOS DE BLOQUEIO / SEM ACESSO NOS CARDS (TRANSPARENTE + CADEADO + FAIXA)
+   7B. ESTADOS DE BLOQUEIO / SEM ACESSO NOS CARDS (SEM ESCURECIMENTO + CADEADO + FAIXA)
    ========================================================================== */
 .card-3d-wrap.card-sem-acesso,
 .cards-track.mode-3d .card-3d-wrap.card-sem-acesso.slot-left,
@@ -1431,20 +1431,20 @@ body.glow-paused .card-surface::before { animation-play-state: paused !important
 .cards-track.mode-3d .card-3d-wrap.card-sem-acesso.slot-left .card-surface,
 .cards-track.mode-3d .card-3d-wrap.card-sem-acesso.slot-right .card-surface {
   animation: none !important;
-  opacity: 0.42 !important;
+  opacity: 1 !important;
   filter: none !important;
-  background: rgba(8, 13, 24, 0.34) !important;
-  backdrop-filter: blur(8px) saturate(110%) !important;
-  -webkit-backdrop-filter: blur(8px) saturate(110%) !important;
+  background: rgba(8, 13, 24, 0.62) !important;
+  backdrop-filter: blur(12px) saturate(120%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(120%) !important;
   border: 1px dashed rgba(226, 232, 240, 0.28) !important;
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35) !important;
   user-select: none !important;
 }
 
 .card-3d-wrap.card-sem-acesso .card-surface:hover {
-  opacity: 0.54 !important;
-  border-color: rgba(226, 232, 240, 0.42) !important;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45) !important;
+  opacity: 1 !important;
+  border-color: rgba(226, 232, 240, 0.28) !important;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35) !important;
 }
 
 .card-3d-wrap.card-sem-acesso .card-surface::before,
@@ -1456,6 +1456,12 @@ body.glow-paused .card-surface::before { animation-play-state: paused !important
 .card-3d-wrap.card-sem-acesso .btn-fav-card,
 .card-3d-wrap.card-sem-acesso .card-badge-tag {
   display: none !important;
+}
+
+.card-3d-wrap.card-sem-acesso .card-img-banner,
+.card-3d-wrap.card-sem-acesso:hover .card-img-banner {
+  filter: none !important;
+  opacity: 1 !important;
 }
 
 /* Faixa diagonal no canto superior esquerdo da foto */
@@ -1478,7 +1484,7 @@ body.glow-paused .card-surface::before { animation-play-state: paused !important
   pointer-events: none;
 }
 
-/* Cadeado centralizado no meio da foto */
+/* Cadeado centralizado no meio da foto (sem escurecimento) */
 .card-center-lock {
   position: absolute;
   inset: 0;
@@ -1486,9 +1492,9 @@ body.glow-paused .card-surface::before { animation-play-state: paused !important
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(4, 7, 14, 0.36);
-  backdrop-filter: blur(2.5px);
-  -webkit-backdrop-filter: blur(2.5px);
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   pointer-events: none;
 }
 
@@ -1500,8 +1506,8 @@ body.glow-paused .card-surface::before { animation-play-state: paused !important
   align-items: center;
   justify-content: center;
   color: #f8fafc;
-  background: rgba(15, 23, 42, 0.78);
-  border: 1px solid rgba(226, 232, 240, 0.42);
+  background: rgba(15, 23, 42, 0.84);
+  border: 1px solid rgba(226, 232, 240, 0.45);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 
@@ -1509,6 +1515,12 @@ body.glow-paused .card-surface::before { animation-play-state: paused !important
   width: 18px;
   height: 18px;
   stroke-width: 1.85;
+}
+
+.card-3d-wrap.card-sem-acesso:hover .card-center-lock,
+.card-3d-wrap.card-sem-acesso .card-center-lock::before,
+.card-3d-wrap.card-sem-acesso .card-center-lock::after {
+  content: none !important;
 }
 
 .card-3d-wrap.card-sem-acesso .btn-abrir-mod,

@@ -369,6 +369,22 @@
       urlDestino: "../gerencia/gerencia.html",
       itens: [
         {
+          {
+          titulo: "Almoxarifado EPI / EPC",
+          desc: "Controle gerencial de estoque, rupturas críticas, valor imobilizado e apoio de IA por família.",
+          classificacao: "OPERACIONAL",
+          badge: "OPERAÇÃO",
+          restrito: true,
+          icone: "shieldCheck",
+          imagem: "../imagens/almox_epi_epc.jpg",
+          kpiResumo: "Ativo · Estoque & IA",
+          recursos: [
+            "Monitoramento de ruptura e itens críticos",
+            "Capital imobilizado por família e SKU",
+            "Copiloto de IA para prioridades e compras"
+          ]
+        }
+        {
           titulo: "Dashboard Gerencial",
           desc: "Visão executiva consolidada com os principais KPIs estratégicos e resultados da operação.",
           classificacao: "EXECUTIVO",
@@ -393,6 +409,7 @@
           icone: "clipboardCheck",
           imagem: "../imagens/gerencia.jpg",
           kpiResumo: "Ativo · Contratos",
+          url: "../portal-dashboards/almox.epi_epc.html",
           recursos: [
             "Backlog e SLA global de OS",
             "Desempenho por contrato/região",

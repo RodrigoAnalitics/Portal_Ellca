@@ -848,7 +848,7 @@
           <span class="q-tip" data-q="rankingProduto">?</span>
         </div>
 
-        <div class="canvas-box" style="min-height:220px;">
+        <div class="canvas-box" style="min-height:280px;">
           <canvas id="chartRankingProduto"></canvas>
         </div>
 
@@ -1535,6 +1535,26 @@
       return g;
     }
 
+    function quebrarRotuloEixo(texto, maxChars = 14) {
+      const str = String(texto || "").trim();
+      if (str.length <= maxChars) return str;
+      const palavras = str.split(/\s+/);
+      const linhas = [];
+      let atual = "";
+      for (const p of palavras) {
+        if (!atual) {
+          atual = p;
+        } else if ((atual + " " + p).length <= maxChars) {
+          atual += " " + p;
+        } else {
+          linhas.push(atual);
+          atual = p;
+        }
+      }
+      if (atual) linhas.push(atual);
+      return linhas.length > 1 ? linhas : str;
+    }
+
     function renderizarGraficos(rankFamValor, rankProdutos, qtdRuptura, qtdCritico, qtdSaudavel, valorTotal) {
       const c = coresTema();
 
@@ -1544,7 +1564,7 @@
       charts.valorFam = new Chart(document.getElementById("chartValorFamilia"), {
         type: "bar",
         data: {
-          labels: rankFamValor.map(f => f.familia),
+          labels: rankFamValor.map(f => quebrarRotuloEixo(f.familia, 11)),
           datasets: [{
             label: "Valor Imobilizado (R$)",
             data: rankFamValor.map(f => Number(f.valor.toFixed(2))),
@@ -1578,7 +1598,7 @@
             }
           },
           scales: {
-            x: { grid: { display: false }, border: { display: false }, ticks: { color: c.muted, font: { size: 9.5, weight: "600" } } },
+            x: { grid: { display: false }, border: { display: false }, ticks: { color: c.muted, font: { size: 9.5, weight: "600" }, maxRotation: 0, minRotation: 0, autoSkip: false } },
             y: { grid: { display: false }, border: { display: false }, ticks: { color: c.muted, font: { size: 9.5 }, callback: v => fmtK(v) } }
           }
         }
@@ -1623,7 +1643,7 @@
       charts.rankFam = new Chart(document.getElementById("chartRankingFamilia"), {
         type: "bar",
         data: {
-          labels: rankFamValor.map(f => f.familia),
+          labels: rankFamValor.map(f => quebrarRotuloEixo(f.familia, 11)),
           datasets: [
             {
               label: "% do Capital (R$)",
@@ -1655,7 +1675,7 @@
             }
           },
           scales: {
-            x: { grid: { display: false }, border: { display: false }, ticks: { color: c.muted, font: { size: 9.5 } } },
+            x: { grid: { display: false }, border: { display: false }, ticks: { color: c.muted, font: { size: 9.5, weight: "600" }, maxRotation: 0, minRotation: 0, autoSkip: false } },
             y: { grid: { display: false }, border: { display: false }, ticks: { color: c.muted, font: { size: 9.5 }, callback: v => v + "%" } }
           }
         }
@@ -1666,7 +1686,10 @@
       charts.rankProd = new Chart(document.getElementById("chartRankingProduto"), {
         type: "bar",
         data: {
-          labels: top10.map(p => p.descricao.length > 26 ? p.descricao.slice(0, 26) + "…" : p.descricao),
+          labels: top10.map(p => {
+            const curto = p.descricao.length > 44 ? p.descricao.slice(0, 44) + "…" : p.descricao;
+            return quebrarRotuloEixo(curto, 22);
+          }),
           datasets: [{
             label: "Valor Total (R$)",
             data: top10.map(p => Number(p.valorTotal.toFixed(2))),

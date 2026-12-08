@@ -54,6 +54,9 @@
           classificacao: "EXECUTIVO",
           badge: "EXECUTIVO",
           badgeGold: true,
+          restrito: true,
+          perfisPermitidos: ["DIRETORIA", "GERENCIA"],
+          setoresPermitidos: ["EXECUTIVO", "GOVERNANCA"],
           icone: "crown",
           imagem: "../imagens/gerencia.jpg",
           kpiResumo: "Restrito · Diretoria",
@@ -478,8 +481,104 @@
   };
 
   // ------------------------------------------------------------------------
-  // 2. DETECTAR PÁGINA ATUAL E PREPARAR LISTA DE CARDS
+  // 2. DETECTAR PÁGINA ATUAL, PERMISSÕES E PREPARAR LISTA DE CARDS
   // ------------------------------------------------------------------------
+  function normalizarTokenAcesso(valor) {
+    return String(valor || "")
+      .trim()
+      .toUpperCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+  }
+
+  function parsearListaAcesso(chave) {
+    try {
+      const bruto = sessionStorage.getItem(chave) || localStorage.getItem(chave);
+      if (!bruto) return [];
+      const trimmed = bruto.trim();
+      if (trimmed.startsWith("[")) {
+        const parsed = JSON.parse(trimmed);
+        return Array.isArray(parsed) ? parsed.map(normalizarTokenAcesso).filter(Boolean) : [];
+      }
+      return trimmed.split(/[;,|]/).map(normalizarTokenAcesso).filter(Boolean);
+    } catch {
+      return [];
+    }
+  }
+
+  const REGRAS_ACESSO_CFG = CFG_GLOBAL.regrasAcesso || {};
+  const PERFIS_ACESSO_TOTAL = new Set(
+    (REGRAS_ACESSO_CFG.perfisAcessoTotal || ["ADMIN", "ADMINISTRADOR", "DIRETORIA", "MASTER"])
+      .map(normalizarTokenAcesso)
+  );
+
+  function obterContextoPermissoesUsuario() {
+    let perfil = "";
+    try {
+      perfil = sessionStorage.getItem("ellca_user_perfil")
+        || sessionStorage.getItem("ellca_user_role")
+        || localStorage.getItem("ellca_user_perfil")
+        || (CFG_GLOBAL.usuarioPadrao && CFG_GLOBAL.usuarioPadrao.perfil)
+        || "";
+    } catch {}
+
+    const setores = new Set([
+      ...parsearListaAcesso("ellca_user_setores"),
+      ...(Array.isArray(CFG_GLOBAL.usuarioPadrao?.setores)
+        ? CFG_GLOBAL.usuarioPadrao.setores.map(normalizarTokenAcesso)
+        : [])
+    ].filter(Boolean));
+
+    const cardsPermitidos = new Set([
+      ...parsearListaAcesso("ellca_cards_permitidos"),
+      ...(Array.isArray(CFG_GLOBAL.usuarioPadrao?.cardsPermitidos)
+        ? CFG_GLOBAL.usuarioPadrao.cardsPermitidos.map(normalizarTokenAcesso)
+        : [])
+    ].filter(Boolean));
+
+    const perfilNorm = normalizarTokenAcesso(perfil);
+    const acessoIrrestrito = PERFIS_ACESSO_TOTAL.has(perfilNorm) || setores.has("TODOS") || setores.has("*");
+
+    return {
+      perfil: perfilNorm,
+      setores,
+      cardsPermitidos,
+      acessoIrrestrito
+    };
+  }
+
+  function usuarioTemAcessoAoCard(mod) {
+    if (!mod) return false;
+    const ctx = obterContextoPermissoesUsuario();
+    if (ctx.acessoIrrestrito) return true;
+
+    const keyNorm = normalizarTokenAcesso(mod.key);
+    const tituloNorm = normalizarTokenAcesso(mod.titulo);
+    const classNorm = normalizarTokenAcesso(mod.classificacao || mod.categoria);
+
+    if (ctx.cardsPermitidos.has(keyNorm) || ctx.cardsPermitidos.has(tituloNorm)) {
+      return true;
+    }
+
+    const setoresExigidos = Array.isArray(mod.setoresPermitidos)
+      ? mod.setoresPermitidos.map(normalizarTokenAcesso).filter(Boolean)
+      : [];
+
+    const perfisExigidos = Array.isArray(mod.perfisPermitidos)
+      ? mod.perfisPermitidos.map(normalizarTokenAcesso).filter(Boolean)
+      : [];
+
+    // Se o usuário possui lista explícita de setores e o card não exige setor/perfil diferente,
+    // valida contra os setores do usuário quando o card exigir restrição explicita.
+    const temRestricaoExplicita = Boolean(mod.restrito) || setoresExigidos.length > 0 || perfisExigidos.length > 0;
+    if (!temRestricaoExplicita) return true;
+
+    const bateSetor = setoresExigidos.some(s => ctx.setores.has(s)) || (!setoresExigidos.length && classNorm && ctx.setores.has(classNorm));
+    const batePerfil = Boolean(ctx.perfil) && perfisExigidos.includes(ctx.perfil);
+
+    return bateSetor || batePerfil;
+  }
+
   function detectarPaginaAtual() {
     const attrBody = (document.body.dataset.clone || document.body.dataset.pagina || "").trim().toLowerCase();
     if (PAGINAS_CONFIG[attrBody]) return attrBody;
@@ -553,6 +652,9 @@
         desc,
         kpiResumo: obj.kpiResumo || `Ativo · ${classificacao}`,
         url: obj.url || CFG_PAGINA.urlDestino,
+        restrito: Boolean(obj.restrito),
+        setoresPermitidos: Array.isArray(obj.setoresPermitidos) ? obj.setoresPermitidos : [],
+        perfisPermitidos: Array.isArray(obj.perfisPermitidos) ? obj.perfisPermitidos : [],
         searchTags: obj.searchTags || `${titulo} ${classificacao} ${badge} ${desc} ${PAGINA_KEY}`,
         recursos: Array.isArray(obj.recursos) && obj.recursos.length
           ? obj.recursos
@@ -565,7 +667,8 @@
     });
   }
 
-  const MODULOS_ATUAIS = montarListaCardsDaPagina();
+  const MODULOS_TODOS = montarListaCardsDaPagina();
+  const MODULOS_ATUAIS = MODULOS_TODOS.filter(usuarioTemAcessoAoCard);
   const MODULOS_POR_KEY = new Map(MODULOS_ATUAIS.map(m => [m.key, m]));
   const TOTAL_CARDS_PAGINA = MODULOS_ATUAIS.length;
 
@@ -702,6 +805,8 @@
       sessionStorage.removeItem("ellca_auth");
       sessionStorage.removeItem("ellca_user_name");
       sessionStorage.removeItem("ellca_user_setores");
+      sessionStorage.removeItem("ellca_user_perfil");
+      sessionStorage.removeItem("ellca_user_role");
       sessionStorage.removeItem("ellca_navbar_permitido");
       sessionStorage.removeItem("ellca_cards_permitidos");
       sessionStorage.removeItem("ellca_tab_history");
@@ -910,7 +1015,6 @@
   const avatarEl = byId("userAvatarInitials");
   if (avatarEl) avatarEl.title = usuarioAtual;
 
-  // Ajuste compatível com <button id="btnFooterSupport">Suporte</button> (sem perder o ícone)
   const btnFooterSupport = byId("btnFooterSupport");
   if (btnFooterSupport) {
     btnFooterSupport.addEventListener("click", async () => {
@@ -1141,7 +1245,6 @@
       const oculto = document.body.classList.contains("menu-hidden");
       setHtml("iconToggleMenuWrap", svg(oculto ? "menu" : "eyeOff"));
 
-      // Injeta lupa direto no #searchBoxWrap do HTML (sem precisar de span extra)
       const searchBoxWrap = byId("searchBoxWrap");
       if (searchBoxWrap) {
         const lupaAntiga = searchBoxWrap.querySelector("svg.ico-svg");
@@ -1149,7 +1252,6 @@
         searchBoxWrap.insertAdjacentHTML("afterbegin", svg("search"));
       }
 
-      // Injeta teclado direto no #kbdHintEl do HTML (sem precisar de span extra)
       const kbdHintEl = byId("kbdHintEl");
       if (kbdHintEl) {
         const kbdAntigo = kbdHintEl.querySelector("svg.ico-svg");
@@ -1236,7 +1338,7 @@
   // 10. FAVORITOS, FILTROS, RITMO DE GIRO 360° E NAVEGAÇÃO DOS CARDS
   // ------------------------------------------------------------------------
   function navegarParaModulo(mod) {
-    if (!mod) return;
+    if (!mod || !usuarioTemAcessoAoCard(mod)) return;
     const destino = resolverCaminhoPaginaPortal(mod.url);
     if (!destino || destino === "#") {
       abrirDrawerDetalhes(mod.key);
@@ -1277,6 +1379,7 @@
     const favSet = new Set(obterFavoritos());
 
     return MODULOS_ATUAIS
+      .filter(usuarioTemAcessoAoCard)
       .map((mod, idx) => ({ ...mod, origIdx: idx }))
       .filter(mod => {
         const okCat = categoriaAtiva === "TODOS" || mod.categoria === categoriaAtiva;
@@ -1405,12 +1508,19 @@
 
     if (totalFiltrado === 0) {
       assinaturaDomAtual = "vazio";
+      const msgVazio = TOTAL_CARDS_PAGINA === 0
+        ? "Nenhum card disponível para o seu perfil ou setor atual."
+        : "Nenhum card encontrado para o filtro atual.";
+      const subVazio = TOTAL_CARDS_PAGINA === 0
+        ? "Verifique suas permissões de acesso ou contate o administrador."
+        : "Limpe a busca ou altere a categoria selecionada.";
+
       cardsWrapper.innerHTML = `
         <div class="card-3d-wrap" style="grid-column: 1 / -1; position: relative; height: auto; max-height: none; max-width: 100%;">
           <div class="card-surface">
             <div class="card-body" style="text-align:center; padding:24px; min-height:160px;">
-              <strong style="color:#7dd3fc; font-size:15px;">Nenhum card encontrado para o filtro atual.</strong>
-              <span style="font-size:12px; color:#94a3b8; margin-top:4px;">Limpe a busca ou altere a categoria selecionada.</span>
+              <strong style="color:#7dd3fc; font-size:15px;">${escaparHtml(msgVazio)}</strong>
+              <span style="font-size:12px; color:#94a3b8; margin-top:4px;">${escaparHtml(subVazio)}</span>
             </div>
           </div>
         </div>
@@ -1511,10 +1621,15 @@
       const linkAbrir = e.target.closest(".btn-abrir-mod");
       if (linkAbrir) {
         e.stopPropagation();
+        const mod = MODULOS_POR_KEY.get(linkAbrir.getAttribute("data-key"));
+        if (!mod || !usuarioTemAcessoAoCard(mod)) {
+          e.preventDefault();
+          return;
+        }
         const href = linkAbrir.getAttribute("href") || "";
         if (!href || href === "#") {
           e.preventDefault();
-          abrirDrawerDetalhes(linkAbrir.getAttribute("data-key"));
+          abrirDrawerDetalhes(mod.key);
           return;
         }
         if (!/^https?:\/\//i.test(href)) {
@@ -1562,7 +1677,7 @@
   // ------------------------------------------------------------------------
   function abrirDrawerDetalhes(key) {
     const mod = MODULOS_POR_KEY.get(key);
-    if (!mod) return;
+    if (!mod || !usuarioTemAcessoAoCard(mod)) return;
     itemAtualDrawer = mod;
     const rotaResolvida = resolverCaminhoPaginaPortal(mod.url);
 

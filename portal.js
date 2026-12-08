@@ -650,7 +650,6 @@
 
     if (perm.acessoTotal) return true;
 
-    // Se há lista explícita de cards no login.html, ela manda no que o card pode exibir
     if (Array.isArray(perm.cards)) {
       if (perm.cards.length === 0) return false;
 
@@ -670,7 +669,6 @@
       return candidatosCard.some(cand => tokensPermitidos.has(cand));
     }
 
-    // Fallback por setor quando ellca_cards_permitidos não existir na sessão
     if (Array.isArray(perm.setores) && perm.setores.length > 0) {
       const setorCard = normAcesso(mod.classificacao || mod.categoria);
       return perm.setores.includes(setorCard);
@@ -679,18 +677,82 @@
     return !mod.restrito;
   }
 
-  function aplicarPermissoesNavbar() {
+  function usuarioTemAcessoAoLinkNavbar(href) {
     const perm = obterPermissoesSessao();
-    if (perm.acessoTotal || !Array.isArray(perm.navbar) || perm.navbar.includes("*")) return;
-
+    if (perm.acessoTotal || !Array.isArray(perm.navbar) || perm.navbar.includes("*")) {
+      return true;
+    }
+    const arq = normAcesso(String(href || "").split("/").pop().split("?")[0]);
+    if (!arq) return true;
     const permitidosSet = new Set(perm.navbar.map(n => normAcesso(String(n).split("/").pop())));
+    return permitidosSet.has(arq);
+  }
+
+  function injetarEstilosBloqueioVisual() {
+    if (document.getElementById("ellca-bloqueio-visual-style")) return;
+    const style = document.createElement("style");
+    style.id = "ellca-bloqueio-visual-style";
+    style.textContent = `
+      .top-nav-link.nav-bloqueado {
+        filter: grayscale(100%) contrast(0.9);
+        opacity: 0.42;
+        cursor: not-allowed;
+        border-style: dashed;
+      }
+      .top-nav-link.nav-bloqueado:hover {
+        color: #94a3b8;
+        border-color: rgba(148, 163, 184, 0.35);
+        background: rgba(5, 12, 26, 0.55);
+      }
+      .card-3d-wrap.card-bloqueado .card-surface {
+        filter: grayscale(100%) contrast(0.92);
+        opacity: 0.52;
+      }
+      .card-3d-wrap.card-bloqueado:hover .card-surface {
+        opacity: 0.62;
+      }
+      .card-lock-badge {
+        position: absolute;
+        bottom: 8px;
+        left: 10px;
+        z-index: 4;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 3px 8px;
+        border-radius: 999px;
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        color: #e2e8f0;
+        background: rgba(15, 23, 42, 0.88);
+        border: 1px solid rgba(203, 213, 225, 0.35);
+        backdrop-filter: blur(6px);
+      }
+      .card-3d-wrap.card-bloqueado .btn-primary-card.btn-bloqueado-acao {
+        background: rgba(30, 41, 59, 0.85);
+        border-color: rgba(148, 163, 184, 0.35);
+        color: #cbd5e1;
+        box-shadow: none;
+        cursor: not-allowed;
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
+  function aplicarEstadoVisualNavbar() {
     document.querySelectorAll(".top-nav-link").forEach(link => {
       const href = link.getAttribute("href") || "";
-      if (!href || href.startsWith("#")) return;
-      const arq = normAcesso(href.split("/").pop().split("?")[0]);
-      if (!arq) return;
-      if (!permitidosSet.has(arq)) {
-        link.style.display = "none";
+      if (!href || href.startsWith("#") || href.startsWith("javascript:")) return;
+      const permitido = usuarioTemAcessoAoLinkNavbar(href);
+      link.classList.toggle("nav-bloqueado", !permitido);
+      link.setAttribute("aria-disabled", String(!permitido));
+      if (!permitido) {
+        link.dataset.bloqueado = "1";
+        link.title = "Acesso restrito para o seu perfil";
+      } else {
+        delete link.dataset.bloqueado;
       }
     });
   }
@@ -844,6 +906,7 @@
   // ------------------------------------------------------------------------
   const SVG_MAP = {
     info: '<svg class="ico-svg" viewBox="0 0 24 24"><circle class="ico-fill-soft" cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="9.5"/><path d="M12 16.2v-4.6"/><circle cx="12" cy="8.2" r="1.15" fill="currentColor" stroke="none"/></svg>',
+    lock: '<svg class="ico-svg" viewBox="0 0 24 24"><rect class="ico-fill-soft" x="4.5" y="10.5" width="15" height="10.5" rx="2.2"/><rect x="4.5" y="10.5" width="15" height="10.5" rx="2.2"/><path d="M8 10.5V7.2a4 4 0 0 1 8 0v3.3"/></svg>',
     star: '<svg class="ico-svg" viewBox="0 0 24 24"><polygon points="12 2.4 15.05 8.58 21.85 9.56 16.92 14.36 18.08 21.14 12 17.94 5.92 21.14 7.08 14.36 2.15 9.56 8.95 8.58 12 2.4"/></svg>',
     starFilled: '<svg class="ico-svg" viewBox="0 0 24 24"><polygon class="ico-fill-med" points="12 2.4 15.05 8.58 21.85 9.56 16.92 14.36 18.08 21.14 12 17.94 5.92 21.14 7.08 14.36 2.15 9.56 8.95 8.58 12 2.4"/><polygon points="12 2.4 15.05 8.58 21.85 9.56 16.92 14.36 18.08 21.14 12 17.94 5.92 21.14 7.08 14.36 2.15 9.56 8.95 8.58 12 2.4"/></svg>',
     pin: '<svg class="ico-svg" viewBox="0 0 24 24"><path class="ico-fill-soft" d="M20.5 10c0 6.8-8.5 12.2-8.5 12.2S3.5 16.8 3.5 10a8.5 8.5 0 0 1 17 0z"/><path d="M20.5 10c0 6.8-8.5 12.2-8.5 12.2S3.5 16.8 3.5 10a8.5 8.5 0 0 1 17 0z"/><circle cx="12" cy="10" r="2.8"/></svg>',
@@ -895,7 +958,7 @@
   const SITE_ICON_CDN = "https://unpkg.com/lucide-static@0.469.0/icons/";
   const LUCIDE_CACHE_KEY = "ellca_lucide_svg_cache_v1";
   const LUCIDE_NAME_MAP = {
-    info: "info", star: "star", starFilled: "star", pin: "map-pin",
+    info: "info", lock: "lock", star: "star", starFilled: "star", pin: "map-pin",
     sun: "sun", moon: "moon", cloudSun: "cloud-sun", cloud: "cloud",
     rain: "cloud-rain", bolt: "zap", checkCircle: "circle-check", check: "check",
     rocket: "rocket", arrowLeft: "arrow-left", layers: "layers",
@@ -1024,20 +1087,16 @@
   const detailsBackdrop = byId("detailsBackdrop");
   const detailsDrawer = byId("detailsDrawer");
 
-  function obterTotalCardsPermitidos() {
-    return MODULOS_ATUAIS.filter(usuarioTemAcessoAoCard).length;
-  }
-
   function sincronizarContadoresTotais() {
-    const totalPermitido = obterTotalCardsPermitidos();
-    setText("catTodosCount", totalPermitido);
+    setText("catTodosCount", TOTAL_CARDS_PAGINA);
     const totalEl = byId("heroTotalModulos");
     if (totalEl) {
-      totalEl.textContent = `${totalPermitido} ${totalPermitido === 1 ? "Card" : "Cards"}`;
+      totalEl.textContent = `${TOTAL_CARDS_PAGINA} ${TOTAL_CARDS_PAGINA === 1 ? "Card" : "Cards"}`;
     }
   }
 
-  aplicarPermissoesNavbar();
+  injetarEstilosBloqueioVisual();
+  aplicarEstadoVisualNavbar();
   sincronizarContadoresTotais();
   setText("footerUserName", usuarioAtual);
   setText("userAvatarInitials", obterIniciais(usuarioAtual));
@@ -1195,6 +1254,11 @@
     link.addEventListener("click", (e) => {
       const href = link.getAttribute("href") || "";
       if (!href || href === "#" || href.startsWith("#") || href.startsWith("javascript:")) {
+        e.preventDefault();
+        alternarMenuSuspensoMobile(false);
+        return;
+      }
+      if (!usuarioTemAcessoAoLinkNavbar(href)) {
         e.preventDefault();
         alternarMenuSuspensoMobile(false);
         return;
@@ -1408,8 +1472,7 @@
     const favSet = new Set(obterFavoritos());
 
     return MODULOS_ATUAIS
-      .map((mod, idx) => ({ ...mod, origIdx: idx }))
-      .filter(usuarioTemAcessoAoCard)
+      .map((mod, idx) => ({ ...mod, origIdx: idx, temAcesso: usuarioTemAcessoAoCard(mod) }))
       .filter(mod => {
         const okCat = categoriaAtiva === "TODOS" || mod.categoria === categoriaAtiva;
         const okFav = !somenteFavoritos || favSet.has(mod.key);
@@ -1417,6 +1480,7 @@
         return okCat && okFav && okBusca;
       })
       .sort((a, b) => {
+        if (a.temAcesso !== b.temAcesso) return a.temAcesso ? -1 : 1;
         const aFav = favSet.has(a.key) ? 0 : 1;
         const bFav = favSet.has(b.key) ? 0 : 1;
         return aFav !== bFav ? aFav - bFav : a.origIdx - b.origIdx;
@@ -1456,18 +1520,34 @@
   // ------------------------------------------------------------------------
   function criarHtmlCard(mod, favSet, slotIdx = 0, slotClass = "", duracaoVoltaSeg = 3.2) {
     const isFav = favSet.has(mod.key);
+    const bloqueado = mod.temAcesso === false;
     const relayDelay = `${(slotIdx * duracaoVoltaSeg).toFixed(2)}s`;
-    const hrefCard = resolverCaminhoPaginaPortal(mod.url) || "#";
-    const isExterno = /^https?:\/\//i.test(hrefCard);
+    const hrefCard = bloqueado ? "#bloqueado" : (resolverCaminhoPaginaPortal(mod.url) || "#");
+    const isExterno = !bloqueado && /^https?:\/\//i.test(hrefCard);
+    const lockBadgeHtml = bloqueado
+      ? `<span class="card-lock-badge" title="Acesso restrito para o seu perfil">${svg("lock")} BLOQUEADO</span>`
+      : "";
+
+    const btnAcessarHtml = bloqueado
+      ? `<span class="btn-primary-card btn-abrir-mod btn-bloqueado-acao" data-key="${escaparHtml(mod.key)}" aria-disabled="true" title="Acesso restrito">${svg("lock")} BLOQUEADO</span>`
+      : `<a href="${escaparHtml(hrefCard)}"
+             ${isExterno ? 'target="_blank" rel="noopener noreferrer"' : ""}
+             class="btn-primary-card btn-abrir-mod"
+             data-key="${escaparHtml(mod.key)}"
+             style="text-decoration: none;"
+             title="Acessar ${escaparHtml(mod.titulo)}">
+            ACESSAR ${svg("rocket")}
+          </a>`;
 
     return `
-      <div class="card-3d-wrap ${escaparHtml(slotClass)}" data-slot-idx="${slotIdx}" data-mod-key="${escaparHtml(mod.key)}">
+      <div class="card-3d-wrap ${bloqueado ? "card-bloqueado" : ""} ${escaparHtml(slotClass)}" data-slot-idx="${slotIdx}" data-mod-key="${escaparHtml(mod.key)}">
         <div class="card-surface" style="--relay-delay: ${relayDelay};">
           <div class="card-body">
             <div class="card-img-banner" style="background-image: url('${escaparHtml(mod.imagem)}');">
               <span class="card-badge-tag ${mod.badgeGold ? "gold" : ""}">
                 ${escaparHtml(mod.badge)} ${svg(mod.icone)}
               </span>
+              ${lockBadgeHtml}
               <button type="button" class="btn-fav-card ${isFav ? "favorited" : ""}" data-fav-key="${escaparHtml(mod.key)}" title="Fixar nos favoritos" aria-label="Fixar nos favoritos">
                 ${isFav ? svg("starFilled") : svg("star")}
               </button>
@@ -1485,14 +1565,7 @@
 
             <div class="card-actions-stack">
               <div class="acessar-line">
-                <a href="${escaparHtml(hrefCard)}"
-                   ${isExterno ? 'target="_blank" rel="noopener noreferrer"' : ""}
-                   class="btn-primary-card btn-abrir-mod"
-                   data-key="${escaparHtml(mod.key)}"
-                   style="text-decoration: none;"
-                   title="Acessar ${escaparHtml(mod.titulo)}">
-                  ACESSAR ${svg("rocket")}
-                </a>
+                ${btnAcessarHtml}
                 <button type="button" class="btn-info-aba btn-detalhes-mod" data-key="${escaparHtml(mod.key)}" title="Ver detalhes na barra lateral" aria-label="Ver detalhes na barra lateral">
                   ${svg("info")}
                 </button>
@@ -1511,7 +1584,6 @@
     if (!cardsWrapper) return;
     sincronizarContadoresTotais();
 
-    const totalPermitido = obterTotalCardsPermitidos();
     const itens = obterItensFiltrados();
     const totalFiltrado = itens.length;
     const duracaoVoltaSeg = obterDuracaoVoltaSegundos();
@@ -1533,7 +1605,7 @@
     const nomeModo = modoVisualizacao === "3d" ? "CARROSSEL 3D" : (modoVisualizacao === "grade" ? "MODO GRADE" : "MODO CARROSSEL");
     setHtml(
       "carouselStatusLabel",
-      `${svg("layers")} EXIBINDO ${totalFiltrado} DE ${totalPermitido} CARDS · ${escaparHtml(PAGINA_KEY.toUpperCase())} · ${nomeModo}`
+      `${svg("layers")} EXIBINDO ${totalFiltrado} DE ${TOTAL_CARDS_PAGINA} CARDS · ${escaparHtml(PAGINA_KEY.toUpperCase())} · ${nomeModo}`
     );
 
     if (totalFiltrado === 0) {
@@ -1542,8 +1614,8 @@
         <div class="card-3d-wrap" style="grid-column: 1 / -1; position: relative; height: auto; max-height: none; max-width: 100%;">
           <div class="card-surface">
             <div class="card-body" style="text-align:center; padding:24px; min-height:160px;">
-              <strong style="color:#7dd3fc; font-size:15px;">Nenhum card encontrado para o filtro ou permissão atual.</strong>
-              <span style="font-size:12px; color:#94a3b8; margin-top:4px;">Limpe a busca, altere a categoria ou verifique suas permissões.</span>
+              <strong style="color:#7dd3fc; font-size:15px;">Nenhum card encontrado para o filtro atual.</strong>
+              <span style="font-size:12px; color:#94a3b8; margin-top:4px;">Limpe a busca ou altere a categoria selecionada.</span>
             </div>
           </div>
         </div>
@@ -1559,7 +1631,7 @@
     if (modoVisualizacao === "3d") {
       const prevIdx = (indiceCarrossel - 1 + totalFiltrado) % totalFiltrado;
       const nextIdx = (indiceCarrossel + 1) % totalFiltrado;
-      const novaAssinatura = `3d|${totalPermitido}|${modoIconeAtivo}|${duracaoVoltaSeg}|${itens.map(i => i.key).join(",")}|${favs.join(",")}`;
+      const novaAssinatura = `3d|${modoIconeAtivo}|${duracaoVoltaSeg}|${itens.map(i => `${i.key}:${i.temAcesso ? 1 : 0}`).join(",")}|${favs.join(",")}`;
 
       if (!forcarRebuild && assinaturaDomAtual === novaAssinatura) {
         cardsWrapper.querySelectorAll(".card-3d-wrap[data-slot-idx]").forEach((wrap, idx) => {
@@ -1582,7 +1654,7 @@
         aplicarTilt3D();
       }
     } else if (modoVisualizacao === "grade") {
-      const novaAssinatura = `grade|${totalPermitido}|${modoIconeAtivo}|${duracaoVoltaSeg}|${itens.map(i => i.key).join(",")}|${favs.join(",")}`;
+      const novaAssinatura = `grade|${modoIconeAtivo}|${duracaoVoltaSeg}|${itens.map(i => `${i.key}:${i.temAcesso ? 1 : 0}`).join(",")}|${favs.join(",")}`;
       if (forcarRebuild || assinaturaDomAtual !== novaAssinatura) {
         assinaturaDomAtual = novaAssinatura;
         cardsWrapper.innerHTML = itens.map((item, i) => criarHtmlCard(item, favSet, i, "", duracaoVoltaSeg)).join("");
@@ -1592,7 +1664,7 @@
       const listaExibida = [];
       for (let i = 0; i < qtdVisivel; i++) listaExibida.push(itens[(indiceCarrossel + i) % totalFiltrado]);
       document.documentElement.style.setProperty("--card-count", Math.max(1, listaExibida.length));
-      const novaAssinatura = `carrossel|${totalPermitido}|${modoIconeAtivo}|${duracaoVoltaSeg}|${listaExibida.map(i => i.key).join(",")}|${favs.join(",")}`;
+      const novaAssinatura = `carrossel|${modoIconeAtivo}|${duracaoVoltaSeg}|${listaExibida.map(i => `${i.key}:${i.temAcesso ? 1 : 0}`).join(",")}|${favs.join(",")}`;
       if (forcarRebuild || assinaturaDomAtual !== novaAssinatura) {
         assinaturaDomAtual = novaAssinatura;
         cardsWrapper.innerHTML = listaExibida.map((item, i) => criarHtmlCard(item, favSet, i, "", duracaoVoltaSeg)).join("");
@@ -1650,7 +1722,7 @@
           return;
         }
         const href = linkAbrir.getAttribute("href") || "";
-        if (!href || href === "#") {
+        if (!href || href === "#" || href === "#bloqueado") {
           e.preventDefault();
           abrirDrawerDetalhes(mod.key);
           return;
@@ -1675,7 +1747,7 @@
   }
 
   function aplicarTilt3D() {
-    document.querySelectorAll(".card-3d-wrap:not(.slot-left):not(.slot-right):not(.slot-hidden)").forEach(wrap => {
+    document.querySelectorAll(".card-3d-wrap:not(.slot-left):not(.slot-right):not(.slot-hidden):not(.card-bloqueado)").forEach(wrap => {
       const surface = wrap.querySelector(".card-surface");
       if (!surface || wrap.dataset.tiltBound) return;
       wrap.dataset.tiltBound = "1";
@@ -1700,32 +1772,35 @@
   // ------------------------------------------------------------------------
   function abrirDrawerDetalhes(key) {
     const mod = MODULOS_POR_KEY.get(key);
-    if (!mod || !usuarioTemAcessoAoCard(mod)) return;
-    itemAtualDrawer = mod;
+    if (!mod) return;
+    const permitido = usuarioTemAcessoAoCard(mod);
+    itemAtualDrawer = permitido ? mod : null;
     const rotaResolvida = resolverCaminhoPaginaPortal(mod.url);
 
     setText("drawerModTitulo", mod.titulo);
     setText("drawerModDesc", mod.desc);
     setText("drawerModCat", mod.classificacao || mod.categoria);
     setText("drawerModKpi", mod.kpiResumo);
-    setText("drawerModRota", rotaResolvida || mod.url);
+    setText("drawerModRota", permitido ? (rotaResolvida || mod.url) : "Acesso restrito");
 
     const permEl = byId("drawerModPerm");
     if (permEl) {
-      permEl.textContent = "DISPONÍVEL";
-      permEl.style.color = "#34d399";
+      permEl.textContent = permitido ? "DISPONÍVEL" : "BLOQUEADO";
+      permEl.style.color = permitido ? "#34d399" : "#f87171";
     }
 
     setHtml("drawerModRecursos", (mod.recursos || []).map(rec => `
-      <li><span>${escaparHtml(rec)}</span><span style="color:#38bdf8;">${svg("check")}</span></li>
+      <li><span>${escaparHtml(rec)}</span><span style="color:${permitido ? "#38bdf8" : "#64748b"};">${svg(permitido ? "check" : "lock")}</span></li>
     `).join(""));
 
     const btnDrawer = byId("btnDrawerAcessar");
     if (btnDrawer) {
-      btnDrawer.disabled = false;
-      btnDrawer.style.opacity = "1";
-      btnDrawer.style.pointerEvents = "auto";
-      btnDrawer.innerHTML = `ACESSAR MÓDULO ${svg("rocket")}`;
+      btnDrawer.disabled = !permitido;
+      btnDrawer.style.opacity = permitido ? "1" : "0.55";
+      btnDrawer.style.pointerEvents = permitido ? "auto" : "none";
+      btnDrawer.innerHTML = permitido
+        ? `ACESSAR MÓDULO ${svg("rocket")}`
+        : `${svg("lock")} ACESSO RESTRITO`;
     }
 
     if (detailsBackdrop) detailsBackdrop.classList.add("open");
@@ -1749,7 +1824,7 @@
   const btnDrawerAcessar = byId("btnDrawerAcessar");
   if (btnDrawerAcessar) {
     btnDrawerAcessar.addEventListener("click", () => {
-      if (itemAtualDrawer) {
+      if (itemAtualDrawer && usuarioTemAcessoAoCard(itemAtualDrawer)) {
         const mod = itemAtualDrawer;
         fecharDrawerDetalhes();
         navegarParaModulo(mod);

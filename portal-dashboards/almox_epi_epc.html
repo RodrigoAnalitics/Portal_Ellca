@@ -318,7 +318,7 @@
       font-size: 10.5px; font-weight: 800; text-transform: uppercase;
       color: var(--text-muted); margin-bottom: 8px;
     }
-    .canvas-box { position: relative; flex: 1; min-height: 250px; width: 100%; }
+    .canvas-box { position: relative; flex: 1; min-height: 290px; width: 100%; }
 
     /* COPILOTO GERENCIAL COM IA */
     .ai-badge-active {
@@ -818,7 +818,7 @@
           <span class="q-tip" data-q="rankingFamilia">?</span>
         </div>
 
-        <div class="canvas-box" style="min-height:220px;">
+        <div class="canvas-box" style="min-height:280px;">
           <canvas id="chartRankingFamilia"></canvas>
         </div>
 
@@ -1560,32 +1560,36 @@
 
       Object.values(charts).forEach(ch => ch && ch.destroy());
 
-      /* 1. VALOR IMOBILIZADO POR FAMÍLIA (SEM LINHAS) */
+      /* 1. VALOR IMOBILIZADO POR FAMÍLIA (HORIZONTAL PARA ZERO SOBREPOSIÇÃO) */
       charts.valorFam = new Chart(document.getElementById("chartValorFamilia"), {
         type: "bar",
         data: {
-          labels: rankFamValor.map(f => quebrarRotuloEixo(f.familia, 11)),
+          labels: rankFamValor.map(f => quebrarRotuloEixo(f.familia, 15)),
           datasets: [{
             label: "Valor Imobilizado (R$)",
             data: rankFamValor.map(f => Number(f.valor.toFixed(2))),
-            backgroundColor: (ctx) => gradVertical(ctx, "#38bdf8", "#1d4ed8"),
-            borderRadius: 8,
-            borderSkipped: false
+            backgroundColor: (ctx) => gradHorizontal(ctx, "#38bdf8", "#1d4ed8"),
+            borderRadius: 7,
+            borderSkipped: false,
+            barPercentage: 0.72,
+            categoryPercentage: 0.82
           }]
         },
         options: {
+          indexAxis: "y",
           responsive: true,
           maintainAspectRatio: false,
           animation: { duration: 650, easing: "easeOutQuart" },
-          layout: { padding: { top: 22 } },
+          layout: { padding: { right: 64 } },
           plugins: {
             legend: { display: false },
             datalabels: {
               display: () => rotulosAtivos,
               anchor: "end",
-              align: "top",
+              align: "right",
+              offset: 6,
               color: c.texto,
-              font: { size: 9.5, weight: "800" },
+              font: { size: 10, weight: "800" },
               formatter: (v) => fmtK(v)
             },
             tooltip: {
@@ -1598,8 +1602,8 @@
             }
           },
           scales: {
-            x: { grid: { display: false }, border: { display: false }, ticks: { color: c.muted, font: { size: 9.5, weight: "600" }, maxRotation: 0, minRotation: 0, autoSkip: false } },
-            y: { grid: { display: false }, border: { display: false }, ticks: { color: c.muted, font: { size: 9.5 }, callback: v => fmtK(v) } }
+            x: { grid: { display: false }, border: { display: false }, ticks: { color: c.muted, font: { size: 9.5 }, callback: v => fmtK(v) } },
+            y: { grid: { display: false }, border: { display: false }, ticks: { color: c.texto, font: { size: 10, weight: "700" }, autoSkip: false } }
           }
         }
       });
@@ -1639,44 +1643,46 @@
         }
       });
 
-      /* 3. RANKING POR FAMÍLIA (% CAPITAL E % QUANTIDADE) */
+      /* 3. RANKING POR FAMÍLIA (% CAPITAL E % QUANTIDADE - HORIZONTAL) */
       charts.rankFam = new Chart(document.getElementById("chartRankingFamilia"), {
         type: "bar",
         data: {
-          labels: rankFamValor.map(f => quebrarRotuloEixo(f.familia, 11)),
+          labels: rankFamValor.map(f => quebrarRotuloEixo(f.familia, 15)),
           datasets: [
             {
               label: "% do Capital (R$)",
               data: rankFamValor.map(f => Number(f.pctValor.toFixed(1))),
-              backgroundColor: (ctx) => gradVertical(ctx, "#34d399", "#059669"),
-              borderRadius: 6
+              backgroundColor: (ctx) => gradHorizontal(ctx, "#34d399", "#059669"),
+              borderRadius: 5
             },
             {
               label: "% das Unidades",
               data: rankFamValor.map(f => Number(f.pctQtd.toFixed(1))),
-              backgroundColor: (ctx) => gradVertical(ctx, "#60a5fa", "#2563eb"),
-              borderRadius: 6
+              backgroundColor: (ctx) => gradHorizontal(ctx, "#60a5fa", "#2563eb"),
+              borderRadius: 5
             }
           ]
         },
         options: {
+          indexAxis: "y",
           responsive: true,
           maintainAspectRatio: false,
-          layout: { padding: { top: 20 } },
+          layout: { padding: { right: 48 } },
           plugins: {
             legend: { labels: { color: c.texto, font: { size: 10, weight: "700" }, boxWidth: 10 } },
             datalabels: {
               display: () => rotulosAtivos,
               anchor: "end",
-              align: "top",
+              align: "right",
+              offset: 4,
               color: c.texto,
               font: { size: 9, weight: "800" },
               formatter: (v) => v > 0 ? `${v.toFixed(1).replace(".", ",")}%` : ""
             }
           },
           scales: {
-            x: { grid: { display: false }, border: { display: false }, ticks: { color: c.muted, font: { size: 9.5, weight: "600" }, maxRotation: 0, minRotation: 0, autoSkip: false } },
-            y: { grid: { display: false }, border: { display: false }, ticks: { color: c.muted, font: { size: 9.5 }, callback: v => v + "%" } }
+            x: { grid: { display: false }, border: { display: false }, ticks: { color: c.muted, font: { size: 9.5 }, callback: v => v + "%" } },
+            y: { grid: { display: false }, border: { display: false }, ticks: { color: c.texto, font: { size: 9.8, weight: "700" }, autoSkip: false } }
           }
         }
       });

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gestão Ellca • Almoxarifado EPI & EPC</title>
+  <title>Gestão Ellca • Almoxarifado EPI &amp; EPC</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -11,52 +11,60 @@
   <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
   <style>
     :root {
-      --bg-page: #070d19;
-      --bg-canvas: radial-gradient(ellipse 80% 45% at 50% -10%, rgba(37, 99, 235, 0.22), transparent 65%), linear-gradient(180deg, #060b16 0%, #091122 100%);
-      --bg-card: #0e1628;
-      --bg-card-alt: #121d33;
-      --bg-input: #09101f;
-      --bg-hover: #17243f;
+      /* Paleta Executiva Dark: Obsidian Navy + Ciano Elétrico + Esmeralda + Âmbar */
+      --bg-page: #060b14;
+      --bg-canvas:
+        radial-gradient(ellipse 75% 42% at 15% -8%, rgba(6, 182, 212, 0.16), transparent 62%),
+        radial-gradient(ellipse 65% 38% at 88% -6%, rgba(99, 102, 241, 0.15), transparent 60%),
+        linear-gradient(180deg, #060b14 0%, #0a1222 100%);
+      --bg-card: rgba(13, 22, 39, 0.92);
+      --bg-card-alt: #111d34;
+      --bg-input: #080f1c;
+      --bg-hover: #172744;
       --border: rgba(148, 163, 184, 0.14);
-      --border-strong: rgba(56, 189, 248, 0.34);
+      --border-strong: rgba(34, 211, 238, 0.38);
       --text-title: #f8fafc;
       --text-body: #e2e8f0;
       --text-muted: #94a3b8;
-      --accent-blue: #3b82f6;
-      --accent-sky: #38bdf8;
+      --accent-primary: #06b6d4;
+      --accent-secondary: #6366f1;
       --accent-emerald: #10b981;
       --accent-emerald-soft: rgba(16, 185, 129, 0.14);
-      --accent-rose: #ef4444;
-      --accent-rose-soft: rgba(239, 68, 68, 0.14);
+      --accent-rose: #f43f5e;
+      --accent-rose-soft: rgba(244, 63, 94, 0.14);
       --accent-amber: #f59e0b;
       --accent-amber-soft: rgba(245, 158, 11, 0.14);
-      --accent-violet: #8b5cf6;
-      --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.38);
+      --accent-violet: #a78bfa;
+      --shadow-card: 0 12px 30px rgba(0, 0, 0, 0.42);
       --radius: 14px;
     }
 
     :root[data-theme="light"] {
-      --bg-page: #eef2f7;
-      --bg-canvas: radial-gradient(ellipse 80% 40% at 50% -10%, rgba(37, 99, 235, 0.10), transparent 65%), linear-gradient(180deg, #e8eef6 0%, #f1f5f9 100%);
+      /* Paleta Executiva Light: Alabastro Limpo + Indigo/Teal Corporativo */
+      --bg-page: #f1f5f9;
+      --bg-canvas:
+        radial-gradient(ellipse 75% 38% at 15% -8%, rgba(13, 148, 136, 0.10), transparent 62%),
+        radial-gradient(ellipse 65% 35% at 88% -6%, rgba(79, 70, 229, 0.09), transparent 60%),
+        linear-gradient(180deg, #eef3f8 0%, #f8fafc 100%);
       --bg-card: #ffffff;
       --bg-card-alt: #f8fafc;
       --bg-input: #f1f5f9;
       --bg-hover: #e2e8f0;
-      --border: rgba(15, 23, 42, 0.11);
-      --border-strong: rgba(37, 99, 235, 0.32);
+      --border: rgba(15, 23, 42, 0.10);
+      --border-strong: rgba(13, 148, 136, 0.35);
       --text-title: #0f172a;
       --text-body: #1e293b;
       --text-muted: #475569;
-      --accent-blue: #2563eb;
-      --accent-sky: #0284c7;
+      --accent-primary: #0d9488;
+      --accent-secondary: #4f46e5;
       --accent-emerald: #059669;
       --accent-emerald-soft: rgba(5, 150, 105, 0.11);
-      --accent-rose: #dc2626;
-      --accent-rose-soft: rgba(220, 38, 38, 0.10);
+      --accent-rose: #e11d48;
+      --accent-rose-soft: rgba(225, 29, 72, 0.10);
       --accent-amber: #d97706;
       --accent-amber-soft: rgba(217, 119, 6, 0.11);
       --accent-violet: #7c3aed;
-      --shadow-card: 0 6px 20px rgba(15, 23, 42, 0.07);
+      --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.06);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -67,18 +75,18 @@
       background-attachment: fixed;
       color: var(--text-body);
       min-height: 100vh;
-      line-height: 1.4;
+      line-height: 1.42;
       transition: background-color 0.25s ease, color 0.2s ease;
     }
 
-    .shell { max-width: 1520px; margin: 0 auto; padding: 14px 20px 36px; }
+    .shell { max-width: 1520px; margin: 0 auto; padding: 14px 20px 40px; }
 
-    /* TOPBAR IDENTIDADE ORIGINAL */
-    .topbar {
+    /* NAVBAR SUPERIOR */
+    .navbar {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 12px 18px;
+      padding: 10px 18px;
       margin-bottom: 12px;
       box-shadow: var(--shadow-card);
       display: flex;
@@ -89,48 +97,67 @@
     }
     .brand-left { display: flex; align-items: center; gap: 12px; }
     .brand-el {
-      width: 38px; height: 38px; border-radius: 10px;
-      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      width: 38px; height: 38px; border-radius: 11px;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
       color: #fff; font-weight: 900; font-size: 14px;
       display: grid; place-items: center;
-      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+      box-shadow: 0 6px 16px rgba(6, 182, 212, 0.28);
       flex-shrink: 0;
     }
-    .brand-title { font-size: 15px; font-weight: 900; color: var(--text-title); letter-spacing: -0.01em; text-transform: uppercase; }
-    .brand-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 1px; }
+    .brand-title { font-size: 14.5px; font-weight: 900; color: var(--text-title); letter-spacing: -0.01em; text-transform: uppercase; }
+    .brand-sub { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
 
-    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .nav-links {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+      background: var(--bg-input); padding: 4px; border-radius: 11px; border: 1px solid var(--border);
+    }
+    .nav-link {
+      height: 30px; padding: 0 13px; border-radius: 8px;
+      background: transparent; border: none; color: var(--text-muted);
+      font-size: 12px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: 0.16s ease; font-family: inherit; text-decoration: none;
+    }
+    .nav-link:hover { color: var(--text-title); background: var(--bg-hover); }
+    .nav-link.active {
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(6, 182, 212, 0.25);
+    }
+
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .status-pill-live {
       display: inline-flex; align-items: center; gap: 6px;
-      padding: 6px 12px; border-radius: 999px;
+      padding: 6px 11px; border-radius: 999px;
       background: var(--accent-emerald-soft);
       border: 1px solid rgba(16, 185, 129, 0.35);
       color: var(--accent-emerald);
-      font-size: 10.5px; font-weight: 800; letter-spacing: 0.4px;
+      font-size: 10.5px; font-weight: 800; letter-spacing: 0.3px;
     }
     .status-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 
     .btn-top {
-      height: 34px; padding: 0 13px; border-radius: 9px;
+      height: 34px; padding: 0 12px; border-radius: 9px;
       background: var(--bg-card-alt); border: 1px solid var(--border);
       color: var(--text-title); font-size: 11.5px; font-weight: 700;
       cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
       transition: 0.16s ease; font-family: inherit;
     }
-    .btn-top:hover { border-color: var(--accent-sky); background: var(--bg-hover); }
+    .btn-top:hover { border-color: var(--accent-primary); background: var(--bg-hover); }
     .btn-top.primary {
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      border-color: rgba(59, 130, 246, 0.6);
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      border-color: transparent;
       color: #fff;
     }
     .btn-top.primary:hover { filter: brightness(1.08); }
-    .btn-top.active-toggle {
-      border-color: var(--accent-sky);
-      background: rgba(56, 189, 248, 0.14);
-      color: var(--accent-sky);
+    .btn-top.report {
+      border-color: rgba(16, 185, 129, 0.38);
+      background: var(--accent-emerald-soft);
+      color: var(--accent-emerald);
     }
+    .btn-top.report:hover { filter: brightness(1.08); }
 
-    /* FILTROS INCLUINDO MODO DARK / LIGHT */
+    /* BARRA DE FILTROS ENXUTA (4 CAMPOS + AÇÕES RÁPIDAS) */
     .filter-bar {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -139,8 +166,9 @@
       margin-bottom: 12px;
       box-shadow: var(--shadow-card);
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
       gap: 12px;
+      align-items: end;
     }
     .f-group { display: flex; flex-direction: column; gap: 5px; }
     .f-label {
@@ -155,45 +183,36 @@
       padding: 0 11px; outline: none; font-family: inherit;
       transition: 0.15s;
     }
-    .f-control:focus { border-color: var(--accent-sky); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14); }
+    .f-control:focus { border-color: var(--accent-primary); box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.14); }
+    .filter-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
-    /* ÍCONE DE INTERROGAÇÃO (?) */
+    /* POPOVER EXPLICATIVO */
     .q-tip {
       display: inline-flex; align-items: center; justify-content: center;
       width: 16px; height: 16px; border-radius: 50%;
-      background: rgba(56, 189, 248, 0.16);
-      border: 1px solid rgba(56, 189, 248, 0.42);
-      color: var(--accent-sky);
+      background: rgba(6, 182, 212, 0.15);
+      border: 1px solid rgba(6, 182, 212, 0.40);
+      color: var(--accent-primary);
       font-size: 10px; font-weight: 900;
       cursor: help; user-select: none; flex-shrink: 0;
-      transition: transform 0.15s ease, background 0.15s ease;
     }
-    .q-tip:hover { background: var(--accent-sky); color: #06101f; transform: scale(1.12); }
-
-    /* POPOVER EXPLICATIVO AMPLIADO */
     .guide-popover {
-      position: fixed; z-index: 99999; width: 420px; max-width: calc(100vw - 24px);
+      position: fixed; z-index: 99999; width: 400px; max-width: calc(100vw - 24px);
       background: var(--bg-card); border: 1.5px solid var(--border-strong);
-      border-radius: 14px; padding: 16px 18px;
-      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.65);
+      border-radius: 14px; padding: 15px 17px;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.6);
       pointer-events: none; opacity: 0; transform: translateY(6px);
-      transition: opacity 0.16s ease, transform 0.16s ease;
+      transition: opacity 0.15s ease, transform 0.15s ease;
     }
     .guide-popover.show { opacity: 1; transform: translateY(0); }
-    .gp-head {
-      font-size: 14px; font-weight: 800; color: var(--text-title);
-      padding-bottom: 8px; margin-bottom: 10px; border-bottom: 1px solid var(--border);
-    }
-    .gp-row { font-size: 12.5px; margin-bottom: 9px; line-height: 1.52; color: var(--text-body); }
+    .gp-head { font-size: 13.5px; font-weight: 800; color: var(--text-title); padding-bottom: 7px; margin-bottom: 9px; border-bottom: 1px solid var(--border); }
+    .gp-row { font-size: 12px; margin-bottom: 8px; line-height: 1.48; color: var(--text-body); }
     .gp-row:last-child { margin-bottom: 0; }
-    .gp-pill {
-      display: inline-block; font-size: 10px; font-weight: 800; text-transform: uppercase;
-      padding: 2px 8px; border-radius: 5px; margin-right: 6px;
-    }
-    .gp-pill.what { background: rgba(56, 189, 248, 0.18); color: var(--accent-sky); }
+    .gp-pill { display: inline-block; font-size: 9.5px; font-weight: 800; text-transform: uppercase; padding: 2px 7px; border-radius: 5px; margin-right: 6px; }
+    .gp-pill.what { background: rgba(6, 182, 212, 0.18); color: var(--accent-primary); }
     .gp-pill.how { background: rgba(16, 185, 129, 0.18); color: var(--accent-emerald); }
 
-    /* LINHA 1: 4 KPIS PRINCIPAIS (IDENTIDADE ORIGINAL) */
+    /* KPIS EXECUTIVOS */
     .kpi-grid-4 {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -206,15 +225,13 @@
       border-radius: var(--radius);
       padding: 14px 16px;
       box-shadow: var(--shadow-card);
-      position: relative;
       transition: transform 0.18s ease, border-color 0.2s ease;
     }
     .kpi-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
-    .kpi-card.top-blue { border-top: 2px solid var(--accent-blue); }
+    .kpi-card.top-cyan { border-top: 2px solid var(--accent-primary); }
     .kpi-card.top-emerald { border-top: 2px solid var(--accent-emerald); }
     .kpi-card.top-rose { border-top: 2px solid var(--accent-rose); }
     .kpi-card.top-amber { border-top: 2px solid var(--accent-amber); }
-    .kpi-card.top-sky { border-top: 2px solid var(--accent-sky); }
     .kpi-card.top-violet { border-top: 2px solid var(--accent-violet); }
 
     .kpi-head {
@@ -223,15 +240,15 @@
       color: var(--text-muted); margin-bottom: 6px;
     }
     .kpi-big {
-      font-size: 25px; font-weight: 900; color: var(--text-title);
-      letter-spacing: -0.025em; line-height: 1.12; margin-bottom: 8px;
+      font-size: 24px; font-weight: 900; color: var(--text-title);
+      letter-spacing: -0.025em; line-height: 1.15; margin-bottom: 7px;
     }
     .kpi-foot {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
       font-size: 11px; color: var(--text-muted); flex-wrap: wrap;
     }
 
-    /* LINHA 2: CARDS DE QUANTIDADE E VALORES POR FAMÍLIA (EPI, EPC, FERRAMENTAL) + DESTAQUES % */
+    /* CARDS POR FAMÍLIA */
     .family-section-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -247,8 +264,8 @@
       cursor: pointer;
       transition: transform 0.18s ease, border-color 0.2s ease;
     }
-    .fam-card:hover { transform: translateY(-2px); border-color: var(--accent-sky); }
-    .fam-card.selected-fam { border-color: var(--accent-sky); box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.22); }
+    .fam-card:hover { transform: translateY(-2px); border-color: var(--accent-primary); }
+    .fam-card.selected-fam { border-color: var(--accent-primary); box-shadow: 0 0 0 2px rgba(6, 182, 212, 0.22); }
     .fam-metrics-split {
       display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
       margin: 7px 0; padding: 7px 9px; border-radius: 9px;
@@ -257,25 +274,7 @@
     .fam-metric-lbl { font-size: 9.5px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); }
     .fam-metric-val { font-size: 14px; font-weight: 900; color: var(--text-title); margin-top: 1px; }
 
-    /* DESTAQUES DE MAIOR/MENOR E % */
-    .highlights-strip {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-    .hl-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px 14px;
-      box-shadow: var(--shadow-card);
-    }
-    .hl-tag { font-size: 9.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: var(--accent-sky); margin-bottom: 4px; display: flex; justify-content: space-between; align-items: center; }
-    .hl-main { font-size: 13.5px; font-weight: 900; color: var(--text-title); margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .hl-sub { font-size: 11px; color: var(--text-muted); }
-
-    /* ÁREA PRINCIPAL: GRÁFICOS À ESQUERDA + COPILOTO GERENCIAL COM IA À DIREITA */
+    /* WORKSPACE PRINCIPAL */
     .main-workspace {
       display: grid;
       grid-template-columns: minmax(0, 1.85fr) minmax(330px, 1fr);
@@ -320,7 +319,7 @@
     }
     .canvas-box { position: relative; flex: 1; min-height: 290px; width: 100%; }
 
-    /* COPILOTO GERENCIAL COM IA */
+    /* COPILOTO GERENCIAL COM IA (CONSOLIDA DESTAQUES DE LIDERANÇA SEM REPETIÇÃO) */
     .ai-badge-active {
       display: inline-flex; align-items: center; gap: 5px;
       padding: 3px 10px; border-radius: 999px;
@@ -332,7 +331,7 @@
     .ai-narrative {
       background: var(--bg-input);
       border: 1px solid var(--border);
-      border-left: 3px solid var(--accent-blue);
+      border-left: 3px solid var(--accent-primary);
       border-radius: 10px;
       padding: 12px;
       font-size: 12px;
@@ -356,66 +355,37 @@
       background: var(--bg-input); border: 1px solid var(--border);
       color: var(--text-title); font-size: 11.5px; padding: 0 10px; outline: none; font-family: inherit;
     }
-    .ai-input:focus { border-color: var(--accent-sky); }
+    .ai-input:focus { border-color: var(--accent-primary); }
 
-    /* LINHA 3: RANKING POR FAMÍLIA E RANKING POR PRODUTO (GRÁFICOS + TABELAS) */
+    /* RANKINGS E TABELAS */
     .rankings-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
       margin-bottom: 12px;
     }
-    /* SCROLLBARS MODERNAS E SUAVES */
     * {
       scrollbar-width: thin;
       scrollbar-color: rgba(148, 163, 184, 0.26) transparent;
     }
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: transparent;
-      border-radius: 999px;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: rgba(148, 163, 184, 0.24);
-      border-radius: 999px;
-      transition: background 0.2s ease;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: rgba(56, 189, 248, 0.55);
-    }
-    :root[data-theme="light"] ::-webkit-scrollbar-thumb {
-      background: rgba(100, 116, 139, 0.25);
-    }
-    :root[data-theme="light"] ::-webkit-scrollbar-thumb:hover {
-      background: rgba(37, 99, 235, 0.50);
-    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.24); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(6, 182, 212, 0.55); }
 
-    /* BARRA SUAVE DE PARTICIPAÇÃO NAS TABELAS */
     .soft-bar-cell {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 4px;
-      min-width: 78px;
+      display: flex; flex-direction: column; align-items: flex-end; gap: 4px; min-width: 74px;
     }
     .soft-bar-track {
-      width: 100%;
-      height: 5px;
-      border-radius: 999px;
-      background: rgba(148, 163, 184, 0.14);
-      overflow: hidden;
+      width: 100%; height: 5px; border-radius: 999px;
+      background: rgba(148, 163, 184, 0.14); overflow: hidden;
     }
     .soft-bar-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, rgba(56, 189, 248, 0.65), rgba(16, 185, 129, 0.85));
-      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      height: 100%; border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-emerald));
     }
-    .soft-bar-fill.sky {
-      background: linear-gradient(90deg, rgba(59, 130, 246, 0.60), rgba(56, 189, 248, 0.90));
+    .soft-bar-fill.indigo {
+      background: linear-gradient(90deg, var(--accent-secondary), var(--accent-primary));
     }
 
     .ranking-table-wrap {
@@ -440,16 +410,15 @@
       display: inline-flex; align-items: center; justify-content: center;
       width: 20px; height: 20px; border-radius: 6px;
       font-size: 10px; font-weight: 900;
-      background: rgba(59, 130, 246, 0.16); color: var(--accent-sky);
+      background: rgba(99, 102, 241, 0.16); color: var(--accent-primary);
     }
-    .rank-pill.top1 { background: rgba(16, 185, 129, 0.2); color: var(--accent-emerald); }
+    .rank-pill.top1 { background: var(--accent-emerald-soft); color: var(--accent-emerald); }
 
-    /* TABELA COMPLETA DE MATERIAIS */
     .full-table-wrap {
       border: 1px solid var(--border);
       border-radius: 12px;
       overflow: auto;
-      max-height: 400px;
+      max-height: 390px;
       background: var(--bg-card-alt);
     }
     .badge-st {
@@ -459,6 +428,19 @@
     .st-rup { background: var(--accent-rose-soft); color: var(--accent-rose); }
     .st-crit { background: var(--accent-amber-soft); color: var(--accent-amber); }
     .st-ok { background: var(--accent-emerald-soft); color: var(--accent-emerald); }
+
+    /* SEÇÕES SECUNDÁRIAS DO NAVBAR (HOME, DASHBOARDS, PLANILHAS, PORTAL) */
+    .subpage-view { display: none; }
+    .subpage-view.active { display: block; }
+    .portal-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px;
+    }
+    .portal-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px; box-shadow: var(--shadow-card); display: flex; flex-direction: column; gap: 8px;
+    }
+    .portal-card h3 { font-size: 14px; font-weight: 800; color: var(--text-title); }
+    .portal-card p { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
 
     /* MODAL IMPORTAR */
     .modal-bg {
@@ -478,429 +460,496 @@
       color: var(--text-title); font-family: monospace; font-size: 11px; padding: 10px;
     }
 
+    /* MODO IMPRESSÃO / EXPORTAR PDF */
+    @media print {
+      body { background: #ffffff !important; color: #0f172a !important; background-image: none !important; }
+      .nav-actions, .filter-actions, .ai-ask-row, .q-tip, #modalImportar, #guidePopover { display: none !important; }
+      .navbar, .panel-box, .kpi-card, .fam-card, .sub-chart-card, .filter-bar, .ranking-table-wrap, .full-table-wrap {
+        box-shadow: none !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        border-color: #cbd5e1 !important;
+        break-inside: avoid;
+      }
+      .shell { max-width: 100%; padding: 0; }
+      .ranking-table-wrap, .full-table-wrap { max-height: none; overflow: visible; }
+    }
+
     @media (max-width: 1200px) {
       .filter-bar { grid-template-columns: repeat(2, 1fr); }
-      .kpi-grid-4, .family-section-grid, .highlights-strip { grid-template-columns: repeat(2, 1fr); }
+      .kpi-grid-4, .family-section-grid, .portal-grid { grid-template-columns: repeat(2, 1fr); }
       .main-workspace, .rankings-grid, .dual-charts-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 680px) {
-      .filter-bar, .kpi-grid-4, .family-section-grid, .highlights-strip { grid-template-columns: 1fr; }
+      .filter-bar, .kpi-grid-4, .family-section-grid, .portal-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
   <div class="shell">
-    <!-- TOPBAR -->
-    <header class="topbar">
+    <!-- NAVBAR PRINCIPAL -->
+    <nav class="navbar" aria-label="Navegação principal do portal">
       <div class="brand-left">
         <div class="brand-el">EL</div>
         <div>
-          <div class="brand-title">GESTÃO ELLCA • ALMOXARIFADO EPI &amp; EPC</div>
-          <div class="brand-sub">Aba EPI_EPC • Base gerencial de estoque, ruptura e valor imobilizado</div>
+          <div class="brand-title">GESTÃO ELLCA • ALMOXARIFADO</div>
+          <div class="brand-sub">Portal Executivo • EPI, EPC, Ferramental &amp; Estoque</div>
         </div>
       </div>
 
-      <div class="topbar-actions">
-        <span class="status-pill-live"><span class="status-dot"></span> PAINEL GERENCIAL ATIVO</span>
-        <button type="button" class="btn-top active-toggle" id="btnToggleTema" title="Alternar entre Modo Dark e Modo Light">
+      <div class="nav-links" role="tablist">
+        <button type="button" class="nav-link" data-nav="home">Home</button>
+        <button type="button" class="nav-link active" data-nav="dashboards">Dashboards</button>
+        <button type="button" class="nav-link" data-nav="planilhas">Planilhas</button>
+        <button type="button" class="nav-link" data-nav="portal">Portal</button>
+      </div>
+
+      <div class="nav-actions">
+        <span class="status-pill-live"><span class="status-dot"></span> ATIVO</span>
+        <button type="button" class="btn-top" id="btnToggleTema" title="Alternar entre Modo Dark e Modo Light">
           ☀️ Modo Light
         </button>
-        <button type="button" class="btn-top active-toggle" id="btnToggleLabels" title="Ativar ou desativar os rótulos numéricos dos gráficos">
-          Rótulos: ON
+        <button type="button" class="btn-top report" id="btnBaixarPdf" title="Gerar ou baixar relatório executivo em PDF">
+          📄 Baixar Relatório PDF
         </button>
-        <button type="button" class="btn-top" id="btnSyncSheet" title="Atualizar dados diretamente da planilha Google">Atualizar Planilha</button>
-        <button type="button" class="btn-top" id="btnAbrirImportar">Importar CSV / Colar Planilha</button>
-        <button type="button" class="btn-top" id="btnExportarCsv">Exportar Visão (CSV)</button>
-        <button type="button" class="btn-top primary" id="btnResetarFiltros">Resetar Filtros</button>
+        <button type="button" class="btn-top" id="btnImprimirRelatorio" title="Imprimir relatório gerencial">
+          🖨️ Imprimir Relatório
+        </button>
       </div>
-    </header>
+    </nav>
 
-    <!-- BARRA DE FILTROS (COM SELETOR DE MODO DARK / LIGHT) -->
-    <section class="filter-bar">
-      <div class="f-group">
-        <label class="f-label" for="filtroFamilia">
-          <span>FAMÍLIA DE MATERIAL</span>
-          <span class="q-tip" data-q="filtroFamilia">?</span>
-        </label>
-        <select id="filtroFamilia" class="f-control"></select>
-      </div>
-
-      <div class="f-group">
-        <label class="f-label" for="filtroStatus">
-          <span>STATUS DE COBERTURA</span>
-          <span class="q-tip" data-q="filtroStatus">?</span>
-        </label>
-        <select id="filtroStatus" class="f-control">
-          <option value="TODOS">Todos os status</option>
-          <option value="RUPTURA">Ruptura (Qtd = 0)</option>
-          <option value="CRITICO">Estoque Crítico (1 a 3 un.)</option>
-          <option value="SAUDAVEL">Estoque Saudável (&gt; 3 un.)</option>
-        </select>
-      </div>
-
-      <div class="f-group">
-        <label class="f-label" for="filtroCusto">
-          <span>QUALIDADE DE CUSTO</span>
-          <span class="q-tip" data-q="filtroCusto">?</span>
-        </label>
-        <select id="filtroCusto" class="f-control">
-          <option value="TODOS">Todos os itens</option>
-          <option value="COM_VALOR">Com valor cadastrado (&gt; R$ 0)</option>
-          <option value="SEM_VALOR">Sem valor cadastrado (R$ 0)</option>
-        </select>
-      </div>
-
-      <div class="f-group">
-        <label class="f-label" for="filtroTema">
-          <span>TEMA VISUAL (DARK / LIGHT)</span>
-          <span class="q-tip" data-q="filtroTema">?</span>
-        </label>
-        <select id="filtroTema" class="f-control">
-          <option value="dark">Modo Dark (Padrão Ellca)</option>
-          <option value="light">Modo Light (Claro)</option>
-        </select>
-      </div>
-
-      <div class="f-group">
-        <label class="f-label" for="filtroBusca">
-          <span>BUSCAR CÓDIGO OU DESCRIÇÃO</span>
-          <span class="q-tip" data-q="filtroBusca">?</span>
-        </label>
-        <input id="filtroBusca" type="text" class="f-control" placeholder="Ex.: luva, bastão, bota, 742, ENEL..." />
-      </div>
-    </section>
-
-    <!-- 4 KPIS PRINCIPAIS -->
-    <section class="kpi-grid-4">
-      <div class="kpi-card top-blue">
-        <div class="kpi-head">
-          <span>SKUS MONITORADOS</span>
-          <span class="q-tip" data-q="kpiSkus">?</span>
+    <!-- ABA 1: DASHBOARDS (VISÃO PRINCIPAL REFINADA) -->
+    <main id="view-dashboards" class="subpage-view active">
+      <!-- BARRA DE FILTROS ENXUTA -->
+      <section class="filter-bar">
+        <div class="f-group">
+          <label class="f-label" for="filtroFamilia">
+            <span>FAMÍLIA DE MATERIAL</span>
+            <span class="q-tip" data-q="filtroFamilia">?</span>
+          </label>
+          <select id="filtroFamilia" class="f-control"></select>
         </div>
-        <div class="kpi-big" id="kpiSkusVal">--</div>
-        <div class="kpi-foot">
-          <span id="kpiUnidadesSub">-- unidades físicas</span>
-          <span>Filtro ativo</span>
-        </div>
-      </div>
 
-      <div class="kpi-card top-emerald">
-        <div class="kpi-head">
-          <span>VALOR TOTAL IMOBILIZADO</span>
-          <span class="q-tip" data-q="kpiValor">?</span>
+        <div class="f-group">
+          <label class="f-label" for="filtroStatus">
+            <span>STATUS DE COBERTURA</span>
+            <span class="q-tip" data-q="filtroStatus">?</span>
+          </label>
+          <select id="filtroStatus" class="f-control">
+            <option value="TODOS">Todos os status</option>
+            <option value="RUPTURA">Ruptura (Qtd = 0)</option>
+            <option value="CRITICO">Estoque Crítico (1 a 3 un.)</option>
+            <option value="SAUDAVEL">Estoque Saudável (&gt; 3 un.)</option>
+          </select>
         </div>
-        <div class="kpi-big" id="kpiValorTotal">R$ --</div>
-        <div class="kpi-foot">
-          <span id="kpiMediaUnit">Média/un.: R$ --</span>
-          <span>Estoque × Valor</span>
-        </div>
-      </div>
 
-      <div class="kpi-card top-rose">
-        <div class="kpi-head">
-          <span>ITENS EM RUPTURA (QTD = 0)</span>
-          <span class="q-tip" data-q="kpiRuptura">?</span>
+        <div class="f-group">
+          <label class="f-label" for="filtroCusto">
+            <span>PRECIFICAÇÃO</span>
+            <span class="q-tip" data-q="filtroCusto">?</span>
+          </label>
+          <select id="filtroCusto" class="f-control">
+            <option value="TODOS">Todos os itens</option>
+            <option value="COM_VALOR">Com valor (&gt; R$ 0)</option>
+            <option value="SEM_VALOR">Sem valor (R$ 0)</option>
+          </select>
         </div>
-        <div class="kpi-big" id="kpiRupturaVal">--</div>
-        <div class="kpi-foot">
-          <span id="kpiRupturaPct">--% do recorte</span>
-          <span style="color:var(--accent-rose); font-weight:700;">Ação imediata</span>
-        </div>
-      </div>
 
-      <div class="kpi-card top-amber">
-        <div class="kpi-head">
-          <span>ESTOQUE CRÍTICO / BAIXO</span>
-          <span class="q-tip" data-q="kpiCritico">?</span>
+        <div class="f-group">
+          <label class="f-label" for="filtroBusca">
+            <span>BUSCAR CÓDIGO OU ITEM</span>
+            <span class="q-tip" data-q="filtroBusca">?</span>
+          </label>
+          <input id="filtroBusca" type="text" class="f-control" placeholder="Ex.: luva, bastão, bota, 742..." />
         </div>
-        <div class="kpi-big" id="kpiCriticoVal">--</div>
-        <div class="kpi-foot">
-          <span id="kpiSemValorSub">-- itens sem valor (R$ 0)</span>
-          <span>1 a 3 unidades</span>
-        </div>
-      </div>
-    </section>
 
-    <!-- CARDS DE QUANTIDADE E VALORES POR FAMÍLIA (EPI, EPC, FERRAMENTAL E DEMAIS) -->
-    <section class="family-section-grid">
-      <div class="fam-card top-sky" data-fam-card="EPI">
-        <div class="kpi-head">
-          <span>EPI • QUANTIDADE &amp; VALOR</span>
-          <span class="q-tip" data-q="cardEpi">?</span>
+        <div class="filter-actions">
+          <button type="button" class="btn-top" id="btnToggleLabels">Rótulos: ON</button>
+          <button type="button" class="btn-top" id="btnSyncSheet">Atualizar</button>
+          <button type="button" class="btn-top primary" id="btnResetarFiltros">Limpar</button>
         </div>
-        <div class="fam-metrics-split">
-          <div>
-            <div class="fam-metric-lbl">Quantidade</div>
-            <div class="fam-metric-val" id="famEpiQtd">-- un.</div>
+      </section>
+
+      <!-- 4 KPIS EXECUTIVOS -->
+      <section class="kpi-grid-4">
+        <div class="kpi-card top-cyan">
+          <div class="kpi-head">
+            <span>SKUS MONITORADOS</span>
+            <span class="q-tip" data-q="kpiSkus">?</span>
           </div>
-          <div>
-            <div class="fam-metric-lbl">Valor Total</div>
-            <div class="fam-metric-val" style="color:var(--accent-sky);" id="famEpiVal">R$ --</div>
+          <div class="kpi-big" id="kpiSkusVal">--</div>
+          <div class="kpi-foot">
+            <span id="kpiUnidadesSub">-- unidades físicas</span>
+            <span>Itens distintos</span>
           </div>
         </div>
-        <div class="kpi-foot">
-          <span id="famEpiShare">--% do capital</span>
-          <span id="famEpiRup" style="color:var(--accent-rose); font-weight:700;">-- rupturas</span>
-        </div>
-      </div>
 
-      <div class="fam-card top-emerald" data-fam-card="EPC">
-        <div class="kpi-head">
-          <span>EPC • QUANTIDADE &amp; VALOR</span>
-          <span class="q-tip" data-q="cardEpc">?</span>
-        </div>
-        <div class="fam-metrics-split">
-          <div>
-            <div class="fam-metric-lbl">Quantidade</div>
-            <div class="fam-metric-val" id="famEpcQtd">-- un.</div>
+        <div class="kpi-card top-emerald">
+          <div class="kpi-head">
+            <span>VALOR TOTAL IMOBILIZADO</span>
+            <span class="q-tip" data-q="kpiValor">?</span>
           </div>
-          <div>
-            <div class="fam-metric-lbl">Valor Total</div>
-            <div class="fam-metric-val" style="color:var(--accent-emerald);" id="famEpcVal">R$ --</div>
+          <div class="kpi-big" id="kpiValorTotal">R$ --</div>
+          <div class="kpi-foot">
+            <span id="kpiMediaUnit">Média/un.: R$ --</span>
+            <span id="kpiSemValorSub">-- sem preço</span>
           </div>
         </div>
-        <div class="kpi-foot">
-          <span id="famEpcShare">--% do capital</span>
-          <span id="famEpcRup" style="color:var(--accent-rose); font-weight:700;">-- rupturas</span>
-        </div>
-      </div>
 
-      <div class="fam-card top-amber" data-fam-card="FERRAMENTAL">
-        <div class="kpi-head">
-          <span>FERRAMENTAL • QTD. &amp; VALOR</span>
-          <span class="q-tip" data-q="cardFerramental">?</span>
-        </div>
-        <div class="fam-metrics-split">
-          <div>
-            <div class="fam-metric-lbl">Quantidade</div>
-            <div class="fam-metric-val" id="famFerQtd">-- un.</div>
+        <div class="kpi-card top-rose">
+          <div class="kpi-head">
+            <span>ITENS EM RUPTURA (QTD = 0)</span>
+            <span class="q-tip" data-q="kpiRuptura">?</span>
           </div>
-          <div>
-            <div class="fam-metric-lbl">Valor Total</div>
-            <div class="fam-metric-val" style="color:var(--accent-amber);" id="famFerVal">R$ --</div>
+          <div class="kpi-big" id="kpiRupturaVal">--</div>
+          <div class="kpi-foot">
+            <span id="kpiRupturaPct">--% do recorte</span>
+            <span style="color:var(--accent-rose); font-weight:700;">Reposição urgente</span>
           </div>
         </div>
-        <div class="kpi-foot">
-          <span id="famFerShare">--% do capital</span>
-          <span id="famFerRup" style="color:var(--accent-rose); font-weight:700;">-- rupturas</span>
-        </div>
-      </div>
 
-      <div class="fam-card top-violet" data-fam-card="OUTRAS">
-        <div class="kpi-head">
-          <span>DEMAIS FAMÍLIAS • QTD. &amp; VALOR</span>
-          <span class="q-tip" data-q="cardOutras">?</span>
-        </div>
-        <div class="fam-metrics-split">
-          <div>
-            <div class="fam-metric-lbl">Quantidade</div>
-            <div class="fam-metric-val" id="famOutQtd">-- un.</div>
+        <div class="kpi-card top-amber">
+          <div class="kpi-head">
+            <span>ESTOQUE CRÍTICO (1–3 UN.)</span>
+            <span class="q-tip" data-q="kpiCritico">?</span>
           </div>
-          <div>
-            <div class="fam-metric-lbl">Valor Total</div>
-            <div class="fam-metric-val" style="color:var(--accent-violet);" id="famOutVal">R$ --</div>
+          <div class="kpi-big" id="kpiCriticoVal">--</div>
+          <div class="kpi-foot">
+            <span id="kpiSaudavelSub">-- saudáveis (&gt; 3 un.)</span>
+            <span>Alerta pré-ruptura</span>
           </div>
         </div>
-        <div class="kpi-foot">
-          <span id="famOutShare">--% do capital</span>
-          <span id="famOutRup">-- rupturas</span>
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- INDICADORES DE LIDERANÇA (% MAIOR FAMÍLIA, MAIOR MATERIAL, MAIOR E MENOR VOLUME) -->
-    <section class="highlights-strip">
-      <div class="hl-card">
-        <div class="hl-tag">
-          <span>FAMÍLIA COM MAIOR % DE CAPITAL</span>
-          <span class="q-tip" data-q="hlMaiorFam">?</span>
+      <!-- CARDS POR FAMÍLIA: EPI, EPC, FERRAMENTAL E DEMAIS -->
+      <section class="family-section-grid">
+        <div class="fam-card top-cyan" data-fam-card="EPI">
+          <div class="kpi-head">
+            <span>EPI • QUANTIDADE &amp; VALOR</span>
+            <span class="q-tip" data-q="cardFam">?</span>
+          </div>
+          <div class="fam-metrics-split">
+            <div>
+              <div class="fam-metric-lbl">Quantidade</div>
+              <div class="fam-metric-val" id="famEpiQtd">-- un.</div>
+            </div>
+            <div>
+              <div class="fam-metric-lbl">Capital</div>
+              <div class="fam-metric-val" style="color:var(--accent-primary);" id="famEpiVal">R$ --</div>
+            </div>
+          </div>
+          <div class="kpi-foot">
+            <span id="famEpiShare">--% do capital</span>
+            <span id="famEpiRup" style="color:var(--accent-rose); font-weight:700;">-- rupturas</span>
+          </div>
         </div>
-        <div class="hl-main" id="hlMaiorFamNome">--</div>
-        <div class="hl-sub" id="hlMaiorFamSub">--% do valor total</div>
-      </div>
 
-      <div class="hl-card">
-        <div class="hl-tag">
-          <span>MATERIAL COM MAIOR % DE CAPITAL</span>
-          <span class="q-tip" data-q="hlMaiorMat">?</span>
+        <div class="fam-card top-emerald" data-fam-card="EPC">
+          <div class="kpi-head">
+            <span>EPC • QUANTIDADE &amp; VALOR</span>
+            <span class="q-tip" data-q="cardFam">?</span>
+          </div>
+          <div class="fam-metrics-split">
+            <div>
+              <div class="fam-metric-lbl">Quantidade</div>
+              <div class="fam-metric-val" id="famEpcQtd">-- un.</div>
+            </div>
+            <div>
+              <div class="fam-metric-lbl">Capital</div>
+              <div class="fam-metric-val" style="color:var(--accent-emerald);" id="famEpcVal">R$ --</div>
+            </div>
+          </div>
+          <div class="kpi-foot">
+            <span id="famEpcShare">--% do capital</span>
+            <span id="famEpcRup" style="color:var(--accent-rose); font-weight:700;">-- rupturas</span>
+          </div>
         </div>
-        <div class="hl-main" id="hlMaiorMatNome">--</div>
-        <div class="hl-sub" id="hlMaiorMatSub">--% do valor total</div>
-      </div>
 
-      <div class="hl-card">
-        <div class="hl-tag">
-          <span>FAMÍLIA COM MAIS UNIDADES</span>
-          <span class="q-tip" data-q="hlMaisQtd">?</span>
+        <div class="fam-card top-amber" data-fam-card="FERRAMENTAL">
+          <div class="kpi-head">
+            <span>FERRAMENTAL • QTD. &amp; VALOR</span>
+            <span class="q-tip" data-q="cardFam">?</span>
+          </div>
+          <div class="fam-metrics-split">
+            <div>
+              <div class="fam-metric-lbl">Quantidade</div>
+              <div class="fam-metric-val" id="famFerQtd">-- un.</div>
+            </div>
+            <div>
+              <div class="fam-metric-lbl">Capital</div>
+              <div class="fam-metric-val" style="color:var(--accent-amber);" id="famFerVal">R$ --</div>
+            </div>
+          </div>
+          <div class="kpi-foot">
+            <span id="famFerShare">--% do capital</span>
+            <span id="famFerRup" style="color:var(--accent-rose); font-weight:700;">-- rupturas</span>
+          </div>
         </div>
-        <div class="hl-main" id="hlMaisQtdNome">--</div>
-        <div class="hl-sub" id="hlMaisQtdSub">-- unidades em estoque</div>
-      </div>
 
-      <div class="hl-card">
-        <div class="hl-tag">
-          <span>FAMÍLIA COM MENOS UNIDADES</span>
-          <span class="q-tip" data-q="hlMenosQtd">?</span>
+        <div class="fam-card top-violet" data-fam-card="OUTRAS">
+          <div class="kpi-head">
+            <span>DEMAIS FAMÍLIAS • QTD. &amp; VALOR</span>
+            <span class="q-tip" data-q="cardFam">?</span>
+          </div>
+          <div class="fam-metrics-split">
+            <div>
+              <div class="fam-metric-lbl">Quantidade</div>
+              <div class="fam-metric-val" id="famOutQtd">-- un.</div>
+            </div>
+            <div>
+              <div class="fam-metric-lbl">Capital</div>
+              <div class="fam-metric-val" style="color:var(--accent-violet);" id="famOutVal">R$ --</div>
+            </div>
+          </div>
+          <div class="kpi-foot">
+            <span id="famOutShare">--% do capital</span>
+            <span id="famOutRup">-- rupturas</span>
+          </div>
         </div>
-        <div class="hl-main" id="hlMenosQtdNome">--</div>
-        <div class="hl-sub" id="hlMenosQtdSub">-- unidades em estoque</div>
-      </div>
-    </section>
+      </section>
 
-    <!-- BLOCO PRINCIPAL: GRÁFICOS SEM LINHAS DE GRADE + COPILOTO GERENCIAL COM IA -->
-    <section class="main-workspace">
-      <div class="panel-box">
+      <!-- ÁREA PRINCIPAL: GRÁFICOS + COPILOTO GERENCIAL -->
+      <section class="main-workspace">
+        <div class="panel-box">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">CAPITAL IMOBILIZADO E COBERTURA DE ESTOQUE</div>
+              <div class="panel-sub">Distribuição financeira por família e proporção de SKUs por status</div>
+            </div>
+            <div style="font-size:11.5px; font-weight:700; color:var(--text-muted);" id="mostrandoResumo">Mostrando -- SKUs</div>
+          </div>
+
+          <div class="dual-charts-grid">
+            <div class="sub-chart-card">
+              <div class="sub-chart-head">
+                <span>VALOR IMOBILIZADO POR FAMÍLIA (R$)</span>
+                <span class="q-tip" data-q="chartFamValor">?</span>
+              </div>
+              <div class="canvas-box">
+                <canvas id="chartValorFamilia"></canvas>
+              </div>
+            </div>
+
+            <div class="sub-chart-card">
+              <div class="sub-chart-head">
+                <span>RUPTURA VS. CRÍTICO VS. SAUDÁVEL</span>
+                <span class="q-tip" data-q="chartDonutStatus">?</span>
+              </div>
+              <div class="canvas-box">
+                <canvas id="chartStatusDonut"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="panel-box">
+          <div class="panel-header" style="margin-bottom:6px;">
+            <div>
+              <div class="panel-title">COPILOTO GERENCIAL</div>
+              <div class="panel-sub">Síntese executiva e consultas rápidas</div>
+            </div>
+            <span class="q-tip" data-q="copilotoIA">?</span>
+          </div>
+
+          <div class="ai-badge-active">Diagnóstico Ativo</div>
+
+          <div class="ai-narrative" id="aiNarrativeBox">Calculando diagnóstico gerencial...</div>
+
+          <div class="ai-highlights-title">LIDERANÇA E CONCENTRAÇÃO</div>
+          <div class="ai-list" id="aiAutoHighlights"></div>
+
+          <form class="ai-ask-row" id="aiForm">
+            <input type="text" id="aiInput" class="ai-input" placeholder="Pergunte: maior %, rupturas, EPI, EPC..." />
+            <button type="submit" class="btn-top primary" style="height:34px;">Consultar</button>
+          </form>
+        </aside>
+      </section>
+
+      <!-- RANKINGS POR FAMÍLIA E POR PRODUTO -->
+      <section class="rankings-grid">
+        <div class="panel-box">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">RANKING POR FAMÍLIA</div>
+              <div class="panel-sub">Participação percentual em capital e volume físico</div>
+            </div>
+            <span class="q-tip" data-q="rankingFamilia">?</span>
+          </div>
+
+          <div class="canvas-box" style="min-height:280px;">
+            <canvas id="chartRankingFamilia"></canvas>
+          </div>
+
+          <div class="ranking-table-wrap">
+            <table class="rk-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Família</th>
+                  <th class="num">Qtd.</th>
+                  <th class="num">% Qtd.</th>
+                  <th class="num">Valor (R$)</th>
+                  <th class="num">% Valor</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyRankingFamilia"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel-box">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">TOP 10 PRODUTOS POR CAPITAL</div>
+              <div class="panel-sub">Maior concentração financeira individual no estoque</div>
+            </div>
+            <span class="q-tip" data-q="rankingProduto">?</span>
+          </div>
+
+          <div class="canvas-box" style="min-height:280px;">
+            <canvas id="chartRankingProduto"></canvas>
+          </div>
+
+          <div class="ranking-table-wrap">
+            <table class="rk-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Material</th>
+                  <th>Família</th>
+                  <th class="num">Qtd.</th>
+                  <th class="num">Valor Total</th>
+                  <th class="num">% Total</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyRankingProduto"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- DETALHAMENTO COMPLETO -->
+      <section class="panel-box">
         <div class="panel-header">
           <div>
-            <div class="panel-title">ANÁLISE VISUAL POR FAMÍLIA E RISCO</div>
-            <div class="panel-sub">Distribuição de capital imobilizado, rupturas e cobertura de estoque (sem linhas de grade)</div>
+            <div class="panel-title">DETALHAMENTO DE MATERIAIS (EPI_EPC)</div>
+            <div class="panel-sub">Auditoria de saldos, custos unitários, valor total e status de cobertura</div>
           </div>
-          <div style="font-size:11.5px; font-weight:700; color:var(--text-muted);" id="mostrandoResumo">Mostrando -- SKUs (-- un.)</div>
+          <button type="button" class="btn-top" id="btnExportarCsv">Exportar CSV</button>
         </div>
 
-        <div class="dual-charts-grid">
-          <div class="sub-chart-card">
-            <div class="sub-chart-head">
-              <span>VALOR IMOBILIZADO POR FAMÍLIA (R$)</span>
-              <span class="q-tip" data-q="chartFamValor">?</span>
-            </div>
-            <div class="canvas-box">
-              <canvas id="chartValorFamilia"></canvas>
-            </div>
-          </div>
-
-          <div class="sub-chart-card">
-            <div class="sub-chart-head">
-              <span>RUPTURA VS. CRÍTICO VS. SAUDÁVEL (QTD. SKUS)</span>
-              <span class="q-tip" data-q="chartDonutStatus">?</span>
-            </div>
-            <div class="canvas-box">
-              <canvas id="chartStatusDonut"></canvas>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- COPILOTO GERENCIAL COM IA -->
-      <aside class="panel-box">
-        <div class="panel-header" style="margin-bottom:6px;">
-          <div>
-            <div class="panel-title">COPILOTO GERENCIAL COM IA</div>
-            <div class="panel-sub">Diagnóstico executivo automático e perguntas sobre o estoque atual</div>
-          </div>
-          <span class="q-tip" data-q="copilotoIA">?</span>
-        </div>
-
-        <div class="ai-badge-active">Análise Ativa</div>
-
-        <div class="ai-narrative" id="aiNarrativeBox">
-          Calculando diagnóstico gerencial...
-        </div>
-
-        <div class="ai-highlights-title">DESTAQUES AUTOMÁTICOS DO RECORTE</div>
-        <div class="ai-list" id="aiAutoHighlights"></div>
-
-        <form class="ai-ask-row" id="aiForm">
-          <input type="text" id="aiInput" class="ai-input" placeholder="Pergunte: maior %, rupturas, EPI, EPC..." />
-          <button type="submit" class="btn-top primary" style="height:34px;">Perguntar</button>
-        </form>
-      </aside>
-    </section>
-
-    <!-- RANKING POR FAMÍLIA E RANKING POR PRODUTO (COM % DE PARTICIPAÇÃO) -->
-    <section class="rankings-grid">
-      <div class="panel-box">
-        <div class="panel-header">
-          <div>
-            <div class="panel-title">RANKING POR FAMÍLIA (CAPITAL, QTD. E % PARTICIPAÇÃO)</div>
-            <div class="panel-sub">Comparativo de quem tem mais e quem tem menos em valor e quantidade</div>
-          </div>
-          <span class="q-tip" data-q="rankingFamilia">?</span>
-        </div>
-
-        <div class="canvas-box" style="min-height:280px;">
-          <canvas id="chartRankingFamilia"></canvas>
-        </div>
-
-        <div class="ranking-table-wrap">
+        <div class="full-table-wrap">
           <table class="rk-table">
             <thead>
               <tr>
-                <th>#</th>
-                <th>Família</th>
-                <th class="num">Qtd. (Un.)</th>
-                <th class="num">% Qtd.</th>
-                <th class="num">Valor (R$)</th>
-                <th class="num">% Valor</th>
-              </tr>
-            </thead>
-            <tbody id="tbodyRankingFamilia"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="panel-box">
-        <div class="panel-header">
-          <div>
-            <div class="panel-title">RANKING POR PRODUTO (TOP 10 EM CAPITAL E % DO TOTAL)</div>
-            <div class="panel-sub">Materiais individuais com maior participação financeira no almoxarifado</div>
-          </div>
-          <span class="q-tip" data-q="rankingProduto">?</span>
-        </div>
-
-        <div class="canvas-box" style="min-height:280px;">
-          <canvas id="chartRankingProduto"></canvas>
-        </div>
-
-        <div class="ranking-table-wrap">
-          <table class="rk-table">
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>Material</th>
+                <th>Cód.</th>
+                <th>Descrição do Material</th>
                 <th>Família</th>
                 <th class="num">Qtd.</th>
+                <th class="num">Valor Unit.</th>
                 <th class="num">Valor Total</th>
-                <th class="num">% Total</th>
+                <th class="num">% Capital</th>
+                <th style="text-align:center;">Status</th>
               </tr>
             </thead>
-            <tbody id="tbodyRankingProduto"></tbody>
+            <tbody id="tbodyTodosItens"></tbody>
           </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- ABA 2: HOME -->
+    <section id="view-home" class="subpage-view">
+      <div class="panel-box" style="margin-bottom:12px;">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">HOME • VISÃO GERAL DO ALMOXARIFADO</div>
+            <div class="panel-sub">Acesso rápido aos indicadores consolidados e áreas operacionais</div>
+          </div>
+          <button type="button" class="btn-top primary" data-go-tab="dashboards">Abrir Dashboards</button>
+        </div>
+        <div class="portal-grid">
+          <div class="portal-card">
+            <h3>Almoxarifado EPI &amp; EPC</h3>
+            <p>Acompanhe saldos físicos, itens em ruptura (0 un.), estoque crítico e valor imobilizado por família.</p>
+            <button type="button" class="btn-top" data-go-tab="dashboards">Ir para Dashboards</button>
+          </div>
+          <div class="portal-card">
+            <h3>Base de Dados &amp; Planilhas</h3>
+            <p>Sincronize com a planilha conectada via Apps Script, importe CSV ou exporte a visão atual.</p>
+            <button type="button" class="btn-top" data-go-tab="planilhas">Ir para Planilhas</button>
+          </div>
+          <div class="portal-card">
+            <h3>Portal Corporativo Ellca</h3>
+            <p>Central de atalhos internos, emissão de relatórios em PDF e impressão executiva.</p>
+            <button type="button" class="btn-top" data-go-tab="portal">Ir para Portal</button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- TABELA ANALÍTICA COMPLETA -->
-    <section class="panel-box">
-      <div class="panel-header">
-        <div>
-          <div class="panel-title">DETALHAMENTO COMPLETO DE MATERIAIS (EPI_EPC)</div>
-          <div class="panel-sub">Consulta completa por código, descrição, família, saldo físico, valor unitário, valor total e % de participação</div>
+    <!-- ABA 3: PLANILHAS -->
+    <section id="view-planilhas" class="subpage-view">
+      <div class="panel-box">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">PLANILHAS • SINCRONIZAÇÃO E CARGA DE DADOS</div>
+            <div class="panel-sub">Gerencie a conexão com a aba EPI_EPC e a importação/exportação de dados</div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn-top primary" id="btnSyncSheetTab">Sincronizar Planilha Agora</button>
+            <button type="button" class="btn-top" id="btnAbrirImportar">Importar CSV / Colar</button>
+            <button type="button" class="btn-top" id="btnExportarCsvTab">Exportar CSV</button>
+          </div>
         </div>
-        <span class="q-tip" data-q="tabelaGeral">?</span>
+        <div class="portal-grid">
+          <div class="portal-card">
+            <h3>Fonte Conectada</h3>
+            <p>Aba <strong>EPI_EPC</strong> integrada via Google Apps Script com atualização sob demanda e fallback para base local.</p>
+          </div>
+          <div class="portal-card">
+            <h3>Padrão de Colunas</h3>
+            <p>Estrutura esperada: <strong>Código</strong>, <strong>Descrição</strong>, <strong>Família</strong>, <strong>Estoque</strong> e <strong>Valor Unitário</strong>.</p>
+          </div>
+          <div class="portal-card">
+            <h3>Exportação Gerencial</h3>
+            <p>Exporte a base filtrada em formato <strong>CSV</strong> (UTF-8) ou gere um <strong>Relatório PDF</strong> pelo topo.</p>
+          </div>
+        </div>
       </div>
+    </section>
 
-      <div class="full-table-wrap">
-        <table class="rk-table">
-          <thead>
-            <tr>
-              <th>Cód.</th>
-              <th>Descrição do Material</th>
-              <th>Família</th>
-              <th class="num">Qtd.</th>
-              <th class="num">Valor Unit.</th>
-              <th class="num">Valor Total</th>
-              <th class="num">% Capital</th>
-              <th style="text-align:center;">Status</th>
-            </tr>
-          </thead>
-          <tbody id="tbodyTodosItens"></tbody>
-        </table>
+    <!-- ABA 4: PORTAL -->
+    <section id="view-portal" class="subpage-view">
+      <div class="panel-box">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">PORTAL GESTÃO ELLCA</div>
+            <div class="panel-sub">Central de módulos, relatórios e governança de estoque</div>
+          </div>
+        </div>
+        <div class="portal-grid">
+          <div class="portal-card">
+            <h3>Relatório Executivo PDF</h3>
+            <p>Gere uma versão pronta para salvar em PDF ou enviar para liderança e compras.</p>
+            <button type="button" class="btn-top report" id="btnPdfPortal">Baixar Relatório PDF</button>
+          </div>
+          <div class="portal-card">
+            <h3>Impressão de Conferência</h3>
+            <p>Imprima o resumo gerencial e a relação de materiais com formatação limpa para papel.</p>
+            <button type="button" class="btn-top" id="btnPrintPortal">Imprimir Relatório</button>
+          </div>
+          <div class="portal-card">
+            <h3>Painel EPI &amp; EPC</h3>
+            <p>Retorne ao dashboard analítico completo com filtros por família, ruptura e precificação.</p>
+            <button type="button" class="btn-top primary" data-go-tab="dashboards">Voltar aos Dashboards</button>
+          </div>
+        </div>
       </div>
     </section>
   </div>
 
-  <!-- POPOVER DE EXPLICAÇÃO (?) -->
+  <!-- POPOVER DE EXPLICAÇÃO -->
   <div class="guide-popover" id="guidePopover"></div>
 
   <!-- MODAL IMPORTAÇÃO -->
@@ -911,7 +960,7 @@
         <button type="button" class="btn-top" id="btnFecharModal">Fechar</button>
       </div>
       <p style="font-size:11.5px; color:var(--text-muted);">
-        Cole as linhas na ordem: <strong>Código, Descrição, Família, Estoque, Valor Unitário</strong> (separadas por Tab, ponto e vírgula ou vírgula).
+        Cole as linhas na ordem: <strong>Código, Descrição, Família, Estoque, Valor Unitário</strong>.
       </p>
       <textarea id="textareaCsv" class="modal-ta" placeholder="742	LUVA DE BORRACHA CLASSE 3 TAM: 10	EPI	2	729,00"></textarea>
       <div style="display:flex; justify-content:flex-end; gap:8px;">
@@ -928,7 +977,6 @@
     Chart.defaults.plugins.tooltip.titleFont = { size: 13, weight: "700", family: "Inter" };
     Chart.defaults.plugins.tooltip.bodyFont = { size: 12.5, weight: "600", family: "Inter" };
 
-    /* ================= BASE DE DADOS (ABA EPI_EPC) ================= */
     const BASE_INICIAL = [
       ["4888", "CARREGADOR COMPLETO COM CABO TIPO V8", "T.I", 6, 15.00],
       ["4887", "CARREGADOR COMPLETO COM CABO TIPO C", "T.I", 14, 18.00],
@@ -1150,127 +1198,82 @@
       ["490", "CLIPS 4/0", "ESCRITÓRIO", 3, 2.34]
     ];
 
+    
     let dados = [];
     let rotulosAtivos = true;
     let charts = {};
     let ultimoResumo = null;
 
-    /* ================= TEXTOS DAS INTERROGAÇÕES (?) ================= */
     const GUIA_TEXTOS = {
       filtroFamilia: {
-        titulo: "Filtro por Família de Material",
-        oque: "Isola uma família específica (EPI, EPC, FERRAMENTAL, UNIFORME, ESCRITÓRIO, etc.) ou exibe todas.",
-        como: "Selecione no menu suspenso ou clique diretamente nos cards de EPI, EPC ou Ferramental."
+        titulo: "Filtro por Família",
+        oque: "Filtra EPI, EPC, Ferramental ou demais famílias cadastradas.",
+        como: "Selecione no menu ou clique nos cards de família."
       },
       filtroStatus: {
         titulo: "Status de Cobertura",
-        oque: "Filtra itens em Ruptura (0 un.), Crítico (1 a 3 un.) ou Saudável (acima de 3 un.).",
-        como: "Use para gerar listas rápidas de compra urgente ou auditar itens zerados."
+        oque: "Separa itens em Ruptura (0 un.), Crítico (1 a 3 un.) e Saudável (> 3 un.).",
+        como: "Ideal para priorizar reposição imediata."
       },
       filtroCusto: {
-        titulo: "Qualidade de Custo",
-        oque: "Separa itens com preço unitário cadastrado (> R$ 0) dos itens sem preço (R$ 0).",
-        como: "Identifica lacunas cadastrais que precisam de cotação no sistema."
-      },
-      filtroTema: {
-        titulo: "Filtro de Tema: Modo Dark / Modo Light",
-        oque: "Alterna instantaneamente toda a paleta do dashboard e dos gráficos entre escuro e claro.",
-        como: "Escolha Modo Dark para salas de controle ou Modo Light para apresentações e impressão."
+        titulo: "Precificação",
+        oque: "Filtra materiais com valor unitário maior que R$ 0 ou zerados.",
+        como: "Ajuda a identificar SKUs pendentes de precificação."
       },
       filtroBusca: {
         titulo: "Busca Rápida",
-        oque: "Pesquisa por código numérico ou palavras da descrição do material.",
-        como: "Digite qualquer termo (ex: luva, bastão, bota, 742) para filtrar em tempo real."
+        oque: "Filtra por código ou descrição do material.",
+        como: "Digite palavras-chave para localizar itens na hora."
       },
       kpiSkus: {
         titulo: "SKUs Monitorados",
-        oque: "Total de códigos distintos de materiais e a soma de unidades físicas no recorte atual.",
-        como: "Conta cada item cadastrado e soma o saldo físico armazenado."
+        oque: "Quantidade de itens/códigos distintos e total de unidades físicas no recorte.",
+        como: "SKU é o identificador único de cada item/variação em estoque."
       },
       kpiValor: {
         titulo: "Valor Total Imobilizado",
-        oque: "Patrimônio financeiro total em estoque (Quantidade × Valor Unitário).",
-        como: "Quanto maior este valor, maior o capital investido em materiais no almoxarifado."
+        oque: "Soma de Estoque × Valor Unitário dos itens no recorte atual.",
+        como: "Mostra o capital financeiro alocado no almoxarifado."
       },
       kpiRuptura: {
-        titulo: "Itens em Ruptura (Qtd = 0)",
-        oque: "Materiais totalmente zerados no estoque físico e seu percentual sobre o total de SKUs.",
-        como: "Requer reposição imediata, principalmente quando pertence às famílias EPI ou EPC."
+        titulo: "Itens em Ruptura",
+        oque: "SKUs com saldo físico igual a zero.",
+        como: "Exige atenção imediata para não paralisar equipes."
       },
       kpiCritico: {
-        titulo: "Estoque Crítico / Baixo",
-        oque: "Materiais com saldo entre 1 e 3 unidades físicas (alerta pré-ruptura).",
-        como: "Permite antecipar pedidos de compra antes que o item chegue a zero."
+        titulo: "Estoque Crítico",
+        oque: "SKUs com saldo entre 1 e 3 unidades físicas.",
+        como: "Sinaliza necessidade de compra preventiva."
       },
-      cardEpi: {
-        titulo: "Card EPI: Quantidade & Valor",
-        oque: "Consolida a quantidade física (unidades), valor imobilizado (R$), % do capital e rupturas da família EPI.",
-        como: "Clique neste card para filtrar apenas os itens de EPI."
-      },
-      cardEpc: {
-        titulo: "Card EPC: Quantidade & Valor",
-        oque: "Consolida a quantidade física (unidades), valor imobilizado (R$), % do capital e rupturas da família EPC.",
-        como: "Clique neste card para filtrar apenas os itens de Proteção Coletiva (EPC)."
-      },
-      cardFerramental: {
-        titulo: "Card Ferramental: Quantidade & Valor",
-        oque: "Consolida a quantidade física (unidades), valor imobilizado (R$), % do capital e rupturas de Ferramental.",
-        como: "Clique neste card para filtrar apenas ferramentas e equipamentos."
-      },
-      cardOutras: {
-        titulo: "Demais Famílias: Quantidade & Valor",
-        oque: "Agrupa Uniforme, Material de Infra, Escritório, Limpeza e T.I.",
-        como: "Mostra o peso conjunto das famílias de apoio operacional e administrativo."
-      },
-      hlMaiorFam: {
-        titulo: "Família com Maior % de Capital",
-        oque: "Indica qual família concentra a maior fatia percentual do valor financeiro total.",
-        como: "Calculado por (Valor da Família ÷ Valor Total do Recorte) × 100."
-      },
-      hlMaiorMat: {
-        titulo: "Material com Maior % de Capital",
-        oque: "Indica o produto individual que representa o maior percentual do valor total em estoque.",
-        como: "Calculado por (Valor Total do Item ÷ Valor Total do Recorte) × 100."
-      },
-      hlMaisQtd: {
-        titulo: "Família com Mais Unidades",
-        oque: "Mostra qual família possui o maior volume físico armazenado no almoxarifado.",
-        como: "Compara a soma de unidades físicas entre todas as famílias ativas."
-      },
-      hlMenosQtd: {
-        titulo: "Família com Menos Unidades",
-        oque: "Mostra qual família possui o menor saldo físico armazenado no recorte.",
-        como: "Ajuda a identificar categorias enxutas ou com baixa reposição."
+      cardFam: {
+        titulo: "Resumo por Família",
+        oque: "Exibe quantidade física, capital imobilizado, % do total e rupturas da família.",
+        como: "Clique para filtrar a família diretamente no dashboard."
       },
       chartFamValor: {
-        titulo: "Gráfico: Valor Imobilizado por Família (R$)",
-        oque: "Compara o capital imobilizado em reais de cada família, sem linhas de grade ao fundo.",
-        como: "As barras mais altas concentram o maior investimento financeiro do estoque."
+        titulo: "Valor Imobilizado por Família",
+        oque: "Compara o capital financeiro de cada família em barras horizontais.",
+        como: "Facilita identificar onde está concentrado o investimento."
       },
       chartDonutStatus: {
-        titulo: "Gráfico: Ruptura vs. Crítico vs. Saudável",
-        oque: "Proporção de SKUs zerados (vermelho), críticos (âmbar) e saudáveis (verde).",
-        como: "Quanto maior a fatia verde, melhor a saúde de disponibilidade do almoxarifado."
+        titulo: "Cobertura por Status",
+        oque: "Distribuição percentual e absoluta de SKUs saudáveis, críticos e em ruptura.",
+        como: "Avalia a saúde operacional do estoque."
       },
       copilotoIA: {
-        titulo: "Copiloto Gerencial com IA",
-        oque: "Gera diagnóstico executivo automático e responde perguntas sobre rupturas, percentuais e famílias.",
-        como: "Digite qualquer dúvida abaixo (ex.: 'qual o maior %?', 'rupturas EPI') e clique em Perguntar."
+        titulo: "Copiloto Gerencial",
+        oque: "Resume os principais achados do recorte e responde perguntas rápidas.",
+        como: "Digite uma pergunta sobre percentuais, rupturas ou famílias."
       },
       rankingFamilia: {
         titulo: "Ranking por Família",
-        oque: "Ordena todas as famílias do maior para o menor capital, exibindo unidades, % de quantidade e % de valor.",
-        como: "Permite visualizar rapidamente quem lidera e quem ocupa as últimas posições."
+        oque: "Ordena as famílias por capital e exibe % de unidades e % do valor.",
+        como: "Compara participação financeira e volumétrica."
       },
       rankingProduto: {
-        titulo: "Ranking por Produto (Top 10)",
-        oque: "Lista os 10 materiais individuais com maior valor financeiro total e seu % sobre o estoque.",
-        como: "Destaca os itens da Curva A que exigem maior controle patrimonial."
-      },
-      tabelaGeral: {
-        titulo: "Detalhamento Completo de Materiais",
-        oque: "Tabela gerencial com todos os SKUs filtrados, valor total e % individual sobre o capital.",
-        como: "Use os filtros superiores para refinar e clique em Exportar Visão (CSV) para baixar."
+        titulo: "Top 10 Produtos por Capital",
+        oque: "Lista os 10 materiais de maior valor total em estoque.",
+        como: "Destaca os itens de maior impacto financeiro."
       }
     };
 
@@ -1284,15 +1287,15 @@
         pop.innerHTML = `
           <div class="gp-head">${info.titulo}</div>
           <div class="gp-row"><span class="gp-pill what">O que é</span>${info.oque}</div>
-          <div class="gp-row"><span class="gp-pill how">Como interpretar</span>${info.como}</div>
+          <div class="gp-row"><span class="gp-pill how">Uso</span>${info.como}</div>
         `;
         pop.classList.add("show");
         const r = tip.getBoundingClientRect();
         let left = r.left - 140;
         let top = r.bottom + 8;
         if (left < 12) left = 12;
-        const popH = pop.offsetHeight || 190;
-        if (left + 420 > window.innerWidth - 12) left = window.innerWidth - 432;
+        const popH = pop.offsetHeight || 170;
+        if (left + 400 > window.innerWidth - 12) left = window.innerWidth - 412;
         if (top + popH > window.innerHeight - 12) top = Math.max(12, r.top - popH - 10);
         pop.style.left = left + "px";
         pop.style.top = top + "px";
@@ -1302,7 +1305,6 @@
       });
     }
 
-    /* ================= FORMATAÇÃO ================= */
     const fmtInt = (v) => Math.round(Number(v || 0)).toLocaleString("pt-BR");
     const fmtPct = (v) => `${Number(v || 0).toFixed(1).replace(".", ",")}%`;
     const fmtBRL = (v) => Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -1320,12 +1322,11 @@
       return {
         texto: dark ? "#f8fafc" : "#0f172a",
         muted: dark ? "#94a3b8" : "#475569",
-        azul: dark ? "#3b82f6" : "#2563eb",
-        sky: dark ? "#38bdf8" : "#0284c7",
+        primary: dark ? "#06b6d4" : "#0d9488",
+        secondary: dark ? "#6366f1" : "#4f46e5",
         emerald: dark ? "#10b981" : "#059669",
-        rose: dark ? "#ef4444" : "#dc2626",
-        amber: dark ? "#f59e0b" : "#d97706",
-        violet: dark ? "#8b5cf6" : "#7c3aed"
+        rose: dark ? "#f43f5e" : "#e11d48",
+        amber: dark ? "#f59e0b" : "#d97706"
       };
     }
 
@@ -1383,18 +1384,17 @@
       const qtdSemValor = filtrados.filter(d => d.valorUnit <= 0).length;
       const pctRuptura = totalSkus > 0 ? (qtdRuptura / totalSkus) * 100 : 0;
 
-      /* KPIS PRINCIPAIS */
       document.getElementById("kpiSkusVal").textContent = fmtInt(totalSkus);
       document.getElementById("kpiUnidadesSub").textContent = `${fmtInt(totalUnidades)} unidades físicas`;
       document.getElementById("kpiValorTotal").textContent = fmtBRL(valorTotal);
       document.getElementById("kpiMediaUnit").textContent = `Média/un.: ${fmtBRL(mediaUnit)}`;
+      document.getElementById("kpiSemValorSub").textContent = `${fmtInt(qtdSemValor)} sem preço`;
       document.getElementById("kpiRupturaVal").textContent = fmtInt(qtdRuptura);
       document.getElementById("kpiRupturaPct").textContent = `${fmtPct(pctRuptura)} do recorte`;
       document.getElementById("kpiCriticoVal").textContent = fmtInt(qtdCritico);
-      document.getElementById("kpiSemValorSub").textContent = `${fmtInt(qtdSemValor)} itens sem valor (R$ 0)`;
+      document.getElementById("kpiSaudavelSub").textContent = `${fmtInt(qtdSaudavel)} saudáveis (&gt; 3 un.)`;
       document.getElementById("mostrandoResumo").textContent = `Mostrando ${fmtInt(totalSkus)} SKUs (${fmtInt(totalUnidades)} un.)`;
 
-      /* CARDS POR FAMÍLIA: EPI, EPC, FERRAMENTAL E OUTRAS */
       const calcFam = (fn) => {
         const arr = filtrados.filter(fn);
         const q = arr.reduce((s, d) => s + d.estoque, 0);
@@ -1433,7 +1433,6 @@
         c.classList.toggle("selected-fam", c.dataset.famCard === famSel);
       });
 
-      /* AGRUPAMENTO POR FAMÍLIA */
       const mapFam = new Map();
       filtrados.forEach(d => {
         if (!mapFam.has(d.familia)) {
@@ -1456,45 +1455,23 @@
       const rankFamQtd = [...listaFamilias].sort((a, b) => b.unidades - a.unidades);
       const rankProdutos = [...filtrados].sort((a, b) => b.valorTotal - a.valorTotal);
 
-      /* DESTAQUES DE MAIOR / MENOR E % */
       const maiorFam = rankFamValor[0];
       const maiorMat = rankProdutos[0];
       const maisQtdFam = rankFamQtd[0];
       const menosQtdFam = rankFamQtd[rankFamQtd.length - 1];
-
-      document.getElementById("hlMaiorFamNome").textContent = maiorFam ? maiorFam.familia : "--";
-      document.getElementById("hlMaiorFamSub").textContent = maiorFam
-        ? `${fmtPct(maiorFam.pctValor)} do valor total (${fmtBRL(maiorFam.valor)})`
-        : "--";
-
       const pctMaiorMat = (maiorMat && valorTotal > 0) ? (maiorMat.valorTotal / valorTotal) * 100 : 0;
-      document.getElementById("hlMaiorMatNome").textContent = maiorMat ? maiorMat.descricao : "--";
-      document.getElementById("hlMaiorMatSub").textContent = maiorMat
-        ? `${fmtPct(pctMaiorMat)} do capital (${fmtBRL(maiorMat.valorTotal)})`
-        : "--";
-
-      document.getElementById("hlMaisQtdNome").textContent = maisQtdFam ? maisQtdFam.familia : "--";
-      document.getElementById("hlMaisQtdSub").textContent = maisQtdFam
-        ? `${fmtInt(maisQtdFam.unidades)} unidades (${fmtPct(maisQtdFam.pctQtd)} do volume)`
-        : "--";
-
-      document.getElementById("hlMenosQtdNome").textContent = menosQtdFam ? menosQtdFam.familia : "--";
-      document.getElementById("hlMenosQtdSub").textContent = menosQtdFam
-        ? `${fmtInt(menosQtdFam.unidades)} unidades (${fmtPct(menosQtdFam.pctQtd)} do volume)`
-        : "--";
 
       ultimoResumo = {
-        totalSkus, totalUnidades, valorTotal, qtdRuptura, qtdCritico, qtdSaudavel,
+        totalSkus, totalUnidades, valorTotal, qtdRuptura, qtdCritico, qtdSaudavel, qtdSemValor,
         epi, epc, fer, maiorFam, maiorMat, pctMaiorMat, maisQtdFam, menosQtdFam, rankFamValor
       };
 
-      /* COPILOTO IA */
       const rupEpiEpc = epi.r + epc.r;
       document.getElementById("aiNarrativeBox").innerHTML = `
-        No recorte atual de <strong>${fmtInt(totalSkus)} SKUs</strong>, o estoque soma
-        <strong>${fmtBRL(valorTotal)}</strong>. Há <strong>${fmtInt(qtdRuptura)} itens em ruptura</strong> (${fmtInt(rupEpiEpc)} em EPI/EPC) e
-        <strong>${fmtInt(qtdCritico)} itens críticos</strong> (1 a 3 unidades). A família com maior capital imobilizado é
-        <strong>${maiorFam ? maiorFam.familia : "N/A"}</strong> (${maiorFam ? fmtBRL(maiorFam.valor) : "R$ 0,00"} • ${maiorFam ? fmtPct(maiorFam.pctValor) : "0%"}).
+        Recorte com <strong>${fmtInt(totalSkus)} SKUs</strong> e capital de <strong>${fmtBRL(valorTotal)}</strong>.
+        Há <strong>${fmtInt(qtdRuptura)} rupturas</strong> (${fmtInt(rupEpiEpc)} em EPI/EPC) e
+        <strong>${fmtInt(qtdCritico)} itens críticos</strong>. Maior concentração financeira:
+        <strong>${maiorFam ? maiorFam.familia : "N/A"}</strong> (${maiorFam ? fmtPct(maiorFam.pctValor) : "0%"}).
       `;
 
       document.getElementById("aiAutoHighlights").innerHTML = `
@@ -1503,27 +1480,17 @@
           <strong style="color:var(--accent-emerald);">${fmtPct(pctMaiorMat)}</strong>
         </div>
         <div class="ai-list-item">
-          <span><strong>EPI vs EPC (Capital):</strong> ${fmtK(epi.v)} vs ${fmtK(epc.v)}</span>
-          <strong style="color:var(--accent-sky);">${fmtPct(epi.share + epc.share)}</strong>
+          <span><strong>Mais vs Menos Qtd.:</strong> ${maisQtdFam ? maisQtdFam.familia : "--"} / ${menosQtdFam ? menosQtdFam.familia : "--"}</span>
+          <strong>${maisQtdFam ? fmtInt(maisQtdFam.unidades) : 0} / ${menosQtdFam ? fmtInt(menosQtdFam.unidades) : 0} un.</strong>
         </div>
         <div class="ai-list-item">
-          <span><strong>Mais vs Menos Unidades:</strong> ${maisQtdFam ? maisQtdFam.familia : "--"} vs ${menosQtdFam ? menosQtdFam.familia : "--"}</span>
-          <strong>${maisQtdFam ? fmtInt(maisQtdFam.unidades) : 0} / ${menosQtdFam ? fmtInt(menosQtdFam.unidades) : 0} un.</strong>
+          <span><strong>Itens sem Preço:</strong> ${fmtInt(qtdSemValor)} SKUs</span>
+          <strong style="color:var(--accent-amber);">Auditar custo</strong>
         </div>
       `;
 
       renderizarGraficos(rankFamValor, rankProdutos, qtdRuptura, qtdCritico, qtdSaudavel, valorTotal);
-      renderizarTabelas(rankFamValor, rankProdutos, filtrados, valorTotal);
-    }
-
-    /* ================= GRÁFICOS COM GRADIENTE E ZERO LINHAS DE GRADE ================= */
-    function gradVertical(ctx, c1, c2) {
-      const { ctx: c, chartArea } = ctx.chart;
-      if (!chartArea) return c1;
-      const g = c.createLinearGradient(0, chartArea.bottom, 0, chartArea.top);
-      g.addColorStop(0, c2);
-      g.addColorStop(1, c1);
-      return g;
+      renderizarTabelas(rankFamValor, rankProdutos, valorTotal);
     }
 
     function gradHorizontal(ctx, c1, c2) {
@@ -1535,21 +1502,16 @@
       return g;
     }
 
-    function quebrarRotuloEixo(texto, maxChars = 14) {
+    function quebrarRotuloEixo(texto, maxChars = 15) {
       const str = String(texto || "").trim();
       if (str.length <= maxChars) return str;
       const palavras = str.split(/\s+/);
       const linhas = [];
       let atual = "";
       for (const p of palavras) {
-        if (!atual) {
-          atual = p;
-        } else if ((atual + " " + p).length <= maxChars) {
-          atual += " " + p;
-        } else {
-          linhas.push(atual);
-          atual = p;
-        }
+        if (!atual) atual = p;
+        else if ((atual + " " + p).length <= maxChars) atual += " " + p;
+        else { linhas.push(atual); atual = p; }
       }
       if (atual) linhas.push(atual);
       return linhas.length > 1 ? linhas : str;
@@ -1557,10 +1519,8 @@
 
     function renderizarGraficos(rankFamValor, rankProdutos, qtdRuptura, qtdCritico, qtdSaudavel, valorTotal) {
       const c = coresTema();
-
       Object.values(charts).forEach(ch => ch && ch.destroy());
 
-      /* 1. VALOR IMOBILIZADO POR FAMÍLIA (HORIZONTAL PARA ZERO SOBREPOSIÇÃO) */
       charts.valorFam = new Chart(document.getElementById("chartValorFamilia"), {
         type: "bar",
         data: {
@@ -1568,7 +1528,7 @@
           datasets: [{
             label: "Valor Imobilizado (R$)",
             data: rankFamValor.map(f => Number(f.valor.toFixed(2))),
-            backgroundColor: (ctx) => gradHorizontal(ctx, "#38bdf8", "#1d4ed8"),
+            backgroundColor: (ctx) => gradHorizontal(ctx, c.primary, c.secondary),
             borderRadius: 7,
             borderSkipped: false,
             barPercentage: 0.72,
@@ -1579,7 +1539,6 @@
           indexAxis: "y",
           responsive: true,
           maintainAspectRatio: false,
-          animation: { duration: 650, easing: "easeOutQuart" },
           layout: { padding: { right: 64 } },
           plugins: {
             legend: { display: false },
@@ -1608,7 +1567,6 @@
         }
       });
 
-      /* 2. DONUT RUPTURA VS CRÍTICO VS SAUDÁVEL */
       charts.donut = new Chart(document.getElementById("chartStatusDonut"), {
         type: "doughnut",
         data: {
@@ -1624,7 +1582,6 @@
           responsive: true,
           maintainAspectRatio: false,
           cutout: "62%",
-          animation: { animateRotate: true, duration: 700 },
           plugins: {
             legend: {
               position: "bottom",
@@ -1643,7 +1600,6 @@
         }
       });
 
-      /* 3. RANKING POR FAMÍLIA (% CAPITAL E % QUANTIDADE - HORIZONTAL) */
       charts.rankFam = new Chart(document.getElementById("chartRankingFamilia"), {
         type: "bar",
         data: {
@@ -1652,13 +1608,13 @@
             {
               label: "% do Capital (R$)",
               data: rankFamValor.map(f => Number(f.pctValor.toFixed(1))),
-              backgroundColor: (ctx) => gradHorizontal(ctx, "#34d399", "#059669"),
+              backgroundColor: (ctx) => gradHorizontal(ctx, "#34d399", c.emerald),
               borderRadius: 5
             },
             {
               label: "% das Unidades",
               data: rankFamValor.map(f => Number(f.pctQtd.toFixed(1))),
-              backgroundColor: (ctx) => gradHorizontal(ctx, "#60a5fa", "#2563eb"),
+              backgroundColor: (ctx) => gradHorizontal(ctx, c.primary, c.secondary),
               borderRadius: 5
             }
           ]
@@ -1687,7 +1643,6 @@
         }
       });
 
-      /* 4. RANKING POR PRODUTO (TOP 10 EM R$ E %) */
       const top10 = rankProdutos.filter(p => p.valorTotal > 0).slice(0, 10);
       charts.rankProd = new Chart(document.getElementById("chartRankingProduto"), {
         type: "bar",
@@ -1699,7 +1654,7 @@
           datasets: [{
             label: "Valor Total (R$)",
             data: top10.map(p => Number(p.valorTotal.toFixed(2))),
-            backgroundColor: (ctx) => gradHorizontal(ctx, "#38bdf8", "#2563eb"),
+            backgroundColor: (ctx) => gradHorizontal(ctx, c.primary, c.secondary),
             borderRadius: 6
           }]
         },
@@ -1730,8 +1685,7 @@
       });
     }
 
-    /* ================= TABELAS DE RANKING E DETALHAMENTO ================= */
-    function renderizarTabelas(rankFamValor, rankProdutos, filtrados, valorTotal) {
+    function renderizarTabelas(rankFamValor, rankProdutos, valorTotal) {
       document.getElementById("tbodyRankingFamilia").innerHTML = rankFamValor.map((f, idx) => `
         <tr>
           <td><span class="rank-pill ${idx === 0 ? "top1" : ""}">${idx + 1}º</span></td>
@@ -1740,7 +1694,7 @@
           <td class="num">
             <div class="soft-bar-cell">
               <span>${fmtPct(f.pctQtd)}</span>
-              <div class="soft-bar-track"><div class="soft-bar-fill sky" style="width:${Math.min(100, Math.max(0, f.pctQtd))}%"></div></div>
+              <div class="soft-bar-track"><div class="soft-bar-fill indigo" style="width:${Math.min(100, Math.max(0, f.pctQtd))}%"></div></div>
             </div>
           </td>
           <td class="num" style="font-weight:800; color:var(--accent-emerald);">${fmtBRL(f.valor)}</td>
@@ -1764,11 +1718,11 @@
             <td>${p.descricao}</td>
             <td>${p.familia}</td>
             <td class="num">${fmtInt(p.estoque)}</td>
-            <td class="num" style="font-weight:800; color:var(--accent-sky);">${fmtBRL(p.valorTotal)}</td>
+            <td class="num" style="font-weight:800; color:var(--accent-primary);">${fmtBRL(p.valorTotal)}</td>
             <td class="num">
               <div class="soft-bar-cell">
                 <strong>${fmtPct(pct)}</strong>
-                <div class="soft-bar-track"><div class="soft-bar-fill sky" style="width:${relWidth}%"></div></div>
+                <div class="soft-bar-track"><div class="soft-bar-fill indigo" style="width:${relWidth}%"></div></div>
               </div>
             </td>
           </tr>
@@ -1787,23 +1741,36 @@
             <td class="num"><strong>${fmtInt(p.estoque)}</strong></td>
             <td class="num">${fmtBRL(p.valorUnit)}</td>
             <td class="num" style="font-weight:800; color:var(--accent-emerald);">${fmtBRL(p.valorTotal)}</td>
-            <td class="num">
-              <div class="soft-bar-cell">
-                <span>${fmtPct(pct)}</span>
-                <div class="soft-bar-track"><div class="soft-bar-fill" style="width:${Math.min(100, pct * 3)}%"></div></div>
-              </div>
-            </td>
+            <td class="num">${fmtPct(pct)}</td>
             <td style="text-align:center;"><span class="badge-st ${stCls}">${stTxt}</span></td>
           </tr>
         `;
       }).join("");
     }
 
-    /* ================= INTERAÇÕES E EVENTOS ================= */
+    /* NAVEGAÇÃO ENTRE ABAS DO NAVBAR */
+    function abrirAba(tabName) {
+      document.querySelectorAll(".nav-link[data-nav]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.nav === tabName);
+      });
+      document.querySelectorAll(".subpage-view").forEach(view => {
+        view.classList.toggle("active", view.id === `view-${tabName}`);
+      });
+      if (tabName === "dashboards") {
+        atualizarPainel();
+      }
+    }
+
+    document.querySelectorAll("[data-nav]").forEach(btn => {
+      btn.addEventListener("click", () => abrirAba(btn.dataset.nav));
+    });
+    document.querySelectorAll("[data-go-tab]").forEach(btn => {
+      btn.addEventListener("click", () => abrirAba(btn.dataset.goTab));
+    });
+
+    /* TEMA DARK / LIGHT */
     function aplicarTema(tema) {
       document.documentElement.setAttribute("data-theme", tema);
-      const sel = document.getElementById("filtroTema");
-      if (sel) sel.value = tema;
       const btn = document.getElementById("btnToggleTema");
       if (btn) {
         btn.textContent = tema === "dark" ? "☀️ Modo Light" : "🌙 Modo Dark";
@@ -1811,15 +1778,31 @@
       atualizarPainel();
     }
 
-    document.getElementById("filtroTema").addEventListener("change", (e) => {
-      aplicarTema(e.target.value);
-    });
-
     document.getElementById("btnToggleTema").addEventListener("click", () => {
       const atual = document.documentElement.getAttribute("data-theme") || "dark";
       aplicarTema(atual === "dark" ? "light" : "dark");
     });
 
+    /* IMPRIMIR E BAIXAR RELATÓRIO PDF */
+    function dispararRelatorioPdf() {
+      abrirAba("dashboards");
+      setTimeout(() => {
+        window.print();
+      }, 120);
+    }
+
+    document.getElementById("btnBaixarPdf").addEventListener("click", dispararRelatorioPdf);
+    document.getElementById("btnImprimirRelatorio").addEventListener("click", () => {
+      abrirAba("dashboards");
+      setTimeout(() => window.print(), 120);
+    });
+    document.getElementById("btnPdfPortal")?.addEventListener("click", dispararRelatorioPdf);
+    document.getElementById("btnPrintPortal")?.addEventListener("click", () => {
+      abrirAba("dashboards");
+      setTimeout(() => window.print(), 120);
+    });
+
+    /* FILTROS E COPILOTO */
     ["filtroFamilia", "filtroStatus", "filtroCusto"].forEach(id => {
       document.getElementById(id).addEventListener("change", atualizarPainel);
     });
@@ -1838,7 +1821,6 @@
     document.getElementById("btnToggleLabels").addEventListener("click", (e) => {
       rotulosAtivos = !rotulosAtivos;
       e.currentTarget.textContent = rotulosAtivos ? "Rótulos: ON" : "Rótulos: OFF";
-      e.currentTarget.classList.toggle("active-toggle", rotulosAtivos);
       atualizarPainel();
     });
 
@@ -1859,13 +1841,11 @@
       const r = ultimoResumo;
       let resp = "";
       if (q.includes("maior") || q.includes("%") || q.includes("percent")) {
-        resp = `<strong>Análise de Percentual:</strong> A família líder é <strong>${r.maiorFam?.familia}</strong> com <strong>${fmtPct(r.maiorFam?.pctValor)}</strong> (${fmtBRL(r.maiorFam?.valor)}). Entre os materiais individuais, lidera <strong>${r.maiorMat?.descricao}</strong> com <strong>${fmtPct(r.pctMaiorMat)}</strong> (${fmtBRL(r.maiorMat?.valorTotal)}).`;
+        resp = `<strong>Maior Concentração:</strong> Família <strong>${r.maiorFam?.familia}</strong> (${fmtPct(r.maiorFam?.pctValor)}) e material <strong>${r.maiorMat?.descricao}</strong> (${fmtPct(r.pctMaiorMat)}).`;
       } else if (q.includes("epi") || q.includes("epc") || q.includes("ferramental")) {
-        resp = `<strong>Comparativo EPI / EPC / Ferramental:</strong> EPI soma <strong>${fmtInt(r.epi.q)} un.</strong> (${fmtBRL(r.epi.v)}), EPC soma <strong>${fmtInt(r.epc.q)} un.</strong> (${fmtBRL(r.epc.v)}) e Ferramental soma <strong>${fmtInt(r.fer.q)} un.</strong> (${fmtBRL(r.fer.v)}).`;
-      } else if (q.includes("mais") || q.includes("menos")) {
-        resp = `<strong>Mais vs. Menos Unidades:</strong> Quem tem mais unidades é <strong>${r.maisQtdFam?.familia}</strong> (${fmtInt(r.maisQtdFam?.unidades)} un.) e quem tem menos é <strong>${r.menosQtdFam?.familia}</strong> (${fmtInt(r.menosQtdFam?.unidades)} un.).`;
+        resp = `<strong>Por Família:</strong> EPI <strong>${fmtBRL(r.epi.v)}</strong> (${fmtInt(r.epi.q)} un.), EPC <strong>${fmtBRL(r.epc.v)}</strong> (${fmtInt(r.epc.q)} un.), Ferramental <strong>${fmtBRL(r.fer.v)}</strong> (${fmtInt(r.fer.q)} un.).`;
       } else {
-        resp = `<strong>Resumo do Filtro:</strong> ${fmtInt(r.totalSkus)} SKUs, ${fmtInt(r.totalUnidades)} unidades físicas, capital de <strong>${fmtBRL(r.valorTotal)}</strong> e <strong>${fmtInt(r.qtdRuptura)} itens em ruptura</strong>.`;
+        resp = `<strong>Resumo Atual:</strong> ${fmtInt(r.totalSkus)} SKUs, ${fmtBRL(r.valorTotal)} imobilizados e <strong>${fmtInt(r.qtdRuptura)} rupturas</strong>.`;
       }
       document.getElementById("aiNarrativeBox").innerHTML = resp;
     });
@@ -1899,7 +1879,7 @@
       }
     });
 
-    document.getElementById("btnExportarCsv").addEventListener("click", () => {
+    function exportarCsvVisao() {
       const totalVal = dados.reduce((s, d) => s + d.valorTotal, 0) || 1;
       const header = ["Codigo", "Descricao", "Familia", "Estoque", "Valor_Unitario", "Valor_Total", "Percentual_Capital", "Status"];
       const rows = dados.map(d => [
@@ -1915,8 +1895,10 @@
       a.href = URL.createObjectURL(blob);
       a.download = "Gestao_Ellca_EPI_EPC.csv";
       a.click();
-    });
+    }
 
+    document.getElementById("btnExportarCsv").addEventListener("click", exportarCsvVisao);
+    document.getElementById("btnExportarCsvTab")?.addEventListener("click", exportarCsvVisao);
 
     /* ================= INTEGRAÇÃO COM GOOGLE APPS SCRIPT (ABA EPI_EPC) ================= */
     const API_EPI_EPC_URL = "https://script.google.com/macros/s/AKfycbxQTTRVOV8Sep9TqjC57Xt9Ip8vGgmtcyy58A_OftjzBO0EhVRDRJt1yqevKLHJRLN6/exec";
@@ -2015,6 +1997,10 @@
     }
 
     document.getElementById("btnSyncSheet").addEventListener("click", () => sincronizarPlanilhaAppsScript(false));
+
+    
+
+    document.getElementById("btnSyncSheetTab")?.addEventListener("click", () => sincronizarPlanilhaAppsScript(false));
 
     iniciarPopoverGuia();
     carregarBase(BASE_INICIAL);

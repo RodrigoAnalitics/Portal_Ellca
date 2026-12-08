@@ -55,8 +55,6 @@
           badge: "EXECUTIVO",
           badgeGold: true,
           restrito: true,
-          perfisPermitidos: ["DIRETORIA", "GERENCIA"],
-          setoresPermitidos: ["EXECUTIVO", "GOVERNANCA"],
           icone: "crown",
           imagem: "../imagens/gerencia.jpg",
           kpiResumo: "Restrito · Diretoria",
@@ -376,6 +374,7 @@
           classificacao: "EXECUTIVO",
           badge: "DIRETORIA",
           badgeGold: true,
+          restrito: true,
           icone: "crown",
           imagem: "../imagens/gerencia.jpg",
           kpiResumo: "Restrito · Diretoria",
@@ -390,6 +389,7 @@
           desc: "Consolidado gerencial de volume de OS, eficiência de atendimento e backlog por contrato.",
           classificacao: "OPERACIONAL",
           badge: "OPERAÇÃO",
+          restrito: true,
           icone: "clipboardCheck",
           imagem: "../imagens/gerencia.jpg",
           kpiResumo: "Ativo · Contratos",
@@ -404,6 +404,7 @@
           desc: "Evolução mensal da produção, capacidade instalada e performance comparativa entre unidades.",
           classificacao: "OPERACIONAL",
           badge: "RESULTADOS",
+          restrito: true,
           icone: "trendUp",
           imagem: "../imagens/gerencia.jpg",
           kpiResumo: "Ativo · Desempenho",
@@ -418,6 +419,7 @@
           desc: "Dimensionamento de quadro, hierarquia operacional e distribuição de recursos da empresa.",
           classificacao: "GOVERNANÇA",
           badge: "ORGANIZAÇÃO",
+          restrito: true,
           icone: "sitemap",
           imagem: "../imagens/gerencia.jpg",
           kpiResumo: "Ativo · Governança",
@@ -434,6 +436,7 @@
           classificacao: "FINANCEIRO",
           badge: "RECEITA",
           badgeGold: true,
+          restrito: true,
           icone: "pie",
           imagem: "../imagens/gerencia.jpg",
           kpiResumo: "Restrito · Financeiro",
@@ -450,6 +453,7 @@
           classificacao: "GERENCIAL",
           badge: "CAMPO / BASE",
           badgeGold: true,
+          restrito: true,
           icone: "clipboardCheck",
           imagem: "../imagens/Inspecoes.jpg",
           kpiResumo: "Ativo · Campo & Base",
@@ -466,6 +470,7 @@
           classificacao: "FINANCEIRO",
           badge: "CONTRATOS",
           badgeGold: true,
+          restrito: true,
           icone: "sheet",
           imagem: "../imagens/gerencia.jpg",
           kpiResumo: "Restrito · Contratos",
@@ -481,104 +486,8 @@
   };
 
   // ------------------------------------------------------------------------
-  // 2. DETECTAR PÁGINA ATUAL, PERMISSÕES E PREPARAR LISTA DE CARDS
+  // 2. DETECTAR PÁGINA ATUAL E PREPARAR LISTA DE CARDS
   // ------------------------------------------------------------------------
-  function normalizarTokenAcesso(valor) {
-    return String(valor || "")
-      .trim()
-      .toUpperCase()
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "");
-  }
-
-  function parsearListaAcesso(chave) {
-    try {
-      const bruto = sessionStorage.getItem(chave) || localStorage.getItem(chave);
-      if (!bruto) return [];
-      const trimmed = bruto.trim();
-      if (trimmed.startsWith("[")) {
-        const parsed = JSON.parse(trimmed);
-        return Array.isArray(parsed) ? parsed.map(normalizarTokenAcesso).filter(Boolean) : [];
-      }
-      return trimmed.split(/[;,|]/).map(normalizarTokenAcesso).filter(Boolean);
-    } catch {
-      return [];
-    }
-  }
-
-  const REGRAS_ACESSO_CFG = CFG_GLOBAL.regrasAcesso || {};
-  const PERFIS_ACESSO_TOTAL = new Set(
-    (REGRAS_ACESSO_CFG.perfisAcessoTotal || ["ADMIN", "ADMINISTRADOR", "DIRETORIA", "MASTER"])
-      .map(normalizarTokenAcesso)
-  );
-
-  function obterContextoPermissoesUsuario() {
-    let perfil = "";
-    try {
-      perfil = sessionStorage.getItem("ellca_user_perfil")
-        || sessionStorage.getItem("ellca_user_role")
-        || localStorage.getItem("ellca_user_perfil")
-        || (CFG_GLOBAL.usuarioPadrao && CFG_GLOBAL.usuarioPadrao.perfil)
-        || "";
-    } catch {}
-
-    const setores = new Set([
-      ...parsearListaAcesso("ellca_user_setores"),
-      ...(Array.isArray(CFG_GLOBAL.usuarioPadrao?.setores)
-        ? CFG_GLOBAL.usuarioPadrao.setores.map(normalizarTokenAcesso)
-        : [])
-    ].filter(Boolean));
-
-    const cardsPermitidos = new Set([
-      ...parsearListaAcesso("ellca_cards_permitidos"),
-      ...(Array.isArray(CFG_GLOBAL.usuarioPadrao?.cardsPermitidos)
-        ? CFG_GLOBAL.usuarioPadrao.cardsPermitidos.map(normalizarTokenAcesso)
-        : [])
-    ].filter(Boolean));
-
-    const perfilNorm = normalizarTokenAcesso(perfil);
-    const acessoIrrestrito = PERFIS_ACESSO_TOTAL.has(perfilNorm) || setores.has("TODOS") || setores.has("*");
-
-    return {
-      perfil: perfilNorm,
-      setores,
-      cardsPermitidos,
-      acessoIrrestrito
-    };
-  }
-
-  function usuarioTemAcessoAoCard(mod) {
-    if (!mod) return false;
-    const ctx = obterContextoPermissoesUsuario();
-    if (ctx.acessoIrrestrito) return true;
-
-    const keyNorm = normalizarTokenAcesso(mod.key);
-    const tituloNorm = normalizarTokenAcesso(mod.titulo);
-    const classNorm = normalizarTokenAcesso(mod.classificacao || mod.categoria);
-
-    if (ctx.cardsPermitidos.has(keyNorm) || ctx.cardsPermitidos.has(tituloNorm)) {
-      return true;
-    }
-
-    const setoresExigidos = Array.isArray(mod.setoresPermitidos)
-      ? mod.setoresPermitidos.map(normalizarTokenAcesso).filter(Boolean)
-      : [];
-
-    const perfisExigidos = Array.isArray(mod.perfisPermitidos)
-      ? mod.perfisPermitidos.map(normalizarTokenAcesso).filter(Boolean)
-      : [];
-
-    // Se o usuário possui lista explícita de setores e o card não exige setor/perfil diferente,
-    // valida contra os setores do usuário quando o card exigir restrição explicita.
-    const temRestricaoExplicita = Boolean(mod.restrito) || setoresExigidos.length > 0 || perfisExigidos.length > 0;
-    if (!temRestricaoExplicita) return true;
-
-    const bateSetor = setoresExigidos.some(s => ctx.setores.has(s)) || (!setoresExigidos.length && classNorm && ctx.setores.has(classNorm));
-    const batePerfil = Boolean(ctx.perfil) && perfisExigidos.includes(ctx.perfil);
-
-    return bateSetor || batePerfil;
-  }
-
   function detectarPaginaAtual() {
     const attrBody = (document.body.dataset.clone || document.body.dataset.pagina || "").trim().toLowerCase();
     if (PAGINAS_CONFIG[attrBody]) return attrBody;
@@ -653,8 +562,6 @@
         kpiResumo: obj.kpiResumo || `Ativo · ${classificacao}`,
         url: obj.url || CFG_PAGINA.urlDestino,
         restrito: Boolean(obj.restrito),
-        setoresPermitidos: Array.isArray(obj.setoresPermitidos) ? obj.setoresPermitidos : [],
-        perfisPermitidos: Array.isArray(obj.perfisPermitidos) ? obj.perfisPermitidos : [],
         searchTags: obj.searchTags || `${titulo} ${classificacao} ${badge} ${desc} ${PAGINA_KEY}`,
         recursos: Array.isArray(obj.recursos) && obj.recursos.length
           ? obj.recursos
@@ -667,10 +574,126 @@
     });
   }
 
-  const MODULOS_TODOS = montarListaCardsDaPagina();
-  const MODULOS_ATUAIS = MODULOS_TODOS.filter(usuarioTemAcessoAoCard);
+  const MODULOS_ATUAIS = montarListaCardsDaPagina();
   const MODULOS_POR_KEY = new Map(MODULOS_ATUAIS.map(m => [m.key, m]));
   const TOTAL_CARDS_PAGINA = MODULOS_ATUAIS.length;
+
+  // ------------------------------------------------------------------------
+  // 2B. REGRAS DE ACESSO VINDAS DO LOGIN (ellca_user_nivel, setores, cards)
+  // ------------------------------------------------------------------------
+  const ALIAS_CARDS_LOGIN = {
+    "PROGRAMACAO DE CAMPO": ["ORDEM DE SERVICOS (OS)", "PROGRAMACAO", "PROGRAMACAO.HTML"],
+    "PROGRAMACAO": ["ORDEM DE SERVICOS (OS)", "PROGRAMACAO DE CAMPO", "PROGRAMACAO.HTML"],
+    "PRODUCAO DE CAMPO": ["PRODUCAO", "PRODUTIVIDADE", "PRODUCAO.HTML"],
+    "PRODUTIVIDADE": ["PRODUCAO", "PRODUCAO DE CAMPO", "PRODUCAO.HTML"],
+    "ESTRUTURA OPERACIONAL": ["ESTRUTURA", "ESTRUTURA.HTML"],
+    "ESTRUTURA": ["ESTRUTURA", "ESTRUTURA OPERACIONAL", "ESTRUTURA.HTML"],
+    "GERENCIA": ["GERENCIAL", "GERENCIA 🏆", "GERENCIA.HTML"],
+    "BANCO DE DADOS": ["BANCO DE DADOS", "PLANILHA", "PLANILHA.HTML"],
+    "DASHBOARDS": ["DASHBOARDS", "DASHBOARD", "DASHBOARD.HTML"]
+  };
+
+  function normAcesso(val) {
+    return String(val || "")
+      .trim()
+      .toUpperCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+  }
+
+  function lerArraySessao(chave) {
+    try {
+      const bruto = sessionStorage.getItem(chave);
+      if (!bruto) return null;
+      const parsed = JSON.parse(bruto);
+      return Array.isArray(parsed) ? parsed.map(normAcesso).filter(Boolean) : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function obterPermissoesSessao() {
+    let nivel = "";
+    try {
+      nivel = normAcesso(sessionStorage.getItem("ellca_user_nivel") || "");
+    } catch {}
+
+    const setores = lerArraySessao("ellca_user_setores");
+    const cards = lerArraySessao("ellca_cards_permitidos");
+    const navbar = lerArraySessao("ellca_navbar_permitido");
+
+    const acessoTotal =
+      nivel === "GERENCIAL" ||
+      (Array.isArray(setores) && (setores.includes("TODOS") || setores.includes("*"))) ||
+      (Array.isArray(cards) && cards.includes("*"));
+
+    return { nivel, setores, cards, navbar, acessoTotal };
+  }
+
+  function expandirTokensCardPermitido(token) {
+    const t = normAcesso(token);
+    const set = new Set([t]);
+    if (ALIAS_CARDS_LOGIN[t]) {
+      ALIAS_CARDS_LOGIN[t].forEach(a => set.add(normAcesso(a)));
+    }
+    Object.entries(ALIAS_CARDS_LOGIN).forEach(([chave, valores]) => {
+      if (valores.map(normAcesso).includes(t)) {
+        set.add(normAcesso(chave));
+      }
+    });
+    return set;
+  }
+
+  function usuarioTemAcessoAoCard(mod) {
+    if (!mod) return false;
+    const perm = obterPermissoesSessao();
+
+    if (perm.acessoTotal) return true;
+
+    // Se há lista explícita de cards no login.html, ela manda no que o card pode exibir
+    if (Array.isArray(perm.cards)) {
+      if (perm.cards.length === 0) return false;
+
+      const tokensPermitidos = new Set();
+      perm.cards.forEach(c => {
+        expandirTokensCardPermitido(c).forEach(exp => tokensPermitidos.add(exp));
+      });
+
+      const candidatosCard = [
+        normAcesso(mod.titulo),
+        normAcesso(mod.key),
+        normAcesso(mod.classificacao),
+        normAcesso(mod.categoria),
+        normAcesso(String(mod.url || "").split("/").pop())
+      ].filter(Boolean);
+
+      return candidatosCard.some(cand => tokensPermitidos.has(cand));
+    }
+
+    // Fallback por setor quando ellca_cards_permitidos não existir na sessão
+    if (Array.isArray(perm.setores) && perm.setores.length > 0) {
+      const setorCard = normAcesso(mod.classificacao || mod.categoria);
+      return perm.setores.includes(setorCard);
+    }
+
+    return !mod.restrito;
+  }
+
+  function aplicarPermissoesNavbar() {
+    const perm = obterPermissoesSessao();
+    if (perm.acessoTotal || !Array.isArray(perm.navbar) || perm.navbar.includes("*")) return;
+
+    const permitidosSet = new Set(perm.navbar.map(n => normAcesso(String(n).split("/").pop())));
+    document.querySelectorAll(".top-nav-link").forEach(link => {
+      const href = link.getAttribute("href") || "";
+      if (!href || href.startsWith("#")) return;
+      const arq = normAcesso(href.split("/").pop().split("?")[0]);
+      if (!arq) return;
+      if (!permitidosSet.has(arq)) {
+        link.style.display = "none";
+      }
+    });
+  }
 
   // ------------------------------------------------------------------------
   // 3. ESTADO GLOBAL DA INTERFACE E HELPERS SEGUROS DE DOM
@@ -804,9 +827,9 @@
     try {
       sessionStorage.removeItem("ellca_auth");
       sessionStorage.removeItem("ellca_user_name");
+      sessionStorage.removeItem("ellca_user_email");
+      sessionStorage.removeItem("ellca_user_nivel");
       sessionStorage.removeItem("ellca_user_setores");
-      sessionStorage.removeItem("ellca_user_perfil");
-      sessionStorage.removeItem("ellca_user_role");
       sessionStorage.removeItem("ellca_navbar_permitido");
       sessionStorage.removeItem("ellca_cards_permitidos");
       sessionStorage.removeItem("ellca_tab_history");
@@ -1001,14 +1024,20 @@
   const detailsBackdrop = byId("detailsBackdrop");
   const detailsDrawer = byId("detailsDrawer");
 
+  function obterTotalCardsPermitidos() {
+    return MODULOS_ATUAIS.filter(usuarioTemAcessoAoCard).length;
+  }
+
   function sincronizarContadoresTotais() {
-    setText("catTodosCount", TOTAL_CARDS_PAGINA);
+    const totalPermitido = obterTotalCardsPermitidos();
+    setText("catTodosCount", totalPermitido);
     const totalEl = byId("heroTotalModulos");
     if (totalEl) {
-      totalEl.textContent = `${TOTAL_CARDS_PAGINA} ${TOTAL_CARDS_PAGINA === 1 ? "Card" : "Cards"}`;
+      totalEl.textContent = `${totalPermitido} ${totalPermitido === 1 ? "Card" : "Cards"}`;
     }
   }
 
+  aplicarPermissoesNavbar();
   sincronizarContadoresTotais();
   setText("footerUserName", usuarioAtual);
   setText("userAvatarInitials", obterIniciais(usuarioAtual));
@@ -1379,8 +1408,8 @@
     const favSet = new Set(obterFavoritos());
 
     return MODULOS_ATUAIS
-      .filter(usuarioTemAcessoAoCard)
       .map((mod, idx) => ({ ...mod, origIdx: idx }))
+      .filter(usuarioTemAcessoAoCard)
       .filter(mod => {
         const okCat = categoriaAtiva === "TODOS" || mod.categoria === categoriaAtiva;
         const okFav = !somenteFavoritos || favSet.has(mod.key);
@@ -1482,6 +1511,7 @@
     if (!cardsWrapper) return;
     sincronizarContadoresTotais();
 
+    const totalPermitido = obterTotalCardsPermitidos();
     const itens = obterItensFiltrados();
     const totalFiltrado = itens.length;
     const duracaoVoltaSeg = obterDuracaoVoltaSegundos();
@@ -1503,24 +1533,17 @@
     const nomeModo = modoVisualizacao === "3d" ? "CARROSSEL 3D" : (modoVisualizacao === "grade" ? "MODO GRADE" : "MODO CARROSSEL");
     setHtml(
       "carouselStatusLabel",
-      `${svg("layers")} EXIBINDO ${totalFiltrado} DE ${TOTAL_CARDS_PAGINA} CARDS · ${escaparHtml(PAGINA_KEY.toUpperCase())} · ${nomeModo}`
+      `${svg("layers")} EXIBINDO ${totalFiltrado} DE ${totalPermitido} CARDS · ${escaparHtml(PAGINA_KEY.toUpperCase())} · ${nomeModo}`
     );
 
     if (totalFiltrado === 0) {
       assinaturaDomAtual = "vazio";
-      const msgVazio = TOTAL_CARDS_PAGINA === 0
-        ? "Nenhum card disponível para o seu perfil ou setor atual."
-        : "Nenhum card encontrado para o filtro atual.";
-      const subVazio = TOTAL_CARDS_PAGINA === 0
-        ? "Verifique suas permissões de acesso ou contate o administrador."
-        : "Limpe a busca ou altere a categoria selecionada.";
-
       cardsWrapper.innerHTML = `
         <div class="card-3d-wrap" style="grid-column: 1 / -1; position: relative; height: auto; max-height: none; max-width: 100%;">
           <div class="card-surface">
             <div class="card-body" style="text-align:center; padding:24px; min-height:160px;">
-              <strong style="color:#7dd3fc; font-size:15px;">${escaparHtml(msgVazio)}</strong>
-              <span style="font-size:12px; color:#94a3b8; margin-top:4px;">${escaparHtml(subVazio)}</span>
+              <strong style="color:#7dd3fc; font-size:15px;">Nenhum card encontrado para o filtro ou permissão atual.</strong>
+              <span style="font-size:12px; color:#94a3b8; margin-top:4px;">Limpe a busca, altere a categoria ou verifique suas permissões.</span>
             </div>
           </div>
         </div>
@@ -1536,7 +1559,7 @@
     if (modoVisualizacao === "3d") {
       const prevIdx = (indiceCarrossel - 1 + totalFiltrado) % totalFiltrado;
       const nextIdx = (indiceCarrossel + 1) % totalFiltrado;
-      const novaAssinatura = `3d|${TOTAL_CARDS_PAGINA}|${modoIconeAtivo}|${duracaoVoltaSeg}|${itens.map(i => i.key).join(",")}|${favs.join(",")}`;
+      const novaAssinatura = `3d|${totalPermitido}|${modoIconeAtivo}|${duracaoVoltaSeg}|${itens.map(i => i.key).join(",")}|${favs.join(",")}`;
 
       if (!forcarRebuild && assinaturaDomAtual === novaAssinatura) {
         cardsWrapper.querySelectorAll(".card-3d-wrap[data-slot-idx]").forEach((wrap, idx) => {
@@ -1559,7 +1582,7 @@
         aplicarTilt3D();
       }
     } else if (modoVisualizacao === "grade") {
-      const novaAssinatura = `grade|${TOTAL_CARDS_PAGINA}|${modoIconeAtivo}|${duracaoVoltaSeg}|${itens.map(i => i.key).join(",")}|${favs.join(",")}`;
+      const novaAssinatura = `grade|${totalPermitido}|${modoIconeAtivo}|${duracaoVoltaSeg}|${itens.map(i => i.key).join(",")}|${favs.join(",")}`;
       if (forcarRebuild || assinaturaDomAtual !== novaAssinatura) {
         assinaturaDomAtual = novaAssinatura;
         cardsWrapper.innerHTML = itens.map((item, i) => criarHtmlCard(item, favSet, i, "", duracaoVoltaSeg)).join("");
@@ -1569,7 +1592,7 @@
       const listaExibida = [];
       for (let i = 0; i < qtdVisivel; i++) listaExibida.push(itens[(indiceCarrossel + i) % totalFiltrado]);
       document.documentElement.style.setProperty("--card-count", Math.max(1, listaExibida.length));
-      const novaAssinatura = `carrossel|${TOTAL_CARDS_PAGINA}|${modoIconeAtivo}|${duracaoVoltaSeg}|${listaExibida.map(i => i.key).join(",")}|${favs.join(",")}`;
+      const novaAssinatura = `carrossel|${totalPermitido}|${modoIconeAtivo}|${duracaoVoltaSeg}|${listaExibida.map(i => i.key).join(",")}|${favs.join(",")}`;
       if (forcarRebuild || assinaturaDomAtual !== novaAssinatura) {
         assinaturaDomAtual = novaAssinatura;
         cardsWrapper.innerHTML = listaExibida.map((item, i) => criarHtmlCard(item, favSet, i, "", duracaoVoltaSeg)).join("");

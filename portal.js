@@ -1,8 +1,13 @@
 (function iniciarPortalClone() {
   // ------------------------------------------------------------------------
+  // 0. CARREGAMENTO DA CONFIGURAÇÃO EXTERNA (portal-config.js)
+  // ------------------------------------------------------------------------
+  const CFG_GLOBAL = window.PORTAL_ELLCA_CONFIG || {};
+
+  // ------------------------------------------------------------------------
   // 1. LISTAS DE CARDS POR PÁGINA (DESCRIÇÕES + CLASSIFICAÇÕES + CONTAGEM)
   // ------------------------------------------------------------------------
-  const PAGINAS_CONFIG = {
+  const PAGINAS_CONFIG = CFG_GLOBAL.paginas || {
     home: {
       ordenarAlfabetico: false,
       badge: "PORTAL",
@@ -442,7 +447,7 @@
           classificacao: "GERENCIAL",
           badge: "CAMPO / BASE",
           badgeGold: true,
-          icone: "clipboardCheck", // Corrigido: era "clipboard-check"
+          icone: "clipboardCheck",
           imagem: "../imagens/Inspecoes.jpg",
           kpiResumo: "Ativo · Campo & Base",
           url: "../portal-dashboards/inspecoes.html",
@@ -580,7 +585,7 @@
   let duracaoVoltaCacheSeg = 3.2;
   const pilhaHistoricoAbas = [`${PAGINA_KEY}.html`];
 
-  const ROTAS_PORTAL = new Set([
+  const ROTAS_PORTAL = new Set(CFG_GLOBAL.rotasValidas || [
     "index.html",
     "home.html",
     "dashboard.html",
@@ -598,6 +603,16 @@
     "medicao.html",
     "instalacao.html"
   ]);
+
+  const MAPA_PASTAS_PORTAL = CFG_GLOBAL.mapaPastas || {
+    "home.html": "../home/home.html",
+    "dashboard.html": "../dashboard/dashboard.html",
+    "planilha.html": "../planilha/planilha.html",
+    "supervisao.html": "../supervisao/supervisao.html",
+    "supervisor.html": "../supervisao/supervisao.html",
+    "gerencia.html": "../gerencia/gerencia.html",
+    "organograma.html": "../organograma/organograma.html"
+  };
 
   let modoIconeAtivo = "nativo";
   const cacheIconesSite = {};
@@ -671,16 +686,7 @@
     if (arquivo === `${PAGINA_KEY}.html`) {
       return `${PAGINA_KEY}.html`;
     }
-    const mapaPastas = {
-      "home.html": "../home/home.html",
-      "dashboard.html": "../dashboard/dashboard.html",
-      "planilha.html": "../planilha/planilha.html",
-      "supervisao.html": "../supervisao/supervisao.html",
-      "supervisor.html": "../supervisao/supervisao.html",
-      "gerencia.html": "../gerencia/gerencia.html",
-      "organograma.html": "../organograma/organograma.html"
-    };
-    return mapaPastas[arquivo] || raw;
+    return MAPA_PASTAS_PORTAL[arquivo] || raw;
   }
 
   function voltarParaIndexSemLoop() {
@@ -794,7 +800,6 @@
   async function tentarAtivarIconesDoSite() {
     if (saindoParaIndex) return;
 
-    // Restaura cache persistido para evitar 40 requests repetidos entre páginas
     try {
       const salvo = JSON.parse(localStorage.getItem(LUCIDE_CACHE_KEY) || "null");
       if (salvo && typeof salvo === "object" && salvo.layers) {
@@ -877,9 +882,12 @@
     return (partes[0][0] + partes[partes.length - 1][0]).toUpperCase();
   }
 
-  let usuarioAtual = "Rodrigo Lopes";
+  const usuarioPadraoCfg = (CFG_GLOBAL.usuarioPadrao && CFG_GLOBAL.usuarioPadrao.nome) || "Rodrigo Lopes";
+  const emailSuporteCfg = (CFG_GLOBAL.usuarioPadrao && CFG_GLOBAL.usuarioPadrao.emailSuporte) || "Rodrigo.lopes@ellca2.com.br";
+
+  let usuarioAtual = usuarioPadraoCfg;
   try {
-    usuarioAtual = sessionStorage.getItem("ellca_user_name") || localStorage.getItem("ellca_user_name") || "Rodrigo Lopes";
+    usuarioAtual = sessionStorage.getItem("ellca_user_name") || localStorage.getItem("ellca_user_name") || usuarioPadraoCfg;
   } catch {}
   const nomeExibicao = formatarNomeSobrenome(usuarioAtual);
 
@@ -902,27 +910,25 @@
   const avatarEl = byId("userAvatarInitials");
   if (avatarEl) avatarEl.title = usuarioAtual;
 
+  // Ajuste compatível com <button id="btnFooterSupport">Suporte</button> (sem perder o ícone)
   const btnFooterSupport = byId("btnFooterSupport");
   if (btnFooterSupport) {
     btnFooterSupport.addEventListener("click", async () => {
-      const emailSuporte = "Rodrigo.lopes@ellca2.com.br";
       let copiado = false;
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(emailSuporte);
+          await navigator.clipboard.writeText(emailSuporteCfg);
           copiado = true;
         }
       } catch {}
 
       if (copiado) {
-        const spanLabel = btnFooterSupport.querySelector("[data-support-label]");
-        const textoOriginal = spanLabel ? spanLabel.textContent : "";
-        if (spanLabel) spanLabel.textContent = `Copiado: ${emailSuporte}`;
+        btnFooterSupport.innerHTML = `<span data-footer-ico="1" style="color:#38bdf8;">${svg("check")}</span> Copiado: ${escaparHtml(emailSuporteCfg)}`;
         setTimeout(() => {
-          if (spanLabel && textoOriginal) spanLabel.textContent = textoOriginal;
+          btnFooterSupport.innerHTML = `<span data-footer-ico="1" style="color:#38bdf8;">${svg("headset")}</span> Suporte`;
         }, 2600);
       } else {
-        alert(`E-mail de suporte: ${emailSuporte}`);
+        alert(`E-mail de suporte: ${emailSuporteCfg}`);
       }
     });
   }
@@ -1111,12 +1117,6 @@
     setText("liveClockTxt", `Portal ativo · ${hh}:${mm}`);
   }
 
-  function montarSlotIcone(containerId, iconName, extraClass = "") {
-    const el = byId(containerId);
-    if (!el) return;
-    el.innerHTML = `<span class="${extraClass}" data-icon-slot="${iconName}">${svg(iconName)}</span>`;
-  }
-
   function reaplicarTodosOsIcones() {
     try {
       document.querySelectorAll("[data-svg]").forEach(el => {
@@ -1141,8 +1141,21 @@
       const oculto = document.body.classList.contains("menu-hidden");
       setHtml("iconToggleMenuWrap", svg(oculto ? "menu" : "eyeOff"));
 
-      montarSlotIcone("searchIconSlot", "search");
-      montarSlotIcone("kbdIconSlot", "keyboard");
+      // Injeta lupa direto no #searchBoxWrap do HTML (sem precisar de span extra)
+      const searchBoxWrap = byId("searchBoxWrap");
+      if (searchBoxWrap) {
+        const lupaAntiga = searchBoxWrap.querySelector("svg.ico-svg");
+        if (lupaAntiga) lupaAntiga.remove();
+        searchBoxWrap.insertAdjacentHTML("afterbegin", svg("search"));
+      }
+
+      // Injeta teclado direto no #kbdHintEl do HTML (sem precisar de span extra)
+      const kbdHintEl = byId("kbdHintEl");
+      if (kbdHintEl) {
+        const kbdAntigo = kbdHintEl.querySelector("svg.ico-svg");
+        if (kbdAntigo) kbdAntigo.remove();
+        kbdHintEl.insertAdjacentHTML("afterbegin", svg("keyboard"));
+      }
 
       setHtml("btnPrevCard", svg("chevronLeft"));
       setHtml("btnNextCard", svg("chevronRight"));
@@ -1461,13 +1474,11 @@
     }
   }
 
-  // Event Delegation único para todos os cliques dentro dos cards e paginação
   if (cardsWrapper) {
     cardsWrapper.addEventListener("click", (e) => {
       const wrap = e.target.closest(".card-3d-wrap");
       const isCardLateral3D = modoVisualizacao === "3d" && wrap && !wrap.classList.contains("slot-center");
 
-      // Favoritar
       const btnFav = e.target.closest(".btn-fav-card");
       if (btnFav) {
         e.stopPropagation();
@@ -1480,7 +1491,6 @@
         return;
       }
 
-      // No modo 3D, clicar em qualquer lugar de um card lateral apenas centraliza ele
       if (isCardLateral3D) {
         e.preventDefault();
         const slotIdx = Number(wrap.getAttribute("data-slot-idx"));
@@ -1491,7 +1501,6 @@
         return;
       }
 
-      // Botão/ícone Detalhes
       const btnDet = e.target.closest(".btn-detalhes-mod");
       if (btnDet) {
         e.stopPropagation();
@@ -1499,7 +1508,6 @@
         return;
       }
 
-      // Link Acessar
       const linkAbrir = e.target.closest(".btn-abrir-mod");
       if (linkAbrir) {
         e.stopPropagation();
@@ -1515,7 +1523,6 @@
       }
     });
 
-    // Pausa o AutoPlay enquanto o cursor estiver sobre os cards
     cardsWrapper.addEventListener("mouseenter", () => { mouseSobreCarrossel = true; });
     cardsWrapper.addEventListener("mouseleave", () => { mouseSobreCarrossel = false; });
   }

@@ -170,25 +170,25 @@
     }
     .q-tip:hover { background: var(--accent-sky); color: #06101f; transform: scale(1.12); }
 
-    /* POPOVER EXPLICATIVO */
+    /* POPOVER EXPLICATIVO AMPLIADO */
     .guide-popover {
-      position: fixed; z-index: 99999; width: 320px; max-width: calc(100vw - 24px);
-      background: var(--bg-card); border: 1px solid var(--border-strong);
-      border-radius: 12px; padding: 12px 14px;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+      position: fixed; z-index: 99999; width: 420px; max-width: calc(100vw - 24px);
+      background: var(--bg-card); border: 1.5px solid var(--border-strong);
+      border-radius: 14px; padding: 16px 18px;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.65);
       pointer-events: none; opacity: 0; transform: translateY(6px);
-      transition: opacity 0.15s ease, transform 0.15s ease;
+      transition: opacity 0.16s ease, transform 0.16s ease;
     }
     .guide-popover.show { opacity: 1; transform: translateY(0); }
     .gp-head {
-      font-size: 11.5px; font-weight: 800; color: var(--text-title);
-      padding-bottom: 6px; margin-bottom: 7px; border-bottom: 1px solid var(--border);
+      font-size: 14px; font-weight: 800; color: var(--text-title);
+      padding-bottom: 8px; margin-bottom: 10px; border-bottom: 1px solid var(--border);
     }
-    .gp-row { font-size: 10.5px; margin-bottom: 6px; line-height: 1.42; color: var(--text-body); }
+    .gp-row { font-size: 12.5px; margin-bottom: 9px; line-height: 1.52; color: var(--text-body); }
     .gp-row:last-child { margin-bottom: 0; }
     .gp-pill {
-      display: inline-block; font-size: 8.5px; font-weight: 800; text-transform: uppercase;
-      padding: 1px 6px; border-radius: 4px; margin-right: 5px;
+      display: inline-block; font-size: 10px; font-weight: 800; text-transform: uppercase;
+      padding: 2px 8px; border-radius: 5px; margin-right: 6px;
     }
     .gp-pill.what { background: rgba(56, 189, 248, 0.18); color: var(--accent-sky); }
     .gp-pill.how { background: rgba(16, 185, 129, 0.18); color: var(--accent-emerald); }
@@ -365,12 +365,66 @@
       gap: 12px;
       margin-bottom: 12px;
     }
+    /* SCROLLBARS MODERNAS E SUAVES */
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(148, 163, 184, 0.26) transparent;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.24);
+      border-radius: 999px;
+      transition: background 0.2s ease;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(56, 189, 248, 0.55);
+    }
+    :root[data-theme="light"] ::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.25);
+    }
+    :root[data-theme="light"] ::-webkit-scrollbar-thumb:hover {
+      background: rgba(37, 99, 235, 0.50);
+    }
+
+    /* BARRA SUAVE DE PARTICIPAÇÃO NAS TABELAS */
+    .soft-bar-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      min-width: 78px;
+    }
+    .soft-bar-track {
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.14);
+      overflow: hidden;
+    }
+    .soft-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.65), rgba(16, 185, 129, 0.85));
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .soft-bar-fill.sky {
+      background: linear-gradient(90deg, rgba(59, 130, 246, 0.60), rgba(56, 189, 248, 0.90));
+    }
+
     .ranking-table-wrap {
       margin-top: 10px;
       border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow-x: auto;
-      max-height: 230px;
+      border-radius: 12px;
+      overflow: auto;
+      max-height: 245px;
+      background: var(--bg-card-alt);
     }
     table.rk-table { width: 100%; border-collapse: collapse; font-size: 11px; }
     table.rk-table th {
@@ -393,9 +447,10 @@
     /* TABELA COMPLETA DE MATERIAIS */
     .full-table-wrap {
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       overflow: auto;
-      max-height: 380px;
+      max-height: 400px;
+      background: var(--bg-card-alt);
     }
     .badge-st {
       display: inline-block; padding: 2px 8px; border-radius: 999px;
@@ -447,6 +502,9 @@
 
       <div class="topbar-actions">
         <span class="status-pill-live"><span class="status-dot"></span> PAINEL GERENCIAL ATIVO</span>
+        <button type="button" class="btn-top active-toggle" id="btnToggleTema" title="Alternar entre Modo Dark e Modo Light">
+          ☀️ Modo Light
+        </button>
         <button type="button" class="btn-top active-toggle" id="btnToggleLabels" title="Ativar ou desativar os rótulos numéricos dos gráficos">
           Rótulos: ON
         </button>
@@ -865,6 +923,10 @@
 
   <script>
     Chart.register(ChartDataLabels);
+    Chart.defaults.plugins.tooltip.padding = 12;
+    Chart.defaults.plugins.tooltip.cornerRadius = 10;
+    Chart.defaults.plugins.tooltip.titleFont = { size: 13, weight: "700", family: "Inter" };
+    Chart.defaults.plugins.tooltip.bodyFont = { size: 12.5, weight: "600", family: "Inter" };
 
     /* ================= BASE DE DADOS (ABA EPI_EPC) ================= */
     const BASE_INICIAL = [
@@ -1229,8 +1291,9 @@
         let left = r.left - 140;
         let top = r.bottom + 8;
         if (left < 12) left = 12;
-        if (left + 320 > window.innerWidth - 12) left = window.innerWidth - 332;
-        if (top + 140 > window.innerHeight - 12) top = r.top - 135;
+        const popH = pop.offsetHeight || 190;
+        if (left + 420 > window.innerWidth - 12) left = window.innerWidth - 432;
+        if (top + popH > window.innerHeight - 12) top = Math.max(12, r.top - popH - 10);
         pop.style.left = left + "px";
         pop.style.top = top + "px";
       });
@@ -1645,15 +1708,27 @@
           <td><span class="rank-pill ${idx === 0 ? "top1" : ""}">${idx + 1}º</span></td>
           <td><strong>${f.familia}</strong></td>
           <td class="num">${fmtInt(f.unidades)} un.</td>
-          <td class="num">${fmtPct(f.pctQtd)}</td>
+          <td class="num">
+            <div class="soft-bar-cell">
+              <span>${fmtPct(f.pctQtd)}</span>
+              <div class="soft-bar-track"><div class="soft-bar-fill sky" style="width:${Math.min(100, Math.max(0, f.pctQtd))}%"></div></div>
+            </div>
+          </td>
           <td class="num" style="font-weight:800; color:var(--accent-emerald);">${fmtBRL(f.valor)}</td>
-          <td class="num"><strong>${fmtPct(f.pctValor)}</strong></td>
+          <td class="num">
+            <div class="soft-bar-cell">
+              <strong>${fmtPct(f.pctValor)}</strong>
+              <div class="soft-bar-track"><div class="soft-bar-fill" style="width:${Math.min(100, Math.max(0, f.pctValor))}%"></div></div>
+            </div>
+          </td>
         </tr>
       `).join("");
 
       const top15Prod = rankProdutos.slice(0, 15);
+      const maxProdPct = top15Prod.length && valorTotal > 0 ? Math.max(...top15Prod.map(x => (x.valorTotal / valorTotal) * 100), 1) : 100;
       document.getElementById("tbodyRankingProduto").innerHTML = top15Prod.map((p, idx) => {
         const pct = valorTotal > 0 ? (p.valorTotal / valorTotal) * 100 : 0;
+        const relWidth = Math.min(100, (pct / maxProdPct) * 100);
         return `
           <tr>
             <td><span class="rank-pill ${idx === 0 ? "top1" : ""}">${idx + 1}º</span></td>
@@ -1661,7 +1736,12 @@
             <td>${p.familia}</td>
             <td class="num">${fmtInt(p.estoque)}</td>
             <td class="num" style="font-weight:800; color:var(--accent-sky);">${fmtBRL(p.valorTotal)}</td>
-            <td class="num"><strong>${fmtPct(pct)}</strong></td>
+            <td class="num">
+              <div class="soft-bar-cell">
+                <strong>${fmtPct(pct)}</strong>
+                <div class="soft-bar-track"><div class="soft-bar-fill sky" style="width:${relWidth}%"></div></div>
+              </div>
+            </td>
           </tr>
         `;
       }).join("");
@@ -1678,7 +1758,12 @@
             <td class="num"><strong>${fmtInt(p.estoque)}</strong></td>
             <td class="num">${fmtBRL(p.valorUnit)}</td>
             <td class="num" style="font-weight:800; color:var(--accent-emerald);">${fmtBRL(p.valorTotal)}</td>
-            <td class="num">${fmtPct(pct)}</td>
+            <td class="num">
+              <div class="soft-bar-cell">
+                <span>${fmtPct(pct)}</span>
+                <div class="soft-bar-track"><div class="soft-bar-fill" style="width:${Math.min(100, pct * 3)}%"></div></div>
+              </div>
+            </td>
             <td style="text-align:center;"><span class="badge-st ${stCls}">${stTxt}</span></td>
           </tr>
         `;
@@ -1686,9 +1771,24 @@
     }
 
     /* ================= INTERAÇÕES E EVENTOS ================= */
-    document.getElementById("filtroTema").addEventListener("change", (e) => {
-      document.documentElement.setAttribute("data-theme", e.target.value);
+    function aplicarTema(tema) {
+      document.documentElement.setAttribute("data-theme", tema);
+      const sel = document.getElementById("filtroTema");
+      if (sel) sel.value = tema;
+      const btn = document.getElementById("btnToggleTema");
+      if (btn) {
+        btn.textContent = tema === "dark" ? "☀️ Modo Light" : "🌙 Modo Dark";
+      }
       atualizarPainel();
+    }
+
+    document.getElementById("filtroTema").addEventListener("change", (e) => {
+      aplicarTema(e.target.value);
+    });
+
+    document.getElementById("btnToggleTema").addEventListener("click", () => {
+      const atual = document.documentElement.getAttribute("data-theme") || "dark";
+      aplicarTema(atual === "dark" ? "light" : "dark");
     });
 
     ["filtroFamilia", "filtroStatus", "filtroCusto"].forEach(id => {
@@ -1787,6 +1887,7 @@
       a.download = "Gestao_Ellca_EPI_EPC.csv";
       a.click();
     });
+
 
     /* ================= INTEGRAÇÃO COM GOOGLE APPS SCRIPT (ABA EPI_EPC) ================= */
     const API_EPI_EPC_URL = "https://script.google.com/macros/s/AKfycbxQTTRVOV8Sep9TqjC57Xt9Ip8vGgmtcyy58A_OftjzBO0EhVRDRJt1yqevKLHJRLN6/exec";

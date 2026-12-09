@@ -1996,7 +1996,8 @@
     }
 
     #relatorioOpcoesModal,
-    #importarModal {
+    #importarModal,
+    #drilldownModal {
       display: none;
       position: fixed;
       inset: 0;
@@ -2008,8 +2009,95 @@
     }
 
     #relatorioOpcoesModal.open,
-    #importarModal.open {
+    #importarModal.open,
+    #drilldownModal.open {
       display: flex;
+    }
+
+    /* ================= INTERATIVIDADE DRILL-DOWN (KPIs & GRÁFICOS) ================= */
+    .kpi-card.is-clickable {
+      cursor: pointer;
+    }
+
+    .kpi-card.is-clickable .kpi-footer-meta::after {
+      content: "DETALHAR ↗";
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.35px;
+      color: var(--bp-azul-glow);
+      opacity: 0;
+      transform: translateX(-4px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .kpi-card.is-clickable:hover .kpi-footer-meta::after {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .drilldown-modal-card {
+      pointer-events: auto;
+      width: 100%;
+      max-width: 960px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      border-radius: var(--radius-xl);
+      background: var(--bp-surface-solid);
+      border: 1px solid var(--bp-borda-azul);
+      box-shadow: var(--bp-shadow-hover);
+      padding: 20px;
+      color: var(--bp-gelo);
+      gap: 12px;
+    }
+
+    .dd-summary-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .dd-stat-box {
+      padding: 8px 10px;
+      border-radius: var(--radius-md);
+      background: var(--bp-azul-dark);
+      border: 1px solid var(--bp-borda-gelo);
+    }
+
+    .dd-stat-lbl {
+      display: block;
+      font-size: 9.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--bp-muted);
+    }
+
+    .dd-stat-val {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 900;
+      color: var(--bp-gelo);
+      margin-top: 2px;
+    }
+
+    .dd-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .dd-table-wrap {
+      overflow: auto;
+      max-height: 46vh;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--bp-borda-gelo);
+      background: var(--bp-table-wrap-bg);
+    }
+
+    @media (max-width: 720px) {
+      .dd-summary-strip { grid-template-columns: repeat(2, 1fr); }
     }
 
     .relatorio-modal-card {
@@ -2455,6 +2543,77 @@
     </div>
   </div>
 
+  <!-- MODAL DRILL-DOWN INTERATIVO (KPIs & GRÁFICOS) -->
+  <div class="drawer-backdrop" id="drilldownModalBackdrop"></div>
+  <div id="drilldownModal" role="dialog" aria-modal="true" aria-labelledby="ddModalTitulo">
+    <div class="drilldown-modal-card tabular">
+      <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:10px; padding-bottom:10px; border-bottom:1px solid var(--bp-borda-gelo);">
+        <div>
+          <div class="module-pill" style="margin-bottom:6px;"><span class="dot"></span> <span id="ddModalPill">DRILL-DOWN GERENCIAL</span></div>
+          <h2 id="ddModalTitulo" style="font-size:var(--fs-lg); font-weight:800;">Detalhamento de Itens</h2>
+          <p id="ddModalSub" style="font-size:var(--fs-xs); color:var(--bp-muted); margin-top:2px;">Clique em "Exportar CSV" para baixar apenas este recorte detalhado.</p>
+        </div>
+        <button type="button" class="btn-back-circle" id="btnFecharModalDrilldown" aria-label="Fechar">
+          <svg class="ui-ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="dd-summary-strip">
+        <div class="dd-stat-box">
+          <span class="dd-stat-lbl">SKUs no Recorte</span>
+          <span class="dd-stat-val c-blue" id="ddStatSkus">0</span>
+        </div>
+        <div class="dd-stat-box">
+          <span class="dd-stat-lbl">Unidades Físicas</span>
+          <span class="dd-stat-val" id="ddStatUnidades">0</span>
+        </div>
+        <div class="dd-stat-box">
+          <span class="dd-stat-lbl">Capital Imobilizado</span>
+          <span class="dd-stat-val c-emerald" id="ddStatCapital">R$ 0,00</span>
+        </div>
+        <div class="dd-stat-box">
+          <span class="dd-stat-lbl">Rupturas / Críticos</span>
+          <span class="dd-stat-val c-rose" id="ddStatRisco">0 / 0</span>
+        </div>
+      </div>
+
+      <div class="dd-toolbar">
+        <div style="flex:1; min-width:220px; position:relative;">
+          <input type="text" id="ddBuscaRapida" class="filter-control" placeholder="Buscar por código, descrição, família ou status..." />
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="hero-btn" id="btnDdAplicarFiltro" title="Aplicar este recorte diretamente nos filtros do painel">
+            <svg class="ui-ico" viewBox="0 0 24 24"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+            <span>FILTRAR NO PAINEL</span>
+          </button>
+          <button type="button" class="hero-btn gelo-solid" id="btnDdExportarCSV">
+            <svg class="ui-ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg>
+            <span>EXPORTAR CSV</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="dd-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-dd-sort="codigo">Cód.</th>
+              <th data-dd-sort="descricao">Descrição</th>
+              <th data-dd-sort="familia">Família</th>
+              <th class="num" data-dd-sort="estoque">Qtd.</th>
+              <th class="num" data-dd-sort="valorUnit">Valor Unit.</th>
+              <th class="num" data-dd-sort="valorTotal">Valor Total</th>
+              <th class="num" data-dd-sort="pctCapital">% Recorte</th>
+              <th class="center" data-dd-sort="status">Status</th>
+            </tr>
+          </thead>
+          <tbody id="ddTbody"></tbody>
+          <tfoot id="ddTfoot"></tfoot>
+        </table>
+      </div>
+    </div>
+  </div>
+
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
 
   <!-- DRAWER DO PORTAL -->
@@ -2889,7 +3048,7 @@
         <div class="top-kpis-grid tabular">
           <!-- CARD 1: CAPITAL IMOBILIZADO -->
           <div class="card-3d-wrap">
-            <div class="card-surface kpi-card state-surplus" style="--seq-delay: 0s;">
+            <div class="card-surface kpi-card state-surplus is-clickable" id="cardKpiCapital" data-drilldown="CAPITAL" title="Clique para detalhar todos os itens do recorte" style="--seq-delay: 0s;">
               <div class="card-body">
                 <div class="kpi-label-top">
                   <span class="kpi-title-group">Capital Imobilizado <i class="info-tip" data-guide="kpi_capital">?</i></span>
@@ -2909,7 +3068,7 @@
 
           <!-- CARD 2: RUPTURAS (QTD = 0) -->
           <div class="card-3d-wrap">
-            <div class="card-surface kpi-card state-gap" id="cardKpiRuptura" style="--seq-delay: -9.3s;">
+            <div class="card-surface kpi-card state-gap is-clickable" id="cardKpiRuptura" data-drilldown="RUPTURA" title="Clique para listar os itens em ruptura (Qtd = 0)" style="--seq-delay: -9.3s;">
               <div class="card-body">
                 <div class="kpi-label-top">
                   <span class="kpi-title-group">Itens em Ruptura <i class="info-tip" data-guide="kpi_ruptura">?</i></span>
@@ -2929,7 +3088,7 @@
 
           <!-- CARD 3: ESTOQUE CRÍTICO & COBERTURA -->
           <div class="card-3d-wrap">
-            <div class="card-surface kpi-card" id="cardKpiCritico" style="--seq-delay: -4.6s;">
+            <div class="card-surface kpi-card is-clickable" id="cardKpiCritico" data-drilldown="CRITICO" title="Clique para listar os itens em estoque crítico" style="--seq-delay: -4.6s;">
               <div class="card-body">
                 <div class="kpi-label-top">
                   <span class="kpi-title-group">Estoque Crítico <i class="info-tip" data-guide="kpi_critico">?</i></span>
@@ -2951,7 +3110,7 @@
         <!-- FAIXA GERENCIAL: EPI VS. EPC (QUANTIDADE E CAPITAL) -->
         <div class="exec-strip-grid tabular">
           <div class="card-3d-wrap">
-            <div class="card-surface kpi-card" id="cardKpiEpi" style="--seq-delay: -2.2s;">
+            <div class="card-surface kpi-card is-clickable" id="cardKpiEpi" data-drilldown="EPI" title="Clique para detalhar a família EPI" style="--seq-delay: -2.2s;">
               <div class="card-body">
                 <div class="kpi-label-top">
                   <span class="kpi-title-group">Família EPI (Proteção Individual) <i class="info-tip" data-guide="kpi_epi">?</i></span>
@@ -2970,7 +3129,7 @@
           </div>
 
           <div class="card-3d-wrap">
-            <div class="card-surface kpi-card state-surplus" id="cardKpiEpc" style="--seq-delay: -7.1s;">
+            <div class="card-surface kpi-card state-surplus is-clickable" id="cardKpiEpc" data-drilldown="EPC" title="Clique para detalhar a família EPC" style="--seq-delay: -7.1s;">
               <div class="card-body">
                 <div class="kpi-label-top">
                   <span class="kpi-title-group">Família EPC (Proteção Coletiva) <i class="info-tip" data-guide="kpi_epc">?</i></span>
@@ -5627,6 +5786,338 @@
     return g;
   }
 
+  /* =========================================================================
+     QUEBRA DE LINHA AUTOMÁTICA INTELIGENTE NO EIXO X (EVITA SOBREPOSIÇÃO)
+     ========================================================================= */
+  function quebrarRotuloEixoX(texto, maxCharsLinha = 12, maxLinhas = 3) {
+    const limpo = String(texto ?? "").replace(/\s+/g, " ").trim();
+    if (!limpo) return "";
+    if (limpo.length <= maxCharsLinha) return limpo;
+
+    const palavras = limpo.split(" ");
+    const linhas = [];
+    let linhaAtual = "";
+
+    for (let i = 0; i < palavras.length; i++) {
+      let palavra = palavras[i];
+
+      // Se uma única palavra excede o limite, quebra suavemente com hífen
+      while (palavra.length > maxCharsLinha) {
+        if (linhaAtual) {
+          linhas.push(linhaAtual);
+          linhaAtual = "";
+          if (linhas.length >= maxLinhas) break;
+        }
+        linhas.push(palavra.slice(0, maxCharsLinha - 1) + "-");
+        palavra = palavra.slice(maxCharsLinha - 1);
+        if (linhas.length >= maxLinhas) break;
+      }
+      if (linhas.length >= maxLinhas) break;
+
+      const candidata = linhaAtual ? `${linhaAtual} ${palavra}` : palavra;
+      if (candidata.length <= maxCharsLinha) {
+        linhaAtual = candidata;
+      } else {
+        if (linhaAtual) linhas.push(linhaAtual);
+        linhaAtual = palavra;
+        if (linhas.length >= maxLinhas) break;
+      }
+    }
+
+    if (linhaAtual && linhas.length < maxLinhas) {
+      linhas.push(linhaAtual);
+    }
+
+    if (linhas.length === maxLinhas) {
+      const reconstruido = linhas.join(" ").replace(/- /g, "");
+      if (reconstruido.length < limpo.length && !linhas[maxLinhas - 1].endsWith("…")) {
+        const ultima = linhas[maxLinhas - 1];
+        linhas[maxLinhas - 1] = ultima.length >= maxCharsLinha
+          ? ultima.slice(0, Math.max(3, maxCharsLinha - 1)) + "…"
+          : ultima + "…";
+      }
+    }
+
+    return linhas.length === 1 ? linhas[0] : linhas;
+  }
+
+  function calcularMaxCharsPorColuna(qtdCategorias, larguraCanvasPx) {
+    const n = Math.max(1, qtdCategorias || 1);
+    const largura = Math.max(280, larguraCanvasPx || 640);
+    const larguraPorColuna = largura / n;
+    // Aproximadamente 6.2px por caractere em fonte 9.5–10px bold, com margem de respiro
+    return Math.max(8, Math.min(18, Math.floor((larguraPorColuna - 10) / 6.2)));
+  }
+
+  /* =========================================================================
+     SISTEMA DE DRILL-DOWN INTERATIVO (MODAIS, BUSCA RÁPIDA E EXPORTAÇÃO CSV)
+     ========================================================================= */
+  let estadoDrilldown = {
+    titulo: "",
+    subtitulo: "",
+    pill: "DRILL-DOWN GERENCIAL",
+    itens: [],
+    filtroAcao: null,
+    sortCol: "valorTotal",
+    sortAsc: false
+  };
+
+  function abrirModalDrilldown({ titulo, subtitulo, pill, itens, filtroAcao = null }) {
+    estadoDrilldown = {
+      titulo: titulo || "Detalhamento de Itens",
+      subtitulo: subtitulo || "Itens correspondentes ao indicador selecionado.",
+      pill: pill || "DRILL-DOWN GERENCIAL",
+      itens: Array.isArray(itens) ? [...itens] : [],
+      filtroAcao,
+      sortCol: "valorTotal",
+      sortAsc: false
+    };
+
+    document.getElementById("ddModalTitulo").textContent = estadoDrilldown.titulo;
+    document.getElementById("ddModalSub").textContent = estadoDrilldown.subtitulo;
+    document.getElementById("ddModalPill").textContent = estadoDrilldown.pill;
+    document.getElementById("ddBuscaRapida").value = "";
+
+    const btnFiltrarPainel = document.getElementById("btnDdAplicarFiltro");
+    btnFiltrarPainel.style.display = filtroAcao ? "inline-flex" : "none";
+
+    renderizarTabelaDrilldown();
+
+    document.getElementById("drilldownModalBackdrop").classList.add("open");
+    document.getElementById("drilldownModal").classList.add("open");
+    setTimeout(() => document.getElementById("ddBuscaRapida").focus(), 40);
+  }
+
+  function fecharModalDrilldown() {
+    document.getElementById("drilldownModalBackdrop").classList.remove("open");
+    document.getElementById("drilldownModal").classList.remove("open");
+  }
+
+  function obterItensFiltradosDrilldown() {
+    const termo = (document.getElementById("ddBuscaRapida").value || "").trim().toLowerCase();
+    const base = estadoDrilldown.itens || [];
+    const filtrados = termo
+      ? base.filter(r => `${r.codigo} ${r.descricao} ${r.familia} ${r.status}`.toLowerCase().includes(termo))
+      : base;
+
+    const col = estadoDrilldown.sortCol;
+    const asc = estadoDrilldown.sortAsc;
+    return [...filtrados].sort((a, b) => {
+      const va = a[col];
+      const vb = b[col];
+      if (typeof va === "string") {
+        return asc ? va.localeCompare(vb, "pt-BR") : vb.localeCompare(va, "pt-BR");
+      }
+      return asc ? (va - vb) : (vb - va);
+    });
+  }
+
+  function renderizarTabelaDrilldown() {
+    const lista = obterItensFiltradosDrilldown();
+    const tbody = document.getElementById("ddTbody");
+    const tfoot = document.getElementById("ddTfoot");
+
+    const totalSkus = lista.length;
+    const totalUn = lista.reduce((s, r) => s + r.estoque, 0);
+    const totalCap = lista.reduce((s, r) => s + r.valorTotal, 0);
+    const totalRup = lista.filter(r => r.status === "RUPTURA").length;
+    const totalCrit = lista.filter(r => r.status === "CRITICO").length;
+
+    document.getElementById("ddStatSkus").textContent = fmtInt(totalSkus);
+    document.getElementById("ddStatUnidades").textContent = `${fmtInt(totalUn)} un.`;
+    document.getElementById("ddStatCapital").textContent = fmtBRL(totalCap);
+    document.getElementById("ddStatRisco").textContent = `${fmtInt(totalRup)} rup. / ${fmtInt(totalCrit)} crít.`;
+
+    if (!lista.length) {
+      tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:18px; color:var(--bp-muted);">Nenhum item encontrado para a busca digitada neste drill-down.</td></tr>`;
+      tfoot.innerHTML = "";
+      return;
+    }
+
+    tbody.innerHTML = lista.map(r => {
+      const isRuptura = r.status === "RUPTURA";
+      const isCritico = r.status === "CRITICO";
+      const stChipClass = isRuptura ? "status-nao-atingida" : (isCritico ? "status-parcial" : "status-atingida");
+      const stLabel = isRuptura ? "RUPTURA" : (isCritico ? "CRÍTICO" : "SAUDÁVEL");
+      const pctRecorte = totalCap > 0 ? (r.valorTotal / totalCap) * 100 : 0;
+
+      return `
+        <tr class="${isRuptura ? "row-crit-gap" : ""}">
+          <td><strong>${escapeHtml(r.codigo)}</strong></td>
+          <td title="${escapeHtml(r.descricao)}">${escapeHtml(r.descricao)}</td>
+          <td>${escapeHtml(r.familia)}</td>
+          <td class="num ${isRuptura ? "c-rose" : (isCritico ? "c-amber" : "c-blue")}"><strong>${fmtInt(r.estoque)}</strong></td>
+          <td class="num">${fmtBRL(r.valorUnit)}</td>
+          <td class="num c-emerald"><strong>${fmtBRL(r.valorTotal)}</strong></td>
+          <td class="num c-blue"><strong>${fmtPct(pctRecorte)}</strong></td>
+          <td class="center"><span class="status-chip ${stChipClass}">${stLabel}</span></td>
+        </tr>
+      `;
+    }).join("");
+
+    tfoot.innerHTML = `
+      <tr>
+        <td colspan="3">TOTAL DETALHADO (${fmtInt(totalSkus)} SKUs)</td>
+        <td class="num c-blue">${fmtInt(totalUn)}</td>
+        <td class="num">—</td>
+        <td class="num c-emerald">${fmtBRL(totalCap)}</td>
+        <td class="num c-blue">100,0%</td>
+        <td class="center">—</td>
+      </tr>
+    `;
+  }
+
+  function configurarEventosDrilldown() {
+    document.getElementById("btnFecharModalDrilldown").addEventListener("click", fecharModalDrilldown);
+    document.getElementById("drilldownModalBackdrop").addEventListener("click", fecharModalDrilldown);
+    document.getElementById("ddBuscaRapida").addEventListener("input", renderizarTabelaDrilldown);
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && document.getElementById("drilldownModal").classList.contains("open")) {
+        fecharModalDrilldown();
+      }
+    });
+
+    document.querySelectorAll("thead th[data-dd-sort]").forEach(th => {
+      th.addEventListener("click", () => {
+        const col = th.getAttribute("data-dd-sort");
+        if (estadoDrilldown.sortCol === col) {
+          estadoDrilldown.sortAsc = !estadoDrilldown.sortAsc;
+        } else {
+          estadoDrilldown.sortCol = col;
+          estadoDrilldown.sortAsc = col === "codigo" || col === "descricao" || col === "familia";
+        }
+        renderizarTabelaDrilldown();
+      });
+    });
+
+    document.getElementById("btnDdAplicarFiltro").addEventListener("click", () => {
+      const acao = estadoDrilldown.filtroAcao;
+      if (!acao) return;
+
+      if (acao.familia) {
+        const st = multiFiltros.familia;
+        if (st.disponiveis.some(o => String(o.valor) === acao.familia)) {
+          st.selecionados = new Set([acao.familia]);
+          sincronizarCheckboxesMulti("familia");
+        }
+      }
+      if (acao.status) {
+        document.getElementById("filtroStatus").value = acao.status;
+      }
+      if (acao.busca !== undefined) {
+        document.getElementById("buscaRapida").value = acao.busca;
+      }
+
+      fecharModalDrilldown();
+      atualizarDashboard();
+      mostrarToast(`Filtro aplicado no painel: ${estadoDrilldown.titulo}`);
+    });
+
+    document.getElementById("btnDdExportarCSV").addEventListener("click", () => {
+      const lista = obterItensFiltradosDrilldown();
+      if (!lista.length) {
+        mostrarToast("Não há itens neste drill-down para exportar.");
+        return;
+      }
+
+      const agora = new Date();
+      const totalCap = lista.reduce((s, r) => s + r.valorTotal, 0);
+      const linhas = [
+        ["DRILL-DOWN GERENCIAL", estadoDrilldown.titulo],
+        ["DESCRIÇÃO", estadoDrilldown.subtitulo],
+        ["EMISSÃO", `${agora.toLocaleDateString("pt-BR")} ${agora.toLocaleTimeString("pt-BR")}`],
+        ["ORIGEM DOS DADOS", origemDadosAtual],
+        [],
+        ["Código", "Descrição", "Família", "Estoque", "Valor Unitário", "Valor Total", "% Recorte", "Status"]
+      ];
+
+      lista.forEach(r => {
+        const pct = totalCap > 0 ? (r.valorTotal / totalCap) * 100 : 0;
+        linhas.push([
+          r.codigo,
+          r.descricao,
+          r.familia,
+          r.estoque,
+          r.valorUnit.toFixed(2).replace(".", ","),
+          r.valorTotal.toFixed(2).replace(".", ","),
+          `${pct.toFixed(2).replace(".", ",")}%`,
+          r.status
+        ]);
+      });
+
+      const slug = estadoDrilldown.titulo
+        .normalize("NFD").replace(/[̀-ͯ]/g, "")
+        .replace(/[^a-zA-Z0-9]+/g, "_").replace(/^_|_$/g, "").slice(0, 32) || "DrillDown";
+
+      const csv = linhas.map(l => l.map(c => `"${String(c).replace(/"/g, '""')}"`).join(";")).join("\n");
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `EPI_EPC_${slug}_${agora.toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      mostrarToast(`CSV exportado (${fmtInt(lista.length)} SKUs).`);
+    });
+
+    // Clique em todos os cartões de KPI
+    document.querySelectorAll(".kpi-card[data-drilldown]").forEach(card => {
+      card.addEventListener("click", (e) => {
+        if (e.target.closest(".info-tip")) return;
+        if (!ultimoEstado) return;
+
+        const tipo = card.getAttribute("data-drilldown");
+        const todos = ultimoEstado.itensEnriquecidos;
+
+        if (tipo === "CAPITAL") {
+          abrirModalDrilldown({
+            pill: "KPI · CAPITAL IMOBILIZADO",
+            titulo: "Capital Imobilizado — Todos os SKUs do Recorte",
+            subtitulo: `${fmtInt(todos.length)} SKUs · ${fmtInt(ultimoEstado.totalUnidades)} unidades · ${fmtBRL(ultimoEstado.capitalTotal)}`,
+            itens: todos
+          });
+        } else if (tipo === "RUPTURA") {
+          const itensRup = todos.filter(r => r.status === "RUPTURA");
+          abrirModalDrilldown({
+            pill: "KPI · ALERTA DE RUPTURA",
+            titulo: "Itens em Ruptura (Saldo Zerado = 0 un.)",
+            subtitulo: `${fmtInt(itensRup.length)} SKUs zerados que exigem reposição prioritária.`,
+            itens: itensRup,
+            filtroAcao: { status: "RUPTURA" }
+          });
+        } else if (tipo === "CRITICO") {
+          const itensCrit = todos.filter(r => r.status === "CRITICO");
+          abrirModalDrilldown({
+            pill: "KPI · ESTOQUE CRÍTICO",
+            titulo: `Itens em Estoque Crítico (1 a ${limiteCritico} un.)`,
+            subtitulo: `${fmtInt(itensCrit.length)} SKUs na faixa de alerta preventivo.`,
+            itens: itensCrit,
+            filtroAcao: { status: "CRITICO" }
+          });
+        } else if (tipo === "EPI") {
+          const itensEpi = todos.filter(r => r.familia === "EPI");
+          abrirModalDrilldown({
+            pill: "KPI · FAMÍLIA EPI",
+            titulo: "Família EPI — Equipamentos de Proteção Individual",
+            subtitulo: `${fmtInt(itensEpi.length)} SKUs · ${fmtInt(ultimoEstado.epi.q)} un. · ${fmtBRL(ultimoEstado.epi.v)}`,
+            itens: itensEpi,
+            filtroAcao: { familia: "EPI" }
+          });
+        } else if (tipo === "EPC") {
+          const itensEpc = todos.filter(r => r.familia === "EPC");
+          abrirModalDrilldown({
+            pill: "KPI · FAMÍLIA EPC",
+            titulo: "Família EPC — Equipamentos de Proteção Coletiva",
+            subtitulo: `${fmtInt(itensEpc.length)} SKUs · ${fmtInt(ultimoEstado.epc.q)} un. · ${fmtBRL(ultimoEstado.epc.v)}`,
+            itens: itensEpc,
+            filtroAcao: { familia: "EPC" }
+          });
+        }
+      });
+    });
+  }
+
   function renderizarGraficoPrincipal(listaFamilias, capitalTotal, totalUnidades, qtdRuptura, maiorFamilia) {
     const ctx = document.getElementById("chartEpiPrincipal");
     const pal = getPalette();
@@ -5659,11 +6150,12 @@
     });
 
     const maxVal = Math.max(0, ...dadosSerie);
+    const maxCharsPrincipal = calcularMaxCharsPorColuna(listaFamilias.length, ctx.parentElement?.clientWidth);
 
     charts.principal = new Chart(ctx, {
       type: "bar",
       data: {
-        labels: listaFamilias.map(f => f.familia),
+        labels: listaFamilias.map(f => quebrarRotuloEixoX(f.familia, maxCharsPrincipal, 3)),
         datasets: [{
           label: serieAtiva === "capital" ? "Capital (R$)" : (serieAtiva === "unidades" ? "Unidades" : "Rupturas"),
           data: dadosSerie,
@@ -5675,10 +6167,43 @@
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        layout: { padding: { top: 24, right: 8, left: 4, bottom: 0 } },
+        layout: { padding: { top: 24, right: 8, left: 4, bottom: 2 } },
+        onHover: (event, elements) => {
+          const target = event?.native?.target;
+          if (target) target.style.cursor = elements.length ? "pointer" : "default";
+        },
+        onClick: (event, elements) => {
+          if (!elements.length || !ultimoEstado) return;
+          const idx = elements[0].index;
+          const famObj = listaFamilias[idx];
+          if (!famObj) return;
+
+          const todosFam = ultimoEstado.itensEnriquecidos.filter(r => r.familia === famObj.familia);
+          const apenasRuptura = serieAtiva === "ruptura";
+          const itensModal = apenasRuptura ? todosFam.filter(r => r.status === "RUPTURA") : todosFam;
+
+          abrirModalDrilldown({
+            pill: `GRÁFICO PRINCIPAL · ${famObj.familia}`,
+            titulo: apenasRuptura
+              ? `Rupturas na Família ${famObj.familia}`
+              : `Detalhamento da Família ${famObj.familia}`,
+            subtitulo: `${fmtInt(itensModal.length)} SKUs · ${fmtInt(famObj.unidades)} un. · ${fmtBRL(famObj.valor)} (${fmtPct(famObj.pctCapital)} do capital)`,
+            itens: itensModal,
+            filtroAcao: apenasRuptura ? { familia: famObj.familia, status: "RUPTURA" } : { familia: famObj.familia }
+          });
+        },
         plugins: {
           legend: { display: false },
-          tooltip: { enabled: false, external: externalModernTooltip },
+          tooltip: {
+            enabled: false,
+            external: (context) => {
+              const dp = context.tooltip?.dataPoints?.[0];
+              if (dp && listaFamilias[dp.dataIndex]) {
+                context.tooltip.title = [listaFamilias[dp.dataIndex].familia];
+              }
+              externalModernTooltip(context);
+            }
+          },
           datalabels: {
             display: rotulosAtivos.principal,
             anchor: "end",
@@ -5697,7 +6222,17 @@
           }
         },
         scales: {
-          x: { grid: { display: false }, ticks: { color: pal.textPrimary, font: { weight: "700", size: 10 } } },
+          x: {
+            grid: { display: false },
+            ticks: {
+              color: pal.textPrimary,
+              font: { weight: "700", size: 9.5 },
+              autoSkip: false,
+              maxRotation: 0,
+              minRotation: 0,
+              padding: 4
+            }
+          },
           y: {
             suggestedMax: maxVal * 1.22,
             grid: { color: pal.isLight ? "rgba(15,23,42,0.08)" : "rgba(241,245,249,0.08)" },
@@ -5767,6 +6302,32 @@
         maintainAspectRatio: false,
         cutout: "52%",
         rotation: -90,
+        onHover: (event, elements) => {
+          const target = event?.native?.target;
+          const ativo = elements.some(el => el.index === 0);
+          if (target) target.style.cursor = ativo ? "pointer" : "default";
+        },
+        onClick: (event, elements) => {
+          const hit = elements.find(el => el.index === 0);
+          if (!hit || !ultimoEstado) return;
+          const statusMap = ["SAUDAVEL", "CRITICO", "RUPTURA"];
+          const stAlvo = statusMap[hit.datasetIndex];
+          if (!stAlvo) return;
+
+          const titulos = {
+            SAUDAVEL: `Itens Saudáveis (> ${limiteCritico} un.)`,
+            CRITICO: `Itens em Estoque Crítico (1 a ${limiteCritico} un.)`,
+            RUPTURA: "Itens em Ruptura (Qtd = 0)"
+          };
+          const itensSt = ultimoEstado.itensEnriquecidos.filter(r => r.status === stAlvo);
+          abrirModalDrilldown({
+            pill: "COBERTURA DE SKUs",
+            titulo: titulos[stAlvo],
+            subtitulo: `${fmtInt(itensSt.length)} SKUs classificados nesta faixa de cobertura.`,
+            itens: itensSt,
+            filtroAcao: { status: stAlvo }
+          });
+        },
         plugins: {
           legend: { display: false },
           datalabels: { display: false },
@@ -5831,6 +6392,23 @@
         responsive: true,
         maintainAspectRatio: false,
         layout: { padding: { top: 4, right: 64, left: 0, bottom: 4 } },
+        onHover: (event, elements) => {
+          const target = event?.native?.target;
+          if (target) target.style.cursor = elements.length ? "pointer" : "default";
+        },
+        onClick: (event, elements) => {
+          if (!elements.length || !ultimoEstado) return;
+          const famObj = topFams[elements[0].index];
+          if (!famObj) return;
+          const itensFam = ultimoEstado.itensEnriquecidos.filter(r => r.familia === famObj.familia);
+          abrirModalDrilldown({
+            pill: `RANKING CAPITAL · ${famObj.familia}`,
+            titulo: `Materiais da Família ${famObj.familia}`,
+            subtitulo: `${fmtInt(famObj.skus)} SKUs · ${fmtBRL(famObj.valor)} (${fmtPct(famObj.pctCapital)} do capital)`,
+            itens: itensFam,
+            filtroAcao: { familia: famObj.familia }
+          });
+        },
         plugins: {
           legend: { display: false },
           tooltip: { enabled: false, external: externalModernTooltip },
@@ -5888,9 +6466,35 @@
         responsive: true,
         maintainAspectRatio: false,
         layout: { padding: { top: 2, right: 66, left: 0, bottom: 2 } },
+        onHover: (event, elements) => {
+          const target = event?.native?.target;
+          if (target) target.style.cursor = elements.length ? "pointer" : "default";
+        },
+        onClick: (event, elements) => {
+          if (!elements.length || !ultimoEstado) return;
+          const itemObj = top8[elements[0].index];
+          if (!itemObj) return;
+          abrirModalDrilldown({
+            pill: `CURVA A · CÓD. ${itemObj.codigo}`,
+            titulo: `${itemObj.codigo} — ${itemObj.descricao}`,
+            subtitulo: `Família ${itemObj.familia} · ${fmtInt(itemObj.estoque)} un. × ${fmtBRL(itemObj.valorUnit)} = ${fmtBRL(itemObj.valorTotal)} (${fmtPct(itemObj.pctCapital)})`,
+            itens: [itemObj],
+            filtroAcao: { busca: itemObj.codigo }
+          });
+        },
         plugins: {
           legend: { display: false },
-          tooltip: { enabled: false, external: externalModernTooltip },
+          tooltip: {
+            enabled: false,
+            external: (context) => {
+              const dp = context.tooltip?.dataPoints?.[0];
+              if (dp && top8[dp.dataIndex]) {
+                const it = top8[dp.dataIndex];
+                context.tooltip.title = [`[${it.codigo}] ${it.descricao}`];
+              }
+              externalModernTooltip(context);
+            }
+          },
           datalabels: {
             display: rotulosAtivos.topItens,
             anchor: "end",
@@ -5923,11 +6527,12 @@
 
     const ordenadasRisco = [...listaFamilias].sort((a, b) => (b.ruptura + b.critico) - (a.ruptura + a.critico)).slice(0, 7);
     const maxRisco = Math.max(2, ...ordenadasRisco.map(f => Math.max(f.ruptura, f.critico)));
+    const maxCharsRisco = calcularMaxCharsPorColuna(ordenadasRisco.length, ctx.parentElement?.clientWidth);
 
     charts.riscoFam = new Chart(ctx, {
       type: "bar",
       data: {
-        labels: ordenadasRisco.map(f => f.familia),
+        labels: ordenadasRisco.map(f => quebrarRotuloEixoX(f.familia, maxCharsRisco, 3)),
         datasets: [
           {
             label: "Ruptura (0 un.)",
@@ -5948,13 +6553,48 @@
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        layout: { padding: { top: 18, right: 6, left: 0, bottom: 0 } },
+        layout: { padding: { top: 18, right: 6, left: 0, bottom: 2 } },
+        onHover: (event, elements) => {
+          const target = event?.native?.target;
+          if (target) target.style.cursor = elements.length ? "pointer" : "default";
+        },
+        onClick: (event, elements) => {
+          if (!elements.length || !ultimoEstado) return;
+          const hit = elements[0];
+          const famObj = ordenadasRisco[hit.index];
+          if (!famObj) return;
+
+          const isRuptura = hit.datasetIndex === 0;
+          const stAlvo = isRuptura ? "RUPTURA" : "CRITICO";
+          const itensRisco = ultimoEstado.itensEnriquecidos.filter(
+            r => r.familia === famObj.familia && r.status === stAlvo
+          );
+
+          abrirModalDrilldown({
+            pill: `RISCO OPERACIONAL · ${famObj.familia}`,
+            titulo: isRuptura
+              ? `Rupturas (0 un.) — ${famObj.familia}`
+              : `Estoque Crítico (1–${limiteCritico} un.) — ${famObj.familia}`,
+            subtitulo: `${fmtInt(itensRisco.length)} SKUs sinalizados nesta categoria.`,
+            itens: itensRisco,
+            filtroAcao: { familia: famObj.familia, status: stAlvo }
+          });
+        },
         plugins: {
           legend: {
             display: true,
             labels: { color: pal.textPrimary, font: { size: 9.5, weight: "700" }, boxWidth: 10 }
           },
-          tooltip: { enabled: false, external: externalModernTooltip },
+          tooltip: {
+            enabled: false,
+            external: (context) => {
+              const dp = context.tooltip?.dataPoints?.[0];
+              if (dp && ordenadasRisco[dp.dataIndex]) {
+                context.tooltip.title = [ordenadasRisco[dp.dataIndex].familia];
+              }
+              externalModernTooltip(context);
+            }
+          },
           datalabels: {
             display: rotulosAtivos.riscoFam,
             anchor: "end",
@@ -5966,7 +6606,17 @@
           }
         },
         scales: {
-          x: { grid: { display: false }, ticks: { color: pal.textPrimary, font: { weight: "700", size: 9.5 } } },
+          x: {
+            grid: { display: false },
+            ticks: {
+              color: pal.textPrimary,
+              font: { weight: "700", size: 9 },
+              autoSkip: false,
+              maxRotation: 0,
+              minRotation: 0,
+              padding: 4
+            }
+          },
           y: {
             suggestedMax: maxRisco * 1.25,
             grid: { color: pal.isLight ? "rgba(15,23,42,0.08)" : "rgba(241,245,249,0.08)" },
@@ -6251,6 +6901,7 @@
   });
 
   configurarGuiaExplicativo();
+  configurarEventosDrilldown();
   carregarDados(false);
 </script>
 </body>

@@ -2813,8 +2813,8 @@
             <select id="filtroStatus" class="filter-control">
               <option value="TODOS">Todos os Status</option>
               <option value="RUPTURA">Ruptura (Qtd = 0)</option>
-              <option value="CRITICO">Estoque Crítico (1 a 3 un.)</option>
-              <option value="SAUDAVEL">Estoque Saudável (&gt; 3 un.)</option>
+              <option value="CRITICO" id="optStatusCritico">Estoque Crítico (1 a 3 un.)</option>
+              <option value="SAUDAVEL" id="optStatusSaudavel">Estoque Saudável (&gt; 3 un.)</option>
             </select>
           </div>
 
@@ -4926,6 +4926,25 @@
     return extrairRegistrosDeTabelaGviz(JSON.parse(match[1]));
   }
 
+  function escapeHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  async function fetchComTimeout(url, options = {}, timeoutMs = 3500) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      return await fetch(url, { ...options, signal: controller.signal });
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
   function carregarViaJsonpGviz(urlBase) {
     return new Promise((resolve, reject) => {
       const cbName = "__ellcaGvizCb_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
@@ -4933,7 +4952,7 @@
       const timer = setTimeout(() => {
         limpar();
         reject(new Error("Timeout JSONP gviz"));
-      }, 9000);
+      }, 4500);
 
       function limpar() {
         clearTimeout(timer);
@@ -4975,7 +4994,7 @@
 
     for (const url of csvUrls) {
       try {
-        const resp = await fetch(url, { cache: "no-store" });
+        const resp = await fetchComTimeout(url, { cache: "no-store" }, 3500);
         if (!resp.ok) continue;
         const text = await resp.text();
         if (text.trim().startsWith("<!DOCTYPE") || text.trim().startsWith("<html")) continue;
@@ -4994,7 +5013,7 @@
 
     for (const url of gvizUrls) {
       try {
-        const resp = await fetch(url, { cache: "no-store" });
+        const resp = await fetchComTimeout(url, { cache: "no-store" }, 3500);
         if (!resp.ok) continue;
         const text = await resp.text();
         const registros = parseGvizResponse(text);
@@ -5034,7 +5053,7 @@
     try {
       if (API_URL && API_URL.trim() !== "") {
         const sep = API_URL.includes("?") ? "&" : "?";
-        const resp = await fetch(`${API_URL}${sep}_ts=${Date.now()}`, { cache: "no-store" });
+        const resp = await fetchComTimeout(`${API_URL}${sep}_ts=${Date.now()}`, { cache: "no-store" }, 4500);
         if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
         const json = await resp.json();
         const fonte = Array.isArray(json) ? json : (json.epi_epc || json.dados || []);
@@ -5075,6 +5094,10 @@
   function definirLimiteCritico(novoLim) {
     limiteCritico = Math.min(50, Math.max(1, Number(novoLim) || 3));
     document.getElementById("inputLimiteCritico").value = String(limiteCritico);
+    const optCrit = document.getElementById("optStatusCritico");
+    const optSaud = document.getElementById("optStatusSaudavel");
+    if (optCrit) optCrit.textContent = `Estoque Crítico (1 a ${limiteCritico} un.)`;
+    if (optSaud) optSaud.textContent = `Estoque Saudável (> ${limiteCritico} un.)`;
     rawEpiEpc = rawEpiEpc.map(r => ({ ...r, status: classificarStatus(r.estoque, limiteCritico) }));
     atualizarDashboard();
   }
@@ -5088,27 +5111,25 @@
     mostrarToast("Limite crítico redefinido para 3 unidades.");
   });
 
-  let dropdownsMultiConfigurados = false;
+  let filtrosEstaticosConfigurados = false;
   function popularFiltros() {
     const familias = [...new Set(rawEpiEpc.map(r => r.familia))].sort();
-    if (!dropdownsMultiConfigurados) {
+    if (!filtrosEstaticosConfigurados) {
       configurarDropdownsMultiSelect();
-      dropdownsMultiConfigurados = true;
+      document.getElementById("filtroStatus").addEventListener("change", atualizarDashboard);
+      document.getElementById("filtroCusto").addEventListener("change", atualizarDashboard);
+      document.getElementById("buscaRapida").addEventListener("input", atualizarDashboard);
+      document.getElementById("btnLimparFiltros").addEventListener("click", () => {
+        const famsAtuais = [...new Set(rawEpiEpc.map(r => r.familia))].sort();
+        renderizarOpcoesMulti("familia", famsAtuais.map(f => ({ valor: f, rotulo: f })));
+        document.getElementById("filtroStatus").value = "TODOS";
+        document.getElementById("filtroCusto").value = "TODOS";
+        document.getElementById("buscaRapida").value = "";
+        definirLimiteCritico(3);
+      });
+      filtrosEstaticosConfigurados = true;
     }
     renderizarOpcoesMulti("familia", familias.map(f => ({ valor: f, rotulo: f })));
-
-    document.getElementById("filtroStatus").onchange = atualizarDashboard;
-    document.getElementById("filtroCusto").onchange = atualizarDashboard;
-    document.getElementById("buscaRapida").oninput = atualizarDashboard;
-
-    document.getElementById("btnLimparFiltros").onclick = () => {
-      const famsAtuais = [...new Set(rawEpiEpc.map(r => r.familia))].sort();
-      renderizarOpcoesMulti("familia", famsAtuais.map(f => ({ valor: f, rotulo: f })));
-      document.getElementById("filtroStatus").value = "TODOS";
-      document.getElementById("filtroCusto").value = "TODOS";
-      document.getElementById("buscaRapida").value = "";
-      definirLimiteCritico(3);
-    };
   }
 
   function atualizarDashboard() {
@@ -5132,8 +5153,9 @@
 
     const totalSkus = filtrados.length;
     const totalUnidades = filtrados.reduce((s, r) => s + r.estoque, 0);
+    const unidadesPrecificadas = filtrados.reduce((s, r) => s + (r.valorUnit > 0 ? r.estoque : 0), 0);
     const capitalTotal = filtrados.reduce((s, r) => s + r.valorTotal, 0);
-    const mediaUnit = totalUnidades > 0 ? capitalTotal / totalUnidades : 0;
+    const mediaUnit = unidadesPrecificadas > 0 ? capitalTotal / unidadesPrecificadas : 0;
 
     const itensEnriquecidos = filtrados.map(r => ({
       ...r,
@@ -5208,8 +5230,9 @@
 
     document.getElementById("kpiCapitalVal").textContent = fmtBRL(capitalTotal);
     document.getElementById("kpiCapitalSide").textContent = fmtBRL(capitalTotal);
+    const pctSkusPrecificados = totalSkus > 0 ? ((totalSkus - qtdSemCusto) / totalSkus) * 100 : 0;
     document.getElementById("subMediaUnitaria").textContent =
-      `Média/un.: ${fmtBRL(mediaUnit)} · Top item: ${maiorItem ? fmtPct(maiorItem.pctCapital) : "0,0%"}`;
+      `Média/un. precif.: ${fmtBRL(mediaUnit)} · ${fmtPct(pctSkusPrecificados)} SKUs c/ preço`;
     document.getElementById("subSkusQtd").textContent = `${fmtInt(totalSkus)} SKUs · ${fmtInt(totalUnidades)} un.`;
     document.getElementById("badgeCapitalShare").textContent = `${fmtInt(listaFamilias.length)} fam.`;
 
@@ -5304,13 +5327,13 @@
     } = ultimoEstado;
 
     const topFamStr = maiorFamilia
-      ? `<strong>${maiorFamilia.familia}</strong> (${fmtPct(maiorFamilia.pctCapital)} · ${fmtBRL(maiorFamilia.valor)})`
+      ? `<strong>${escapeHtml(maiorFamilia.familia)}</strong> (${fmtPct(maiorFamilia.pctCapital)} · ${fmtBRL(maiorFamilia.valor)})`
       : "N/A";
     const topItemStr = maiorItem
-      ? `<strong>${maiorItem.descricao}</strong> (${fmtPct(maiorItem.pctCapital)} · ${fmtBRL(maiorItem.valorTotal)})`
+      ? `<strong>${escapeHtml(maiorItem.descricao)}</strong> (${fmtPct(maiorItem.pctCapital)} · ${fmtBRL(maiorItem.valorTotal)})`
       : "N/A";
     const riscoStr = (familiaMaisRuptura && familiaMaisRuptura.ruptura > 0)
-      ? `<strong>${familiaMaisRuptura.familia}</strong> com <strong>${fmtInt(familiaMaisRuptura.ruptura)}</strong> rupturas`
+      ? `<strong>${escapeHtml(familiaMaisRuptura.familia)}</strong> com <strong>${fmtInt(familiaMaisRuptura.ruptura)}</strong> rupturas`
       : "<strong>nenhuma ruptura</strong> no filtro atual";
 
     const leituras = [
@@ -5375,11 +5398,11 @@
     document.getElementById("osKpiLiderNome").textContent = maiorFamilia ? maiorFamilia.familia : "--";
 
     const focoRuptura = (familiaMaisRuptura && familiaMaisRuptura.ruptura > 0)
-      ? `${familiaMaisRuptura.familia} (${fmtInt(familiaMaisRuptura.ruptura)} rupturas)`
+      ? `${escapeHtml(familiaMaisRuptura.familia)} (${fmtInt(familiaMaisRuptura.ruptura)} rupturas)`
       : "sem rupturas no recorte";
 
     document.getElementById("osParecerTexto").innerHTML = `
-      <strong>• CEO / Diretoria:</strong> Capital imobilizado de <strong>${fmtBRL(capitalTotal)}</strong> em <strong>${fmtInt(totalSkus)} SKUs</strong> (${fmtInt(totalUnidades)} un.), liderado por <strong>${maiorFamilia ? maiorFamilia.familia : "N/A"}</strong> (${maiorFamilia ? fmtPct(maiorFamilia.pctCapital) : "0%"}) e pelo item <strong>${maiorItem ? maiorItem.descricao : "N/A"}</strong> (${maiorItem ? fmtPct(maiorItem.pctCapital) : "0%"}).<br/>
+      <strong>• CEO / Diretoria:</strong> Capital imobilizado de <strong>${fmtBRL(capitalTotal)}</strong> em <strong>${fmtInt(totalSkus)} SKUs</strong> (${fmtInt(totalUnidades)} un.), liderado por <strong>${maiorFamilia ? escapeHtml(maiorFamilia.familia) : "N/A"}</strong> (${maiorFamilia ? fmtPct(maiorFamilia.pctCapital) : "0%"}) e pelo item <strong>${maiorItem ? escapeHtml(maiorItem.descricao) : "N/A"}</strong> (${maiorItem ? fmtPct(maiorItem.pctCapital) : "0%"}).<br/>
       <strong>• Gerência &amp; Coordenação:</strong> <strong>${fmtInt(qtdRuptura)} rupturas</strong> (${fmtPct(pctRuptura)}) e <strong>${fmtInt(qtdCritico)} itens críticos</strong>. EPI soma <strong>${fmtBRL(epi.v)}</strong> (${fmtInt(epi.rup)} rupt.) e EPC soma <strong>${fmtBRL(epc.v)}</strong> (${fmtInt(epc.rup)} rupt.). Prioridade de reposição: <strong>${focoRuptura}</strong>.
     `;
 
@@ -5388,7 +5411,7 @@
       tSkus += f.skus; tUn += f.unidades; tRup += f.ruptura; tVal += f.valor;
       return `
         <tr>
-          <td><strong>${f.familia}</strong></td>
+          <td><strong>${escapeHtml(f.familia)}</strong></td>
           <td class="os-num">${fmtInt(f.skus)}</td>
           <td class="os-num">${fmtInt(f.unidades)}</td>
           <td class="os-num ${f.ruptura > 0 ? "os-txt-red" : ""}"><strong>${fmtInt(f.ruptura)}</strong></td>
@@ -5412,9 +5435,9 @@
     const top8 = itensOrdenadosCapital.slice(0, 8);
     document.getElementById("osTbodyTopItens").innerHTML = top8.map(p => `
       <tr>
-        <td><strong>${p.codigo}</strong></td>
-        <td>${p.descricao}</td>
-        <td>${p.familia}</td>
+        <td><strong>${escapeHtml(p.codigo)}</strong></td>
+        <td>${escapeHtml(p.descricao)}</td>
+        <td>${escapeHtml(p.familia)}</td>
         <td class="os-num">${fmtInt(p.estoque)}</td>
         <td class="os-num os-txt-green"><strong>${fmtBRL(p.valorTotal)}</strong></td>
         <td class="os-num"><strong>${fmtPct(p.pctCapital)}</strong></td>
@@ -5694,22 +5717,24 @@
     const pal = getPalette();
 
     const pSaud = totalSkus > 0 ? (qtdSaudavel / totalSkus) * 100 : 0;
+    const pCrit = totalSkus > 0 ? (qtdCritico / totalSkus) * 100 : 0;
     const pRup  = totalSkus > 0 ? (qtdRuptura / totalSkus) * 100 : 0;
 
     document.getElementById("ringsTotalCenter").textContent = fmtInt(totalSkus);
 
     const f1 = Math.min(Math.max(pSaud / 100, 0), 1);
-    const f2 = Math.min(Math.max(pRup / 100, 0), 1);
+    const f2 = Math.min(Math.max(pCrit / 100, 0), 1);
+    const f3 = Math.min(Math.max(pRup / 100, 0), 1);
 
     if (charts.aneis) charts.aneis.destroy();
 
     charts.aneis = new Chart(ctx, {
       type: "doughnut",
       data: {
-        labels: ["Saudáveis", "Restante"],
+        labels: ["Cobertura", "Restante"],
         datasets: [
           {
-            label: "Saudáveis (> crit.)",
+            label: `Saudáveis (>${limiteCritico} un.)`,
             data: [f1, 1 - f1],
             backgroundColor: [pal.ringColors[1], pal.ringTrack],
             borderColor: [pal.ringBorders[1], pal.ringSliceBorder],
@@ -5718,8 +5743,17 @@
             hoverOffset: 2
           },
           {
-            label: "Ruptura (0 un.)",
+            label: `Crítico (1–${limiteCritico} un.)`,
             data: [f2, 1 - f2],
+            backgroundColor: [pal.amber, pal.ringTrack],
+            borderColor: ["rgba(245,158,11,0.65)", pal.ringSliceBorder],
+            borderWidth: 1.5,
+            borderRadius: 6,
+            hoverOffset: 2
+          },
+          {
+            label: "Ruptura (0 un.)",
+            data: [f3, 1 - f3],
             backgroundColor: [pal.rose, pal.ringTrack],
             borderColor: ["rgba(248,113,113,0.65)", pal.ringSliceBorder],
             borderWidth: 1.5,
@@ -5731,7 +5765,7 @@
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        cutout: "58%",
+        cutout: "52%",
         rotation: -90,
         plugins: {
           legend: { display: false },
@@ -5755,14 +5789,19 @@
       }
     });
 
+    document.getElementById("ringsLegendBottom").style.gridTemplateColumns = "repeat(3, 1fr)";
     document.getElementById("ringsLegendBottom").innerHTML = `
       <div>
         <div class="ring-leg-val">${fmtInt(qtdSaudavel)} (${fmtPct(pSaud)})</div>
-        <div class="ring-leg-name"><span class="ring-dot" style="background:${pal.ringColors[1]};"></span>Saudáveis (&gt;${limiteCritico} un.)</div>
+        <div class="ring-leg-name"><span class="ring-dot" style="background:${pal.ringColors[1]};"></span>Saudáveis (&gt;${limiteCritico})</div>
+      </div>
+      <div>
+        <div class="ring-leg-val">${fmtInt(qtdCritico)} (${fmtPct(pCrit)})</div>
+        <div class="ring-leg-name"><span class="ring-dot" style="background:${pal.amber};"></span>Crítico (1–${limiteCritico})</div>
       </div>
       <div>
         <div class="ring-leg-val">${fmtInt(qtdRuptura)} (${fmtPct(pRup)})</div>
-        <div class="ring-leg-name"><span class="ring-dot" style="background:${pal.rose};"></span>Ruptura (0 un.)</div>
+        <div class="ring-leg-name"><span class="ring-dot" style="background:${pal.rose};"></span>Ruptura (0)</div>
       </div>
     `;
   }
@@ -5988,13 +6027,14 @@
       const isTopRup = familiaMaisRuptura && f.familia === familiaMaisRuptura.familia && f.ruptura > 0;
       const badgeClass = f.ruptura > 0 ? "pill-down" : "pill-up";
 
+      const famEsc = escapeHtml(f.familia);
       return `
-        <div class="sup-item ${ativo ? "active" : ""}" data-fam-nome="${f.familia}">
+        <div class="sup-item ${ativo ? "active" : ""}" data-fam-nome="${famEsc}">
           <div style="display:flex; align-items:center; gap:10px; min-width:0;">
-            <div class="sup-avatar">${f.familia.slice(0, 3)}</div>
+            <div class="sup-avatar">${escapeHtml(f.familia.slice(0, 3))}</div>
             <div style="min-width:0;">
               <div style="font-size:12px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
-                ${f.familia}
+                ${famEsc}
                 ${isTopCap ? `<span class="crit-tag maior-sup">MAIOR %</span>` : ""}
                 ${isTopRup ? `<span class="crit-tag maior-gap">RUPTURA</span>` : ""}
               </div>
@@ -6069,12 +6109,12 @@
 
       return `
         <tr class="${rowClass}">
-          <td><strong>${r.codigo}</strong></td>
-          <td title="${r.descricao}">
-            ${r.descricao}
+          <td><strong>${escapeHtml(r.codigo)}</strong></td>
+          <td title="${escapeHtml(r.descricao)}">
+            ${escapeHtml(r.descricao)}
             ${isMaiorItem ? `<span class="crit-tag maior-sup">MAIOR CAPITAL</span>` : ""}
           </td>
-          <td>${r.familia}</td>
+          <td>${escapeHtml(r.familia)}</td>
           <td class="num ${isRuptura ? "c-rose" : (isCritico ? "c-amber" : "c-blue")}"><strong>${fmtInt(r.estoque)}</strong></td>
           <td class="num">${fmtBRL(r.valorUnit)}</td>
           <td class="num c-emerald"><strong>${fmtBRL(r.valorTotal)}</strong></td>

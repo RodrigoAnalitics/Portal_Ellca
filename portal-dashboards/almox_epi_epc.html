@@ -4846,8 +4846,8 @@
     const headers = parseCsvLinha(primLinha, sep).map(h => h.toLowerCase());
 
     const idxCod = headers.findIndex(c => c.includes("cód") || c.includes("cod"));
-    const idxDesc = headers.findIndex(c => c.includes("descr") || c.includes("material") || c.includes("nome") || c.includes("item"));
-    const idxFam = headers.findIndex(c => c.includes("fam") || c.includes("categ") || c.includes("grupo"));
+    const idxDesc = headers.findIndex((c, idx) => idx !== idxCod && (c.includes("descr") || c.includes("material") || c.includes("nome") || c.includes("item")));
+    const idxFam = headers.findIndex((c, idx) => idx !== idxCod && idx !== idxDesc && (c.includes("fam") || c.includes("categ") || c.includes("grupo")));
     const idxQtd = headers.findIndex(c => c.includes("estoque") || c.includes("qtd") || c.includes("quant") || c.includes("saldo"));
     const idxTot = headers.findIndex(c => c.includes("total"));
     const idxUnit = headers.findIndex((c, idx) => idx !== idxTot && (c.includes("unit") || c.includes("produto") || c === "valor" || c.includes("valor do material") || c.includes("preço") || c.includes("preco")));
@@ -4888,8 +4888,8 @@
       }
     }
     const idxCod = cols.findIndex(c => c.includes("cód") || c.includes("cod"));
-    const idxDesc = cols.findIndex(c => c.includes("descr") || c.includes("material") || c.includes("nome") || c.includes("item"));
-    const idxFam = cols.findIndex(c => c.includes("fam") || c.includes("categ") || c.includes("grupo"));
+    const idxDesc = cols.findIndex((c, idx) => idx !== idxCod && (c.includes("descr") || c.includes("material") || c.includes("nome") || c.includes("item")));
+    const idxFam = cols.findIndex((c, idx) => idx !== idxCod && idx !== idxDesc && (c.includes("fam") || c.includes("categ") || c.includes("grupo")));
     const idxQtd = cols.findIndex(c => c.includes("estoque") || c.includes("qtd") || c.includes("quant") || c.includes("saldo"));
     const idxTot = cols.findIndex(c => c.includes("total"));
     const idxUnit = cols.findIndex((c, idx) => idx !== idxTot && (c.includes("unit") || c.includes("produto") || c === "valor" || c.includes("valor do material") || c.includes("preço") || c.includes("preco")));

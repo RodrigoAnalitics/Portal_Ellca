@@ -135,6 +135,18 @@
       24.01%, 100% { --border-angle: 360deg; opacity: 0; }
     }
 
+        @keyframes spinIcon {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .hero-btn.is-loading svg.ui-ico {
+      animation: spinIcon 0.85s linear infinite;
+    }
+    .hero-btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
     @keyframes pulseGlow {
       0%, 100% { box-shadow: 0 0 12px rgba(56, 189, 248, 0.22); }
       50% { box-shadow: 0 0 20px rgba(56, 189, 248, 0.42); }
@@ -2735,6 +2747,11 @@
           <span id="txtToggleGuide">GUIA: ON</span>
         </button>
 
+        <button type="button" class="hero-btn gelo-solid" id="btnAtualizarDados" title="Recarregar base completa da planilha Google Sheets">
+          <svg class="ui-ico" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+          <span id="txtAtualizarDados">ATUALIZAR DADOS</span>
+        </button>
+
         <button type="button" class="hero-btn" id="btnAbrirImportar" title="Colar ou importar dados da aba EPI_EPC">
           <svg class="ui-ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
           <span>IMPORTAR / COLAR BASE</span>
@@ -4234,11 +4251,8 @@
     return normalizarRegistros(registros);
   }
 
-  function parseGvizResponse(text) {
-    const match = text.match(/google\.visualization\.Query\.setResponse\(([\s\S]+)\);?\s*$/);
-    if (!match) throw new Error("Formato gviz inválido");
-    const json = JSON.parse(match[1]);
-    if (json.status !== "ok" || !json.table || !Array.isArray(json.table.rows)) {
+  function extrairRegistrosDeTabelaGviz(json) {
+    if (!json || json.status !== "ok" || !json.table || !Array.isArray(json.table.rows)) {
       throw new Error("Tabela gviz indisponível");
     }
 
@@ -4276,12 +4290,59 @@
     return normalizarRegistros(linhas);
   }
 
+  function parseGvizResponse(text) {
+    const match = text.match(/google\.visualization\.Query\.setResponse\(([\s\S]+)\);?\s*$/);
+    if (!match) throw new Error("Formato gviz inválido");
+    return extrairRegistrosDeTabelaGviz(JSON.parse(match[1]));
+  }
+
+  function carregarViaJsonpGviz(urlBase) {
+    return new Promise((resolve, reject) => {
+      const cbName = "__ellcaGvizCb_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
+      const script = document.createElement("script");
+      const timer = setTimeout(() => {
+        limpar();
+        reject(new Error("Timeout JSONP gviz"));
+      }, 9000);
+
+      function limpar() {
+        clearTimeout(timer);
+        delete window[cbName];
+        if (script.parentNode) script.parentNode.removeChild(script);
+      }
+
+      window[cbName] = (payload) => {
+        limpar();
+        try {
+          const regs = extrairRegistrosDeTabelaGviz(payload);
+          if (!regs.length) reject(new Error("JSONP retornou 0 linhas"));
+          else resolve(regs);
+        } catch (err) {
+          reject(err);
+        }
+      };
+
+      script.onerror = () => {
+        limpar();
+        reject(new Error("Erro de rede/permissão no script JSONP"));
+      };
+
+      const sep = urlBase.includes("?") ? "&" : "?";
+      script.src = `${urlBase}${sep}tqx=${encodeURIComponent("out:json;responseHandler:" + cbName)}&_ts=${Date.now()}`;
+      document.head.appendChild(script);
+    });
+  }
+
   async function buscarPlanilhaGoogleSheets() {
-    // 1) Tenta endpoint CSV integral (lê 100% das linhas sem limite de paginação, seja 839 ou 10.000+)
+    const cacheBust = Date.now();
+    // 1) Endpoints CSV integrais: o /export?format=csv e gviz tq="select *" lêem TODAS as linhas
+    // da aba ignorando filtros visuais (AutoFilter / Filter Views) ativos na planilha Google!
     const csvUrls = [
-      `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(SHEET_TAB)}`,
-      `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${encodeURIComponent(SHEET_GID)}`
+      `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${encodeURIComponent(SHEET_GID)}&_ts=${cacheBust}`,
+      `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&headers=1&tq=${encodeURIComponent("select *")}&sheet=${encodeURIComponent(SHEET_TAB)}&_ts=${cacheBust}`,
+      `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&headers=1&tq=${encodeURIComponent("select *")}&gid=${encodeURIComponent(SHEET_GID)}&_ts=${cacheBust}`
     ];
+
     for (const url of csvUrls) {
       try {
         const resp = await fetch(url, { cache: "no-store" });
@@ -4291,15 +4352,16 @@
         const registros = parseCsvPlanilha(text);
         if (registros.length > 0) return registros;
       } catch (e) {
-        // tenta próximo endpoint
+        // segue para o próximo endpoint
       }
     }
 
-    // 2) Fallback via gviz JSON explícito com select * e headers=1
+    // 2) Fallback gviz JSON via fetch com query explícita "select *" (ignora filtros de exibição da planilha)
     const gvizUrls = [
-      `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&headers=1&tq=${encodeURIComponent("select *")}&sheet=${encodeURIComponent(SHEET_TAB)}`,
-      `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&headers=1&tq=${encodeURIComponent("select *")}&gid=${encodeURIComponent(SHEET_GID)}`
+      `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&headers=1&tq=${encodeURIComponent("select *")}&sheet=${encodeURIComponent(SHEET_TAB)}&_ts=${cacheBust}`,
+      `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&headers=1&tq=${encodeURIComponent("select *")}&gid=${encodeURIComponent(SHEET_GID)}&_ts=${cacheBust}`
     ];
+
     for (const url of gvizUrls) {
       try {
         const resp = await fetch(url, { cache: "no-store" });
@@ -4308,16 +4370,41 @@
         const registros = parseGvizResponse(text);
         if (registros.length > 0) return registros;
       } catch (e) {
-        // tenta próxima URL
+        // segue para JSONP
       }
     }
-    throw new Error("Planilha privada ou inacessível via gviz/csv");
+
+    // 3) Fallback JSONP (<script>): funciona inclusive ao abrir o HTML localmente via file:// sem bloqueio de CORS
+    const jsonpBases = [
+      `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?headers=1&tq=${encodeURIComponent("select *")}&sheet=${encodeURIComponent(SHEET_TAB)}`,
+      `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?headers=1&tq=${encodeURIComponent("select *")}&gid=${encodeURIComponent(SHEET_GID)}`
+    ];
+
+    for (const base of jsonpBases) {
+      try {
+        const registros = await carregarViaJsonpGviz(base);
+        if (registros.length > 0) return registros;
+      } catch (e) {
+        // tenta próxima aba/gid
+      }
+    }
+
+    throw new Error("Planilha privada ou inacessível");
   }
 
-  async function carregarDados() {
+  async function carregarDados(manual = false) {
+    const btnAtualizar = document.getElementById("btnAtualizarDados");
+    const txtAtualizar = document.getElementById("txtAtualizarDados");
+    if (btnAtualizar) {
+      btnAtualizar.disabled = true;
+      btnAtualizar.classList.add("is-loading");
+    }
+    if (txtAtualizar) txtAtualizar.textContent = "ATUALIZANDO...";
+
     try {
       if (API_URL && API_URL.trim() !== "") {
-        const resp = await fetch(API_URL, { cache: "no-store" });
+        const sep = API_URL.includes("?") ? "&" : "?";
+        const resp = await fetch(`${API_URL}${sep}_ts=${Date.now()}`, { cache: "no-store" });
         if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
         const json = await resp.json();
         const fonte = Array.isArray(json) ? json : (json.epi_epc || json.dados || []);
@@ -4330,10 +4417,22 @@
         isDadosApiConectada = true;
         origemDadosAtual = `Planilha EPI_EPC (${rawEpiEpc.length} itens)`;
       }
+      if (manual) {
+        mostrarToast(`Base atualizada com sucesso: ${rawEpiEpc.length} itens carregados.`);
+      }
     } catch (err) {
       rawEpiEpc = normalizarRegistros(BASE_INICIAL_EPI_EPC);
       isDadosApiConectada = false;
       origemDadosAtual = `Base Local (${rawEpiEpc.length} itens)`;
+      if (manual) {
+        mostrarToast("Não foi possível acessar a planilha online (verifique o compartilhamento). Mantendo base local.");
+      }
+    } finally {
+      if (btnAtualizar) {
+        btnAtualizar.disabled = false;
+        btnAtualizar.classList.remove("is-loading");
+      }
+      if (txtAtualizar) txtAtualizar.textContent = "ATUALIZAR DADOS";
     }
 
     const agora = new Date();
@@ -4359,22 +4458,27 @@
     mostrarToast("Limite crítico redefinido para 3 unidades.");
   });
 
+  let dropdownsMultiConfigurados = false;
   function popularFiltros() {
     const familias = [...new Set(rawEpiEpc.map(r => r.familia))].sort();
-    configurarDropdownsMultiSelect();
+    if (!dropdownsMultiConfigurados) {
+      configurarDropdownsMultiSelect();
+      dropdownsMultiConfigurados = true;
+    }
     renderizarOpcoesMulti("familia", familias.map(f => ({ valor: f, rotulo: f })));
 
-    document.getElementById("filtroStatus").addEventListener("change", atualizarDashboard);
-    document.getElementById("filtroCusto").addEventListener("change", atualizarDashboard);
-    document.getElementById("buscaRapida").addEventListener("input", atualizarDashboard);
+    document.getElementById("filtroStatus").onchange = atualizarDashboard;
+    document.getElementById("filtroCusto").onchange = atualizarDashboard;
+    document.getElementById("buscaRapida").oninput = atualizarDashboard;
 
-    document.getElementById("btnLimparFiltros").addEventListener("click", () => {
-      renderizarOpcoesMulti("familia", familias.map(f => ({ valor: f, rotulo: f })));
+    document.getElementById("btnLimparFiltros").onclick = () => {
+      const famsAtuais = [...new Set(rawEpiEpc.map(r => r.familia))].sort();
+      renderizarOpcoesMulti("familia", famsAtuais.map(f => ({ valor: f, rotulo: f })));
       document.getElementById("filtroStatus").value = "TODOS";
       document.getElementById("filtroCusto").value = "TODOS";
       document.getElementById("buscaRapida").value = "";
       definirLimiteCritico(3);
-    });
+    };
   }
 
   function atualizarDashboard() {
@@ -4843,3 +4947,641 @@
   });
 
   
+/* ================= GRÁFICOS ================= */
+  function gradienteBarraVertical(ctx, isPositivo) {
+    const pal = getPalette();
+    const { ctx: c, chartArea } = ctx.chart;
+    if (!chartArea) return isPositivo ? pal.glow : pal.rose;
+    const g = c.createLinearGradient(0, chartArea.bottom, 0, chartArea.top);
+    if (isPositivo) {
+      g.addColorStop(0, pal.royal);
+      g.addColorStop(0.55, pal.glow);
+      g.addColorStop(1, pal.emeraldLight);
+    } else {
+      g.addColorStop(0, pal.roseDark);
+      g.addColorStop(0.55, pal.rose);
+      g.addColorStop(1, pal.roseLight);
+    }
+    return g;
+  }
+
+  function gradienteBarraHorizontal(ctx, corBase, corClara) {
+    const { ctx: c, chartArea } = ctx.chart;
+    if (!chartArea) return corBase;
+    const g = c.createLinearGradient(chartArea.left, 0, chartArea.right, 0);
+    g.addColorStop(0, corBase);
+    g.addColorStop(1, corClara);
+    return g;
+  }
+
+  function renderizarGraficoPrincipal(listaFamilias, capitalTotal, totalUnidades, qtdRuptura, maiorFamilia) {
+    const ctx = document.getElementById("chartEpiPrincipal");
+    const pal = getPalette();
+
+    if (serieAtiva === "unidades") {
+      document.getElementById("tituloCurva").textContent = "Unidades Físicas por Família (% do Volume)";
+      document.getElementById("valorDestaqueCurva").textContent = `${fmtInt(totalUnidades)} un.`;
+      document.getElementById("badgeDeltaCurva").textContent = `${fmtInt(listaFamilias.length)} famílias`;
+      document.getElementById("badgeTopFamCurva").textContent = `Líder: ${maiorFamilia ? maiorFamilia.familia : "--"}`;
+    } else if (serieAtiva === "ruptura") {
+      document.getElementById("tituloCurva").textContent = "Itens em Ruptura (Qtd = 0) por Família";
+      document.getElementById("valorDestaqueCurva").textContent = `${fmtInt(qtdRuptura)} rupturas`;
+      document.getElementById("badgeDeltaCurva").textContent = "Estoque zerado";
+      document.getElementById("badgeDeltaCurva").className = "pill-down tabular";
+      document.getElementById("badgeTopFamCurva").textContent = `Capital: ${fmtK(capitalTotal)}`;
+    } else {
+      document.getElementById("tituloCurva").textContent = "Capital Imobilizado por Família (R$ e % do Total)";
+      document.getElementById("valorDestaqueCurva").textContent = fmtBRL(capitalTotal);
+      document.getElementById("badgeDeltaCurva").textContent = `${fmtInt(totalUnidades)} un.`;
+      document.getElementById("badgeDeltaCurva").className = "pill-up tabular";
+      document.getElementById("badgeTopFamCurva").textContent = `Líder: ${maiorFamilia ? `${maiorFamilia.familia} (${fmtPct(maiorFamilia.pctCapital)})` : "--"}`;
+    }
+
+    if (charts.principal) charts.principal.destroy();
+
+    const dadosSerie = listaFamilias.map(f => {
+      if (serieAtiva === "unidades") return f.unidades;
+      if (serieAtiva === "ruptura") return f.ruptura;
+      return Number(f.valor.toFixed(2));
+    });
+
+    const maxVal = Math.max(0, ...dadosSerie);
+
+    charts.principal = new Chart(ctx, {
+      type: "bar",
+      data: {
+        labels: listaFamilias.map(f => f.familia),
+        datasets: [{
+          label: serieAtiva === "capital" ? "Capital (R$)" : (serieAtiva === "unidades" ? "Unidades" : "Rupturas"),
+          data: dadosSerie,
+          backgroundColor: (c) => gradienteBarraVertical(c, serieAtiva !== "ruptura"),
+          borderRadius: 7,
+          maxBarThickness: 38
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        layout: { padding: { top: 24, right: 8, left: 4, bottom: 0 } },
+        plugins: {
+          legend: { display: false },
+          tooltip: { enabled: false, external: externalModernTooltip },
+          datalabels: {
+            display: rotulosAtivos.principal,
+            anchor: "end",
+            align: "end",
+            offset: 3,
+            color: pal.textPrimary,
+            font: { weight: "800", size: 9.5 },
+            formatter: (v) => {
+              if (!v) return serieAtiva === "ruptura" ? "0" : "";
+              if (serieAtiva === "capital") {
+                const pct = capitalTotal > 0 ? ((v / capitalTotal) * 100).toFixed(1).replace(".", ",") : "0,0";
+                return `${fmtK(v)} (${pct}%)`;
+              }
+              return `${fmtInt(v)}`;
+            }
+          }
+        },
+        scales: {
+          x: { grid: { display: false }, ticks: { color: pal.textPrimary, font: { weight: "700", size: 10 } } },
+          y: {
+            suggestedMax: maxVal * 1.22,
+            grid: { color: pal.isLight ? "rgba(15,23,42,0.08)" : "rgba(241,245,249,0.08)" },
+            ticks: {
+              color: pal.textMuted,
+              font: { size: 10 },
+              callback: (v) => serieAtiva === "capital" ? fmtK(v) : fmtInt(v)
+            }
+          }
+        }
+      }
+    });
+  }
+
+  function renderizarAneisCobertura(qtdSaudavel, qtdRuptura, qtdCritico, totalSkus) {
+    const ctx = document.getElementById("chartAneisCobertura");
+    const pal = getPalette();
+
+    const pSaud = totalSkus > 0 ? (qtdSaudavel / totalSkus) * 100 : 0;
+    const pRup  = totalSkus > 0 ? (qtdRuptura / totalSkus) * 100 : 0;
+
+    document.getElementById("ringsTotalCenter").textContent = fmtInt(totalSkus);
+
+    const f1 = Math.min(Math.max(pSaud / 100, 0), 1);
+    const f2 = Math.min(Math.max(pRup / 100, 0), 1);
+
+    if (charts.aneis) charts.aneis.destroy();
+
+    charts.aneis = new Chart(ctx, {
+      type: "doughnut",
+      data: {
+        labels: ["Saudáveis", "Restante"],
+        datasets: [
+          {
+            label: "Saudáveis (> crit.)",
+            data: [f1, 1 - f1],
+            backgroundColor: [pal.ringColors[1], pal.ringTrack],
+            borderColor: [pal.ringBorders[1], pal.ringSliceBorder],
+            borderWidth: 1.5,
+            borderRadius: 6,
+            hoverOffset: 2
+          },
+          {
+            label: "Ruptura (0 un.)",
+            data: [f2, 1 - f2],
+            backgroundColor: [pal.rose, pal.ringTrack],
+            borderColor: ["rgba(248,113,113,0.65)", pal.ringSliceBorder],
+            borderWidth: 1.5,
+            borderRadius: 6,
+            hoverOffset: 2
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: "58%",
+        rotation: -90,
+        plugins: {
+          legend: { display: false },
+          datalabels: { display: false },
+          tooltip: {
+            enabled: true,
+            backgroundColor: pal.isLight ? "rgba(255,255,255,0.96)" : "rgba(7,17,36,0.96)",
+            titleColor: pal.textPrimary,
+            bodyColor: pal.textPrimary,
+            borderColor: pal.ringBorders[0],
+            borderWidth: 1,
+            callbacks: {
+              label: (c) => {
+                if (c.dataIndex === 1) return null;
+                const pct = (c.dataset.data[0] * 100).toFixed(1).replace(".", ",");
+                return ` ${c.dataset.label}: ${pct}%`;
+              }
+            }
+          }
+        }
+      }
+    });
+
+    document.getElementById("ringsLegendBottom").innerHTML = `
+      <div>
+        <div class="ring-leg-val">${fmtInt(qtdSaudavel)} (${fmtPct(pSaud)})</div>
+        <div class="ring-leg-name"><span class="ring-dot" style="background:${pal.ringColors[1]};"></span>Saudáveis (&gt;${limiteCritico} un.)</div>
+      </div>
+      <div>
+        <div class="ring-leg-val">${fmtInt(qtdRuptura)} (${fmtPct(pRup)})</div>
+        <div class="ring-leg-name"><span class="ring-dot" style="background:${pal.rose};"></span>Ruptura (0 un.)</div>
+      </div>
+    `;
+  }
+
+  function renderizarBarrasFamilias(listaFamilias) {
+    const ctx = document.getElementById("chartBarrasFamilias");
+    const pal = getPalette();
+    if (charts.barrasFam) charts.barrasFam.destroy();
+
+    const topFams = listaFamilias.slice(0, 7);
+    const maxVal = Math.max(0, ...topFams.map(f => f.valor));
+
+    charts.barrasFam = new Chart(ctx, {
+      type: "bar",
+      data: {
+        labels: topFams.map(f => f.familia),
+        datasets: [{
+          label: "Capital (R$)",
+          data: topFams.map(f => Number(f.valor.toFixed(2))),
+          backgroundColor: (c) => gradienteBarraHorizontal(c, pal.royal, pal.glow),
+          borderRadius: 6,
+          barThickness: 18
+        }]
+      },
+      options: {
+        indexAxis: "y",
+        responsive: true,
+        maintainAspectRatio: false,
+        layout: { padding: { top: 4, right: 64, left: 0, bottom: 4 } },
+        plugins: {
+          legend: { display: false },
+          tooltip: { enabled: false, external: externalModernTooltip },
+          datalabels: {
+            display: rotulosAtivos.barrasFam,
+            anchor: "end",
+            align: "right",
+            offset: 4,
+            color: pal.textPrimary,
+            font: { weight: "800", size: 9.5 },
+            formatter: (v, ctxD) => {
+              const fam = topFams[ctxD.dataIndex];
+              return `${fmtK(v)} (${fmtPct(fam ? fam.pctCapital : 0)})`;
+            }
+          }
+        },
+        scales: {
+          x: {
+            suggestedMax: maxVal * 1.25,
+            grid: { color: pal.isLight ? "rgba(15,23,42,0.08)" : "rgba(241,245,249,0.08)" },
+            ticks: {
+              color: pal.textMuted,
+              font: { size: 9.5 },
+              callback: (v) => fmtK(v)
+            }
+          },
+          y: { grid: { display: false }, ticks: { color: pal.textPrimary, font: { weight: "700", size: 10 } } }
+        }
+      }
+    });
+  }
+
+  function renderizarTopMateriais(itensOrdenadosCapital) {
+    const ctx = document.getElementById("chartTopMateriais");
+    const pal = getPalette();
+    if (charts.topItens) charts.topItens.destroy();
+
+    const top8 = itensOrdenadosCapital.slice(0, 8);
+    const maxVal = Math.max(0, ...top8.map(i => i.valorTotal));
+
+    charts.topItens = new Chart(ctx, {
+      type: "bar",
+      data: {
+        labels: top8.map(i => i.descricao.length > 20 ? `${i.descricao.slice(0, 20)}…` : i.descricao),
+        datasets: [{
+          label: "Valor Total (R$)",
+          data: top8.map(i => Number(i.valorTotal.toFixed(2))),
+          backgroundColor: (c) => gradienteBarraHorizontal(c, pal.emeraldDark, pal.emeraldLight),
+          borderRadius: 6,
+          barThickness: 16
+        }]
+      },
+      options: {
+        indexAxis: "y",
+        responsive: true,
+        maintainAspectRatio: false,
+        layout: { padding: { top: 2, right: 66, left: 0, bottom: 2 } },
+        plugins: {
+          legend: { display: false },
+          tooltip: { enabled: false, external: externalModernTooltip },
+          datalabels: {
+            display: rotulosAtivos.topItens,
+            anchor: "end",
+            align: "right",
+            offset: 4,
+            color: pal.textPrimary,
+            font: { weight: "800", size: 9 },
+            formatter: (v, ctxD) => {
+              const item = top8[ctxD.dataIndex];
+              return `${fmtK(v)} (${fmtPct(item ? item.pctCapital : 0)})`;
+            }
+          }
+        },
+        scales: {
+          x: {
+            suggestedMax: maxVal * 1.28,
+            grid: { color: pal.isLight ? "rgba(15,23,42,0.08)" : "rgba(241,245,249,0.08)" },
+            ticks: { color: pal.textMuted, font: { size: 9 }, callback: (v) => fmtK(v) }
+          },
+          y: { grid: { display: false }, ticks: { color: pal.textPrimary, font: { weight: "700", size: 9.5 } } }
+        }
+      }
+    });
+  }
+
+  function renderizarRiscoFamilia(listaFamilias) {
+    const ctx = document.getElementById("chartRiscoFamilia");
+    const pal = getPalette();
+    if (charts.riscoFam) charts.riscoFam.destroy();
+
+    const ordenadasRisco = [...listaFamilias].sort((a, b) => (b.ruptura + b.critico) - (a.ruptura + a.critico)).slice(0, 7);
+    const maxRisco = Math.max(2, ...ordenadasRisco.map(f => Math.max(f.ruptura, f.critico)));
+
+    charts.riscoFam = new Chart(ctx, {
+      type: "bar",
+      data: {
+        labels: ordenadasRisco.map(f => f.familia),
+        datasets: [
+          {
+            label: "Ruptura (0 un.)",
+            data: ordenadasRisco.map(f => f.ruptura),
+            backgroundColor: pal.rose,
+            borderRadius: 6,
+            maxBarThickness: 22
+          },
+          {
+            label: `Crítico (1–${limiteCritico} un.)`,
+            data: ordenadasRisco.map(f => f.critico),
+            backgroundColor: pal.amber,
+            borderRadius: 6,
+            maxBarThickness: 22
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        layout: { padding: { top: 18, right: 6, left: 0, bottom: 0 } },
+        plugins: {
+          legend: {
+            display: true,
+            labels: { color: pal.textPrimary, font: { size: 9.5, weight: "700" }, boxWidth: 10 }
+          },
+          tooltip: { enabled: false, external: externalModernTooltip },
+          datalabels: {
+            display: rotulosAtivos.riscoFam,
+            anchor: "end",
+            align: "end",
+            offset: 2,
+            color: pal.textPrimary,
+            font: { weight: "800", size: 9 },
+            formatter: (v) => v > 0 ? fmtInt(v) : ""
+          }
+        },
+        scales: {
+          x: { grid: { display: false }, ticks: { color: pal.textPrimary, font: { weight: "700", size: 9.5 } } },
+          y: {
+            suggestedMax: maxRisco * 1.25,
+            grid: { color: pal.isLight ? "rgba(15,23,42,0.08)" : "rgba(241,245,249,0.08)" },
+            ticks: { color: pal.textMuted, font: { size: 9.5 }, precision: 0 }
+          }
+        }
+      }
+    });
+  }
+
+  function atualizarSpotlightFamilia(fam, capitalTotal) {
+    const codeEl = document.getElementById("famSpotlightCode");
+    const nameEl = document.getElementById("famSpotlightName");
+    const roleEl = document.getElementById("famSpotlightRole");
+    const metaEl = document.getElementById("famSpotlightMeta");
+    const valEl = document.getElementById("famSpotlightVal");
+    const badgeEl = document.getElementById("famSpotlightBadge");
+
+    if (!fam) {
+      codeEl.textContent = "ALL";
+      nameEl.textContent = "Todas as Famílias";
+      roleEl.textContent = "Patrimônio & Cobertura · Almoxarifado";
+      metaEl.textContent = "Passe o mouse ou clique em uma família abaixo";
+      valEl.textContent = fmtBRL(capitalTotal);
+      badgeEl.textContent = "100%";
+      badgeEl.style.background = "var(--bp-azul-glow)";
+      return;
+    }
+
+    codeEl.textContent = fam.familia.slice(0, 3);
+    nameEl.textContent = fam.familia;
+    roleEl.textContent = `${fmtInt(fam.skus)} SKUs · ${fmtInt(fam.unidades)} unidades`;
+    metaEl.textContent = `${fmtInt(fam.ruptura)} rupturas · ${fmtInt(fam.critico)} críticos`;
+    valEl.textContent = fmtBRL(fam.valor);
+    badgeEl.textContent = fmtPct(fam.pctCapital);
+    badgeEl.style.background = fam.ruptura > 0 ? "var(--bp-rose)" : "var(--bp-emerald)";
+  }
+
+  function renderizarListaFamilias(listaFamilias, maiorFamilia, familiaMaisRuptura) {
+    const container = document.getElementById("listaFamiliasRight");
+    const famsAtivas = obterValoresAtivosMulti("familia");
+    const todasMarcadas = multiFiltros.familia.selecionados.size === 0 ||
+      multiFiltros.familia.selecionados.size === multiFiltros.familia.disponiveis.length;
+
+    const totalRup = listaFamilias.reduce((s, f) => s + f.ruptura, 0);
+    document.getElementById("lblContagemFamCard").textContent = `${fmtInt(totalRup)} rupturas · Clique p/ filtrar`;
+
+    atualizarSpotlightFamilia(maiorFamilia, listaFamilias.reduce((s, f) => s + f.valor, 0));
+
+    if (!listaFamilias.length) {
+      container.innerHTML = `<div style="color:var(--bp-muted); font-size:12px;">Nenhuma família para o filtro atual.</div>`;
+      return;
+    }
+
+    container.innerHTML = listaFamilias.map(f => {
+      const ativo = !todasMarcadas && famsAtivas.has(f.familia);
+      const isTopCap = maiorFamilia && f.familia === maiorFamilia.familia && f.valor > 0;
+      const isTopRup = familiaMaisRuptura && f.familia === familiaMaisRuptura.familia && f.ruptura > 0;
+      const badgeClass = f.ruptura > 0 ? "pill-down" : "pill-up";
+
+      return `
+        <div class="sup-item ${ativo ? "active" : ""}" data-fam-nome="${f.familia}">
+          <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+            <div class="sup-avatar">${f.familia.slice(0, 3)}</div>
+            <div style="min-width:0;">
+              <div style="font-size:12px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                ${f.familia}
+                ${isTopCap ? `<span class="crit-tag maior-sup">MAIOR %</span>` : ""}
+                ${isTopRup ? `<span class="crit-tag maior-gap">RUPTURA</span>` : ""}
+              </div>
+              <div style="font-size:10.5px; color:var(--bp-muted);">${fmtInt(f.skus)} SKUs · ${fmtInt(f.unidades)} un. · ${fmtBRL(f.valor)}</div>
+            </div>
+          </div>
+          <div style="text-align:right; flex-shrink:0;">
+            <div style="font-size:12px; font-weight:800;">${fmtPct(f.pctCapital)}</div>
+            <span class="${badgeClass}">${fmtInt(f.ruptura)} rup.</span>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    container.querySelectorAll(".sup-item").forEach(item => {
+      const nomeFam = item.getAttribute("data-fam-nome");
+      const objFam = listaFamilias.find(x => x.familia === nomeFam);
+
+      item.addEventListener("mouseenter", () => {
+        if (objFam) atualizarSpotlightFamilia(objFam, listaFamilias.reduce((s, x) => s + x.valor, 0));
+      });
+
+      item.addEventListener("click", () => {
+        const st = multiFiltros.familia;
+        const jaUnico = st.selecionados.size === 1 && st.selecionados.has(nomeFam);
+        if (jaUnico) {
+          st.selecionados = new Set(st.disponiveis.map(o => String(o.valor)));
+        } else {
+          st.selecionados = new Set([nomeFam]);
+        }
+        sincronizarCheckboxesMulti("familia");
+        atualizarDashboard();
+      });
+    });
+  }
+
+  function renderizarTabelaEpiEpc(itensEnriquecidos, maiorItem) {
+    const tbody = document.getElementById("tbodyEpiEpc");
+    const tfoot = document.getElementById("tfootEpiEpc");
+    document.getElementById("qtdLinhasTabela").textContent = `${fmtInt(itensEnriquecidos.length)} SKUs`;
+
+    if (!itensEnriquecidos.length) {
+      tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:18px; color:var(--bp-muted);">Nenhum material encontrado com os filtros selecionados.</td></tr>`;
+      tfoot.innerHTML = "";
+      return;
+    }
+
+    const ordenados = [...itensEnriquecidos].sort((a, b) => {
+      let va = a[sortColuna];
+      let vb = b[sortColuna];
+      if (typeof va === "string") {
+        return sortAsc ? va.localeCompare(vb, "pt-BR") : vb.localeCompare(va, "pt-BR");
+      }
+      return sortAsc ? (va - vb) : (vb - va);
+    });
+
+    const tQtd = ordenados.reduce((s, r) => s + r.estoque, 0);
+    const tVal = ordenados.reduce((s, r) => s + r.valorTotal, 0);
+    const tPct = ordenados.reduce((s, r) => s + r.pctCapital, 0);
+
+    tbody.innerHTML = ordenados.map(r => {
+      const isMaiorItem = maiorItem && r.codigo === maiorItem.codigo && r.descricao === maiorItem.descricao && r.valorTotal > 0;
+      const isRuptura = r.status === "RUPTURA";
+      const isCritico = r.status === "CRITICO";
+
+      let rowClass = "";
+      if (isMaiorItem) rowClass = "row-crit-surplus";
+      else if (isRuptura) rowClass = "row-crit-gap";
+
+      const stChipClass = isRuptura ? "status-nao-atingida" : (isCritico ? "status-parcial" : "status-atingida");
+      const stLabel = isRuptura ? "RUPTURA" : (isCritico ? "CRÍTICO" : "SAUDÁVEL");
+
+      return `
+        <tr class="${rowClass}">
+          <td><strong>${r.codigo}</strong></td>
+          <td title="${r.descricao}">
+            ${r.descricao}
+            ${isMaiorItem ? `<span class="crit-tag maior-sup">MAIOR CAPITAL</span>` : ""}
+          </td>
+          <td>${r.familia}</td>
+          <td class="num ${isRuptura ? "c-rose" : (isCritico ? "c-amber" : "c-blue")}"><strong>${fmtInt(r.estoque)}</strong></td>
+          <td class="num">${fmtBRL(r.valorUnit)}</td>
+          <td class="num c-emerald"><strong>${fmtBRL(r.valorTotal)}</strong></td>
+          <td class="num c-blue"><strong>${fmtPct(r.pctCapital)}</strong></td>
+          <td class="center"><span class="status-chip ${stChipClass}">${stLabel}</span></td>
+        </tr>
+      `;
+    }).join("");
+
+    tfoot.innerHTML = `
+      <tr>
+        <td colspan="3">TOTAL DO RECORTE (${fmtInt(ordenados.length)} SKUs)</td>
+        <td class="num c-blue">${fmtInt(tQtd)}</td>
+        <td class="num">—</td>
+        <td class="num c-emerald">${fmtBRL(tVal)}</td>
+        <td class="num c-blue">${fmtPct(tPct)}</td>
+        <td class="center">—</td>
+      </tr>
+    `;
+  }
+
+  document.querySelectorAll("thead th[data-sort]").forEach(th => {
+    th.addEventListener("click", (e) => {
+      if (e.target.closest(".info-tip")) return;
+      const col = th.getAttribute("data-sort");
+      if (sortColuna === col) sortAsc = !sortAsc;
+      else {
+        sortColuna = col;
+        sortAsc = col === "codigo" || col === "descricao" || col === "familia";
+      }
+      if (ultimoEstado) renderizarTabelaEpiEpc(ultimoEstado.itensEnriquecidos, ultimoEstado.maiorItem);
+    });
+  });
+
+  document.querySelectorAll("#seletorSerie .seg-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#seletorSerie .seg-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      serieAtiva = btn.getAttribute("data-serie");
+      if (ultimoEstado) {
+        renderizarGraficoPrincipal(
+          ultimoEstado.listaFamilias,
+          ultimoEstado.capitalTotal,
+          ultimoEstado.totalUnidades,
+          ultimoEstado.qtdRuptura,
+          ultimoEstado.maiorFamilia
+        );
+      }
+    });
+  });
+
+  document.getElementById("btnGerarInsightIA").addEventListener("click", () => {
+    variacaoIA += 1;
+    atualizarTextoIA();
+  });
+
+  document.querySelectorAll("[data-chart-label]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const chave = btn.getAttribute("data-chart-label");
+      rotulosAtivos[chave] = !rotulosAtivos[chave];
+      btn.classList.toggle("off", !rotulosAtivos[chave]);
+      if (ultimoEstado) {
+        renderizarGraficoPrincipal(
+          ultimoEstado.listaFamilias,
+          ultimoEstado.capitalTotal,
+          ultimoEstado.totalUnidades,
+          ultimoEstado.qtdRuptura,
+          ultimoEstado.maiorFamilia
+        );
+        renderizarBarrasFamilias(ultimoEstado.listaFamilias);
+        renderizarTopMateriais(ultimoEstado.itensOrdenadosCapital);
+        renderizarRiscoFamilia(ultimoEstado.listaFamilias);
+      }
+    });
+  });
+
+  let menuOculto = false;
+  document.getElementById("btnToggleMenu").addEventListener("click", () => {
+    menuOculto = !menuOculto;
+    document.body.classList.toggle("menu-hidden", menuOculto);
+    document.getElementById("iconToggleMenuWrap").innerHTML = menuOculto ? SVG_ICONS.eye : SVG_ICONS.eyeOff;
+    document.getElementById("txtToggleMenu").textContent = menuOculto ? "EXIBIR MENU" : "OCULTAR MENU";
+  });
+
+  document.getElementById("btnExportarCSV").addEventListener("click", () => {
+    if (!ultimoEstado || !ultimoEstado.itensEnriquecidos.length) {
+      mostrarToast("Não há dados filtrados para exportar.");
+      return;
+    }
+
+    const agora = new Date();
+    const linhas = [
+      ["RELATÓRIO", "GESTÃO ELLCA — ALMOXARIFADO EPI & EPC"],
+      ["EMISSÃO", `${agora.toLocaleDateString("pt-BR")} ${agora.toLocaleTimeString("pt-BR")}`],
+      ["ORIGEM DOS DADOS", origemDadosAtual],
+      ["LIMITE CRÍTICO (UN.)", String(limiteCritico)],
+      ["FAMÍLIA(S)", document.getElementById("msLabel_familia").textContent],
+      ["COBERTURA", document.getElementById("filtroStatus").value],
+      ["CUSTO", document.getElementById("filtroCusto").value],
+      [],
+      ["Código", "Descrição", "Família", "Estoque", "Valor Unitário", "Valor Total", "% Capital", "Status"]
+    ];
+
+    ultimoEstado.itensEnriquecidos.forEach(r => {
+      linhas.push([
+        r.codigo,
+        r.descricao,
+        r.familia,
+        r.estoque,
+        r.valorUnit.toFixed(2).replace(".", ","),
+        r.valorTotal.toFixed(2).replace(".", ","),
+        `${r.pctCapital.toFixed(2).replace(".", ",")}%`,
+        r.status
+      ]);
+    });
+
+    const csv = linhas.map(l => l.map(c => `"${String(c).replace(/"/g, '""')}"`).join(";")).join("\n");
+    const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `EPI_EPC_Ellca_${agora.toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  document.getElementById("btnSuporteFooter").addEventListener("click", (e) => {
+    e.preventDefault();
+    mostrarToast("Suporte Gestão Ellca • Almoxarifado & TI Operacional.");
+  });
+
+  document.getElementById("btnAtualizarDados").addEventListener("click", () => {
+    carregarDados(true);
+  });
+
+  configurarGuiaExplicativo();
+  carregarDados(false);
+</script>
+</body>
+</html>

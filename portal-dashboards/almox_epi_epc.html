@@ -2432,9 +2432,9 @@
       </div>
 
       <p style="font-size:var(--fs-xs); color:var(--bp-muted); margin:10px 0 8px; line-height:1.45;">
-        Cole linhas na ordem: <strong>Código, Descrição, Família, Estoque, Valor Unitário</strong> (separadas por Tab, ponto e vírgula ou vírgula).
+        Cole direto da planilha: <strong>Código, Material, Qtd Estoque, Valor Unitário, Valor Total</strong> (ou com <strong>Família</strong> na 3ª coluna).
       </p>
-      <textarea id="textareaImportEpi" class="import-ta" placeholder="742	LUVA DE BORRACHA CLASSE 3 TAM: 10	EPI	2	729,00"></textarea>
+      <textarea id="textareaImportEpi" class="import-ta" placeholder="742	LUVA DE BORRACHA CLASSE 3 TAM: 10	2	729,00	1.458,00"></textarea>
 
       <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
         <button type="button" class="hero-btn" id="btnRestaurarBaseEpi">RESTAURAR BASE ORIGINAL</button>
@@ -3289,9 +3289,15 @@
 
 <script>
   /**
-   * URL opcional de API JSON. Se vazia, usa a base EPI_EPC embutida.
+   * Integração direta com a planilha Google Sheets (aba EPI_EPC) + API_URL opcional.
+   * Como a URL da planilha já está configurada no botão "ABRIR PLANILHA", o painel
+   * lê automaticamente os dados online via Google Visualization (gviz) e mantém a base
+   * embutida como fallback offline.
    */
   const API_URL = "";
+  const SHEET_ID = "1W0jHIlCbfLBdabXYMNgNpgI_7dURTcpCO0Ab9yom9tI";
+  const SHEET_TAB = "EPI_EPC";
+  const SHEET_GID = "0";
 
   const SVG_ICONS = {
     sun: `<svg class="ui-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`,
@@ -3850,7 +3856,9 @@
   const fmtBRL = (v) => Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
   const fmtK = (v) => {
     const n = Number(v || 0);
-    return n >= 1000 ? `R$ ${(n / 1000).toFixed(1).replace(".", ",")}k` : fmtBRL(n);
+    if (Math.abs(n) >= 1000000) return `R$ ${(n / 1000000).toFixed(2).replace(".", ",")}M`;
+    if (Math.abs(n) >= 1000) return `R$ ${(n / 1000).toFixed(1).replace(".", ",")}k`;
+    return fmtBRL(n);
   };
 
   function classificarStatus(estoque, limCrit) {
@@ -3926,12 +3934,12 @@
     const clockTxt = document.getElementById("liveClockTxt");
 
     badge.classList.remove("is-api", "is-fallback");
-    if (isDadosApiConectada && API_URL) {
+    if (isDadosApiConectada) {
       badge.classList.add("is-api");
-      txt.textContent = "API Conectada";
+      txt.textContent = API_URL ? "API Conectada" : "Planilha EPI_EPC Online";
     } else {
       badge.classList.add("is-fallback");
-      txt.textContent = API_URL ? "API Indisponível · Fallback" : "Base EPI_EPC Local";
+      txt.textContent = "Base Local (Fallback)";
     }
     clockTxt.textContent = `Sinc: ${ultimaSincronizacaoStr}`;
   }
@@ -4071,14 +4079,81 @@
     return st.selecionados;
   }
 
+  function parseNumeroBR(val) {
+    if (typeof val === "number") return Number.isFinite(val) ? val : 0;
+    if (val === null || val === undefined) return 0;
+    const s = String(val).trim();
+    if (!s) return 0;
+    let limpo = s.replace(/[R$\s]/g, "");
+    if (limpo.includes(",") && limpo.includes(".")) {
+      limpo = limpo.replace(/\./g, "").replace(",", ".");
+    } else if (limpo.includes(",")) {
+      limpo = limpo.replace(",", ".");
+    }
+    const n = Number(limpo);
+    return Number.isFinite(n) ? n : 0;
+  }
+
+  function inferirFamiliaPeloNome(nome) {
+    const t = String(nome || "").toUpperCase();
+    if (/\b(LUVA|BOTA|CAPACETE|OCULOS|ÓCULOS|ABAFADOR|BALACLAVA|MANGA|COLETE|PROTETOR|RESPIRADOR|MASCARA|MÁSCARA|CINTO|TALABARTE|CARNEIRA|PERNEIRA)\b/.test(t)) return "EPI";
+    if (/\b(BASTAO|BASTÃO|COBERTURA|DETECTOR|BANDEIROLA|CALÇO|CALCO|CONE|FITA ZEBRADA|MANTA|ATERRAMENTO|CONJUNTO DE ATERRAMENTO|ESCADA|LINHA DE VIDA)\b/.test(t)) return "EPC";
+    if (/\b(CAMISA|CALCA|CALÇA|UNIFORME|JALECO|JAQUETA|CAPA DE CHUVA)\b/.test(t)) return "UNIFORME";
+    if (/\b(ALICATE|CHAVE|SERRA|BROCA|ARCO DE SERRA|BY PASS|CABECOTE|CABEÇOTE|CARRETILHA|CATRACA|CAVADEIRA|CINTA|BANDOLA|PICARETA|FURADEIRA|PARAFUSADEIRA|MULTIMETRO|MULTÍMETRO)\b/.test(t)) return "FERRAMENTAL";
+    if (/\b(CANETA|CADERNO|PAPEL|SULFITE|CLIPS|BORRACHA|APONTADOR|QUADRO BRANCO|CALCULADORA|BOBINA|POST-IT|APAGADOR|CAIXA BOX)\b/.test(t)) return "ESCRITÓRIO";
+    if (/\b(SABAO|SABÃO|RODO|LIMPA|ALCOOL|ÁLCOOL|BORRIFADOR|DETERGENTE|VASSOURA|PANO)\b/.test(t)) return "LIMPEZA";
+    if (/\b(CARREGADOR|CABO TIPO|NOTEBOOK|CELULAR|TABLET|MOUSE|TECLADO|CHIP)\b/.test(t)) return "T.I";
+    if (/\b(TINTA|ROLO DE LÃ|MASSA ACRILICA|BUCHA|FITA DUPLA FACE|CAIXA PLÁSTICA)\b/.test(t)) return "MATERIAL DE INFRA";
+    return "OUTROS";
+  }
+
   function normalizarRegistros(lista) {
     return (lista || []).map(r => {
-      const codigo = String(r.codigo ?? r[0] ?? "").trim();
-      const descricao = String(r.descricao ?? r[1] ?? "").trim();
-      const familia = String(r.familia ?? r[2] ?? "OUTROS").trim().toUpperCase();
-      const estoque = Number(r.estoque ?? r[3] ?? 0) || 0;
-      const valorUnit = Number(r.valorUnit ?? r[4] ?? 0) || 0;
-      const valorTotal = estoque * valorUnit;
+      if (Array.isArray(r)) {
+        const codigo = String(r[0] ?? "").trim();
+        const descricao = String(r[1] ?? "").trim();
+        const col2 = r[2];
+        const col2EhNumero = typeof col2 === "number" || (typeof col2 === "string" && /^[\d.,\sR$-]+$/.test(col2.trim()) && col2.trim() !== "");
+
+        let familia, estoque, valorUnit, valorTotalPlan;
+        if (col2EhNumero) {
+          // Layout 4 ou 5 colunas: [Código, Material, Qtd Estoque, Valor Unitário, (opcional) Valor Total]
+          estoque = parseNumeroBR(r[2]);
+          valorUnit = parseNumeroBR(r[3]);
+          valorTotalPlan = r.length >= 5 ? parseNumeroBR(r[4]) : 0;
+          familia = inferirFamiliaPeloNome(descricao);
+        } else {
+          // Layout com Família na col 2: [Código, Material, Família, Qtd Estoque, Valor Unitário, (opcional) Valor Total]
+          familia = String(col2 || "").trim().toUpperCase() || inferirFamiliaPeloNome(descricao);
+          estoque = parseNumeroBR(r[3]);
+          valorUnit = parseNumeroBR(r[4]);
+          valorTotalPlan = r.length >= 6 ? parseNumeroBR(r[5]) : 0;
+        }
+
+        const valorCalc = estoque * valorUnit;
+        const valorTotal = valorCalc > 0 ? valorCalc : valorTotalPlan;
+        return {
+          codigo,
+          descricao,
+          familia,
+          estoque,
+          valorUnit,
+          valorTotal,
+          pctCapital: 0,
+          status: classificarStatus(estoque, limiteCritico)
+        };
+      }
+
+      const codigo = String(r.codigo ?? r.cod ?? r.id ?? "").trim();
+      const descricao = String(r.descricao ?? r.material ?? r.nome ?? r.item ?? "").trim();
+      const familiaBruta = String(r.familia ?? r.categoria ?? r.grupo ?? "").trim().toUpperCase();
+      const familia = familiaBruta || inferirFamiliaPeloNome(descricao);
+      const estoque = parseNumeroBR(r.estoque ?? r.qtd ?? r.quantidade ?? 0);
+      const valorUnit = parseNumeroBR(r.valorUnit ?? r.valor_unitario ?? r.valor ?? r.preco ?? 0);
+      const valorTotalPlan = parseNumeroBR(r.valorTotal ?? r.valor_total ?? r.total ?? 0);
+      const valorCalc = estoque * valorUnit;
+      const valorTotal = valorCalc > 0 ? valorCalc : valorTotalPlan;
+
       return {
         codigo,
         descricao,
@@ -4089,7 +4164,68 @@
         pctCapital: 0,
         status: classificarStatus(estoque, limiteCritico)
       };
-    }).filter(r => r.codigo || r.descricao);
+    }).filter(r => (r.codigo || r.descricao) && !/^c[oó]d/i.test(r.codigo) && !/^total/i.test(r.codigo) && !/^total/i.test(r.descricao));
+  }
+
+  function parseGvizResponse(text) {
+    const match = text.match(/google\.visualization\.Query\.setResponse\(([\s\S]+)\);?\s*$/);
+    if (!match) throw new Error("Formato gviz inválido");
+    const json = JSON.parse(match[1]);
+    if (json.status !== "ok" || !json.table || !Array.isArray(json.table.rows)) {
+      throw new Error("Tabela gviz indisponível");
+    }
+
+    const cols = (json.table.cols || []).map(c => String(c.label || "").trim().toLowerCase());
+    const idxCod = cols.findIndex(c => c.includes("cód") || c.includes("cod"));
+    const idxDesc = cols.findIndex(c => c.includes("material") || c.includes("descr") || c.includes("nome") || c.includes("item"));
+    const idxFam = cols.findIndex(c => c.includes("fam") || c.includes("categ") || c.includes("grupo"));
+    const idxQtd = cols.findIndex(c => c.includes("qtd") || c.includes("quant") || c.includes("estoque") || c.includes("saldo"));
+    const idxUnit = cols.findIndex(c => c.includes("unit") || c === "valor" || c.includes("valor do material") || c.includes("preço") || c.includes("preco"));
+    const idxTot = cols.findIndex(c => c.includes("total"));
+
+    const linhas = json.table.rows.map(row => {
+      const cells = row.c || [];
+      const getVal = (i) => {
+        if (i < 0 || !cells[i]) return "";
+        return cells[i].v !== null && cells[i].v !== undefined ? cells[i].v : (cells[i].f ?? "");
+      };
+
+      if (idxCod >= 0 || idxDesc >= 0) {
+        const desc = String(getVal(idxDesc >= 0 ? idxDesc : 1) ?? "").trim();
+        const famVal = idxFam >= 0 ? String(getVal(idxFam) ?? "").trim().toUpperCase() : "";
+        return {
+          codigo: String(getVal(idxCod >= 0 ? idxCod : 0) ?? "").trim(),
+          descricao: desc,
+          familia: famVal || inferirFamiliaPeloNome(desc),
+          estoque: parseNumeroBR(getVal(idxQtd >= 0 ? idxQtd : 2)),
+          valorUnit: parseNumeroBR(getVal(idxUnit >= 0 ? idxUnit : 3)),
+          valorTotal: idxTot >= 0 ? parseNumeroBR(getVal(idxTot)) : 0
+        };
+      }
+
+      return cells.map(c => (c && c.v !== null && c.v !== undefined ? c.v : (c ? c.f : "")));
+    });
+
+    return normalizarRegistros(linhas);
+  }
+
+  async function buscarPlanilhaGoogleSheets() {
+    const urls = [
+      `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(SHEET_TAB)}`,
+      `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&gid=${encodeURIComponent(SHEET_GID)}`
+    ];
+    for (const url of urls) {
+      try {
+        const resp = await fetch(url, { cache: "no-store" });
+        if (!resp.ok) continue;
+        const text = await resp.text();
+        const registros = parseGvizResponse(text);
+        if (registros.length > 0) return registros;
+      } catch (e) {
+        // tenta próxima URL
+      }
+    }
+    throw new Error("Planilha privada ou inacessível via gviz");
   }
 
   async function carregarDados() {
@@ -4104,14 +4240,14 @@
         isDadosApiConectada = true;
         origemDadosAtual = "API Conectada";
       } else {
-        rawEpiEpc = normalizarRegistros(BASE_INICIAL_EPI_EPC);
-        isDadosApiConectada = false;
-        origemDadosAtual = "Base EPI_EPC Local";
+        rawEpiEpc = await buscarPlanilhaGoogleSheets();
+        isDadosApiConectada = true;
+        origemDadosAtual = "Planilha Google Sheets (EPI_EPC)";
       }
     } catch (err) {
       rawEpiEpc = normalizarRegistros(BASE_INICIAL_EPI_EPC);
       isDadosApiConectada = false;
-      origemDadosAtual = "Base EPI_EPC Local (Fallback)";
+      origemDadosAtual = "Base Local (Fallback)";
     }
 
     const agora = new Date();
@@ -4587,26 +4723,27 @@
     if (!txt) return;
     const linhas = [];
     txt.split(/\r?\n/).forEach(l => {
+      if (!l.trim()) return;
       const sep = l.includes("\t") ? "\t" : (l.includes(";") ? ";" : ",");
       const c = l.split(sep).map(x => x.trim().replace(/^"|"$/g, ""));
-      if (c.length >= 4 && !isNaN(Number(c[3].replace(",", ".")))) {
-        linhas.push([
-          c[0], c[1], c[2] || "OUTROS",
-          Number(c[3].replace(/\./g, "").replace(",", ".")),
-          c[4] ? Number(c[4].replace(/[R$\s.]/g, "").replace(",", ".")) : 0
-        ]);
+      if (c.length >= 4) {
+        linhas.push(c);
       }
     });
-    if (linhas.length) {
-      rawEpiEpc = normalizarRegistros(linhas);
-      origemDadosAtual = `Importação Manual (${linhas.length} itens)`;
+    const norm = normalizarRegistros(linhas);
+    if (norm.length) {
+      rawEpiEpc = norm;
+      isDadosApiConectada = false;
+      origemDadosAtual = `Importação Manual (${norm.length} itens)`;
       const agora = new Date();
       ultimaSincronizacaoStr = agora.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
       atualizarBadgeGovernancaDados();
       popularFiltros();
       atualizarDashboard();
       fecharImp();
-      mostrarToast(`${linhas.length} itens aplicados ao painel.`);
+      mostrarToast(`${norm.length} itens aplicados ao painel.`);
+    } else {
+      mostrarToast("Nenhuma linha válida identificada.");
     }
   });
 

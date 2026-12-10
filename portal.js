@@ -375,7 +375,7 @@
           badge: "OPERAÇÃO",
           restrito: true,
           icone: "shieldCheck",
-          imagem: "../imagens/almox_epi_epc.jpg",
+          imagem: "../imagens/epi_epc.jpg",
           kpiResumo: "Ativo · Estoque & IA",
           url: "../portal-dashboards/almox_epi_epc.html",
           recursos: [

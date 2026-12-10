@@ -2092,7 +2092,7 @@
     </div>
   </aside>
 
-    <!-- FOLHA DEDICADA DE IMPRESSÃO DO RELATÓRIO EXECUTIVO -->
+  <!-- FOLHA DEDICADA DE IMPRESSÃO DO RELATÓRIO EXECUTIVO -->
   <section id="printExecutiveSheet" aria-hidden="true"></section>
 
   <div class="dashboard-container">
@@ -3079,6 +3079,7 @@
   const CACHE_KEY = "ellca_estrutura_processo_cache_v1";
   const PREFS_KEY = "ellca_estrutura_master_prefs_v4";
   const META_SLA_PCT = 85.0;
+  const FETCH_TIMEOUT_MS = 20000;
 
   const DADOS_FALLBACK_DEMO = [
     ["DATA", "PROCESSO", "SUPERVISOR", "EQUIPE", "VEICULO", "EQUIPAMENTO", "ESTRUTURA EQUIPE", "ATIVO", "MOBILIZAR", "OFICINA", "FERIAS", "ATUALIZACAO"],
@@ -3614,7 +3615,6 @@
     const supsSel = [...new Set(lista.map(r => r.sup).filter(Boolean))];
     const buscaTxt = (document.getElementById("buscaRapida") && document.getElementById("buscaRapida").value.trim()) || "";
 
-    // Análise específica de veículos/equipamentos (guindauto, cesto simples, moto, caminhões etc.) a partir da coluna EQUIPAMENTO (com fallback para VEICULO)
     const resolverTipoEquipamento = (r) => {
       const eqTxt = String((r && r.equip) || "").trim();
       const veicTxt = String((r && r.veic) || "").trim();
@@ -3645,7 +3645,6 @@
     const camFerias = baseRelatorioFrota.filter(r => r.statusKey === "FERIAS").length;
     const camDispPct = camTotal > 0 ? (camAtivos / camTotal) * 100 : 0;
 
-    // Detalhamento por tipo de equipamento/veículo (ex.: guindauto, cesto simples, moto, etc.)
     const porTipoCaminhao = {};
     baseRelatorioFrota.forEach(r => {
       const k = resolverTipoEquipamento(r);
@@ -3656,7 +3655,6 @@
       else porTipoCaminhao[k].outrosIndisp += 1;
     });
 
-    // Detalhamento por processo
     const porProcesso = {};
     lista.forEach(r => {
       const p = r.proc || "OUTROS";
@@ -3669,7 +3667,6 @@
       if (isCaminhaoOuPesado(r)) porProcesso[p].caminhoes += 1;
     });
 
-    // Detalhamento por supervisor
     const porSupervisor = {};
     lista.forEach(r => {
       const s = r.sup || "NÃO INFORMADO";
@@ -4833,7 +4830,7 @@
     `;
 
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 9000);
+    const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
 
     try {
       const sep = APPS_SCRIPT_URL.includes("?") ? "&" : "?";
@@ -4867,7 +4864,7 @@
     } catch (err) {
       console.error("Falha ao carregar dados do Apps Script:", err);
       const detalhe = err && err.name === "AbortError"
-        ? "Tempo limite excedido ao consultar o Apps Script."
+        ? `Tempo limite (${Math.round(FETCH_TIMEOUT_MS / 1000)}s) excedido ao consultar o Apps Script.`
         : "Não foi possível obter resposta JSON do Apps Script (verifique rede/CORS ou publicação 'Qualquer pessoa').";
       ativarModoDemonstracao(detalhe);
       if (manual && !registros.length) {
@@ -4927,34 +4924,23 @@
     const oficina = filtrados.reduce((a, b) => a + b.oficina, 0);
     const ferias = filtrados.reduce((a, b) => a + b.ferias, 0);
     const mob = filtrados.reduce((a, b) => a + b.mob, 0);
+    const feriasMob = ferias + mob;
     const indisp = oficina + ferias + mob;
+    const dispNum = total > 0 ? (ativo / total) * 100 : 0;
+    const dispPct = dispNum.toFixed(1).replace(".", ",") + "%";
+    const pctOficina = total > 0 ? ((oficina / total) * 100).toFixed(1).replace(".", ",") + "%" : "0,0%";
 
     const colabAtivos = filtrados.reduce((acc, r) => acc + (r.ativo > 0 ? r.qtdColab : 0), 0);
     const colabTotal = filtrados.reduce((acc, r) => acc + r.qtdColab, 0);
-    const mediaColab = ativo > 0 ? (colabAtivos / ativo) : 0;
+    const mediaColabEq = ativo > 0 ? (colabAtivos / ativo).toFixed(1).replace(".", ",") : "0,0";
 
-    const dispNum = total > 0 ? (ativo / total) * 100 : 0;
-    const oficinaPct = total > 0 ? (oficina / total) * 100 : 0;
-    const datasUnicasFiltradas = [...new Set(filtrados.map(r => r.dt).filter(Boolean))];
+    const metaEquipes = Math.ceil(total * (META_SLA_PCT / 100));
+    const gapEquipes = Math.max(0, metaEquipes - ativo);
 
-    // Informações complementares na faixa superior
-    const supsUnicosRecorte = new Set(filtrados.map(r => r.sup).filter(Boolean));
-    const pesadasQtd = filtrados.filter(r => /CAMINH|CESTO|CARROC|GUINDA|MUNCK|PESAD/i.test(r.veic)).length;
-    const levesQtd = Math.max(0, total - pesadasQtd);
-    const equipEspecialQtd = filtrados.filter(r => r.equip && !/SEM|NENHUM|COLETOR/i.test(r.equip)).length;
-
-    const gargalos = [
-      { nome: "Oficina", qtd: oficina },
-      { nome: "Férias", qtd: ferias },
-      { nome: "Mobilizar", qtd: mob }
-    ].sort((a, b) => b.qtd - a.qtd);
-
-    document.getElementById("infoSupAtivos").textContent = `${supsUnicosRecorte.size} ${supsUnicosRecorte.size === 1 ? "liderança" : "lideranças"}`;
-    document.getElementById("infoFrotaResumo").textContent = `${pesadasQtd} pesadas · ${levesQtd} leves/outras`;
-    document.getElementById("infoEquipEspecial").textContent = `${equipEspecialQtd} de ${total} equipes`;
-    document.getElementById("infoMaiorGargalo").textContent = gargalos[0] && gargalos[0].qtd > 0
-      ? `${gargalos[0].nome} (${gargalos[0].qtd} eq.)`
-      : "Sem gargalo crítico";
+    const contagemProc = {};
+    filtrados.forEach(r => { if (r.proc) contagemProc[r.proc] = (contagemProc[r.proc] || 0) + 1; });
+    const topProcEntry = Object.entries(contagemProc).sort((a, b) => b[1] - a[1])[0];
+    const topProcTxt = topProcEntry ? `Top: ${topProcEntry[0]} (${topProcEntry[1]})` : "Top Proc: —";
 
     const baseHistorica = registros.filter(r =>
       procsAtivos.has(r.proc) &&
@@ -4964,353 +4950,459 @@
       (!termoBusca || `${r.dt} ${r.proc} ${r.sup} ${r.eq} ${r.veic} ${r.equip} ${r.estEq} ${r.statusKey}`.toLowerCase().includes(termoBusca))
     );
 
-    const porData = {};
+    const porDataMap = {};
     baseHistorica.forEach(r => {
       if (!r.dt) return;
-      if (!porData[r.dt]) porData[r.dt] = { total: 0, ativas: 0, oficina: 0, feriasMob: 0, indisp: 0 };
-      porData[r.dt].total += 1;
-      porData[r.dt].ativas += r.ativo;
-      porData[r.dt].oficina += r.oficina;
-      porData[r.dt].feriasMob += (r.ferias + r.mob);
-      porData[r.dt].indisp += (r.oficina + r.ferias + r.mob);
+      if (!porDataMap[r.dt]) porDataMap[r.dt] = { total: 0, ativo: 0, indisp: 0, oficina: 0, feriasMob: 0 };
+      porDataMap[r.dt].total += 1;
+      porDataMap[r.dt].ativo += r.ativo;
+      porDataMap[r.dt].oficina += r.oficina;
+      porDataMap[r.dt].feriasMob += (r.ferias + r.mob);
+      porDataMap[r.dt].indisp += (r.oficina + r.ferias + r.mob);
     });
 
-    const datasOrd = Object.keys(porData).sort((a, b) => chaveDataIso(a).localeCompare(chaveDataIso(b)));
-
-    let deltaText = "0,0 p.p.";
-    let deltaColor = "var(--accent-primary)";
-    if (datasOrd.length >= 2) {
-      const ultimaD = porData[datasOrd[datasOrd.length - 1]];
-      const penultimaD = porData[datasOrd[datasOrd.length - 2]];
-      const pctUlt = ultimaD.total > 0 ? (ultimaD.ativas / ultimaD.total) * 100 : 0;
-      const pctPen = penultimaD.total > 0 ? (penultimaD.ativas / penultimaD.total) * 100 : 0;
-      const diff = pctUlt - pctPen;
-      const sinal = diff > 0 ? "+" : "";
-      deltaText = `${sinal}${diff.toFixed(1).replace(".", ",")} p.p.`;
-      deltaColor = diff > 0 ? "var(--accent-emerald)" : (diff < 0 ? "var(--accent-rose)" : "var(--accent-primary)");
+    const datasOrdenadas = Object.keys(porDataMap).sort((a, b) => chaveDataIso(a).localeCompare(chaveDataIso(b)));
+    let deltaPp = 0;
+    if (datasOrdenadas.length >= 2) {
+      const dUlt = porDataMap[datasOrdenadas[datasOrdenadas.length - 1]];
+      const dPen = porDataMap[datasOrdenadas[datasOrdenadas.length - 2]];
+      const pctUlt = dUlt.total > 0 ? (dUlt.ativo / dUlt.total) * 100 : 0;
+      const pctPen = dPen.total > 0 ? (dPen.ativo / dPen.total) * 100 : 0;
+      deltaPp = pctUlt - pctPen;
     }
 
-    const alvoEquipesSla = Math.ceil((META_SLA_PCT / 100) * total);
-    const gapEquipes = Math.max(0, alvoEquipesSla - ativo);
-    const noAlvo = dispNum >= META_SLA_PCT;
+    const supsUnicosRecorte = new Set(filtrados.map(r => r.sup).filter(Boolean)).size;
+    const frotaPesadaQtd = filtrados.filter(r => /CESTO|CAMINH|CARROC|GUINDA|MUNCK/i.test(`${r.veic} ${r.equip}`)).length;
+    const frotaLeveQtd = Math.max(0, total - frotaPesadaQtd);
+    const equipEspecialQtd = filtrados.filter(r => r.equip && !/^(SEM\s*EQUIP|NENHUM|N\/A|-|—)$/i.test(r.equip)).length;
 
-    const porProc = {};
-    filtrados.forEach(r => { if (r.proc) porProc[r.proc] = (porProc[r.proc] || 0) + 1; });
-    const topProc = Object.entries(porProc).sort((a, b) => b[1] - a[1])[0];
-    const concPct = topProc && total > 0 ? ((topProc[1] / total) * 100).toFixed(0) : "0";
+    let gargaloTxt = "Sem gargalo crítico";
+    if (indisp > 0) {
+      const rankingGargalos = [
+        { nome: "Oficina", qtd: oficina },
+        { nome: "Mobilizar", qtd: mob },
+        { nome: "Férias", qtd: ferias }
+      ].sort((a, b) => b.qtd - a.qtd);
+      gargaloTxt = `${rankingGargalos[0].nome} (${rankingGargalos[0].qtd} eq.)`;
+    }
 
-    document.querySelector("#badgeDatasRef span").textContent =
-      `${datasUnicasFiltradas.length} ${datasUnicasFiltradas.length === 1 ? "Data Filtrada" : "Datas Filtradas"}`;
-    document.querySelector("#badgeEquipesAtivas span").textContent =
-      `${ativo} Equipes Ativas`;
+    document.getElementById("infoSupAtivos").textContent = `${supsUnicosRecorte} lideranças`;
+    document.getElementById("infoFrotaResumo").textContent = `${frotaPesadaQtd} pesadas · ${frotaLeveQtd} leves`;
+    document.getElementById("infoEquipEspecial").textContent = `${equipEspecialQtd} equipes`;
+    document.getElementById("infoMaiorGargalo").textContent = gargaloTxt;
 
     const heroScoreEl = document.getElementById("heroReadinessScore");
-    heroScoreEl.textContent = `${dispNum.toFixed(1).replace(".", ",")}%`;
+    heroScoreEl.textContent = dispPct;
     heroScoreEl.style.color = dispNum >= META_SLA_PCT ? "var(--accent-emerald)" : (dispNum >= 70 ? "var(--accent-amber)" : "var(--accent-rose)");
     document.getElementById("heroReadinessDetail").textContent = `${ativo} ativas · ${indisp} indisponíveis`;
 
-    const heroDeltaEl = document.getElementById("heroDeltaScore");
-    heroDeltaEl.textContent = deltaText;
-    heroDeltaEl.style.color = deltaColor;
-    document.getElementById("heroSlaStatus").textContent = noAlvo
-      ? `Meta SLA Batida (≥ ${META_SLA_PCT.toFixed(0)}%)`
-      : `Abaixo da Meta (-${(META_SLA_PCT - dispNum).toFixed(1).replace(".", ",")} p.p.)`;
+    const deltaEl = document.getElementById("heroDeltaScore");
+    const sinal = deltaPp > 0 ? "+" : "";
+    deltaEl.textContent = `${sinal}${deltaPp.toFixed(1).replace(".", ",")} p.p.`;
+    deltaEl.style.color = deltaPp >= 0 ? "var(--accent-emerald)" : "var(--accent-rose)";
+    document.getElementById("heroSlaStatus").textContent = dispNum >= META_SLA_PCT
+      ? `Meta SLA batida (≥ ${META_SLA_PCT.toFixed(0)}%)`
+      : `Abaixo da meta (${META_SLA_PCT.toFixed(0)}%)`;
 
     animarNumero(document.getElementById("kpiTotal"), total);
     animarNumero(document.getElementById("kpiAtivo"), ativo);
     animarNumero(document.getElementById("kpiOficina"), oficina);
-    animarNumero(document.getElementById("kpiFeriasMob"), ferias + mob);
+    animarNumero(document.getElementById("kpiFeriasMob"), feriasMob);
     animarNumero(document.getElementById("kpiHeadcount"), colabAtivos);
-    document.getElementById("kpiGapMeta").textContent = noAlvo ? "0 eq." : `${gapEquipes} eq.`;
 
+    document.getElementById("kpiGapMeta").textContent = gapEquipes === 0 ? "0 eq." : `+${gapEquipes} eq.`;
     const badgeSla = document.getElementById("badgeSlaStatus");
-    badgeSla.textContent = noAlvo ? "NO ALVO" : "GAP ATIVO";
-    badgeSla.className = (noAlvo ? "pill-up" : "pill-down") + " tabular";
-    document.getElementById("badgeConcentracao").textContent = topProc ? `${topProc[0].slice(0, 12)}: ${concPct}%` : "Top Proc: —";
+    badgeSla.textContent = gapEquipes === 0 ? "NO ALVO" : "AJUSTAR";
+    badgeSla.className = gapEquipes === 0 ? "pill-up" : "pill-down";
+    document.getElementById("badgeConcentracao").textContent = topProcTxt;
 
-    document.getElementById("pillsTotal").innerHTML = `<span class="pill-up">Ativo: ${ativo}</span><span class="pill-warn">Mobilizar: ${mob}</span>`;
-    document.getElementById("pillsAtivo").innerHTML = `<span>Disponibilidade</span><span class="pill-up">${dispNum.toFixed(1).replace(".", ",")}%</span>`;
-    document.getElementById("badgePctOficina").textContent = `${oficinaPct.toFixed(1).replace(".", ",")}%`;
-    document.getElementById("pillsFeriasMob").innerHTML = `<span class="pill-info">Férias: ${ferias}</span><span class="pill-down">Mobilizar: ${mob}</span>`;
-    document.getElementById("badgeMediaColab").textContent = `${mediaColab.toFixed(1).replace(".", ",")} / eq.`;
+    document.getElementById("badgeMediaColab").textContent = `${mediaColabEq} / eq.`;
     document.getElementById("badgeHeadcountTotal").textContent = `de ${colabTotal} prev.`;
 
-    renderizarSparkline("sparkTotal", datasOrd.map(d => porData[d].total), "#0ea5e9");
-    renderizarSparkline("sparkAtivo", datasOrd.map(d => porData[d].ativas), "#10b981");
-    renderizarSparkline("sparkOficina", datasOrd.map(d => porData[d].oficina), "#f59e0b");
-    renderizarSparkline("sparkFeriasMob", datasOrd.map(d => porData[d].feriasMob), "#6366f1");
+    document.getElementById("pillsTotal").innerHTML = `<span class="pill-up">Ativo: ${ativo}</span><span class="pill-warn">Mobilizar: ${mob}</span>`;
+    document.getElementById("pillsAtivo").innerHTML = `<span>Disponibilidade</span><span class="pill-up">${dispPct}</span>`;
+    document.getElementById("badgePctOficina").textContent = pctOficina;
+    document.getElementById("pillsFeriasMob").innerHTML = `<span class="pill-info">Férias: ${ferias}</span><span class="pill-down">Mobilizar: ${mob}</span>`;
 
-    document.getElementById("pctDispBadge").textContent = `${dispNum.toFixed(0)}% disp.`;
+    const ultimasDatas = datasOrdenadas.slice(-6);
+    renderizarSparkline("sparkTotal", ultimasDatas.map(d => porDataMap[d].total), "#38bdf8");
+    renderizarSparkline("sparkAtivo", ultimasDatas.map(d => porDataMap[d].ativo), "#34d399");
+    renderizarSparkline("sparkOficina", ultimasDatas.map(d => porDataMap[d].oficina), "#fbbf24");
+    renderizarSparkline("sparkFeriasMob", ultimasDatas.map(d => porDataMap[d].feriasMob), "#818cf8");
+
+    document.getElementById("badgeDatasRef").innerHTML = `
+      <svg class="svg-icon svg-duotone" width="13" height="13" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="16" rx="2" />
+        <path d="M16 3v4M8 3v4M3 10h18M8.5 15l2 2 4.5-4.5" />
+      </svg>
+      <span>${datasAtivas.size} ${datasAtivas.size === 1 ? "Data Filtrada" : "Datas Filtradas"}</span>
+    `;
+    document.getElementById("badgeEquipesAtivas").innerHTML = `
+      <svg class="svg-icon svg-duotone" width="13" height="13" viewBox="0 0 24 24">
+        <path d="M2.5 15V8.5A1.5 1.5 0 0 1 4 7h10l3.5 3.5V15" />
+        <path d="M17.5 10.5H20a1.5 1.5 0 0 1 1.5 1.5V15h-4" />
+        <circle cx="7" cy="15.5" r="2" />
+        <circle cx="17.5" cy="15.5" r="2" />
+      </svg>
+      <span>${ativo} ${ativo === 1 ? "Equipe Ativa" : "Equipes Ativas"}</span>
+    `;
+
+    document.getElementById("valorDestaqueCurva").textContent = `${ativo} ativas / ${total} tot.`;
+    document.getElementById("badgeDispCurva").textContent = `${dispPct} ativas`;
     document.getElementById("kpiAtivoSide").textContent = `${ativo} ativas`;
     document.getElementById("statusFrotaTxt").textContent = `de ${total} equipes mapeadas`;
+    document.getElementById("pctDispBadge").textContent = `${dispPct} disp.`;
 
-    const arcoLen = 308;
-    const fracDisp = Math.min(Math.max(dispNum / 100, 0), 1);
-    document.getElementById("gaugeArcPath").style.strokeDashoffset = (arcoLen * (1 - fracDisp)).toFixed(1);
-    document.getElementById("gaugePctValue").textContent = `${dispNum.toFixed(0)}%`;
-    document.getElementById("gaugeIndispTxt").textContent = `${indisp} equipes.`;
-    document.getElementById("gaugeAtivoRatioTxt").textContent = `${ativo} / ${total}`;
+    ultimoEstado = { filtrados, total, ativo, oficina, ferias, mob, feriasMob, indisp, dispPct, dispNum, colabAtivos, colabTotal };
 
-    ultimoEstado = { filtrados, total, ativo, oficina, ferias, mob, indisp, dispNum, colabAtivos, colabTotal };
-
-    atualizarTextoIA();
-    renderizarFilaDecisao(filtrados, oficina, mob, ferias, gapEquipes);
-    recalcularSimulacao();
     renderizarMatrizProcessos(filtrados);
-    renderizarGraficoEvolucao(datasOrd, porData, total, dispNum);
-    renderizarAneisStatus(total, ativo, oficina, ferias, mob);
-    renderizarBarrasProcessos(filtrados);
-    renderizarBarrasVeiculos(filtrados);
-    renderizarSupComparativo(filtrados);
-    renderizarEfetivoProcesso(filtrados);
+    renderizarFilaDecisao(filtrados, { oficina, mob, ferias, gapEquipes });
     renderizarListaSupervisores(filtrados);
+    atualizarVelocimetro(dispNum, indisp, ativo, total);
+    renderizarAneisStatus(filtrados, total, ativo, oficina, feriasMob);
+    renderizarGraficoEvolucao(datasOrdenadas, porDataMap);
+    renderizarGraficoBarrasProcessos(filtrados);
+    renderizarGraficoBarrasVeiculos(filtrados);
+    renderizarGraficoSupComparativo(filtrados);
+    renderizarGraficoEfetivoProcesso(filtrados);
     renderizarTabela(filtrados);
-  }
-
-  function renderizarFilaDecisao(filtrados, oficina, mob, ferias) {
-    const fila = document.getElementById("filaDecisaoGerencial");
-    const itens = [];
-
-    if (oficina > 0) {
-      itens.push({
-        status: "OFICINA",
-        badgeClass: "pill-warn",
-        badgeTxt: `${oficina} em Oficina`,
-        desc: "Priorizar liberação de manutenção preventiva/corretiva"
-      });
-    }
-    if (mob > 0) {
-      itens.push({
-        status: "MOBILIZAR",
-        badgeClass: "pill-down",
-        badgeTxt: `${mob} Mobilizar`,
-        desc: "Acelerar documentação/ASO para entrada em campo"
-      });
-    }
-    if (ferias > 0) {
-      itens.push({
-        status: "FERIAS",
-        badgeClass: "pill-info",
-        badgeTxt: `${ferias} em Férias`,
-        desc: "Verificar cobertura de escopo e escalas de substituição"
-      });
-    }
-    if (!itens.length) {
-      itens.push({
-        status: "ATIVO",
-        badgeClass: "pill-up",
-        badgeTxt: "100% Sem Gargalos",
-        desc: `Todas as ${filtrados.length} equipes no recorte estão operacionais`
-      });
-    }
-
-    fila.innerHTML = itens.slice(0, 3).map(it => `
-      <div class="action-queue-item" data-jump-status="${it.status}" title="Clique para filtrar este status na tabela">
-        <span style="color:var(--text-secondary); font-weight:600;">${it.desc}</span>
-        <span class="${it.badgeClass}" style="flex-shrink:0;">${it.badgeTxt}</span>
-      </div>
-    `).join("");
-
-    fila.querySelectorAll("[data-jump-status]").forEach(el => {
-      el.addEventListener("click", () => {
-        const st = el.getAttribute("data-jump-status");
-        quickStatusFiltro = st;
-        document.querySelectorAll("#quickStatusPills .quick-pill-btn").forEach(b => {
-          b.classList.toggle("active", b.getAttribute("data-qstatus") === st);
-        });
-        if (ultimoEstado) renderizarTabela(ultimoEstado.filtrados);
-        document.getElementById("corpoTabela").scrollIntoView({ behavior: "smooth", block: "nearest" });
-      });
-    });
+    atualizarInsightIA(filtrados, { total, ativo, oficina, ferias, mob, indisp, dispPct, dispNum, colabAtivos, gapEquipes });
+    recalcularSimulacao();
   }
 
   function renderizarMatrizProcessos(filtrados) {
     const mapa = {};
     filtrados.forEach(r => {
       const p = r.proc || "OUTROS";
-      if (!mapa[p]) mapa[p] = { total: 0, ativas: 0, oficina: 0, feriasMob: 0, colabAtivos: 0 };
+      if (!mapa[p]) mapa[p] = { total: 0, ativas: 0, oficina: 0, feriasMob: 0, colab: 0 };
       mapa[p].total += 1;
       mapa[p].ativas += r.ativo;
       mapa[p].oficina += r.oficina;
       mapa[p].feriasMob += (r.ferias + r.mob);
-      if (r.ativo > 0) mapa[p].colabAtivos += r.qtdColab;
+      if (r.ativo > 0) mapa[p].colab += r.qtdColab;
     });
 
     const linhas = Object.entries(mapa).sort((a, b) => b[1].total - a[1].total);
     const tbody = document.getElementById("corpoMatrizProcessos");
 
     if (!linhas.length) {
-      tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:12px; color:var(--text-muted);">Sem processos no filtro atual.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--text-muted); padding:10px;">Sem dados no recorte.</td></tr>`;
       return;
     }
 
     tbody.innerHTML = linhas.map(([proc, d]) => {
-      const pct = d.total > 0 ? (d.ativas / d.total) * 100 : 0;
-      const corBarra = pct >= META_SLA_PCT ? "#10b981" : (pct >= 70 ? "#f59e0b" : "#ef4444");
+      const sla = d.total > 0 ? (d.ativas / d.total) * 100 : 0;
+      const corBar = sla >= META_SLA_PCT ? "var(--accent-emerald)" : (sla >= 70 ? "var(--accent-amber)" : "var(--accent-rose)");
       return `
-        <tr data-matrix-proc="${proc}">
-          <td style="font-weight:800; color:var(--text-primary);">${proc}</td>
+        <tr data-proc-row="${proc}" title="Filtrar por ${proc}">
+          <td><strong style="color:var(--text-primary);">${proc}</strong></td>
           <td>${d.total}</td>
-          <td class="c-emerald" style="font-weight:700;">${d.ativas}</td>
-          <td style="color:var(--accent-amber);">${d.oficina}</td>
+          <td class="c-emerald" style="font-weight:800;">${d.ativas}</td>
+          <td style="color:var(--accent-amber); font-weight:700;">${d.oficina}</td>
           <td>${d.feriasMob}</td>
-          <td>${d.colabAtivos}</td>
+          <td>${d.colab}</td>
           <td>
-            <span class="sla-bar-bg"><span class="sla-bar-fill" style="width:${pct.toFixed(0)}%; background:${corBarra};"></span></span>
-            <strong style="color:${corBarra};">${pct.toFixed(0)}%</strong>
+            <span class="sla-bar-bg"><span class="sla-bar-fill" style="width:${Math.min(100, sla.toFixed(0))}%; background:${corBar};"></span></span>
+            <strong style="color:var(--text-primary);">${sla.toFixed(0)}%</strong>
           </td>
         </tr>
       `;
     }).join("");
 
-    tbody.querySelectorAll("tr[data-matrix-proc]").forEach(tr => {
-      tr.addEventListener("click", () => alternarFiltroCross("processo", tr.getAttribute("data-matrix-proc")));
+    tbody.querySelectorAll("tr[data-proc-row]").forEach(tr => {
+      tr.addEventListener("click", () => {
+        alternarFiltroUnico("processo", tr.getAttribute("data-proc-row"));
+      });
     });
   }
 
-  function atualizarTextoIA() {
-    if (!ultimoEstado) return;
-    const { filtrados, total, ativo, oficina, ferias, mob, dispNum, colabAtivos } = ultimoEstado;
-    const porProc = {};
-    filtrados.forEach(r => { if (r.proc) porProc[r.proc] = (porProc[r.proc] || 0) + 1; });
-    const topProc = Object.entries(porProc).sort((a, b) => b[1] - a[1])[0];
-    const nomeTopProc = topProc ? topProc[0] : "sem processo";
-    const qtdTopProc = topProc ? topProc[1] : 0;
+  function renderizarFilaDecisao(filtrados, resumo) {
+    const el = document.getElementById("filaDecisaoGerencial");
+    const itens = [
+      { status: "OFICINA", label: "Equipes em Oficina", qtd: resumo.oficina, badgeCls: "pill-warn", acao: "Priorizar liberação / troca" },
+      { status: "MOBILIZAR", label: "Equipes em Mobilização", qtd: resumo.mob, badgeCls: "pill-down", acao: "Acelerar fechamento de estrutura" },
+      { status: "FERIAS", label: "Equipes em Férias", qtd: resumo.ferias, badgeCls: "pill-info", acao: "Avaliar cobertura / remanejamento" }
+    ].filter(x => x.qtd > 0);
 
-    const leituras = [
-      `<strong>Síntese Executiva:</strong> Capacidade ativa de <strong>${ativo} equipes</strong> (~<strong>${colabAtivos} colaboradores</strong> em campo), atingindo <strong>${dispNum.toFixed(1).replace(".", ",")}%</strong> de prontidão sobre ${total} mapeadas. O processo <strong>${nomeTopProc}</strong> concentra ${qtdTopProc} frentes.`,
-      `<strong>Gargalos Operacionais & Mobilização:</strong> Existem <strong>${oficina} veículos em oficina</strong>, <strong>${ferias} equipes em férias</strong> e <strong>${mob} em mobilização</strong>. Use o <em>Simulador What-If</em> no topo para projetar o ganho de SLA.`,
-      `<strong>Governança & Relatórios:</strong> Clique em qualquer linha da <em>Matriz por Processo</em> ou em um <em>Supervisor</em> para isolar o desempenho, ou baixe/imprima o relatório executivo no topo.`
-    ];
+    if (!itens.length) {
+      el.innerHTML = `<div class="action-queue-item"><span>Todas as equipes indisponíveis zeradas no recorte atual.</span><span class="pill-up">OK</span></div>`;
+      return;
+    }
 
-    document.getElementById("textoInsightIA").innerHTML = leituras[variacaoIA % leituras.length];
+    el.innerHTML = itens.map(it => `
+      <div class="action-queue-item" data-jump-status="${it.status}" title="Filtrar tabela por ${it.status}">
+        <div>
+          <strong style="color:var(--text-primary);">${it.label} (${it.qtd})</strong>
+          <div style="font-size:9.5px; color:var(--text-muted);">${it.acao}</div>
+        </div>
+        <span class="${it.badgeCls}">${it.status}</span>
+      </div>
+    `).join("");
+
+    el.querySelectorAll("[data-jump-status]").forEach(div => {
+      div.addEventListener("click", () => {
+        const stTarget = div.getAttribute("data-jump-status");
+        quickStatusFiltro = stTarget;
+        document.querySelectorAll("#quickStatusPills .quick-pill-btn").forEach(b => {
+          b.classList.toggle("active", b.getAttribute("data-qstatus") === stTarget);
+        });
+        renderizarTabela(filtrados);
+        document.getElementById("corpoTabela").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    });
   }
 
-  function criarDegradeNeonVertical(ctx) {
-    const { chart } = ctx;
-    const { ctx: c, chartArea } = chart;
-    if (!chartArea) return "#2563eb";
-    const g = c.createLinearGradient(0, chartArea.bottom, 0, chartArea.top);
-    g.addColorStop(0, "#1e3a8a");
-    g.addColorStop(0.55, "#0284c7");
-    g.addColorStop(1, "#38bdf8");
-    return g;
-  }
-
-  function criarDegradeNeonHorizontal(ctx) {
-    const { chart } = ctx;
-    const { ctx: c, chartArea } = chart;
-    if (!chartArea) return "#2563eb";
-    const g = c.createLinearGradient(chartArea.left, 0, chartArea.right, 0);
-    g.addColorStop(0, "#1e3a8a");
-    g.addColorStop(0.55, "#0284c7");
-    g.addColorStop(1, "#38bdf8");
-    return g;
-  }
-
-  function criarDegradeEsmeraldaVertical(ctx) {
-    const { chart } = ctx;
-    const { ctx: c, chartArea } = chart;
-    if (!chartArea) return "#059669";
-    const g = c.createLinearGradient(0, chartArea.bottom, 0, chartArea.top);
-    g.addColorStop(0, "#047857");
-    g.addColorStop(1, "#34d399");
-    return g;
-  }
-
-  function criarDegradeAreaNeon(ctx) {
-    const { chart } = ctx;
-    const { ctx: c, chartArea } = chart;
-    if (!chartArea) return "rgba(37, 99, 235, 0.28)";
-    const g = c.createLinearGradient(0, chartArea.top, 0, chartArea.bottom);
-    g.addColorStop(0, temaAtual === "light" ? "rgba(2, 132, 199, 0.25)" : "rgba(2, 132, 199, 0.42)");
-    g.addColorStop(0.65, temaAtual === "light" ? "rgba(30, 58, 138, 0.08)" : "rgba(30, 58, 138, 0.18)");
-    g.addColorStop(1, "rgba(5, 10, 20, 0.0)");
-    return g;
-  }
-
-  function criarDegradeAmberVertical(ctx) {
-    const { chart } = ctx;
-    const { ctx: c, chartArea } = chart;
-    if (!chartArea) return "#d97706";
-    const g = c.createLinearGradient(0, chartArea.bottom, 0, chartArea.top);
-    g.addColorStop(0, "#b45309");
-    g.addColorStop(1, "#fbbf24");
-    return g;
-  }
-
-  function criarDegradeAreaAmber(ctx) {
-    const { chart } = ctx;
-    const { ctx: c, chartArea } = chart;
-    if (!chartArea) return "rgba(251, 191, 36, 0.16)";
-    const g = c.createLinearGradient(0, chartArea.top, 0, chartArea.bottom);
-    g.addColorStop(0, "rgba(245, 158, 11, 0.22)");
-    g.addColorStop(1, "rgba(4, 7, 15, 0.0)");
-    return g;
-  }
-
-  function alternarFiltroCross(campo, valor) {
+  function alternarFiltroUnico(campo, valor) {
     const st = multiFiltros[campo];
     if (!st) return;
-    if (st.selecionados.size === 1 && st.selecionados.has(valor)) {
-      st.selecionados = new Set(st.disponiveis.map(o => String(o.valor)));
+    const vStr = String(valor);
+    if (st.selecionados.size === 1 && st.selecionados.has(vStr)) {
+      st.selecionados = new Set(st.disponiveis.map(d => String(d.valor)));
     } else {
-      st.selecionados = new Set([valor]);
+      st.selecionados = new Set([vStr]);
     }
     sincronizarCheckboxesMulti(campo);
     atualizarDashboard();
   }
 
-  function renderizarGraficoEvolucao(datasOrd, porData, total, dispNum) {
+  function atualizarInsightIA(filtrados, m) {
+    const el = document.getElementById("textoInsightIA");
+    if (!m.total) {
+      el.textContent = "Nenhuma equipe encontrada para os filtros selecionados.";
+      return;
+    }
+
+    const porProc = {};
+    filtrados.forEach(r => {
+      if (!porProc[r.proc]) porProc[r.proc] = { total: 0, ativo: 0, oficina: 0 };
+      porProc[r.proc].total += 1;
+      porProc[r.proc].ativo += r.ativo;
+      porProc[r.proc].oficina += r.oficina;
+    });
+
+    const piorProc = Object.entries(porProc)
+      .map(([p, d]) => ({ p, disp: d.total ? d.ativo / d.total : 1, indisp: d.total - d.ativo, oficina: d.oficina }))
+      .sort((a, b) => a.disp - b.disp)[0];
+
+    const modos = [
+      `Prontidão atual em <strong>${m.dispPct}</strong> (${m.ativo}/${m.total} equipes ativas · ~<strong>${m.colabAtivos} colab.</strong> em campo). ${m.gapEquipes === 0 ? "Operação acima da meta SLA de 85%." : `Faltam <strong>${m.gapEquipes} equipe(s)</strong> para atingir 85%.`} ${piorProc && piorProc.indisp > 0 ? `Foco em <strong>${piorProc.p}</strong> (${piorProc.indisp} indisponíveis).` : ""}`,
+      `Composição de indisponibilidade: <strong>${m.oficina}</strong> em oficina, <strong>${m.mob}</strong> em mobilização e <strong>${m.ferias}</strong> em férias. ${m.oficina > 0 ? "Liberar manutenção preventiva/corretiva é a alavanca mais rápida de ganho de capacidade." : "Sem impacto relevante de oficina no recorte."}`,
+      `Span de gestão ativo com <strong>${new Set(filtrados.map(r => r.sup).filter(Boolean)).size}</strong> supervisores. Utilize o <strong>Simulador What-If</strong> acima para testar cenários de recuperação de frota antes da reunião gerencial.`
+    ];
+
+    el.innerHTML = modos[variacaoIA % modos.length];
+  }
+
+  document.getElementById("btnGerarInsightIA").addEventListener("click", () => {
+    variacaoIA++;
+    if (ultimoEstado) atualizarInsightIA(ultimoEstado.filtrados, ultimoEstado);
+  });
+
+  function renderizarListaSupervisores(filtrados) {
+    const mapa = {};
+    filtrados.forEach(r => {
+      if (!r.sup) return;
+      if (!mapa[r.sup]) mapa[r.sup] = { total: 0, ativo: 0, procs: new Set() };
+      mapa[r.sup].total += 1;
+      mapa[r.sup].ativo += r.ativo;
+      if (r.proc) mapa[r.sup].procs.add(r.proc);
+    });
+
+    const lista = Object.entries(mapa).sort((a, b) => b[1].total - a[1].total);
+    const container = document.getElementById("listaSupervisoresRight");
+
+    const supSelSet = multiFiltros.supervisor.selecionados;
+    const todosSups = multiFiltros.supervisor.disponiveis.length;
+    const supUnicoAtivo = (supSelSet.size === 1 && supSelSet.size < todosSups) ? [...supSelSet][0] : null;
+
+    const photoImg = document.getElementById("supPhotoImg");
+    const photoInitials = document.getElementById("supPhotoInitials");
+    const spotName = document.getElementById("supSpotlightName");
+    const spotRole = document.getElementById("supSpotlightRole");
+    const spotMeta = document.getElementById("supSpotlightMeta");
+    const spotVal = document.getElementById("supSpotlightVal");
+    const spotBadge = document.getElementById("supSpotlightBadge");
+
+    const setAvatarInicials = (iniciais, gradiente) => {
+      photoImg.style.display = "none";
+      photoImg.src = "";
+      photoInitials.style.display = "inline-flex";
+      photoInitials.textContent = iniciais;
+      photoInitials.style.background = gradiente;
+    };
+
+    if (supUnicoAtivo && mapa[supUnicoAtivo]) {
+      const dadosSup = mapa[supUnicoAtivo];
+      const iniciais = supUnicoAtivo.split(/\s+/).filter(Boolean).slice(0, 2).map(p => p[0]).join("").toUpperCase() || "SP";
+      const pctSup = dadosSup.total > 0 ? ((dadosSup.ativo / dadosSup.total) * 100).toFixed(0) : "0";
+      const procsStr = [...dadosSup.procs].slice(0, 2).join(" · ") || "Operação de Campo";
+
+      spotName.textContent = supUnicoAtivo;
+      spotRole.textContent = `Supervisor · ${procsStr}`;
+      spotMeta.textContent = `${dadosSup.ativo} ativas de ${dadosSup.total} equipes`;
+      spotVal.textContent = `${dadosSup.total} equipes.`;
+      spotBadge.textContent = `${pctSup}% ativas`;
+
+      const caminhoFoto = obterCaminhoFotoSupervisor(supUnicoAtivo);
+      if (caminhoFoto) {
+        photoInitials.style.display = "none";
+        photoImg.style.display = "block";
+        photoImg.onerror = () => { setAvatarInicials(iniciais, gerarGradienteAvatar(supUnicoAtivo)); };
+        photoImg.src = caminhoFoto;
+      } else {
+        setAvatarInicials(iniciais, gerarGradienteAvatar(supUnicoAtivo));
+      }
+    } else {
+      const totalEq = filtrados.length;
+      const totalAtiv = filtrados.reduce((a, b) => a + b.ativo, 0);
+      const pctGeral = totalEq > 0 ? ((totalAtiv / totalEq) * 100).toFixed(0) : "0";
+      spotName.textContent = `Visão Geral · ${lista.length} Supervisores`;
+      spotRole.textContent = "Estrutura Operacional · Ellca";
+      spotMeta.textContent = `${totalAtiv} ativas de ${totalEq} equipes no recorte`;
+      spotVal.textContent = `${totalEq} equipes.`;
+      spotBadge.textContent = `${pctGeral}% ativas`;
+      setAvatarInicials("SP", "linear-gradient(135deg, #1d4ed8, #0ea5e9)");
+    }
+
+    if (!lista.length) {
+      container.innerHTML = `<div class="card-header-sub">Nenhum supervisor no recorte.</div>`;
+      return;
+    }
+
+    container.innerHTML = lista.map(([nome, d]) => {
+      const iniciais = nome.split(/\s+/).filter(Boolean).slice(0, 2).map(p => p[0]).join("").toUpperCase() || "SP";
+      const pct = d.total > 0 ? Math.round((d.ativo / d.total) * 100) : 0;
+      const ativoCls = supUnicoAtivo === nome ? "active" : "";
+      const caminhoFoto = obterCaminhoFotoSupervisor(nome);
+      const avatarHtml = caminhoFoto
+        ? `<img src="${caminhoFoto}" alt="${nome}" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" /><span style="display:none;">${iniciais}</span>`
+        : `<span>${iniciais}</span>`;
+
+      return `
+        <div class="sup-item ${ativoCls}" data-sup="${nome}">
+          <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+            <div class="sup-avatar" style="background:${gerarGradienteAvatar(nome)};">${avatarHtml}</div>
+            <div style="min-width:0;">
+              <div style="font-size:11.5px; font-weight:700; color:var(--text-primary); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${nome}</div>
+              <div style="font-size:9.5px; color:var(--text-muted);">${d.ativo} ativas · ${pct}% prontidão</div>
+            </div>
+          </div>
+          <div style="text-align:right; flex-shrink:0;">
+            <div style="font-size:12px; font-weight:800; color:var(--text-primary);">${d.total}</div>
+            <div style="font-size:9px; color:var(--text-muted);">equipes.</div>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    container.querySelectorAll(".sup-item").forEach(item => {
+      item.addEventListener("click", () => {
+        alternarFiltroUnico("supervisor", item.getAttribute("data-sup"));
+      });
+    });
+  }
+
+  function atualizarVelocimetro(dispNum, indisp, ativo, total) {
+    const pctClamped = Math.max(0, Math.min(100, dispNum));
+    const offset = 308 - (308 * pctClamped) / 100;
+    document.getElementById("gaugeArcPath").style.strokeDashoffset = offset.toFixed(1);
+    document.getElementById("gaugePctValue").textContent = `${Math.round(pctClamped)}%`;
+    document.getElementById("gaugeIndispTxt").textContent = `${indisp} equipes.`;
+    document.getElementById("gaugeAtivoRatioTxt").textContent = `${ativo} / ${total}`;
+  }
+
+  function obterCoresGraficos() {
     const isLight = temaAtual === "light";
-    const tickColor = isLight ? "#64748b" : "#94a3b8";
-    const gridColor = isLight ? "rgba(15, 23, 42, 0.06)" : "rgba(255, 255, 255, 0.05)";
-    const labelColor = isLight ? "#0f172a" : "#e0f2fe";
+    return {
+      tickColor: isLight ? "#475569" : "#94a3b8",
+      gridColor: isLight ? "rgba(30, 58, 138, 0.09)" : "rgba(186, 230, 253, 0.08)",
+      labelColor: isLight ? "#0f172a" : "#f8fafc",
+      ringTrack: isLight ? "rgba(219, 234, 254, 0.92)" : "rgba(23, 37, 84, 0.65)"
+    };
+  }
 
-    const labels = datasOrd.map(d => d.slice(0, 5));
-    const serieAtivas = datasOrd.map(d => porData[d].ativas);
-    const serieIndisp = datasOrd.map(d => porData[d].indisp);
+  function renderizarAneisStatus(filtrados, total, ativo, oficina, feriasMob) {
+    const c = obterCoresGraficos();
+    const dadosAneis = [
+      { nome: "ATIVO", valor: ativo, cor: "#34d399" },
+      { nome: "OFICINA", valor: oficina, cor: "#fbbf24" },
+      { nome: "FÉRIAS / MOB.", valor: feriasMob, cor: "#38bdf8" }
+    ];
 
-    document.getElementById("valorDestaqueCurva").textContent = `${total} ${total === 1 ? "equipe" : "equipes"}`;
-    const badgeDisp = document.getElementById("badgeDispCurva");
-    badgeDisp.textContent = `${dispNum.toFixed(1).replace(".", ",")}% ativas`;
-    badgeDisp.className = (dispNum >= META_SLA_PCT ? "pill-up" : "pill-warn") + " tabular";
+    document.getElementById("ringsTotalCenter").textContent = String(total);
+    document.getElementById("ringsLegendBottom").innerHTML = dadosAneis.map(d => `
+      <div>
+        <div class="ring-leg-val">${d.valor}</div>
+        <div class="ring-leg-name"><span class="ring-dot" style="background:${d.cor};"></span>${d.nome}</div>
+      </div>
+    `).join("");
 
-    const maxVal = Math.max(0, ...serieAtivas, ...serieIndisp);
+    const baseMax = Math.max(total, 1);
+    const datasets = dadosAneis.map((d, idx) => {
+      const rest = Math.max(0, baseMax - d.valor);
+      return {
+        label: d.nome,
+        data: [d.valor, rest],
+        backgroundColor: [d.cor, c.ringTrack],
+        borderWidth: 0,
+        borderRadius: 20,
+        radius: `${94 - idx * 20}%`,
+        cutout: "66%"
+      };
+    });
 
-    if (charts.principal) charts.principal.destroy();
-    charts.principal = new Chart(document.getElementById("chartEstruturaEvolucao"), {
+    if (charts.aneis) charts.aneis.destroy();
+    charts.aneis = new Chart(document.getElementById("chartAneisStatus"), {
+      type: "doughnut",
+      data: { labels: ["Realizado", "Restante"], datasets },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: { duration: 400 },
+        plugins: {
+          legend: { display: false },
+          datalabels: { display: false },
+          tooltip: { enabled: false, external: externalModernTooltip }
+        }
+      }
+    });
+  }
+
+  function renderizarGraficoEvolucao(datasOrdenadas, porDataMap) {
+    const c = obterCoresGraficos();
+    const serieAtivo = datasOrdenadas.map(d => porDataMap[d].ativo);
+    const serieIndisp = datasOrdenadas.map(d => porDataMap[d].indisp);
+
+    if (charts.evolucao) charts.evolucao.destroy();
+    charts.evolucao = new Chart(document.getElementById("chartEstruturaEvolucao"), {
       type: "line",
       data: {
-        labels,
+        labels: datasOrdenadas,
         datasets: [
           {
             label: "Equipes Ativas",
-            data: serieAtivas,
-            borderColor: isLight ? "#0284c7" : "#38bdf8",
-            backgroundColor: (c) => criarDegradeAreaNeon(c),
+            data: serieAtivo,
+            borderColor: "#38bdf8",
+            backgroundColor: "rgba(56, 189, 248, 0.14)",
+            borderWidth: 2.5,
+            pointRadius: 3.5,
+            pointHoverRadius: 5.5,
+            pointBackgroundColor: "#38bdf8",
             fill: true,
-            borderWidth: 2.3,
-            tension: 0.38,
-            pointRadius: datasOrd.length <= 15 ? 3 : 0,
-            pointHoverRadius: 5,
-            pointBackgroundColor: isLight ? "#0284c7" : "#38bdf8",
-            pointBorderColor: isLight ? "#ffffff" : "#04070e",
-            pointBorderWidth: 1.5
+            tension: 0.35
           },
           {
             label: "Indisponíveis",
             data: serieIndisp,
-            borderColor: "#f59e0b",
-            backgroundColor: (c) => criarDegradeAreaAmber(c),
-            fill: true,
-            borderWidth: 1.8,
-            tension: 0.38,
-            pointRadius: datasOrd.length <= 15 ? 2.5 : 0,
-            pointHoverRadius: 4.5,
-            pointBackgroundColor: "#f59e0b",
-            pointBorderColor: isLight ? "#ffffff" : "#04070e",
-            pointBorderWidth: 1.2
+            borderColor: "#fbbf24",
+            backgroundColor: "transparent",
+            borderWidth: 2,
+            borderDash: [4, 4],
+            pointRadius: 3,
+            pointHoverRadius: 5,
+            pointBackgroundColor: "#fbbf24",
+            fill: false,
+            tension: 0.35
           }
         ]
       },
@@ -5318,98 +5410,88 @@
         responsive: true,
         maintainAspectRatio: false,
         interaction: { mode: "index", intersect: false },
-        layout: { padding: { top: 20, right: 14, left: 6, bottom: 2 } },
         plugins: {
           legend: { display: false },
+          tooltip: { enabled: false, external: externalModernTooltip },
           datalabels: {
-            display: (c) => rotulosAtivos.principal && c.datasetIndex === 0 && serieAtivas.length <= 16,
+            display: () => rotulosAtivos.principal,
+            color: c.labelColor,
+            font: { size: 9.5, weight: "700" },
             align: "top",
-            offset: 5,
-            color: labelColor,
-            font: { size: 9, weight: "700" },
-            formatter: v => v > 0 ? v : ""
-          },
-          tooltip: { enabled: false, external: externalModernTooltip }
+            offset: 3,
+            formatter: (v) => v > 0 ? v : ""
+          }
         },
         scales: {
-          x: { border: { display: false }, ticks: { color: tickColor, font: { size: 10 }, padding: 5 }, grid: { display: false } },
-          y: { border: { display: false }, beginAtZero: true, suggestedMax: maxVal * 1.24 || 10, ticks: { color: tickColor, font: { size: 10 }, padding: 6, precision: 0 }, grid: { color: gridColor } }
+          x: { grid: { display: false }, ticks: { color: c.tickColor, font: { size: 10 } } },
+          y: { beginAtZero: true, grid: { color: c.gridColor }, ticks: { color: c.tickColor, font: { size: 10 }, precision: 0 } }
         }
       }
     });
   }
 
-  function renderizarAneisStatus(total, ativo, oficina, ferias, mob) {
-    const isLight = temaAtual === "light";
-    const totalBase = total || 1;
-    document.getElementById("ringsTotalCenter").textContent = total;
-
-    const itens = [
-      { nome: "ATIVO", val: ativo, cor: "#10b981", borda: "rgba(16, 185, 129, 0.55)" },
-      { nome: "OFICINA", val: oficina, cor: "#f59e0b", borda: "rgba(245, 158, 11, 0.50)" },
-      { nome: "FÉRIAS / MOB.", val: ferias + mob, cor: "#0ea5e9", borda: "rgba(14, 165, 233, 0.50)" }
-    ];
-
-    const trilhaFundo = isLight ? "rgba(226, 232, 240, 0.85)" : "rgba(23, 37, 84, 0.58)";
-    const trilhaBorda = isLight ? "rgba(203, 213, 225, 0.9)" : "rgba(186, 230, 253, 0.24)";
-
-    const datasets = itens.map(it => ({
-      label: it.nome,
-      data: [it.val, Math.max(totalBase - it.val, 0) || (it.val === 0 ? 1 : 0)],
-      backgroundColor: [it.cor, trilhaFundo],
-      borderColor: [it.borda, trilhaBorda],
-      borderWidth: 1,
-      borderRadius: [12, 0]
-    }));
-
-    document.getElementById("ringsLegendBottom").innerHTML = itens.map(it => `
-      <div>
-        <div class="ring-leg-val">${it.val} equipes.</div>
-        <div class="ring-leg-name" title="${it.nome}">
-          <span class="ring-dot" style="background:${it.cor};"></span>
-          <span>${it.nome}</span>
-        </div>
-      </div>
-    `).join("");
-
-    if (charts.pizza) charts.pizza.destroy();
-    charts.pizza = new Chart(document.getElementById("chartAneisStatus"), {
-      type: "doughnut",
-      data: { labels: ["Equipes", "Restante"], datasets },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        rotation: -115,
-        cutout: "46%",
-        plugins: { legend: { display: false }, datalabels: { display: false }, tooltip: { enabled: false, external: externalModernTooltip } }
-      }
-    });
-  }
-
-  function renderizarBarrasProcessos(filtrados) {
-    const isLight = temaAtual === "light";
-    const tickColor = isLight ? "#64748b" : "#94a3b8";
-    const yTickColor = isLight ? "#0f172a" : "#f8fafc";
-    const labelColor = isLight ? "#0f172a" : "#e0f2fe";
-
-    const porProc = {};
-    filtrados.forEach(r => { if (r.proc) porProc[r.proc] = (porProc[r.proc] || 0) + 1; });
-    const top = Object.entries(porProc).sort((a, b) => b[1] - a[1]).slice(0, 6);
-    const maxVal = Math.max(0, ...top.map(e => e[1]));
+  function renderizarGraficoBarrasProcessos(filtrados) {
+    const c = obterCoresGraficos();
+    const mapa = {};
+    filtrados.forEach(r => { if (r.proc) mapa[r.proc] = (mapa[r.proc] || 0) + 1; });
+    const top = Object.entries(mapa).sort((a, b) => b[1] - a[1]).slice(0, 6);
 
     if (charts.barrasProc) charts.barrasProc.destroy();
     charts.barrasProc = new Chart(document.getElementById("chartBarrasProcessos"), {
       type: "bar",
       data: {
-        labels: top.map(e => e[0]),
+        labels: top.map(x => x[0]),
         datasets: [{
           label: "Equipes",
-          data: top.map(e => e[1]),
-          backgroundColor: (c) => criarDegradeNeonHorizontal(c),
-          borderColor: "rgba(56, 189, 248, 0.42)",
-          borderWidth: 0.8,
-          borderRadius: 7,
-          borderSkipped: false
+          data: top.map(x => x[1]),
+          backgroundColor: ["#0284c7", "#0ea5e9", "#38bdf8", "#1e3a8a", "#34d399", "#fbbf24"],
+          borderRadius: 6,
+          maxBarThickness: 28
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        onClick: (_, elements) => {
+          if (elements && elements.length > 0) alternarFiltroUnico("processo", top[elements[0].index][0]);
+        },
+        plugins: {
+          legend: { display: false },
+          tooltip: { enabled: false, external: externalModernTooltip },
+          datalabels: {
+            display: () => rotulosAtivos.barrasProc,
+            color: c.labelColor,
+            anchor: "end",
+            align: "top",
+            offset: 2,
+            font: { size: 10, weight: "700" }
+          }
+        },
+        scales: {
+          x: { grid: { display: false }, ticks: { color: c.tickColor, font: { size: 9.5 } } },
+          y: { beginAtZero: true, grid: { color: c.gridColor }, ticks: { color: c.tickColor, font: { size: 9.5 }, precision: 0 } }
+        }
+      }
+    });
+  }
+
+  function renderizarGraficoBarrasVeiculos(filtrados) {
+    const c = obterCoresGraficos();
+    const mapa = {};
+    filtrados.forEach(r => { const k = r.veic || "NÃO INFORMADO"; mapa[k] = (mapa[k] || 0) + 1; });
+    const top = Object.entries(mapa).sort((a, b) => b[1] - a[1]).slice(0, 7);
+
+    if (charts.barrasVeic) charts.barrasVeic.destroy();
+    charts.barrasVeic = new Chart(document.getElementById("chartBarrasVeiculos"), {
+      type: "bar",
+      data: {
+        labels: top.map(x => x[0]),
+        datasets: [{
+          label: "Equipes",
+          data: top.map(x => x[1]),
+          backgroundColor: "#38bdf8",
+          borderRadius: 5,
+          maxBarThickness: 16
         }]
       },
       options: {
@@ -5417,266 +5499,134 @@
         responsive: true,
         maintainAspectRatio: false,
         onClick: (_, elements) => {
-          if (!elements.length) return;
-          const idx = elements[0].index;
-          if (top[idx]) alternarFiltroCross("processo", top[idx][0]);
+          if (elements && elements.length > 0) alternarFiltroUnico("veiculo", top[elements[0].index][0]);
         },
-        layout: { padding: { top: 6, right: 34, left: 4, bottom: 2 } },
         plugins: {
           legend: { display: false },
-          datalabels: { display: () => rotulosAtivos.barrasProc, anchor: "end", align: "right", offset: 5, color: labelColor, font: { size: 9, weight: "700" }, formatter: v => v },
-          tooltip: { enabled: false, external: externalModernTooltip }
+          tooltip: { enabled: false, external: externalModernTooltip },
+          datalabels: {
+            display: () => rotulosAtivos.barrasVeic,
+            color: c.labelColor,
+            anchor: "end",
+            align: "right",
+            offset: 4,
+            font: { size: 9.5, weight: "700" }
+          }
         },
         scales: {
-          x: { border: { display: false }, beginAtZero: true, suggestedMax: maxVal * 1.25 || 5, ticks: { color: tickColor, font: { size: 9 }, padding: 4, precision: 0 }, grid: { display: false } },
-          y: { border: { display: false }, ticks: { color: yTickColor, font: { size: 9.5, weight: "600" }, padding: 5 }, grid: { display: false } }
+          x: { beginAtZero: true, grid: { color: c.gridColor }, ticks: { color: c.tickColor, font: { size: 9.5 }, precision: 0 } },
+          y: { grid: { display: false }, ticks: { color: c.tickColor, font: { size: 9.5 } } }
         }
       }
     });
   }
 
-  function renderizarBarrasVeiculos(filtrados) {
-    const isLight = temaAtual === "light";
-    const tickColor = isLight ? "#64748b" : "#94a3b8";
-    const labelColor = isLight ? "#0f172a" : "#e0f2fe";
-
-    const porVeic = {};
-    filtrados.forEach(r => { if (r.veic) porVeic[r.veic] = (porVeic[r.veic] || 0) + 1; });
-    const entries = Object.entries(porVeic).sort((a, b) => b[1] - a[1]).slice(0, 7);
-    const maxVal = Math.max(0, ...entries.map(e => e[1]));
-
-    if (charts.barrasVeic) charts.barrasVeic.destroy();
-    charts.barrasVeic = new Chart(document.getElementById("chartBarrasVeiculos"), {
-      type: "bar",
-      data: {
-        labels: entries.map(e => e[0]),
-        datasets: [{
-          label: "Equipes",
-          data: entries.map(e => e[1]),
-          backgroundColor: (c) => criarDegradeNeonVertical(c),
-          borderColor: "rgba(56, 189, 248, 0.42)",
-          borderWidth: 0.8,
-          borderRadius: 7,
-          borderSkipped: false
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        onClick: (_, elements) => {
-          if (!elements.length) return;
-          const idx = elements[0].index;
-          if (entries[idx]) alternarFiltroCross("veiculo", entries[idx][0]);
-        },
-        layout: { padding: { top: 20, right: 10, left: 4, bottom: 2 } },
-        plugins: {
-          legend: { display: false },
-          datalabels: { display: () => rotulosAtivos.barrasVeic, anchor: "end", align: "top", offset: 4, color: labelColor, font: { size: 9, weight: "700" }, formatter: v => v > 0 ? v : "" },
-          tooltip: { enabled: false, external: externalModernTooltip }
-        },
-        scales: {
-          x: { border: { display: false }, ticks: { color: tickColor, font: { size: 9.5 }, padding: 5 }, grid: { display: false } },
-          y: { border: { display: false }, beginAtZero: true, suggestedMax: maxVal * 1.24 || 5, ticks: { color: tickColor, font: { size: 9.5 }, padding: 6, precision: 0 }, grid: { display: false } }
-        }
-      }
-    });
-  }
-
-  function renderizarSupComparativo(filtrados) {
-    const isLight = temaAtual === "light";
-    const tickColor = isLight ? "#64748b" : "#94a3b8";
-    const legendColor = isLight ? "#334155" : "#cbd5e1";
-    const labelColor = isLight ? "#0f172a" : "#e0f2fe";
-
-    const porSup = {};
+  function renderizarGraficoSupComparativo(filtrados) {
+    const c = obterCoresGraficos();
+    const mapa = {};
     filtrados.forEach(r => {
-      const s = (r.sup || "SUP").split(" ")[0];
-      if (!porSup[s]) porSup[s] = { ativas: 0, indisp: 0 };
-      porSup[s].ativas += r.ativo;
-      porSup[s].indisp += (r.oficina + r.ferias + r.mob);
+      if (!r.sup) return;
+      if (!mapa[r.sup]) mapa[r.sup] = { ativo: 0, indisp: 0 };
+      mapa[r.sup].ativo += r.ativo;
+      mapa[r.sup].indisp += (r.oficina + r.ferias + r.mob);
     });
-    const entries = Object.entries(porSup).sort((a, b) => b[1].ativas - a[1].ativas).slice(0, 6);
-    const maxVal = Math.max(0, ...entries.flatMap(e => [e[1].ativas, e[1].indisp]));
+    const top = Object.entries(mapa).sort((a, b) => b[1].ativo - a[1].ativo).slice(0, 6);
 
     if (charts.supComp) charts.supComp.destroy();
     charts.supComp = new Chart(document.getElementById("chartSupComparativo"), {
       type: "bar",
       data: {
-        labels: entries.map(e => e[0]),
+        labels: top.map(x => x[0].split(" ")[0]),
         datasets: [
-          {
-            label: "Indisponíveis",
-            data: entries.map(e => e[1].indisp),
-            backgroundColor: (c) => criarDegradeAmberVertical(c),
-            borderColor: "rgba(251, 191, 36, 0.35)",
-            borderWidth: 0.8,
-            borderRadius: 6,
-            borderSkipped: false
-          },
-          {
-            label: "Equipes Ativas",
-            data: entries.map(e => e[1].ativas),
-            backgroundColor: (c) => criarDegradeNeonVertical(c),
-            borderColor: "rgba(56, 189, 248, 0.42)",
-            borderWidth: 0.8,
-            borderRadius: 6,
-            borderSkipped: false
-          }
+          { label: "Ativas", data: top.map(x => x[1].ativo), backgroundColor: "#34d399", borderRadius: 4, maxBarThickness: 16 },
+          { label: "Indisponíveis", data: top.map(x => x[1].indisp), backgroundColor: "#fbbf24", borderRadius: 4, maxBarThickness: 16 }
         ]
       },
       options: {
         responsive: true,
         maintainAspectRatio: false,
         interaction: { mode: "index", intersect: false },
-        layout: { padding: { top: 18, right: 10, left: 4, bottom: 2 } },
         plugins: {
-          legend: { labels: { color: legendColor, font: { size: 9.5 }, padding: 10 } },
-          datalabels: { display: (c) => rotulosAtivos.supComp && c.datasetIndex === 1, anchor: "end", align: "top", offset: 3, color: labelColor, font: { size: 8.5, weight: "700" }, formatter: v => v > 0 ? v : "" },
-          tooltip: { enabled: false, external: externalModernTooltip }
+          legend: { display: false },
+          tooltip: { enabled: false, external: externalModernTooltip },
+          datalabels: {
+            display: () => rotulosAtivos.supComp,
+            color: c.labelColor,
+            anchor: "end",
+            align: "top",
+            offset: 2,
+            font: { size: 9, weight: "700" },
+            formatter: (v) => v > 0 ? v : ""
+          }
         },
         scales: {
-          x: { border: { display: false }, ticks: { color: tickColor, font: { size: 9.5 }, padding: 5 }, grid: { display: false } },
-          y: { border: { display: false }, beginAtZero: true, suggestedMax: maxVal * 1.24 || 5, ticks: { color: tickColor, font: { size: 9.5 }, padding: 6, precision: 0 }, grid: { display: false } }
+          x: { grid: { display: false }, ticks: { color: c.tickColor, font: { size: 9.5 } } },
+          y: { beginAtZero: true, grid: { color: c.gridColor }, ticks: { color: c.tickColor, font: { size: 9.5 }, precision: 0 } }
         }
       }
     });
   }
 
-  function renderizarEfetivoProcesso(filtrados) {
-    const isLight = temaAtual === "light";
-    const tickColor = isLight ? "#64748b" : "#94a3b8";
-    const labelColor = isLight ? "#0f172a" : "#e0f2fe";
-
+  function renderizarGraficoEfetivoProcesso(filtrados) {
+    const c = obterCoresGraficos();
     const mapa = {};
     filtrados.forEach(r => {
       const p = r.proc || "OUTROS";
-      mapa[p] = (mapa[p] || 0) + r.qtdColab;
+      mapa[p] = (mapa[p] || 0) + (r.ativo > 0 ? r.qtdColab : 0);
     });
-    const entries = Object.entries(mapa).sort((a, b) => b[1] - a[1]).slice(0, 6);
-    const maxVal = Math.max(0, ...entries.map(e => e[1]));
+    const top = Object.entries(mapa).sort((a, b) => b[1] - a[1]).slice(0, 6);
 
     if (charts.efetivoProc) charts.efetivoProc.destroy();
     charts.efetivoProc = new Chart(document.getElementById("chartEfetivoProcesso"), {
       type: "bar",
       data: {
-        labels: entries.map(e => e[0]),
+        labels: top.map(x => x[0]),
         datasets: [{
-          label: "Efetivo Estimado",
-          data: entries.map(e => e[1]),
-          backgroundColor: (c) => criarDegradeEsmeraldaVertical(c),
-          borderColor: "rgba(52, 211, 153, 0.42)",
-          borderWidth: 0.8,
-          borderRadius: 7,
-          borderSkipped: false
+          label: "Colab. Ativos",
+          data: top.map(x => x[1]),
+          backgroundColor: "#10b981",
+          borderRadius: 6,
+          maxBarThickness: 26
         }]
       },
       options: {
         responsive: true,
         maintainAspectRatio: false,
         onClick: (_, elements) => {
-          if (!elements.length) return;
-          const idx = elements[0].index;
-          if (entries[idx]) alternarFiltroCross("processo", entries[idx][0]);
+          if (elements && elements.length > 0) alternarFiltroUnico("processo", top[elements[0].index][0]);
         },
-        layout: { padding: { top: 20, right: 10, left: 4, bottom: 2 } },
         plugins: {
           legend: { display: false },
-          datalabels: { display: () => rotulosAtivos.efetivoProc, anchor: "end", align: "top", offset: 4, color: labelColor, font: { size: 9, weight: "700" }, formatter: v => v > 0 ? v : "" },
-          tooltip: { enabled: false, external: externalModernTooltip }
+          tooltip: { enabled: false, external: externalModernTooltip },
+          datalabels: {
+            display: () => rotulosAtivos.efetivoProc,
+            color: c.labelColor,
+            anchor: "end",
+            align: "top",
+            offset: 2,
+            font: { size: 9.5, weight: "700" }
+          }
         },
         scales: {
-          x: { border: { display: false }, ticks: { color: tickColor, font: { size: 9.5 }, padding: 5 }, grid: { display: false } },
-          y: { border: { display: false }, beginAtZero: true, suggestedMax: maxVal * 1.24 || 5, ticks: { color: tickColor, font: { size: 9.5 }, padding: 6, precision: 0 }, grid: { display: false } }
+          x: { grid: { display: false }, ticks: { color: c.tickColor, font: { size: 9.5 } } },
+          y: { beginAtZero: true, grid: { color: c.gridColor }, ticks: { color: c.tickColor, font: { size: 9.5 }, precision: 0 } }
         }
       }
     });
   }
 
-  function renderizarListaSupervisores(filtrados) {
-    const porSup = {};
-    filtrados.forEach(r => {
-      const sup = r.sup || "NÃO INFORMADO";
-      if (!porSup[sup]) porSup[sup] = { total: 0, ativas: 0, processos: new Set() };
-      porSup[sup].total += 1;
-      porSup[sup].ativas += r.ativo;
-      if (r.proc) porSup[sup].processos.add(r.proc);
-    });
-
-    const stSup = multiFiltros.supervisor;
-    const isUnicoSup = stSup.selecionados.size === 1;
-    const supUnico = isUnicoSup ? [...stSup.selecionados][0] : null;
-    const linhas = Object.entries(porSup).sort((a, b) => b[1].total - a[1].total);
-    const destaqueEntry = supUnico && porSup[supUnico] ? [supUnico, porSup[supUnico]] : linhas[0];
-
-    const imgEl = document.getElementById("supPhotoImg");
-    const initEl = document.getElementById("supPhotoInitials");
-
-    if (destaqueEntry) {
-      const [nomeDestaque, dadosDest] = destaqueEntry;
-      const iniciais = nomeDestaque.split(" ").slice(0, 2).map(p => p[0]).join("") || "SP";
-      const pctDest = dadosDest.total > 0 ? ((dadosDest.ativas / dadosDest.total) * 100).toFixed(0) : "0";
-      const procsTxt = [...dadosDest.processos].join(" · ") || "Operação Ellca";
-
-      document.getElementById("supSpotlightName").textContent = nomeDestaque;
-      document.getElementById("supSpotlightRole").textContent = supUnico ? `Supervisor Selecionado · ${procsTxt}` : `Maior Carteira · ${procsTxt}`;
-      document.getElementById("supSpotlightMeta").textContent = `${dadosDest.ativas} ativas de ${dadosDest.total} equipes`;
-      document.getElementById("supSpotlightVal").textContent = `${dadosDest.total} equipes.`;
-      document.getElementById("supSpotlightBadge").textContent = `${pctDest}% ativas`;
-
-      initEl.textContent = iniciais;
-      initEl.style.background = gerarGradienteAvatar(nomeDestaque);
-      initEl.style.display = "inline-flex";
-      imgEl.style.display = "none";
-      imgEl.onload = () => { imgEl.style.display = "block"; initEl.style.display = "none"; };
-      imgEl.onerror = () => { imgEl.style.display = "none"; initEl.style.display = "inline-flex"; };
-      imgEl.src = obterCaminhoFotoSupervisor(nomeDestaque);
-    }
-
-    const wrap = document.getElementById("listaSupervisoresRight");
-    wrap.innerHTML = linhas.map(([sup, v]) => {
-      const iniciais = sup.split(" ").slice(0, 2).map(p => p[0]).join("") || "SP";
-      const pct = v.total > 0 ? ((v.ativas / v.total) * 100).toFixed(0) : "0";
-      const fotoSrc = obterCaminhoFotoSupervisor(sup);
-      const gradBg = gerarGradienteAvatar(sup);
-      const isAtivo = stSup.selecionados.size < stSup.disponiveis.length && stSup.selecionados.has(sup);
-      return `
-        <div class="sup-item ${isAtivo ? "active" : ""}" data-sup="${sup}">
-          <div style="display:flex; align-items:center; gap:9px; min-width:0;">
-            <div class="sup-avatar" style="background:${gradBg};">
-              <img src="${fotoSrc}" alt="${sup}" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
-              <span style="display:none;">${iniciais}</span>
-            </div>
-            <div style="min-width:0;">
-              <div style="font-size:11.5px; font-weight:600; color:var(--text-primary); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${sup}</div>
-              <div style="font-size:9.5px; color:var(--text-muted);">${v.ativas} ativas · Total: ${v.total} equipes</div>
-            </div>
-          </div>
-          <div style="text-align:right; flex-shrink:0;">
-            <div style="font-size:11.5px; font-weight:700; color:var(--text-primary);">${v.total} equipes</div>
-            <div style="font-size:9.5px; color:var(--accent-primary); font-weight:600;">${pct}% ativas</div>
-          </div>
-        </div>
-      `;
-    }).join("");
-
-    wrap.querySelectorAll(".sup-item").forEach(row => {
-      row.addEventListener("click", () => alternarFiltroCross("supervisor", row.getAttribute("data-sup")));
-    });
-  }
-
   function renderizarTabela(filtrados) {
-    let lista = quickStatusFiltro === "ALL" ? [...filtrados] : filtrados.filter(r => r.statusKey === quickStatusFiltro);
-    const { campo, asc } = sortColuna;
+    const tbody = document.getElementById("corpoTabela");
+    let lista = quickStatusFiltro === "ALL" ? filtrados.slice() : filtrados.filter(r => r.statusKey === quickStatusFiltro);
+
     lista.sort((a, b) => {
-      let va = a[campo] ?? "";
-      let vb = b[campo] ?? "";
-      if (campo === "dt") { va = chaveDataIso(va); vb = chaveDataIso(vb); }
-      if (typeof va === "number" && typeof vb === "number") return asc ? va - vb : vb - va;
-      return asc ? String(va).localeCompare(String(vb), "pt-BR", { numeric: true }) : String(vb).localeCompare(String(va), "pt-BR", { numeric: true });
+      const va = a[sortColuna.campo];
+      const vb = b[sortColuna.campo];
+      if (typeof va === "number" && typeof vb === "number") return sortColuna.asc ? va - vb : vb - va;
+      return sortColuna.asc ? String(va || "").localeCompare(String(vb || "")) : String(vb || "").localeCompare(String(va || ""));
     });
 
     document.getElementById("lblQtdLinhas").textContent = `${lista.length} ${lista.length === 1 ? "linha" : "linhas"} · Clique p/ inspecionar`;
-    const tbody = document.getElementById("corpoTabela");
 
     if (!lista.length) {
       tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:16px; color:var(--text-muted);">Nenhuma equipe encontrada para os filtros selecionados.</td></tr>`;
@@ -5684,7 +5634,7 @@
     }
 
     tbody.innerHTML = "";
-    lista.slice(0, 250).forEach(r => {
+    lista.slice(0, 120).forEach(r => {
       let badge = `<span class="pill-up">ATIVO</span>`;
       if (r.statusKey === "OFICINA") badge = `<span class="pill-warn">OFICINA</span>`;
       else if (r.statusKey === "FERIAS") badge = `<span class="pill-info">FÉRIAS</span>`;
@@ -5692,14 +5642,14 @@
 
       const tr = document.createElement("tr");
       tr.innerHTML = `
-        <td>${r.dt}</td>
-        <td>${r.proc}</td>
-        <td>${r.sup}</td>
+        <td>${r.dt || "-"}</td>
+        <td>${r.proc || "-"}</td>
+        <td>${r.sup || "-"}</td>
         <td><strong style="color:var(--text-primary);">${r.eq}</strong></td>
-        <td>${r.veic}</td>
-        <td>${r.equip}</td>
-        <td>${r.estEq}</td>
-        <td>${r.qtdColab} colab.</td>
+        <td>${r.veic || "-"}</td>
+        <td>${r.equip || "-"}</td>
+        <td>${r.estEq || "-"}</td>
+        <td><strong>${r.qtdColab}</strong></td>
         <td>${badge}</td>
       `;
       tr.addEventListener("click", () => abrirDrawerEquipe(r));
@@ -5707,20 +5657,13 @@
     });
   }
 
-  document.getElementById("btnGerarInsightIA").addEventListener("click", () => {
-    variacaoIA += 1;
-    atualizarTextoIA();
-  });
-
-  document.getElementById("btnAtualizarDados").addEventListener("click", () => carregarDados(true));
-
   document.querySelectorAll("[data-chart-label]").forEach(btn => {
-    const chave = btn.getAttribute("data-chart-label");
-    btn.classList.toggle("off", !rotulosAtivos[chave]);
-    btn.addEventListener("click", () => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const chave = btn.getAttribute("data-chart-label");
       rotulosAtivos[chave] = !rotulosAtivos[chave];
       btn.classList.toggle("off", !rotulosAtivos[chave]);
-      salvarPreferencias({ rotulos: rotulosAtivos });
+      salvarPreferencias();
       if (ultimoEstado) atualizarDashboard();
     });
   });
@@ -5728,14 +5671,16 @@
   document.getElementById("btnToggleMenu").addEventListener("click", () => {
     const oculto = document.body.classList.toggle("menu-hidden");
     atualizarIconeMenu(oculto);
-    salvarPreferencias({ menuHidden: oculto });
+    salvarPreferencias();
   });
+
+  document.getElementById("btnAtualizarDados").addEventListener("click", () => carregarDados(true));
 
   carregarPreferencias();
   configurarAcoesGlobais();
   tentarCarregarCacheInicial();
   carregarDados(false);
-  setInterval(() => carregarDados(false), 300000);
 </script>
+
 </body>
 </html>

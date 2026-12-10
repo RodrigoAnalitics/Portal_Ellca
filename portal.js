@@ -392,7 +392,7 @@
           badgeGold: true,
           restrito: true,
           icone: "crown",
-          imagem: "../imagens/gerencia.jpg",
+          imagem: "../imagens/gerencial_ellca.jpeg",
           kpiResumo: "Restrito · Diretoria",
           recursos: [
             "Painel executivo multidimensional",
@@ -407,7 +407,7 @@
           badge: "OPERAÇÃO",
           restrito: true,
           icone: "clipboardCheck",
-          imagem: "../imagens/gerencia.jpg",
+          imagem: "../imagens/ordem_servico.jpeg",
           kpiResumo: "Ativo · Contratos",
           url: "../portal-dashboards/programacao.html",
           recursos: [
@@ -423,7 +423,7 @@
           badge: "RESULTADOS",
           restrito: true,
           icone: "trendUp",
-          imagem: "../imagens/gerencia.jpg",
+          imagem: "../imagens/produtividade_ellca.jpeg",
           kpiResumo: "Ativo · Desempenho",
           recursos: [
             "Evolução histórica de produção",
@@ -455,7 +455,7 @@
           badgeGold: true,
           restrito: true,
           icone: "pie",
-          imagem: "../imagens/gerencia.jpg",
+          imagem: "../imagens/Faturamento_Ellca.jpeg",
           kpiResumo: "Restrito · Financeiro",
           url: "../portal-dashboards/faturamento.html",
           recursos: [
@@ -474,7 +474,7 @@
           icone: "clipboardCheck",
           imagem: "../imagens/Inspecoes.jpg",
           kpiResumo: "Ativo · Campo & Base",
-          url: "../portal-dashboards/inspecoes.html",
+          url: "../portal-dashboards/inspecao_ellca.html",
           recursos: [
             "Metas e realizados de Campo e Base",
             "Aderência (%) e saldo por supervisor",
@@ -489,7 +489,7 @@
           badgeGold: true,
           restrito: true,
           icone: "sheet",
-          imagem: "../imagens/gerencia.jpg",
+          imagem: "../imagens/medicao_ellca.jpg",
           kpiResumo: "Restrito · Contratos",
           url: "../portal-dashboards/medicao.html",
           recursos: [

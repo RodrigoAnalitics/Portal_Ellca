@@ -38,7 +38,7 @@
           badge: "PLANILHA",
           badgeGold: true,
           icone: "database",
-          imagem: "../imagens/banco_dados.jpg",
+          imagem: "../imagens/banco_de_dados.jpg",
           kpiResumo: "92% · Período",
           url: "../planilha/planilha.html",
           recursos: [

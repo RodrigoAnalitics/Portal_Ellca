@@ -3614,20 +3614,41 @@
     const supsSel = [...new Set(lista.map(r => r.sup).filter(Boolean))];
     const buscaTxt = (document.getElementById("buscaRapida") && document.getElementById("buscaRapida").value.trim()) || "";
 
-    // Análise específica da situação dos caminhões e frota
-    const isCaminhao = (veicStr) => /CAMINH|CESTO|CARROC|MUNCK|GUINDA|CA[CÇ]AMBA/i.test(String(veicStr || ""));
-    const caminhoes = lista.filter(r => isCaminhao(r.veic));
-    const camTotal = caminhoes.length;
-    const camAtivos = caminhoes.filter(r => r.statusKey === "ATIVO").length;
-    const camOficina = caminhoes.filter(r => r.statusKey === "OFICINA").length;
-    const camMob = caminhoes.filter(r => r.statusKey === "MOBILIZAR").length;
-    const camFerias = caminhoes.filter(r => r.statusKey === "FERIAS").length;
+    // Análise específica de veículos/equipamentos (guindauto, cesto simples, moto, caminhões etc.) a partir da coluna EQUIPAMENTO (com fallback para VEICULO)
+    const resolverTipoEquipamento = (r) => {
+      const eqTxt = String((r && r.equip) || "").trim();
+      const veicTxt = String((r && r.veic) || "").trim();
+      const base = eqTxt || veicTxt || "NÃO INFORMADO";
+      if (/^(SEM\s*EQUIP|NENHUM|N\/A|-|—)$/i.test(base) && veicTxt) {
+        return veicTxt.toUpperCase();
+      }
+      return base.toUpperCase();
+    };
+
+    const isCaminhaoOuPesado = (r) => {
+      const txt = `${String((r && r.equip) || "")} ${String((r && r.veic) || "")}`;
+      return /GUINDA|CESTO|CAMINH|CARROC|MUNCK|CA[CÇ]AMBA|PLATAFORMA|HIDROL|VASSOURA|SUCÇÃO|SUCCAO/i.test(txt);
+    };
+
+    const veiculosEquip = lista.filter(r => {
+      const t = resolverTipoEquipamento(r);
+      return t && !/^(SEM\s*EQUIP|NENHUM|N\/A|-|—)$/i.test(t);
+    });
+
+    const caminhoes = lista.filter(r => isCaminhaoOuPesado(r));
+    const baseRelatorioFrota = caminhoes.length > 0 ? caminhoes : veiculosEquip;
+
+    const camTotal = baseRelatorioFrota.length;
+    const camAtivos = baseRelatorioFrota.filter(r => r.statusKey === "ATIVO").length;
+    const camOficina = baseRelatorioFrota.filter(r => r.statusKey === "OFICINA").length;
+    const camMob = baseRelatorioFrota.filter(r => r.statusKey === "MOBILIZAR").length;
+    const camFerias = baseRelatorioFrota.filter(r => r.statusKey === "FERIAS").length;
     const camDispPct = camTotal > 0 ? (camAtivos / camTotal) * 100 : 0;
 
-    // Detalhamento por modelo/tipo de caminhão
+    // Detalhamento por tipo de equipamento/veículo (ex.: guindauto, cesto simples, moto, etc.)
     const porTipoCaminhao = {};
-    caminhoes.forEach(r => {
-      const k = r.veic || "CAMINHÃO";
+    baseRelatorioFrota.forEach(r => {
+      const k = resolverTipoEquipamento(r);
       if (!porTipoCaminhao[k]) porTipoCaminhao[k] = { total: 0, ativos: 0, oficina: 0, outrosIndisp: 0 };
       porTipoCaminhao[k].total += 1;
       if (r.statusKey === "ATIVO") porTipoCaminhao[k].ativos += 1;
@@ -3645,7 +3666,7 @@
       porProcesso[p].oficina += r.oficina;
       porProcesso[p].feriasMob += (r.ferias + r.mob);
       if (r.ativo > 0) porProcesso[p].colabAtivos += r.qtdColab;
-      if (isCaminhao(r.veic)) porProcesso[p].caminhoes += 1;
+      if (isCaminhaoOuPesado(r)) porProcesso[p].caminhoes += 1;
     });
 
     // Detalhamento por supervisor
@@ -3657,7 +3678,7 @@
       porSupervisor[s].ativas += r.ativo;
       porSupervisor[s].oficina += r.oficina;
       porSupervisor[s].feriasMob += (r.ferias + r.mob);
-      if (isCaminhao(r.veic)) porSupervisor[s].caminhoes += 1;
+      if (isCaminhaoOuPesado(r)) porSupervisor[s].caminhoes += 1;
     });
 
     const escopoTexto = [
@@ -3673,9 +3694,10 @@
         ? "Cache local da sessão (última sincronização com a planilha)"
         : "Base de demonstração/fallback do painel");
 
+    const rotuloFrota = caminhoes.length > 0 ? "caminhões/equipamentos pesados" : "equipamentos/veículos";
     const situacaoCaminhoesTexto = camTotal > 0
-      ? `Dos ${camTotal} caminhões mapeados no recorte, ${camAtivos} (${camDispPct.toFixed(1).replace(".", ",")}%) estão ATIVOS em operação, ${camOficina} estão EM OFICINA, ${camMob} aguardam MOBILIZAÇÃO e ${camFerias} constam em FÉRIAS.`
-      : "Não há caminhões (caminhão cesto, carroceria, munck ou similares) no recorte filtrado atual.";
+      ? `Dos ${camTotal} ${rotuloFrota} mapeados no recorte (a partir da coluna Equipamento), ${camAtivos} (${camDispPct.toFixed(1).replace(".", ",")}%) estão ATIVOS em operação, ${camOficina} estão EM OFICINA, ${camMob} aguardam MOBILIZAÇÃO e ${camFerias} constam em FÉRIAS.`
+      : "Não há equipamentos/veículos registrados no recorte filtrado atual.";
 
     const situacaoDashboardTexto = `O painel Ellca — Master Executive Suite (Estrutura Operacional) consolida ${estado.total} equipes (${estado.ativo} ativas, equivalentes a ${Number(estado.dispNum || 0).toFixed(1).replace(".", ",")}% de prontidão frente à meta SLA de ${META_SLA_PCT.toFixed(0)}%) e estima ${estado.colabAtivos} colaboradores ativos em campo (de ${estado.colabTotal} previstos na composição das equipes). Há ${estado.indisp} equipes indisponíveis no total (${estado.oficina} em oficina, ${estado.ferias} em férias e ${estado.mob} em mobilização).`;
 
@@ -3779,12 +3801,12 @@
       </div>
 
       <div class="p-section">
-        <div class="p-section-title">3. Situação Detalhada dos Caminhões</div>
+        <div class="p-section-title">3. Situação Detalhada por Tipo de Equipamento / Caminhão</div>
         <div class="p-prose-box" style="margin-bottom:8px;">${situacaoCaminhoesTexto}</div>
         <table class="p-table">
           <thead>
             <tr>
-              <th>Tipo / Categoria de Caminhão</th>
+              <th>Tipo de Equipamento / Caminhão</th>
               <th>Total</th>
               <th>Ativos</th>
               <th>Em Oficina</th>
@@ -3880,7 +3902,7 @@
       <div class="sub">Emitido em: ${agoraStr} · ${escopoTexto} · Fonte: ${fonteDescricao}</div>
       <div class="box"><strong>Sobre o Painel & Resumo:</strong> ${situacaoDashboardTexto}</div>
       <div class="box"><strong>Situação dos Caminhões:</strong> ${situacaoCaminhoesTexto}</div>
-      <h2>Caminhões por Tipo</h2>
+      <h2>Tipos de Equipamento / Caminhão</h2>
       <table><thead><tr><th>Tipo</th><th>Total</th><th>Ativos</th><th>Oficina</th><th>Férias/Mob.</th></tr></thead><tbody>${rowsCam}</tbody></table>
       <h2>Desempenho por Processo</h2>
       <table><thead><tr><th>Processo</th><th>Total</th><th>Ativas</th><th>Caminhões</th><th>Oficina</th><th>Prontidão</th></tr></thead><tbody>${rowsProc}</tbody></table>
@@ -3984,7 +4006,7 @@
         runTable({
           startY: cursorY,
           head: [["Tipo de Caminhão", "Total", "Ativos", "Oficina", "Férias/Mob.", "% Ativo"]],
-          body: camRows.length ? camRows : [["Nenhum caminhão no recorte", "-", "-", "-", "-", "-"]],
+          body: camRows.length ? camRows : [["Nenhum equipamento no recorte", "-", "-", "-", "-", "-"]],
           styles: { fontSize: 8, cellPadding: 2 },
           headStyles: { fillColor: [2, 132, 199], textColor: 255 },
           margin: { left: 12, right: 12 }

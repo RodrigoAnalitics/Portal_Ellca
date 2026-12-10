@@ -2823,7 +2823,7 @@
     return `${nomes.slice(0, 3).join(", ")} (+${nomes.length - 3})`;
   }
 
-  function gerarDocumentoRelatorioCompleto() {
+    function gerarDocumentoRelatorioCompleto() {
     const {
       totalMetaMensal, totalPrevisto, totalRealizado, totalDelta,
       pctPrevisto, pctMetaMensal, diasTrabalhados, diasUteis,
@@ -2957,9 +2957,6 @@
     const eqAcimaMeta = ordenadas.filter(e => e.previsto > 0 && e.aderencia >= 100).length;
     const eqAbaixoMeta = ordenadas.filter(e => e.previsto > 0 && e.aderencia < 100).length;
 
-    // Ajuste dinâmico da densidade caso existam muitas equipes para caber em 1 A4
-    const modoUltraCompacto = ordenadas.length > 18;
-
     const linhasEq = ordenadas.map((e, idx) => {
       const aderTxt = e.previsto > 0 ? `${e.aderencia.toFixed(1).replace(".", ",")}%` : "—";
       const corAder = e.previsto <= 0 ? "#475569" : (e.aderencia >= 100 ? "#047857" : "#be123c");
@@ -2983,13 +2980,10 @@
       `;
     }).join("");
 
-    // Diagnóstico Completo dos 3 Ângulos Gerenciais
     const topEq = [...listaEquipes].sort((a, b) => b.realizado - a.realizado)[0];
     const menorAder = [...listaEquipes].filter(e => e.previsto > 0).sort((a, b) => a.aderencia - b.aderencia)[0];
     const nomeTop = topEq ? `${topEq.equipe} (${fmtBRL(topEq.realizado)})` : "Sem destaque";
     const nomeFoco = menorAder ? `${menorAder.equipe} (${menorAder.aderencia.toFixed(1).replace(".", ",")}% do prev.)` : "Equipes equilibradas";
-
-    // Resolve o caminho ../logo_ellca.png para URL absoluta válida na nova aba
     const logoAbsoluta = new URL(LOGO_EMPRESA_CAMINHO, window.location.href).href;
 
     return `<!DOCTYPE html>
@@ -3006,7 +3000,7 @@
   <style>
     @page {
       size: A4 portrait;
-      margin: 6mm;
+      margin: 4mm;
     }
 
     * {
@@ -3022,18 +3016,17 @@
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background: #e2e8f0;
       color: #0f172a;
-      line-height: 1.25;
-      padding-bottom: 24px;
+      line-height: 1.18;
+      padding-bottom: 20px;
     }
 
-    /* BARRA FIXA DE AÇÕES (OCULTA NA IMPRESSÃO E NO PDF) */
     .report-action-bar {
       position: sticky;
       top: 0;
       z-index: 1000;
       background: #0f172a;
       color: #f8fafc;
-      padding: 10px 20px;
+      padding: 9px 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -3052,144 +3045,125 @@
       background: rgba(16, 185, 129, 0.2);
       border: 1px solid rgba(52, 211, 153, 0.45);
       color: #6ee7b7;
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 800;
-      padding: 3px 9px;
+      padding: 3px 8px;
       border-radius: 999px;
-      letter-spacing: 0.4px;
     }
 
     .bar-title {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
-      color: #f8fafc;
     }
 
     .bar-actions {
       display: flex;
       align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
     }
 
     .action-btn {
       border: none;
-      border-radius: 8px;
-      padding: 8px 14px;
-      font-size: 11.5px;
+      border-radius: 7px;
+      padding: 7px 12px;
+      font-size: 11px;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      transition: all 0.18s ease;
+      gap: 6px;
     }
 
-    .action-btn:hover { transform: translateY(-1px); }
     .action-btn:disabled { opacity: 0.65; cursor: wait; }
+    .btn-download-pdf { background: linear-gradient(135deg, #be123c, #e11d48); color: #fff; }
+    .btn-print-page { background: linear-gradient(135deg, #047857, #10b981); color: #fff; }
+    .btn-close-tab { background: rgba(255,255,255,0.1); color: #cbd5e1; border: 1px solid rgba(255,255,255,0.18); }
 
-    .btn-download-pdf {
-      background: linear-gradient(135deg, #be123c, #e11d48);
-      color: #ffffff;
-    }
-
-    .btn-print-page {
-      background: linear-gradient(135deg, #047857, #10b981);
-      color: #ffffff;
-    }
-
-    .btn-close-tab {
-      background: rgba(255, 255, 255, 0.1);
-      color: #cbd5e1;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-    }
-
-    /* FOLHA A4 ÚNICA (210mm x 297mm) */
-    .report-sheet {
-      width: 198mm;
-      max-width: 100%;
-      margin: 14px auto;
+    /* PALCO A4 FIXO EM LARGURA (202mm = 210mm - 8mm de margem) */
+    .a4-viewport {
+      width: 202mm;
+      margin: 12px auto;
       background: #ffffff;
-      border-radius: 8px;
-      padding: ${modoUltraCompacto ? "10px 12px" : "13px 16px"};
       box-shadow: 0 14px 36px rgba(15, 23, 42, 0.14);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .report-sheet {
+      width: 202mm;
+      background: #ffffff;
+      padding: 6px 8px;
+      transform-origin: top left;
     }
 
     .rep-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      padding: ${modoUltraCompacto ? "8px 12px" : "10px 14px"};
-      margin-bottom: ${modoUltraCompacto ? "7px" : "9px"};
-      border-radius: 8px;
+      gap: 10px;
+      padding: 6px 10px;
+      margin-bottom: 5px;
+      border-radius: 6px;
       background: linear-gradient(135deg, #064e3b 0%, #047857 58%, #059669 100%);
       color: #ffffff;
-      border-bottom: 2.5px solid #10b981;
+      border-bottom: 2px solid #10b981;
     }
 
     .rep-brand-box {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     .rep-logo-pill {
-      background: rgba(255, 255, 255, 0.95);
-      padding: 4px 8px;
-      border-radius: 6px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      background: rgba(255, 255, 255, 0.96);
+      padding: 3px 6px;
+      border-radius: 5px;
       flex-shrink: 0;
     }
 
     .rep-logo-pill img {
-      height: ${modoUltraCompacto ? "24px" : "28px"};
+      height: 22px;
       width: auto;
-      object-fit: contain;
       display: block;
     }
 
     .rep-title {
-      font-size: ${modoUltraCompacto ? "12.5px" : "13.5px"};
+      font-size: 12px;
       font-weight: 900;
-      color: #ffffff;
-      letter-spacing: -0.2px;
       text-transform: uppercase;
-      line-height: 1.15;
+      line-height: 1.1;
     }
 
     .rep-sub {
-      font-size: 9px;
+      font-size: 8px;
       color: #d1fae5;
-      margin-top: 2px;
+      margin-top: 1px;
     }
 
     .rep-meta-right {
       text-align: right;
-      font-size: 8.5px;
+      font-size: 7.6px;
       color: #ecfdf5;
-      line-height: 1.35;
+      line-height: 1.25;
       flex-shrink: 0;
       background: rgba(4, 6, 11, 0.26);
-      padding: 5px 9px;
-      border-radius: 6px;
+      padding: 4px 7px;
+      border-radius: 5px;
       border: 1px solid rgba(167, 243, 208, 0.35);
     }
 
-    /* PARÂMETROS E FILTROS COMPACTOS */
     .rep-filters-card {
       background: #f8fafc;
       border: 1px solid #cbd5e1;
       border-left: 3px solid #047857;
-      border-radius: 6px;
-      padding: 5px 10px;
-      margin-bottom: ${modoUltraCompacto ? "7px" : "9px"};
+      border-radius: 5px;
+      padding: 3px 8px;
+      margin-bottom: 5px;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 3px 12px;
-      font-size: 8.5px;
+      gap: 2px 10px;
+      font-size: 7.6px;
       color: #334155;
     }
 
@@ -3199,55 +3173,36 @@
       text-overflow: ellipsis;
     }
 
-    .rep-filter-item strong {
-      color: #064e3b;
-      font-weight: 800;
-    }
+    .rep-filter-item strong { color: #064e3b; }
 
-    /* GRID DE 8 INDICADORES EXECUTIVOS COMPACTOS */
     .rep-kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: ${modoUltraCompacto ? "6px" : "8px"};
-      margin-bottom: ${modoUltraCompacto ? "7px" : "9px"};
+      gap: 5px;
+      margin-bottom: 5px;
     }
 
     .rep-kpi-card {
       border: 1px solid #cbd5e1;
-      border-top: 2.5px solid #047857;
-      border-radius: 6px;
-      padding: ${modoUltraCompacto ? "5px 8px" : "6px 9px"};
+      border-top: 2px solid #047857;
+      border-radius: 5px;
+      padding: 4px 7px;
       background: #f8fafc;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
     }
 
-    .rep-kpi-card.accent-emerald {
-      border-top-color: #059669;
-      background: #ecfdf5;
-    }
-
-    .rep-kpi-card.accent-rose {
-      border-top-color: #e11d48;
-      background: #fff1f2;
-    }
-
-    .rep-kpi-card.accent-amber {
-      border-top-color: #d97706;
-      background: #fffbeb;
-    }
+    .rep-kpi-card.accent-emerald { border-top-color: #059669; background: #ecfdf5; }
+    .rep-kpi-card.accent-rose { border-top-color: #e11d48; background: #fff1f2; }
+    .rep-kpi-card.accent-amber { border-top-color: #d97706; background: #fffbeb; }
 
     .rep-kpi-lbl {
-      font-size: 7.8px;
+      font-size: 7px;
       font-weight: 800;
       text-transform: uppercase;
       color: #475569;
-      letter-spacing: 0.2px;
     }
 
     .rep-kpi-val {
-      font-size: ${modoUltraCompacto ? "12px" : "13px"};
+      font-size: 11px;
       font-weight: 900;
       color: #0f172a;
       line-height: 1.15;
@@ -3255,113 +3210,104 @@
     }
 
     .rep-kpi-sub {
-      font-size: 7.8px;
+      font-size: 7px;
       color: #475569;
-      line-height: 1.2;
     }
 
-    /* SÍNTESE GERENCIAL (3 BLOCOS) */
     .rep-insights-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: ${modoUltraCompacto ? "6px" : "8px"};
-      margin-bottom: ${modoUltraCompacto ? "7px" : "9px"};
+      gap: 5px;
+      margin-bottom: 5px;
     }
 
     .rep-insight-box {
       background: #f0fdf4;
       border: 1px solid #bbf7d0;
-      border-left: 3px solid #059669;
-      border-radius: 6px;
-      padding: ${modoUltraCompacto ? "5px 8px" : "6px 9px"};
-      font-size: 8.2px;
-      line-height: 1.32;
+      border-left: 2.5px solid #059669;
+      border-radius: 5px;
+      padding: 4px 7px;
+      font-size: 7.3px;
+      line-height: 1.25;
       color: #1e293b;
     }
 
     .rep-insight-title {
-      font-size: 8px;
+      font-size: 7.3px;
       font-weight: 800;
       text-transform: uppercase;
       color: #065f46;
-      margin-bottom: 2px;
+      margin-bottom: 1px;
       display: flex;
       align-items: center;
       gap: 4px;
     }
 
-    /* TÍTULOS DE SEÇÃO COMPACTOS */
     .rep-section-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin: ${modoUltraCompacto ? "6px 0 4px 0" : "8px 0 5px 0"};
-      padding: 3px 8px;
+      margin: 4px 0 3px 0;
+      padding: 2px 6px;
       background: #ecfdf5;
       border-left: 3px solid #047857;
-      border-radius: 0 5px 5px 0;
+      border-radius: 0 4px 4px 0;
     }
 
     .rep-section-title {
-      font-size: 9px;
+      font-size: 8px;
       font-weight: 800;
       text-transform: uppercase;
       color: #064e3b;
-      letter-spacing: 0.25px;
     }
 
     .rep-section-meta {
-      font-size: 8px;
+      font-size: 7.2px;
       font-weight: 700;
       color: #047857;
     }
 
-    .rep-two-tables {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 2px;
-    }
-
-    /* TABELAS AJUSTADAS PARA PÁGINA ÚNICA A4 */
+    /* TABELAS 100% ENCAIXADAS NA LARGURA A4 (SEM ESTOURO HORIZONTAL) */
     .rep-table {
       width: 100%;
+      table-layout: fixed;
       border-collapse: collapse;
-      margin-bottom: ${modoUltraCompacto ? "4px" : "6px"};
-      font-size: ${modoUltraCompacto ? "7.2px" : "7.8px"};
+      margin-bottom: 4px;
+      font-size: 6.9px;
       font-variant-numeric: tabular-nums;
     }
 
     .rep-table th {
       background: #064e3b;
       color: #ffffff;
-      padding: ${modoUltraCompacto ? "3px 4px" : "4px 5px"};
+      padding: 2.5px 3px;
       text-align: left;
       font-weight: 700;
-      font-size: ${modoUltraCompacto ? "6.8px" : "7.3px"};
+      font-size: 6.5px;
       text-transform: uppercase;
-      letter-spacing: 0.15px;
       border: 1px solid #064e3b;
+      overflow: hidden;
+      text-overflow: ellipsis;
       white-space: nowrap;
     }
 
     .rep-table td {
-      padding: ${modoUltraCompacto ? "2.2px 4px" : "3px 5px"};
+      padding: 1.8px 3px;
       border: 1px solid #cbd5e1;
       color: #0f172a;
       background: #ffffff;
+      overflow: hidden;
+      text-overflow: ellipsis;
       white-space: nowrap;
     }
 
-    .rep-table tr:nth-child(even) td {
-      background: #f8fafc;
-    }
+    .rep-table tr:nth-child(even) td { background: #f8fafc; }
 
     .rep-table tfoot td {
       background: #d1fae5;
       color: #064e3b;
       font-weight: 900;
-      padding: ${modoUltraCompacto ? "3.5px 4px" : "4.5px 5px"};
+      padding: 3px 3px;
       border-top: 1.5px solid #047857;
       border-bottom: 1.5px solid #047857;
     }
@@ -3369,31 +3315,30 @@
     .rep-num { text-align: right !important; }
     .rep-center { text-align: center !important; }
 
-    /* ASSINATURAS E RODAPÉ COMPACTOS */
     .rep-signatures {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 36px;
-      margin-top: ${modoUltraCompacto ? "14px" : "18px"};
-      padding-top: 4px;
+      gap: 32px;
+      margin-top: 10px;
+      padding-top: 2px;
     }
 
     .rep-sign-line {
       border-top: 1px solid #334155;
-      padding-top: 4px;
+      padding-top: 3px;
       text-align: center;
-      font-size: 8.5px;
+      font-size: 7.5px;
       font-weight: 700;
       color: #1e293b;
     }
 
     .rep-footer-note {
-      margin-top: 8px;
-      padding-top: 5px;
+      margin-top: 5px;
+      padding-top: 3px;
       border-top: 1px solid #e2e8f0;
       display: flex;
       justify-content: space-between;
-      font-size: 8px;
+      font-size: 7px;
       color: #64748b;
     }
 
@@ -3404,27 +3349,25 @@
         background: #ffffff !important;
         padding: 0 !important;
         margin: 0 !important;
+        overflow: hidden !important;
       }
-      .report-action-bar {
-        display: none !important;
-      }
-      .report-sheet {
-        width: 100% !important;
-        max-width: 100% !important;
-        margin: 0 !important;
-        padding: 0 !important;
+      .report-action-bar { display: none !important; }
+      .a4-viewport {
+        width: 202mm !important;
+        height: 289mm !important;
+        margin: 0 auto !important;
         box-shadow: none !important;
         border-radius: 0 !important;
+        overflow: hidden !important;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- BARRA SUPERIOR FIXA COM AÇÕES DE BAIXAR E IMPRIMIR -->
   <div class="report-action-bar">
     <div class="bar-left">
-      <span class="bar-badge"><i class="fa-solid fa-file-lines"></i> PÁGINA ÚNICA A4</span>
+      <span class="bar-badge"><i class="fa-solid fa-file-lines"></i> AJUSTADO 100% PARA 1 PÁGINA A4</span>
       <span class="bar-title">Faturamento Gerencial — Previsto vs. Realizado (ELLCA)</span>
     </div>
 
@@ -3441,232 +3384,245 @@
     </div>
   </div>
 
-  <!-- FOLHA DO RELATÓRIO A4 -->
-  <main class="report-sheet" id="reportPrintableArea">
+  <div class="a4-viewport" id="a4Viewport">
+    <main class="report-sheet" id="reportPrintableArea">
 
-    <header class="rep-header">
-      <div class="rep-brand-box">
-        <div class="rep-logo-pill">
-          <img src="${logoAbsoluta}" alt="Logo ELLCA" crossorigin="anonymous" onerror="this.parentElement.style.display='none';" />
+      <header class="rep-header">
+        <div class="rep-brand-box">
+          <div class="rep-logo-pill">
+            <img src="${logoAbsoluta}" alt="Logo ELLCA" crossorigin="anonymous" onerror="this.parentElement.style.display='none';" />
+          </div>
+          <div>
+            <div class="rep-title">Relatório Executivo de Faturamento Gerencial</div>
+            <div class="rep-sub">ELLCA Engenharia • Análise Consolidada de Receita, Ritmo Linear, Supervisão e Produtividade</div>
+          </div>
         </div>
-        <div>
-          <div class="rep-title">Relatório Executivo de Faturamento Gerencial</div>
-          <div class="rep-sub">ELLCA Engenharia • Análise Consolidada de Receita, Ritmo Linear, Supervisão e Produtividade</div>
+        <div class="rep-meta-right">
+          <div><strong>Emissão:</strong> ${dataHoraEmissao}</div>
+          <div><strong>Dias Trabalhados:</strong> ${diasTrabalhados} de ${diasUteis} dias úteis (${diasRestantes} rest.)</div>
+          <div><strong>Equipes:</strong> ${listaEquipes.length} (${eqAcimaMeta} na meta • ${eqAbaixoMeta} em atenção)</div>
         </div>
+      </header>
+
+      <section class="rep-filters-card">
+        <div class="rep-filter-item"><strong>Processo:</strong> ${filtroProc}</div>
+        <div class="rep-filter-item"><strong>Ano:</strong> ${filtroAno}</div>
+        <div class="rep-filter-item"><strong>Mês:</strong> ${filtroMes}</div>
+        <div class="rep-filter-item"><strong>Período / Datas:</strong> ${filtroData}</div>
+        <div class="rep-filter-item"><strong>Supervisor:</strong> ${filtroSup}</div>
+        <div class="rep-filter-item"><strong>Tipo de Equipe:</strong> ${filtroTipo}${buscaTxt ? ` • Busca: "${buscaTxt}"` : ""}</div>
+      </section>
+
+      <section class="rep-kpi-grid">
+        <div class="rep-kpi-card">
+          <div class="rep-kpi-lbl">1. Meta Mensal Contratual</div>
+          <div class="rep-kpi-val">${fmtBRL(totalMetaMensal)}</div>
+          <div class="rep-kpi-sub">${listaEquipes.length} equipes ativas • Base ${diasUteis}d</div>
+        </div>
+
+        <div class="rep-kpi-card">
+          <div class="rep-kpi-lbl">2. Previsto Linear Período</div>
+          <div class="rep-kpi-val">${fmtBRL(totalPrevisto)}</div>
+          <div class="rep-kpi-sub">Meta proporcional a ${diasTrabalhados} dias trab.</div>
+        </div>
+
+        <div class="rep-kpi-card accent-emerald">
+          <div class="rep-kpi-lbl">3. Faturamento Realizado</div>
+          <div class="rep-kpi-val" style="color:#047857;">${fmtBRL(totalRealizado)}</div>
+          <div class="rep-kpi-sub">Aderência de <strong>${pctPrevisto.toFixed(1).replace(".", ",")}%</strong> ao previsto</div>
+        </div>
+
+        <div class="rep-kpi-card ${totalDelta <= 0 ? "accent-emerald" : "accent-rose"}">
+          <div class="rep-kpi-lbl">4. Desvio / Gap vs. Previsto</div>
+          <div class="rep-kpi-val" style="color:${totalDelta <= 0 ? "#047857" : "#be123c"};">${fmtBRL(Math.abs(totalDelta))}</div>
+          <div class="rep-kpi-sub">${totalDelta <= 0 ? "Superávit acima da meta linear" : "Déficit acumulado a recuperar"}</div>
+        </div>
+
+        <div class="rep-kpi-card accent-emerald">
+          <div class="rep-kpi-lbl">5. Projeção de Fechamento</div>
+          <div class="rep-kpi-val" style="color:#065f46;">${fmtBRL(projecaoMensal)}</div>
+          <div class="rep-kpi-sub"><strong>${pctProjecaoMeta.toFixed(1).replace(".", ",")}%</strong> da Meta Mensal projetada</div>
+        </div>
+
+        <div class="rep-kpi-card">
+          <div class="rep-kpi-lbl">6. Atingimento Meta Mensal</div>
+          <div class="rep-kpi-val">${pctMetaMensal.toFixed(1).replace(".", ",")}%</div>
+          <div class="rep-kpi-sub">Saldo restante: ${fmtBRL(saldoMetaRestante)}</div>
+        </div>
+
+        <div class="rep-kpi-card">
+          <div class="rep-kpi-lbl">7. Média por Equipe / Dia</div>
+          <div class="rep-kpi-val">${fmtBRL(fatEquipeDia)}</div>
+          <div class="rep-kpi-sub">Ritmo global: ${fmtBRL(ritmoDiarioAtual)}/dia</div>
+        </div>
+
+        <div class="rep-kpi-card accent-amber">
+          <div class="rep-kpi-lbl">8. Ritmo Necessário (Rest.)</div>
+          <div class="rep-kpi-val" style="color:#b45309;">${diasRestantes > 0 ? fmtBRL(ritmoDiarioNecessario) : "Encerrado"}</div>
+          <div class="rep-kpi-sub">${diasRestantes > 0 ? `Por dia nos ${diasRestantes} dias úteis rest.` : "Todos os dias úteis concluídos"}</div>
+        </div>
+      </section>
+
+      <section class="rep-insights-grid">
+        <div class="rep-insight-box">
+          <div class="rep-insight-title"><i class="fa-solid fa-chart-line"></i> Ritmo &amp; Projeção</div>
+          <div>Com <strong>${diasTrabalhados}/${diasUteis}</strong> dias úteis, o realizado atingiu <strong>${pctPrevisto.toFixed(1).replace(".", ",")}%</strong> do previsto (${fmtBRL(totalRealizado)} vs ${fmtBRL(totalPrevisto)}), projetando fechamento em <strong>${fmtBRL(projecaoMensal)}</strong>.</div>
+        </div>
+
+        <div class="rep-insight-box">
+          <div class="rep-insight-title"><i class="fa-solid fa-bullseye"></i> Alocação &amp; Foco</div>
+          <div>Maior volume de receita na equipe <strong>${nomeTop}</strong>. Maior oportunidade de recuperação identificada em <strong>${nomeFoco}</strong>.</div>
+        </div>
+
+        <div class="rep-insight-box">
+          <div class="rep-insight-title"><i class="fa-solid fa-scale-balanced"></i> Balanço de Equipes</div>
+          <div>Das <strong>${listaEquipes.length}</strong> equipes ativas, <strong>${eqAcimaMeta}</strong> operam em ≥100% do previsto e <strong>${eqAbaixoMeta}</strong> requerem acompanhamento de produtividade.</div>
+        </div>
+      </section>
+
+      <!-- 1. PROCESSO -->
+      <div class="rep-section-header">
+        <span class="rep-section-title">1. Consolidação por Processo</span>
+        <span class="rep-section-meta">Participação na Receita Total</span>
       </div>
-      <div class="rep-meta-right">
-        <div><strong>Emissão:</strong> ${dataHoraEmissao}</div>
-        <div><strong>Dias Trabalhados:</strong> ${diasTrabalhados} de ${diasUteis} dias úteis (${diasRestantes} rest.)</div>
-        <div><strong>Equipes:</strong> ${listaEquipes.length} (${eqAcimaMeta} na meta • ${eqAbaixoMeta} em atenção)</div>
+      <table class="rep-table">
+        <colgroup>
+          <col style="width:20%;" /><col style="width:6%;" /><col style="width:15%;" /><col style="width:15%;" />
+          <col style="width:15%;" /><col style="width:9%;" /><col style="width:10%;" /><col style="width:10%;" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Processo</th><th class="rep-center">Eq.</th><th class="rep-num">Meta Mensal</th><th class="rep-num">Previsto</th>
+            <th class="rep-num">Realizado</th><th class="rep-num">Part.</th><th class="rep-num">% Prev.</th><th class="rep-num">% Meta</th>
+          </tr>
+        </thead>
+        <tbody>${linhasProc}</tbody>
+      </table>
+
+      <!-- 2. TIPO DE EQUIPE -->
+      <div class="rep-section-header">
+        <span class="rep-section-title">2. Consolidação por Tipo de Equipe</span>
+        <span class="rep-section-meta">Mix Operacional</span>
       </div>
-    </header>
+      <table class="rep-table">
+        <colgroup>
+          <col style="width:22%;" /><col style="width:6%;" /><col style="width:14%;" /><col style="width:14%;" />
+          <col style="width:14%;" /><col style="width:12%;" /><col style="width:9%;" /><col style="width:9%;" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Tipo de Equipe</th><th class="rep-center">Eq.</th><th class="rep-num">Meta Mensal</th><th class="rep-num">Previsto</th>
+            <th class="rep-num">Realizado</th><th class="rep-num">Média/Eq</th><th class="rep-num">Part.</th><th class="rep-num">% Prev.</th>
+          </tr>
+        </thead>
+        <tbody>${linhasTipo}</tbody>
+      </table>
 
-    <!-- PARÂMETROS DO RECORTE -->
-    <section class="rep-filters-card">
-      <div class="rep-filter-item"><strong>Processo:</strong> ${filtroProc}</div>
-      <div class="rep-filter-item"><strong>Ano:</strong> ${filtroAno}</div>
-      <div class="rep-filter-item"><strong>Mês:</strong> ${filtroMes}</div>
-      <div class="rep-filter-item"><strong>Período / Datas:</strong> ${filtroData}</div>
-      <div class="rep-filter-item"><strong>Supervisor:</strong> ${filtroSup}</div>
-      <div class="rep-filter-item"><strong>Tipo de Equipe:</strong> ${filtroTipo}${buscaTxt ? ` • Busca: "${buscaTxt}"` : ""}</div>
-    </section>
-
-    <!-- 8 KPIs GERENCIAIS -->
-    <section class="rep-kpi-grid">
-      <div class="rep-kpi-card">
-        <div class="rep-kpi-lbl">1. Meta Mensal Contratual</div>
-        <div class="rep-kpi-val">${fmtBRL(totalMetaMensal)}</div>
-        <div class="rep-kpi-sub">${listaEquipes.length} equipes ativas • Base ${diasUteis}d</div>
+      <!-- 3. SUPERVISÃO -->
+      <div class="rep-section-header">
+        <span class="rep-section-title">3. Desempenho Gerencial por Supervisão</span>
+        <span class="rep-section-meta">${Object.keys(porSup).length} supervisões consolidadas</span>
       </div>
+      <table class="rep-table">
+        <colgroup>
+          <col style="width:18%;" /><col style="width:6%;" /><col style="width:12%;" /><col style="width:12%;" />
+          <col style="width:12%;" /><col style="width:12%;" /><col style="width:8%;" /><col style="width:8%;" /><col style="width:12%;" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Supervisor</th><th class="rep-center">Eq.</th><th class="rep-num">Meta Mensal</th><th class="rep-num">Previsto</th>
+            <th class="rep-num">Realizado</th><th class="rep-num">Projeção Mês</th><th class="rep-num">% Prev.</th><th class="rep-num">% Meta</th><th class="rep-num">Delta (Gap)</th>
+          </tr>
+        </thead>
+        <tbody>${linhasSup}</tbody>
+      </table>
 
-      <div class="rep-kpi-card">
-        <div class="rep-kpi-lbl">2. Previsto Linear Período</div>
-        <div class="rep-kpi-val">${fmtBRL(totalPrevisto)}</div>
-        <div class="rep-kpi-sub">Meta proporcional a ${diasTrabalhados} dias trab.</div>
+      <!-- 4. DETALHAMENTO POR EQUIPE -->
+      <div class="rep-section-header">
+        <span class="rep-section-title">4. Detalhamento Analítico por Equipe</span>
+        <span class="rep-section-meta">${ordenadas.length} equipes listadas</span>
       </div>
+      <table class="rep-table">
+        <colgroup>
+          <col style="width:3.5%;" /><col style="width:11.5%;" /><col style="width:8.5%;" /><col style="width:9.5%;" />
+          <col style="width:10%;" /><col style="width:8%;" /><col style="width:9.5%;" /><col style="width:9.5%;" />
+          <col style="width:9.5%;" /><col style="width:7.5%;" /><col style="width:5.5%;" /><col style="width:7.5%;" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th class="rep-center">#</th><th>Supervisor</th><th>Equipe</th><th>Processo</th><th>Tipo</th><th>Veículo</th>
+            <th class="rep-num">Meta Mensal</th><th class="rep-num">Previsto</th><th class="rep-num">Realizado</th>
+            <th class="rep-num">Média/Dia</th><th class="rep-num">% Prev.</th><th class="rep-num">Delta (Gap)</th>
+          </tr>
+        </thead>
+        <tbody>${linhasEq}</tbody>
+        <tfoot>
+          <tr>
+            <td colspan="6">TOTAL CONSOLIDADO DO PERÍODO</td>
+            <td class="rep-num">${fmtBRL(totalMetaMensal)}</td>
+            <td class="rep-num">${fmtBRL(totalPrevisto)}</td>
+            <td class="rep-num" style="color:#047857;">${fmtBRL(totalRealizado)}</td>
+            <td class="rep-num">${fmtBRL(ritmoDiarioAtual)}</td>
+            <td class="rep-num">${pctPrevisto.toFixed(1).replace(".", ",")}%</td>
+            <td class="rep-num">${fmtBRL(totalDelta)}</td>
+          </tr>
+        </tfoot>
+      </table>
 
-      <div class="rep-kpi-card accent-emerald">
-        <div class="rep-kpi-lbl">3. Faturamento Realizado</div>
-        <div class="rep-kpi-val" style="color:#047857;">${fmtBRL(totalRealizado)}</div>
-        <div class="rep-kpi-sub">Aderência de <strong>${pctPrevisto.toFixed(1).replace(".", ",")}%</strong> ao previsto</div>
-      </div>
-
-      <div class="rep-kpi-card ${totalDelta <= 0 ? "accent-emerald" : "accent-rose"}">
-        <div class="rep-kpi-lbl">4. Desvio / Gap vs. Previsto</div>
-        <div class="rep-kpi-val" style="color:${totalDelta <= 0 ? "#047857" : "#be123c"};">${fmtBRL(Math.abs(totalDelta))}</div>
-        <div class="rep-kpi-sub">${totalDelta <= 0 ? "Superávit acima da meta linear" : "Déficit acumulado a recuperar"}</div>
-      </div>
-
-      <div class="rep-kpi-card accent-emerald">
-        <div class="rep-kpi-lbl">5. Projeção de Fechamento</div>
-        <div class="rep-kpi-val" style="color:#065f46;">${fmtBRL(projecaoMensal)}</div>
-        <div class="rep-kpi-sub"><strong>${pctProjecaoMeta.toFixed(1).replace(".", ",")}%</strong> da Meta Mensal projetada</div>
-      </div>
-
-      <div class="rep-kpi-card">
-        <div class="rep-kpi-lbl">6. Atingimento Meta Mensal</div>
-        <div class="rep-kpi-val">${pctMetaMensal.toFixed(1).replace(".", ",")}%</div>
-        <div class="rep-kpi-sub">Saldo restante: ${fmtBRL(saldoMetaRestante)}</div>
-      </div>
-
-      <div class="rep-kpi-card">
-        <div class="rep-kpi-lbl">7. Média por Equipe / Dia</div>
-        <div class="rep-kpi-val">${fmtBRL(fatEquipeDia)}</div>
-        <div class="rep-kpi-sub">Ritmo global: ${fmtBRL(ritmoDiarioAtual)}/dia</div>
-      </div>
-
-      <div class="rep-kpi-card accent-amber">
-        <div class="rep-kpi-lbl">8. Ritmo Necessário (Rest.)</div>
-        <div class="rep-kpi-val" style="color:#b45309;">${diasRestantes > 0 ? fmtBRL(ritmoDiarioNecessario) : "Encerrado"}</div>
-        <div class="rep-kpi-sub">${diasRestantes > 0 ? `Por dia nos ${diasRestantes} dias úteis rest.` : "Todos os dias úteis concluídos"}</div>
-      </div>
-    </section>
-
-    <!-- SÍNTESE GERENCIAL EM 3 ÂNGULOS -->
-    <section class="rep-insights-grid">
-      <div class="rep-insight-box">
-        <div class="rep-insight-title"><i class="fa-solid fa-chart-line"></i> Ritmo &amp; Projeção</div>
-        <div>Com <strong>${diasTrabalhados}/${diasUteis}</strong> dias úteis, o realizado atingiu <strong>${pctPrevisto.toFixed(1).replace(".", ",")}%</strong> do previsto (${fmtBRL(totalRealizado)} vs ${fmtBRL(totalPrevisto)}), projetando fechamento em <strong>${fmtBRL(projecaoMensal)}</strong>.</div>
-      </div>
-
-      <div class="rep-insight-box">
-        <div class="rep-insight-title"><i class="fa-solid fa-bullseye"></i> Alocação &amp; Foco</div>
-        <div>Maior volume de receita na equipe <strong>${nomeTop}</strong>. Maior oportunidade de recuperação identificada em <strong>${nomeFoco}</strong>.</div>
-      </div>
-
-      <div class="rep-insight-box">
-        <div class="rep-insight-title"><i class="fa-solid fa-scale-balanced"></i> Balanço de Equipes</div>
-        <div>Das <strong>${listaEquipes.length}</strong> equipes ativas, <strong>${eqAcimaMeta}</strong> operam em ≥100% do previsto e <strong>${eqAbaixoMeta}</strong> requerem acompanhamento de produtividade.</div>
-      </div>
-    </section>
-
-    <!-- SEÇÃO 1: PROCESSO & TIPO DE EQUIPE -->
-    <div class="rep-section-header">
-      <span class="rep-section-title">1. Consolidação por Processo e por Tipo de Equipe</span>
-      <span class="rep-section-meta">Participação na Receita Total</span>
-    </div>
-
-    <div class="rep-two-tables">
-      <div>
-        <table class="rep-table">
-          <thead>
-            <tr>
-              <th>Processo</th>
-              <th class="rep-center">Eq.</th>
-              <th class="rep-num">Meta Mensal</th>
-              <th class="rep-num">Previsto</th>
-              <th class="rep-num">Realizado</th>
-              <th class="rep-num">Part.</th>
-              <th class="rep-num">% Prev.</th>
-              <th class="rep-num">% Meta</th>
-            </tr>
-          </thead>
-          <tbody>${linhasProc}</tbody>
-        </table>
+      <div class="rep-signatures">
+        <div class="rep-sign-line">Supervisão Operacional • Conferência Técnica</div>
+        <div class="rep-sign-line">Gerência de Operações / Diretoria ELLCA</div>
       </div>
 
-      <div>
-        <table class="rep-table">
-          <thead>
-            <tr>
-              <th>Tipo de Equipe</th>
-              <th class="rep-center">Eq.</th>
-              <th class="rep-num">Meta Mensal</th>
-              <th class="rep-num">Previsto</th>
-              <th class="rep-num">Realizado</th>
-              <th class="rep-num">Média/Eq</th>
-              <th class="rep-num">Part.</th>
-              <th class="rep-num">% Prev.</th>
-            </tr>
-          </thead>
-          <tbody>${linhasTipo}</tbody>
-        </table>
+      <div class="rep-footer-note">
+        <span>Sistema ELLCA v3.5.0 • Módulo Gerencial de Faturamento</span>
+        <span>Documento gerado automaticamente em ${dataHoraEmissao}</span>
       </div>
-    </div>
 
-    <!-- SEÇÃO 2: CONSOLIDAÇÃO POR SUPERVISÃO -->
-    <div class="rep-section-header">
-      <span class="rep-section-title">2. Desempenho Gerencial por Supervisão</span>
-      <span class="rep-section-meta">${Object.keys(porSup).length} supervisões consolidadas</span>
-    </div>
-
-    <table class="rep-table">
-      <thead>
-        <tr>
-          <th>Supervisor</th>
-          <th class="rep-center">Equipes</th>
-          <th class="rep-num">Meta Mensal</th>
-          <th class="rep-num">Previsto Período</th>
-          <th class="rep-num">Realizado</th>
-          <th class="rep-num">Projeção Mês</th>
-          <th class="rep-num">% Previsto</th>
-          <th class="rep-num">% Meta</th>
-          <th class="rep-num">Delta (Gap)</th>
-        </tr>
-      </thead>
-      <tbody>${linhasSup}</tbody>
-    </table>
-
-    <!-- SEÇÃO 3: DETALHAMENTO ANALÍTICO POR EQUIPE -->
-    <div class="rep-section-header">
-      <span class="rep-section-title">3. Detalhamento Analítico por Equipe</span>
-      <span class="rep-section-meta">${ordenadas.length} equipes listadas</span>
-    </div>
-
-    <table class="rep-table">
-      <thead>
-        <tr>
-          <th class="rep-center">#</th>
-          <th>Supervisor</th>
-          <th>Equipe</th>
-          <th>Processo</th>
-          <th>Tipo</th>
-          <th>Veículo</th>
-          <th class="rep-num">Meta Mensal</th>
-          <th class="rep-num">Previsto</th>
-          <th class="rep-num">Realizado</th>
-          <th class="rep-num">Média/Dia</th>
-          <th class="rep-num">% Prev.</th>
-          <th class="rep-num">Delta (Gap)</th>
-        </tr>
-      </thead>
-      <tbody>${linhasEq}</tbody>
-      <tfoot>
-        <tr>
-          <td colspan="6">TOTAL CONSOLIDADO DO PERÍODO</td>
-          <td class="rep-num">${fmtBRL(totalMetaMensal)}</td>
-          <td class="rep-num">${fmtBRL(totalPrevisto)}</td>
-          <td class="rep-num" style="color:#047857;">${fmtBRL(totalRealizado)}</td>
-          <td class="rep-num">${fmtBRL(ritmoDiarioAtual)}</td>
-          <td class="rep-num">${pctPrevisto.toFixed(1).replace(".", ",")}%</td>
-          <td class="rep-num">${fmtBRL(totalDelta)}</td>
-        </tr>
-      </tfoot>
-    </table>
-
-    <!-- ASSINATURAS -->
-    <div class="rep-signatures">
-      <div class="rep-sign-line">Supervisão Operacional • Conferência Técnica</div>
-      <div class="rep-sign-line">Gerência de Operações / Diretoria ELLCA</div>
-    </div>
-
-    <div class="rep-footer-note">
-      <span>Sistema ELLCA v3.5.0 • Módulo Gerencial de Faturamento</span>
-      <span>Documento gerado automaticamente em ${dataHoraEmissao}</span>
-    </div>
-
-  </main>
+    </main>
+  </div>
 
   <script>
+    /* AUTO-AJUSTE MATEMÁTICO PARA GARANTIR QUE TODAS AS INFORMAÇÕES CAIBAM EM 1 ÚNICA FOLHA A4 */
+    function ajustarEscalaPaginaUnicaA4() {
+      const sheet = document.getElementById("reportPrintableArea");
+      const viewport = document.getElementById("a4Viewport");
+      if (!sheet || !viewport) return;
+
+      sheet.style.transform = "none";
+      sheet.style.width = "202mm";
+      viewport.style.height = "auto";
+
+      // Altura útil exata da folha A4 em px (289mm = 297mm - 8mm margens)
+      const mmToPx = sheet.offsetWidth / 202;
+      const maxHeightPx = 288 * mmToPx;
+      const actualHeightPx = sheet.scrollHeight;
+
+      if (actualHeightPx > maxHeightPx) {
+        const scale = Math.max(0.45, (maxHeightPx / actualHeightPx) * 0.99);
+        sheet.style.transform = "scale(" + scale.toFixed(4) + ")";
+        sheet.style.width = (202 / scale).toFixed(2) + "mm";
+        viewport.style.height = Math.ceil(actualHeightPx * scale) + "px";
+      } else {
+        viewport.style.height = actualHeightPx + "px";
+      }
+    }
+
+    window.addEventListener("load", ajustarEscalaPaginaUnicaA4);
+    window.addEventListener("resize", ajustarEscalaPaginaUnicaA4);
+    setTimeout(ajustarEscalaPaginaUnicaA4, 150);
+
     document.getElementById("btnDownloadReportPdf").addEventListener("click", async function() {
       const btn = this;
       const originalHtml = btn.innerHTML;
       btn.disabled = true;
       btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> GERANDO PDF A4...';
 
-      const element = document.getElementById("reportPrintableArea");
+      ajustarEscalaPaginaUnicaA4();
+      const element = document.getElementById("a4Viewport");
+
       const opt = {
-        margin: [5, 5, 5, 5],
+        margin: [4, 4, 4, 4],
         filename: 'relatorio_executivo_faturamento_ellca_${dataIso}.pdf',
         image: { type: 'jpeg', quality: 0.98 },
         html2canvas: { scale: 2, useCORS: true, allowTaint: true, backgroundColor: '#ffffff' },
@@ -3691,6 +3647,7 @@
 </body>
 </html>`;
   }
+
 
   function abrirRelatorioEmNovaAba() {
     if (!ultimoEstado || !ultimoEstado.listaEquipes.length) {

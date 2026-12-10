@@ -1734,36 +1734,150 @@
       .top-kpis-grid { grid-template-columns: 1fr; }
     }
 
+    /* ================= LAYOUT DEDICADO PARA IMPRESSÃO DE RELATÓRIO ================= */
+    #printExecutiveSheet {
+      display: none;
+    }
+
     @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
       body {
         background: #ffffff !important;
         color: #0f172a !important;
-        padding: 8px !important;
+        padding: 0 !important;
+        font-size: 11px !important;
       }
-      .top-navbar-collapse,
-      .filters-collapse,
-      .hero-actions-row,
-      .btn-help-trigger,
-      .btn-chart-label,
-      .btn-ai-refresh,
-      .quick-status-pills,
-      #statusAlertBanner,
-      .drawer-backdrop,
-      .side-drawer,
-      .help-popover-backdrop,
-      #ellcaModernTooltip {
+      body > *:not(#printExecutiveSheet) {
         display: none !important;
       }
-      .card-surface, .hero-banner {
-        background: #ffffff !important;
-        color: #0f172a !important;
-        border: 1px solid #cbd5e1 !important;
-        box-shadow: none !important;
+      #printExecutiveSheet {
+        display: block !important;
+        background: #ffffff;
+        color: #0f172a;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+      .p-sheet-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: 12px;
+        border-bottom: 2px solid #0284c7;
+        margin-bottom: 14px;
+      }
+      .p-sheet-brand {
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+        color: #0284c7;
+      }
+      .p-sheet-title {
+        font-size: 18px;
+        font-weight: 800;
+        color: #0f172a;
+        margin-top: 2px;
+      }
+      .p-sheet-sub {
+        font-size: 10.5px;
+        color: #475569;
+        margin-top: 3px;
+      }
+      .p-sheet-meta-box {
+        text-align: right;
+        font-size: 9.5px;
+        color: #334155;
+        background: #f1f5f9;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 8px 10px;
+      }
+      .p-section {
+        margin-bottom: 14px;
         break-inside: avoid;
       }
-      .table-wrap {
-        max-height: none !important;
-        overflow: visible !important;
+      .p-section-title {
+        font-size: 11.5px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        color: #1e3a8a;
+        border-bottom: 1px solid #e2e8f0;
+        padding-bottom: 4px;
+        margin-bottom: 8px;
+      }
+      .p-kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+      }
+      .p-kpi-card {
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 8px 10px;
+        background: #f8fafc;
+      }
+      .p-kpi-label {
+        font-size: 8.5px;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: #64748b;
+      }
+      .p-kpi-val {
+        font-size: 15px;
+        font-weight: 800;
+        color: #0f172a;
+        margin-top: 2px;
+      }
+      .p-kpi-note {
+        font-size: 9px;
+        color: #334155;
+        margin-top: 2px;
+      }
+      .p-prose-box {
+        background: #f8fafc;
+        border-left: 3px solid #0284c7;
+        border-top: 1px solid #e2e8f0;
+        border-right: 1px solid #e2e8f0;
+        border-bottom: 1px solid #e2e8f0;
+        border-radius: 0 8px 8px 0;
+        padding: 9px 12px;
+        font-size: 10.5px;
+        line-height: 1.5;
+        color: #1e293b;
+      }
+      table.p-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 9.5px;
+      }
+      table.p-table th {
+        background: #1e3a8a;
+        color: #ffffff;
+        font-weight: 700;
+        text-align: left;
+        padding: 6px 8px;
+        border: 1px solid #1e3a8a;
+      }
+      table.p-table td {
+        padding: 5px 8px;
+        border: 1px solid #cbd5e1;
+        color: #0f172a;
+      }
+      table.p-table tr:nth-child(even) td {
+        background: #f8fafc;
+      }
+      .p-footer-note {
+        margin-top: 14px;
+        padding-top: 8px;
+        border-top: 1px solid #cbd5e1;
+        font-size: 9px;
+        color: #64748b;
+        display: flex;
+        justify-content: space-between;
       }
     }
   </style>
@@ -1977,6 +2091,9 @@
       <div id="drawerHistoryList" style="display:flex; flex-direction:column; gap:5px;"></div>
     </div>
   </aside>
+
+    <!-- FOLHA DEDICADA DE IMPRESSÃO DO RELATÓRIO EXECUTIVO -->
+  <section id="printExecutiveSheet" aria-hidden="true"></section>
 
   <div class="dashboard-container">
 
@@ -3477,91 +3594,438 @@
     document.getElementById("teamDrawer").classList.add("open");
   }
 
-  function gerarRelatorioPdf() {
-    if (!ultimoEstado || !ultimoEstado.filtrados.length) {
-      alert("Não há dados filtrados para gerar o relatório em PDF.");
-      return;
-    }
+  function construirResumoExecutivoDados() {
+    const estado = ultimoEstado || {
+      filtrados: registros,
+      total: registros.length,
+      ativo: registros.reduce((a, b) => a + b.ativo, 0),
+      oficina: registros.reduce((a, b) => a + b.oficina, 0),
+      ferias: registros.reduce((a, b) => a + b.ferias, 0),
+      mob: registros.reduce((a, b) => a + b.mob, 0),
+      indisp: registros.reduce((a, b) => a + b.oficina + b.ferias + b.mob, 0),
+      dispNum: registros.length ? (registros.reduce((a, b) => a + b.ativo, 0) / registros.length) * 100 : 0,
+      colabAtivos: registros.reduce((acc, r) => acc + (r.ativo > 0 ? r.qtdColab : 0), 0),
+      colabTotal: registros.reduce((acc, r) => acc + r.qtdColab, 0)
+    };
 
-    const jspdfLib = window.jspdf && window.jspdf.jsPDF;
-    if (!jspdfLib) {
+    const lista = Array.isArray(estado.filtrados) ? estado.filtrados : [];
+    const datasSel = [...new Set(lista.map(r => r.dt).filter(Boolean))];
+    const procsSel = [...new Set(lista.map(r => r.proc).filter(Boolean))];
+    const supsSel = [...new Set(lista.map(r => r.sup).filter(Boolean))];
+    const buscaTxt = (document.getElementById("buscaRapida") && document.getElementById("buscaRapida").value.trim()) || "";
+
+    // Análise específica da situação dos caminhões e frota
+    const isCaminhao = (veicStr) => /CAMINH|CESTO|CARROC|MUNCK|GUINDA|CA[CÇ]AMBA/i.test(String(veicStr || ""));
+    const caminhoes = lista.filter(r => isCaminhao(r.veic));
+    const camTotal = caminhoes.length;
+    const camAtivos = caminhoes.filter(r => r.statusKey === "ATIVO").length;
+    const camOficina = caminhoes.filter(r => r.statusKey === "OFICINA").length;
+    const camMob = caminhoes.filter(r => r.statusKey === "MOBILIZAR").length;
+    const camFerias = caminhoes.filter(r => r.statusKey === "FERIAS").length;
+    const camDispPct = camTotal > 0 ? (camAtivos / camTotal) * 100 : 0;
+
+    // Detalhamento por modelo/tipo de caminhão
+    const porTipoCaminhao = {};
+    caminhoes.forEach(r => {
+      const k = r.veic || "CAMINHÃO";
+      if (!porTipoCaminhao[k]) porTipoCaminhao[k] = { total: 0, ativos: 0, oficina: 0, outrosIndisp: 0 };
+      porTipoCaminhao[k].total += 1;
+      if (r.statusKey === "ATIVO") porTipoCaminhao[k].ativos += 1;
+      else if (r.statusKey === "OFICINA") porTipoCaminhao[k].oficina += 1;
+      else porTipoCaminhao[k].outrosIndisp += 1;
+    });
+
+    // Detalhamento por processo
+    const porProcesso = {};
+    lista.forEach(r => {
+      const p = r.proc || "OUTROS";
+      if (!porProcesso[p]) porProcesso[p] = { total: 0, ativas: 0, oficina: 0, feriasMob: 0, colabAtivos: 0, caminhoes: 0 };
+      porProcesso[p].total += 1;
+      porProcesso[p].ativas += r.ativo;
+      porProcesso[p].oficina += r.oficina;
+      porProcesso[p].feriasMob += (r.ferias + r.mob);
+      if (r.ativo > 0) porProcesso[p].colabAtivos += r.qtdColab;
+      if (isCaminhao(r.veic)) porProcesso[p].caminhoes += 1;
+    });
+
+    // Detalhamento por supervisor
+    const porSupervisor = {};
+    lista.forEach(r => {
+      const s = r.sup || "NÃO INFORMADO";
+      if (!porSupervisor[s]) porSupervisor[s] = { total: 0, ativas: 0, oficina: 0, feriasMob: 0, caminhoes: 0 };
+      porSupervisor[s].total += 1;
+      porSupervisor[s].ativas += r.ativo;
+      porSupervisor[s].oficina += r.oficina;
+      porSupervisor[s].feriasMob += (r.ferias + r.mob);
+      if (isCaminhao(r.veic)) porSupervisor[s].caminhoes += 1;
+    });
+
+    const escopoTexto = [
+      datasSel.length ? `Datas: ${datasSel.join(", ")}` : "Datas: Todas",
+      procsSel.length < multiFiltros.processo.disponiveis.length ? `Processos: ${procsSel.join(", ")}` : "Processos: Todos",
+      supsSel.length < multiFiltros.supervisor.disponiveis.length ? `Supervisores: ${supsSel.join(", ")}` : "Supervisores: Todos",
+      buscaTxt ? `Busca: "${buscaTxt}"` : ""
+    ].filter(Boolean).join(" · ");
+
+    const fonteDescricao = modoFonteAtual === "ao_vivo"
+      ? "Planilha Google Sheets (Aba 'Estrutura Processo' via Apps Script — Ao Vivo)"
+      : (modoFonteAtual === "cache"
+        ? "Cache local da sessão (última sincronização com a planilha)"
+        : "Base de demonstração/fallback do painel");
+
+    const situacaoCaminhoesTexto = camTotal > 0
+      ? `Dos ${camTotal} caminhões mapeados no recorte, ${camAtivos} (${camDispPct.toFixed(1).replace(".", ",")}%) estão ATIVOS em operação, ${camOficina} estão EM OFICINA, ${camMob} aguardam MOBILIZAÇÃO e ${camFerias} constam em FÉRIAS.`
+      : "Não há caminhões (caminhão cesto, carroceria, munck ou similares) no recorte filtrado atual.";
+
+    const situacaoDashboardTexto = `O painel Ellca — Master Executive Suite (Estrutura Operacional) consolida ${estado.total} equipes (${estado.ativo} ativas, equivalentes a ${Number(estado.dispNum || 0).toFixed(1).replace(".", ",")}% de prontidão frente à meta SLA de ${META_SLA_PCT.toFixed(0)}%) e estima ${estado.colabAtivos} colaboradores ativos em campo (de ${estado.colabTotal} previstos na composição das equipes). Há ${estado.indisp} equipes indisponíveis no total (${estado.oficina} em oficina, ${estado.ferias} em férias e ${estado.mob} em mobilização).`;
+
+    return {
+      estado,
+      lista,
+      escopoTexto,
+      fonteDescricao,
+      situacaoCaminhoesTexto,
+      situacaoDashboardTexto,
+      camTotal,
+      camAtivos,
+      camOficina,
+      camMob,
+      camFerias,
+      camDispPct,
+      porTipoCaminhao,
+      porProcesso,
+      porSupervisor
+    };
+  }
+
+  function prepararEImprimirRelatorio() {
+    const resumo = construirResumoExecutivoDados();
+    const sheet = document.getElementById("printExecutiveSheet");
+    if (!sheet) {
       window.print();
       return;
     }
 
-    const { jsPDF } = jspdfLib;
-    const doc = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
-    const { filtrados, total, ativo, oficina, ferias, mob, indisp, dispNum, colabAtivos, colabTotal } = ultimoEstado;
+    const agoraStr = new Date().toLocaleString("pt-BR");
+    const { estado, escopoTexto, fonteDescricao, situacaoDashboardTexto, situacaoCaminhoesTexto, porTipoCaminhao, porProcesso, porSupervisor } = resumo;
+
+    const linhasCam = Object.entries(porTipoCaminhao)
+      .sort((a, b) => b[1].total - a[1].total)
+      .map(([tipo, d]) => {
+        const pct = d.total > 0 ? `${((d.ativos / d.total) * 100).toFixed(1)}%` : "0.0%";
+        return `<tr><td><strong>${tipo}</strong></td><td>${d.total}</td><td>${d.ativos}</td><td>${d.oficina}</td><td>${d.outrosIndisp}</td><td>${pct}</td></tr>`;
+      }).join("") || `<tr><td colspan="6" style="text-align:center; color:#64748b;">Nenhum caminhão encontrado no recorte atual.</td></tr>`;
+
+    const linhasProc = Object.entries(porProcesso)
+      .sort((a, b) => b[1].total - a[1].total)
+      .map(([proc, d]) => {
+        const sla = d.total > 0 ? `${((d.ativas / d.total) * 100).toFixed(1)}%` : "0.0%";
+        return `<tr><td><strong>${proc}</strong></td><td>${d.total}</td><td>${d.ativas}</td><td>${d.caminhoes}</td><td>${d.oficina}</td><td>${d.feriasMob}</td><td>${d.colabAtivos}</td><td>${sla}</td></tr>`;
+      }).join("") || `<tr><td colspan="8" style="text-align:center; color:#64748b;">Sem dados por processo.</td></tr>`;
+
+    const linhasSup = Object.entries(porSupervisor)
+      .sort((a, b) => b[1].total - a[1].total)
+      .map(([sup, d]) => {
+        const disp = d.total > 0 ? `${((d.ativas / d.total) * 100).toFixed(1)}%` : "0.0%";
+        return `<tr><td><strong>${sup}</strong></td><td>${d.total}</td><td>${d.ativas}</td><td>${d.caminhoes}</td><td>${d.oficina}</td><td>${d.feriasMob}</td><td>${disp}</td></tr>`;
+      }).join("") || `<tr><td colspan="7" style="text-align:center; color:#64748b;">Sem dados por supervisor.</td></tr>`;
+
+    sheet.innerHTML = `
+      <div class="p-sheet-header">
+        <div>
+          <div class="p-sheet-brand">ELLCA · PORTAL & MASTER EXECUTIVE SUITE</div>
+          <div class="p-sheet-title">Relatório Gerencial — Estrutura Operacional & Situação de Caminhões</div>
+          <div class="p-sheet-sub"><strong>Recorte ativo:</strong> ${escopoTexto}</div>
+        </div>
+        <div class="p-sheet-meta-box">
+          <div><strong>Emitido em:</strong> ${agoraStr}</div>
+          <div><strong>Meta SLA:</strong> ${META_SLA_PCT.toFixed(1)}%</div>
+          <div><strong>Origem:</strong> ${fonteDescricao}</div>
+        </div>
+      </div>
+
+      <div class="p-section">
+        <div class="p-section-title">1. Sobre o Site e o Dashboard</div>
+        <div class="p-prose-box">
+          <p style="margin-bottom:6px;"><strong>Sobre o Portal e o Painel:</strong> O site operacional da Ellca reúne módulos de gestão e acompanhamento em tempo real, sendo este dashboard dedicado à <strong>Estrutura Operacional (Aba Estrutura Processo)</strong>, com filtros multidimensionais, leitura de prontidão por processo, visão de supervisores, simulador de capacidade e exportação de dados.</p>
+          <p><strong>Panorama Atual do Dashboard:</strong> ${situacaoDashboardTexto}</p>
+        </div>
+      </div>
+
+      <div class="p-section">
+        <div class="p-section-title">2. Indicadores-Chave Consolidados</div>
+        <div class="p-kpi-grid">
+          <div class="p-kpi-card">
+            <div class="p-kpi-label">Disponibilidade Geral</div>
+            <div class="p-kpi-val">${Number(estado.dispNum || 0).toFixed(1).replace(".", ",")}%</div>
+            <div class="p-kpi-note">${estado.ativo} ativas de ${estado.total} equipes</div>
+          </div>
+          <div class="p-kpi-card">
+            <div class="p-kpi-label">Situação dos Caminhões</div>
+            <div class="p-kpi-val">${resumo.camAtivos} / ${resumo.camTotal}</div>
+            <div class="p-kpi-note">${resumo.camOficina} em oficina · ${resumo.camDispPct.toFixed(1).replace(".", ",")}% ativos</div>
+          </div>
+          <div class="p-kpi-card">
+            <div class="p-kpi-label">Indisponíveis (Total)</div>
+            <div class="p-kpi-val">${estado.indisp} eq.</div>
+            <div class="p-kpi-note">Oficina: ${estado.oficina} · Férias: ${estado.ferias} · Mob.: ${estado.mob}</div>
+          </div>
+          <div class="p-kpi-card">
+            <div class="p-kpi-label">Efetivo em Campo (Est.)</div>
+            <div class="p-kpi-val">${estado.colabAtivos} colab.</div>
+            <div class="p-kpi-note">De ${estado.colabTotal} previstos na estrutura</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-section">
+        <div class="p-section-title">3. Situação Detalhada dos Caminhões</div>
+        <div class="p-prose-box" style="margin-bottom:8px;">${situacaoCaminhoesTexto}</div>
+        <table class="p-table">
+          <thead>
+            <tr>
+              <th>Tipo / Categoria de Caminhão</th>
+              <th>Total</th>
+              <th>Ativos</th>
+              <th>Em Oficina</th>
+              <th>Férias / Mobilizar</th>
+              <th>% Ativo</th>
+            </tr>
+          </thead>
+          <tbody>${linhasCam}</tbody>
+        </table>
+      </div>
+
+      <div class="p-section">
+        <div class="p-section-title">4. Desempenho por Processo Operacional</div>
+        <table class="p-table">
+          <thead>
+            <tr>
+              <th>Processo</th>
+              <th>Total Eq.</th>
+              <th>Ativas</th>
+              <th>Caminhões</th>
+              <th>Oficina</th>
+              <th>Férias/Mob.</th>
+              <th>Efetivo Est.</th>
+              <th>Prontidão</th>
+            </tr>
+          </thead>
+          <tbody>${linhasProc}</tbody>
+        </table>
+      </div>
+
+      <div class="p-section">
+        <div class="p-section-title">5. Resumo por Supervisor</div>
+        <table class="p-table">
+          <thead>
+            <tr>
+              <th>Supervisor</th>
+              <th>Total Eq.</th>
+              <th>Ativas</th>
+              <th>Caminhões</th>
+              <th>Oficina</th>
+              <th>Férias/Mob.</th>
+              <th>% Ativa</th>
+            </tr>
+          </thead>
+          <tbody>${linhasSup}</tbody>
+        </table>
+      </div>
+
+      <div class="p-footer-note">
+        <span>Sistema ELLCA v3.2 Master Executive · Módulo Estrutura Processo</span>
+        <span>Relatório sintetizado automaticamente a partir dos dados filtrados</span>
+      </div>
+    `;
+
+    sheet.setAttribute("aria-hidden", "false");
+    setTimeout(() => {
+      window.print();
+      setTimeout(() => {
+        sheet.setAttribute("aria-hidden", "true");
+      }, 400);
+    }, 60);
+  }
+
+  function gerarRelatorioPdfFallbackHtml(resumo) {
+    const { estado, escopoTexto, fonteDescricao, situacaoDashboardTexto, situacaoCaminhoesTexto, porTipoCaminhao, porProcesso } = resumo;
     const agoraStr = new Date().toLocaleString("pt-BR");
 
-    doc.setFillColor(15, 23, 42);
-    doc.rect(0, 0, 297, 22, "F");
-    doc.setTextColor(255, 255, 255);
-    doc.setFont("helvetica", "bold");
-    doc.setFontSize(13);
-    doc.text("ELLCA — RELATÓRIO EXECUTIVO DE ESTRUTURA OPERACIONAL", 12, 10);
-    doc.setFont("helvetica", "normal");
-    doc.setFontSize(8.5);
-    doc.text(`Gerado em: ${agoraStr}  |  Meta SLA: ${META_SLA_PCT.toFixed(1)}%  |  Fonte: ${modoFonteAtual.toUpperCase()}`, 12, 16.5);
+    const rowsCam = Object.entries(porTipoCaminhao)
+      .sort((a, b) => b[1].total - a[1].total)
+      .map(([tipo, d]) => `<tr><td>${tipo}</td><td>${d.total}</td><td>${d.ativos}</td><td>${d.oficina}</td><td>${d.outrosIndisp}</td></tr>`)
+      .join("") || `<tr><td colspan="5">Sem caminhões no recorte atual.</td></tr>`;
 
-    doc.setTextColor(15, 23, 42);
-    doc.setFont("helvetica", "bold");
-    doc.setFontSize(9.5);
-    doc.text(
-      `Resumo do Recorte: Total ${total} equipes | Ativas ${ativo} (${dispNum.toFixed(1)}%) | Oficina ${oficina} | Férias ${ferias} | Mobilizar ${mob} | Indisponíveis ${indisp} | Efetivo Estimado ${colabAtivos} de ${colabTotal} colab.`,
-      12,
-      29
-    );
+    const rowsProc = Object.entries(porProcesso)
+      .sort((a, b) => b[1].total - a[1].total)
+      .map(([proc, d]) => {
+        const sla = d.total > 0 ? `${((d.ativas / d.total) * 100).toFixed(1)}%` : "0.0%";
+        return `<tr><td>${proc}</td><td>${d.total}</td><td>${d.ativas}</td><td>${d.caminhoes}</td><td>${d.oficina}</td><td>${sla}</td></tr>`;
+      })
+      .join("") || `<tr><td colspan="6">Sem dados por processo.</td></tr>`;
 
-    const porProc = {};
-    filtrados.forEach(r => {
-      const p = r.proc || "OUTROS";
-      if (!porProc[p]) porProc[p] = { total: 0, ativas: 0, oficina: 0, feriasMob: 0, colab: 0 };
-      porProc[p].total += 1;
-      porProc[p].ativas += r.ativo;
-      porProc[p].oficina += r.oficina;
-      porProc[p].feriasMob += (r.ferias + r.mob);
-      porProc[p].colab += r.qtdColab;
-    });
+    const htmlDoc = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Relatório PDF Ellca</title>
+      <style>
+        body { font-family: Arial, sans-serif; color: #0f172a; margin: 24px; font-size: 12px; }
+        h1 { font-size: 18px; margin: 0 0 4px; color: #0f172a; }
+        .sub { color: #475569; font-size: 11px; margin-bottom: 14px; }
+        .box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 12px; margin-bottom: 14px; line-height: 1.5; }
+        h2 { font-size: 13px; color: #1e3a8a; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px; margin: 14px 0 8px; }
+        table { width: 100%; border-collapse: collapse; font-size: 11px; margin-bottom: 12px; }
+        th { background: #1e3a8a; color: #fff; text-align: left; padding: 6px 8px; }
+        td { border: 1px solid #cbd5e1; padding: 5px 8px; }
+      </style></head><body>
+      <h1>ELLCA — Relatório Executivo de Estrutura e Caminhões</h1>
+      <div class="sub">Emitido em: ${agoraStr} · ${escopoTexto} · Fonte: ${fonteDescricao}</div>
+      <div class="box"><strong>Sobre o Painel & Resumo:</strong> ${situacaoDashboardTexto}</div>
+      <div class="box"><strong>Situação dos Caminhões:</strong> ${situacaoCaminhoesTexto}</div>
+      <h2>Caminhões por Tipo</h2>
+      <table><thead><tr><th>Tipo</th><th>Total</th><th>Ativos</th><th>Oficina</th><th>Férias/Mob.</th></tr></thead><tbody>${rowsCam}</tbody></table>
+      <h2>Desempenho por Processo</h2>
+      <table><thead><tr><th>Processo</th><th>Total</th><th>Ativas</th><th>Caminhões</th><th>Oficina</th><th>Prontidão</th></tr></thead><tbody>${rowsProc}</tbody></table>
+      <script>window.onload = function(){ setTimeout(function(){ window.print(); }, 180); };<\/script>
+    </body></html>`;
 
-    const linhasProc = Object.entries(porProc).sort((a, b) => b[1].total - a[1].total).map(([proc, d]) => {
-      const sla = d.total > 0 ? `${((d.ativas / d.total) * 100).toFixed(1)}%` : "0.0%";
-      return [proc, d.total, d.ativas, d.oficina, d.feriasMob, d.colab, sla];
-    });
+    const blob = new Blob([htmlDoc], { type: "text/html;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const win = window.open(url, "_blank");
+    if (!win) {
+      prepararEImprimirRelatorio();
+    }
+    setTimeout(() => URL.revokeObjectURL(url), 15000);
+  }
 
-    if (typeof doc.autoTable === "function") {
-      doc.autoTable({
-        startY: 33,
-        head: [["Processo", "Total", "Ativas", "Oficina", "Férias/Mob.", "Efetivo Est.", "Prontidão (SLA)"]],
-        body: linhasProc,
-        styles: { fontSize: 8, cellPadding: 2 },
-        headStyles: { fillColor: [29, 78, 216], textColor: 255 },
-        margin: { left: 12, right: 12 }
-      });
-
-      const linhasEquipes = filtrados.slice(0, 80).map(r => [
-        r.dt,
-        r.proc,
-        r.sup,
-        r.eq,
-        r.veic,
-        r.equip,
-        r.estEq,
-        r.qtdColab,
-        r.statusKey
-      ]);
-
-      doc.autoTable({
-        startY: (doc.lastAutoTable ? doc.lastAutoTable.finalY + 6 : 80),
-        head: [["Data", "Processo", "Supervisor", "Equipe", "Veículo", "Equipamento", "Estrutura", "Efetivo", "Status"]],
-        body: linhasEquipes,
-        styles: { fontSize: 7.5, cellPadding: 1.8 },
-        headStyles: { fillColor: [15, 23, 42], textColor: 255 },
-        margin: { left: 12, right: 12 }
-      });
+  function gerarRelatorioPdf() {
+    const resumo = construirResumoExecutivoDados();
+    if (!resumo.lista.length && !registros.length) {
+      alert("Não há dados disponíveis para gerar o relatório em PDF.");
+      return;
     }
 
-    doc.save(`relatorio_estrutura_operacional_ellca_${new Date().toISOString().slice(0, 10)}.pdf`);
+    const jspdfRoot = window.jspdf || window.jsPDF;
+    const JsPdfCtor = (jspdfRoot && jspdfRoot.jsPDF) ? jspdfRoot.jsPDF : (typeof window.jsPDF === "function" ? window.jsPDF : null);
+
+    if (!JsPdfCtor) {
+      gerarRelatorioPdfFallbackHtml(resumo);
+      return;
+    }
+
+    try {
+      const doc = new JsPdfCtor({ orientation: "portrait", unit: "mm", format: "a4" });
+      const { estado, escopoTexto, fonteDescricao, situacaoDashboardTexto, situacaoCaminhoesTexto, porTipoCaminhao, porProcesso, porSupervisor } = resumo;
+      const agoraStr = new Date().toLocaleString("pt-BR");
+
+      // Cabeçalho
+      doc.setFillColor(15, 23, 42);
+      doc.rect(0, 0, 210, 26, "F");
+      doc.setTextColor(255, 255, 255);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(13);
+      doc.text("ELLCA — RELATÓRIO EXECUTIVO DE ESTRUTURA E CAMINHÕES", 12, 11);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(8.5);
+      doc.text(`Emitido em: ${agoraStr}  |  Meta SLA: ${META_SLA_PCT.toFixed(1)}%  |  ${fonteDescricao}`, 12, 17.5);
+      doc.text(`Recorte: ${escopoTexto.slice(0, 115)}`, 12, 22.5);
+
+      let cursorY = 33;
+      doc.setTextColor(15, 23, 42);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(10.5);
+      doc.text("1. Sobre o Site, o Dashboard e Panorama Atual", 12, cursorY);
+      cursorY += 5;
+
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(9);
+      const introLines = doc.splitTextToSize(
+        `O portal da Ellca centraliza módulos operacionais e este painel monitora a Estrutura Operacional (aba 'Estrutura Processo') com filtros ativos, análise por processo/supervisor, simulador e exportações. ${situacaoDashboardTexto}`,
+        186
+      );
+      doc.text(introLines, 12, cursorY);
+      cursorY += introLines.length * 4.3 + 4;
+
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(10.5);
+      doc.text("2. Situação dos Caminhões", 12, cursorY);
+      cursorY += 5;
+
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(9);
+      const camLines = doc.splitTextToSize(situacaoCaminhoesTexto, 186);
+      doc.text(camLines, 12, cursorY);
+      cursorY += camLines.length * 4.3 + 3;
+
+      const temAutoTable = typeof doc.autoTable === "function" || (typeof window.jspdfAutoTable === "function");
+
+      const camRows = Object.entries(porTipoCaminhao)
+        .sort((a, b) => b[1].total - a[1].total)
+        .map(([tipo, d]) => {
+          const pct = d.total > 0 ? `${((d.ativos / d.total) * 100).toFixed(1)}%` : "0.0%";
+          return [tipo, String(d.total), String(d.ativos), String(d.oficina), String(d.outrosIndisp), pct];
+        });
+
+      const procRows = Object.entries(porProcesso)
+        .sort((a, b) => b[1].total - a[1].total)
+        .map(([proc, d]) => {
+          const sla = d.total > 0 ? `${((d.ativas / d.total) * 100).toFixed(1)}%` : "0.0%";
+          return [proc, String(d.total), String(d.ativas), String(d.caminhoes), String(d.oficina), String(d.feriasMob), String(d.colabAtivos), sla];
+        });
+
+      const supRows = Object.entries(porSupervisor)
+        .sort((a, b) => b[1].total - a[1].total)
+        .map(([sup, d]) => {
+          const disp = d.total > 0 ? `${((d.ativas / d.total) * 100).toFixed(1)}%` : "0.0%";
+          return [sup, String(d.total), String(d.ativas), String(d.caminhoes), String(d.oficina), String(d.feriasMob), disp];
+        });
+
+      if (temAutoTable) {
+        const runTable = (opts) => typeof doc.autoTable === "function" ? doc.autoTable(opts) : window.jspdfAutoTable(doc, opts);
+
+        runTable({
+          startY: cursorY,
+          head: [["Tipo de Caminhão", "Total", "Ativos", "Oficina", "Férias/Mob.", "% Ativo"]],
+          body: camRows.length ? camRows : [["Nenhum caminhão no recorte", "-", "-", "-", "-", "-"]],
+          styles: { fontSize: 8, cellPadding: 2 },
+          headStyles: { fillColor: [2, 132, 199], textColor: 255 },
+          margin: { left: 12, right: 12 }
+        });
+
+        runTable({
+          startY: (doc.lastAutoTable ? doc.lastAutoTable.finalY + 7 : cursorY + 25),
+          head: [["Processo", "Total Eq.", "Ativas", "Caminhões", "Oficina", "Férias/Mob.", "Efetivo", "Prontidão"]],
+          body: procRows.length ? procRows : [["Sem dados", "-", "-", "-", "-", "-", "-", "-"]],
+          styles: { fontSize: 8, cellPadding: 2 },
+          headStyles: { fillColor: [30, 58, 138], textColor: 255 },
+          margin: { left: 12, right: 12 }
+        });
+
+        runTable({
+          startY: (doc.lastAutoTable ? doc.lastAutoTable.finalY + 7 : cursorY + 60),
+          head: [["Supervisor", "Total Eq.", "Ativas", "Caminhões", "Oficina", "Férias/Mob.", "% Ativa"]],
+          body: supRows.length ? supRows : [["Sem dados", "-", "-", "-", "-", "-", "-"]],
+          styles: { fontSize: 8, cellPadding: 2 },
+          headStyles: { fillColor: [15, 23, 42], textColor: 255 },
+          margin: { left: 12, right: 12 }
+        });
+      } else {
+        // Fallback vetorial caso o plugin autoTable não tenha carregado
+        cursorY += 4;
+        doc.setFont("helvetica", "bold");
+        doc.text("Resumo por Processo:", 12, cursorY);
+        cursorY += 5;
+        doc.setFont("helvetica", "normal");
+        procRows.slice(0, 12).forEach(r => {
+          if (cursorY > 275) { doc.addPage(); cursorY = 16; }
+          doc.text(`${r[0]} — Total: ${r[1]} | Ativas: ${r[2]} | Caminhões: ${r[3]} | Oficina: ${r[4]} | Prontidão: ${r[7]}`, 12, cursorY);
+          cursorY += 4.5;
+        });
+      }
+
+      doc.save(`relatorio_estrutura_caminhoes_ellca_${new Date().toISOString().slice(0, 10)}.pdf`);
+    } catch (err) {
+      console.error("Erro ao gerar PDF com jsPDF:", err);
+      gerarRelatorioPdfFallbackHtml(resumo);
+    }
   }
 
   function configurarSimulador() {
@@ -3649,7 +4113,7 @@
     document.getElementById("drawerBackdrop").addEventListener("click", fecharDrawers);
 
     document.getElementById("btnImprimirRelatorio").addEventListener("click", () => {
-      window.print();
+      prepararEImprimirRelatorio();
     });
 
     document.getElementById("btnBaixarPdf").addEventListener("click", gerarRelatorioPdf);

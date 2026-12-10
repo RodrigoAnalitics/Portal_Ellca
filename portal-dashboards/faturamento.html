@@ -242,8 +242,9 @@
     }
 
     .brand-logo img {
-      height: 28px;
+      height: 30px;
       width: auto;
+      object-fit: contain;
     }
 
     .brand-fallback {
@@ -1712,8 +1713,8 @@
           <p><strong>Gap:</strong> Diferença financeira entre Previsto e Realizado (valores negativos/verdes indicam superávit).<br><strong>Projeção:</strong> Ritmo médio diário extrapolado para todos os dias úteis do mês.</p>
         </div>
         <div class="guide-item-card">
-          <h4><i class="fa-solid fa-file-pdf"></i> Relatório Executivo em Nova Aba</h4>
-          <p>O botão <strong>Gerar Relatório</strong> abre o relatório executivo completo em uma nova aba com visual limpo, maior respiro entre seções e opções diretas para <strong>Baixar PDF</strong> ou <strong>Imprimir</strong>.</p>
+          <h4><i class="fa-solid fa-file-pdf"></i> Relatório Executivo em Página Única A4</h4>
+          <p>O botão <strong>Gerar Relatório</strong> abre o relatório executivo consolidado ajustado para <strong>1 página A4</strong> com opções diretas para <strong>Baixar PDF</strong> ou <strong>Imprimir</strong>.</p>
         </div>
       </div>
 
@@ -1754,7 +1755,7 @@
       <header class="top-navbar">
         <div class="nav-brand-side">
           <a href="home.html" class="brand-logo" title="Ellca">
-            <img src="img/logo_ellca.png" alt="Logo Ellca"
+            <img src="../logo_ellca.png" alt="Logo Ellca"
                  onload="this.style.display='block'; document.getElementById('logoFallback').style.display='none';"
                  onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='inline-flex';" />
             <span id="logoFallback" class="brand-fallback">
@@ -1818,7 +1819,7 @@
           <i class="fa-solid fa-rotate"></i> ATUALIZAR
         </button>
 
-        <button type="button" class="hero-btn pdf-solid" id="btnGerarRelatorioExec" title="Abrir relatório executivo completo em outra aba com opção de baixar ou imprimir">
+        <button type="button" class="hero-btn pdf-solid" id="btnGerarRelatorioExec" title="Abrir relatório executivo completo em página única A4">
           <i class="fa-solid fa-file-lines"></i> GERAR RELATÓRIO
         </button>
 
@@ -2320,7 +2321,7 @@
           <div class="table-wrap">
             <div class="table-watermark" aria-hidden="true">
               <div class="table-watermark-inner">
-                <img src="img/logo_ellca.png" alt=""
+                <img src="../logo_ellca.png" alt=""
                      onload="this.style.display='block'; this.nextElementSibling.style.display='none';"
                      onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
                 <span class="table-watermark-fallback">ELLCA</span>
@@ -2367,6 +2368,7 @@
   const API_URL = "https://script.google.com/macros/s/AKfycbwhFjFhTamq91OcNe2nuK8T_qQQgBD5Eu_rrpeVBlz59kA-i21G5ZIM53Nyu7bORKDw/exec";
   const PLANILHA_EDIT_URL = "https://docs.google.com/spreadsheets/d/1ubU0AoJJBgZ0gxreF0_XSK_-AhYgz003id5Vg1AMbpk/edit?gid=0#gid=0";
   const PLANILHA_EXPORT_URL = "";
+  const LOGO_EMPRESA_CAMINHO = "../logo_ellca.png";
 
   const FOTOS_SUPERVISORES = {};
 
@@ -2807,8 +2809,7 @@
   setInterval(atualizarRelogioAoVivo, 30000);
 
   /* ============================================================================
-     RELATÓRIO EXECUTIVO EM OUTRA ABA — COM RESPIRO VISUAL, MAIS INFORMAÇÕES,
-     BOTÃO DE BAIXAR PDF E BOTÃO DE IMPRIMIR
+     RELATÓRIO EXECUTIVO EM OUTRA ABA — COMPACTADO PARA CABER EM 1 ÚNICA PÁGINA A4
      ============================================================================ */
   function resumirFiltroSelecionado(campo, rotuloTodos) {
     const st = multiFiltros[campo];
@@ -2818,8 +2819,8 @@
     const nomes = st.disponiveis
       .filter(o => st.selecionados.has(String(o.valor)))
       .map(o => o.rotulo);
-    if (nomes.length <= 5) return nomes.join(", ");
-    return `${nomes.slice(0, 4).join(", ")} (+${nomes.length - 4})`;
+    if (nomes.length <= 4) return nomes.join(", ");
+    return `${nomes.slice(0, 3).join(", ")} (+${nomes.length - 3})`;
   }
 
   function gerarDocumentoRelatorioCompleto() {
@@ -2833,12 +2834,12 @@
     const dataHoraEmissao = `${agora.toLocaleDateString("pt-BR")} às ${agora.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}`;
     const dataIso = agora.toISOString().slice(0, 10);
 
-    const filtroProc = resumirFiltroSelecionado("processo", "Todos os Processos");
-    const filtroAno = resumirFiltroSelecionado("ano", "Todos os Anos");
-    const filtroMes = resumirFiltroSelecionado("mes", "Todos os Meses");
-    const filtroData = resumirFiltroSelecionado("data", "Todas as Datas do Período");
-    const filtroSup = resumirFiltroSelecionado("supervisor", "Todos os Supervisores");
-    const filtroTipo = resumirFiltroSelecionado("tipo", "Todos os Tipos");
+    const filtroProc = resumirFiltroSelecionado("processo", "Todos");
+    const filtroAno = resumirFiltroSelecionado("ano", "Todos");
+    const filtroMes = resumirFiltroSelecionado("mes", "Todos");
+    const filtroData = resumirFiltroSelecionado("data", "Todas as Datas");
+    const filtroSup = resumirFiltroSelecionado("supervisor", "Todos");
+    const filtroTipo = resumirFiltroSelecionado("tipo", "Todos");
     const buscaTxt = document.getElementById("buscaRapida").value.trim();
 
     const diasRestantes = Math.max(diasUteis - diasTrabalhados, 0);
@@ -2956,6 +2957,9 @@
     const eqAcimaMeta = ordenadas.filter(e => e.previsto > 0 && e.aderencia >= 100).length;
     const eqAbaixoMeta = ordenadas.filter(e => e.previsto > 0 && e.aderencia < 100).length;
 
+    // Ajuste dinâmico da densidade caso existam muitas equipes para caber em 1 A4
+    const modoUltraCompacto = ordenadas.length > 18;
+
     const linhasEq = ordenadas.map((e, idx) => {
       const aderTxt = e.previsto > 0 ? `${e.aderencia.toFixed(1).replace(".", ",")}%` : "—";
       const corAder = e.previsto <= 0 ? "#475569" : (e.aderencia >= 100 ? "#047857" : "#be123c");
@@ -2983,9 +2987,10 @@
     const topEq = [...listaEquipes].sort((a, b) => b.realizado - a.realizado)[0];
     const menorAder = [...listaEquipes].filter(e => e.previsto > 0).sort((a, b) => a.aderencia - b.aderencia)[0];
     const nomeTop = topEq ? `${topEq.equipe} (${fmtBRL(topEq.realizado)})` : "Sem destaque";
-    const nomeFoco = menorAder ? `${menorAder.equipe} (${menorAder.aderencia.toFixed(1).replace(".", ",")}% do previsto)` : "Equipes equilibradas";
+    const nomeFoco = menorAder ? `${menorAder.equipe} (${menorAder.aderencia.toFixed(1).replace(".", ",")}% do prev.)` : "Equipes equilibradas";
 
-    const logoAbsoluta = new URL("img/logo_ellca.png", window.location.href).href;
+    // Resolve o caminho ../logo_ellca.png para URL absoluta válida na nova aba
+    const logoAbsoluta = new URL(LOGO_EMPRESA_CAMINHO, window.location.href).href;
 
     return `<!DOCTYPE html>
 <html lang="pt-BR">
@@ -3001,7 +3006,7 @@
   <style>
     @page {
       size: A4 portrait;
-      margin: 12mm;
+      margin: 6mm;
     }
 
     * {
@@ -3017,45 +3022,45 @@
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background: #e2e8f0;
       color: #0f172a;
-      line-height: 1.5;
-      padding-bottom: 48px;
+      line-height: 1.25;
+      padding-bottom: 24px;
     }
 
-    /* BARRA FIXA DE AÇÕES (NÃO SAI NA IMPRESSÃO NEM NO PDF) */
+    /* BARRA FIXA DE AÇÕES (OCULTA NA IMPRESSÃO E NO PDF) */
     .report-action-bar {
       position: sticky;
       top: 0;
       z-index: 1000;
       background: #0f172a;
       color: #f8fafc;
-      padding: 12px 24px;
+      padding: 10px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       box-shadow: 0 6px 24px rgba(15, 23, 42, 0.25);
     }
 
     .bar-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .bar-badge {
       background: rgba(16, 185, 129, 0.2);
       border: 1px solid rgba(52, 211, 153, 0.45);
       color: #6ee7b7;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
       letter-spacing: 0.4px;
     }
 
     .bar-title {
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       color: #f8fafc;
     }
@@ -3063,42 +3068,34 @@
     .bar-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
     .action-btn {
       border: none;
-      border-radius: 9px;
-      padding: 9px 16px;
-      font-size: 12px;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 11.5px;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       transition: all 0.18s ease;
     }
 
-    .action-btn:hover {
-      transform: translateY(-1px);
-    }
-
-    .action-btn:disabled {
-      opacity: 0.65;
-      cursor: wait;
-    }
+    .action-btn:hover { transform: translateY(-1px); }
+    .action-btn:disabled { opacity: 0.65; cursor: wait; }
 
     .btn-download-pdf {
       background: linear-gradient(135deg, #be123c, #e11d48);
       color: #ffffff;
-      box-shadow: 0 4px 14px rgba(225, 29, 72, 0.35);
     }
 
     .btn-print-page {
       background: linear-gradient(135deg, #047857, #10b981);
       color: #ffffff;
-      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
     }
 
     .btn-close-tab {
@@ -3107,80 +3104,99 @@
       border: 1px solid rgba(255, 255, 255, 0.18);
     }
 
-    /* FOLHA DO RELATÓRIO COM RESPIRO GENEROSO */
+    /* FOLHA A4 ÚNICA (210mm x 297mm) */
     .report-sheet {
-      max-width: 1040px;
-      margin: 26px auto;
+      width: 198mm;
+      max-width: 100%;
+      margin: 14px auto;
       background: #ffffff;
-      border-radius: 14px;
-      padding: 36px 40px;
-      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.12);
+      border-radius: 8px;
+      padding: ${modoUltraCompacto ? "10px 12px" : "13px 16px"};
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.14);
     }
 
     .rep-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 20px;
-      padding: 18px 22px;
-      margin-bottom: 20px;
-      border-radius: 12px;
+      gap: 12px;
+      padding: ${modoUltraCompacto ? "8px 12px" : "10px 14px"};
+      margin-bottom: ${modoUltraCompacto ? "7px" : "9px"};
+      border-radius: 8px;
       background: linear-gradient(135deg, #064e3b 0%, #047857 58%, #059669 100%);
       color: #ffffff;
-      border-bottom: 4px solid #10b981;
+      border-bottom: 2.5px solid #10b981;
     }
 
     .rep-brand-box {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 10px;
     }
 
-    .rep-brand-box img {
-      height: 36px;
+    .rep-logo-pill {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 4px 8px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .rep-logo-pill img {
+      height: ${modoUltraCompacto ? "24px" : "28px"};
       width: auto;
+      object-fit: contain;
+      display: block;
     }
 
     .rep-title {
-      font-size: 17px;
+      font-size: ${modoUltraCompacto ? "12.5px" : "13.5px"};
       font-weight: 900;
       color: #ffffff;
       letter-spacing: -0.2px;
       text-transform: uppercase;
-      line-height: 1.25;
+      line-height: 1.15;
     }
 
     .rep-sub {
-      font-size: 11.5px;
+      font-size: 9px;
       color: #d1fae5;
-      margin-top: 3px;
+      margin-top: 2px;
     }
 
     .rep-meta-right {
       text-align: right;
-      font-size: 11px;
+      font-size: 8.5px;
       color: #ecfdf5;
-      line-height: 1.55;
+      line-height: 1.35;
       flex-shrink: 0;
-      background: rgba(4, 6, 11, 0.28);
-      padding: 10px 14px;
-      border-radius: 9px;
-      border: 1px solid rgba(167, 243, 208, 0.4);
+      background: rgba(4, 6, 11, 0.26);
+      padding: 5px 9px;
+      border-radius: 6px;
+      border: 1px solid rgba(167, 243, 208, 0.35);
     }
 
-    /* PARÂMETROS E FILTROS */
+    /* PARÂMETROS E FILTROS COMPACTOS */
     .rep-filters-card {
       background: #f8fafc;
       border: 1px solid #cbd5e1;
-      border-left: 4px solid #047857;
-      border-radius: 10px;
-      padding: 14px 18px;
-      margin-bottom: 22px;
+      border-left: 3px solid #047857;
+      border-radius: 6px;
+      padding: 5px 10px;
+      margin-bottom: ${modoUltraCompacto ? "7px" : "9px"};
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px 18px;
-      font-size: 11.5px;
+      gap: 3px 12px;
+      font-size: 8.5px;
       color: #334155;
+    }
+
+    .rep-filter-item {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .rep-filter-item strong {
@@ -3188,23 +3204,23 @@
       font-weight: 800;
     }
 
-    /* GRID DE 8 INDICADORES EXECUTIVOS */
+    /* GRID DE 8 INDICADORES EXECUTIVOS COMPACTOS */
     .rep-kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      margin-bottom: 24px;
+      gap: ${modoUltraCompacto ? "6px" : "8px"};
+      margin-bottom: ${modoUltraCompacto ? "7px" : "9px"};
     }
 
     .rep-kpi-card {
       border: 1px solid #cbd5e1;
-      border-top: 3.5px solid #047857;
-      border-radius: 10px;
-      padding: 13px 15px;
+      border-top: 2.5px solid #047857;
+      border-radius: 6px;
+      padding: ${modoUltraCompacto ? "5px 8px" : "6px 9px"};
       background: #f8fafc;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 2px;
     }
 
     .rep-kpi-card.accent-emerald {
@@ -3223,79 +3239,79 @@
     }
 
     .rep-kpi-lbl {
-      font-size: 10.5px;
+      font-size: 7.8px;
       font-weight: 800;
       text-transform: uppercase;
       color: #475569;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.2px;
     }
 
     .rep-kpi-val {
-      font-size: 18px;
+      font-size: ${modoUltraCompacto ? "12px" : "13px"};
       font-weight: 900;
       color: #0f172a;
-      line-height: 1.2;
+      line-height: 1.15;
       font-variant-numeric: tabular-nums;
     }
 
     .rep-kpi-sub {
-      font-size: 11px;
+      font-size: 7.8px;
       color: #475569;
-      line-height: 1.35;
+      line-height: 1.2;
     }
 
     /* SÍNTESE GERENCIAL (3 BLOCOS) */
     .rep-insights-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      margin-bottom: 26px;
+      gap: ${modoUltraCompacto ? "6px" : "8px"};
+      margin-bottom: ${modoUltraCompacto ? "7px" : "9px"};
     }
 
     .rep-insight-box {
       background: #f0fdf4;
       border: 1px solid #bbf7d0;
-      border-left: 4px solid #059669;
-      border-radius: 9px;
-      padding: 13px 15px;
-      font-size: 11.5px;
-      line-height: 1.55;
+      border-left: 3px solid #059669;
+      border-radius: 6px;
+      padding: ${modoUltraCompacto ? "5px 8px" : "6px 9px"};
+      font-size: 8.2px;
+      line-height: 1.32;
       color: #1e293b;
     }
 
     .rep-insight-title {
-      font-size: 11px;
+      font-size: 8px;
       font-weight: 800;
       text-transform: uppercase;
       color: #065f46;
-      margin-bottom: 6px;
+      margin-bottom: 2px;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
     }
 
-    /* TÍTULOS DE SEÇÃO COM RESPIRO */
+    /* TÍTULOS DE SEÇÃO COMPACTOS */
     .rep-section-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin: 26px 0 12px 0;
-      padding: 8px 14px;
+      margin: ${modoUltraCompacto ? "6px 0 4px 0" : "8px 0 5px 0"};
+      padding: 3px 8px;
       background: #ecfdf5;
-      border-left: 4px solid #047857;
-      border-radius: 0 8px 8px 0;
+      border-left: 3px solid #047857;
+      border-radius: 0 5px 5px 0;
     }
 
     .rep-section-title {
-      font-size: 12.5px;
+      font-size: 9px;
       font-weight: 800;
       text-transform: uppercase;
       color: #064e3b;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.25px;
     }
 
     .rep-section-meta {
-      font-size: 11px;
+      font-size: 8px;
       font-weight: 700;
       color: #047857;
     }
@@ -3303,36 +3319,38 @@
     .rep-two-tables {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 18px;
-      margin-bottom: 10px;
+      gap: 8px;
+      margin-bottom: 2px;
     }
 
-    /* TABELAS COM ESPAÇAMENTO CONFORTÁVEL */
+    /* TABELAS AJUSTADAS PARA PÁGINA ÚNICA A4 */
     .rep-table {
       width: 100%;
       border-collapse: collapse;
-      margin-bottom: 18px;
-      font-size: 11px;
+      margin-bottom: ${modoUltraCompacto ? "4px" : "6px"};
+      font-size: ${modoUltraCompacto ? "7.2px" : "7.8px"};
       font-variant-numeric: tabular-nums;
     }
 
     .rep-table th {
       background: #064e3b;
       color: #ffffff;
-      padding: 9px 10px;
+      padding: ${modoUltraCompacto ? "3px 4px" : "4px 5px"};
       text-align: left;
       font-weight: 700;
-      font-size: 10px;
+      font-size: ${modoUltraCompacto ? "6.8px" : "7.3px"};
       text-transform: uppercase;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.15px;
       border: 1px solid #064e3b;
+      white-space: nowrap;
     }
 
     .rep-table td {
-      padding: 8px 10px;
+      padding: ${modoUltraCompacto ? "2.2px 4px" : "3px 5px"};
       border: 1px solid #cbd5e1;
       color: #0f172a;
       background: #ffffff;
+      white-space: nowrap;
     }
 
     .rep-table tr:nth-child(even) td {
@@ -3343,71 +3361,61 @@
       background: #d1fae5;
       color: #064e3b;
       font-weight: 900;
-      padding: 10px;
-      border-top: 2px solid #047857;
-      border-bottom: 2px solid #047857;
+      padding: ${modoUltraCompacto ? "3.5px 4px" : "4.5px 5px"};
+      border-top: 1.5px solid #047857;
+      border-bottom: 1.5px solid #047857;
     }
 
     .rep-num { text-align: right !important; }
     .rep-center { text-align: center !important; }
 
-    /* ASSINATURAS E RODAPÉ */
+    /* ASSINATURAS E RODAPÉ COMPACTOS */
     .rep-signatures {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 48px;
-      margin-top: 42px;
-      padding-top: 14px;
+      gap: 36px;
+      margin-top: ${modoUltraCompacto ? "14px" : "18px"};
+      padding-top: 4px;
     }
 
     .rep-sign-line {
-      border-top: 1.5px solid #334155;
-      padding-top: 8px;
+      border-top: 1px solid #334155;
+      padding-top: 4px;
       text-align: center;
-      font-size: 11.5px;
+      font-size: 8.5px;
       font-weight: 700;
       color: #1e293b;
     }
 
     .rep-footer-note {
-      margin-top: 24px;
-      padding-top: 12px;
+      margin-top: 8px;
+      padding-top: 5px;
       border-top: 1px solid #e2e8f0;
       display: flex;
       justify-content: space-between;
-      font-size: 10.5px;
+      font-size: 8px;
       color: #64748b;
     }
 
     @media print {
-      body {
+      html, body {
+        width: 210mm;
+        height: 297mm;
         background: #ffffff !important;
         padding: 0 !important;
+        margin: 0 !important;
       }
       .report-action-bar {
         display: none !important;
       }
       .report-sheet {
+        width: 100% !important;
         max-width: 100% !important;
         margin: 0 !important;
         padding: 0 !important;
         box-shadow: none !important;
         border-radius: 0 !important;
       }
-      .rep-section-header,
-      .rep-kpi-card,
-      .rep-insight-box,
-      .rep-signatures {
-        break-inside: avoid;
-      }
-    }
-
-    @media (max-width: 860px) {
-      .report-sheet { padding: 20px 18px; margin: 12px; }
-      .rep-kpi-grid { grid-template-columns: repeat(2, 1fr); }
-      .rep-insights-grid,
-      .rep-filters-card,
-      .rep-two-tables { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -3416,13 +3424,13 @@
   <!-- BARRA SUPERIOR FIXA COM AÇÕES DE BAIXAR E IMPRIMIR -->
   <div class="report-action-bar">
     <div class="bar-left">
-      <span class="bar-badge"><i class="fa-solid fa-file-lines"></i> VISUALIZAÇÃO DE RELATÓRIO</span>
+      <span class="bar-badge"><i class="fa-solid fa-file-lines"></i> PÁGINA ÚNICA A4</span>
       <span class="bar-title">Faturamento Gerencial — Previsto vs. Realizado (ELLCA)</span>
     </div>
 
     <div class="bar-actions">
       <button type="button" class="action-btn btn-download-pdf" id="btnDownloadReportPdf">
-        <i class="fa-solid fa-file-pdf"></i> BAIXAR PDF
+        <i class="fa-solid fa-file-pdf"></i> BAIXAR PDF (1 PÁGINA A4)
       </button>
       <button type="button" class="action-btn btn-print-page" onclick="window.print()">
         <i class="fa-solid fa-print"></i> IMPRIMIR
@@ -3433,12 +3441,14 @@
     </div>
   </div>
 
-  <!-- FOLHA DO RELATÓRIO -->
+  <!-- FOLHA DO RELATÓRIO A4 -->
   <main class="report-sheet" id="reportPrintableArea">
 
     <header class="rep-header">
       <div class="rep-brand-box">
-        <img src="${logoAbsoluta}" alt="ELLCA" crossorigin="anonymous" onerror="this.style.display='none';" />
+        <div class="rep-logo-pill">
+          <img src="${logoAbsoluta}" alt="Logo ELLCA" crossorigin="anonymous" onerror="this.parentElement.style.display='none';" />
+        </div>
         <div>
           <div class="rep-title">Relatório Executivo de Faturamento Gerencial</div>
           <div class="rep-sub">ELLCA Engenharia • Análise Consolidada de Receita, Ritmo Linear, Supervisão e Produtividade</div>
@@ -3446,8 +3456,8 @@
       </div>
       <div class="rep-meta-right">
         <div><strong>Emissão:</strong> ${dataHoraEmissao}</div>
-        <div><strong>Dias Trabalhados:</strong> ${diasTrabalhados} de ${diasUteis} dias úteis (${diasRestantes} restantes)</div>
-        <div><strong>Equipes no Recorte:</strong> ${listaEquipes.length} (${eqAcimaMeta} na meta • ${eqAbaixoMeta} em atenção)</div>
+        <div><strong>Dias Trabalhados:</strong> ${diasTrabalhados} de ${diasUteis} dias úteis (${diasRestantes} rest.)</div>
+        <div><strong>Equipes:</strong> ${listaEquipes.length} (${eqAcimaMeta} na meta • ${eqAbaixoMeta} em atenção)</div>
       </div>
     </header>
 
@@ -3470,7 +3480,7 @@
       </div>
 
       <div class="rep-kpi-card">
-        <div class="rep-kpi-lbl">2. Previsto Linear no Período</div>
+        <div class="rep-kpi-lbl">2. Previsto Linear Período</div>
         <div class="rep-kpi-val">${fmtBRL(totalPrevisto)}</div>
         <div class="rep-kpi-sub">Meta proporcional a ${diasTrabalhados} dias trab.</div>
       </div>
@@ -3506,9 +3516,9 @@
       </div>
 
       <div class="rep-kpi-card accent-amber">
-        <div class="rep-kpi-lbl">8. Ritmo Necessário (Restante)</div>
+        <div class="rep-kpi-lbl">8. Ritmo Necessário (Rest.)</div>
         <div class="rep-kpi-val" style="color:#b45309;">${diasRestantes > 0 ? fmtBRL(ritmoDiarioNecessario) : "Encerrado"}</div>
-        <div class="rep-kpi-sub">${diasRestantes > 0 ? `Por dia nos ${diasRestantes} dias úteis restantes` : "Todos os dias úteis concluídos"}</div>
+        <div class="rep-kpi-sub">${diasRestantes > 0 ? `Por dia nos ${diasRestantes} dias úteis rest.` : "Todos os dias úteis concluídos"}</div>
       </div>
     </section>
 
@@ -3516,17 +3526,17 @@
     <section class="rep-insights-grid">
       <div class="rep-insight-box">
         <div class="rep-insight-title"><i class="fa-solid fa-chart-line"></i> Ritmo &amp; Projeção</div>
-        <div>Com <strong>${diasTrabalhados}/${diasUteis}</strong> dias úteis trabalhados, a operação alcançou <strong>${pctPrevisto.toFixed(1).replace(".", ",")}%</strong> do previsto (${fmtBRL(totalRealizado)} vs ${fmtBRL(totalPrevisto)}), projetando fechamento em <strong>${fmtBRL(projecaoMensal)}</strong>.</div>
+        <div>Com <strong>${diasTrabalhados}/${diasUteis}</strong> dias úteis, o realizado atingiu <strong>${pctPrevisto.toFixed(1).replace(".", ",")}%</strong> do previsto (${fmtBRL(totalRealizado)} vs ${fmtBRL(totalPrevisto)}), projetando fechamento em <strong>${fmtBRL(projecaoMensal)}</strong>.</div>
       </div>
 
       <div class="rep-insight-box">
         <div class="rep-insight-title"><i class="fa-solid fa-bullseye"></i> Alocação &amp; Foco</div>
-        <div>Maior volume de receita registrado na equipe <strong>${nomeTop}</strong>. Maior oportunidade de recuperação identificada em <strong>${nomeFoco}</strong>.</div>
+        <div>Maior volume de receita na equipe <strong>${nomeTop}</strong>. Maior oportunidade de recuperação identificada em <strong>${nomeFoco}</strong>.</div>
       </div>
 
       <div class="rep-insight-box">
         <div class="rep-insight-title"><i class="fa-solid fa-scale-balanced"></i> Balanço de Equipes</div>
-        <div>Do total de <strong>${listaEquipes.length}</strong> equipes ativas no período, <strong>${eqAcimaMeta}</strong> operam acima ou igual a 100% do previsto e <strong>${eqAbaixoMeta}</strong> requerem acompanhamento de produtividade.</div>
+        <div>Das <strong>${listaEquipes.length}</strong> equipes ativas, <strong>${eqAcimaMeta}</strong> operam em ≥100% do previsto e <strong>${eqAbaixoMeta}</strong> requerem acompanhamento de produtividade.</div>
       </div>
     </section>
 
@@ -3546,7 +3556,7 @@
               <th class="rep-num">Meta Mensal</th>
               <th class="rep-num">Previsto</th>
               <th class="rep-num">Realizado</th>
-              <th class="rep-num">Part. %</th>
+              <th class="rep-num">Part.</th>
               <th class="rep-num">% Prev.</th>
               <th class="rep-num">% Meta</th>
             </tr>
@@ -3565,7 +3575,7 @@
               <th class="rep-num">Previsto</th>
               <th class="rep-num">Realizado</th>
               <th class="rep-num">Média/Eq</th>
-              <th class="rep-num">Part. %</th>
+              <th class="rep-num">Part.</th>
               <th class="rep-num">% Prev.</th>
             </tr>
           </thead>
@@ -3652,16 +3662,15 @@
       const btn = this;
       const originalHtml = btn.innerHTML;
       btn.disabled = true;
-      btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> GERANDO PDF...';
+      btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> GERANDO PDF A4...';
 
       const element = document.getElementById("reportPrintableArea");
       const opt = {
-        margin: [10, 10, 10, 10],
+        margin: [5, 5, 5, 5],
         filename: 'relatorio_executivo_faturamento_ellca_${dataIso}.pdf',
         image: { type: 'jpeg', quality: 0.98 },
         html2canvas: { scale: 2, useCORS: true, allowTaint: true, backgroundColor: '#ffffff' },
-        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
-        pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
       };
 
       try {

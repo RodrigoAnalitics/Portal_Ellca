@@ -114,6 +114,42 @@
       --bp-shadow-card: 0 10px 26px rgba(6, 78, 59, 0.08);
     }
 
+    /* Ajustes específicos de elevação, sombras e contraste no Tema Light */
+    :root[data-theme="glacier"] .card-surface:hover {
+      box-shadow: 0 14px 32px rgba(6, 78, 59, 0.13), 0 0 0 1px rgba(5, 150, 105, 0.35);
+    }
+
+    :root[data-theme="glacier"] .multi-select-dropdown {
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.14);
+    }
+
+    :root[data-theme="glacier"] #ellcaModernTooltip {
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.16);
+    }
+
+    :root[data-theme="glacier"] #ellcaHelpPopover {
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18);
+    }
+
+    :root[data-theme="glacier"] .guide-modal-backdrop,
+    :root[data-theme="glacier"] .drawer-backdrop {
+      background: rgba(15, 23, 42, 0.45);
+    }
+
+    :root[data-theme="glacier"] .guide-modal-box {
+      box-shadow: 0 24px 50px rgba(15, 23, 42, 0.22);
+    }
+
+    :root[data-theme="glacier"] .card-surface.state-surplus {
+      border-color: rgba(5, 150, 105, 0.55);
+      box-shadow: var(--bp-shadow-card), inset 0 0 22px rgba(16, 185, 129, 0.07);
+    }
+
+    :root[data-theme="glacier"] .card-surface.state-gap {
+      border-color: rgba(225, 29, 72, 0.48);
+      box-shadow: var(--bp-shadow-card), inset 0 0 22px rgba(225, 29, 72, 0.06);
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -2776,8 +2812,12 @@
   }
 
   (function initTemaSalvo() {
+    const params = new URLSearchParams(window.location.search);
+    const paramTema = (params.get("tema") || params.get("theme") || "").toLowerCase();
     let salvo = "obsidian";
     try { salvo = localStorage.getItem("ellca_faturamento_theme") || "obsidian"; } catch (e) {}
+    if (paramTema === "light" || paramTema === "glacier") salvo = "glacier";
+    else if (paramTema === "dark" || paramTema === "obsidian") salvo = "obsidian";
     aplicarTema(salvo === "glacier" ? "glacier" : "obsidian", false);
   })();
 
@@ -3001,7 +3041,7 @@
     if (!nome) return "";
     if (FOTOS_SUPERVISORES[nome]) return FOTOS_SUPERVISORES[nome];
     const slug = nome
-      .normalize("NFD").replace(/[̀-ͯ]/g, "")
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
       .toLowerCase().trim().replace(/[^a-z0-9]+/g, "_");
     return `img/supervisores/${slug}.jpg`;
   }
@@ -3434,8 +3474,7 @@
         ].map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(";");
       });
 
-      const csv = "﻿" + [cabecalho.join(";"), ...linhas].join("
-");
+      const csv = "\uFEFF" + [cabecalho.join(";"), ...linhas].join("\n");
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");

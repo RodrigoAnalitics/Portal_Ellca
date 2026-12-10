@@ -2823,7 +2823,7 @@
     return `${nomes.slice(0, 3).join(", ")} (+${nomes.length - 3})`;
   }
 
-  function gerarDocumentoRelatorioCompleto() {
+    function gerarDocumentoRelatorioCompleto() {
     const {
       totalMetaMensal, totalPrevisto, totalRealizado, totalDelta,
       pctPrevisto, pctMetaMensal, diasTrabalhados, diasUteis,
@@ -2944,7 +2944,7 @@
         `;
       }).join("");
 
-    // 4. Detalhamento Analítico por Equipe (limitado às 30 primeiras linhas)
+    // 4. Detalhamento Analítico por Equipe
     const ordenadas = [...listaEquipes].sort((a, b) => {
       const va = a[sortColuna];
       const vb = b[sortColuna];
@@ -2956,9 +2956,8 @@
 
     const eqAcimaMeta = ordenadas.filter(e => e.previsto > 0 && e.aderencia >= 100).length;
     const eqAbaixoMeta = ordenadas.filter(e => e.previsto > 0 && e.aderencia < 100).length;
-    const top30Equipes = ordenadas.slice(0, 30);
 
-    const linhasEq = top30Equipes.map((e, idx) => {
+    const linhasEq = ordenadas.map((e, idx) => {
       const aderTxt = e.previsto > 0 ? `${e.aderencia.toFixed(1).replace(".", ",")}%` : "—";
       const corAder = e.previsto <= 0 ? "#475569" : (e.aderencia >= 100 ? "#047857" : "#be123c");
       const corDelta = e.delta <= 0 ? "#047857" : "#be123c";
@@ -3538,10 +3537,10 @@
         <tbody>${linhasSup}</tbody>
       </table>
 
-      <!-- 4. DETALHAMENTO POR EQUIPE (TOP 30 LINHAS) -->
+      <!-- 4. DETALHAMENTO POR EQUIPE -->
       <div class="rep-section-header">
         <span class="rep-section-title">4. Detalhamento Analítico por Equipe</span>
-        <span class="rep-section-meta">Exibindo ${top30Equipes.length} de ${ordenadas.length} equipes</span>
+        <span class="rep-section-meta">${ordenadas.length} equipes listadas</span>
       </div>
       <table class="rep-table">
         <colgroup>
@@ -3559,7 +3558,7 @@
         <tbody>${linhasEq}</tbody>
         <tfoot>
           <tr>
-            <td colspan="6">TOTAL CONSOLIDADO DO PERÍODO (${ordenadas.length} EQUIPES)</td>
+            <td colspan="6">TOTAL CONSOLIDADO DO PERÍODO</td>
             <td class="rep-num">${fmtBRL(totalMetaMensal)}</td>
             <td class="rep-num">${fmtBRL(totalPrevisto)}</td>
             <td class="rep-num" style="color:#047857;">${fmtBRL(totalRealizado)}</td>

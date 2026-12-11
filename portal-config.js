@@ -486,7 +486,7 @@
           badge: "CAMPO / BASE",
           badgeGold: true,
           icone: "clipboardCheck",
-          imagem: "../imagens/inspecao_ellca.jpeg",
+          imagem: "../imagens/inspecao_ellca.jpg",
           kpiResumo: "Ativo · Campo & Base",
           url: "../portal-dashboards/inspecoes.html",
           recursos: [

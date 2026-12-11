@@ -440,7 +440,7 @@
           classificacao: "OPERACIONAL",
           badge: "RESULTADOS",
           icone: "trendUp",
-          imagem: "../imagens/gerencia.jpg",
+          imagem: "../imagens/produtividade_ellca.jpeg",
           kpiResumo: "Ativo · Desempenho",
           recursos: [
             "Evolução histórica de produção",
@@ -454,7 +454,7 @@
           classificacao: "GOVERNANÇA",
           badge: "ORGANIZAÇÃO",
           icone: "sitemap",
-          imagem: "../imagens/gerencia.jpg",
+          imagem: "../imagens/estrutura.jpg",
           kpiResumo: "Ativo · Governança",
           url: "../portal-dashboards/estrutura.html",
           recursos: [
@@ -502,7 +502,7 @@
           badge: "CONTRATOS",
           badgeGold: true,
           icone: "sheet",
-          imagem: "../imagens/gerencia.jpg",
+          imagem: "../imagens/Faturamento_Ellca.jpeg",
           kpiResumo: "Restrito · Contratos",
           url: "../portal-dashboards/medicao.html",
           recursos: [

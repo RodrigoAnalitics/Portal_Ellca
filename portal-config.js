@@ -486,7 +486,7 @@
           badge: "CAMPO / BASE",
           badgeGold: true,
           icone: "clipboardCheck",
-          imagem: "../imagens/Inspecoes.jpg",
+          imagem: "../imagens/inspecao_ellca.jpeg",
           kpiResumo: "Ativo · Campo & Base",
           url: "../portal-dashboards/inspecoes.html",
           recursos: [
@@ -502,7 +502,7 @@
           badge: "CONTRATOS",
           badgeGold: true,
           icone: "sheet",
-          imagem: "../imagens/Faturamento_Ellca.jpeg",
+          imagem: "../imagens/medicao_ellca.jpeg",
           kpiResumo: "Restrito · Contratos",
           url: "../portal-dashboards/medicao.html",
           recursos: [

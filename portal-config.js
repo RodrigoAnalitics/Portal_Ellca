@@ -426,7 +426,7 @@
           classificacao: "OPERACIONAL",
           badge: "OPERAÇÃO",
           icone: "clipboardCheck",
-          imagem: "../imagens/gerencia.jpg",
+          imagem: "../imagens/ordem_servico.jpeg",
           kpiResumo: "Ativo · Contratos",
           recursos: [
             "Backlog e SLA global de OS",

@@ -1,0 +1,3978 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ELLCA • Governança & Organograma Executivo</title>
+
+  <!-- Proteção de rota e controle de acesso (na raiz em js/auth-guard.js) -->
+  <script src="../js/auth-guard.js"></script>
+
+  <style>
+    :root {
+      --bg-950: #040914;
+      --bg-900: #071022;
+      --bg-850: #0b1730;
+      --card-bg: rgba(12, 23, 46, 0.86);
+      --card-hover: rgba(17, 33, 66, 0.96);
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-cyan: rgba(56, 189, 248, 0.36);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-cyan: #38bdf8;
+      --accent-blue: #2563eb;
+      --accent-gold: #facc15;
+      --accent-emerald: #34d399;
+      --connector-color: rgba(56, 189, 248, 0.42);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(37, 99, 235, 0.18) 0%, transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(56, 189, 248, 0.14) 0%, transparent 40%),
+        linear-gradient(160deg, var(--bg-950) 0%, var(--bg-900) 52%, #050b18 100%);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      padding: 14px 18px 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    .ico-svg {
+      width: 14px;
+      height: 14px;
+      display: inline-block;
+      vertical-align: -2px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .page-container {
+      width: 100%;
+      max-width: 1520px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1 0 auto;
+    }
+
+    /* ================= NAVBAR SUPERIOR ================= */
+    .top-navbar-collapse {
+      max-height: 140px;
+      opacity: 1;
+      transform: translateY(0);
+      overflow: hidden;
+      transition: max-height 0.28s ease, opacity 0.22s ease, transform 0.28s ease, margin-bottom 0.28s ease;
+    }
+
+    body.menu-hidden .top-navbar-collapse {
+      max-height: 0;
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+      margin-bottom: -14px;
+    }
+
+    .top-navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 14px;
+      background: rgba(9, 17, 36, 0.84);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .nav-brand-side {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .brand-logo img {
+      height: 30px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-fallback {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      font-weight: 900;
+      font-size: 14px;
+      color: #38bdf8;
+      letter-spacing: 0.4px;
+    }
+
+    .module-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: #bae6fd;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+
+    .module-pill .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 8px #34d399;
+      flex-shrink: 0;
+    }
+
+    .user-avatar-ring {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2563eb, #38bdf8);
+      color: #040d1e;
+      font-size: 10.5px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid rgba(186, 230, 253, 0.7);
+      flex-shrink: 0;
+    }
+
+    .nav-links-side {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .top-nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      border: 1px solid transparent;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .top-nav-link:hover {
+      color: #ffffff;
+      background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.28);
+    }
+
+    .top-nav-link.active {
+      color: #040d1e;
+      background: linear-gradient(90deg, #38bdf8, #7dd3fc);
+      border-color: #bae6fd;
+    }
+
+    .top-nav-link.nav-sem-acesso {
+      opacity: 0.35;
+      pointer-events: none;
+      filter: grayscale(1);
+    }
+
+    .btn-back-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(15, 23, 42, 0.85);
+      color: #7dd3fc;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      flex-shrink: 0;
+    }
+
+    .btn-back-circle:hover {
+      background: rgba(56, 189, 248, 0.2);
+      color: #ffffff;
+      border-color: #38bdf8;
+    }
+
+    /* Menu mobile */
+    .mobile-menu-actions {
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-mobile-dropdown {
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      background: rgba(14, 165, 233, 0.16);
+      color: #e0f2fe;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .mobile-dropdown-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9970;
+      background: rgba(2, 6, 15, 0.68);
+      backdrop-filter: blur(4px);
+    }
+
+    .mobile-dropdown-backdrop.open { display: block; }
+
+    .mobile-dropdown-panel {
+      display: none;
+      position: fixed;
+      top: 58px;
+      left: 12px;
+      right: 12px;
+      z-index: 9975;
+      border-radius: 14px;
+      background: linear-gradient(165deg, rgba(13, 24, 48, 0.98) 0%, rgba(6, 12, 26, 0.99) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.75);
+      padding: 12px;
+      flex-direction: column;
+      gap: 10px;
+      opacity: 0;
+      transform: translateY(-8px) scale(0.98);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .mobile-dropdown-panel.open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .mobile-dd-section-title {
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #94a3b8;
+    }
+
+    .mobile-dd-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .mobile-dd-nav-grid .top-nav-link {
+      justify-content: center;
+      background: rgba(15, 23, 42, 0.75);
+      border-color: rgba(148, 163, 184, 0.16);
+    }
+
+    .mobile-dd-controls-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    /* ================= HERO BANNER ================= */
+    .hero-banner {
+      border-radius: 16px;
+      padding: 16px 18px;
+      background:
+        linear-gradient(135deg, rgba(15, 30, 60, 0.92) 0%, rgba(8, 16, 34, 0.95) 100%);
+      border: 1px solid var(--border-cyan);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .hero-top-split {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .hero-title-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      flex: 1 1 460px;
+    }
+
+    .hero-icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.2), rgba(56, 189, 248, 0.18));
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      color: #fde047;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .hero-icon-box .ico-svg { width: 20px; height: 20px; }
+
+    .hero-greeting-pill {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.26);
+      font-size: 10.5px;
+      color: #e2e8f0;
+      margin-bottom: 6px;
+    }
+
+    .pill-item { display: inline-flex; align-items: center; gap: 4px; }
+    .pill-sep { color: #64748b; }
+    .pill-temp { color: #fde047; font-weight: 800; }
+    .pill-clock { color: #7dd3fc; font-weight: 700; }
+
+    .hero-main-title {
+      font-size: clamp(17px, 2.1vw, 23px);
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .hero-main-title span {
+      background: linear-gradient(90deg, #38bdf8, #fde047);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.45;
+      max-width: 780px;
+    }
+
+    .hero-right-stats {
+      display: flex;
+      align-items: stretch;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .quick-stat-pill {
+      min-width: 112px;
+      padding: 8px 12px;
+      border-radius: 11px;
+      background: rgba(7, 14, 30, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .quick-stat-pill small {
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--text-muted);
+    }
+
+    .quick-stat-pill strong {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    /* Faixa IA */
+    .exec-ai-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 11px;
+      background: rgba(8, 16, 34, 0.82);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+    }
+
+    .exec-ai-msg-wrap {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      flex: 1 1 380px;
+      min-width: 0;
+    }
+
+    .exec-ai-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+
+    .exec-ai-text {
+      font-size: 11.5px;
+      color: #e2e8f0;
+      transition: opacity 0.2s ease;
+    }
+
+    .exec-ai-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-ai-next, .btn-ai-trigger {
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      background: rgba(14, 165, 233, 0.16);
+      color: #e0f2fe;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 0 10px;
+      transition: all 0.18s ease;
+    }
+
+    .btn-ai-next { width: 28px; padding: 0; }
+
+    .btn-ai-next:hover, .btn-ai-trigger:hover {
+      background: linear-gradient(90deg, #2563eb, #38bdf8);
+      color: #040d1e;
+      border-color: #bae6fd;
+    }
+
+    /* Botões Hero */
+    .hero-actions-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 8px;
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.32);
+      color: #6ee7b7;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+
+    .hero-btn {
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 8px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.45px;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .hero-btn-cyan {
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      background: rgba(14, 165, 233, 0.14);
+      color: #bae6fd;
+    }
+
+    .hero-btn-cyan:hover, .hero-btn-cyan.active {
+      background: linear-gradient(90deg, #0284c7, #38bdf8);
+      color: #040d1e;
+      border-color: #bae6fd;
+    }
+
+    .hero-btn-blue {
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(15, 23, 42, 0.78);
+      color: #e2e8f0;
+    }
+
+    .hero-btn-blue:hover, .hero-btn-blue.active {
+      border-color: #38bdf8;
+      background: rgba(56, 189, 248, 0.2);
+      color: #ffffff;
+    }
+
+    .hero-btn-gold {
+      border: 1px solid rgba(250, 204, 21, 0.4);
+      background: rgba(250, 204, 21, 0.12);
+      color: #fde047;
+    }
+
+    .hero-btn-gold:hover, .hero-btn-gold.active {
+      background: linear-gradient(90deg, #eab308, #fde047);
+      color: #090d16;
+      border-color: #fef08a;
+    }
+
+    .hero-btn-menu-toggle {
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(15, 23, 42, 0.72);
+      color: #cbd5e1;
+    }
+
+    .hero-btn-menu-toggle:hover {
+      border-color: #38bdf8;
+      color: #ffffff;
+    }
+
+    .btn-exit-pure-fit {
+      display: none;
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      z-index: 9985;
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.6);
+      background: rgba(7, 15, 34, 0.92);
+      color: #7dd3fc;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+    }
+
+    body.fit-screen-mode {
+      padding: 8px;
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    body.fit-screen-mode .page-container > :not(.org-shell) { display: none !important; }
+    body.fit-screen-mode .btn-exit-pure-fit { display: inline-flex !important; }
+
+    body.fit-screen-mode .org-shell {
+      height: calc(100vh - 16px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    body.fit-screen-mode .org-stage {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    body.fit-screen-mode #organogramaContainer {
+      transform-origin: center center;
+      display: inline-flex;
+      justify-content: center;
+    }
+
+    /* ================= BARRA DE FILTROS ================= */
+    .filter-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(9, 17, 36, 0.82);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .category-pills {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .cat-btn {
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: rgba(15, 23, 42, 0.75);
+      color: var(--text-secondary);
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .cat-btn:hover {
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #ffffff;
+    }
+
+    .cat-btn.active {
+      background: linear-gradient(90deg, #2563eb, #38bdf8);
+      color: #040d1e;
+      border-color: #bae6fd;
+      font-weight: 800;
+    }
+
+    .toolbar-right-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      flex: 1 1 320px;
+      justify-content: flex-end;
+    }
+
+    .sector-select {
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(15, 23, 42, 0.9);
+      color: #e2e8f0;
+      font-size: 11px;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+      min-width: 185px;
+    }
+
+    .sector-select:focus { border-color: var(--accent-cyan); }
+
+    .search-box-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      min-width: 220px;
+      flex: 0 1 280px;
+    }
+
+    .search-box-wrap .search-ico {
+      position: absolute;
+      left: 10px;
+      color: #64748b;
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 32px;
+      padding: 0 12px 0 32px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(15, 23, 42, 0.9);
+      color: #f8fafc;
+      font-size: 11.5px;
+      outline: none;
+      transition: border-color 0.18s ease;
+    }
+
+    .search-input:focus { border-color: var(--accent-cyan); }
+    .search-input::placeholder { color: #64748b; }
+
+    /* ================= ÁREA DO ORGANOGRAMA ================= */
+    .org-shell {
+      border-radius: 16px;
+      padding: 14px 16px 18px;
+      background: rgba(8, 15, 32, 0.82);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .org-shell-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .org-status-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      color: #7dd3fc;
+      text-transform: uppercase;
+    }
+
+    .ellipsis-single {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+
+    .btn-mini-pill {
+      height: 26px;
+      padding: 0 10px;
+      border-radius: 7px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(15, 23, 42, 0.8);
+      color: #cbd5e1;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.45px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.18s ease;
+    }
+
+    .btn-mini-pill:hover {
+      border-color: #38bdf8;
+      color: #ffffff;
+      background: rgba(56, 189, 248, 0.16);
+    }
+
+    .org-tree {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .org-level {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      width: 100%;
+    }
+
+    .org-connector-v {
+      width: 2px;
+      height: 18px;
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.65), rgba(56, 189, 248, 0.25));
+    }
+
+    .org-connector-bar {
+      width: min(86%, 1180px);
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.55) 15%, rgba(56, 189, 248, 0.55) 85%, transparent);
+      margin-bottom: 14px;
+    }
+
+    .org-tree.fit-single-row .org-level:last-child { flex-wrap: nowrap; gap: 8px; }
+    .org-tree.fit-single-row .org-card { width: 148px; min-width: 148px; max-width: 148px; }
+
+    .org-tree.fit-two-rows .org-level:last-child { max-width: 1120px; gap: 10px; }
+    .org-tree.fit-two-rows .org-card { width: 172px; min-width: 172px; max-width: 172px; }
+
+    .org-tree.fit-three-rows .org-level:last-child { max-width: 820px; gap: 10px; }
+    .org-tree.fit-three-rows .org-card { width: 184px; min-width: 184px; max-width: 184px; }
+
+    /* ================= CARDS ================= */
+    .org-card {
+      position: relative;
+      width: 214px;
+      min-height: 256px;
+      border-radius: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      padding: 12px 12px 11px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      overflow: hidden;
+    }
+
+    .org-card:hover {
+      transform: translateY(-3px);
+      background: var(--card-hover);
+      border-color: rgba(56, 189, 248, 0.45);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.5);
+    }
+
+    .org-card.tier-gold {
+      border-color: rgba(250, 204, 21, 0.45);
+      background: linear-gradient(160deg, rgba(44, 33, 8, 0.88) 0%, rgba(15, 23, 42, 0.92) 100%);
+    }
+
+    .org-card.tier-silver {
+      border-color: rgba(203, 213, 225, 0.42);
+      background: linear-gradient(160deg, rgba(30, 41, 59, 0.92) 0%, rgba(12, 20, 38, 0.94) 100%);
+    }
+
+    .org-card.tier-bronze {
+      border-color: rgba(251, 146, 60, 0.42);
+      background: linear-gradient(160deg, rgba(43, 22, 9, 0.88) 0%, rgba(14, 22, 40, 0.94) 100%);
+    }
+
+    .card-border-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .org-card.active-trace .card-border-svg { opacity: 1; }
+
+    .card-border-rect {
+      fill: none;
+      stroke: #38bdf8;
+      stroke-width: 1.6;
+      stroke-dasharray: 24 104;
+      stroke-dashoffset: 128;
+    }
+
+    .org-card-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+    }
+
+    .card-top-meta {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      min-height: 20px;
+    }
+
+    .org-badge {
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.45px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #7dd3fc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 162px;
+    }
+
+    .tier-gold .org-badge {
+      background: rgba(250, 204, 21, 0.16);
+      border-color: rgba(250, 204, 21, 0.42);
+      color: #fde047;
+    }
+
+    .tier-bronze .org-badge {
+      background: rgba(251, 146, 60, 0.16);
+      border-color: rgba(251, 146, 60, 0.42);
+      color: #fdba74;
+    }
+
+    .btn-fav-mini {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: rgba(15, 23, 42, 0.75);
+      color: #94a3b8;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .btn-fav-mini:hover, .btn-fav-mini.favorited {
+      color: #fde047;
+      border-color: rgba(250, 204, 21, 0.5);
+      background: rgba(250, 204, 21, 0.14);
+    }
+
+    .org-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(56, 189, 248, 0.55);
+      background: #0f172a;
+      margin-top: 2px;
+    }
+
+    .tier-gold .org-avatar { border-color: #facc15; }
+    .tier-silver .org-avatar { border-color: #cbd5e1; }
+    .tier-bronze .org-avatar { border-color: #fb923c; }
+
+    .org-name {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.25;
+      text-transform: capitalize;
+    }
+
+    .org-role {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #7dd3fc;
+      line-height: 1.25;
+    }
+
+    .org-desc {
+      font-size: 10px;
+      color: var(--text-muted);
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .org-card-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .org-contact-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+    }
+
+    .btn-contact {
+      height: 26px;
+      border-radius: 7px;
+      text-decoration: none;
+      font-size: 9.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: all 0.16s ease;
+    }
+
+    .btn-contact.wpp {
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #86efac;
+    }
+
+    .btn-contact.wpp:hover {
+      background: #22c55e;
+      color: #052e16;
+    }
+
+    .btn-contact.mail {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+    }
+
+    .btn-contact.mail:hover {
+      background: #38bdf8;
+      color: #040d1e;
+    }
+
+    .card-footer-actions {
+      display: flex;
+      gap: 5px;
+      width: 100%;
+    }
+
+    .btn-card-action {
+      flex: 1 1 auto;
+      height: 26px;
+      padding: 0 7px;
+      border-radius: 7px;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      background: rgba(15, 23, 42, 0.85);
+      color: #e2e8f0;
+      font-size: 9.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .btn-card-action:hover {
+      border-color: #38bdf8;
+      color: #ffffff;
+      background: rgba(56, 189, 248, 0.18);
+    }
+
+    .btn-card-action.equipe-btn {
+      border-color: rgba(250, 204, 21, 0.35);
+      color: #fde047;
+      background: rgba(250, 204, 21, 0.08);
+    }
+
+    .btn-card-action.equipe-btn:hover {
+      background: #eab308;
+      color: #090d16;
+      border-color: #fef08a;
+    }
+
+    /* ================= MATRIZ EXECUTIVA ================= */
+    .exec-matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 12px;
+    }
+
+    .matrix-sector-card {
+      border-radius: 14px;
+      padding: 14px;
+      background: rgba(13, 25, 50, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .matrix-sector-card:hover {
+      border-color: rgba(56, 189, 248, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .matrix-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .matrix-headcount-pill {
+      font-size: 10px;
+      font-weight: 800;
+      color: #fde047;
+      background: rgba(250, 204, 21, 0.12);
+      border: 1px solid rgba(250, 204, 21, 0.3);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .matrix-leader-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .matrix-leader-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #38bdf8;
+      flex-shrink: 0;
+    }
+
+    .matrix-bar-track {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.15);
+    }
+
+    .matrix-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #2563eb, #38bdf8);
+    }
+
+    .matrix-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+    }
+
+    .matrix-actions .btn-contact { padding: 0 9px; }
+
+    .org-empty-state {
+      width: 100%;
+      padding: 36px 18px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 13px;
+    }
+
+    /* ================= MODAL DE PERFIL ================= */
+    .perfil-modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9992;
+      background: rgba(2, 6, 15, 0.76);
+      backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .perfil-modal-overlay.active { display: flex; }
+
+    .perfil-modal-box {
+      width: 100%;
+      max-width: 390px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(16, 28, 54, 0.92) 0%, rgba(7, 14, 30, 0.97) 100%);
+      backdrop-filter: blur(22px) saturate(150%);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      border: 1px solid rgba(125, 211, 252, 0.36);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      padding: 26px 22px 22px 22px;
+      text-align: center;
+      position: relative;
+      color: #fff;
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.06);
+      color: #cbd5e1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-avatar {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #38bdf8;
+      margin-bottom: 10px;
+    }
+
+    .modal-badge {
+      display: inline-block;
+      font-size: 9.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      padding: 3px 12px;
+      border-radius: 20px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.34);
+      color: #7dd3fc;
+      margin-bottom: 8px;
+    }
+
+    .modal-name { font-size: 17px; font-weight: 900; margin-bottom: 3px; text-transform: capitalize; }
+    .modal-role { font-size: 11.5px; font-weight: 700; color: #cbd5e1; margin-bottom: 12px; }
+
+    .modal-bio {
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 11px 13px;
+      margin-bottom: 14px;
+    }
+
+    .modal-actions { display: flex; flex-direction: column; gap: 8px; }
+    .modal-contact-row { display: flex; gap: 8px; }
+
+    .btn-ver-equipe-modal {
+      width: 100%;
+      padding: 9px;
+      border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: linear-gradient(90deg, #2563eb, #38bdf8);
+      color: #040d1e;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-ver-equipe-modal:hover { filter: brightness(1.08); }
+
+    /* ================= DRAWER BRIEFING IA ================= */
+    .details-drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9990;
+      background: rgba(2, 6, 15, 0.72);
+      backdrop-filter: blur(6px);
+    }
+
+    .details-drawer-backdrop.open { display: block; }
+
+    .details-drawer {
+      position: fixed;
+      top: 0;
+      right: -440px;
+      width: 100%;
+      max-width: 410px;
+      height: 100vh;
+      height: 100dvh;
+      z-index: 9995;
+      background: linear-gradient(170deg, rgba(13, 22, 42, 0.98) 0%, rgba(5, 10, 22, 0.99) 100%);
+      border-left: 1px solid rgba(56, 189, 248, 0.38);
+      box-shadow: -16px 0 42px rgba(0, 0, 0, 0.75);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: right 0.3s ease;
+      overflow-y: auto;
+    }
+
+    .details-drawer.open { right: 0; }
+
+    .details-drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .details-drawer-top h3 {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .details-drawer-close {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(15, 23, 42, 0.8);
+      color: #e2e8f0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ai-briefing-card {
+      padding: 14px;
+      border-radius: 12px;
+      background: linear-gradient(155deg, rgba(14, 34, 72, 0.82) 0%, rgba(7, 15, 34, 0.92) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.36);
+      font-size: 12px;
+      line-height: 1.55;
+      color: #e2e8f0;
+    }
+
+    .ai-briefing-card strong { color: #fde047; }
+
+    .ai-prompt-chips {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .ai-chip-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.26);
+      color: #bae6fd;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .ai-chip-btn span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .ai-chip-btn:hover {
+      border-color: #38bdf8;
+      background: rgba(56, 189, 248, 0.16);
+      color: #ffffff;
+    }
+
+    .btn-drawer-blue {
+      width: 100%;
+      height: 38px;
+      margin-top: auto;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.58);
+      background: linear-gradient(180deg, rgba(14, 165, 233, 0.32) 0%, rgba(2, 132, 199, 0.20) 100%);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-drawer-blue:hover {
+      background: linear-gradient(90deg, #2563eb, #38bdf8);
+      border-color: #bae6fd;
+      color: #040d1e;
+    }
+
+    /* ================= RODAPÉ OFICIAL ================= */
+    .ellca-official-footer {
+      padding: 2px 2px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 11.5px;
+      color: #94a3b8;
+      flex-shrink: 0;
+    }
+
+    .footer-system-text {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      color: #94a3b8;
+    }
+
+    .footer-system-text strong { color: #f8fafc; font-weight: 700; }
+
+    .footer-right-actions {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-footer-support {
+      height: 28px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #cbd5e1;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-footer-support:hover {
+      border-color: #38bdf8;
+      color: #ffffff;
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    .btn-footer-sair {
+      height: 28px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      color: #fca5a5;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-footer-sair:hover { background: rgba(239, 68, 68, 0.28); color: #ffffff; }
+
+    @media (max-width: 1180px) {
+      .top-navbar { flex-wrap: wrap; }
+      .nav-links-side {
+        flex-wrap: wrap;
+        width: 100%;
+        justify-content: flex-end;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .toolbar-right-group { justify-content: stretch; }
+      .search-box-wrap, .sector-select { flex: 1 1 100%; }
+      body:not(.fit-screen-mode) .org-card,
+      body:not(.fit-screen-mode) .org-card.tier-gold,
+      body:not(.fit-screen-mode) .org-card.tier-silver,
+      body:not(.fit-screen-mode) .org-card.tier-bronze {
+        width: calc(50% - 8px);
+        min-width: 152px;
+        max-width: 230px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      body { padding: 10px 12px 14px; }
+      .hero-banner { padding: 12px 14px; }
+      .quick-stat-pill { min-width: 0; flex: 1 1 auto; }
+      body:not(.fit-screen-mode) .org-card,
+      body:not(.fit-screen-mode) .org-card.tier-gold,
+      body:not(.fit-screen-mode) .org-card.tier-silver,
+      body:not(.fit-screen-mode) .org-card.tier-bronze {
+        width: 100%;
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .top-navbar { gap: clamp(3px, 0.6vw, 6px); }
+      .nav-brand-side { gap: clamp(4px, 0.7vw, 6px); }
+      .nav-links-side { gap: clamp(2px, 0.35vw, 3px); }
+      .top-nav-link { padding: 3px clamp(4px, 0.8vw, 6px); font-size: clamp(7.5px, 1.45vw, 9px); }
+    }
+
+    @media (max-width: 640px) {
+      body.menu-hidden .top-navbar-collapse {
+        max-height: 60px;
+        opacity: 1;
+        transform: none;
+        pointer-events: auto;
+        margin-bottom: 0;
+      }
+
+      .nav-links-side { display: none; }
+      .mobile-menu-actions { display: inline-flex; }
+      .mobile-dropdown-panel { display: flex; }
+
+      .module-pill {
+        max-width: 155px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-size: 7.5px;
+        padding: 3px 8px;
+      }
+
+      .hero-actions-row .desktop-only-control { display: none !important; }
+    }
+
+    @media (max-width: 400px) {
+      .module-pill { display: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <button type="button" class="btn-exit-pure-fit" id="btnExitPureFit" title="Sair da visão exclusiva do organograma">
+    <span id="exitPureFitIco"></span>
+    <span>TAMANHO ORIGINAL</span>
+  </button>
+
+  <div class="page-container">
+
+    <!-- 1. BARRA SUPERIOR DE NAVEGAÇÃO -->
+    <div class="top-navbar-collapse">
+      <header class="top-navbar">
+        <div class="nav-brand-side">
+          <a href="../index.html" class="brand-logo" title="ELLCA">
+            <img src="../logo_ellca.png" alt="Logo ELLCA"
+                 onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='inline-flex';" />
+            <span id="logoFallback" class="brand-fallback">🌀Ellca</span>
+          </a>
+
+          <span class="module-pill">
+            <span class="dot"></span>
+            <span id="navOrgStatus">REDES ONLINE • 12ms · GOVERNANÇA EXECUTIVA</span>
+          </span>
+
+          <span class="user-avatar-ring" id="userAvatarInitials" title="Usuário">EL</span>
+        </div>
+
+        <div class="mobile-menu-actions">
+          <button type="button" class="btn-back-circle" id="btnVoltarMobile" title="Voltar para a aba anterior" aria-label="Voltar para a aba anterior"></button>
+          <button type="button" class="btn-mobile-dropdown" id="btnToggleMobileDropdown" aria-expanded="false" aria-controls="mobileDropdownPanel">
+            <span id="iconMobileMenuBtn"></span>
+            <span>Menu</span>
+          </button>
+        </div>
+
+        <nav class="nav-links-side" aria-label="Menu do Portal">
+          <a href="../home/home.html" class="top-nav-link" data-svg="home">HOME</a>
+          <a href="../dashboard/dashboard.html" class="top-nav-link" data-svg="pie">DASHBOARD</a>
+          <a href="../planilha/planilha.html" class="top-nav-link" data-svg="sheet">PLANILHAS</a>
+          <a href="../supervisao/supervisao.html" class="top-nav-link" data-svg="shieldUser">SUPERVISÃO</a>
+          <a href="../gerencia/gerencia.html" class="top-nav-link" data-svg="crown">GERÊNCIA</a>
+          <a href="organograma.html" class="top-nav-link active" data-svg="sitemap">ORGANOGRAMA</a>
+          <button type="button" class="btn-back-circle" id="btnVoltarHome" title="Voltar para a aba anterior" aria-label="Voltar para a aba anterior"></button>
+        </nav>
+      </header>
+    </div>
+
+    <!-- 1B. MENU SUSPENSO MOBILE -->
+    <div class="mobile-dropdown-backdrop" id="mobileDropdownBackdrop"></div>
+    <div class="mobile-dropdown-panel" id="mobileDropdownPanel" aria-hidden="true">
+      <div class="mobile-dd-section-title">Navegação do Portal</div>
+      <div class="mobile-dd-nav-grid">
+        <a href="../home/home.html" class="top-nav-link" data-svg="home">HOME</a>
+        <a href="../dashboard/dashboard.html" class="top-nav-link" data-svg="pie">DASHBOARD</a>
+        <a href="../planilha/planilha.html" class="top-nav-link" data-svg="sheet">PLANILHAS</a>
+        <a href="../supervisao/supervisao.html" class="top-nav-link" data-svg="shieldUser">SUPERVISÃO</a>
+        <a href="../gerencia/gerencia.html" class="top-nav-link" data-svg="crown">GERÊNCIA</a>
+        <a href="organograma.html" class="top-nav-link active" data-svg="sitemap">ORGANOGRAMA</a>
+      </div>
+
+      <div class="mobile-dd-section-title">Controles Executivos</div>
+      <div class="mobile-dd-controls-grid">
+        <button type="button" class="hero-btn hero-btn-cyan active" id="btnVisaoGeralMob" data-svg="sitemap">ÁRVORE GERAL</button>
+        <button type="button" class="hero-btn hero-btn-blue" id="btnVisaoMatrizMob" data-svg="layers">MATRIZ SETORIAL</button>
+        <button type="button" class="hero-btn hero-btn-blue" id="btnToggleFitScreenMob">
+          <span id="iconFitScreenWrapMob"></span>
+          <span id="textFitScreenMob">AJUSTAR À TELA</span>
+        </button>
+        <button type="button" class="hero-btn hero-btn-blue" id="btnBriefingOrgMob" data-svg="robot">BRIEFING IA</button>
+      </div>
+    </div>
+
+    <!-- 2. HERO BANNER EXECUTIVO -->
+    <section class="hero-banner">
+      <div class="hero-top-split">
+        <div class="hero-title-row">
+          <div class="hero-icon-box" id="heroMainIconBox"></div>
+          <div>
+            <div class="hero-greeting-pill tabular" id="orgGreetingPill">
+              <span id="orgGreetingIconWrap"></span>
+              <span id="orgGreetingText">Olá • Carregando local e clima...</span>
+            </div>
+            <h1 class="hero-main-title" id="orgHeaderTitle">GOVERNANÇA &amp; <span>ORGANOGRAMA EXECUTIVO</span></h1>
+            <p class="hero-subtitle" id="orgHeaderSubtitle">
+              Cadeia de comando gerencial, amplitude de controle (Span of Control) e liderança setorial com acesso imediato às equipes.
+            </p>
+          </div>
+        </div>
+
+        <div class="hero-right-stats tabular">
+          <div class="quick-stat-pill">
+            <small>Áreas &amp; Lideranças</small>
+            <strong id="kpiTotalSetores">12 Áreas</strong>
+          </div>
+          <div class="quick-stat-pill">
+            <small>Efetivo Mapeado</small>
+            <strong style="color:#fde047;" id="kpiTotalGeral">39 Pessoas</strong>
+          </div>
+          <div class="quick-stat-pill">
+            <small>Span of Control</small>
+            <strong style="color:#7dd3fc;" id="kpiSpanControl">2.0 / Líder</strong>
+          </div>
+          <div class="quick-stat-pill">
+            <small>Maior Contingente</small>
+            <strong style="color:#34d399;" id="kpiMaiorSetor">Almoxarifado</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAIXA ELLCA IA • INSIGHT -->
+      <div class="exec-ai-strip">
+        <div class="exec-ai-msg-wrap">
+          <span class="exec-ai-badge" id="execAiBadgeEl">
+            ELLCA IA • DIAGNÓSTICO GERENCIAL
+          </span>
+          <span class="exec-ai-text" id="insightMessageTxt">
+            17 setores operacionais e administrativos (112 colaboradores na planilha) respondendo à Coordenação e à Gerência.
+          </span>
+        </div>
+
+        <div class="exec-ai-actions">
+          <button type="button" class="btn-ai-next" id="btnCycleInsight" title="Próximo insight executivo" aria-label="Próximo insight"></button>
+          <button type="button" class="btn-ai-trigger" id="btnBriefingOrg" title="Abrir Briefing Executivo com Inteligência Artificial">
+            BRIEFING IA
+          </button>
+        </div>
+      </div>
+
+      <!-- Barra de ações -->
+      <div class="hero-actions-row">
+        <span class="live-badge tabular" id="liveBadgeEl"></span>
+
+        <button type="button" class="hero-btn hero-btn-cyan active desktop-only-control" id="btnVisaoGeral" data-svg="sitemap">ÁRVORE HIERÁRQUICA</button>
+        <button type="button" class="hero-btn hero-btn-blue desktop-only-control" id="btnVisaoMatriz" data-svg="layers">MATRIZ EXECUTIVA</button>
+
+        <button type="button" class="hero-btn hero-btn-blue desktop-only-control" id="btnToggleFitScreen">
+          <span id="iconFitScreenWrap"></span>
+          <span id="textFitScreen">AJUSTAR À TELA</span>
+        </button>
+
+        <button type="button" class="hero-btn hero-btn-gold" id="btnFiltroFavoritos">
+          <span id="favStarIcon"></span> FAVORITOS (<span id="favCountTxt">0</span>)
+        </button>
+
+        <button type="button" class="hero-btn hero-btn-blue desktop-only-control" id="btnAutoPlay">
+          <span id="iconAutoPlayWrap"></span> <span id="txtAutoPlay">AUTOPLAY: ON</span>
+        </button>
+
+        <button type="button" class="hero-btn hero-btn-blue" id="btnVoltarEquipeHeader" style="display:none;" data-svg="arrowLeft">VOLTAR À ÁRVORE</button>
+
+        <button type="button" class="hero-btn hero-btn-menu-toggle desktop-only-control" id="btnToggleMenu" style="margin-left:auto;">
+          <span id="iconToggleMenuWrap"></span>
+          <span id="txtToggleMenu">OCULTAR MENU</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. BARRA DE FILTROS & PESQUISA -->
+    <div class="filter-toolbar">
+      <div class="category-pills" id="domainFilterGroup">
+        <button type="button" class="cat-btn active" data-domain="TODOS" data-svg="layers">Todos (12)</button>
+        <button type="button" class="cat-btn" data-domain="domain-operacao" data-svg="chartLine">Operação</button>
+        <button type="button" class="cat-btn" data-domain="domain-pessoas" data-svg="users">Pessoas &amp; Adm</button>
+        <button type="button" class="cat-btn" data-domain="domain-estoque" data-svg="boxes">Estoque &amp; EPI</button>
+        <button type="button" class="cat-btn" data-domain="domain-suporte" data-svg="server">Suporte, SESMT &amp; BI</button>
+      </div>
+
+      <div class="toolbar-right-group">
+        <select id="sectorJumpSelect" class="sector-select" title="Abrir equipe de um setor">
+          <option value="">Abrir equipe do setor...</option>
+        </select>
+
+        <div class="search-box-wrap" id="searchBoxWrap">
+          <input type="text" id="orgSearchInput" class="search-input" placeholder="Pesquisar gestor, integrante, cargo ou setor..." />
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. ÁREA DO ORGANOGRAMA -->
+    <section class="org-shell">
+      <div class="org-shell-header">
+        <span class="org-status-label ellipsis-single" id="orgStatusLabel"></span>
+
+        <div class="org-shell-actions">
+          <button type="button" class="btn-mini-pill" id="btnResetFilters" data-svg="filterClear">LIMPAR FILTROS</button>
+        </div>
+      </div>
+
+      <div class="org-stage" id="orgStage">
+        <div id="organogramaContainer"></div>
+      </div>
+    </section>
+
+    <!-- 5. RODAPÉ OFICIAL -->
+    <footer class="ellca-official-footer">
+      <div class="footer-system-text" id="footerSysText">
+        <span>Sistema ELLCA <strong>v2.5.0</strong></span>
+        <span>•</span>
+        <span>Módulo: <strong>Organograma Executivo</strong></span>
+      </div>
+
+      <div class="footer-right-actions">
+        <button type="button" class="btn-footer-support" id="btnFooterSupport" title="Rodrigo.lopes@ellca2.com.br">Suporte</button>
+        <span style="color:#cbd5e1;" id="footerUserWrap">Olá, <strong id="footerUserName" style="color:#fff;">Usuário</strong></span>
+        <button type="button" class="btn-footer-sair" id="btnSairRodape" title="Encerrar sessão">Sair</button>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- MODAL DE PERFIL INDIVIDUAL -->
+  <div class="perfil-modal-overlay" id="perfilModalOverlay">
+    <div class="perfil-modal-box">
+      <button type="button" class="modal-close-btn" id="btnFecharModal" title="Fechar" aria-label="Fechar"></button>
+      <img src="" alt="Foto" class="modal-avatar" id="modalAvatar" />
+      <div><span class="modal-badge" id="modalBadge">Setor</span></div>
+      <h3 class="modal-name" id="modalName">Nome</h3>
+      <p class="modal-role" id="modalRole">Função</p>
+      <p class="modal-bio" id="modalBio">Descrição das atividades.</p>
+
+      <div class="modal-actions">
+        <div class="modal-contact-row">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn-contact wpp" id="modalWpp" style="height:34px;"></a>
+          <a href="#" class="btn-contact mail" id="modalMail" style="height:34px;"></a>
+        </div>
+        <button type="button" class="btn-ver-equipe-modal" id="btnModalVerEquipe" style="display: none;"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DRAWER BRIEFING IA -->
+  <div class="details-drawer-backdrop" id="detailsBackdrop"></div>
+  <aside class="details-drawer" id="aiCopilotDrawer" aria-hidden="true">
+    <div class="details-drawer-top">
+      <h3><span id="aiDrawerTitleIco" style="color:#38bdf8;"></span> ELLCA IA • GOVERNANÇA</h3>
+      <button type="button" class="details-drawer-close" id="btnFecharAiDrawer" title="Fechar Assistente IA" aria-label="Fechar Assistente IA"></button>
+    </div>
+
+    <div class="ai-briefing-card" id="aiBriefingOutput">
+      Carregando diagnóstico organizacional...
+    </div>
+
+    <div style="font-size:10px; font-weight:800; color:#fde047; text-transform:uppercase; letter-spacing:1px;">
+      Análises Executivas Rápidas
+    </div>
+
+    <div class="ai-prompt-chips">
+      <button type="button" class="ai-chip-btn" data-ai-topic="geral" data-chip-ico="sitemap" data-chip-color="#38bdf8" data-chip-label="Resumo Hierárquico & Span of Control">
+        <span>Resumo Hierárquico &amp; Span of Control</span>
+      </button>
+      <button type="button" class="ai-chip-btn" data-ai-topic="contingente" data-chip-ico="users" data-chip-color="#facc15" data-chip-label="Ranking de Efetivo por Diretoria/Setor">
+        <span>Ranking de Efetivo por Diretoria/Setor</span>
+      </button>
+      <button type="button" class="ai-chip-btn" data-ai-topic="liderancas" data-chip-ico="crown" data-chip-color="#34d399" data-chip-label="Cadeia de Comando & Alta Liderança">
+        <span>Cadeia de Comando &amp; Alta Liderança</span>
+      </button>
+    </div>
+
+    <button type="button" class="btn-drawer-blue" id="btnCopiarBriefingIA"></button>
+  </aside>
+
+  <script>
+    (function iniciarOrganogramaExecutivo() {
+      // Aplica bloqueio visual na navbar conforme perfil do usuário
+      if (window.ELLCA_ACCESS) {
+        window.ELLCA_ACCESS.aplicarNavbar();
+      }
+
+      let isFitScreen = false;
+      let somenteFavoritos = false;
+      let viewMode = 'geral';
+      let activeLeaderId = null;
+      let activeDomain = 'TODOS';
+      let searchTerm = '';
+      let autoPlayAtivo = true;
+      let animacaoSequencialId = null;
+      let insightIdx = 0;
+
+      const SVG_MAP = {
+        info: '<svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 16v-4.2"/><circle cx="12" cy="8.2" r="0.6" fill="currentColor" stroke="none"/></svg>',
+        star: '<svg class="ico-svg" viewBox="0 0 24 24"><polygon points="12 2.4 15 8.5 21.7 9.5 16.85 14.2 18 20.9 12 17.75 6 20.9 7.15 14.2 2.3 9.5 9 8.5 12 2.4"/></svg>',
+        starFilled: '<svg class="ico-svg" style="fill:currentColor;" viewBox="0 0 24 24"><polygon points="12 2.4 15 8.5 21.7 9.5 16.85 14.2 18 20.9 12 17.75 6 20.9 7.15 14.2 2.3 9.5 9 8.5 12 2.4"/></svg>',
+        pin: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M20.5 10c0 6.8-8.5 12.2-8.5 12.2S3.5 16.8 3.5 10a8.5 8.5 0 0 1 17 0z"/><circle cx="12" cy="10" r="2.8"/></svg>',
+        sun: '<svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.6"/><path d="M12 2v2.2M12 19.8V22M4.93 4.93l1.55 1.55M17.52 17.52l1.55 1.55M2 12h2.2M19.8 12H22M4.93 19.07l1.55-1.55M17.52 6.48l1.55-1.55"/></svg>',
+        moon: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M20.5 13.2A8.8 8.8 0 1 1 10.8 3.5a7 7 0 0 0 9.7 9.7z"/></svg>',
+        cloudSun: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 2.5v2M5.2 5.2l1.4 1.4M19.8 12h2M18.8 5.2l-1.4 1.4"/><path d="M15.8 12.5a3.8 3.8 0 0 0-5.6-3.9"/><path d="M13 21.5H7.2a4.8 4.8 0 1 1 4.7-5.8H13a2.9 2.9 0 0 1 0 5.8Z"/></svg>',
+        cloud: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M17.5 19H9a6.8 6.8 0 1 1 6.5-8.8h2a4.4 4.4 0 1 1 0 8.8Z"/></svg>',
+        rain: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M4.5 14.8A6.8 6.8 0 1 1 15.6 8.2h1.9a4.4 4.4 0 0 1 2.3 8.1"/><path d="M16 14.5v5.5M8 14.5v5.5M12 16.5v5.5"/></svg>',
+        bolt: '<svg class="ico-svg" viewBox="0 0 24 24"><polygon points="13 2.2 3.5 13.8 11.8 13.8 11 21.8 20.5 10.2 12.2 10.2 13 2.2"/></svg>',
+        check: '<svg class="ico-svg" viewBox="0 0 24 24"><polyline points="20 6.5 9.5 17 4.5 12"/></svg>',
+        arrowLeft: '<svg class="ico-svg" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>',
+        layers: '<svg class="ico-svg" viewBox="0 0 24 24"><polygon points="12 2.5 2.5 7.5 12 12.5 21.5 7.5 12 2.5"/><polyline points="2.5 16.8 12 21.5 21.5 16.8"/><polyline points="2.5 12.2 12 17 21.5 12.2"/></svg>',
+        pie: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M21 15.8A9.5 9.5 0 1 1 8.2 3"/><path d="M21.5 12A9.5 9.5 0 0 0 12 2.5V12z"/></svg>',
+        sheet: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M14.2 2.5H6.2a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11.6a2 2 0 0 0 2-2V8z"/><polyline points="14.2 2.5 14.2 8 19.8 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>',
+        crown: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="m2.5 4.8 2.8 11.4h13.4l2.8-11.4-5.7 6.5L12 4.8l-3.8 6.5-5.7-6.5z"/><line x1="5" y1="19.8" x2="19" y2="19.8"/></svg>',
+        shield: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 21.8s7.8-3.9 7.8-9.8V5.2L12 2.4 4.2 5.2V12c0 5.9 7.8 9.8 7.8 9.8z"/></svg>',
+        shieldUser: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 21.8s7.8-3.9 7.8-9.8V5.2L12 2.4 4.2 5.2V12c0 5.9 7.8 9.8 7.8 9.8z"/><circle cx="12" cy="10.2" r="2.4"/></svg>',
+        users: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M16.5 20.5v-1.8a3.8 3.8 0 0 0-3.8-3.8H5.8A3.8 3.8 0 0 0 2 18.7v1.8"/><circle cx="9.2" cy="7.5" r="3.6"/><path d="M22 20.5v-1.8a3.6 3.6 0 0 0-2.7-3.5"/><path d="M15.8 3.9a3.6 3.6 0 0 1 0 7.2"/></svg>',
+        userCheck: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M15.5 20.5v-1.8a3.8 3.8 0 0 0-3.8-3.8H5.8A3.8 3.8 0 0 0 2 18.7v1.8"/><circle cx="8.8" cy="7.5" r="3.6"/><polyline points="17 11.2 19.2 13.4 22.8 9.4"/></svg>',
+        userSlash: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="17" y1="8" x2="22" y2="13"/><line x1="22" y1="8" x2="17" y2="13"/></svg>',
+        idCard: '<svg class="ico-svg" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.2"/><circle cx="8.5" cy="11" r="2.1"/><path d="M5.5 16.5c.7-1.6 2.1-2.3 3-2.3s2.3.7 3 2.3"/><line x1="14.5" y1="10" x2="18.5" y2="10"/><line x1="14.5" y1="14" x2="18.5" y2="14"/></svg>',
+        home: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="m3 9.5 9-7 9 7V20a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9.2 22 9.2 12.5 14.8 12.5 14.8 22"/></svg>',
+        sitemap: '<svg class="ico-svg" viewBox="0 0 24 24"><rect x="9" y="2.4" width="6" height="4.8" rx="1.1"/><rect x="2.4" y="16.8" width="6" height="4.8" rx="1.1"/><rect x="15.6" y="16.8" width="6" height="4.8" rx="1.1"/><path d="M12 7.2v4.8M5.4 16.8V12h13.2v4.8"/></svg>',
+        pause: '<svg class="ico-svg" viewBox="0 0 24 24"><rect x="6" y="4" width="4.2" height="16" rx="1"/><rect x="13.8" y="4" width="4.2" height="16" rx="1"/></svg>',
+        play: '<svg class="ico-svg" viewBox="0 0 24 24"><polygon points="5.5 3.5 19.5 12 5.5 20.5 5.5 3.5"/></svg>',
+        eyeOff: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M17.9 17.9A10 10 0 0 1 12 20c-6.8 0-10.5-8-10.5-8a18 18 0 0 1 4.9-5.8M9.9 4.3A9 9 0 0 1 12 4c6.8 0 10.5 8 10.5 8a18 18 0 0 1-2.1 3.1m-6.6-1a3 3 0 1 1-4.2-4.2"/><line x1="2" y1="2" x2="22" y2="22"/></svg>',
+        menu: '<svg class="ico-svg" viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>',
+        search: '<svg class="ico-svg search-ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><line x1="20.8" y1="20.8" x2="16.4" y2="16.4"/></svg>',
+        chevronRight: '<svg class="ico-svg" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>',
+        close: '<svg class="ico-svg" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
+        headset: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M3.2 18v-6a8.8 8.8 0 0 1 17.6 0v6"/><path d="M20.8 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3.2 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3.2z"/></svg>',
+        logout: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M9.2 21H5.2a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>',
+        chartLine: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>',
+        boxes: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>',
+        server: '<svg class="ico-svg" viewBox="0 0 24 24"><rect x="2.5" y="3" width="19" height="7" rx="1.8"/><rect x="2.5" y="14" width="19" height="7" rx="1.8"/><line x1="6.5" y1="6.5" x2="6.51" y2="6.5"/><line x1="6.5" y1="17.5" x2="6.51" y2="17.5"/></svg>',
+        compress: '<svg class="ico-svg" viewBox="0 0 24 24"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>',
+        expand: '<svg class="ico-svg" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>',
+        filterClear: '<svg class="ico-svg" viewBox="0 0 24 24"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>',
+        whatsapp: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>',
+        mail: '<svg class="ico-svg" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.2"/><polyline points="21.5 6.5 12 13 2.5 6.5"/></svg>',
+        sparkles: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>',
+        robot: '<svg class="ico-svg" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2.5"/><path d="M12 2v6"/><circle cx="12" cy="2" r="1"/><path d="M9 14h.01M15 14h.01"/></svg>',
+        rotate: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><polyline points="21 3 21 8 16 8"/></svg>',
+        copy: '<svg class="ico-svg" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>'
+      };
+
+      function svg(name) {
+        return SVG_MAP[name] || SVG_MAP.info;
+      }
+
+      // ================= DADOS DO ORGANOGRAMA =================
+      const ORGANOGRAMA_DADOS = {
+        gerenciaContrato: {
+          nivel: 'Gerência de Contrato',
+          tier: 'tier-gold',
+          nome: 'Jean Francisquini',
+          funcao: 'Gerente de Contrato',
+          descricao: 'Gestão executiva do contrato, relacionamento institucional e direcionamento estratégico.',
+          foto: "https://ui-avatars.com/api/?name=Jean%20Francisquini&background=78350f&color=fde68a&size=128",
+          fallbackFoto: "https://ui-avatars.com/api/?name=Jean%20Francisquini&background=78350f&color=fde68a&size=128",
+          whatsapp: '5591999990001',
+          email: 'jean.francisquini@ellca2.com.br'
+        },
+        gerenciaOperacional: {
+          nivel: 'Gerência Operacional',
+          tier: 'tier-silver',
+          nome: "Arioston Costa Paixao",
+          funcao: "Gerente de Unidade Operacional \u2022 Mat. 4779",
+          descricao: "Supervis\u00e3o geral das opera\u00e7\u00f5es, cumprimento de metas contratuais e efici\u00eancia de campo. Matr\u00edcula: 4779.",
+          foto: "https://ui-avatars.com/api/?name=Arioston%20Costa%20Paixao&background=334155&color=f1f5f9&size=128",
+          fallbackFoto: "https://ui-avatars.com/api/?name=Arioston%20Costa%20Paixao&background=334155&color=f1f5f9&size=128",
+          whatsapp: '5591999990002',
+          email: 'arioston.paixao@ellca2.com.br'
+        },
+        coordenacaoOperacional: {
+          nivel: 'Coordenação Operacional',
+          tier: 'tier-bronze',
+          nome: "Jhonattan Ferreira de Alencar",
+          funcao: "Coordenador Operacional \u2022 Mat. 4549",
+          descricao: "Coordena\u00e7\u00e3o direta das frentes de servi\u00e7o, planejamento di\u00e1rio e integra\u00e7\u00e3o entre setores. Matr\u00edcula: 4549.",
+          foto: "https://ui-avatars.com/api/?name=Jhonattan%20Ferreira%20de%20Alencar&background=7c2d12&color=fdba74&size=128",
+          fallbackFoto: "https://ui-avatars.com/api/?name=Jhonattan%20Ferreira%20de%20Alencar&background=7c2d12&color=fdba74&size=128",
+          whatsapp: '5591999990003',
+          email: 'jhonattan.alencar@ellca2.com.br'
+        },
+        lideres: [
+          {
+            "id": "almox_epi",
+            "setor": "Almox. EPI e EPC",
+            "domainClass": "domain-estoque",
+            "nome": "Lilianne Lima Dias",
+            "funcao": "Técnico em Segurança do Trabalho • Mat. 4740",
+            "descricao": "Controle de estoque, inspeção, validade e entrega de EPIs e EPCs às equipes. Matrícula: 4740.",
+            "foto": "https://ui-avatars.com/api/?name=Lilianne%20Lima%20Dias&background=0c4a6e&color=7dd3fc&size=128",
+            "fallbackFoto": "https://ui-avatars.com/api/?name=Lilianne%20Lima%20Dias&background=0f172a&color=38bdf8&size=128",
+            "whatsapp": "5591999990011",
+            "email": "lilianne.dias@ellca2.com.br",
+            "equipe": [
+              {
+                "nome": "Ciro Rodrigo Maia dos Santos",
+                "funcao": "Almoxarife • Mat. 4972",
+                "descricao": "Integrante do setor Almox. EPI e EPC (Almoxarife). Matrícula: 4972.",
+                "foto": "https://ui-avatars.com/api/?name=Ciro%20Rodrigo%20Maia%20dos%20Santos&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Ciro%20Rodrigo%20Maia%20dos%20Santos&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990012",
+                "email": "ciro.santos@ellca2.com.br"
+              },
+              {
+                "nome": "Ismael Andre Couto de Souza Pereira",
+                "funcao": "Jovem Aprendiz • Mat. 4983",
+                "descricao": "Integrante do setor Almox. EPI e EPC (Jovem Aprendiz). Matrícula: 4983.",
+                "foto": "https://ui-avatars.com/api/?name=Ismael%20Andre%20Couto%20de%20Souza%20Pereira&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Ismael%20Andre%20Couto%20de%20Souza%20Pereira&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990013",
+                "email": "ismael.pereira@ellca2.com.br"
+              },
+              {
+                "nome": "Lucas Damasceno Palheta",
+                "funcao": "Almoxarife • Mat. 4974",
+                "descricao": "Integrante do setor Almox. EPI e EPC (Almoxarife). Matrícula: 4974.",
+                "foto": "https://ui-avatars.com/api/?name=Lucas%20Damasceno%20Palheta&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Lucas%20Damasceno%20Palheta&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990014",
+                "email": "lucas.palheta@ellca2.com.br"
+              },
+              {
+                "nome": "Victor Julie de Freitas Matos",
+                "funcao": "Almoxarife • Mat. 4827",
+                "descricao": "Integrante do setor Almox. EPI e EPC (Almoxarife). Matrícula: 4827.",
+                "foto": "https://ui-avatars.com/api/?name=Victor%20Julie%20de%20Freitas%20Matos&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Victor%20Julie%20de%20Freitas%20Matos&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990015",
+                "email": "victor.matos@ellca2.com.br"
+              }
+            ]
+          },
+          {
+            "id": "almoxarifado",
+            "setor": "Almoxarifado",
+            "domainClass": "domain-estoque",
+            "nome": "Adriana Costa de Souza",
+            "funcao": "Supervisor de Almoxarifado • Mat. 4540",
+            "descricao": "Gestão de estoque, recebimento, inventário e abastecimento de materiais operacionais. Matrícula: 4540.",
+            "foto": "https://ui-avatars.com/api/?name=Adriana%20Costa%20de%20Souza&background=0c4a6e&color=7dd3fc&size=128",
+            "fallbackFoto": "https://ui-avatars.com/api/?name=Adriana%20Costa%20de%20Souza&background=0f172a&color=38bdf8&size=128",
+            "whatsapp": "5591999990016",
+            "email": "adriana.souza@ellca2.com.br",
+            "equipe": [
+              {
+                "nome": "Ajozildo da Silva Teixeira",
+                "funcao": "Eletricista • Mat. 4572",
+                "descricao": "Integrante do setor Almoxarifado (Eletricista). Matrícula: 4572.",
+                "foto": "https://ui-avatars.com/api/?name=Ajozildo%20da%20Silva%20Teixeira&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Ajozildo%20da%20Silva%20Teixeira&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990017",
+                "email": "ajozildo.teixeira@ellca2.com.br"
+              },
+              {
+                "nome": "Bruno Marcelo de Souza Paiva",
+                "funcao": "Almoxarife • Mat. 4951",
+                "descricao": "Integrante do setor Almoxarifado (Almoxarife). Matrícula: 4951.",
+                "foto": "https://ui-avatars.com/api/?name=Bruno%20Marcelo%20de%20Souza%20Paiva&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Bruno%20Marcelo%20de%20Souza%20Paiva&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990018",
+                "email": "bruno.paiva@ellca2.com.br"
+              },
+              {
+                "nome": "Domingos Janiel da Silveira Sousa",
+                "funcao": "Almoxarife • Mat. 4661",
+                "descricao": "Integrante do setor Almoxarifado (Almoxarife). Matrícula: 4661.",
+                "foto": "https://ui-avatars.com/api/?name=Domingos%20Janiel%20da%20Silveira%20Sousa&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Domingos%20Janiel%20da%20Silveira%20Sousa&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990019",
+                "email": "domingos.sousa@ellca2.com.br"
+              },
+              {
+                "nome": "Elizangela Lima Santos Paixao",
+                "funcao": "Assistente Administrativo • Mat. 4799",
+                "descricao": "Integrante do setor Almoxarifado (Assistente Administrativo). Matrícula: 4799.",
+                "foto": "https://ui-avatars.com/api/?name=Elizangela%20Lima%20Santos%20Paixao&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Elizangela%20Lima%20Santos%20Paixao&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990020",
+                "email": "elizangela.paixao@ellca2.com.br"
+              },
+              {
+                "nome": "Glauskelly Benjamin Gomes",
+                "funcao": "Analista Administrativo • Mat. 4763",
+                "descricao": "Integrante do setor Almoxarifado (Analista Administrativo). Matrícula: 4763.",
+                "foto": "https://ui-avatars.com/api/?name=Glauskelly%20Benjamin%20Gomes&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Glauskelly%20Benjamin%20Gomes&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990021",
+                "email": "glauskelly.gomes@ellca2.com.br"
+              },
+              {
+                "nome": "Jose Raimundo Leite Filho",
+                "funcao": "Eletricista • Mat. 4709",
+                "descricao": "Integrante do setor Almoxarifado (Eletricista). Matrícula: 4709.",
+                "foto": "https://ui-avatars.com/api/?name=Jose%20Raimundo%20Leite%20Filho&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Jose%20Raimundo%20Leite%20Filho&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990022",
+                "email": "jose.filho@ellca2.com.br"
+              },
+              {
+                "nome": "Larissa Paola Melo da Silva",
+                "funcao": "Assistente Administrativo • Mat. 4668",
+                "descricao": "Integrante do setor Almoxarifado (Assistente Administrativo). Matrícula: 4668.",
+                "foto": "https://ui-avatars.com/api/?name=Larissa%20Paola%20Melo%20da%20Silva&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Larissa%20Paola%20Melo%20da%20Silva&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990023",
+                "email": "larissa.silva@ellca2.com.br"
+              },
+              {
+                "nome": "Lorhenzo Rodrigo Costa Carneiro",
+                "funcao": "Auxiliar de Almoxarife • Mat. 4811",
+                "descricao": "Integrante do setor Almoxarifado (Auxiliar de Almoxarife). Matrícula: 4811.",
+                "foto": "https://ui-avatars.com/api/?name=Lorhenzo%20Rodrigo%20Costa%20Carneiro&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Lorhenzo%20Rodrigo%20Costa%20Carneiro&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990024",
+                "email": "lorhenzo.carneiro@ellca2.com.br"
+              },
+              {
+                "nome": "Lucas Lima da Silva",
+                "funcao": "Eletricista • Mat. 4769",
+                "descricao": "Integrante do setor Almoxarifado (Eletricista). Matrícula: 4769.",
+                "foto": "https://ui-avatars.com/api/?name=Lucas%20Lima%20da%20Silva&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Lucas%20Lima%20da%20Silva&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990025",
+                "email": "lucas.silva@ellca2.com.br"
+              },
+              {
+                "nome": "Maria Eduarda Lima Silva",
+                "funcao": "Assistente Administrativo • Mat. 4808",
+                "descricao": "Integrante do setor Almoxarifado (Assistente Administrativo). Matrícula: 4808.",
+                "foto": "https://ui-avatars.com/api/?name=Maria%20Eduarda%20Lima%20Silva&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Maria%20Eduarda%20Lima%20Silva&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990026",
+                "email": "maria.silva@ellca2.com.br"
+              },
+              {
+                "nome": "Saulo Monteiro dos Santos",
+                "funcao": "Almoxarife • Mat. 4953",
+                "descricao": "Integrante do setor Almoxarifado (Almoxarife). Matrícula: 4953.",
+                "foto": "https://ui-avatars.com/api/?name=Saulo%20Monteiro%20dos%20Santos&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Saulo%20Monteiro%20dos%20Santos&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990027",
+                "email": "saulo.santos@ellca2.com.br"
+              },
+              {
+                "nome": "Victor Matheus de Oliveira Silva",
+                "funcao": "Auxiliar de Almoxarife • Mat. 4894",
+                "descricao": "Integrante do setor Almoxarifado (Auxiliar de Almoxarife). Matrícula: 4894.",
+                "foto": "https://ui-avatars.com/api/?name=Victor%20Matheus%20de%20Oliveira%20Silva&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Victor%20Matheus%20de%20Oliveira%20Silva&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990028",
+                "email": "victor.silva@ellca2.com.br"
+              },
+              {
+                "nome": "William de Oliveira Alencar",
+                "funcao": "Eletricista • Mat. 4807",
+                "descricao": "Integrante do setor Almoxarifado (Eletricista). Matrícula: 4807.",
+                "foto": "https://ui-avatars.com/api/?name=William%20de%20Oliveira%20Alencar&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=William%20de%20Oliveira%20Alencar&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990029",
+                "email": "william.alencar@ellca2.com.br"
+              }
+            ]
+          },
+          {
+            "id": "backoffice",
+            "setor": "Backoffice",
+            "domainClass": "domain-pessoas",
+            "nome": "Suellem Cristina Lopes Nunes",
+            "funcao": "Analista Administrativo • Mat. 4665",
+            "descricao": "Controle de processos administrativos, medições, registros e suporte operacional. Matrícula: 4665.",
+            "foto": "https://ui-avatars.com/api/?name=Suellem%20Cristina%20Lopes%20Nunes&background=0c4a6e&color=7dd3fc&size=128",
+            "fallbackFoto": "https://ui-avatars.com/api/?name=Suellem%20Cristina%20Lopes%20Nunes&background=0f172a&color=38bdf8&size=128",
+            "whatsapp": "5591999990030",
+            "email": "suellem.nunes@ellca2.com.br",
+            "equipe": [
+              {
+                "nome": "Abimael Carlos de Aquino da Silva",
+                "funcao": "Auxiliar Administrativo - PCD • Mat. 4666",
+                "descricao": "Integrante do setor Backoffice (Auxiliar Administrativo - PCD). Matrícula: 4666.",
+                "foto": "https://ui-avatars.com/api/?name=Abimael%20Carlos%20de%20Aquino%20da%20Silva&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Abimael%20Carlos%20de%20Aquino%20da%20Silva&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990031",
+                "email": "abimael.silva@ellca2.com.br"
+              },
+              {
+                "nome": "Ana Carolina dos Santos Portilho",
+                "funcao": "Assistente Administrativo • Mat. 4720",
+                "descricao": "Integrante do setor Backoffice (Assistente Administrativo). Matrícula: 4720.",
+                "foto": "https://ui-avatars.com/api/?name=Ana%20Carolina%20dos%20Santos%20Portilho&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Ana%20Carolina%20dos%20Santos%20Portilho&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990032",
+                "email": "ana.portilho@ellca2.com.br"
+              },
+              {
+                "nome": "Daniel Pantoja Cardozo",
+                "funcao": "Auxiliar Administrativo • Mat. 4762",
+                "descricao": "Integrante do setor Backoffice (Auxiliar Administrativo). Matrícula: 4762.",
+                "foto": "https://ui-avatars.com/api/?name=Daniel%20Pantoja%20Cardozo&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Daniel%20Pantoja%20Cardozo&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990033",
+                "email": "daniel.cardozo@ellca2.com.br"
+              },
+              {
+                "nome": "Fernanda Camille Monteiro Raiol",
+                "funcao": "Assistente Administrativo • Mat. 4657",
+                "descricao": "Integrante do setor Backoffice (Assistente Administrativo). Matrícula: 4657.",
+                "foto": "https://ui-avatars.com/api/?name=Fernanda%20Camille%20Monteiro%20Raiol&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Fernanda%20Camille%20Monteiro%20Raiol&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990034",
+                "email": "fernanda.raiol@ellca2.com.br"
+              },
+              {
+                "nome": "Gladson Afonso de Alencar de Franca",
+                "funcao": "Auxiliar Administrativo • Mat. 4741",
+                "descricao": "Integrante do setor Backoffice (Auxiliar Administrativo). Matrícula: 4741.",
+                "foto": "https://ui-avatars.com/api/?name=Gladson%20Afonso%20de%20Alencar%20de%20Franca&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Gladson%20Afonso%20de%20Alencar%20de%20Franca&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990035",
+                "email": "gladson.franca@ellca2.com.br"
+              },
+              {
+                "nome": "Ingrid Fernanda Solis Ferreira",
+                "funcao": "Auxiliar Administrativo • Mat. 4869",
+                "descricao": "Integrante do setor Backoffice (Auxiliar Administrativo). Matrícula: 4869.",
+                "foto": "https://ui-avatars.com/api/?name=Ingrid%20Fernanda%20Solis%20Ferreira&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Ingrid%20Fernanda%20Solis%20Ferreira&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990036",
+                "email": "ingrid.ferreira@ellca2.com.br"
+              },
+              {
+                "nome": "Ingrid Serafim Hianes",
+                "funcao": "Auxiliar Administrativo • Mat. 4867",
+                "descricao": "Integrante do setor Backoffice (Auxiliar Administrativo). Matrícula: 4867.",
+                "foto": "https://ui-avatars.com/api/?name=Ingrid%20Serafim%20Hianes&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Ingrid%20Serafim%20Hianes&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990037",
+                "email": "ingrid.hianes@ellca2.com.br"
+              },
+              {
+                "nome": "Joice Seixas da Silva",
+                "funcao": "Auxiliar Administrativo • Mat. 4752",
+                "descricao": "Integrante do setor Backoffice (Auxiliar Administrativo). Matrícula: 4752.",
+                "foto": "https://ui-avatars.com/api/?name=Joice%20Seixas%20da%20Silva&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Joice%20Seixas%20da%20Silva&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990038",
+                "email": "joice.silva@ellca2.com.br"
+              },
+              {
+                "nome": "Kesia Leticia Gomes Figueira",
+                "funcao": "Auxiliar Administrativo • Mat. 4935",
+                "descricao": "Integrante do setor Backoffice (Auxiliar Administrativo). Matrícula: 4935.",
+                "foto": "https://ui-avatars.com/api/?name=Kesia%20Leticia%20Gomes%20Figueira&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Kesia%20Leticia%20Gomes%20Figueira&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990039",
+                "email": "kesia.figueira@ellca2.com.br"
+              },
+              {
+                "nome": "Larissa Silva da Silva",
+                "funcao": "Auxiliar Administrativo • Mat. 4902",
+                "descricao": "Integrante do setor Backoffice (Auxiliar Administrativo). Matrícula: 4902.",
+                "foto": "https://ui-avatars.com/api/?name=Larissa%20Silva%20da%20Silva&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Larissa%20Silva%20da%20Silva&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990040",
+                "email": "larissa.silva@ellca2.com.br"
+              },
+              {
+                "nome": "Luciane Silva dos Santos",
+                "funcao": "Auxiliar Administrativo • Mat. 4987",
+                "descricao": "Integrante do setor Backoffice (Auxiliar Administrativo). Matrícula: 4987.",
+                "foto": "https://ui-avatars.com/api/?name=Luciane%20Silva%20dos%20Santos&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Luciane%20Silva%20dos%20Santos&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990041",
+                "email": "luciane.santos@ellca2.com.br"
+              },
+              {
+                "nome": "Luna Vilhena de Oliveira",
+                "funcao": "Auxiliar Administrativo • Mat. 4897",
+                "descricao": "Integrante do setor Backoffice (Auxiliar Administrativo). Matrícula: 4897.",
+                "foto": "https://ui-avatars.com/api/?name=Luna%20Vilhena%20de%20Oliveira&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Luna%20Vilhena%20de%20Oliveira&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990042",
+                "email": "luna.oliveira@ellca2.com.br"
+              },
+              {
+                "nome": "Mayra Suane Oliveira de Miranda",
+                "funcao": "Jovem Aprendiz • Mat. 4970",
+                "descricao": "Integrante do setor Backoffice (Jovem Aprendiz). Matrícula: 4970.",
+                "foto": "https://ui-avatars.com/api/?name=Mayra%20Suane%20Oliveira%20de%20Miranda&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Mayra%20Suane%20Oliveira%20de%20Miranda&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990043",
+                "email": "mayra.miranda@ellca2.com.br"
+              },
+              {
+                "nome": "Nicoly Vanessa Trindade da Silva",
+                "funcao": "Jovem Aprendiz • Mat. 4930",
+                "descricao": "Integrante do setor Backoffice (Jovem Aprendiz). Matrícula: 4930.",
+                "foto": "https://ui-avatars.com/api/?name=Nicoly%20Vanessa%20Trindade%20da%20Silva&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Nicoly%20Vanessa%20Trindade%20da%20Silva&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990044",
+                "email": "nicoly.silva@ellca2.com.br"
+              },
+              {
+                "nome": "Raphael Santos de Jesus",
+                "funcao": "Auxiliar Administrativo • Mat. 4912",
+                "descricao": "Integrante do setor Backoffice (Auxiliar Administrativo). Matrícula: 4912.",
+                "foto": "https://ui-avatars.com/api/?name=Raphael%20Santos%20de%20Jesus&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Raphael%20Santos%20de%20Jesus&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990045",
+                "email": "raphael.jesus@ellca2.com.br"
+              },
+              {
+                "nome": "Samuel Keennedy Nunes de Souza",
+                "funcao": "Auxiliar Administrativo • Mat. 4809",
+                "descricao": "Integrante do setor Backoffice (Auxiliar Administrativo). Matrícula: 4809.",
+                "foto": "https://ui-avatars.com/api/?name=Samuel%20Keennedy%20Nunes%20de%20Souza&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Samuel%20Keennedy%20Nunes%20de%20Souza&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990046",
+                "email": "samuel.souza@ellca2.com.br"
+              },
+              {
+                "nome": "Takira Katherine David Lopes",
+                "funcao": "Auxiliar Administrativo • Mat. 4845",
+                "descricao": "Integrante do setor Backoffice (Auxiliar Administrativo). Matrícula: 4845.",
+                "foto": "https://ui-avatars.com/api/?name=Takira%20Katherine%20David%20Lopes&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Takira%20Katherine%20David%20Lopes&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990047",
+                "email": "takira.lopes@ellca2.com.br"
+              },
+              {
+                "nome": "Thais Araujo Moraes",
+                "funcao": "Auxiliar Administrativo • Mat. 4650",
+                "descricao": "Integrante do setor Backoffice (Auxiliar Administrativo). Matrícula: 4650.",
+                "foto": "https://ui-avatars.com/api/?name=Thais%20Araujo%20Moraes&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Thais%20Araujo%20Moraes&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990048",
+                "email": "thais.moraes@ellca2.com.br"
+              },
+              {
+                "nome": "Willer Cleber Bentes dos Santos",
+                "funcao": "Auxiliar Administrativo • Mat. 4901",
+                "descricao": "Integrante do setor Backoffice (Auxiliar Administrativo). Matrícula: 4901.",
+                "foto": "https://ui-avatars.com/api/?name=Willer%20Cleber%20Bentes%20dos%20Santos&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Willer%20Cleber%20Bentes%20dos%20Santos&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990049",
+                "email": "willer.santos@ellca2.com.br"
+              }
+            ]
+          },
+          {
+            "id": "dp",
+            "setor": "DP",
+            "domainClass": "domain-pessoas",
+            "nome": "Andreza Kellen Miranda Barata Gomes",
+            "funcao": "Analista Administrativo • Mat. 4280",
+            "descricao": "Gestão de departamento pessoal, ponto eletrônico, folha de pagamento e benefícios. Matrícula: 4280.",
+            "foto": "https://ui-avatars.com/api/?name=Andreza%20Kellen%20Miranda%20Barata%20Gomes&background=0c4a6e&color=7dd3fc&size=128",
+            "fallbackFoto": "https://ui-avatars.com/api/?name=Andreza%20Kellen%20Miranda%20Barata%20Gomes&background=0f172a&color=38bdf8&size=128",
+            "whatsapp": "5591999990050",
+            "email": "andreza.gomes@ellca2.com.br",
+            "equipe": [
+              {
+                "nome": "Vanessa de Franca Soares Oliveira",
+                "funcao": "Analista de DP • Mat. 4070",
+                "descricao": "Integrante do setor DP (Analista de DP). Matrícula: 4070.",
+                "foto": "https://ui-avatars.com/api/?name=Vanessa%20de%20Franca%20Soares%20Oliveira&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Vanessa%20de%20Franca%20Soares%20Oliveira&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990051",
+                "email": "vanessa.oliveira@ellca2.com.br"
+              },
+              {
+                "nome": "Wellington Costa Pantoja",
+                "funcao": "Auxiliar Administrativo - PCD • Mat. 4828",
+                "descricao": "Integrante do setor DP (Auxiliar Administrativo - PCD). Matrícula: 4828.",
+                "foto": "https://ui-avatars.com/api/?name=Wellington%20Costa%20Pantoja&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Wellington%20Costa%20Pantoja&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990052",
+                "email": "wellington.pantoja@ellca2.com.br"
+              }
+            ]
+          },
+          {
+            "id": "fiscal_campo",
+            "setor": "Fiscal de Campo",
+            "domainClass": "domain-operacao",
+            "nome": "Andrice Cordeiro da Costa",
+            "funcao": "Técnico em Eletrotécnica • Mat. 4339",
+            "descricao": "Fiscalização técnica em campo, conferência de serviços e conformidade operacional. Matrícula: 4339.",
+            "foto": "https://ui-avatars.com/api/?name=Andrice%20Cordeiro%20da%20Costa&background=0c4a6e&color=7dd3fc&size=128",
+            "fallbackFoto": "https://ui-avatars.com/api/?name=Andrice%20Cordeiro%20da%20Costa&background=0f172a&color=38bdf8&size=128",
+            "whatsapp": "5591999990053",
+            "email": "andrice.costa@ellca2.com.br",
+            "equipe": [
+              {
+                "nome": "Auzuir Ferro de Sena",
+                "funcao": "Técnico em Eletrotécnica • Mat. 4796",
+                "descricao": "Integrante do setor Fiscal de Campo (Técnico em Eletrotécnica). Matrícula: 4796.",
+                "foto": "https://ui-avatars.com/api/?name=Auzuir%20Ferro%20de%20Sena&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Auzuir%20Ferro%20de%20Sena&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990054",
+                "email": "auzuir.sena@ellca2.com.br"
+              },
+              {
+                "nome": "Deyvid Rodrigues Costa",
+                "funcao": "Técnico em Eletrotécnica • Mat. 4936",
+                "descricao": "Integrante do setor Fiscal de Campo (Técnico em Eletrotécnica). Matrícula: 4936.",
+                "foto": "https://ui-avatars.com/api/?name=Deyvid%20Rodrigues%20Costa&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Deyvid%20Rodrigues%20Costa&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990055",
+                "email": "deyvid.costa@ellca2.com.br"
+              },
+              {
+                "nome": "Jose Fernandes Farias Medeiros",
+                "funcao": "Técnico em Eletrotécnica • Mat. 4595",
+                "descricao": "Integrante do setor Fiscal de Campo (Técnico em Eletrotécnica). Matrícula: 4595.",
+                "foto": "https://ui-avatars.com/api/?name=Jose%20Fernandes%20Farias%20Medeiros&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Jose%20Fernandes%20Farias%20Medeiros&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990056",
+                "email": "jose.medeiros@ellca2.com.br"
+              },
+              {
+                "nome": "Manoel Brasil da Silva",
+                "funcao": "Técnico em Eletrotécnica • Mat. 4866",
+                "descricao": "Integrante do setor Fiscal de Campo (Técnico em Eletrotécnica). Matrícula: 4866.",
+                "foto": "https://ui-avatars.com/api/?name=Manoel%20Brasil%20da%20Silva&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Manoel%20Brasil%20da%20Silva&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990057",
+                "email": "manoel.silva@ellca2.com.br"
+              },
+              {
+                "nome": "Pedro Robson Alves Ferreira",
+                "funcao": "Técnico em Eletrotécnica • Mat. 4229",
+                "descricao": "Integrante do setor Fiscal de Campo (Técnico em Eletrotécnica). Matrícula: 4229.",
+                "foto": "https://ui-avatars.com/api/?name=Pedro%20Robson%20Alves%20Ferreira&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Pedro%20Robson%20Alves%20Ferreira&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990058",
+                "email": "pedro.ferreira@ellca2.com.br"
+              }
+            ]
+          },
+          {
+            "id": "frota",
+            "setor": "Frota",
+            "domainClass": "domain-operacao",
+            "nome": "Alex Sandro do Espirito Santo Caldeira",
+            "funcao": "Supervisor Operacional • Mat. 4543",
+            "descricao": "Controle de veículos, manutenções preventivas/corretivas, abastecimento e rastreamento. Matrícula: 4543.",
+            "foto": "https://ui-avatars.com/api/?name=Alex%20Sandro%20do%20Espirito%20Santo%20Caldeira&background=0c4a6e&color=7dd3fc&size=128",
+            "fallbackFoto": "https://ui-avatars.com/api/?name=Alex%20Sandro%20do%20Espirito%20Santo%20Caldeira&background=0f172a&color=38bdf8&size=128",
+            "whatsapp": "5591999990059",
+            "email": "alex.caldeira@ellca2.com.br",
+            "equipe": [
+              {
+                "nome": "Alan Diego Alves Ferreira",
+                "funcao": "Mecânico • Mat. 4444",
+                "descricao": "Integrante do setor Frota (Mecânico). Matrícula: 4444.",
+                "foto": "https://ui-avatars.com/api/?name=Alan%20Diego%20Alves%20Ferreira&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Alan%20Diego%20Alves%20Ferreira&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990060",
+                "email": "alan.ferreira@ellca2.com.br"
+              },
+              {
+                "nome": "Alessandro Luis Sousa de Sousa Junior",
+                "funcao": "Jovem Aprendiz • Mat. 4950",
+                "descricao": "Integrante do setor Frota (Jovem Aprendiz). Matrícula: 4950.",
+                "foto": "https://ui-avatars.com/api/?name=Alessandro%20Luis%20Sousa%20de%20Sousa%20Junior&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Alessandro%20Luis%20Sousa%20de%20Sousa%20Junior&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990061",
+                "email": "alessandro.junior@ellca2.com.br"
+              },
+              {
+                "nome": "Felipe Moraes Silva Ripardo",
+                "funcao": "Mecânico • Mat. 4601",
+                "descricao": "Integrante do setor Frota (Mecânico). Matrícula: 4601.",
+                "foto": "https://ui-avatars.com/api/?name=Felipe%20Moraes%20Silva%20Ripardo&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Felipe%20Moraes%20Silva%20Ripardo&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990062",
+                "email": "felipe.ripardo@ellca2.com.br"
+              }
+            ]
+          },
+          {
+            "id": "interno_para",
+            "setor": "Interno Pará",
+            "domainClass": "domain-suporte",
+            "nome": "Joao Vicente de Oliveira Nunes",
+            "funcao": "Auxiliar de Serviços Gerais - PCD • Mat. 5007",
+            "descricao": "Apoio operacional interno, conservação e serviços gerais na unidade Pará. Matrícula: 5007.",
+            "foto": "https://ui-avatars.com/api/?name=Joao%20Vicente%20de%20Oliveira%20Nunes&background=0c4a6e&color=7dd3fc&size=128",
+            "fallbackFoto": "https://ui-avatars.com/api/?name=Joao%20Vicente%20de%20Oliveira%20Nunes&background=0f172a&color=38bdf8&size=128",
+            "whatsapp": "5591999990063",
+            "email": "joao.nunes@ellca2.com.br",
+            "equipe": []
+          },
+          {
+            "id": "negociacao",
+            "setor": "Negociação",
+            "domainClass": "domain-operacao",
+            "nome": "Carlos Alberto Raiol Margalho",
+            "funcao": "Agente Comercial • Mat. 5000",
+            "descricao": "Atendimento comercial, negociação e acompanhamento de demandas em campo. Matrícula: 5000.",
+            "foto": "https://ui-avatars.com/api/?name=Carlos%20Alberto%20Raiol%20Margalho&background=0c4a6e&color=7dd3fc&size=128",
+            "fallbackFoto": "https://ui-avatars.com/api/?name=Carlos%20Alberto%20Raiol%20Margalho&background=0f172a&color=38bdf8&size=128",
+            "whatsapp": "5591999990064",
+            "email": "carlos.margalho@ellca2.com.br",
+            "equipe": [
+              {
+                "nome": "Fabio Conceicao Teixeira",
+                "funcao": "Agente Comercial • Mat. 4893",
+                "descricao": "Integrante do setor Negociação (Agente Comercial). Matrícula: 4893.",
+                "foto": "https://ui-avatars.com/api/?name=Fabio%20Conceicao%20Teixeira&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Fabio%20Conceicao%20Teixeira&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990065",
+                "email": "fabio.teixeira@ellca2.com.br"
+              },
+              {
+                "nome": "Heilane Regina Luz da Silva",
+                "funcao": "Agente Comercial • Mat. 4978",
+                "descricao": "Integrante do setor Negociação (Agente Comercial). Matrícula: 4978.",
+                "foto": "https://ui-avatars.com/api/?name=Heilane%20Regina%20Luz%20da%20Silva&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Heilane%20Regina%20Luz%20da%20Silva&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990066",
+                "email": "heilane.silva@ellca2.com.br"
+              },
+              {
+                "nome": "Jhonny Correa da Cruz",
+                "funcao": "Agente Comercial • Mat. 4913",
+                "descricao": "Integrante do setor Negociação (Agente Comercial). Matrícula: 4913.",
+                "foto": "https://ui-avatars.com/api/?name=Jhonny%20Correa%20da%20Cruz&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Jhonny%20Correa%20da%20Cruz&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990067",
+                "email": "jhonny.cruz@ellca2.com.br"
+              },
+              {
+                "nome": "John Lennon Araujo da Silva",
+                "funcao": "Agente Comercial • Mat. 4906",
+                "descricao": "Integrante do setor Negociação (Agente Comercial). Matrícula: 4906.",
+                "foto": "https://ui-avatars.com/api/?name=John%20Lennon%20Araujo%20da%20Silva&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=John%20Lennon%20Araujo%20da%20Silva&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990068",
+                "email": "john.silva@ellca2.com.br"
+              },
+              {
+                "nome": "Kevin Maycon Monteiro Duarte",
+                "funcao": "Agente Comercial • Mat. 4997",
+                "descricao": "Integrante do setor Negociação (Agente Comercial). Matrícula: 4997.",
+                "foto": "https://ui-avatars.com/api/?name=Kevin%20Maycon%20Monteiro%20Duarte&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Kevin%20Maycon%20Monteiro%20Duarte&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990069",
+                "email": "kevin.duarte@ellca2.com.br"
+              },
+              {
+                "nome": "Kleber Benjamim Gomes",
+                "funcao": "Agente Comercial • Mat. 4927",
+                "descricao": "Integrante do setor Negociação (Agente Comercial). Matrícula: 4927.",
+                "foto": "https://ui-avatars.com/api/?name=Kleber%20Benjamim%20Gomes&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Kleber%20Benjamim%20Gomes&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990070",
+                "email": "kleber.gomes@ellca2.com.br"
+              },
+              {
+                "nome": "Luiz Alan da Costa Barros",
+                "funcao": "Agente Comercial • Mat. 4998",
+                "descricao": "Integrante do setor Negociação (Agente Comercial). Matrícula: 4998.",
+                "foto": "https://ui-avatars.com/api/?name=Luiz%20Alan%20da%20Costa%20Barros&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Luiz%20Alan%20da%20Costa%20Barros&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990071",
+                "email": "luiz.barros@ellca2.com.br"
+              },
+              {
+                "nome": "Magno Carvalho de Lima",
+                "funcao": "Agente Comercial • Mat. 4929",
+                "descricao": "Integrante do setor Negociação (Agente Comercial). Matrícula: 4929.",
+                "foto": "https://ui-avatars.com/api/?name=Magno%20Carvalho%20de%20Lima&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Magno%20Carvalho%20de%20Lima&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990072",
+                "email": "magno.lima@ellca2.com.br"
+              },
+              {
+                "nome": "Paulo Sergio da Silva Souza",
+                "funcao": "Agente Comercial • Mat. 4955",
+                "descricao": "Integrante do setor Negociação (Agente Comercial). Matrícula: 4955.",
+                "foto": "https://ui-avatars.com/api/?name=Paulo%20Sergio%20da%20Silva%20Souza&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Paulo%20Sergio%20da%20Silva%20Souza&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990073",
+                "email": "paulo.souza@ellca2.com.br"
+              },
+              {
+                "nome": "Shirlon Alberto Souza da Silva",
+                "funcao": "Agente Comercial • Mat. 4980",
+                "descricao": "Integrante do setor Negociação (Agente Comercial). Matrícula: 4980.",
+                "foto": "https://ui-avatars.com/api/?name=Shirlon%20Alberto%20Souza%20da%20Silva&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Shirlon%20Alberto%20Souza%20da%20Silva&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990074",
+                "email": "shirlon.silva@ellca2.com.br"
+              }
+            ]
+          },
+          {
+            "id": "portaria",
+            "setor": "Portaria",
+            "domainClass": "domain-suporte",
+            "nome": "Carlos Guilherme Silva e Silva",
+            "funcao": "Vigia • Mat. 4691",
+            "descricao": "Controle de acesso, vigilância perimetral e segurança patrimonial das unidades. Matrícula: 4691.",
+            "foto": "https://ui-avatars.com/api/?name=Carlos%20Guilherme%20Silva%20e%20Silva&background=0c4a6e&color=7dd3fc&size=128",
+            "fallbackFoto": "https://ui-avatars.com/api/?name=Carlos%20Guilherme%20Silva%20e%20Silva&background=0f172a&color=38bdf8&size=128",
+            "whatsapp": "5591999990075",
+            "email": "carlos.silva@ellca2.com.br",
+            "equipe": [
+              {
+                "nome": "Igor Felipe Macedo da Silva",
+                "funcao": "Vigia • Mat. 4798",
+                "descricao": "Integrante do setor Portaria (Vigia). Matrícula: 4798.",
+                "foto": "https://ui-avatars.com/api/?name=Igor%20Felipe%20Macedo%20da%20Silva&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Igor%20Felipe%20Macedo%20da%20Silva&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990076",
+                "email": "igor.silva@ellca2.com.br"
+              },
+              {
+                "nome": "Marcelo da Silva Siqueira",
+                "funcao": "Vigia • Mat. 4564",
+                "descricao": "Integrante do setor Portaria (Vigia). Matrícula: 4564.",
+                "foto": "https://ui-avatars.com/api/?name=Marcelo%20da%20Silva%20Siqueira&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Marcelo%20da%20Silva%20Siqueira&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990077",
+                "email": "marcelo.siqueira@ellca2.com.br"
+              },
+              {
+                "nome": "Renan de Campos Leao",
+                "funcao": "Vigia • Mat. 4800",
+                "descricao": "Integrante do setor Portaria (Vigia). Matrícula: 4800.",
+                "foto": "https://ui-avatars.com/api/?name=Renan%20de%20Campos%20Leao&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Renan%20de%20Campos%20Leao&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990078",
+                "email": "renan.leao@ellca2.com.br"
+              }
+            ]
+          },
+          {
+            "id": "projeto",
+            "setor": "Projeto",
+            "domainClass": "domain-operacao",
+            "nome": "Rodrigo Lopes dos Santos",
+            "funcao": "Analista Administrativo • Mat. 4688",
+            "descricao": "Elaboração, análise técnica, levantamento e acompanhamento de projetos elétricos. Matrícula: 4688.",
+            "foto": "https://ui-avatars.com/api/?name=Rodrigo%20Lopes%20dos%20Santos&background=0c4a6e&color=7dd3fc&size=128",
+            "fallbackFoto": "https://ui-avatars.com/api/?name=Rodrigo%20Lopes%20dos%20Santos&background=0f172a&color=38bdf8&size=128",
+            "whatsapp": "5591999990079",
+            "email": "rodrigo.santos@ellca2.com.br",
+            "equipe": [
+              {
+                "nome": "Abner Ferreira Barbosa",
+                "funcao": "Técnico em Eletrotécnica • Mat. 4873",
+                "descricao": "Integrante do setor Projeto (Técnico em Eletrotécnica). Matrícula: 4873.",
+                "foto": "https://ui-avatars.com/api/?name=Abner%20Ferreira%20Barbosa&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Abner%20Ferreira%20Barbosa&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990080",
+                "email": "abner.barbosa@ellca2.com.br"
+              },
+              {
+                "nome": "Alex Sandro Dias de Barros",
+                "funcao": "Auxiliar Administrativo • Mat. 4341",
+                "descricao": "Integrante do setor Projeto (Auxiliar Administrativo). Matrícula: 4341.",
+                "foto": "https://ui-avatars.com/api/?name=Alex%20Sandro%20Dias%20de%20Barros&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Alex%20Sandro%20Dias%20de%20Barros&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990081",
+                "email": "alex.barros@ellca2.com.br"
+              },
+              {
+                "nome": "Andre Nunes da Cruz",
+                "funcao": "Técnico em Eletrotécnica • Mat. 4921",
+                "descricao": "Integrante do setor Projeto (Técnico em Eletrotécnica). Matrícula: 4921.",
+                "foto": "https://ui-avatars.com/api/?name=Andre%20Nunes%20da%20Cruz&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Andre%20Nunes%20da%20Cruz&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990082",
+                "email": "andre.cruz@ellca2.com.br"
+              },
+              {
+                "nome": "Carlos Eduardo dos Santos Silva",
+                "funcao": "Técnico em Eletrotécnica • Mat. 4949",
+                "descricao": "Integrante do setor Projeto (Técnico em Eletrotécnica). Matrícula: 4949.",
+                "foto": "https://ui-avatars.com/api/?name=Carlos%20Eduardo%20dos%20Santos%20Silva&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Carlos%20Eduardo%20dos%20Santos%20Silva&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990083",
+                "email": "carlos.silva@ellca2.com.br"
+              },
+              {
+                "nome": "Debora de Vilhena Nonato Vasconcelos",
+                "funcao": "Técnico em Eletrotécnica • Mat. 4905",
+                "descricao": "Integrante do setor Projeto (Técnico em Eletrotécnica). Matrícula: 4905.",
+                "foto": "https://ui-avatars.com/api/?name=Debora%20de%20Vilhena%20Nonato%20Vasconcelos&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Debora%20de%20Vilhena%20Nonato%20Vasconcelos&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990084",
+                "email": "debora.vasconcelos@ellca2.com.br"
+              },
+              {
+                "nome": "Eliani Farias de Moraes",
+                "funcao": "Técnico em Eletrotécnica • Mat. 4903",
+                "descricao": "Integrante do setor Projeto (Técnico em Eletrotécnica). Matrícula: 4903.",
+                "foto": "https://ui-avatars.com/api/?name=Eliani%20Farias%20de%20Moraes&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Eliani%20Farias%20de%20Moraes&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990085",
+                "email": "eliani.moraes@ellca2.com.br"
+              },
+              {
+                "nome": "Fabio Jose Melo de Lima",
+                "funcao": "Técnico em Eletrotécnica • Mat. 4806",
+                "descricao": "Integrante do setor Projeto (Técnico em Eletrotécnica). Matrícula: 4806.",
+                "foto": "https://ui-avatars.com/api/?name=Fabio%20Jose%20Melo%20de%20Lima&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Fabio%20Jose%20Melo%20de%20Lima&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990086",
+                "email": "fabio.lima@ellca2.com.br"
+              },
+              {
+                "nome": "Francisco Denis Alves Oliveira",
+                "funcao": "Técnico em Eletrotécnica • Mat. 4922",
+                "descricao": "Integrante do setor Projeto (Técnico em Eletrotécnica). Matrícula: 4922.",
+                "foto": "https://ui-avatars.com/api/?name=Francisco%20Denis%20Alves%20Oliveira&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Francisco%20Denis%20Alves%20Oliveira&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990087",
+                "email": "francisco.oliveira@ellca2.com.br"
+              },
+              {
+                "nome": "Francisco Walbert Costa dos Santos",
+                "funcao": "Técnico em Eletrotécnica • Mat. 4904",
+                "descricao": "Integrante do setor Projeto (Técnico em Eletrotécnica). Matrícula: 4904.",
+                "foto": "https://ui-avatars.com/api/?name=Francisco%20Walbert%20Costa%20dos%20Santos&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Francisco%20Walbert%20Costa%20dos%20Santos&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990088",
+                "email": "francisco.santos@ellca2.com.br"
+              },
+              {
+                "nome": "Luan Barbosa da Costa",
+                "funcao": "Técnico em Eletrotécnica • Mat. 4649",
+                "descricao": "Integrante do setor Projeto (Técnico em Eletrotécnica). Matrícula: 4649.",
+                "foto": "https://ui-avatars.com/api/?name=Luan%20Barbosa%20da%20Costa&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Luan%20Barbosa%20da%20Costa&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990089",
+                "email": "luan.costa@ellca2.com.br"
+              },
+              {
+                "nome": "Luciana Kassia Oliveira da Silva",
+                "funcao": "Técnico em Eletrotécnica • Mat. 4377",
+                "descricao": "Integrante do setor Projeto (Técnico em Eletrotécnica). Matrícula: 4377.",
+                "foto": "https://ui-avatars.com/api/?name=Luciana%20Kassia%20Oliveira%20da%20Silva&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Luciana%20Kassia%20Oliveira%20da%20Silva&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990090",
+                "email": "luciana.silva@ellca2.com.br"
+              },
+              {
+                "nome": "Luiza Fernanda Dantas Bezerra",
+                "funcao": "Assistente Administrativo • Mat. 4802",
+                "descricao": "Integrante do setor Projeto (Assistente Administrativo). Matrícula: 4802.",
+                "foto": "https://ui-avatars.com/api/?name=Luiza%20Fernanda%20Dantas%20Bezerra&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Luiza%20Fernanda%20Dantas%20Bezerra&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990091",
+                "email": "luiza.bezerra@ellca2.com.br"
+              },
+              {
+                "nome": "Paulo Henrique de Almeida Alves e Silva",
+                "funcao": "Técnico em Eletrotécnica • Mat. 4910",
+                "descricao": "Integrante do setor Projeto (Técnico em Eletrotécnica). Matrícula: 4910.",
+                "foto": "https://ui-avatars.com/api/?name=Paulo%20Henrique%20de%20Almeida%20Alves%20e%20Silva&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Paulo%20Henrique%20de%20Almeida%20Alves%20e%20Silva&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990092",
+                "email": "paulo.silva@ellca2.com.br"
+              },
+              {
+                "nome": "Wagner de Mendonca Costa",
+                "funcao": "Técnico em Eletrotécnica • Mat. 4956",
+                "descricao": "Integrante do setor Projeto (Técnico em Eletrotécnica). Matrícula: 4956.",
+                "foto": "https://ui-avatars.com/api/?name=Wagner%20de%20Mendonca%20Costa&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Wagner%20de%20Mendonca%20Costa&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990093",
+                "email": "wagner.costa@ellca2.com.br"
+              },
+              {
+                "nome": "Wesley Jesus dos Santos",
+                "funcao": "Técnico em Eletrotécnica • Mat. 4911",
+                "descricao": "Integrante do setor Projeto (Técnico em Eletrotécnica). Matrícula: 4911.",
+                "foto": "https://ui-avatars.com/api/?name=Wesley%20Jesus%20dos%20Santos&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Wesley%20Jesus%20dos%20Santos&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990094",
+                "email": "wesley.santos@ellca2.com.br"
+              }
+            ]
+          },
+          {
+            "id": "prospector",
+            "setor": "Prospector",
+            "domainClass": "domain-operacao",
+            "nome": "Alberto de Melo Souza",
+            "funcao": "Eletricista Prospector • Mat. 4842",
+            "descricao": "Prospecção técnica, levantamento de rede e inspeção em campo. Matrícula: 4842.",
+            "foto": "https://ui-avatars.com/api/?name=Alberto%20de%20Melo%20Souza&background=0c4a6e&color=7dd3fc&size=128",
+            "fallbackFoto": "https://ui-avatars.com/api/?name=Alberto%20de%20Melo%20Souza&background=0f172a&color=38bdf8&size=128",
+            "whatsapp": "5591999990095",
+            "email": "alberto.souza@ellca2.com.br",
+            "equipe": [
+              {
+                "nome": "Francisco Jhonata da Silva de Lima",
+                "funcao": "Eletricista Prospector • Mat. 4787",
+                "descricao": "Integrante do setor Prospector (Eletricista Prospector). Matrícula: 4787.",
+                "foto": "https://ui-avatars.com/api/?name=Francisco%20Jhonata%20da%20Silva%20de%20Lima&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Francisco%20Jhonata%20da%20Silva%20de%20Lima&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990096",
+                "email": "francisco.lima@ellca2.com.br"
+              },
+              {
+                "nome": "Jeovany David Santos Lobato",
+                "funcao": "Eletricista Prospector • Mat. 4788",
+                "descricao": "Integrante do setor Prospector (Eletricista Prospector). Matrícula: 4788.",
+                "foto": "https://ui-avatars.com/api/?name=Jeovany%20David%20Santos%20Lobato&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Jeovany%20David%20Santos%20Lobato&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990097",
+                "email": "jeovany.lobato@ellca2.com.br"
+              },
+              {
+                "nome": "Ronaldo Sebastiao da Cruz Diniz",
+                "funcao": "Eletricista Prospector • Mat. 4789",
+                "descricao": "Integrante do setor Prospector (Eletricista Prospector). Matrícula: 4789.",
+                "foto": "https://ui-avatars.com/api/?name=Ronaldo%20Sebastiao%20da%20Cruz%20Diniz&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Ronaldo%20Sebastiao%20da%20Cruz%20Diniz&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990098",
+                "email": "ronaldo.diniz@ellca2.com.br"
+              },
+              {
+                "nome": "Savio Marcelo Oliveira do Vale",
+                "funcao": "Eletricista Prospector • Mat. 4818",
+                "descricao": "Integrante do setor Prospector (Eletricista Prospector). Matrícula: 4818.",
+                "foto": "https://ui-avatars.com/api/?name=Savio%20Marcelo%20Oliveira%20do%20Vale&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Savio%20Marcelo%20Oliveira%20do%20Vale&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990099",
+                "email": "savio.vale@ellca2.com.br"
+              },
+              {
+                "nome": "Tiago dos Santos Canuto",
+                "funcao": "Eletricista Prospector • Mat. 4819",
+                "descricao": "Integrante do setor Prospector (Eletricista Prospector). Matrícula: 4819.",
+                "foto": "https://ui-avatars.com/api/?name=Tiago%20dos%20Santos%20Canuto&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Tiago%20dos%20Santos%20Canuto&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990100",
+                "email": "tiago.canuto@ellca2.com.br"
+              }
+            ]
+          },
+          {
+            "id": "rh",
+            "setor": "Recursos Humanos",
+            "domainClass": "domain-pessoas",
+            "nome": "Eduarda de Castro Ribeiro",
+            "funcao": "Psicóloga do Trabalho - PCD • Mat. 4977",
+            "descricao": "Recrutamento e seleção, integração de colaboradores, saúde ocupacional e clima interno. Matrícula: 4977.",
+            "foto": "https://ui-avatars.com/api/?name=Eduarda%20de%20Castro%20Ribeiro&background=0c4a6e&color=7dd3fc&size=128",
+            "fallbackFoto": "https://ui-avatars.com/api/?name=Eduarda%20de%20Castro%20Ribeiro&background=0f172a&color=38bdf8&size=128",
+            "whatsapp": "5591999990101",
+            "email": "eduarda.ribeiro@ellca2.com.br",
+            "equipe": [
+              {
+                "nome": "Caua Vitor de Sousa Demetrio",
+                "funcao": "Jovem Aprendiz • Mat. 4852",
+                "descricao": "Integrante do setor Recursos Humanos (Jovem Aprendiz). Matrícula: 4852.",
+                "foto": "https://ui-avatars.com/api/?name=Caua%20Vitor%20de%20Sousa%20Demetrio&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Caua%20Vitor%20de%20Sousa%20Demetrio&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990102",
+                "email": "caua.demetrio@ellca2.com.br"
+              }
+            ]
+          },
+          {
+            "id": "sesmt",
+            "setor": "SESMT",
+            "domainClass": "domain-suporte",
+            "nome": "Vinicius Cordeiro Alves",
+            "funcao": "Engenheiro de Segurança do Trabalho • Mat. 4971",
+            "descricao": "Segurança do trabalho, prevenção de acidentes, inspeções e normas regulamentadoras. Matrícula: 4971.",
+            "foto": "https://ui-avatars.com/api/?name=Vinicius%20Cordeiro%20Alves&background=0c4a6e&color=7dd3fc&size=128",
+            "fallbackFoto": "https://ui-avatars.com/api/?name=Vinicius%20Cordeiro%20Alves&background=0f172a&color=38bdf8&size=128",
+            "whatsapp": "5591999990103",
+            "email": "vinicius.alves@ellca2.com.br",
+            "equipe": [
+              {
+                "nome": "Agata Barbosa Santana",
+                "funcao": "Jovem Aprendiz • Mat. 4985",
+                "descricao": "Integrante do setor SESMT (Jovem Aprendiz). Matrícula: 4985.",
+                "foto": "https://ui-avatars.com/api/?name=Agata%20Barbosa%20Santana&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Agata%20Barbosa%20Santana&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990104",
+                "email": "agata.santana@ellca2.com.br"
+              },
+              {
+                "nome": "Allan Gleidson Reis do Monte",
+                "funcao": "Técnico em Segurança do Trabalho • Mat. 4719",
+                "descricao": "Integrante do setor SESMT (Técnico em Segurança do Trabalho). Matrícula: 4719.",
+                "foto": "https://ui-avatars.com/api/?name=Allan%20Gleidson%20Reis%20do%20Monte&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Allan%20Gleidson%20Reis%20do%20Monte&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990105",
+                "email": "allan.monte@ellca2.com.br"
+              },
+              {
+                "nome": "Jose Carlos Reis da Silva",
+                "funcao": "Técnico em Segurança do Trabalho • Mat. 4967",
+                "descricao": "Integrante do setor SESMT (Técnico em Segurança do Trabalho). Matrícula: 4967.",
+                "foto": "https://ui-avatars.com/api/?name=Jose%20Carlos%20Reis%20da%20Silva&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Jose%20Carlos%20Reis%20da%20Silva&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990106",
+                "email": "jose.silva@ellca2.com.br"
+              },
+              {
+                "nome": "Marcio Kaik Correa da Cunha",
+                "funcao": "Auxiliar Administrativo • Mat. 5006",
+                "descricao": "Integrante do setor SESMT (Auxiliar Administrativo). Matrícula: 5006.",
+                "foto": "https://ui-avatars.com/api/?name=Marcio%20Kaik%20Correa%20da%20Cunha&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Marcio%20Kaik%20Correa%20da%20Cunha&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990107",
+                "email": "marcio.cunha@ellca2.com.br"
+              },
+              {
+                "nome": "Walber Silva Novais",
+                "funcao": "Técnico em Segurança do Trabalho • Mat. 4878",
+                "descricao": "Integrante do setor SESMT (Técnico em Segurança do Trabalho). Matrícula: 4878.",
+                "foto": "https://ui-avatars.com/api/?name=Walber%20Silva%20Novais&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Walber%20Silva%20Novais&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990108",
+                "email": "walber.novais@ellca2.com.br"
+              }
+            ]
+          },
+          {
+            "id": "servicos_gerais",
+            "setor": "Serviços Gerais",
+            "domainClass": "domain-suporte",
+            "nome": "Lananeide Ferreira do Rosario",
+            "funcao": "Auxiliar de Serviços Gerais • Mat. 4674",
+            "descricao": "Conservação, limpeza e manutenção predial das instalações operacionais. Matrícula: 4674.",
+            "foto": "https://ui-avatars.com/api/?name=Lananeide%20Ferreira%20do%20Rosario&background=0c4a6e&color=7dd3fc&size=128",
+            "fallbackFoto": "https://ui-avatars.com/api/?name=Lananeide%20Ferreira%20do%20Rosario&background=0f172a&color=38bdf8&size=128",
+            "whatsapp": "5591999990109",
+            "email": "lananeide.rosario@ellca2.com.br",
+            "equipe": [
+              {
+                "nome": "Nezildo Galiza do Rosario",
+                "funcao": "Auxiliar de Serviços Gerais - PCD • Mat. 4868",
+                "descricao": "Integrante do setor Serviços Gerais (Auxiliar de Serviços Gerais - PCD). Matrícula: 4868.",
+                "foto": "https://ui-avatars.com/api/?name=Nezildo%20Galiza%20do%20Rosario&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Nezildo%20Galiza%20do%20Rosario&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990110",
+                "email": "nezildo.rosario@ellca2.com.br"
+              }
+            ]
+          },
+          {
+            "id": "supervisao",
+            "setor": "Supervisão",
+            "domainClass": "domain-operacao",
+            "nome": "Adriano Augusto Duarte Leite",
+            "funcao": "Supervisor Operacional • Mat. 4737",
+            "descricao": "Supervisão operacional das frentes de serviço, produtividade e segurança em campo. Matrícula: 4737.",
+            "foto": "https://ui-avatars.com/api/?name=Adriano%20Augusto%20Duarte%20Leite&background=0c4a6e&color=7dd3fc&size=128",
+            "fallbackFoto": "https://ui-avatars.com/api/?name=Adriano%20Augusto%20Duarte%20Leite&background=0f172a&color=38bdf8&size=128",
+            "whatsapp": "5591999990111",
+            "email": "adriano.leite@ellca2.com.br",
+            "equipe": [
+              {
+                "nome": "Elenilson Soares de Lima",
+                "funcao": "Supervisor Operacional • Mat. 5001",
+                "descricao": "Integrante do setor Supervisão (Supervisor Operacional). Matrícula: 5001.",
+                "foto": "https://ui-avatars.com/api/?name=Elenilson%20Soares%20de%20Lima&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Elenilson%20Soares%20de%20Lima&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990112",
+                "email": "elenilson.lima@ellca2.com.br"
+              },
+              {
+                "nome": "Jadison Ferreira Santos",
+                "funcao": "Supervisor Operacional • Mat. 4651",
+                "descricao": "Integrante do setor Supervisão (Supervisor Operacional). Matrícula: 4651.",
+                "foto": "https://ui-avatars.com/api/?name=Jadison%20Ferreira%20Santos&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Jadison%20Ferreira%20Santos&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990113",
+                "email": "jadison.santos@ellca2.com.br"
+              },
+              {
+                "nome": "Janilson Dias Vieira",
+                "funcao": "Supervisor Operacional • Mat. 4795",
+                "descricao": "Integrante do setor Supervisão (Supervisor Operacional). Matrícula: 4795.",
+                "foto": "https://ui-avatars.com/api/?name=Janilson%20Dias%20Vieira&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Janilson%20Dias%20Vieira&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990114",
+                "email": "janilson.vieira@ellca2.com.br"
+              },
+              {
+                "nome": "Jose Amiel Ferreira Junior",
+                "funcao": "Supervisor Operacional • Mat. 4667",
+                "descricao": "Integrante do setor Supervisão (Supervisor Operacional). Matrícula: 4667.",
+                "foto": "https://ui-avatars.com/api/?name=Jose%20Amiel%20Ferreira%20Junior&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Jose%20Amiel%20Ferreira%20Junior&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990115",
+                "email": "jose.junior@ellca2.com.br"
+              },
+              {
+                "nome": "Julio Werdell Moura Gomes",
+                "funcao": "Supervisor Operacional • Mat. 4355",
+                "descricao": "Integrante do setor Supervisão (Supervisor Operacional). Matrícula: 4355.",
+                "foto": "https://ui-avatars.com/api/?name=Julio%20Werdell%20Moura%20Gomes&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Julio%20Werdell%20Moura%20Gomes&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990116",
+                "email": "julio.gomes@ellca2.com.br"
+              }
+            ]
+          },
+          {
+            "id": "suprimentos",
+            "setor": "Suprimentos",
+            "domainClass": "domain-estoque",
+            "nome": "Jacqueline Pimentel Moura",
+            "funcao": "Analista Administrativo • Mat. 4544",
+            "descricao": "Gestão de compras, abastecimento, manutenção de apoio e controle de insumos. Matrícula: 4544.",
+            "foto": "https://ui-avatars.com/api/?name=Jacqueline%20Pimentel%20Moura&background=0c4a6e&color=7dd3fc&size=128",
+            "fallbackFoto": "https://ui-avatars.com/api/?name=Jacqueline%20Pimentel%20Moura&background=0f172a&color=38bdf8&size=128",
+            "whatsapp": "5591999990117",
+            "email": "jacqueline.moura@ellca2.com.br",
+            "equipe": [
+              {
+                "nome": "Alex Sandro da Silva Ferreira",
+                "funcao": "Auxiliar de Manutenção • Mat. 4968",
+                "descricao": "Integrante do setor Suprimentos (Auxiliar de Manutenção). Matrícula: 4968.",
+                "foto": "https://ui-avatars.com/api/?name=Alex%20Sandro%20da%20Silva%20Ferreira&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Alex%20Sandro%20da%20Silva%20Ferreira&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990118",
+                "email": "alex.ferreira@ellca2.com.br"
+              },
+              {
+                "nome": "Keverson Willian Rocha de Sousa",
+                "funcao": "Jovem Aprendiz • Mat. 4984",
+                "descricao": "Integrante do setor Suprimentos (Jovem Aprendiz). Matrícula: 4984.",
+                "foto": "https://ui-avatars.com/api/?name=Keverson%20Willian%20Rocha%20de%20Sousa&background=0f172a&color=38bdf8&size=128",
+                "fallbackFoto": "https://ui-avatars.com/api/?name=Keverson%20Willian%20Rocha%20de%20Sousa&background=1e293b&color=bae6fd&size=128",
+                "whatsapp": "5591999990119",
+                "email": "keverson.sousa@ellca2.com.br"
+              }
+            ]
+          },
+          {
+            "id": "ti",
+            "setor": "Tecnologia da Informação",
+            "domainClass": "domain-suporte",
+            "nome": "Endel Lucas Amaral Capim",
+            "funcao": "Analista de Informática • Mat. 4960",
+            "descricao": "Infraestrutura de rede, sistemas internos, suporte técnico e operação de TI. Matrícula: 4960.",
+            "foto": "https://ui-avatars.com/api/?name=Endel%20Lucas%20Amaral%20Capim&background=0c4a6e&color=7dd3fc&size=128",
+            "fallbackFoto": "https://ui-avatars.com/api/?name=Endel%20Lucas%20Amaral%20Capim&background=0f172a&color=38bdf8&size=128",
+            "whatsapp": "5591999990120",
+            "email": "endel.capim@ellca2.com.br",
+            "equipe": []
+          }
+        ]
+      };
+
+      const INSIGHTS_LISTA = [
+        "17 setores operacionais e administrativos (112 colaboradores na planilha) respondendo à Coordenação e à Gerência.",
+        "Backoffice (20), Projeto (16), Almoxarifado (14) e Negociação (11) concentram os maiores efetivos.",
+        "Use a Matriz Executiva para comparar rapidamente o efetivo e acionar cada liderança setorial."
+      ];
+
+      function capitalizarPrimeira(texto) {
+        const limpo = String(texto || '').trim();
+        if (!limpo) return '';
+        return limpo.charAt(0).toUpperCase() + limpo.slice(1).toLowerCase();
+      }
+
+      function formatarNomeSobrenome(nome) {
+        const partes = String(nome || 'Usuário').trim().split(/\s+/).filter(Boolean);
+        if (partes.length === 0) return 'Usuário';
+        if (partes.length === 1) return capitalizarPrimeira(partes[0]);
+        return `${capitalizarPrimeira(partes[0])} ${capitalizarPrimeira(partes[partes.length - 1])}`;
+      }
+
+      const usuarioAtual = sessionStorage.getItem('ellca_user_name') || 'Usuário';
+      const nomeExibicao = formatarNomeSobrenome(usuarioAtual);
+
+      function obterIniciais(nome) {
+        const partes = String(nome || 'EL').trim().split(/\s+/);
+        if (partes.length === 1) return partes[0].slice(0, 2).toUpperCase();
+        return (partes[0][0] + partes[partes.length - 1][0]).toUpperCase();
+      }
+
+      document.getElementById('footerUserName').textContent = nomeExibicao;
+      document.getElementById('userAvatarInitials').textContent = obterIniciais(nomeExibicao);
+      document.getElementById('userAvatarInitials').title = usuarioAtual;
+
+      const estadoClima = {
+        cidade: 'Ananindeua - PA',
+        temperatura: '--°C',
+        icone: 'cloudSun'
+      };
+
+      function obterSaudacao(hora) {
+        if (hora >= 5 && hora < 12) return 'Bom dia';
+        if (hora >= 12 && hora < 18) return 'Boa tarde';
+        return 'Boa noite';
+      }
+
+      function mapearIconeClima(weatherCode, isDay) {
+        if (weatherCode === 0) return isDay ? 'sun' : 'moon';
+        if ([1, 2, 3].includes(weatherCode)) return isDay ? 'cloudSun' : 'moon';
+        if ([51, 53, 55, 61, 63, 65, 80, 81, 82].includes(weatherCode)) return 'rain';
+        if ([95, 96, 99].includes(weatherCode)) return 'bolt';
+        return 'cloud';
+      }
+
+      function renderizarSaudacaoCompleta() {
+        const agora = new Date();
+        const h = agora.getHours();
+        const hh = String(h).padStart(2, '0');
+        const mm = String(agora.getMinutes()).padStart(2, '0');
+        const ss = String(agora.getSeconds()).padStart(2, '0');
+        const saudacao = obterSaudacao(h);
+
+        const iconWrap = document.getElementById('orgGreetingIconWrap');
+        const textEl = document.getElementById('orgGreetingText');
+        const clockEl = document.getElementById('liveClockTxt');
+
+        if (iconWrap) iconWrap.innerHTML = svg(estadoClima.icone);
+        if (textEl) {
+          textEl.innerHTML = `
+            <span class="pill-item">Olá, ${saudacao}, ${nomeExibicao}</span>
+            <span class="pill-sep">•</span>
+            <span class="pill-item">${svg('pin')}${estadoClima.cidade}</span>
+            <span class="pill-sep">•</span>
+            <span class="pill-item pill-temp">${estadoClima.temperatura}</span>
+            <span class="pill-sep">•</span>
+            <span class="pill-item pill-clock">${hh}:${mm}:${ss}</span>
+          `;
+        }
+        if (clockEl) clockEl.textContent = `Governança · ${hh}:${mm}`;
+      }
+
+      async function buscarClimaELocalizacao(lat, lon, cidadePadrao = null) {
+        try {
+          const meteoUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code,is_day&timezone=auto`;
+          const meteoResp = await fetch(meteoUrl);
+          if (meteoResp.ok) {
+            const meteoData = await meteoResp.json();
+            if (meteoData.current) {
+              estadoClima.temperatura = `${Math.round(meteoData.current.temperature_2m)}°C`;
+              estadoClima.icone = mapearIconeClima(meteoData.current.weather_code, meteoData.current.is_day === 1);
+            }
+          }
+
+          if (!cidadePadrao) {
+            const geoUrl = `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=pt`;
+            const geoResp = await fetch(geoUrl);
+            if (geoResp.ok) {
+              const geoData = await geoResp.json();
+              const cidadeRaw = geoData.city || geoData.locality || 'Ananindeua';
+              const cidade = capitalizarPrimeira(cidadeRaw);
+              const uf = (geoData.principalSubdivisionCode || 'BR-PA').replace('BR-', '').toUpperCase();
+              estadoClima.cidade = `${cidade} - ${uf}`;
+            }
+          } else {
+            estadoClima.cidade = cidadePadrao;
+          }
+        } catch (err) {
+          console.warn('Falha ao buscar clima/localização:', err);
+        } finally {
+          renderizarSaudacaoCompleta();
+        }
+      }
+
+      function iniciarLocalizacaoClima() {
+        const defaultLat = -1.3656;
+        const defaultLon = -48.3722;
+        if ('geolocation' in navigator) {
+          navigator.geolocation.getCurrentPosition(
+            (pos) => buscarClimaELocalizacao(pos.coords.latitude, pos.coords.longitude),
+            () => buscarClimaELocalizacao(defaultLat, defaultLon, 'Ananindeua - PA'),
+            { timeout: 6000, maximumAge: 600000 }
+          );
+        } else {
+          buscarClimaELocalizacao(defaultLat, defaultLon, 'Ananindeua - PA');
+        }
+      }
+
+      function reaplicarTodosOsIcones() {
+        try {
+          document.querySelectorAll('[data-svg]').forEach(el => {
+            const antiga = el.querySelector('svg.ico-svg');
+            if (antiga) antiga.remove();
+            el.insertAdjacentHTML('afterbegin', svg(el.getAttribute('data-svg')));
+          });
+
+          document.getElementById('btnVoltarHome').innerHTML = svg('arrowLeft');
+          const btnVoltarMobEl = document.getElementById('btnVoltarMobile');
+          if (btnVoltarMobEl) btnVoltarMobEl.innerHTML = svg('arrowLeft');
+          const iconMobBtn = document.getElementById('iconMobileMenuBtn');
+          const mobPanel = document.getElementById('mobileDropdownPanel');
+          if (iconMobBtn && mobPanel) iconMobBtn.innerHTML = svg(mobPanel.classList.contains('open') ? 'close' : 'menu');
+          document.getElementById('heroMainIconBox').innerHTML = svg('crown');
+          document.getElementById('execAiBadgeEl').innerHTML = `${svg('sparkles')} ELLCA IA • DIAGNÓSTICO GERENCIAL`;
+          document.getElementById('btnCycleInsight').innerHTML = svg('rotate');
+          document.getElementById('btnBriefingOrg').innerHTML = `${svg('robot')} BRIEFING IA`;
+
+          const clockEl = document.getElementById('liveClockTxt');
+          const clockText = clockEl ? clockEl.textContent : 'Governança · --:--';
+          document.getElementById('liveBadgeEl').innerHTML = `${svg('sitemap')}<span id="liveClockTxt">${clockText}</span>`;
+
+          document.getElementById('iconFitScreenWrap').innerHTML = svg(isFitScreen ? 'expand' : 'compress');
+          const iconFitMob = document.getElementById('iconFitScreenWrapMob');
+          if (iconFitMob) iconFitMob.innerHTML = svg(isFitScreen ? 'expand' : 'compress');
+          document.getElementById('exitPureFitIco').innerHTML = svg('expand');
+          document.getElementById('favStarIcon').innerHTML = svg('starFilled');
+          document.getElementById('iconAutoPlayWrap').innerHTML = svg(autoPlayAtivo ? 'pause' : 'play');
+
+          const oculto = document.body.classList.contains('menu-hidden');
+          document.getElementById('iconToggleMenuWrap').innerHTML = svg(oculto ? 'menu' : 'eyeOff');
+
+          const oldSearch = document.querySelector('#searchBoxWrap svg.search-ico');
+          if (oldSearch) oldSearch.remove();
+          document.getElementById('searchBoxWrap').insertAdjacentHTML('afterbegin', svg('search'));
+
+          document.querySelectorAll('#footerSysText > span[data-footer-ico]').forEach(n => n.remove());
+          document.getElementById('footerSysText').insertAdjacentHTML('afterbegin', `<span data-footer-ico="1" style="color:#64748b;">${svg('shield')}</span>`);
+          document.querySelectorAll('#btnFooterSupport > span[data-footer-ico]').forEach(n => n.remove());
+          document.getElementById('btnFooterSupport').insertAdjacentHTML('afterbegin', `<span data-footer-ico="1" style="color:#38bdf8;">${svg('headset')}</span>`);
+          document.querySelectorAll('#footerUserWrap > span[data-footer-ico]').forEach(n => n.remove());
+          document.getElementById('footerUserWrap').insertAdjacentHTML('afterbegin', `<span data-footer-ico="1" style="color:#34d399;">${svg('userCheck')}</span>`);
+          document.querySelectorAll('#btnSairRodape > svg.ico-svg').forEach(n => n.remove());
+          document.getElementById('btnSairRodape').insertAdjacentHTML('afterbegin', svg('logout'));
+
+          document.getElementById('btnFecharModal').innerHTML = svg('close');
+          document.getElementById('btnFecharAiDrawer').innerHTML = svg('close');
+          document.getElementById('aiDrawerTitleIco').innerHTML = svg('robot');
+          document.getElementById('btnCopiarBriefingIA').innerHTML = `COPIAR RESUMO EXECUTIVO ${svg('copy')}`;
+          document.getElementById('modalWpp').innerHTML = `${svg('whatsapp')} WhatsApp`;
+          document.getElementById('modalMail').innerHTML = `${svg('mail')} E-mail`;
+          document.getElementById('btnModalVerEquipe').innerHTML = `${svg('users')} Abrir Organograma da Equipe`;
+
+          document.querySelectorAll('.ai-chip-btn').forEach(chip => {
+            const ico = chip.getAttribute('data-chip-ico') || 'sitemap';
+            const color = chip.getAttribute('data-chip-color') || '#38bdf8';
+            const label = chip.getAttribute('data-chip-label') || '';
+            chip.innerHTML = `
+              <span><span style="color:${color};">${svg(ico)}</span> ${label}</span>
+              ${svg('chevronRight')}
+            `;
+          });
+
+          renderizarSaudacaoCompleta();
+        } catch (err) {
+          console.warn('Aviso ao aplicar ícones:', err);
+        }
+      }
+
+      const detailsBackdrop = document.getElementById('detailsBackdrop');
+      const aiCopilotDrawer = document.getElementById('aiCopilotDrawer');
+
+      function gerarBriefingEstrutura(topico) {
+        const saudacao = obterSaudacao(new Date().getHours());
+        const totalSetores = ORGANOGRAMA_DADOS.lideres.length;
+        const totalEquipe = ORGANOGRAMA_DADOS.lideres.reduce((acc, l) => acc + (l.equipe ? l.equipe.length : 0), 0);
+        const totalGeral = 3 + totalSetores + totalEquipe;
+        const spanMedia = (totalEquipe / totalSetores).toFixed(1);
+        const cabecalho = `<strong>Olá, ${saudacao}, ${nomeExibicao}!</strong><br/><br/>`;
+
+        if (topico === 'contingente') {
+          const topSetores = [...ORGANOGRAMA_DADOS.lideres]
+            .sort((a, b) => b.equipe.length - a.equipe.length)
+            .slice(0, 6)
+            .map(s => `• <strong>${s.setor}:</strong> ${s.equipe.length} colaborador(es) — Líder: ${s.nome}`)
+            .join('<br/>');
+          return `${cabecalho}<strong>Ranking de Efetivo por Setor (Top 6):</strong><br/>${topSetores}<br/><br/>Total consolidado: <strong>${totalSetores} áreas</strong> e <strong>${totalGeral} integrantes</strong>.`;
+        }
+        if (topico === 'liderancas') {
+          return `${cabecalho}<strong>Cadeia de Comando &amp; Alta Liderança:</strong><br/>• <strong>Gerência de Contrato:</strong> ${ORGANOGRAMA_DADOS.gerenciaContrato.nome}<br/>• <strong>Gerência Operacional:</strong> ${ORGANOGRAMA_DADOS.gerenciaOperacional.nome}<br/>• <strong>Coordenação Operacional:</strong> ${ORGANOGRAMA_DADOS.coordenacaoOperacional.nome}<br/><br/>Clique em qualquer card para acionar WhatsApp, E-mail ou abrir a equipe completa.`;
+        }
+        return `${cabecalho}<strong>Diagnóstico Gerencial da Estrutura:</strong><br/>• Governança organizada em <strong>4 níveis hierárquicos</strong> (Contrato, Gerência Operacional, Coordenação e ${totalSetores} Setores).<br/>• Efetivo total mapeado: <strong>${totalGeral} pessoas</strong>.<br/>• Amplitude média (Span of Control): <strong>${spanMedia} colaboradores por líder</strong>.`;
+      }
+
+      function abrirBriefingIA(topico = 'geral') {
+        document.getElementById('aiBriefingOutput').innerHTML = gerarBriefingEstrutura(topico);
+        detailsBackdrop.classList.add('open');
+        aiCopilotDrawer.classList.add('open');
+      }
+
+      function fecharBriefingIA() {
+        aiCopilotDrawer.classList.remove('open');
+        detailsBackdrop.classList.remove('open');
+      }
+
+      document.getElementById('btnCycleInsight').addEventListener('click', () => {
+        insightIdx = (insightIdx + 1) % INSIGHTS_LISTA.length;
+        const el = document.getElementById('insightMessageTxt');
+        el.style.opacity = '0.25';
+        setTimeout(() => {
+          el.textContent = INSIGHTS_LISTA[insightIdx];
+          el.style.opacity = '1';
+        }, 160);
+      });
+
+      document.getElementById('btnBriefingOrg').addEventListener('click', () => abrirBriefingIA('geral'));
+      document.getElementById('btnFecharAiDrawer').addEventListener('click', fecharBriefingIA);
+      detailsBackdrop.addEventListener('click', fecharBriefingIA);
+
+      document.querySelectorAll('.ai-chip-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const topico = btn.getAttribute('data-ai-topic') || 'geral';
+          document.getElementById('aiBriefingOutput').innerHTML = gerarBriefingEstrutura(topico);
+        });
+      });
+
+      document.getElementById('btnCopiarBriefingIA').addEventListener('click', () => {
+        const textoLimpo = document.getElementById('aiBriefingOutput').innerText.trim();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(textoLimpo).then(() => {
+            const btn = document.getElementById('btnCopiarBriefingIA');
+            btn.innerHTML = `RESUMO COPIADO! ${svg('check')}`;
+            setTimeout(() => {
+              btn.innerHTML = `COPIAR RESUMO EXECUTIVO ${svg('copy')}`;
+            }, 2200);
+          });
+        }
+      });
+
+      function obterFavoritos() {
+        try { return JSON.parse(localStorage.getItem('ellca_org_favs') || '[]'); }
+        catch { return []; }
+      }
+
+      function salvarFavoritos(lista) {
+        localStorage.setItem('ellca_org_favs', JSON.stringify(lista));
+        document.getElementById('favCountTxt').textContent = lista.length;
+      }
+      document.getElementById('favCountTxt').textContent = obterFavoritos().length;
+
+      const container = document.getElementById('organogramaContainer');
+      const stage = document.getElementById('orgStage');
+      const headerTitle = document.getElementById('orgHeaderTitle');
+      const headerSubtitle = document.getElementById('orgHeaderSubtitle');
+      const navStatus = document.getElementById('navOrgStatus');
+      const sectorJumpSelect = document.getElementById('sectorJumpSelect');
+      const searchInput = document.getElementById('orgSearchInput');
+      const btnVoltarEquipeHeader = document.getElementById('btnVoltarEquipeHeader');
+
+      const btnToggleFitScreen = document.getElementById('btnToggleFitScreen');
+      const btnExitPureFit = document.getElementById('btnExitPureFit');
+      const textFitScreen = document.getElementById('textFitScreen');
+
+      const REGISTRO_PESSOAS = {};
+
+      const modalOverlay = document.getElementById('perfilModalOverlay');
+      const btnFecharModal = document.getElementById('btnFecharModal');
+      const modalAvatar = document.getElementById('modalAvatar');
+      const modalBadge = document.getElementById('modalBadge');
+      const modalName = document.getElementById('modalName');
+      const modalRole = document.getElementById('modalRole');
+      const modalBio = document.getElementById('modalBio');
+      const modalWpp = document.getElementById('modalWpp');
+      const modalMail = document.getElementById('modalMail');
+      const btnModalVerEquipe = document.getElementById('btnModalVerEquipe');
+
+      function preencherContadores() {
+        const totalSetores = ORGANOGRAMA_DADOS.lideres.length;
+        const totalEquipe = ORGANOGRAMA_DADOS.lideres.reduce((acc, l) => acc + (l.equipe ? l.equipe.length : 0), 0);
+        const totalGeral = 3 + totalSetores + totalEquipe;
+        const spanMedia = (totalEquipe / totalSetores).toFixed(1);
+        const maior = [...ORGANOGRAMA_DADOS.lideres].sort((a, b) => b.equipe.length - a.equipe.length)[0];
+
+        document.getElementById('kpiTotalSetores').textContent = `${totalSetores} Áreas`;
+        document.getElementById('kpiTotalGeral').textContent = `${totalGeral} Pessoas`;
+        document.getElementById('kpiSpanControl').textContent = `${spanMedia} / Líder`;
+        if (maior) document.getElementById('kpiMaiorSetor').textContent = `${maior.setor} (${maior.equipe.length})`;
+
+        const ordenados = [...ORGANOGRAMA_DADOS.lideres].sort((a, b) => a.setor.localeCompare(b.setor, 'pt-BR'));
+        sectorJumpSelect.innerHTML = '<option value="">Abrir equipe do setor...</option>' + ordenados.map(l =>
+          `<option value="${l.id}">${l.setor} (${l.equipe.length})</option>`
+        ).join('');
+      }
+
+      function aplicarAjusteDeTela() {
+        const tree = container.querySelector('.org-tree');
+        if (!tree || !stage) return;
+
+        const fitClasses = ['fit-single-row', 'fit-two-rows', 'fit-three-rows'];
+        container.style.transform = 'none';
+        tree.classList.remove(...fitClasses);
+
+        if (!isFitScreen) {
+          document.body.classList.remove('fit-screen-mode');
+          return;
+        }
+
+        document.body.classList.add('fit-screen-mode');
+        const stageRect = stage.getBoundingClientRect();
+        const availW = Math.max(260, stageRect.width - 28);
+        const availH = Math.max(160, stageRect.height - 20);
+
+        let melhorLayout = 'fit-single-row';
+        let melhorScale = 0;
+
+        for (const layout of fitClasses) {
+          tree.classList.remove(...fitClasses);
+          tree.classList.add(layout);
+          const w = tree.scrollWidth || tree.getBoundingClientRect().width;
+          const h = tree.scrollHeight || tree.getBoundingClientRect().height;
+          if (!w || !h) continue;
+          const scale = Math.min(availW / w, availH / h, 1.35);
+          if (scale > melhorScale) {
+            melhorScale = scale;
+            melhorLayout = layout;
+          }
+        }
+
+        tree.classList.remove(...fitClasses);
+        tree.classList.add(melhorLayout);
+        const safeScale = melhorScale > 0 ? melhorScale : 1;
+        container.style.transform = `scale(${safeScale.toFixed(4)})`;
+      }
+
+      function definirModoAjusteTela(ativo) {
+        isFitScreen = Boolean(ativo);
+        btnToggleFitScreen.classList.toggle('active', isFitScreen);
+        const btnFitMob = document.getElementById('btnToggleFitScreenMob');
+        if (btnFitMob) btnFitMob.classList.toggle('active', isFitScreen);
+        document.getElementById('iconFitScreenWrap').innerHTML = svg(isFitScreen ? 'expand' : 'compress');
+        const iconFitMob = document.getElementById('iconFitScreenWrapMob');
+        if (iconFitMob) iconFitMob.innerHTML = svg(isFitScreen ? 'expand' : 'compress');
+        textFitScreen.textContent = isFitScreen ? 'TAMANHO ORIGINAL' : 'AJUSTAR À TELA';
+        const textFitMob = document.getElementById('textFitScreenMob');
+        if (textFitMob) textFitMob.textContent = isFitScreen ? 'TAMANHO ORIGINAL' : 'AJUSTAR À TELA';
+        if (isFitScreen) {
+          document.body.classList.add('fit-screen-mode');
+          window.scrollTo({ top: 0, behavior: 'instant' });
+          requestAnimationFrame(() => requestAnimationFrame(aplicarAjusteDeTela));
+        } else {
+          document.body.classList.remove('fit-screen-mode');
+          aplicarAjusteDeTela();
+        }
+      }
+
+      btnToggleFitScreen.addEventListener('click', () => definirModoAjusteTela(!isFitScreen));
+      btnExitPureFit.addEventListener('click', () => definirModoAjusteTela(false));
+
+      window.addEventListener('resize', () => {
+        if (isFitScreen) aplicarAjusteDeTela();
+      });
+
+      function iniciarTracoSequencial() {
+        if (animacaoSequencialId) {
+          cancelAnimationFrame(animacaoSequencialId);
+          animacaoSequencialId = null;
+        }
+        const cards = Array.from(container.querySelectorAll('.org-card'));
+        if (!cards.length || !autoPlayAtivo) return;
+
+        const rects = cards.map(c => c.querySelector('.card-border-rect'));
+        let index = 0;
+        let direction = 1;
+        let progress = 0;
+        let lastTime = null;
+        const duracaoPorCardMs = 3200;
+
+        cards.forEach((c, i) => {
+          c.classList.remove('active-trace');
+          if (rects[i]) rects[i].style.strokeDashoffset = '128';
+        });
+
+        function step(timestamp) {
+          if (!lastTime) lastTime = timestamp;
+          const delta = timestamp - lastTime;
+          lastTime = timestamp;
+          progress += delta / duracaoPorCardMs;
+
+          if (progress >= 1) {
+            cards[index].classList.remove('active-trace');
+            rects[index].style.strokeDashoffset = '128';
+            progress = 0;
+
+            if (cards.length > 1) {
+              if (index === cards.length - 1 && direction === 1) {
+                direction = -1;
+                index = cards.length - 2;
+              } else if (index === 0 && direction === -1) {
+                direction = 1;
+                index = 1;
+              } else {
+                index += direction;
+              }
+            }
+          }
+
+          const currentCard = cards[index];
+          const currentRect = rects[index];
+          if (currentCard && currentRect) {
+            currentCard.classList.add('active-trace');
+            const offset = direction === 1 ? (128 - progress * 128) : (progress * 128);
+            currentRect.style.strokeDashoffset = offset.toFixed(2);
+          }
+          animacaoSequencialId = requestAnimationFrame(step);
+        }
+        animacaoSequencialId = requestAnimationFrame(step);
+      }
+
+      function alternarAutoPlayOrg() {
+        autoPlayAtivo = !autoPlayAtivo;
+        const icone = svg(autoPlayAtivo ? 'pause' : 'play');
+        const txt = autoPlayAtivo ? 'AUTOPLAY: ON' : 'AUTOPLAY: OFF';
+        document.getElementById('iconAutoPlayWrap').innerHTML = icone;
+        document.getElementById('txtAutoPlay').textContent = txt;
+        iniciarTracoSequencial();
+      }
+      document.getElementById('btnAutoPlay').addEventListener('click', alternarAutoPlayOrg);
+
+      function abrirModalPessoa(personKey) {
+        const info = REGISTRO_PESSOAS[personKey];
+        if (!info) return;
+        const { pessoa, badgeText, leaderId } = info;
+        modalAvatar.src = pessoa.foto;
+        modalAvatar.onerror = () => { modalAvatar.src = pessoa.fallbackFoto; };
+        modalBadge.textContent = badgeText;
+        modalName.textContent = pessoa.nome;
+        modalRole.textContent = pessoa.funcao;
+        modalBio.textContent = pessoa.descricao;
+        modalWpp.href = `https://wa.me/${pessoa.whatsapp}?text=${encodeURIComponent('Olá ' + pessoa.nome + ', tudo bem?')}`;
+        modalMail.href = `mailto:${pessoa.email}`;
+
+        if (leaderId) {
+          btnModalVerEquipe.style.display = 'flex';
+          btnModalVerEquipe.onclick = () => {
+            fecharModal();
+            renderizarEquipe(leaderId);
+          };
+        } else {
+          btnModalVerEquipe.style.display = 'none';
+        }
+        modalOverlay.classList.add('active');
+      }
+
+      function fecharModal() { modalOverlay.classList.remove('active'); }
+      btnFecharModal.addEventListener('click', fecharModal);
+      modalOverlay.addEventListener('click', (e) => { if (e.target === modalOverlay) fecharModal(); });
+
+      function criarCardHTML(pessoa, opcoes = {}) {
+        const { badgeText = '', tierClass = '', isLeader = false, leaderId = '', uniqueKey = '', favKey = '' } = opcoes;
+        REGISTRO_PESSOAS[uniqueKey] = { pessoa, badgeText, leaderId: isLeader ? leaderId : null };
+
+        const favs = obterFavoritos();
+        const isFav = favKey && favs.includes(favKey);
+        const wppLink = `https://wa.me/${pessoa.whatsapp}?text=${encodeURIComponent('Olá ' + pessoa.nome + ', tudo bem?')}`;
+        const mailLink = `mailto:${pessoa.email}`;
+
+        return `
+          <div class="org-card ${tierClass}" data-person-key="${uniqueKey}">
+            <svg class="card-border-svg" aria-hidden="true">
+              <rect class="card-border-rect" x="0.5" y="0.5" width="calc(100% - 1px)" height="calc(100% - 1px)" rx="16" ry="16" pathLength="100"></rect>
+            </svg>
+
+            <div class="org-card-top">
+              <div class="card-top-meta">
+                ${badgeText ? `<span class="org-badge" title="${badgeText}">${badgeText}</span>` : '<span></span>'}
+                ${favKey ? `
+                  <button type="button" class="btn-fav-mini ${isFav ? 'favorited' : ''}" data-fav-key="${favKey}" title="Favoritar" aria-label="Favoritar" onclick="event.stopPropagation()">
+                    ${isFav ? svg('starFilled') : svg('star')}
+                  </button>
+                ` : ''}
+              </div>
+              <img src="${pessoa.foto}" onerror="this.onerror=null;this.src='${pessoa.fallbackFoto}'" alt="${pessoa.nome}" class="org-avatar">
+              <h3 class="org-name">${pessoa.nome}</h3>
+              <p class="org-role">${pessoa.funcao}</p>
+              <p class="org-desc">${pessoa.descricao}</p>
+            </div>
+
+            <div class="org-card-bottom">
+              <div class="org-contact-actions">
+                <a href="${wppLink}" target="_blank" rel="noopener noreferrer" class="btn-contact wpp" onclick="event.stopPropagation()">
+                  ${svg('whatsapp')} WhatsApp
+                </a>
+                <a href="${mailLink}" class="btn-contact mail" onclick="event.stopPropagation()">
+                  ${svg('mail')} E-mail
+                </a>
+              </div>
+
+              <div class="card-footer-actions">
+                <button type="button" class="btn-card-action perfil-btn" data-person-key="${uniqueKey}">
+                  ${svg('idCard')} Perfil
+                </button>
+                ${isLeader ? `
+                  <button type="button" class="btn-card-action equipe-btn" data-leader-id="${leaderId}">
+                    ${svg('users')} Equipe (${pessoa.equipe.length})
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function vincularEventosCards() {
+        document.querySelectorAll('.org-card').forEach(card => {
+          card.addEventListener('click', () => abrirModalPessoa(card.getAttribute('data-person-key')));
+        });
+        document.querySelectorAll('.equipe-btn').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            renderizarEquipe(btn.getAttribute('data-leader-id'));
+          });
+        });
+        document.querySelectorAll('.btn-fav-mini').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const key = btn.getAttribute('data-fav-key');
+            let favs = obterFavoritos();
+            if (favs.includes(key)) favs = favs.filter(x => x !== key);
+            else favs.unshift(key);
+            salvarFavoritos(favs);
+            renderizarAtual();
+          });
+        });
+      }
+
+      function correspondeBusca(pessoa, extraSetor = '') {
+        if (!searchTerm) return true;
+        return `${pessoa.nome} ${pessoa.funcao} ${pessoa.descricao} ${extraSetor}`.toLowerCase().includes(searchTerm);
+      }
+
+      function filtrarLideres() {
+        const favs = obterFavoritos();
+        return [...ORGANOGRAMA_DADOS.lideres]
+          .sort((a, b) => a.setor.localeCompare(b.setor, 'pt-BR'))
+          .filter(lider => {
+            const okDomain = activeDomain === 'TODOS' || lider.domainClass === activeDomain;
+            const okFav = !somenteFavoritos || favs.includes(`lider_${lider.id}`);
+            const matchLider = correspondeBusca(lider, lider.setor);
+            const matchMembro = Array.isArray(lider.equipe) && lider.equipe.some(m => correspondeBusca(m, lider.setor));
+            return okDomain && okFav && (matchLider || matchMembro);
+          });
+      }
+
+      function atualizarBotoesModoVisao(modo) {
+        const btnArvore = document.getElementById('btnVisaoGeral');
+        const btnMatriz = document.getElementById('btnVisaoMatriz');
+        const btnArvoreMob = document.getElementById('btnVisaoGeralMob');
+        const btnMatrizMob = document.getElementById('btnVisaoMatrizMob');
+
+        if (btnArvore) btnArvore.classList.toggle('active', modo === 'geral');
+        if (btnMatriz) btnMatriz.classList.toggle('active', modo === 'matriz');
+        if (btnArvoreMob) btnArvoreMob.classList.toggle('active', modo === 'geral');
+        if (btnMatrizMob) btnMatrizMob.classList.toggle('active', modo === 'matriz');
+      }
+
+      function renderizarAtual() {
+        if (viewMode === 'equipe' && activeLeaderId) renderizarEquipe(activeLeaderId, false);
+        else if (viewMode === 'matriz') renderizarMatrizExecutiva(false);
+        else renderizarGeral(false);
+      }
+
+      function renderizarGeral(scrollTop = false) {
+        viewMode = 'geral';
+        activeLeaderId = null;
+        sectorJumpSelect.value = '';
+        btnVoltarEquipeHeader.style.display = 'none';
+        atualizarBotoesModoVisao('geral');
+
+        headerTitle.innerHTML = 'GOVERNANÇA &amp; <span>ORGANOGRAMA EXECUTIVO</span>';
+        headerSubtitle.textContent = 'Cadeia de comando gerencial, amplitude de controle (Span of Control) e liderança setorial com acesso imediato às equipes.';
+        navStatus.textContent = 'REDES ONLINE • 12ms · ÁRVORE EXECUTIVA';
+
+        const lideresFiltrados = filtrarLideres();
+        document.getElementById('orgStatusLabel').innerHTML =
+          `${svg('sitemap')} EXIBINDO ${lideresFiltrados.length} DE ${ORGANOGRAMA_DADOS.lideres.length} SETORES · ÁRVORE HIERÁRQUICA`;
+
+        if (lideresFiltrados.length === 0) {
+          container.innerHTML = `
+            <div class="org-empty-state">
+              <span style="color:#38bdf8; font-size:24px; margin-bottom:8px; display:inline-block;">${svg('filterClear')}</span>
+              <strong style="display:block;">Nenhum setor encontrado para o filtro atual</strong>
+              <p style="font-size:11.5px; color:#94a3b8; margin-top:4px;">Limpe a busca ou altere a área selecionada.</p>
+            </div>
+          `;
+          aplicarAjusteDeTela();
+          return;
+        }
+
+        const htmlLideres = lideresFiltrados.map(lider =>
+          criarCardHTML(lider, {
+            badgeText: lider.setor,
+            isLeader: true,
+            leaderId: lider.id,
+            uniqueKey: `lider_${lider.id}`,
+            favKey: `lider_${lider.id}`
+          })
+        ).join('');
+
+        container.innerHTML = `
+          <div class="org-tree">
+            <div class="org-level">
+              ${criarCardHTML(ORGANOGRAMA_DADOS.gerenciaContrato, {
+                badgeText: ORGANOGRAMA_DADOS.gerenciaContrato.nivel,
+                tierClass: ORGANOGRAMA_DADOS.gerenciaContrato.tier,
+                uniqueKey: 'top_contrato',
+                favKey: 'top_contrato'
+              })}
+            </div>
+            <div class="org-connector-v"></div>
+            <div class="org-level">
+              ${criarCardHTML(ORGANOGRAMA_DADOS.gerenciaOperacional, {
+                badgeText: ORGANOGRAMA_DADOS.gerenciaOperacional.nivel,
+                tierClass: ORGANOGRAMA_DADOS.gerenciaOperacional.tier,
+                uniqueKey: 'top_operacional',
+                favKey: 'top_operacional'
+              })}
+            </div>
+            <div class="org-connector-v"></div>
+            <div class="org-level">
+              ${criarCardHTML(ORGANOGRAMA_DADOS.coordenacaoOperacional, {
+                badgeText: ORGANOGRAMA_DADOS.coordenacaoOperacional.nivel,
+                tierClass: ORGANOGRAMA_DADOS.coordenacaoOperacional.tier,
+                uniqueKey: 'top_coordenacao',
+                favKey: 'top_coordenacao'
+              })}
+            </div>
+            <div class="org-connector-v"></div>
+            <div class="org-connector-bar"></div>
+            <div class="org-level">${htmlLideres}</div>
+          </div>
+        `;
+
+        vincularEventosCards();
+        iniciarTracoSequencial();
+        aplicarAjusteDeTela();
+        if (scrollTop && !isFitScreen) window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function renderizarMatrizExecutiva(scrollTop = false) {
+        viewMode = 'matriz';
+        activeLeaderId = null;
+        sectorJumpSelect.value = '';
+        btnVoltarEquipeHeader.style.display = 'none';
+        if (isFitScreen) definirModoAjusteTela(false);
+        atualizarBotoesModoVisao('matriz');
+
+        headerTitle.innerHTML = 'MATRIZ EXECUTIVA <span>DE LIDERANÇAS &amp; EFETIVO</span>';
+        headerSubtitle.textContent = 'Visão consolidada por setor com representatividade de equipe, liderança direta e acionamento rápido.';
+        navStatus.textContent = 'REDES ONLINE • 12ms · MATRIZ EXECUTIVA';
+
+        const lideresFiltrados = filtrarLideres();
+        const maxEquipe = Math.max(1, ...ORGANOGRAMA_DADOS.lideres.map(l => l.equipe.length));
+
+        document.getElementById('orgStatusLabel').innerHTML =
+          `${svg('layers')} MATRIZ GERENCIAL · ${lideresFiltrados.length} DE ${ORGANOGRAMA_DADOS.lideres.length} ÁREAS OPERACIONAIS`;
+
+        if (lideresFiltrados.length === 0) {
+          container.innerHTML = `
+            <div class="org-empty-state">
+              <span style="color:#38bdf8; font-size:24px; margin-bottom:8px; display:inline-block;">${svg('filterClear')}</span>
+              <strong style="display:block;">Nenhum setor encontrado para o filtro atual</strong>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = `
+          <div class="exec-matrix-grid">
+            ${lideresFiltrados.map(lider => {
+              const qtd = lider.equipe.length;
+              const pct = Math.max(12, Math.round((qtd / maxEquipe) * 100));
+              const wppLink = `https://wa.me/${lider.whatsapp}?text=${encodeURIComponent('Olá ' + lider.nome + ', tudo bem?')}`;
+              const mailLink = `mailto:${lider.email}`;
+              return `
+                <article class="matrix-sector-card">
+                  <div class="matrix-top-row">
+                    <span class="org-badge">${lider.setor}</span>
+                    <span class="matrix-headcount-pill tabular">${qtd} Colab. + 1 Líder</span>
+                  </div>
+
+                  <div class="matrix-leader-info">
+                    <img src="${lider.foto}" onerror="this.onerror=null;this.src='${lider.fallbackFoto}'" alt="${lider.nome}" class="matrix-leader-avatar">
+                    <div style="min-width:0;">
+                      <div style="font-size:13.5px; font-weight:800; color:#fff;">${lider.nome}</div>
+                      <div style="font-size:11px; font-weight:600; color:#7dd3fc;">${lider.funcao}</div>
+                    </div>
+                  </div>
+
+                  <p style="font-size:11px; color:#94a3b8; line-height:1.4;">${lider.descricao}</p>
+
+                  <div>
+                    <div style="display:flex; justify-content:space-between; font-size:9.5px; color:#94a3b8; margin-bottom:4px;">
+                      <span>Representatividade de Efetivo</span>
+                      <strong style="color:#bae6fd;">${pct}% do pico setorial</strong>
+                    </div>
+                    <div class="matrix-bar-track">
+                      <div class="matrix-bar-fill" style="width:${pct}%;"></div>
+                    </div>
+                  </div>
+
+                  <div class="matrix-actions">
+                    <a href="${wppLink}" target="_blank" rel="noopener noreferrer" class="btn-contact wpp">${svg('whatsapp')} WhatsApp</a>
+                    <a href="${mailLink}" class="btn-contact mail">${svg('mail')} E-mail</a>
+                    <button type="button" class="btn-card-action equipe-btn" data-leader-id="${lider.id}" style="margin-left:auto;">
+                      ${svg('users')} Equipe (${qtd})
+                    </button>
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        `;
+
+        vincularEventosCards();
+        if (scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function renderizarEquipe(leaderId, scrollTop = true) {
+        const lider = ORGANOGRAMA_DADOS.lideres.find(l => l.id === leaderId);
+        if (!lider) return;
+
+        viewMode = 'equipe';
+        activeLeaderId = leaderId;
+        sectorJumpSelect.value = leaderId;
+        btnVoltarEquipeHeader.style.display = 'inline-flex';
+        atualizarBotoesModoVisao('equipe');
+
+        headerTitle.innerHTML = `EQUIPE <span>${lider.setor.toUpperCase()}</span>`;
+        headerSubtitle.textContent = `Liderança direta de ${lider.nome} (${lider.equipe.length} colaborador${lider.equipe.length > 1 ? 'es' : ''})`;
+        navStatus.textContent = `REDES ONLINE • 12ms · ${lider.setor.toUpperCase()}`;
+
+        const membrosFiltrados = (lider.equipe || []).filter(m => correspondeBusca(m, lider.setor));
+        document.getElementById('orgStatusLabel').innerHTML =
+          `${svg('users')} SETOR ${lider.setor.toUpperCase()} · LÍDER: ${lider.nome.toUpperCase()} (${membrosFiltrados.length})`;
+
+        const htmlMembros = membrosFiltrados.map((membro, idx) =>
+          criarCardHTML(membro, {
+            badgeText: lider.setor,
+            uniqueKey: `membro_${lider.id}_${idx}`
+          })
+        ).join('');
+
+        container.innerHTML = `
+          <div class="org-tree">
+            <div class="org-level">
+              ${criarCardHTML(lider, {
+                badgeText: `Líder • ${lider.setor}`,
+                tierClass: 'tier-bronze',
+                uniqueKey: `lider_topo_${lider.id}`,
+                favKey: `lider_${lider.id}`
+              })}
+            </div>
+            <div class="org-connector-v"></div>
+            <div class="org-connector-bar"></div>
+            <div class="org-level">
+              ${membrosFiltrados.length > 0 ? htmlMembros : `
+                <div class="org-empty-state">
+                  <span style="color:#38bdf8; font-size:24px; margin-bottom:8px; display:inline-block;">${svg('userSlash')}</span>
+                  <strong style="display:block;">Nenhum colaborador corresponde à busca</strong>
+                </div>
+              `}
+            </div>
+          </div>
+        `;
+
+        vincularEventosCards();
+        iniciarTracoSequencial();
+        aplicarAjusteDeTela();
+        if (scrollTop && !isFitScreen) window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.getElementById('btnVisaoGeral').addEventListener('click', () => renderizarGeral(true));
+      document.getElementById('btnVisaoMatriz').addEventListener('click', () => renderizarMatrizExecutiva(true));
+      btnVoltarEquipeHeader.addEventListener('click', () => renderizarGeral(true));
+
+      document.getElementById('btnFiltroFavoritos').addEventListener('click', () => {
+        somenteFavoritos = !somenteFavoritos;
+        document.getElementById('btnFiltroFavoritos').classList.toggle('active', somenteFavoritos);
+        renderizarAtual();
+      });
+
+      document.querySelectorAll('#domainFilterGroup .cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#domainFilterGroup .cat-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeDomain = btn.getAttribute('data-domain');
+          if (viewMode === 'equipe') renderizarGeral(false);
+          else renderizarAtual();
+        });
+      });
+
+      sectorJumpSelect.addEventListener('change', () => {
+        const chosenId = sectorJumpSelect.value;
+        if (chosenId) renderizarEquipe(chosenId, true);
+        else renderizarGeral(false);
+      });
+
+      searchInput.addEventListener('input', () => {
+        searchTerm = searchInput.value.trim().toLowerCase();
+        renderizarAtual();
+      });
+
+      document.getElementById('btnResetFilters').addEventListener('click', () => {
+        searchInput.value = '';
+        searchTerm = '';
+        activeDomain = 'TODOS';
+        somenteFavoritos = false;
+        document.getElementById('btnFiltroFavoritos').classList.remove('active');
+        document.querySelectorAll('#domainFilterGroup .cat-btn').forEach(b => {
+          b.classList.toggle('active', b.getAttribute('data-domain') === 'TODOS');
+        });
+        sectorJumpSelect.value = '';
+        renderizarGeral(false);
+      });
+
+      document.getElementById('btnToggleMenu').addEventListener('click', () => {
+        const oculto = document.body.classList.toggle('menu-hidden');
+        document.getElementById('iconToggleMenuWrap').innerHTML = svg(oculto ? 'menu' : 'eyeOff');
+        document.getElementById('txtToggleMenu').textContent = oculto ? 'MOSTRAR MENU' : 'OCULTAR MENU';
+        if (isFitScreen) setTimeout(aplicarAjusteDeTela, 280);
+      });
+
+      document.getElementById('btnFooterSupport').addEventListener('click', () => {
+        alert('E-mail de suporte: Rodrigo.lopes@ellca2.com.br');
+      });
+
+      const btnToggleMobileDropdown = document.getElementById('btnToggleMobileDropdown');
+      const mobileDropdownPanel = document.getElementById('mobileDropdownPanel');
+      const mobileDropdownBackdrop = document.getElementById('mobileDropdownBackdrop');
+
+      function alternarMenuSuspensoMobile(forcarEstado = null) {
+        if (!mobileDropdownPanel || !mobileDropdownBackdrop || !btnToggleMobileDropdown) return;
+        const abrir = forcarEstado !== null
+          ? forcarEstado
+          : !mobileDropdownPanel.classList.contains('open');
+
+        mobileDropdownPanel.classList.toggle('open', abrir);
+        mobileDropdownBackdrop.classList.toggle('open', abrir);
+        btnToggleMobileDropdown.classList.toggle('open', abrir);
+        btnToggleMobileDropdown.setAttribute('aria-expanded', String(abrir));
+        mobileDropdownPanel.setAttribute('aria-hidden', String(!abrir));
+        const iconBtn = document.getElementById('iconMobileMenuBtn');
+        if (iconBtn) iconBtn.innerHTML = svg(abrir ? 'close' : 'menu');
+      }
+
+      if (btnToggleMobileDropdown) btnToggleMobileDropdown.addEventListener('click', () => alternarMenuSuspensoMobile());
+      if (mobileDropdownBackdrop) mobileDropdownBackdrop.addEventListener('click', () => alternarMenuSuspensoMobile(false));
+
+      document.getElementById('btnVisaoGeralMob').addEventListener('click', () => {
+        renderizarGeral(true);
+        alternarMenuSuspensoMobile(false);
+      });
+      document.getElementById('btnVisaoMatrizMob').addEventListener('click', () => {
+        renderizarMatrizExecutiva(true);
+        alternarMenuSuspensoMobile(false);
+      });
+      document.getElementById('btnToggleFitScreenMob').addEventListener('click', () => {
+        alternarMenuSuspensoMobile(false);
+        definirModoAjusteTela(!isFitScreen);
+      });
+      document.getElementById('btnBriefingOrgMob').addEventListener('click', () => {
+        alternarMenuSuspensoMobile(false);
+        abrirBriefingIA('geral');
+      });
+
+      function executarVoltarAba() {
+        if (window.history.length > 1) window.history.back();
+        else window.location.href = '../home/home.html';
+      }
+
+      document.getElementById('btnVoltarHome').addEventListener('click', executarVoltarAba);
+      const btnVoltarMobile = document.getElementById('btnVoltarMobile');
+      if (btnVoltarMobile) btnVoltarMobile.addEventListener('click', executarVoltarAba);
+
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 640 && mobileDropdownPanel && mobileDropdownPanel.classList.contains('open')) {
+          alternarMenuSuspensoMobile(false);
+        }
+      });
+
+      document.getElementById('btnSairRodape').addEventListener('click', () => {
+        [
+          'ellca_auth',
+          'ellca_user_name',
+          'ellca_user_email',
+          'ellca_user_nivel',
+          'ellca_user_setores',
+          'ellca_navbar_permitido',
+          'ellca_cards_permitidos'
+        ].forEach((k) => sessionStorage.removeItem(k));
+        window.location.replace('../login.html');
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (mobileDropdownPanel && mobileDropdownPanel.classList.contains('open')) alternarMenuSuspensoMobile(false);
+          else if (modalOverlay.classList.contains('active')) fecharModal();
+          else if (aiCopilotDrawer.classList.contains('open')) fecharBriefingIA();
+          else if (isFitScreen) definirModoAjusteTela(false);
+        }
+      });
+
+      preencherContadores();
+      reaplicarTodosOsIcones();
+      iniciarLocalizacaoClima();
+      setInterval(renderizarSaudacaoCompleta, 1000);
+      setInterval(iniciarLocalizacaoClima, 15 * 60 * 1000);
+      renderizarGeral(false);
+    })();
+  </script>
+</body>
+</html>

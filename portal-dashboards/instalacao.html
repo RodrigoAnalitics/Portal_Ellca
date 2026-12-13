@@ -1,0 +1,2289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ellca — Visão Executiva • CS &amp; UC, Projeções &amp; Receita</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+
+  <style>
+    :root {
+      /* TEMA DARK (Padrão Executivo Azul Logo Ellca + Verde Executado) */
+      --bg-void: #030712;
+      --bg-obsidian: #070e1d;
+      --bg-surface: #0b1528;
+      --bg-elevated: #111f38;
+      --bg-card-inner: rgba(4, 10, 22, 0.85);
+      --border-subtle: rgba(56, 189, 248, 0.14);
+      --border-glow: rgba(37, 99, 235, 0.45);
+
+      /* Paleta Logo Ellca (Azul Escuro Premium + Azul Premium) + Verde Executado */
+      --ellca-navy: #1d4ed8;
+      --ellca-navy-deep: #1e3a8a;
+      --ellca-blue: #38bdf8;
+      --ellca-blue-mid: #2563eb;
+      --ellca-emerald: #10b981;
+      --ellca-emerald-bright: #34d399;
+
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+
+      --shadow-panel: 0 14px 34px rgba(0, 0, 0, 0.65);
+      --bg-mesh:
+        radial-gradient(ellipse 70% 45% at 15% -5%, rgba(29, 78, 216, 0.18) 0%, transparent 60%),
+        radial-gradient(ellipse 65% 40% at 88% 4%, rgba(56, 189, 248, 0.11) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 40% at 50% 95%, rgba(16, 185, 129, 0.08) 0%, transparent 65%);
+
+      --panel-grad: linear-gradient(160deg, rgba(13, 24, 46, 0.94) 0%, rgba(7, 14, 29, 0.98) 100%);
+      --panel-cs-grad: radial-gradient(circle at 92% 15%, rgba(29, 78, 216, 0.28), transparent 58%), linear-gradient(155deg, #0b1833 0%, #070e1d 75%);
+      --panel-uc-grad: radial-gradient(circle at 92% 15%, rgba(56, 189, 248, 0.22), transparent 58%), linear-gradient(155deg, #0a1b2e 0%, #070e1d 75%);
+      --panel-rev-grad: radial-gradient(circle at 92% 15%, rgba(16, 185, 129, 0.22), transparent 58%), linear-gradient(155deg, #081e22 0%, #070e1d 75%);
+      --panel-forecast-grad: radial-gradient(ellipse 60% 80% at 85% 20%, rgba(37, 99, 235, 0.16), transparent 60%), linear-gradient(155deg, #0b162c 0%, #050a16 100%);
+
+      --table-head-bg: #0a1426;
+      --table-foot-bg: #0d1d36;
+      --table-bg: #050b16;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
+    }
+
+    /* TEMA LIGHT PREMIUM (Modo Dia Executivo) */
+    body.theme-light {
+      --bg-void: #f1f5f9;
+      --bg-obsidian: #e2e8f0;
+      --bg-surface: #ffffff;
+      --bg-elevated: #f8fafc;
+      --bg-card-inner: #f8fafc;
+      --border-subtle: rgba(15, 23, 42, 0.10);
+      --border-glow: rgba(29, 78, 216, 0.32);
+
+      --ellca-navy: #1e3a8a;
+      --ellca-navy-deep: #172554;
+      --ellca-blue: #0284c7;
+      --ellca-blue-mid: #2563eb;
+      --ellca-emerald: #059669;
+      --ellca-emerald-bright: #047857;
+
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --shadow-panel: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --bg-mesh:
+        radial-gradient(ellipse 70% 45% at 15% -5%, rgba(37, 99, 235, 0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 65% 40% at 88% 4%, rgba(2, 132, 199, 0.07) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 40% at 50% 95%, rgba(5, 150, 105, 0.05) 0%, transparent 65%);
+
+      --panel-grad: linear-gradient(160deg, #ffffff 0%, #f8fafc 100%);
+      --panel-cs-grad: radial-gradient(circle at 92% 15%, rgba(30, 58, 138, 0.08), transparent 58%), linear-gradient(155deg, #ffffff 0%, #eff6ff 100%);
+      --panel-uc-grad: radial-gradient(circle at 92% 15%, rgba(2, 132, 199, 0.09), transparent 58%), linear-gradient(155deg, #ffffff 0%, #f0f9ff 100%);
+      --panel-rev-grad: radial-gradient(circle at 92% 15%, rgba(5, 150, 105, 0.09), transparent 58%), linear-gradient(155deg, #ffffff 0%, #ecfdf5 100%);
+      --panel-forecast-grad: radial-gradient(ellipse 60% 80% at 85% 20%, rgba(37, 99, 235, 0.06), transparent 60%), linear-gradient(155deg, #ffffff 0%, #f1f5f9 100%);
+
+      --table-head-bg: #f1f5f9;
+      --table-foot-bg: #e0f2fe;
+      --table-bg: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-void);
+      background-image: var(--bg-mesh);
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding: 16px 22px 36px;
+      font-size: 13px;
+      line-height: 1.45;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-void); }
+    ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.35); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--ellca-blue-mid); }
+
+    .exec-shell {
+      max-width: 1540px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Tooltip Executivo */
+    #execTooltip {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      min-width: 225px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(7, 14, 29, 0.96);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.75);
+      color: #f8fafc;
+      font-size: 12px;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.14s ease, transform 0.14s ease;
+    }
+    body.theme-light #execTooltip {
+      background: rgba(255, 255, 255, 0.98);
+      border-color: rgba(29, 78, 216, 0.35);
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.16);
+      color: #0f172a;
+    }
+    #execTooltip.visible { opacity: 1; transform: translateY(0); }
+    .tt-title {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--ellca-blue);
+      padding-bottom: 6px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .tt-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 4px;
+      font-size: 11.5px;
+    }
+    .tt-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 6px; }
+
+    /* Top Command Bar */
+    .command-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 14px 20px;
+      border-radius: var(--radius-xl);
+      background: var(--panel-grad);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-panel);
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .exec-emblem {
+      height: 46px;
+      padding: 0 13px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #172554 0%, #1e3a8a 55%, #2563eb 100%);
+      border: 1px solid rgba(56, 189, 248, 0.50);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(29, 78, 216, 0.35);
+      flex-shrink: 0;
+    }
+    .ellca-logo-mark {
+      font-size: 20px;
+      line-height: 1;
+      filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.55));
+    }
+    .ellca-logo-text {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      color: #ffffff;
+    }
+
+    .exec-title-group h1 {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .exec-tag {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: var(--ellca-blue);
+    }
+
+    .exec-title-group p {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .command-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .status-chip {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(16, 185, 129, 0.10);
+      border: 1px solid rgba(16, 185, 129, 0.30);
+      color: var(--ellca-emerald-bright);
+      font-size: 11.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .status-pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ellca-emerald);
+      box-shadow: 0 0 8px var(--ellca-emerald);
+    }
+
+    .btn-exec {
+      height: 34px;
+      padding: 0 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+      transition: all 0.16s ease;
+    }
+
+    .btn-exec:hover {
+      border-color: var(--ellca-blue-mid);
+      background: rgba(37, 99, 235, 0.12);
+      transform: translateY(-1px);
+    }
+
+    .btn-exec.primary {
+      background: linear-gradient(135deg, #1d4ed8, #2563eb);
+      border-color: #38bdf8;
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    .btn-exec.emerald {
+      background: rgba(16, 185, 129, 0.12);
+      border-color: rgba(16, 185, 129, 0.36);
+      color: var(--ellca-emerald-bright);
+    }
+
+    /* Seletor de Tema Dark / Light */
+    .theme-toggle {
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .theme-btn {
+      height: 26px;
+      padding: 0 10px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+
+    .theme-btn.active {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+    }
+
+    /* Barra de Filtros Executivos */
+    .filter-strip {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr)) 1.3fr auto;
+      gap: 10px;
+      padding: 14px 18px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-panel);
+      position: relative;
+      z-index: 40;
+    }
+
+    body.filters-collapsed .filter-strip { display: none; }
+
+    .f-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      position: relative;
+    }
+
+    .f-group label {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .f-group label i { color: var(--ellca-blue-mid); }
+
+    .ms-btn, .f-input {
+      height: 34px;
+      width: 100%;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 0 10px;
+      outline: none;
+    }
+
+    .ms-btn {
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .ms-btn:hover, .f-input:focus { border-color: var(--ellca-blue-mid); }
+    .ms-btn span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .ms-drop {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      min-width: 220px;
+      width: 100%;
+      max-height: 260px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-glow);
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.45);
+      padding: 8px;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 120;
+    }
+    .ms-drop.open { display: flex; }
+
+    .ms-actions {
+      display: flex;
+      gap: 6px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .ms-mini {
+      flex: 1;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid rgba(37, 99, 235, 0.35);
+      background: rgba(37, 99, 235, 0.14);
+      color: var(--ellca-blue);
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ms-mini.clear {
+      border-color: var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+    }
+
+    .ms-list { overflow-y: auto; max-height: 190px; display: flex; flex-direction: column; gap: 3px; }
+    .ms-opt {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .ms-opt:hover { background: rgba(37, 99, 235, 0.12); }
+    .ms-opt input { accent-color: var(--ellca-blue-mid); }
+
+    /* Cards Base */
+    .panel {
+      background: var(--panel-grad);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-panel);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.2s ease, background 0.25s ease;
+    }
+    .panel:hover { border-color: var(--border-glow); }
+
+    /* 3 CARDS SEPARADOS SEM MISTURAR: Card CS | Card UC | Card Receita */
+    .exec-hero-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .panel.card-cs {
+      background: var(--panel-cs-grad);
+      border-color: rgba(37, 99, 235, 0.38);
+    }
+
+    .panel.card-uc {
+      background: var(--panel-uc-grad);
+      border-color: rgba(56, 189, 248, 0.38);
+    }
+
+    .panel.card-rev {
+      background: var(--panel-rev-grad);
+      border-color: rgba(16, 185, 129, 0.38);
+    }
+
+    .kpi-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .kpi-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-secondary);
+    }
+
+    .kpi-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+    .kpi-badge.navy { background: rgba(37, 99, 235, 0.18); color: #60a5fa; border: 1px solid rgba(37, 99, 235, 0.4); }
+    body.theme-light .kpi-badge.navy { color: #1d4ed8; }
+    .kpi-badge.sky { background: rgba(56, 189, 248, 0.16); color: var(--ellca-blue); border: 1px solid rgba(56, 189, 248, 0.4); }
+    .kpi-badge.emerald { background: rgba(16, 185, 129, 0.16); color: var(--ellca-emerald-bright); border: 1px solid rgba(16, 185, 129, 0.4); }
+
+    .kpi-number {
+      font-size: 31px;
+      font-weight: 800;
+      letter-spacing: -0.6px;
+      line-height: 1.15;
+    }
+    .panel.card-cs .kpi-number { color: #60a5fa; }
+    body.theme-light .panel.card-cs .kpi-number { color: #1e3a8a; }
+    .panel.card-uc .kpi-number { color: var(--ellca-blue); }
+    .panel.card-rev .kpi-number { color: var(--ellca-emerald-bright); }
+
+    .kpi-sub-row {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      gap: 8px;
+    }
+
+    .pill-delta {
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+    }
+    .pill-delta.navy { background: rgba(37, 99, 235, 0.16); color: #60a5fa; }
+    body.theme-light .pill-delta.navy { color: #1d4ed8; }
+    .pill-delta.sky { background: rgba(56, 189, 248, 0.16); color: var(--ellca-blue); }
+    .pill-delta.emerald { background: rgba(16, 185, 129, 0.16); color: var(--ellca-emerald-bright); }
+
+    /* BLOCO DE PROJEÇÃO & RUN-RATE (CS & UC SEPARADOS) */
+    .forecast-panel {
+      background: var(--panel-forecast-grad);
+      border: 1px solid var(--border-glow);
+    }
+
+    .forecast-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .forecast-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ctrl-box {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 4px 10px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    .ctrl-box input {
+      width: 52px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-glow);
+      border-radius: 6px;
+      color: var(--text-primary);
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 12px;
+      text-align: center;
+      padding: 3px 4px;
+      outline: none;
+    }
+
+    .forecast-cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .fc-card {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card-inner);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .fc-card.highlight {
+      border-color: var(--ellca-blue-mid);
+      box-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.15);
+    }
+
+    .fc-lbl {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .fc-split-boxes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .fc-mini-box {
+      padding: 6px 8px;
+      border-radius: 7px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+    }
+    .fc-mini-box .tag-unit {
+      font-size: 9.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      display: block;
+    }
+    .fc-mini-box .tag-unit.cs { color: #60a5fa; }
+    body.theme-light .fc-mini-box .tag-unit.cs { color: #1d4ed8; }
+    .fc-mini-box .tag-unit.uc { color: var(--ellca-blue); }
+
+    .fc-mini-box .val-unit {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .fc-sub {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--ellca-emerald-bright);
+      margin-top: 2px;
+    }
+
+    .fc-detail {
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    /* Faixa de Inteligência + Composição Financeira */
+    .intel-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 16px;
+    }
+
+    .insights-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .insight-tile {
+      padding: 13px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card-inner);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .insight-lbl { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); }
+    .insight-val { font-size: 15px; font-weight: 800; color: var(--text-primary); }
+    .insight-note { font-size: 11.5px; font-weight: 600; color: var(--ellca-blue); }
+
+    .mix-bar-wrap { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    .mix-bar-track { height: 12px; border-radius: 999px; background: var(--bg-elevated); border: 1px solid var(--border-subtle); overflow: hidden; display: flex; }
+    .mix-seg-cs { height: 100%; background: linear-gradient(90deg, #1e3a8a, #2563eb); transition: width 0.35s ease; }
+    .mix-seg-uc { height: 100%; background: linear-gradient(90deg, #0284c7, #38bdf8); transition: width 0.35s ease; }
+    .mix-legend { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--text-secondary); }
+
+    /* Grids de Gráficos */
+    .charts-main-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 16px;
+    }
+
+    .charts-bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title { font-size: 14px; font-weight: 800; color: var(--text-primary); }
+    .panel-sub { font-size: 11.5px; color: var(--text-secondary); margin-top: 2px; }
+
+    /* Toggle Métrica (Quantidade vs Receita) */
+    .metric-switch {
+      display: inline-flex;
+      background: var(--bg-elevated);
+      padding: 3px;
+      border-radius: 9px;
+      border: 1px solid var(--border-subtle);
+      gap: 3px;
+    }
+
+    .m-btn {
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .m-btn.active {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    /* Matriz Gerencial */
+    .table-wrap {
+      overflow: auto;
+      max-height: 420px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--table-bg);
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+
+    thead th {
+      text-align: left;
+      padding: 10px 12px;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-secondary);
+      background: var(--table-head-bg);
+      border-bottom: 1px solid var(--border-subtle);
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+
+    thead th.num, tbody td.num, tfoot td.num { text-align: right; }
+
+    tbody td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+    }
+
+    tbody tr:hover { background: rgba(37, 99, 235, 0.07); }
+
+    tfoot td {
+      padding: 10px 12px;
+      font-weight: 800;
+      background: var(--table-foot-bg);
+      border-top: 1px solid var(--border-glow);
+      color: var(--text-primary);
+    }
+
+    .rank-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+    }
+    .rank-pill.top1 { background: rgba(37, 99, 235, 0.22); color: #60a5fa; border: 1px solid rgba(56, 189, 248, 0.5); }
+    body.theme-light .rank-pill.top1 { color: #1e3a8a; }
+    .rank-pill.top2 { background: rgba(56, 189, 248, 0.18); color: var(--ellca-blue); }
+    .rank-pill.top3 { background: rgba(16, 185, 129, 0.18); color: var(--ellca-emerald-bright); }
+
+    .badge-proc {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      background: rgba(37, 99, 235, 0.14);
+      color: var(--ellca-blue);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+    }
+
+    .tab-pills {
+      display: inline-flex;
+      background: var(--bg-elevated);
+      padding: 3px;
+      border-radius: 9px;
+      border: 1px solid var(--border-subtle);
+      gap: 3px;
+    }
+    .tab-pill {
+      padding: 5px 12px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-pill.active { background: var(--ellca-emerald); color: #ffffff; font-weight: 800; }
+
+    /* Drawer Portal */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 18, 0.72);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 340px;
+      height: 100vh;
+      background: var(--bg-surface);
+      border-left: 1px solid var(--border-subtle);
+      padding: 22px;
+      z-index: 210;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transform: translateX(100%);
+      transition: transform 0.24s ease;
+    }
+    .drawer.open { transform: translateX(0); }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 12.5px;
+    }
+    .nav-item:hover { border-color: var(--ellca-blue-mid); }
+
+    .exec-footer {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      padding: 4px 2px;
+    }
+
+    @media (max-width: 1220px) {
+      .filter-strip { grid-template-columns: repeat(3, 1fr); }
+      .exec-hero-grid { grid-template-columns: 1fr; }
+      .forecast-cards { grid-template-columns: repeat(2, 1fr); }
+      .intel-grid, .charts-main-grid, .charts-bottom-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 680px) {
+      .filter-strip { grid-template-columns: repeat(2, 1fr); }
+      .forecast-cards, .insights-cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="execTooltip"></div>
+  <div class="backdrop" id="backdrop"></div>
+
+  <aside class="drawer" id="portalDrawer">
+    <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:12px; border-bottom:1px solid var(--border-subtle);">
+      <div>
+        <div style="font-size:10px; font-weight:800; color:var(--ellca-blue); letter-spacing:0.6px;">PORTAL ELLCA</div>
+        <div style="font-size:15px; font-weight:800;">Navegação Executiva</div>
+      </div>
+      <button type="button" class="btn-exec" id="btnFecharDrawer"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <a href="../home/home.html" class="nav-item"><span><i class="fa-solid fa-house" style="color:var(--ellca-blue-mid); margin-right:8px;"></i> Home</span><i class="fa-solid fa-chevron-right"></i></a>
+    <a href="../dashboard/dashboard.html" class="nav-item"><span><i class="fa-solid fa-chart-pie" style="color:var(--ellca-blue); margin-right:8px;"></i> Dashboards</span><i class="fa-solid fa-chevron-right"></i></a>
+    <a href="../gerencia/gerencia.html" class="nav-item"><span><i class="fa-solid fa-crown" style="color:var(--ellca-emerald); margin-right:8px;"></i> Gerência</span><i class="fa-solid fa-chevron-right"></i></a>
+    <a href="programacao.html" class="nav-item"><span><i class="fa-solid fa-calendar-check" style="color:var(--ellca-blue-mid); margin-right:8px;"></i> Programação</span><i class="fa-solid fa-chevron-right"></i></a>
+    <a href="producao.html" class="nav-item"><span><i class="fa-solid fa-bolt" style="color:var(--ellca-blue); margin-right:8px;"></i> Produção</span><i class="fa-solid fa-chevron-right"></i></a>
+    <a href="faturamento.html" class="nav-item"><span><i class="fa-solid fa-coins" style="color:var(--ellca-emerald); margin-right:8px;"></i> Faturamento</span><i class="fa-solid fa-chevron-right"></i></a>
+    <a href="instalacao.html" class="nav-item"><span><i class="fa-solid fa-plug-circle-bolt" style="color:var(--ellca-blue-mid); margin-right:8px;"></i> Instalação (CS/UC)</span><i class="fa-solid fa-chevron-right"></i></a>
+  </aside>
+
+  <div class="exec-shell">
+
+    <!-- Top Command Bar -->
+    <header class="command-bar">
+      <div class="brand-cluster">
+        <div class="exec-emblem" title="Ellca">
+          <span class="ellca-logo-mark" aria-label="Logo Ellca">🌀</span>
+          <span class="ellca-logo-text">ELLCA</span>
+        </div>
+        <div class="exec-title-group">
+          <h1>
+            INSTALAÇÃO DE CLIENTES — CS, UC, PROJEÇÕES &amp; RECEITA
+            <span class="exec-tag">ELLCA EXECUTIVO</span>
+          </h1>
+          <p>Controle independente de CS e UC, projeção de fechamento no ritmo atual e faturamento consolidado</p>
+        </div>
+      </div>
+
+      <div class="command-actions">
+        <!-- Seletor de Tema Dark / Light -->
+        <div class="theme-toggle" title="Alternar entre Modo Noite (Dark) e Modo Dia (Light)">
+          <button type="button" class="theme-btn active" id="btnThemeDark">
+            <i class="fa-solid fa-moon"></i> Dark
+          </button>
+          <button type="button" class="theme-btn" id="btnThemeLight">
+            <i class="fa-solid fa-sun"></i> Light
+          </button>
+        </div>
+
+        <div class="status-chip mono">
+          <span class="status-pulse"></span>
+          <span id="statusSync">Conectando...</span>
+        </div>
+
+        <button type="button" class="btn-exec primary" id="btnAtualizar">
+          <i class="fa-solid fa-rotate"></i> Atualizar
+        </button>
+
+        <button type="button" class="btn-exec" id="btnToggleFiltros">
+          <i class="fa-solid fa-sliders"></i> Filtros
+        </button>
+
+        <button type="button" class="btn-exec" id="btnExportar">
+          <i class="fa-solid fa-file-csv"></i> CSV
+        </button>
+
+        <a href="https://docs.google.com/spreadsheets/d/1lMxGq08yHqJBVQS6zU0rs-DPgW4P4RkXSoN0NCYKzkU/edit?gid=0#gid=0"
+           target="_blank" rel="noopener noreferrer" class="btn-exec emerald">
+          <i class="fa-solid fa-table"></i> Planilha
+        </a>
+
+        <button type="button" class="btn-exec" id="btnAbrirDrawer">
+          <i class="fa-solid fa-bars"></i> Portal
+        </button>
+      </div>
+    </header>
+
+    <!-- Filtros -->
+    <section class="filter-strip" id="filterStrip">
+      <div class="f-group">
+        <label><i class="fa-regular fa-calendar"></i> Ano</label>
+        <button type="button" class="ms-btn" id="msBtn_ano"><span id="msLbl_ano">Todos</span><i class="fa-solid fa-chevron-down" style="font-size:10px;"></i></button>
+        <div class="ms-drop" id="msDrop_ano">
+          <div class="ms-actions">
+            <button type="button" class="ms-mini" data-all="ano">Todas</button>
+            <button type="button" class="ms-mini clear" data-none="ano">Limpar</button>
+          </div>
+          <div class="ms-list" id="msList_ano"></div>
+        </div>
+      </div>
+
+      <div class="f-group">
+        <label><i class="fa-regular fa-calendar-check"></i> Mês</label>
+        <button type="button" class="ms-btn" id="msBtn_mes"><span id="msLbl_mes">Todos</span><i class="fa-solid fa-chevron-down" style="font-size:10px;"></i></button>
+        <div class="ms-drop" id="msDrop_mes">
+          <div class="ms-actions">
+            <button type="button" class="ms-mini" data-all="mes">Todas</button>
+            <button type="button" class="ms-mini clear" data-none="mes">Limpar</button>
+          </div>
+          <div class="ms-list" id="msList_mes"></div>
+        </div>
+      </div>
+
+      <div class="f-group">
+        <label><i class="fa-solid fa-layer-group"></i> Processo</label>
+        <button type="button" class="ms-btn" id="msBtn_processo"><span id="msLbl_processo">Todos</span><i class="fa-solid fa-chevron-down" style="font-size:10px;"></i></button>
+        <div class="ms-drop" id="msDrop_processo">
+          <div class="ms-actions">
+            <button type="button" class="ms-mini" data-all="processo">Todas</button>
+            <button type="button" class="ms-mini clear" data-none="processo">Limpar</button>
+          </div>
+          <div class="ms-list" id="msList_processo"></div>
+        </div>
+      </div>
+
+      <div class="f-group">
+        <label><i class="fa-solid fa-draw-polygon"></i> Polígono</label>
+        <button type="button" class="ms-btn" id="msBtn_poligono"><span id="msLbl_poligono">Todos</span><i class="fa-solid fa-chevron-down" style="font-size:10px;"></i></button>
+        <div class="ms-drop" id="msDrop_poligono">
+          <div class="ms-actions">
+            <button type="button" class="ms-mini" data-all="poligono">Todas</button>
+            <button type="button" class="ms-mini clear" data-none="poligono">Limpar</button>
+          </div>
+          <div class="ms-list" id="msList_poligono"></div>
+        </div>
+      </div>
+
+      <div class="f-group">
+        <label><i class="fa-solid fa-users-gear"></i> Equipe</label>
+        <button type="button" class="ms-btn" id="msBtn_equipe"><span id="msLbl_equipe">Todas</span><i class="fa-solid fa-chevron-down" style="font-size:10px;"></i></button>
+        <div class="ms-drop" id="msDrop_equipe">
+          <div class="ms-actions">
+            <button type="button" class="ms-mini" data-all="equipe">Todas</button>
+            <button type="button" class="ms-mini clear" data-none="equipe">Limpar</button>
+          </div>
+          <div class="ms-list" id="msList_equipe"></div>
+        </div>
+      </div>
+
+      <div class="f-group">
+        <label><i class="fa-solid fa-calendar-day"></i> Data</label>
+        <button type="button" class="ms-btn" id="msBtn_data"><span id="msLbl_data">Todas</span><i class="fa-solid fa-chevron-down" style="font-size:10px;"></i></button>
+        <div class="ms-drop" id="msDrop_data">
+          <div class="ms-actions">
+            <button type="button" class="ms-mini" data-all="data">Todas</button>
+            <button type="button" class="ms-mini clear" data-none="data">Limpar</button>
+          </div>
+          <div class="ms-list" id="msList_data"></div>
+        </div>
+      </div>
+
+      <div class="f-group">
+        <label><i class="fa-solid fa-magnifying-glass"></i> Pesquisa</label>
+        <input type="text" id="inputBusca" class="f-input" placeholder="Filtrar equipe, polígono..." />
+      </div>
+
+      <div class="f-group" style="justify-content:flex-end;">
+        <button type="button" class="btn-exec" id="btnResetFiltros" title="Limpar todos os filtros">
+          <i class="fa-solid fa-rotate-left"></i> Reset
+        </button>
+      </div>
+    </section>
+
+    <!-- 3 CARDS PRINCIPAIS SEPARADOS: CS | UC | RECEITA EXECUTADA -->
+    <section class="exec-hero-grid tabular">
+      <!-- Card 1: CS Exclusivo (Azul Escuro Premium) -->
+      <div class="panel card-cs">
+        <div>
+          <div class="kpi-head">
+            <span class="kpi-title">Quantidade CS (Ramal / Caixa)</span>
+            <span class="kpi-badge navy"><i class="fa-solid fa-house-signal"></i></span>
+          </div>
+          <div class="kpi-number mono" id="kpiTotalCS">0</div>
+        </div>
+        <div class="kpi-sub-row">
+          <span id="kpiDiaCS">0,0 CS / dia operado</span>
+          <span class="pill-delta navy mono" id="kpiValCSCard">R$ 0,00</span>
+        </div>
+      </div>
+
+      <!-- Card 2: UC Exclusivo (Azul Premium) -->
+      <div class="panel card-uc">
+        <div>
+          <div class="kpi-head">
+            <span class="kpi-title">Quantidade UC (Unid. Consumidora)</span>
+            <span class="kpi-badge sky"><i class="fa-solid fa-bolt"></i></span>
+          </div>
+          <div class="kpi-number mono" id="kpiTotalUC">0</div>
+        </div>
+        <div class="kpi-sub-row">
+          <span id="kpiDiaUC">0,0 UC / dia operado</span>
+          <span class="pill-delta sky mono" id="kpiValUCCard">R$ 0,00</span>
+        </div>
+      </div>
+
+      <!-- Card 3: Faturamento Executado (Verde Executado) -->
+      <div class="panel card-rev">
+        <div>
+          <div class="kpi-head">
+            <span class="kpi-title">Receita Total Executada</span>
+            <span class="kpi-badge emerald"><i class="fa-solid fa-circle-check"></i></span>
+          </div>
+          <div class="kpi-number mono" id="kpiReceitaTotal">R$ 0,00</div>
+        </div>
+        <div class="kpi-sub-row">
+          <span id="kpiMediaDiaFin">R$ 0,00 / dia</span>
+          <span class="pill-delta emerald" id="kpiDiasEqResumo">0 dias · 0 equipes</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAINEL DE PROJEÇÕES & SIMULAÇÃO DE RITMO (CS & UC INDEPENDENTES) -->
+    <section class="panel forecast-panel tabular">
+      <div class="forecast-top">
+        <div>
+          <div class="panel-title" style="display:flex; align-items:center; gap:8px;">
+            <i class="fa-solid fa-chart-line" style="color:var(--ellca-blue);"></i>
+            Projeção de Fechamento no Ritmo Atual (CS &amp; UC Separados)
+          </div>
+          <div class="panel-sub" id="forecastContexto">
+            Calculado sobre a cadência média diária dos <strong id="lblDiasBase">0</strong> dias operados no recorte atual
+          </div>
+        </div>
+
+        <div class="forecast-controls">
+          <div class="ctrl-box" title="Total de dias úteis planejados para fechamento do mês">
+            <i class="fa-regular fa-calendar-days" style="color:var(--ellca-blue-mid);"></i>
+            <span>Dias úteis no mês:</span>
+            <input type="number" id="inputDiasUteisMes" value="22" min="1" max="31" />
+          </div>
+
+          <div class="ctrl-box" title="Horizonte futuro adicional em dias">
+            <i class="fa-solid fa-forward-fast" style="color:var(--ellca-blue);"></i>
+            <span>Simular +</span>
+            <input type="number" id="inputDiasSimulacao" value="15" min="1" max="90" />
+            <span>dias</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="forecast-cards">
+        <!-- Card 1: Ritmo Diário -->
+        <div class="fc-card">
+          <div class="fc-lbl">
+            <span>Ritmo Atual (Média / Dia)</span>
+            <i class="fa-solid fa-gauge-high" style="color:var(--ellca-blue);"></i>
+          </div>
+          <div class="fc-split-boxes">
+            <div class="fc-mini-box">
+              <span class="tag-unit cs">CS / Dia</span>
+              <span class="val-unit mono" id="fcRitmoCS">0,0</span>
+            </div>
+            <div class="fc-mini-box">
+              <span class="tag-unit uc">UC / Dia</span>
+              <span class="val-unit mono" id="fcRitmoUC">0,0</span>
+            </div>
+          </div>
+          <div class="fc-sub mono" id="fcRitmoFin">R$ 0,00 / dia</div>
+          <div class="fc-detail" id="fcRitmoDet">Base: 0 dias operados</div>
+        </div>
+
+        <!-- Card 2: Fechamento do Mês -->
+        <div class="fc-card highlight">
+          <div class="fc-lbl">
+            <span>Fechamento do Mês (<span id="lblMetaDias">22</span>d)</span>
+            <i class="fa-solid fa-flag-checkered" style="color:var(--ellca-blue-mid);"></i>
+          </div>
+          <div class="fc-split-boxes">
+            <div class="fc-mini-box">
+              <span class="tag-unit cs">Proj. CS</span>
+              <span class="val-unit mono" id="fcMesCS">0</span>
+            </div>
+            <div class="fc-mini-box">
+              <span class="tag-unit uc">Proj. UC</span>
+              <span class="val-unit mono" id="fcMesUC">0</span>
+            </div>
+          </div>
+          <div class="fc-sub mono" id="fcMesFin">R$ 0,00</div>
+          <div class="fc-detail" id="fcMesSplit">Realizado + dias restantes</div>
+        </div>
+
+        <!-- Card 3: Simulação (+X dias) -->
+        <div class="fc-card">
+          <div class="fc-lbl">
+            <span>Simulação (+<span id="lblSimDias">15</span>d futuros)</span>
+            <i class="fa-solid fa-sliders" style="color:var(--ellca-blue);"></i>
+          </div>
+          <div class="fc-split-boxes">
+            <div class="fc-mini-box">
+              <span class="tag-unit cs">+CS Extra</span>
+              <span class="val-unit mono" id="fcSimCS">+0</span>
+            </div>
+            <div class="fc-mini-box">
+              <span class="tag-unit uc">+UC Extra</span>
+              <span class="val-unit mono" id="fcSimUC">+0</span>
+            </div>
+          </div>
+          <div class="fc-sub mono" id="fcSimFin">+R$ 0,00</div>
+          <div class="fc-detail" id="fcSimSplit">Acumulado: R$ 0,00</div>
+        </div>
+
+        <!-- Card 4: Projeção Trimestral (66d) -->
+        <div class="fc-card">
+          <div class="fc-lbl">
+            <span>Projeção Trimestral (66d)</span>
+            <i class="fa-solid fa-rocket" style="color:var(--ellca-emerald);"></i>
+          </div>
+          <div class="fc-split-boxes">
+            <div class="fc-mini-box">
+              <span class="tag-unit cs">CS (3m)</span>
+              <span class="val-unit mono" id="fcTrimCS">0</span>
+            </div>
+            <div class="fc-mini-box">
+              <span class="tag-unit uc">UC (3m)</span>
+              <span class="val-unit mono" id="fcTrimUC">0</span>
+            </div>
+          </div>
+          <div class="fc-sub mono" id="fcTrimFin">R$ 0,00</div>
+          <div class="fc-detail">Estimativa para 3 meses úteis</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Inteligência Gerencial + Composição Financeira CS vs UC -->
+    <section class="intel-grid tabular">
+      <div class="panel">
+        <div class="panel-header" style="margin-bottom:0;">
+          <div>
+            <div class="panel-title">Destaques Operacionais (CS &amp; UC)</div>
+            <div class="panel-sub">Líderes por frente no período selecionado</div>
+          </div>
+        </div>
+
+        <div class="insights-cards">
+          <div class="insight-tile">
+            <span class="insight-lbl">Equipe Líder (CS / UC)</span>
+            <span class="insight-val" id="insEquipeTop">—</span>
+            <span class="insight-note" id="insEquipeSub">0 CS · 0 UC</span>
+          </div>
+
+          <div class="insight-tile">
+            <span class="insight-lbl">Processo Principal</span>
+            <span class="insight-val" id="insProcTop">—</span>
+            <span class="insight-note" id="insProcSub">0 CS · 0 UC</span>
+          </div>
+
+          <div class="insight-tile">
+            <span class="insight-lbl">Polígono Líder</span>
+            <span class="insight-val" id="insPoliTop">—</span>
+            <span class="insight-note" id="insPoliSub">0 CS · 0 UC</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header" style="margin-bottom:0;">
+          <div>
+            <div class="panel-title">Composição de Faturamento (CS vs. UC)</div>
+            <div class="panel-sub">Peso financeiro individual de cada serviço na receita</div>
+          </div>
+        </div>
+
+        <div class="mix-bar-wrap">
+          <div>
+            <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--text-secondary); margin-bottom:5px;">
+              <span><strong style="color:#60a5fa;">CS:</strong> <span id="mixValCS" class="mono">R$ 0,00</span></span>
+              <span><strong style="color:var(--ellca-blue);">UC:</strong> <span id="mixValUC" class="mono">R$ 0,00</span></span>
+            </div>
+            <div class="mix-bar-track">
+              <div class="mix-seg-cs" id="mixBarCS" style="width:50%;"></div>
+              <div class="mix-seg-uc" id="mixBarUC" style="width:50%;"></div>
+            </div>
+          </div>
+
+          <div class="mix-legend" style="border-top:1px solid var(--border-subtle); padding-top:8px;">
+            <span><i class="fa-solid fa-circle" style="color:#2563eb; font-size:8px;"></i> <strong id="mixPctCS">CS: 0% da receita</strong></span>
+            <span><i class="fa-solid fa-circle" style="color:#38bdf8; font-size:8px;"></i> <strong id="mixPctUC">UC: 0% da receita</strong></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gráficos Principais: Evolução Diária (CS e UC agrupados lado a lado) + Processo -->
+    <section class="charts-main-grid">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title" id="titEvolucao">Evolução Diária &amp; Projeção — CS vs. UC (Quantidade)</div>
+            <div class="panel-sub">Barras separadas para CS (Azul Escuro) e UC (Azul Claro) + projeção de ritmo</div>
+          </div>
+
+          <div class="metric-switch" data-chart="evol">
+            <button type="button" class="m-btn active" data-mode="qtd">Quantidade</button>
+            <button type="button" class="m-btn" data-mode="fin">Receita (R$)</button>
+          </div>
+        </div>
+        <div style="height: 290px; width: 100%;">
+          <canvas id="chartEvolucao"></canvas>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title" id="titProcessos">Distribuição por Processo — CS vs. UC (Quantidade)</div>
+            <div class="panel-sub">Comparativo individual por frente de atuação</div>
+          </div>
+
+          <div class="metric-switch" data-chart="proc">
+            <button type="button" class="m-btn active" data-mode="qtd">Quantidade</button>
+            <button type="button" class="m-btn" data-mode="fin">Receita (R$)</button>
+          </div>
+        </div>
+        <div style="height: 290px; width: 100%;">
+          <canvas id="chartProcessos"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gráficos Secundários: Ranking Top 10 Equipes + Polígonos -->
+    <section class="charts-bottom-grid">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title" id="titEquipes">Top 10 Equipes — Quantidade CS vs. UC</div>
+            <div class="panel-sub">Produção detalhada por tipo de serviço em cada equipe</div>
+          </div>
+
+          <div class="metric-switch" data-chart="eq">
+            <button type="button" class="m-btn active" data-mode="qtd">Quantidade</button>
+            <button type="button" class="m-btn" data-mode="fin">Receita (R$)</button>
+          </div>
+        </div>
+        <div style="height: 290px; width: 100%;">
+          <canvas id="chartEquipes"></canvas>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title" id="titPoligonos">Desempenho por Polígono — CS vs. UC</div>
+            <div class="panel-sub">Volume individual de CS e UC por área operacional</div>
+          </div>
+
+          <div class="metric-switch" data-chart="poli">
+            <button type="button" class="m-btn active" data-mode="qtd">Quantidade</button>
+            <button type="button" class="m-btn" data-mode="fin">Receita (R$)</button>
+          </div>
+        </div>
+        <div style="height: 290px; width: 100%;">
+          <canvas id="chartPoligonos"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Painel de Dados Gerenciais com Abas (Scorecard Equipes vs Lançamentos) -->
+    <section class="panel tabular">
+      <div class="panel-header">
+        <div>
+          <div class="panel-title">Matriz de Performance, Ritmo &amp; Projeção por Equipe</div>
+          <div class="panel-sub" id="tabelaSubtitulo">Quantidades individuais (CS e UC), média diária e projeção de fechamento do mês</div>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+          <span class="mono" style="font-size:11px; color:var(--text-secondary);" id="tabelaContador">0 itens</span>
+          <div class="tab-pills">
+            <button type="button" class="tab-pill active" id="tabScorecard">Scorecard &amp; Projeção</button>
+            <button type="button" class="tab-pill" id="tabLancamentos">Lançamentos (GERAL)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap" id="viewScorecard">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:44px;">#</th>
+              <th>Equipe</th>
+              <th>Polígonos</th>
+              <th class="num">Dias</th>
+              <th class="num" style="color:#60a5fa;">Qtd CS</th>
+              <th class="num" style="color:var(--ellca-blue);">Qtd UC</th>
+              <th class="num">Ritmo CS/d</th>
+              <th class="num">Ritmo UC/d</th>
+              <th class="num" style="color:#60a5fa;">Proj. Mês CS</th>
+              <th class="num" style="color:var(--ellca-blue);">Proj. Mês UC</th>
+              <th class="num" style="color:var(--ellca-emerald-bright);">Receita (R$)</th>
+              <th class="num" style="color:var(--ellca-emerald-bright);">Proj. Mês (R$)</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyScorecard"></tbody>
+          <tfoot id="tfootScorecard"></tfoot>
+        </table>
+      </div>
+
+      <div class="table-wrap" id="viewLancamentos" style="display:none;">
+        <table>
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Mês / Ano</th>
+              <th>Polígono</th>
+              <th>Processo</th>
+              <th>Equipe</th>
+              <th class="num" style="color:#60a5fa;">Qtd CS</th>
+              <th class="num" style="color:var(--ellca-blue);">Qtd UC</th>
+              <th class="num">Valor CS</th>
+              <th class="num">Valor UC</th>
+              <th class="num" style="color:var(--ellca-emerald-bright);">Total (R$)</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyLancamentos"></tbody>
+          <tfoot id="tfootLancamentos"></tfoot>
+        </table>
+      </div>
+    </section>
+
+    <footer class="exec-footer">
+      <span>ELLCA Inteligência Operacional • Painel Executivo (CS &amp; UC Independentes)</span>
+      <span class="mono" id="footerInfo">Base: Gestão Ellca - Instalação de Clientes</span>
+    </footer>
+  </div>
+
+<script>
+  const API_URL = "https://script.google.com/macros/s/AKfycbzO7bfHTr5omLJAK-ywk25iqlD9t0upcvsK5DLlMYJexdLY6SS4TeznDTGkirSpmfkLBw/exec";
+  const SHEET_ID = "1lMxGq08yHqJBVQS6zU0rs-DPgW4P4RkXSoN0NCYKzkU";
+
+  let rawGeral = [];
+  let rawCadastro = [];
+  let ultimoFiltrado = [];
+  let charts = {};
+  let filtrosProntos = false;
+
+  const chartModes = {
+    evol: "qtd",
+    proc: "qtd",
+    eq: "qtd",
+    poli: "qtd"
+  };
+
+  const filtrosState = {
+    ano:      { opcoes: [], sel: new Set(), rotulo: "Todos" },
+    mes:      { opcoes: [], sel: new Set(), rotulo: "Todos" },
+    processo: { opcoes: [], sel: new Set(), rotulo: "Todos" },
+    poligono: { opcoes: [], sel: new Set(), rotulo: "Todos" },
+    equipe:   { opcoes: [], sel: new Set(), rotulo: "Todas" },
+    data:     { opcoes: [], sel: new Set(), rotulo: "Todas" }
+  };
+
+  if (typeof Chart !== "undefined" && typeof ChartDataLabels !== "undefined") {
+    Chart.register(ChartDataLabels);
+  }
+
+  const fmtBRL = (v) => Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  const fmtInt = (v) => Math.round(Number(v || 0)).toLocaleString("pt-BR");
+  const fmtDec = (v) => Number(v || 0).toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const fmtCompactBRL = (v) => Math.abs(v) >= 1000 ? "R$ " + (v / 1000).toFixed(1).replace(".", ",") + "k" : fmtBRL(v);
+
+  function num(val) {
+    if (typeof val === "number") return Number.isFinite(val) ? val : 0;
+    if (val === null || val === undefined || val === "") return 0;
+    const s = String(val)
+      .replace(/R\$/gi, "")
+      .replace(/\s+/g, "")
+      .replace(/\.(?=\d{3}(?:,|$))/g, "")
+      .replace(",", ".");
+    return parseFloat(s) || 0;
+  }
+
+  function norm(t) {
+    return String(t || "").trim().toUpperCase();
+  }
+
+  function setStatus(txt) {
+    const d = new Date();
+    const hh = String(d.getHours()).padStart(2, "0");
+    const mm = String(d.getMinutes()).padStart(2, "0");
+    document.getElementById("statusSync").textContent = `${txt} · ${hh}:${mm}`;
+  }
+
+  function aplicarTema(tema) {
+    const isLight = tema === "light";
+    document.body.classList.toggle("theme-light", isLight);
+    document.getElementById("btnThemeDark").classList.toggle("active", !isLight);
+    document.getElementById("btnThemeLight").classList.toggle("active", isLight);
+    localStorage.setItem("ellca_theme", tema);
+    if (rawGeral.length) atualizarTudo();
+  }
+
+  function registrarBotoes() {
+    // Restaurar tema salvo
+    const savedTheme = localStorage.getItem("ellca_theme") || "dark";
+    aplicarTema(savedTheme);
+
+    document.getElementById("btnThemeDark").addEventListener("click", () => aplicarTema("dark"));
+    document.getElementById("btnThemeLight").addEventListener("click", () => aplicarTema("light"));
+
+    const backdrop = document.getElementById("backdrop");
+    const drawer = document.getElementById("portalDrawer");
+
+    const fecharDrawer = () => {
+      backdrop.classList.remove("open");
+      drawer.classList.remove("open");
+    };
+
+    document.getElementById("btnAbrirDrawer").addEventListener("click", () => {
+      backdrop.classList.add("open");
+      drawer.classList.add("open");
+    });
+    document.getElementById("btnFecharDrawer").addEventListener("click", fecharDrawer);
+    backdrop.addEventListener("click", fecharDrawer);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") fecharDrawer(); });
+
+    document.getElementById("btnToggleFiltros").addEventListener("click", () => {
+      document.body.classList.toggle("filters-collapsed");
+    });
+
+    document.getElementById("btnAtualizar").addEventListener("click", carregarDados);
+    document.getElementById("inputDiasUteisMes").addEventListener("input", atualizarTudo);
+    document.getElementById("inputDiasSimulacao").addEventListener("input", atualizarTudo);
+
+    document.querySelectorAll(".metric-switch").forEach(sw => {
+      const chartKey = sw.getAttribute("data-chart");
+      sw.querySelectorAll(".m-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          sw.querySelectorAll(".m-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          chartModes[chartKey] = btn.getAttribute("data-mode");
+          atualizarTudo();
+        });
+      });
+    });
+
+    document.getElementById("btnExportar").addEventListener("click", () => {
+      if (!ultimoFiltrado.length) return;
+      const head = ["DATA", "MES", "ANO", "POLIGONO", "PROCESSO", "EQUIPE", "QTD_CS", "QTD_UC", "VALOR_CS", "VALOR_UC", "TOTAL_R$"];
+      const rows = ultimoFiltrado.map(r => [
+        r.data, r.mes, r.ano, r.poligono, r.processo, r.equipe, r.cs, r.uc,
+        r.valorCs.toFixed(2).replace(".", ","),
+        r.valorUc.toFixed(2).replace(".", ","),
+        r.total.toFixed(2).replace(".", ",")
+      ].join(";"));
+      const blob = new Blob(["\uFEFF" + [head.join(";"), ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `ellca_cs_uc_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+    });
+
+    const tabScore = document.getElementById("tabScorecard");
+    const tabLanc = document.getElementById("tabLancamentos");
+    const viewScore = document.getElementById("viewScorecard");
+    const viewLanc = document.getElementById("viewLancamentos");
+
+    tabScore.addEventListener("click", () => {
+      tabScore.classList.add("active");
+      tabLanc.classList.remove("active");
+      viewScore.style.display = "block";
+      viewLanc.style.display = "none";
+      document.getElementById("tabelaSubtitulo").textContent = "Quantidades individuais (CS e UC), média diária e projeção de fechamento do mês";
+      atualizarContadorTabela();
+    });
+
+    tabLanc.addEventListener("click", () => {
+      tabLanc.classList.add("active");
+      tabScore.classList.remove("active");
+      viewLanc.style.display = "block";
+      viewScore.style.display = "none";
+      document.getElementById("tabelaSubtitulo").textContent = "Registro analítico diário extraído da aba GERAL";
+      atualizarContadorTabela();
+    });
+  }
+
+  function atualizarContadorTabela() {
+    const isScore = document.getElementById("tabScorecard").classList.contains("active");
+    if (isScore) {
+      const eqs = new Set(ultimoFiltrado.map(r => r.equipe)).size;
+      document.getElementById("tabelaContador").textContent = `${eqs} equipes consolidadas`;
+    } else {
+      document.getElementById("tabelaContador").textContent = `${ultimoFiltrado.length} lançamentos`;
+    }
+  }
+
+  function execTooltip(context, isMoney) {
+    const { chart, tooltip } = context;
+    const el = document.getElementById("execTooltip");
+    if (tooltip.opacity === 0) { el.classList.remove("visible"); return; }
+    const title = (tooltip.title && tooltip.title[0]) || "";
+    const dps = tooltip.dataPoints || [];
+    if (!dps.length) return;
+
+    const rows = dps.map(dp => {
+      const lbl = dp.dataset.label || dp.label || "";
+      const v = typeof dp.parsed === "object" && dp.parsed !== null
+        ? (chart.options.indexAxis === "y" ? dp.parsed.x : dp.parsed.y)
+        : dp.parsed;
+      const cor = Array.isArray(dp.dataset.backgroundColor)
+        ? dp.dataset.backgroundColor[dp.dataIndex]
+        : (dp.dataset.backgroundColor || dp.dataset.borderColor || "#38bdf8");
+      const valFmt = isMoney ? fmtBRL(v) : `${fmtInt(v)} un.`;
+      return `
+        <div class="tt-row">
+          <span><i class="tt-dot" style="background:${cor};"></i>${lbl}</span>
+          <strong class="mono">${valFmt}</strong>
+        </div>`;
+    }).join("");
+
+    el.innerHTML = `<div class="tt-title">${title}</div>${rows}`;
+    const rect = chart.canvas.getBoundingClientRect();
+    el.style.left = `${Math.min(rect.left + tooltip.caretX + 14, window.innerWidth - 260)}px`;
+    el.style.top = `${Math.max(rect.top + tooltip.caretY - 24, 12)}px`;
+    el.classList.add("visible");
+  }
+
+  function parseCsv(text) {
+    const lines = text.split(/\r?\n/).filter(l => l.trim().length > 0);
+    if (lines.length < 2) return [];
+    const splitRow = (line) => {
+      const out = []; let cur = ""; let q = false;
+      for (let i = 0; i < line.length; i++) {
+        const c = line[i];
+        if (c === '"') q = !q;
+        else if (c === "," && !q) { out.push(cur.trim()); cur = ""; }
+        else cur += c;
+      }
+      out.push(cur.trim());
+      return out;
+    };
+    const headers = splitRow(lines[0]).map(h => h.replace(/^"|"$/g, "").trim());
+    return lines.slice(1).map(l => {
+      const cols = splitRow(l).map(c => c.replace(/^"|"$/g, "").trim());
+      const o = {};
+      headers.forEach((h, i) => { o[h] = cols[i] || ""; });
+      return o;
+    });
+  }
+
+  async function carregarDados() {
+    setStatus("Sincronizando");
+    try {
+      let geralData = [];
+      let cadData = [];
+      let fonte = "API Conectada";
+
+      try {
+        const sep = API_URL.includes("?") ? "&" : "?";
+        const resp = await fetch(`${API_URL}${sep}_t=${Date.now()}`, { cache: "no-store", redirect: "follow" });
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+        const json = await resp.json();
+        geralData = json.geral || [];
+        cadData = json.cadastro || [];
+      } catch (eApi) {
+        fonte = "Planilha CSV";
+        const uG = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=GERAL`;
+        const uC = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=CADASTRO`;
+        const [rG, rC] = await Promise.all([fetch(uG), fetch(uC)]);
+        geralData = parseCsv(await rG.text());
+        cadData = parseCsv(await rC.text());
+      }
+
+      rawCadastro = cadData;
+      const tarBaseCS = num(cadData[0]?.["VALOR CS"]) || 460;
+      const tarBaseUC = num(cadData[0]?.["VALOR UC"]) || 95;
+
+      const mapaTar = new Map();
+      cadData.forEach(c => {
+        const eq = norm(c["EQUIPE"]);
+        if (eq) mapaTar.set(eq, { cs: num(c["VALOR CS"]) || tarBaseCS, uc: num(c["VALOR UC"]) || tarBaseUC });
+      });
+
+      rawGeral = geralData.map(r => {
+        const dRaw = String(r["DATA"] || "").trim();
+        let dIso = dRaw;
+        if (/^\d{4}-\d{2}-\d{2}/.test(dRaw)) dIso = dRaw.slice(0, 10);
+        else if (dRaw.includes("/")) {
+          const [d, m, y] = dRaw.split("/");
+          dIso = `${y}-${m.padStart(2, "0")}-${d.padStart(2, "0")}`;
+        }
+
+        const equipe = norm(r["EQUIPE"]);
+        const cs = num(r["CS"]);
+        const uc = num(r["UC"]);
+        const t = mapaTar.get(equipe) || { cs: tarBaseCS, uc: tarBaseUC };
+        const valCs = num(r["VALOR CS"]) || (cs * t.cs);
+        const valUc = num(r["VALOR UC"]) || (uc * t.uc);
+
+        return {
+          data: dIso,
+          mes: norm(r["MÊS"] || r["MES"]) || "DEZEMBRO",
+          ano: String(r["ANO"] || (dIso ? dIso.split("-")[0] : "2026")).trim(),
+          poligono: norm(r["POLIGONO"] || r["POLÍGONO"]) || "NÃO DEFINIDO",
+          processo: norm(r["PROCESSO"]) || "SUSTENTAÇÃO",
+          equipe,
+          cs,
+          uc,
+          valorCs: valCs,
+          valorUc: valUc,
+          total: valCs + valUc
+        };
+      }).filter(r => r.equipe);
+
+      document.getElementById("footerInfo").textContent =
+        `Base: ${rawGeral.length} registros · ${cadData.length || 36} equipes cadastradas`;
+
+      iniciarFiltros();
+      atualizarTudo();
+      setStatus(fonte);
+    } catch (err) {
+      console.error(err);
+      setStatus("Falha na Conexão");
+    }
+  }
+
+  function iniciarFiltros() {
+    if (!filtrosProntos) {
+      filtrosProntos = true;
+      Object.keys(filtrosState).forEach(k => {
+        const btn = document.getElementById(`msBtn_${k}`);
+        const drop = document.getElementById(`msDrop_${k}`);
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const open = drop.classList.contains("open");
+          document.querySelectorAll(".ms-drop").forEach(d => d.classList.remove("open"));
+          if (!open) drop.classList.add("open");
+        });
+        drop.addEventListener("click", e => e.stopPropagation());
+      });
+
+      document.addEventListener("click", () => {
+        document.querySelectorAll(".ms-drop").forEach(d => d.classList.remove("open"));
+      });
+
+      document.querySelectorAll("[data-all]").forEach(b => {
+        b.addEventListener("click", () => {
+          const k = b.getAttribute("data-all");
+          filtrosState[k].sel = new Set(filtrosState[k].opcoes);
+          syncCheckboxes(k);
+          atualizarTudo();
+        });
+      });
+
+      document.querySelectorAll("[data-none]").forEach(b => {
+        b.addEventListener("click", () => {
+          const k = b.getAttribute("data-none");
+          filtrosState[k].sel.clear();
+          syncCheckboxes(k);
+          atualizarTudo();
+        });
+      });
+
+      document.getElementById("inputBusca").addEventListener("input", atualizarTudo);
+      document.getElementById("btnResetFiltros").addEventListener("click", () => {
+        Object.keys(filtrosState).forEach(k => {
+          filtrosState[k].sel = new Set(filtrosState[k].opcoes);
+          syncCheckboxes(k);
+        });
+        document.getElementById("inputBusca").value = "";
+        atualizarTudo();
+      });
+    }
+
+    popularCampo("ano", [...new Set(rawGeral.map(r => r.ano))].sort().reverse());
+    popularCampo("mes", [...new Set(rawGeral.map(r => r.mes))]);
+    popularCampo("processo", [...new Set(rawGeral.map(r => r.processo))].sort());
+    popularCampo("poligono", [...new Set(rawGeral.map(r => r.poligono))].sort());
+    popularCampo("equipe", [...new Set(rawGeral.map(r => r.equipe))].sort());
+    popularCampo("data", [...new Set(rawGeral.map(r => r.data).filter(Boolean))].sort());
+  }
+
+  function popularCampo(k, lista) {
+    const st = filtrosState[k];
+    st.opcoes = lista.map(String);
+    st.sel = new Set(st.opcoes);
+    const box = document.getElementById(`msList_${k}`);
+    box.innerHTML = st.opcoes.map(v => `
+      <label class="ms-opt"><input type="checkbox" value="${v}" checked /><span>${v}</span></label>
+    `).join("");
+
+    box.querySelectorAll("input").forEach(cb => {
+      cb.addEventListener("change", () => {
+        if (cb.checked) st.sel.add(cb.value);
+        else st.sel.delete(cb.value);
+        atualizarLabelFiltro(k);
+        atualizarTudo();
+      });
+    });
+    atualizarLabelFiltro(k);
+  }
+
+  function syncCheckboxes(k) {
+    const st = filtrosState[k];
+    document.getElementById(`msList_${k}`).querySelectorAll("input").forEach(cb => {
+      cb.checked = st.sel.has(cb.value);
+    });
+    atualizarLabelFiltro(k);
+  }
+
+  function atualizarLabelFiltro(k) {
+    const st = filtrosState[k];
+    const el = document.getElementById(`msLbl_${k}`);
+    if (st.sel.size === 0 || st.sel.size === st.opcoes.length) {
+      el.textContent = `${st.rotulo} (${st.opcoes.length})`;
+    } else if (st.sel.size === 1) {
+      el.textContent = [...st.sel][0];
+    } else {
+      el.textContent = `${st.sel.size} selec.`;
+    }
+  }
+
+  function getAtivos(k) {
+    const st = filtrosState[k];
+    return (st.sel.size === 0 || st.sel.size === st.opcoes.length) ? new Set(st.opcoes) : st.sel;
+  }
+
+  function atualizarTudo() {
+    const anos = getAtivos("ano");
+    const meses = getAtivos("mes");
+    const procs = getAtivos("processo");
+    const polis = getAtivos("poligono");
+    const eqs = getAtivos("equipe");
+    const datas = getAtivos("data");
+    const q = document.getElementById("inputBusca").value.trim().toLowerCase();
+
+    const filtrados = rawGeral.filter(r =>
+      anos.has(r.ano) &&
+      meses.has(r.mes) &&
+      procs.has(r.processo) &&
+      polis.has(r.poligono) &&
+      eqs.has(r.equipe) &&
+      (!r.data || datas.has(r.data)) &&
+      (!q || `${r.equipe} ${r.poligono} ${r.processo} ${r.mes}`.toLowerCase().includes(q))
+    );
+
+    ultimoFiltrado = filtrados;
+
+    const totalCS = filtrados.reduce((s, r) => s + r.cs, 0);
+    const totalUC = filtrados.reduce((s, r) => s + r.uc, 0);
+    const valCS = filtrados.reduce((s, r) => s + r.valorCs, 0);
+    const valUC = filtrados.reduce((s, r) => s + r.valorUc, 0);
+    const receita = valCS + valUC;
+
+    const eqUnicas = new Set(filtrados.map(r => r.equipe)).size;
+    const diasUnicos = new Set(filtrados.map(r => r.data).filter(Boolean)).size || 1;
+
+    const mediaDiaCS = totalCS / diasUnicos;
+    const mediaDiaUC = totalUC / diasUnicos;
+    const mediaDiaFin = receita / diasUnicos;
+
+    // 3 CARDS HERO SEPARADOS (CS | UC | RECEITA EXECUTADA)
+    document.getElementById("kpiTotalCS").textContent = fmtInt(totalCS);
+    document.getElementById("kpiDiaCS").textContent = `${fmtDec(mediaDiaCS)} CS / dia operado`;
+    document.getElementById("kpiValCSCard").textContent = fmtBRL(valCS);
+
+    document.getElementById("kpiTotalUC").textContent = fmtInt(totalUC);
+    document.getElementById("kpiDiaUC").textContent = `${fmtDec(mediaDiaUC)} UC / dia operado`;
+    document.getElementById("kpiValUCCard").textContent = fmtBRL(valUC);
+
+    document.getElementById("kpiReceitaTotal").textContent = fmtBRL(receita);
+    document.getElementById("kpiMediaDiaFin").textContent = `${fmtCompactBRL(mediaDiaFin)} / dia`;
+    document.getElementById("kpiDiasEqResumo").textContent = `${diasUnicos} dias · ${eqUnicas} equipes`;
+
+    // MOTOR DE PROJEÇÃO & RUN-RATE (CS & UC SEPARADOS)
+    const diasUteisMes = Math.max(1, parseInt(document.getElementById("inputDiasUteisMes").value) || 22);
+    const diasSim = Math.max(1, parseInt(document.getElementById("inputDiasSimulacao").value) || 15);
+    const diasRestantesMes = Math.max(0, diasUteisMes - diasUnicos);
+
+    document.getElementById("lblDiasBase").textContent = diasUnicos;
+    document.getElementById("lblMetaDias").textContent = diasUteisMes;
+    document.getElementById("lblSimDias").textContent = diasSim;
+
+    // Card 1: Ritmo Diário
+    document.getElementById("fcRitmoCS").textContent = fmtDec(mediaDiaCS);
+    document.getElementById("fcRitmoUC").textContent = fmtDec(mediaDiaUC);
+    document.getElementById("fcRitmoFin").textContent = `${fmtBRL(mediaDiaFin)} / dia`;
+    document.getElementById("fcRitmoDet").textContent = `Base: ${diasUnicos} dias operados no recorte`;
+
+    // Card 2: Fechamento do Mês
+    const projMesCS = totalCS + (mediaDiaCS * diasRestantesMes);
+    const projMesUC = totalUC + (mediaDiaUC * diasRestantesMes);
+    const projMesFin = receita + (mediaDiaFin * diasRestantesMes);
+
+    document.getElementById("fcMesCS").textContent = fmtInt(projMesCS);
+    document.getElementById("fcMesUC").textContent = fmtInt(projMesUC);
+    document.getElementById("fcMesFin").textContent = fmtBRL(projMesFin);
+    document.getElementById("fcMesSplit").textContent = diasRestantesMes > 0
+      ? `Realizado + ${diasRestantesMes} dias úteis restantes`
+      : `Ciclo de ${diasUteisMes} dias úteis concluído`;
+
+    // Card 3: Simulação (+X dias futuros)
+    const simAddCS = mediaDiaCS * diasSim;
+    const simAddUC = mediaDiaUC * diasSim;
+    const simAddFin = mediaDiaFin * diasSim;
+    document.getElementById("fcSimCS").textContent = `+${fmtInt(simAddCS)}`;
+    document.getElementById("fcSimUC").textContent = `+${fmtInt(simAddUC)}`;
+    document.getElementById("fcSimFin").textContent = `+${fmtBRL(simAddFin)}`;
+    document.getElementById("fcSimSplit").textContent = `Acumulado: ${fmtBRL(receita + simAddFin)}`;
+
+    // Card 4: Projeção Trimestral (66 dias úteis)
+    document.getElementById("fcTrimCS").textContent = fmtInt(mediaDiaCS * 66);
+    document.getElementById("fcTrimUC").textContent = fmtInt(mediaDiaUC * 66);
+    document.getElementById("fcTrimFin").textContent = fmtBRL(mediaDiaFin * 66);
+
+    // Composição Financeira CS vs UC
+    const pctFinCS = receita > 0 ? (valCS / receita) * 100 : 50;
+    const pctFinUC = receita > 0 ? (valUC / receita) * 100 : 50;
+
+    document.getElementById("mixValCS").textContent = fmtBRL(valCS);
+    document.getElementById("mixValUC").textContent = fmtBRL(valUC);
+    document.getElementById("mixBarCS").style.width = `${pctFinCS.toFixed(1)}%`;
+    document.getElementById("mixBarUC").style.width = `${pctFinUC.toFixed(1)}%`;
+    document.getElementById("mixPctCS").textContent = `CS: ${pctFinCS.toFixed(1).replace(".", ",")}% da receita`;
+    document.getElementById("mixPctUC").textContent = `UC: ${pctFinUC.toFixed(1).replace(".", ",")}% da receita`;
+
+    // Agregações por dimensão
+    const porEq = {}, porProc = {}, porPoli = {};
+    filtrados.forEach(r => {
+      if (!porEq[r.equipe]) porEq[r.equipe] = { cs: 0, uc: 0, valCs: 0, valUc: 0, fin: 0 };
+      porEq[r.equipe].cs += r.cs;
+      porEq[r.equipe].uc += r.uc;
+      porEq[r.equipe].valCs += r.valorCs;
+      porEq[r.equipe].valUc += r.valorUc;
+      porEq[r.equipe].fin += r.total;
+
+      if (!porProc[r.processo]) porProc[r.processo] = { cs: 0, uc: 0, valCs: 0, valUc: 0, fin: 0 };
+      porProc[r.processo].cs += r.cs;
+      porProc[r.processo].uc += r.uc;
+      porProc[r.processo].valCs += r.valorCs;
+      porProc[r.processo].valUc += r.valorUc;
+      porProc[r.processo].fin += r.total;
+
+      if (!porPoli[r.poligono]) porPoli[r.poligono] = { cs: 0, uc: 0, valCs: 0, valUc: 0, fin: 0 };
+      porPoli[r.poligono].cs += r.cs;
+      porPoli[r.poligono].uc += r.uc;
+      porPoli[r.poligono].valCs += r.valorCs;
+      porPoli[r.poligono].valUc += r.valorUc;
+      porPoli[r.poligono].fin += r.total;
+    });
+
+    const topEq = Object.entries(porEq).sort((a, b) => b[1].fin - a[1].fin)[0];
+    const topProc = Object.entries(porProc).sort((a, b) => b[1].fin - a[1].fin)[0];
+    const topPoli = Object.entries(porPoli).sort((a, b) => b[1].fin - a[1].fin)[0];
+
+    document.getElementById("insEquipeTop").textContent = topEq ? topEq[0] : "—";
+    document.getElementById("insEquipeSub").textContent = topEq
+      ? `${fmtInt(topEq[1].cs)} CS · ${fmtInt(topEq[1].uc)} UC (${fmtCompactBRL(topEq[1].fin)})`
+      : "0 CS · 0 UC";
+
+    document.getElementById("insProcTop").textContent = topProc ? topProc[0] : "—";
+    document.getElementById("insProcSub").textContent = topProc
+      ? `${fmtInt(topProc[1].cs)} CS · ${fmtInt(topProc[1].uc)} UC (${fmtCompactBRL(topProc[1].fin)})`
+      : "0 CS · 0 UC";
+
+    document.getElementById("insPoliTop").textContent = topPoli ? topPoli[0] : "—";
+    document.getElementById("insPoliSub").textContent = topPoli
+      ? `${fmtInt(topPoli[1].cs)} CS · ${fmtInt(topPoli[1].uc)} UC (${fmtCompactBRL(topPoli[1].fin)})`
+      : "0 CS · 0 UC";
+
+    renderCharts(filtrados, porEq, porProc, porPoli, diasRestantesMes, mediaDiaCS, mediaDiaUC, valCS / diasUnicos, valUC / diasUnicos);
+    renderTabelas(filtrados, diasUteisMes);
+    atualizarContadorTabela();
+  }
+
+  function renderCharts(dados, porEq, porProc, porPoli, diasRestantes, mediaDiaCS, mediaDiaUC, mediaDiaValCS, mediaDiaValUC) {
+    if (typeof Chart === "undefined") return;
+
+    const isLight = document.body.classList.contains("theme-light");
+    const tickColor = isLight ? "#475569" : "#94a3b8";
+    const labelColor = isLight ? "#0f172a" : "#f8fafc";
+    const gridColor = isLight ? "rgba(15, 23, 42, 0.08)" : "rgba(148, 163, 184, 0.08)";
+
+    // Paleta Logo Ellca: Azul Escuro Premium (#1d4ed8 / #1e3a8a) + Azul Premium (#38bdf8 / #0284c7) + Verde Executado (#10b981)
+    const colorCS = isLight ? "#1e3a8a" : "#2563eb";
+    const colorUC = isLight ? "#0284c7" : "#38bdf8";
+    const colorProjCS = isLight ? "rgba(30, 58, 138, 0.30)" : "rgba(37, 99, 235, 0.32)";
+    const colorProjUC = isLight ? "rgba(2, 132, 199, 0.30)" : "rgba(56, 189, 248, 0.32)";
+
+    // 1. Evolução Diária (CS e UC agrupados lado a lado, sem empilhar!)
+    const isEvolFin = chartModes.evol === "fin";
+    document.getElementById("titEvolucao").textContent = isEvolFin
+      ? "Evolução Diária & Projeção — CS vs. UC (Receita R$)"
+      : "Evolução Diária & Projeção — CS vs. UC (Quantidade)";
+
+    const porDia = {};
+    dados.forEach(r => {
+      const k = r.data || "SEM DATA";
+      if (!porDia[k]) porDia[k] = { csQtd: 0, ucQtd: 0, csFin: 0, ucFin: 0 };
+      porDia[k].csQtd += r.cs;
+      porDia[k].ucQtd += r.uc;
+      porDia[k].csFin += r.valorCs;
+      porDia[k].ucFin += r.valorUc;
+    });
+
+    const dias = Object.keys(porDia).sort();
+    const labelsDias = dias.map(d => d.includes("-") ? `${d.split("-")[2]}/${d.split("-")[1]}` : d);
+
+    const csSeries = dias.map(d => isEvolFin ? porDia[d].csFin : porDia[d].csQtd);
+    const ucSeries = dias.map(d => isEvolFin ? porDia[d].ucFin : porDia[d].ucQtd);
+
+    if (charts.evol) charts.evol.destroy();
+    charts.evol = new Chart(document.getElementById("chartEvolucao"), {
+      type: "bar",
+      data: {
+        labels: labelsDias,
+        datasets: [
+          { label: "CS", data: csSeries, backgroundColor: colorCS, borderRadius: 4 },
+          { label: "UC", data: ucSeries, backgroundColor: colorUC, borderRadius: 4 }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { labels: { color: tickColor, font: { size: 11, weight: "700" } } },
+          datalabels: { display: false },
+          tooltip: { enabled: false, external: (ctx) => execTooltip(ctx, isEvolFin) }
+        },
+        scales: {
+          x: { ticks: { color: tickColor, font: { size: 10.5 } }, grid: { display: false } },
+          y: { beginAtZero: true, ticks: { color: tickColor, callback: v => isEvolFin ? fmtCompactBRL(v) : fmtInt(v) }, grid: { display: false } }
+        }
+      }
+    });
+
+    // 2. Processo (Barras agrupadas CS vs UC — sem misturar os dois!)
+    const isProcFin = chartModes.proc === "fin";
+    document.getElementById("titProcessos").textContent = isProcFin
+      ? "Distribuição por Processo — CS vs. UC (Receita R$)"
+      : "Distribuição por Processo — CS vs. UC (Quantidade)";
+
+    const pLabels = Object.keys(porProc).sort((a, b) => porProc[b].fin - porProc[a].fin);
+    if (charts.proc) charts.proc.destroy();
+    charts.proc = new Chart(document.getElementById("chartProcessos"), {
+      type: "bar",
+      data: {
+        labels: pLabels,
+        datasets: [
+          { label: "CS", data: pLabels.map(k => isProcFin ? porProc[k].valCs : porProc[k].cs), backgroundColor: colorCS, borderRadius: 5 },
+          { label: "UC", data: pLabels.map(k => isProcFin ? porProc[k].valUc : porProc[k].uc), backgroundColor: colorUC, borderRadius: 5 }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { labels: { color: tickColor, font: { size: 11, weight: "700" } } },
+          datalabels: {
+            anchor: "end",
+            align: "top",
+            color: labelColor,
+            font: { size: 10, weight: "700" },
+            formatter: v => v > 0 ? (isProcFin ? fmtCompactBRL(v) : fmtInt(v)) : ""
+          },
+          tooltip: { enabled: false, external: (ctx) => execTooltip(ctx, isProcFin) }
+        },
+        scales: {
+          x: { ticks: { color: tickColor, font: { size: 11 } }, grid: { display: false } },
+          y: { beginAtZero: true, ticks: { color: tickColor, callback: v => isProcFin ? fmtCompactBRL(v) : fmtInt(v) }, grid: { display: false } }
+        }
+      }
+    });
+
+    // 3. Top 10 Equipes (CS e UC agrupados lado a lado)
+    const isEqFin = chartModes.eq === "fin";
+    document.getElementById("titEquipes").textContent = isEqFin
+      ? "Top 10 Equipes — Receita CS vs. UC (R$)"
+      : "Top 10 Equipes — Quantidade CS vs. UC";
+
+    const top10 = Object.entries(porEq)
+      .sort((a, b) => b[1].fin - a[1].fin)
+      .slice(0, 10);
+
+    if (charts.eq) charts.eq.destroy();
+    charts.eq = new Chart(document.getElementById("chartEquipes"), {
+      type: "bar",
+      data: {
+        labels: top10.map(x => x[0]),
+        datasets: [
+          { label: "CS", data: top10.map(x => isEqFin ? x[1].valCs : x[1].cs), backgroundColor: colorCS, borderRadius: 4 },
+          { label: "UC", data: top10.map(x => isEqFin ? x[1].valUc : x[1].uc), backgroundColor: colorUC, borderRadius: 4 }
+        ]
+      },
+      options: {
+        indexAxis: "y",
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { labels: { color: tickColor, font: { size: 11, weight: "700" } } },
+          datalabels: { display: false },
+          tooltip: { enabled: false, external: (ctx) => execTooltip(ctx, isEqFin) }
+        },
+        scales: {
+          x: { beginAtZero: true, ticks: { color: tickColor, callback: v => isEqFin ? fmtCompactBRL(v) : fmtInt(v) }, grid: { display: false } },
+          y: { ticks: { color: labelColor, font: { size: 11 } }, grid: { display: false } }
+        }
+      }
+    });
+
+    // 4. Polígonos (CS e UC agrupados lado a lado)
+    const isPoliFin = chartModes.poli === "fin";
+    document.getElementById("titPoligonos").textContent = isPoliFin
+      ? "Desempenho por Polígono — Receita CS vs. UC (R$)"
+      : "Desempenho por Polígono — Quantidade CS vs. UC";
+
+    const poliRank = Object.entries(porPoli)
+      .sort((a, b) => b[1].fin - a[1].fin)
+      .slice(0, 8);
+
+    if (charts.poli) charts.poli.destroy();
+    charts.poli = new Chart(document.getElementById("chartPoligonos"), {
+      type: "bar",
+      data: {
+        labels: poliRank.map(x => x[0]),
+        datasets: [
+          { label: "CS", data: poliRank.map(x => isPoliFin ? x[1].valCs : x[1].cs), backgroundColor: colorCS, borderRadius: 4 },
+          { label: "UC", data: poliRank.map(x => isPoliFin ? x[1].valUc : x[1].uc), backgroundColor: colorUC, borderRadius: 4 }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { labels: { color: tickColor, font: { size: 11, weight: "700" } } },
+          datalabels: {
+            anchor: "end",
+            align: "top",
+            color: labelColor,
+            font: { size: 10, weight: "700" },
+            formatter: v => v > 0 ? (isPoliFin ? fmtCompactBRL(v) : fmtInt(v)) : ""
+          },
+          tooltip: { enabled: false, external: (ctx) => execTooltip(ctx, isPoliFin) }
+        },
+        scales: {
+          x: { ticks: { color: tickColor }, grid: { display: false } },
+          y: { beginAtZero: true, ticks: { color: tickColor, callback: v => isPoliFin ? fmtCompactBRL(v) : fmtInt(v) }, grid: { display: false } }
+        }
+      }
+    });
+  }
+
+  function renderTabelas(dados, diasUteisMes) {
+    const mapa = {};
+    dados.forEach(r => {
+      if (!mapa[r.equipe]) {
+        mapa[r.equipe] = { equipe: r.equipe, polis: new Set(), dias: new Set(), cs: 0, uc: 0, vCs: 0, vUc: 0, total: 0 };
+      }
+      mapa[r.equipe].polis.add(r.poligono);
+      if (r.data) mapa[r.equipe].dias.add(r.data);
+      mapa[r.equipe].cs += r.cs;
+      mapa[r.equipe].uc += r.uc;
+      mapa[r.equipe].vCs += r.valorCs;
+      mapa[r.equipe].vUc += r.valorUc;
+      mapa[r.equipe].total += r.total;
+    });
+
+    const ranking = Object.values(mapa).sort((a, b) => b.total - a.total);
+    let tCs = 0, tUc = 0, tVCs = 0, tVUc = 0, tTot = 0, tProjCS = 0, tProjUC = 0, tProjFin = 0;
+
+    document.getElementById("tbodyScorecard").innerHTML = ranking.map((eq, idx) => {
+      const diasEq = eq.dias.size || 1;
+      const ritmoCS = eq.cs / diasEq;
+      const ritmoUC = eq.uc / diasEq;
+      const ritmoFin = eq.total / diasEq;
+
+      const projCS = ritmoCS * diasUteisMes;
+      const projUC = ritmoUC * diasUteisMes;
+      const projFin = ritmoFin * diasUteisMes;
+
+      tCs += eq.cs; tUc += eq.uc; tVCs += eq.vCs; tVUc += eq.vUc; tTot += eq.total;
+      tProjCS += projCS; tProjUC += projUC; tProjFin += projFin;
+
+      const rankClass = idx === 0 ? "top1" : (idx === 1 ? "top2" : (idx === 2 ? "top3" : ""));
+      return `
+        <tr>
+          <td><span class="rank-pill ${rankClass}">${idx + 1}</span></td>
+          <td><strong>${eq.equipe}</strong></td>
+          <td style="color:var(--text-secondary);">${[...eq.polis].join(", ")}</td>
+          <td class="num">${eq.dias.size}</td>
+          <td class="num" style="color:#60a5fa;"><strong>${fmtInt(eq.cs)}</strong></td>
+          <td class="num" style="color:var(--ellca-blue);"><strong>${fmtInt(eq.uc)}</strong></td>
+          <td class="num">${fmtDec(ritmoCS)}/d</td>
+          <td class="num">${fmtDec(ritmoUC)}/d</td>
+          <td class="num" style="color:#60a5fa;"><strong>${fmtInt(projCS)}</strong></td>
+          <td class="num" style="color:var(--ellca-blue);"><strong>${fmtInt(projUC)}</strong></td>
+          <td class="num" style="color:var(--ellca-emerald-bright);">${fmtBRL(eq.total)}</td>
+          <td class="num" style="color:var(--ellca-emerald-bright);"><strong>${fmtBRL(projFin)}</strong></td>
+        </tr>
+      `;
+    }).join("");
+
+    document.getElementById("tfootScorecard").innerHTML = `
+      <tr>
+        <td colspan="4">TOTAL CONSOLIDADO (${ranking.length} EQUIPES)</td>
+        <td class="num">${fmtInt(tCs)}</td>
+        <td class="num">${fmtInt(tUc)}</td>
+        <td class="num">—</td>
+        <td class="num">—</td>
+        <td class="num">${fmtInt(tProjCS)}</td>
+        <td class="num">${fmtInt(tProjUC)}</td>
+        <td class="num">${fmtBRL(tTot)}</td>
+        <td class="num">${fmtBRL(tProjFin)}</td>
+      </tr>
+    `;
+
+    document.getElementById("tbodyLancamentos").innerHTML = dados.map(r => {
+      const dt = r.data && r.data.includes("-") ? `${r.data.split("-")[2]}/${r.data.split("-")[1]}/${r.data.split("-")[0]}` : r.data;
+      return `
+        <tr>
+          <td>${dt || "—"}</td>
+          <td>${r.mes} / ${r.ano}</td>
+          <td>${r.poligono}</td>
+          <td><span class="badge-proc">${r.processo}</span></td>
+          <td><strong>${r.equipe}</strong></td>
+          <td class="num" style="color:#60a5fa;"><strong>${fmtInt(r.cs)}</strong></td>
+          <td class="num" style="color:var(--ellca-blue);"><strong>${fmtInt(r.uc)}</strong></td>
+          <td class="num">${fmtBRL(r.valorCs)}</td>
+          <td class="num">${fmtBRL(r.valorUc)}</td>
+          <td class="num" style="color:var(--ellca-emerald-bright);"><strong>${fmtBRL(r.total)}</strong></td>
+        </tr>
+      `;
+    }).join("");
+
+    document.getElementById("tfootLancamentos").innerHTML = `
+      <tr>
+        <td colspan="5">TOTAL GERAL</td>
+        <td class="num">${fmtInt(tCs)}</td>
+        <td class="num">${fmtInt(tUc)}</td>
+        <td class="num">${fmtBRL(tVCs)}</td>
+        <td class="num">${fmtBRL(tVUc)}</td>
+        <td class="num">${fmtBRL(tTot)}</td>
+      </tr>
+    `;
+  }
+
+  registrarBotoes();
+  carregarDados();
+</script>
+</body>
+
+</html>

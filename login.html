@@ -833,45 +833,216 @@
   </div>
 
   <script>
-    const USUARIOS_VALIDOS = [
-      { user: 'admin', pass: 'ellca2026', nome: 'Administrador', nivel: 'gerencial', setores: ['todos'], navbar: ['*'], cards: ['*'] },
-      { user: 'rodrigo.lopes@ellca2.com.br', pass: '#EllcaPA2023', nome: 'Rodrigo Lopes', nivel: 'gerencial', setores: ['todos'], navbar: ['*'], cards: ['*'] },
-      { user: 'arioston.paixao@ellca2.com.br', pass: '4779', nome: 'Arioston Paixão', nivel: 'gerencial', setores: ['todos'], navbar: ['*'], cards: ['*'] },
-      { user: 'jhonattan.alencar@ellca2.com.br', pass: '4549', nome: 'Jhonattan Alencar', nivel: 'gerencial', setores: ['todos'], navbar: ['*'], cards: ['*'] },
-      { user: 'adriana.souza@ellca2.com.br', pass: '4540', nome: 'Adriana Costa', nivel: 'operacional', setores: ['almoxarifado'], navbar: ['home.html', 'dashboard.html', 'planilha.html'], cards: ['ALMOXARIFADO'] },
-      { user: 'adriano.leite@ellca2.com.br', pass: '4737', nome: 'Adriano Leite', nivel: 'operacional', setores: ['produtividade', 'estrutura', 'programacao'], navbar: ['home.html', 'dashboard.html', 'planilha.html', 'supervisor.html', 'supervisao.html'], cards: ['PROGRAMAÇÃO DE CAMPO', 'PRODUÇÃO DE CAMPO', 'ESTRUTURA OPERACIONAL', 'PRODUTIVIDADE', 'ESTRUTURA', 'PROGRAMAÇÃO'] },
-      { user: 'elenilson.lima@ellca2.com.br', pass: '5001', nome: 'Elenilson Lima', nivel: 'operacional', setores: ['produtividade', 'estrutura', 'programacao'], navbar: ['home.html', 'dashboard.html', 'planilha.html', 'supervisor.html', 'supervisao.html'], cards: ['PROGRAMAÇÃO DE CAMPO', 'PRODUÇÃO DE CAMPO', 'ESTRUTURA OPERACIONAL', 'PRODUTIVIDADE', 'ESTRUTURA', 'PROGRAMAÇÃO'] },
-      { user: 'jadison.santos@ellca2.com.br', pass: '4651', nome: 'Jadison Santos', nivel: 'operacional', setores: ['produtividade', 'estrutura', 'programacao', 'backoffice'], navbar: ['home.html', 'dashboard.html', 'planilha.html', 'supervisor.html', 'supervisao.html'], cards: ['PROGRAMAÇÃO DE CAMPO', 'PRODUÇÃO DE CAMPO', 'ESTRUTURA OPERACIONAL', 'BACKOFFICE', 'PRODUTIVIDADE', 'ESTRUTURA', 'PROGRAMAÇÃO'] },
-      { user: 'janilson.vieira@ellca2.com.br', pass: '4795', nome: 'Janilson Vieira', nivel: 'operacional', setores: ['produtividade', 'estrutura', 'programacao'], navbar: ['home.html', 'dashboard.html', 'planilha.html', 'supervisor.html', 'supervisao.html'], cards: ['PROGRAMAÇÃO DE CAMPO', 'PRODUÇÃO DE CAMPO', 'ESTRUTURA OPERACIONAL', 'PRODUTIVIDADE', 'ESTRUTURA', 'PROGRAMAÇÃO'] },
-      { user: 'amiel.junior@ellca2.com.br', pass: '4667', nome: 'José Amiel', nivel: 'operacional', setores: ['produtividade', 'estrutura', 'programacao'], navbar: ['home.html', 'dashboard.html', 'planilha.html', 'supervisor.html', 'supervisao.html'], cards: ['PROGRAMAÇÃO DE CAMPO', 'PRODUÇÃO DE CAMPO', 'ESTRUTURA OPERACIONAL', 'PRODUTIVIDADE', 'ESTRUTURA', 'PROGRAMAÇÃO'] },
-      { user: 'julio.gomes@ellca2.com.br', pass: '4355', nome: 'Júlio Moura', nivel: 'operacional', setores: ['produtividade', 'estrutura', 'programacao'], navbar: ['home.html', 'dashboard.html', 'planilha.html', 'supervisor.html', 'supervisao.html'], cards: ['PROGRAMAÇÃO DE CAMPO', 'PRODUÇÃO DE CAMPO', 'ESTRUTURA OPERACIONAL', 'PRODUTIVIDADE', 'ESTRUTURA', 'PROGRAMAÇÃO'] },
-      { user: 'fabio.lima@ellca2.com.br', pass: '4806', nome: 'Fábio Lima', nivel: 'operacional', setores: ['projeto', 'programacao'], navbar: ['home.html', 'dashboard.html', 'planilha.html', 'supervisor.html', 'supervisao.html'], cards: ['PROGRAMAÇÃO DE CAMPO', 'PROJETO', 'PROGRAMAÇÃO'] },
-      { user: 'suellem.nunes@ellca2.com.br', pass: '4665', nome: 'Suellem Lopes', nivel: 'operacional', setores: ['projeto', 'programacao'], navbar: ['home.html', 'dashboard.html', 'planilha.html', 'supervisor.html', 'supervisao.html'], cards: ['PROGRAMAÇÃO DE CAMPO', 'PROJETO', 'PROGRAMAÇÃO'] },
-      { user: 'ana.portilho@ellca2.com.br', pass: '4720', nome: 'Ana Carolina', nivel: 'operacional', setores: ['backoffice'], navbar: ['home.html', 'dashboard.html', 'planilha.html'], cards: ['BACKOFFICE'] },
-      { user: 'daniel.cardozo@ellca2.com.br', pass: '4762', nome: 'Daniel Pantoja', nivel: 'operacional', setores: ['backoffice'], navbar: ['home.html', 'dashboard.html', 'planilha.html'], cards: ['BACKOFFICE'] },
-      { user: 'gladson.franca@ellca2.com.br', pass: '4741', nome: 'Gladson Afonso', nivel: 'operacional', setores: ['backoffice'], navbar: ['home.html', 'dashboard.html', 'planilha.html'], cards: ['BACKOFFICE'] },
-      { user: 'eduarda.ribeiro@ellca2.com.br', pass: '4977', nome: 'Eduarda Ribeiro', nivel: 'operacional', setores: ['rh', 'dp'], navbar: ['home.html', 'dashboard.html', 'planilha.html', 'organograma.html'], cards: ['RH', 'DP'] },
-      { user: 'andreza.gomes@ellca2.com.br', pass: '4280', nome: 'Andreza Gomes', nivel: 'operacional', setores: ['rh', 'dp'], navbar: ['home.html', 'dashboard.html', 'planilha.html', 'organograma.html'], cards: ['RH', 'DP'] },
-      { user: 'vanessa.oliveira@ellca2.com.br', pass: '4070', nome: 'Vanessa Oliveira', nivel: 'operacional', setores: ['rh', 'dp'], navbar: ['home.html', 'dashboard.html', 'planilha.html', 'organograma.html'], cards: ['RH', 'DP'] },
-      { user: 'wellington.pantoja@ellca2.com.br', pass: '4977', nome: 'Wellington Pantoja', nivel: 'operacional', setores: ['rh', 'dp'], navbar: ['home.html', 'dashboard.html', 'planilha.html', 'organograma.html'], cards: ['RH', 'DP'] },
-      { user: 'alex.caldeira@ellca2.com.br', pass: '4543', nome: 'Alex Sandro', nivel: 'operacional', setores: ['frota'], navbar: ['home.html', 'dashboard.html', 'planilha.html'], cards: ['FROTA'] },
-      { user: 'jacqueline.moura@ellca2.com.br', pass: '4544', nome: 'Jacqueline Pimentel', nivel: 'operacional', setores: ['infraestrutura'], navbar: ['home.html', 'dashboard.html', 'planilha.html'], cards: ['INFRAESTRUTURA'] },
-      { user: 'fernanda.bezerra@ellca2.com.br', pass: '4802', nome: 'Fernanda Dantas', nivel: 'operacional', setores: ['infraestrutura'], navbar: ['home.html', 'dashboard.html', 'planilha.html'], cards: ['INFRAESTRUTURA'] }
-    ];
+    const URL_API = 'https://script.googleusercontent.com/macros/echo?user_content_key=AUkAhnRrr5tCTrnWQkkjR5m8xOGHhGCcxq8IfUx9O02RSb4pbkAv746HO63pqMQ7vQjWHd0_x3Jp1gUgfezjuq6TgWx6tVeslFbt2fVshfm7SfbaePgFvJYDD3uegsj0keZRAGSX8rrCeGUdn7oNSkMwGe7fL_c6-AUsQ-M97VJhGKt6ZULYytUkg2Vm77hxGC_-o7dr98U45uJLRC-l_3WTUdliNNI-vlaqH6_wF1JGsbauvVoD4bhLfoKPVZcucrm0WNMjoMdxfX4O-CAPx7sTm_dUYmAScQ&lib=MDrOBFTNCENwaQbVGO-OQ74QrC2zV0BUm';
+
     const SVG_EYE_OPEN = '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>';
     const SVG_EYE_CLOSED = '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M17.9 17.9A10 10 0 0 1 12 20c-6.8 0-10.5-8-10.5-8a18 18 0 0 1 4.9-5.8M9.9 4.3A9 9 0 0 1 12 4c6.8 0 10.5 8 10.5 8a18 18 0 0 1-2.1 3.1m-6.6-1a3 3 0 1 1-4.2-4.2"/><line x1="2" y1="2" x2="22" y2="22"/></svg>';
 
+    const MAPA_CHAVES_ACESSO = {
+      almoxarifado: {
+        navbar: ['home.html', 'dashboard.html', 'planilha.html'],
+        cards: ['ALMOXARIFADO']
+      },
+      almox_epi_epc: {
+        navbar: ['home.html', 'dashboard.html', 'planilha.html'],
+        cards: ['ALMOX. EPI/EPC', 'ALMOXARIFADO EPI/EPC', 'EPI/EPC']
+      },
+      backoffice: {
+        navbar: ['home.html', 'dashboard.html', 'planilha.html'],
+        cards: ['BACKOFFICE']
+      },
+      dp: {
+        navbar: ['home.html', 'dashboard.html', 'planilha.html', 'organograma.html'],
+        cards: ['DP', 'ORGANOGRAMA']
+      },
+      rh: {
+        navbar: ['home.html', 'dashboard.html', 'planilha.html', 'organograma.html'],
+        cards: ['RH', 'ORGANOGRAMA']
+      },
+      dsc: {
+        navbar: ['home.html', 'dashboard.html'],
+        cards: ['DSC']
+      },
+      infraestrutura: {
+        navbar: ['home.html', 'dashboard.html', 'planilha.html'],
+        cards: ['INFRAESTRUTURA']
+      },
+      projeto: {
+        navbar: ['home.html', 'dashboard.html', 'planilha.html'],
+        cards: ['PROJETO', 'PROJETOS']
+      },
+      sesmt: {
+        navbar: ['home.html', 'dashboard.html', 'planilha.html'],
+        cards: ['SESMT']
+      },
+      ti: {
+        navbar: ['home.html', 'dashboard.html', 'planilha.html'],
+        cards: ['T.I', 'TI']
+      },
+      frota: {
+        navbar: ['home.html', 'dashboard.html', 'planilha.html'],
+        cards: ['FROTA']
+      },
+      programacao: {
+        navbar: ['home.html', 'dashboard.html'],
+        cards: ['PROGRAMAÇÃO', 'PROGRAMAÇÃO DE CAMPO', 'ORDEM DE SERVIÇOS', 'OS']
+      },
+      produtividade: {
+        navbar: ['home.html', 'dashboard.html'],
+        cards: ['PRODUTIVIDADE', 'PRODUÇÃO DE CAMPO', 'PRODUÇÃO']
+      },
+      estrutura: {
+        navbar: ['home.html', 'dashboard.html'],
+        cards: ['ESTRUTURA', 'ESTRUTURA OPERACIONAL']
+      },
+      gerencia: {
+        navbar: ['home.html', 'gerencia.html'],
+        cards: ['GERÊNCIA', 'GERENCIA']
+      },
+      organograma: {
+        navbar: ['home.html', 'organograma.html'],
+        cards: ['ORGANOGRAMA']
+      },
+      supervisor: {
+        navbar: ['home.html', 'dashboard.html', 'supervisor.html', 'supervisao.html'],
+        cards: ['SUPERVISOR', 'SUPERVISÃO', 'PROGRAMAÇÃO DE CAMPO', 'PRODUÇÃO DE CAMPO', 'ESTRUTURA OPERACIONAL']
+      }
+    };
+
     const form = document.getElementById('loginForm');
     const errorBox = document.getElementById('loginError');
+    const errorText = errorBox.querySelector('span');
     const togglePassBtn = document.getElementById('togglePass');
     const userInput = document.getElementById('username');
     const passInput = document.getElementById('password');
+    const submitBtn = form.querySelector('.btn-entrar');
     const avatarPreview = document.getElementById('loginAvatarPreview');
     const roleBadge = document.getElementById('roleBadge');
     const btnSupport = document.getElementById('btnSupport');
     const supportInfo = document.getElementById('supportInfo');
 
-    function atualizarPreviewUsuario() {
+    let usuariosCache = null;
+    let carregandoUsuariosPromise = null;
+
+    function normalizarChave(texto) {
+      return String(texto || '')
+        .trim()
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function parseAcessos(valorAcessos) {
+      if (Array.isArray(valorAcessos)) {
+        return valorAcessos.map(normalizarChave).filter(Boolean);
+      }
+      if (!valorAcessos) return [];
+      return String(valorAcessos)
+        .split(/[,;|]+/)
+        .map(normalizarChave)
+        .filter(Boolean);
+    }
+
+    function derivarPermissoes(nivel, chavesAcesso) {
+      if (nivel === 'gerencial' || chavesAcesso.includes('todos')) {
+        return {
+          navbar: ['*'],
+          cards: ['*']
+        };
+      }
+
+      const navbarSet = new Set(['home.html']);
+      const cardsSet = new Set();
+
+      for (const chave of chavesAcesso) {
+        const regra = MAPA_CHAVES_ACESSO[chave];
+        if (regra) {
+          regra.navbar.forEach(item => navbarSet.add(item));
+          regra.cards.forEach(item => cardsSet.add(item));
+        } else if (chave) {
+          navbarSet.add('dashboard.html');
+          cardsSet.add(chave.toUpperCase());
+        }
+      }
+
+      return {
+        navbar: Array.from(navbarSet),
+        cards: Array.from(cardsSet)
+      };
+    }
+
+    function normalizarUsuario(item) {
+      const email = String(item.email ?? item.user ?? item.usuario ?? '').trim().toLowerCase();
+      const senha = String(item.senha ?? item.pass ?? item.password ?? '').trim();
+      const nome = String(item.nome ?? 'Usuário ELLCA').trim();
+      const nivel = normalizarChave(item.nivel || 'operacional') === 'gerencial' ? 'gerencial' : 'operacional';
+      const ativoRaw = normalizarChave(item.ativo ?? 'SIM');
+      const ativo = ativoRaw === '' || ativoRaw === 'sim' || ativoRaw === 'true' || ativoRaw === '1' || ativoRaw === 'ativo';
+      const chavesAcesso = parseAcessos(item.acessos ?? item.setores ?? '');
+      const permissoes = derivarPermissoes(nivel, chavesAcesso);
+
+      return {
+        user: email,
+        pass: senha,
+        nome,
+        nivel,
+        ativo,
+        setores: chavesAcesso.length ? chavesAcesso : (nivel === 'gerencial' ? ['todos'] : []),
+        navbar: permissoes.navbar,
+        cards: permissoes.cards
+      };
+    }
+
+    async function carregarUsuariosAPI(forcarAtualizacao = false) {
+      if (!forcarAtualizacao && Array.isArray(usuariosCache)) {
+        return usuariosCache;
+      }
+
+      if (!forcarAtualizacao && carregandoUsuariosPromise) {
+        return carregandoUsuariosPromise;
+      }
+
+      carregandoUsuariosPromise = (async () => {
+        const response = await fetch(URL_API, {
+          method: 'GET',
+          cache: 'no-store'
+        });
+
+        if (!response.ok) {
+          throw new Error(`Falha HTTP ${response.status} ao consultar a API.`);
+        }
+
+        const payload = await response.json();
+        const listaBruta = Array.isArray(payload)
+          ? payload
+          : (Array.isArray(payload?.usuarios)
+              ? payload.usuarios
+              : (Array.isArray(payload?.Usuarios)
+                  ? payload.Usuarios
+                  : (Array.isArray(payload?.data) ? payload.data : [])));
+
+        usuariosCache = listaBruta
+          .map(normalizarUsuario)
+          .filter(u => u.user && u.ativo);
+
+        return usuariosCache;
+      })();
+
+      try {
+        return await carregandoUsuariosPromise;
+      } finally {
+        carregandoUsuariosPromise = null;
+      }
+    }
+
+    function exibirErro(mensagem) {
+      errorText.textContent = mensagem;
+      errorBox.classList.remove('show');
+      void errorBox.offsetWidth;
+      errorBox.classList.add('show');
+    }
+
+    async function atualizarPreviewUsuario() {
       const digitado = userInput.value.trim().toLowerCase();
       if (!digitado) {
         avatarPreview.textContent = 'EL';
@@ -880,7 +1051,19 @@
         return;
       }
 
-      const usuarioCadastrado = USUARIOS_VALIDOS.find(u => u.user.toLowerCase() === digitado);
+      let listaUsuarios = usuariosCache;
+      if (!listaUsuarios && (digitado.includes('@') || digitado === 'admin')) {
+        try {
+          listaUsuarios = await carregarUsuariosAPI();
+        } catch (_) {
+          listaUsuarios = null;
+        }
+      }
+
+      const usuarioCadastrado = Array.isArray(listaUsuarios)
+        ? listaUsuarios.find(u => u.user.toLowerCase() === digitado)
+        : null;
+
       if (usuarioCadastrado) {
         const partes = usuarioCadastrado.nome.trim().split(/\s+/);
         avatarPreview.textContent = partes.length > 1
@@ -925,42 +1108,59 @@
       supportInfo.classList.toggle('show');
     });
 
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       errorBox.classList.remove('show');
 
       const userDigitado = userInput.value.trim().toLowerCase();
       const passDigitada = passInput.value.trim();
+      const textoOriginalBotao = submitBtn.innerHTML;
 
-      const encontrado = USUARIOS_VALIDOS.find(
-        u => u.user.toLowerCase() === userDigitado && u.pass === passDigitada
-      );
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Validando...';
 
-      if (encontrado) {
-        const perfilBase = {
-          navbar: Array.isArray(encontrado.navbar) ? encontrado.navbar : ['*'],
-          cards: Array.isArray(encontrado.cards) ? encontrado.cards : ['*']
-        };
+      try {
+        const usuariosAtuais = await carregarUsuariosAPI(true);
 
-        if (window.ELLCA_ACCESS && typeof window.ELLCA_ACCESS.registrarPerfilSessao === 'function') {
-          window.ELLCA_ACCESS.registrarPerfilSessao(encontrado.nome, perfilBase);
+        const encontrado = usuariosAtuais.find(
+          u => u.user.toLowerCase() === userDigitado && u.pass === passDigitada
+        );
+
+        if (encontrado) {
+          const perfilBase = {
+            navbar: Array.isArray(encontrado.navbar) ? encontrado.navbar : ['*'],
+            cards: Array.isArray(encontrado.cards) ? encontrado.cards : ['*']
+          };
+
+          if (window.ELLCA_ACCESS && typeof window.ELLCA_ACCESS.registrarPerfilSessao === 'function') {
+            window.ELLCA_ACCESS.registrarPerfilSessao(encontrado.nome, perfilBase);
+          }
+
+          sessionStorage.setItem('ellca_auth', 'true');
+          sessionStorage.setItem('ellca_user_name', encontrado.nome);
+          sessionStorage.setItem('ellca_user_email', encontrado.user);
+          sessionStorage.setItem('ellca_user_nivel', encontrado.nivel || 'operacional');
+          sessionStorage.setItem('ellca_user_setores', JSON.stringify(encontrado.setores));
+          sessionStorage.setItem('ellca_navbar_permitido', JSON.stringify(perfilBase.navbar));
+          sessionStorage.setItem('ellca_cards_permitidos', JSON.stringify(perfilBase.cards));
+
+          window.location.href = 'home/home.html';
+          return;
         }
 
-        sessionStorage.setItem('ellca_auth', 'true');
-        sessionStorage.setItem('ellca_user_name', encontrado.nome);
-        sessionStorage.setItem('ellca_user_email', encontrado.user);
-        sessionStorage.setItem('ellca_user_nivel', encontrado.nivel || 'operacional');
-        sessionStorage.setItem('ellca_user_setores', JSON.stringify(encontrado.setores));
-        sessionStorage.setItem('ellca_navbar_permitido', JSON.stringify(perfilBase.navbar));
-        sessionStorage.setItem('ellca_cards_permitidos', JSON.stringify(perfilBase.cards));
-
-        window.location.href = 'home/home.html';
-      } else {
-        errorBox.classList.add('show');
+        exibirErro('Credenciais inválidas ou usuário inativo. Verifique usuário e senha.');
         passInput.value = '';
         passInput.focus();
+      } catch (err) {
+        console.error('Erro ao buscar credenciais na API:', err);
+        exibirErro('Não foi possível consultar a base de usuários. Tente novamente.');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = textoOriginalBotao;
       }
     });
+
+    carregarUsuariosAPI().catch(() => {});
   </script>
 </body>
 

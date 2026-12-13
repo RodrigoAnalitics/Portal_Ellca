@@ -1,104 +1,27 @@
 // js/auth-guard.js
 window.ELLCA_ACCESS = (function () {
-  const PERFIS_POR_NOME = {
-    "Administrador": {
-      navbar: ["*"],
-      cards: ["*"]
-    },
-    "Rodrigo Lopes": {
-      navbar: ["*"],
-      cards: ["*"]
-    },
-    "Arioston Paixão": {
-      navbar: ["*"],
-      cards: ["*"]
-    },
-    "Jhonattan Alencar": {
-      navbar: ["*"],
-      cards: ["*"]
-    },
-    "Adriana Costa": {
-      navbar: ["home.html", "dashboard.html", "planilha.html"],
-      cards: ["ALMOXARIFADO"]
-    },
-    "Adriano Leite": {
-      navbar: ["home.html", "dashboard.html", "planilha.html", "supervisor.html", "supervisao.html"],
-      cards: ["PROGRAMAÇÃO DE CAMPO", "PRODUÇÃO DE CAMPO", "ESTRUTURA OPERACIONAL", "PRODUTIVIDADE", "ESTRUTURA", "PROGRAMAÇÃO"]
-    },
-    "Elenilson Lima": {
-      navbar: ["home.html", "dashboard.html", "planilha.html", "supervisor.html", "supervisao.html"],
-      cards: ["PROGRAMAÇÃO DE CAMPO", "PRODUÇÃO DE CAMPO", "ESTRUTURA OPERACIONAL", "PRODUTIVIDADE", "ESTRUTURA", "PROGRAMAÇÃO"]
-    },
-    "Jadison Santos": {
-      navbar: ["home.html", "dashboard.html", "planilha.html", "supervisor.html", "supervisao.html"],
-      cards: ["PROGRAMAÇÃO DE CAMPO", "PRODUÇÃO DE CAMPO", "ESTRUTURA OPERACIONAL", "BACKOFFICE", "PRODUTIVIDADE", "ESTRUTURA", "PROGRAMAÇÃO"]
-    },
-    "Janilson Vieira": {
-      navbar: ["home.html", "dashboard.html", "planilha.html", "supervisor.html", "supervisao.html"],
-      cards: ["PROGRAMAÇÃO DE CAMPO", "PRODUÇÃO DE CAMPO", "ESTRUTURA OPERACIONAL", "PRODUTIVIDADE", "ESTRUTURA", "PROGRAMAÇÃO"]
-    },
-    "José Amiel": {
-      navbar: ["home.html", "dashboard.html", "planilha.html", "supervisor.html", "supervisao.html"],
-      cards: ["PROGRAMAÇÃO DE CAMPO", "PRODUÇÃO DE CAMPO", "ESTRUTURA OPERACIONAL", "PRODUTIVIDADE", "ESTRUTURA", "PROGRAMAÇÃO"]
-    },
-    "Júlio Moura": {
-      navbar: ["home.html", "dashboard.html", "planilha.html", "supervisor.html", "supervisao.html"],
-      cards: ["PROGRAMAÇÃO DE CAMPO", "PRODUÇÃO DE CAMPO", "ESTRUTURA OPERACIONAL", "PRODUTIVIDADE", "ESTRUTURA", "PROGRAMAÇÃO"]
-    },
-    "Fábio Lima": {
-      navbar: ["home.html", "dashboard.html", "planilha.html", "supervisor.html", "supervisao.html"],
-      cards: ["PROGRAMAÇÃO DE CAMPO", "PROJETO", "PROGRAMAÇÃO"]
-    },
-    "Suellem Lopes": {
-      navbar: ["home.html", "dashboard.html", "planilha.html", "supervisor.html", "supervisao.html"],
-      cards: ["PROGRAMAÇÃO DE CAMPO", "PROJETO", "PROGRAMAÇÃO"]
-    },
-    "Ana Carolina": {
-      navbar: ["home.html", "dashboard.html", "planilha.html"],
-      cards: ["BACKOFFICE"]
-    },
-    "Daniel Pantoja": {
-      navbar: ["home.html", "dashboard.html", "planilha.html"],
-      cards: ["BACKOFFICE"]
-    },
-    "Gladson Afonso": {
-      navbar: ["home.html", "dashboard.html", "planilha.html"],
-      cards: ["BACKOFFICE"]
-    },
-    "Eduarda Ribeiro": {
-      navbar: ["home.html", "dashboard.html", "planilha.html", "organograma.html"],
-      cards: ["RH", "DP"]
-    },
-    "Andreza Gomes": {
-      navbar: ["home.html", "dashboard.html", "planilha.html", "organograma.html"],
-      cards: ["RH", "DP"]
-    },
-    "Vanessa Oliveira": {
-      navbar: ["home.html", "dashboard.html", "planilha.html", "organograma.html"],
-      cards: ["RH", "DP"]
-    },
-    "Wellington Pantoja": {
-      navbar: ["home.html", "dashboard.html", "planilha.html", "organograma.html"],
-      cards: ["RH", "DP"]
-    },
-    "Alex Sandro": {
-      navbar: ["home.html", "dashboard.html", "planilha.html"],
-      cards: ["FROTA"]
-    },
-    "Jacqueline Pimentel": {
-      navbar: ["home.html", "dashboard.html", "planilha.html"],
-      cards: ["INFRAESTRUTURA"]
-    },
-    "Fernanda Dantas": {
-      navbar: ["home.html", "dashboard.html", "planilha.html"],
-      cards: ["INFRAESTRUTURA"]
-    }
-  };
+  "use strict";
 
-  const PERFIS_NORMALIZADOS = Object.entries(PERFIS_POR_NOME).reduce((acc, [chave, valor]) => {
-    acc[normalizar(chave)] = valor;
-    return acc;
-  }, {});
+  const ROTA_HOME_PADRAO = "home/home.html";
+  const SUBPASTAS_CONHECIDAS = [
+    "home",
+    "dashboard",
+    "planilha",
+    "supervisao",
+    "gerencia",
+    "organograma",
+    "portal-dashboards",
+    "js",
+    "css"
+  ];
+
+  // Fallback opcional caso não haja perfil na sessão
+  const PERFIS_POR_NOME = {
+    "Administrador": { navbar: ["*"], cards: ["*"] },
+    "Rodrigo Lopes": { navbar: ["*"], cards: ["*"] },
+    "Arioston Paixão": { navbar: ["*"], cards: ["*"] },
+    "Jhonattan Alencar": { navbar: ["*"], cards: ["*"] }
+  };
 
   function normalizar(txt) {
     return String(txt || "")
@@ -109,6 +32,15 @@ window.ELLCA_ACCESS = (function () {
       .toUpperCase();
   }
 
+  function normalizarChave(txt) {
+    return normalizar(txt).toLowerCase();
+  }
+
+  const PERFIS_NORMALIZADOS = Object.entries(PERFIS_POR_NOME).reduce((acc, [chave, valor]) => {
+    acc[normalizar(chave)] = valor;
+    return acc;
+  }, {});
+
   function extrairPagina(href) {
     const limpo = String(href || "").trim();
     if (!limpo || limpo === "#") return "";
@@ -117,25 +49,23 @@ window.ELLCA_ACCESS = (function () {
     return (partes.pop() || "").toLowerCase();
   }
 
-function resolverCaminhoRaiz(arquivoAlvo) {
+  function resolverCaminhoRaiz(arquivoAlvo) {
     const pathname = String(window.location.pathname || "/");
     const partes = pathname.split("/").filter(Boolean);
     const ultimoSegmento = partes[partes.length - 1] || "";
     const estaEmArquivo = /\.[a-z0-9]+$/i.test(ultimoSegmento);
     const diretorios = estaEmArquivo ? partes.slice(0, -1) : partes;
 
-    const subpastasConhecidas = ["home", "dashboard", "planilha", "supervisao", "gerencia", "organograma", "js", "css"];
     const indiceSubpasta = diretorios.findIndex(dir =>
-      subpastasConhecidas.includes(String(dir).toLowerCase())
+      SUBPASTAS_CONHECIDAS.includes(String(dir).toLowerCase())
     );
 
     if (indiceSubpasta !== -1) {
       const profundidade = diretorios.length - indiceSubpasta;
-      return "../".repeat(profundidade) + arquivoAlvo;
+      return "../".repeat(profundidade) + String(arquivoAlvo || "").replace(/^\/+/, "");
     }
 
-    return arquivoAlvo;
-  }
+    return String(arquivoAlvo || "").replace(/^\/+/, "");
   }
 
   function getUsuarioAtual() {
@@ -146,14 +76,36 @@ function resolverCaminhoRaiz(arquivoAlvo) {
     );
   }
 
+  function getNivelAtual() {
+    return (
+      sessionStorage.getItem("ellca_user_nivel") ||
+      localStorage.getItem("ellca_user_nivel") ||
+      "operacional"
+    );
+  }
+
+  function getSetoresAtual() {
+    try {
+      const raw = sessionStorage.getItem("ellca_user_setores") || "[]";
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed.map(normalizarChave).filter(Boolean) : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
   function registrarPerfilSessao(nomeUsuario, perfil) {
-    if (!nomeUsuario || !perfil) return;
+    if (!perfil) return;
     const limpo = {
-      navbar: Array.isArray(perfil.navbar) && perfil.navbar.length ? perfil.navbar : ["home.html"],
+      navbar: Array.isArray(perfil.navbar) && perfil.navbar.length ? perfil.navbar : [ROTA_HOME_PADRAO],
       cards: Array.isArray(perfil.cards) ? perfil.cards : []
     };
-    PERFIS_POR_NOME[nomeUsuario] = limpo;
-    PERFIS_NORMALIZADOS[normalizar(nomeUsuario)] = limpo;
+
+    if (nomeUsuario) {
+      PERFIS_POR_NOME[nomeUsuario] = limpo;
+      PERFIS_NORMALIZADOS[normalizar(nomeUsuario)] = limpo;
+    }
+
     try {
       sessionStorage.setItem("ellca_navbar_permitido", JSON.stringify(limpo.navbar));
       sessionStorage.setItem("ellca_cards_permitidos", JSON.stringify(limpo.cards));
@@ -172,7 +124,7 @@ function resolverCaminhoRaiz(arquivoAlvo) {
 
     if (Array.isArray(navbar) || Array.isArray(cards)) {
       return {
-        navbar: Array.isArray(navbar) && navbar.length ? navbar : ["home.html"],
+        navbar: Array.isArray(navbar) && navbar.length ? navbar : [ROTA_HOME_PADRAO],
         cards: Array.isArray(cards) ? cards : []
       };
     }
@@ -180,36 +132,47 @@ function resolverCaminhoRaiz(arquivoAlvo) {
   }
 
   function getPerfil(nomeUsuario) {
-    const nome = nomeUsuario || getUsuarioAtual();
-    if (!nomeUsuario && nome) {
-      const daSessao = lerSessaoSalva();
-      if (daSessao) return daSessao;
+    const daSessao = lerSessaoSalva();
+    if (daSessao && !nomeUsuario) {
+      return daSessao;
     }
 
+    const nome = nomeUsuario || getUsuarioAtual();
     const chaveNormalizada = normalizar(nome);
     if (chaveNormalizada && PERFIS_NORMALIZADOS[chaveNormalizada]) {
       return PERFIS_NORMALIZADOS[chaveNormalizada];
     }
 
-    try {
-      const setores = JSON.parse(sessionStorage.getItem("ellca_user_setores") || "[]");
-      const setoresNorm = Array.isArray(setores) ? setores.map(normalizar) : [];
-      if (setoresNorm.includes("TODOS") || setoresNorm.includes("*")) {
-        return { navbar: ["*"], cards: ["*"] };
-      }
-      return {
-        navbar: ["home.html", "dashboard.html", "planilha.html"],
-        cards: setoresNorm
-      };
-    } catch (_) {
-      return { navbar: ["home.html"], cards: [] };
+    if (daSessao) {
+      return daSessao;
     }
+
+    const setoresNorm = getSetoresAtual();
+    if (normalizarChave(getNivelAtual()) === "gerencial" || setoresNorm.includes("todos") || setoresNorm.includes("*")) {
+      return { navbar: ["*"], cards: ["*"] };
+    }
+
+    return {
+      navbar: [ROTA_HOME_PADRAO, "dashboard.html", "planilha.html"],
+      cards: setoresNorm.map(normalizar)
+    };
   }
 
   // CONTROLE 1: NAVBAR / ROTAS
   function podeAcessarPagina(href, nomeUsuario) {
     const pagina = extrairPagina(href);
-    if (!pagina || pagina === "home.html" || pagina === "index.html" || pagina === "login.html") {
+    if (
+      !pagina ||
+      pagina === "home.html" ||
+      pagina === "index.html" ||
+      pagina === "login.html"
+    ) {
+      return true;
+    }
+
+    const nivel = normalizarChave(getNivelAtual());
+    const setores = getSetoresAtual();
+    if (nivel === "gerencial" || setores.includes("todos")) {
       return true;
     }
 
@@ -218,12 +181,36 @@ function resolverCaminhoRaiz(arquivoAlvo) {
     return listaNav.includes("*") || listaNav.includes(pagina);
   }
 
-  // CONTROLE 2: NOME DO CARD
-  function podeAcessarCard(nomeCard, nomeUsuario) {
+  // CONTROLE 2: CARD (aceita string ou objeto do portal-config.js)
+  function podeAcessarCard(cardOuNome, nomeUsuario) {
+    const nivel = normalizarChave(getNivelAtual());
+    const setores = getSetoresAtual();
+    if (nivel === "gerencial" || setores.includes("todos")) {
+      return true;
+    }
+
+    if (
+      global.ELLCA_PORTAL_CONFIG &&
+      typeof global.ELLCA_PORTAL_CONFIG.cardPermitidoParaUsuario === "function" &&
+      cardOuNome &&
+      typeof cardOuNome === "object"
+    ) {
+      return global.ELLCA_PORTAL_CONFIG.cardPermitidoParaUsuario(cardOuNome, setores, nivel);
+    }
+
+    const nomeCard = typeof cardOuNome === "object" && cardOuNome !== null
+      ? (cardOuNome.titulo || cardOuNome.chaveAcesso || cardOuNome.key || "")
+      : cardOuNome;
+
     const perfil = getPerfil(nomeUsuario);
     const listaCards = (perfil.cards || []).map(normalizar);
     if (listaCards.includes("*")) return true;
-    return listaCards.includes(normalizar(nomeCard));
+
+    const cardNorm = normalizar(nomeCard);
+    if (listaCards.includes(cardNorm)) return true;
+
+    const chaveCardNorm = normalizarChave(nomeCard);
+    return Boolean(chaveCardNorm && setores.includes(chaveCardNorm));
   }
 
   function bloquearCliqueSemAcesso(event) {
@@ -270,7 +257,7 @@ function resolverCaminhoRaiz(arquivoAlvo) {
     }
 
     if (autenticado && atual !== "login.html" && atual !== "index.html" && !podeAcessarPagina(atual)) {
-      window.location.replace(resolverCaminhoRaiz("home.html"));
+      window.location.replace(resolverCaminhoRaiz(ROTA_HOME_PADRAO));
     }
   }
 
@@ -285,4 +272,5 @@ function resolverCaminhoRaiz(arquivoAlvo) {
     podeAcessarCard,
     aplicarNavbar
   };
-})();
+})(window);
+

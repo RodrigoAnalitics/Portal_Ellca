@@ -955,8 +955,17 @@
         }
       }
 
+      const navbarList = Array.from(navbarSet);
+      const temAcessoDashboardNavbar = navbarList.some(item =>
+        String(item).toLowerCase().includes('dashboard')
+      );
+
+      if (temAcessoDashboardNavbar && !cardsSet.has('DASHBOARD')) {
+        cardsSet.add('DASHBOARD');
+      }
+
       return {
-        navbar: Array.from(navbarSet),
+        navbar: navbarList,
         cards: Array.from(cardsSet)
       };
     }

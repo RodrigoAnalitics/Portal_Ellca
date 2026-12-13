@@ -5,21 +5,14 @@
  * COMO EDITAR ESTE ARQUIVO:
  * 1. Cada chave dentro de `PAGINAS_CONFIG` representa uma página do portal:
  *    - home, dashboard, planilha, supervisor, gerencia
- * 2. Para ADICIONAR um novo card:
- *    - Copie um objeto `{ titulo: "...", ... }` dentro do array `itens` da página desejada.
- * 3. Para ALTERAR o link de destino de um card:
- *    - Edite a propriedade `url` (ex: "../portal-dashboards/meu_painel.html").
- *    - Se deixar sem `url`, ele usa o `urlDestino` padrão da página.
- * 4. ÍCONES DISPONÍVEIS para a propriedade `icone`:
- *    - "chart", "database", "crown", "users", "shieldUser", "shield", "cube",
- *      "clipboardCheck", "idBadge", "sitemap", "layers", "sliders", "rocket",
- *      "trendUp", "pie", "sheet", "calendar", "home", "grid", "info"
+ * 2. Cada card pode informar `chaveAcesso` (ex: "almox_epi_epc", "programacao",
+ *    "supervisor", "gerencia", "organograma") conforme a aba `Guia_Acessos`.
+ * 3. Se deixar sem `url`, ele usa o `urlDestino` padrão da página.
  * ============================================================================
  */
 (function (global) {
   "use strict";
 
-  // Valores automáticos caso algum card seja cadastrado de forma simplificada
   const CATEGORIAS_BASE = ["BI_DADOS", "EXECUTIVO", "SUPERVISAO"];
   const IMAGENS_BASE = [
     "../imagens/Dashboard.jpg",
@@ -32,25 +25,43 @@
 
   const PAGINAS_CONFIG = {
     // ========================================================================
-    // 1. PÁGINA HOME (Página inicial com os 5 grandes blocos)
+    // 1. PÁGINA HOME
     // ========================================================================
     home: {
-      ordenarAlfabetico: false, // false = mantém exatamente a ordem abaixo
-      badge: "PORTAL",          // Etiqueta padrão se o card não tiver `badge`
-      urlDestino: "home.html",  // Link padrão se o card não tiver `url`
+      ordenarAlfabetico: false,
+      badge: "PORTAL",
+      urlDestino: "home.html",
       itens: [
         {
-          key: "dashboards", // Identificador único (usado para salvar favoritos)
+          key: "dashboards",
+          chaveAcesso: "dashboard",
+          acessosPermitidos: [
+            "todos",
+            "almoxarifado",
+            "almox_epi_epc",
+            "backoffice",
+            "dp",
+            "rh",
+            "dsc",
+            "infraestrutura",
+            "projeto",
+            "sesmt",
+            "ti",
+            "frota",
+            "programacao",
+            "produtividade",
+            "estrutura"
+          ],
           titulo: "DASHBOARDS",
           desc: "Centralização de dados e indicadores para acompanhamento ágil e visual das informações.",
-          classificacao: "BI_DADOS", // Usado nos botões de filtro por categoria
-          badge: "BI",               // Texto da etiqueta no topo da imagem
-          badgeGold: false,          // true = etiqueta dourada | false = etiqueta padrão
-          icone: "chart",            // Ícone exibido na etiqueta e no rodapé do card
+          classificacao: "BI_DADOS",
+          badge: "BI",
+          badgeGold: false,
+          icone: "chart",
           imagem: "../imagens/dashboards.jpg",
-          kpiResumo: "+18% · Mensal", // Aparece dentro da gaveta lateral (DETALHES)
+          kpiResumo: "+18% · Mensal",
           url: "../dashboard/dashboard.html",
-          recursos: [                // Lista de tópicos exibida na gaveta lateral (DETALHES)
+          recursos: [
             "Painéis interativos Power BI & Looker",
             "Filtro por setor e competência",
             "Exportação rápida de indicadores"
@@ -58,13 +69,27 @@
         },
         {
           key: "banco_dados",
+          chaveAcesso: "planilha",
+          acessosPermitidos: [
+            "todos",
+            "almoxarifado",
+            "almox_epi_epc",
+            "backoffice",
+            "dp",
+            "rh",
+            "infraestrutura",
+            "projeto",
+            "sesmt",
+            "ti",
+            "frota"
+          ],
           titulo: "BANCO DE DADOS",
           desc: "Controle unificado e planilhas inteligentes para auditoria.",
           classificacao: "BI_DADOS",
           badge: "PLANILHA",
           badgeGold: true,
           icone: "database",
-          imagem: "../imagens/banco_de_dados.jpg",
+          imagem: "../imagens/banco_dados.jpg",
           kpiResumo: "92% · Período",
           url: "../planilha/planilha.html",
           recursos: [
@@ -75,6 +100,8 @@
         },
         {
           key: "gerencial",
+          chaveAcesso: "gerencia",
+          acessosPermitidos: ["todos", "gerencia"],
           titulo: "GERÊNCIA 🏆",
           desc: "Indicadores estratégicos e operacionais para uma visão integrada dos resultados da empresa.",
           classificacao: "EXECUTIVO",
@@ -92,6 +119,8 @@
         },
         {
           key: "organograma",
+          chaveAcesso: "organograma",
+          acessosPermitidos: ["todos", "organograma", "rh", "dp"],
           titulo: "ORGANOGRAMA",
           desc: "Gestão centralizada de informações, acessos e cadastros dos colaboradores da empresa.",
           classificacao: "EXECUTIVO",
@@ -109,6 +138,8 @@
         },
         {
           key: "supervisor",
+          chaveAcesso: "supervisor",
+          acessosPermitidos: ["todos", "supervisor"],
           titulo: "SUPERVISOR",
           desc: "Acompanhamento de equipes, rotinas operacionais e metas da supervisão em campo.",
           classificacao: "SUPERVISAO",
@@ -128,14 +159,15 @@
     },
 
     // ========================================================================
-    // 2. PÁGINA DASHBOARDS (Painéis por setor)
+    // 2. PÁGINA DASHBOARDS
     // ========================================================================
     dashboard: {
-      ordenarAlfabetico: true, // true = ordena os cards automaticamente de A a Z
+      ordenarAlfabetico: true,
       badge: "DASHBOARD",
       urlDestino: "../dashboard/dashboard.html",
       itens: [
         {
+          chaveAcesso: "almox_epi_epc",
           titulo: "Almox. EPI/EPC",
           desc: "Controle de entregas, validades, CA e estoque mínimo de equipamentos de proteção.",
           classificacao: "SUPRIMENTOS",
@@ -146,6 +178,7 @@
           recursos: ["Saldo por item e tamanho", "Alertas de reposição e CA", "Histórico de entregas por colaborador"]
         },
         {
+          chaveAcesso: "almoxarifado",
           titulo: "Almoxarifado",
           desc: "Movimentação de materiais, giro de estoque, requisições e saldo físico consolidado.",
           classificacao: "SUPRIMENTOS",
@@ -156,6 +189,7 @@
           recursos: ["Entradas e saídas por obra/setor", "Curva ABC de insumos", "Acuracidade e inventário"]
         },
         {
+          chaveAcesso: "backoffice",
           titulo: "Backoffice",
           desc: "Acompanhamento de demandas internas, fluxos administrativos e SLA de atendimento.",
           classificacao: "ADMINISTRATIVO",
@@ -166,6 +200,7 @@
           recursos: ["Volume de solicitações concluídas", "Tempo médio de atendimento (SLA)", "Pendências por área"]
         },
         {
+          chaveAcesso: "dp",
           titulo: "DP",
           desc: "Indicadores de ponto, admissões, desligamentos, férias e conformidade trabalhista.",
           classificacao: "PESSOAS",
@@ -176,6 +211,7 @@
           recursos: ["Controle de absenteísmo e horas extras", "Cronograma de férias", "Movimentação do quadro"]
         },
         {
+          chaveAcesso: "dsc",
           titulo: "DSC",
           desc: "Indicadores de participação no Diálogo Semanal do Cliente (DSC).",
           classificacao: "PESSOAS",
@@ -186,6 +222,7 @@
           recursos: ["Controle do preenchimento do formulário do DSC."]
         },
         {
+          chaveAcesso: "rh",
           titulo: "RH",
           desc: "Gestão de recrutamento, treinamentos, turnover, clima e desenvolvimento de equipes.",
           classificacao: "PESSOAS",
@@ -196,6 +233,7 @@
           recursos: ["Funil de vagas e contratações", "Horas de capacitação", "Indicadores de retenção e turnover"]
         },
         {
+          chaveAcesso: "infraestrutura",
           titulo: "Infraestrutura",
           desc: "Monitoramento de instalações, manutenção predial, disponibilidade e suporte operacional.",
           classificacao: "OPERACIONAL",
@@ -206,6 +244,7 @@
           recursos: ["Chamados de manutenção", "Disponibilidade de unidades", "Cronograma preventivo"]
         },
         {
+          chaveAcesso: "projeto",
           titulo: "Projeto",
           desc: "Avanço físico, marcos de entrega, escopo e desempenho de cronograma dos projetos.",
           classificacao: "OPERACIONAL",
@@ -216,6 +255,7 @@
           recursos: ["Curva S de avanço físico", "Marcos críticos e entregas", "Status por frente de trabalho"]
         },
         {
+          chaveAcesso: "sesmt",
           titulo: "SESMT",
           desc: "Indicadores de saúde e segurança do trabalho, inspeções, DDS, ASO e prevenção de riscos.",
           classificacao: "SEGURANÇA",
@@ -227,6 +267,7 @@
           recursos: ["Taxa de frequência e gravidade", "Controle de ASOs e NRs", "Inspeções de segurança em campo"]
         },
         {
+          chaveAcesso: "ti",
           titulo: "T.I",
           desc: "Chamados técnicos, disponibilidade de sistemas, ativos de hardware e suporte ao usuário.",
           classificacao: "TECNOLOGIA",
@@ -237,6 +278,7 @@
           recursos: ["SLA de suporte e chamados", "Inventário de equipamentos", "Uptime de sistemas e redes"]
         },
         {
+          chaveAcesso: "frota",
           titulo: "Frota",
           desc: "Controle de veículos, abastecimento, manutenção preventiva, quilometragem e custos.",
           classificacao: "LOGÍSTICA",
@@ -250,7 +292,7 @@
     },
 
     // ========================================================================
-    // 3. PÁGINA PLANILHAS (Bases tabulares por setor)
+    // 3. PÁGINA PLANILHAS
     // ========================================================================
     planilha: {
       ordenarAlfabetico: true,
@@ -258,6 +300,7 @@
       urlDestino: "../planilha/planilha.html",
       itens: [
         {
+          chaveAcesso: "almox_epi_epc",
           titulo: "Almox. EPI/EPC",
           desc: "Base tabular de entregas, fichas de EPI, validades de CA e movimentações de estoque.",
           classificacao: "SUPRIMENTOS",
@@ -266,6 +309,7 @@
           imagem: "../imagens/capa_excel.png"
         },
         {
+          chaveAcesso: "almoxarifado",
           titulo: "Almoxarifado",
           desc: "Registros de entradas, saídas, requisições de materiais e inventário físico.",
           classificacao: "SUPRIMENTOS",
@@ -274,6 +318,7 @@
           imagem: "../imagens/capa_excel.png"
         },
         {
+          chaveAcesso: "backoffice",
           titulo: "Backoffice",
           desc: "Controle de protocolos, solicitações administrativas e prazos de atendimento.",
           classificacao: "ADMINISTRATIVO",
@@ -282,6 +327,7 @@
           imagem: "../imagens/capa_excel.png"
         },
         {
+          chaveAcesso: "dp",
           titulo: "DP",
           desc: "Bases consolidadas de folha, ponto, férias, benefícios e movimentação de pessoal.",
           classificacao: "PESSOAS",
@@ -290,6 +336,7 @@
           imagem: "../imagens/capa_excel.png"
         },
         {
+          chaveAcesso: "rh",
           titulo: "RH",
           desc: "Planilhas de recrutamento, treinamentos realizados, avaliações e indicadores de equipe.",
           classificacao: "PESSOAS",
@@ -298,6 +345,7 @@
           imagem: "../imagens/capa_excel.png"
         },
         {
+          chaveAcesso: "infraestrutura",
           titulo: "Infraestrutura",
           desc: "Controle de ordens prediais, ativos físicos, manutenções e recursos das unidades.",
           classificacao: "OPERACIONAL",
@@ -306,6 +354,7 @@
           imagem: "../imagens/capa_excel.png"
         },
         {
+          chaveAcesso: "projeto",
           titulo: "Projeto",
           desc: "Cronogramas, medições de avanço físico, entregas e acompanhamento de marcos.",
           classificacao: "OPERACIONAL",
@@ -314,6 +363,7 @@
           imagem: "../imagens/capa_excel.png"
         },
         {
+          chaveAcesso: "sesmt",
           titulo: "SESMT",
           desc: "Registros de inspeções, controle de ASOs, treinamentos de NR e ocorrências.",
           classificacao: "SEGURANÇA",
@@ -323,6 +373,7 @@
           imagem: "../imagens/capa_excel.png"
         },
         {
+          chaveAcesso: "ti",
           titulo: "T.I",
           desc: "Inventário de equipamentos, licenças, acessos e registros de suporte técnico.",
           classificacao: "TECNOLOGIA",
@@ -331,6 +382,7 @@
           imagem: "../imagens/capa_excel.png"
         },
         {
+          chaveAcesso: "frota",
           titulo: "Frota",
           desc: "Planilhas de abastecimento, quilometragem, revisões e despesas por veículo.",
           classificacao: "LOGÍSTICA",
@@ -342,7 +394,7 @@
     },
 
     // ========================================================================
-    // 4. PÁGINA SUPERVISOR (Operação e equipes de campo)
+    // 4. PÁGINA SUPERVISOR
     // ========================================================================
     supervisor: {
       ordenarAlfabetico: true,
@@ -350,6 +402,8 @@
       urlDestino: "../supervisao/supervisao.html",
       itens: [
         {
+          chaveAcesso: "programacao",
+          acessosPermitidos: ["todos", "supervisor", "programacao"],
           titulo: "Ordem de Serviços (OS)",
           desc: "Acompanhamento em tempo real da abertura, execução, pendências e encerramento das OS.",
           classificacao: "CAMPO",
@@ -365,6 +419,8 @@
           ]
         },
         {
+          chaveAcesso: "produtividade",
+          acessosPermitidos: ["todos", "supervisor", "produtividade"],
           titulo: "Produção",
           desc: "Produtividade diária das equipes, volume executado e atingimento de metas por turno.",
           classificacao: "CAMPO",
@@ -380,6 +436,8 @@
           ]
         },
         {
+          chaveAcesso: "estrutura",
+          acessosPermitidos: ["todos", "supervisor", "estrutura"],
           titulo: "Estrutura",
           desc: "Distribuição das equipes em campo, escalas, alocações e recursos por frente de serviço.",
           classificacao: "CAMPO",
@@ -398,7 +456,7 @@
     },
 
     // ========================================================================
-    // 5. PÁGINA GERÊNCIA (Visão executiva e financeira)
+    // 5. PÁGINA GERÊNCIA
     // ========================================================================
     gerencia: {
       ordenarAlfabetico: true,
@@ -406,6 +464,8 @@
       urlDestino: "../gerencia/gerencia.html",
       itens: [
         {
+          chaveAcesso: "gerencia",
+          acessosPermitidos: ["todos", "gerencia"],
           titulo: "Dashboard Gerencial",
           desc: "Visão executiva consolidada com os principais KPIs estratégicos e resultados da operação.",
           classificacao: "EXECUTIVO",
@@ -421,6 +481,8 @@
           ]
         },
         {
+          chaveAcesso: "programacao",
+          acessosPermitidos: ["todos", "gerencia"],
           titulo: "Ordem de Serviços (OS)",
           desc: "Consolidado gerencial de volume de OS, eficiência de atendimento e backlog por contrato.",
           classificacao: "OPERACIONAL",
@@ -435,6 +497,8 @@
           ]
         },
         {
+          chaveAcesso: "produtividade",
+          acessosPermitidos: ["todos", "gerencia"],
           titulo: "Produção",
           desc: "Evolução mensal da produção, capacidade instalada e performance comparativa entre unidades.",
           classificacao: "OPERACIONAL",
@@ -449,6 +513,8 @@
           ]
         },
         {
+          chaveAcesso: "estrutura",
+          acessosPermitidos: ["todos", "gerencia"],
           titulo: "Estrutura",
           desc: "Dimensionamento de quadro, hierarquia operacional e distribuição de recursos da empresa.",
           classificacao: "GOVERNANÇA",
@@ -464,6 +530,8 @@
           ]
         },
         {
+          chaveAcesso: "gerencia",
+          acessosPermitidos: ["todos", "gerencia"],
           titulo: "Faturamento",
           desc: "Acompanhamento de receita faturada, metas financeiras, previsibilidade e evolução mensal.",
           classificacao: "FINANCEIRO",
@@ -480,6 +548,8 @@
           ]
         },
         {
+          chaveAcesso: "gerencia",
+          acessosPermitidos: ["todos", "gerencia"],
           titulo: "Inspeções",
           desc: "Acompanhamento de inspeções de campo e base, metas, aderência e saldo por supervisor.",
           classificacao: "GERENCIAL",
@@ -496,6 +566,8 @@
           ]
         },
         {
+          chaveAcesso: "gerencia",
+          acessosPermitidos: ["todos", "gerencia"],
           titulo: "Medição",
           desc: "Controle de boletins de medição, aprovação de serviços executados e status de faturamento.",
           classificacao: "FINANCEIRO",
@@ -515,11 +587,14 @@
     }
   };
 
-  /**
-   * Descobre qual página está aberta agora.
-   * 1º tenta ler `data-clone` ou `data-pagina` do <body>.
-   * 2º se não tiver, extrai o nome do arquivo HTML pela URL atual.
-   */
+  function normalizarChave(texto) {
+    return String(texto || "")
+      .trim()
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+  }
+
   function detectarPaginaAtual() {
     const attrBody = (document.body.dataset.clone || document.body.dataset.pagina || "").trim().toLowerCase();
     if (PAGINAS_CONFIG[attrBody]) return attrBody;
@@ -538,10 +613,6 @@
     return "home";
   }
 
-  /**
-   * Gera um identificador único e sem acentos para cada card
-   * (usado para salvar favoritos no localStorage e identificar cliques).
-   */
   function slugKey(paginaKey, texto, idx) {
     const base = String(texto || "")
       .toLowerCase()
@@ -552,10 +623,6 @@
     return `${paginaKey}_${base || "item"}_${idx + 1}`;
   }
 
-  /**
-   * Monta e normaliza a lista final de cards de uma página,
-   * ordenando de A-Z quando `ordenarAlfabetico: true` e preenchendo padrões.
-   */
   function montarListaCardsDaPagina(paginaKey = detectarPaginaAtual()) {
     const cfg = PAGINAS_CONFIG[paginaKey] || PAGINAS_CONFIG.home;
     const listaBruta = Array.isArray(cfg.itens) ? [...cfg.itens] : [];
@@ -577,9 +644,15 @@
       const classificacao = String(obj.classificacao || obj.categoria || CATEGORIAS_BASE[idx % CATEGORIAS_BASE.length]).trim();
       const desc = String(obj.desc || obj.descricao || `${titulo} — item disponível na página ${paginaKey.toUpperCase()}.`).trim();
       const badge = String(obj.badge || cfg.badge).trim();
+      const chaveAcesso = normalizarChave(obj.chaveAcesso || titulo);
+      const acessosPermitidos = Array.isArray(obj.acessosPermitidos) && obj.acessosPermitidos.length
+        ? obj.acessosPermitidos.map(normalizarChave)
+        : ["todos", chaveAcesso];
 
       return {
         key: obj.key || slugKey(paginaKey, titulo, idx),
+        chaveAcesso,
+        acessosPermitidos,
         pagina: paginaKey,
         categoria: obj.categoria || classificacao,
         classificacao,
@@ -591,7 +664,7 @@
         desc,
         kpiResumo: obj.kpiResumo || `Ativo · ${classificacao}`,
         url: obj.url || cfg.urlDestino,
-        searchTags: obj.searchTags || `${titulo} ${classificacao} ${badge} ${desc} ${paginaKey}`,
+        searchTags: obj.searchTags || `${titulo} ${classificacao} ${badge} ${desc} ${paginaKey} ${chaveAcesso}`,
         recursos: Array.isArray(obj.recursos) && obj.recursos.length
           ? obj.recursos
           : [
@@ -603,19 +676,27 @@
     });
   }
 
-  /**
-   * Retorna todos os cards de todas as páginas em um único array
-   * (útil caso queira implementar busca global no futuro).
-   */
+  function cardPermitidoParaUsuario(card, setoresUsuario = [], nivelUsuario = "operacional") {
+    if (normalizarChave(nivelUsuario) === "gerencial") return true;
+    const setoresNorm = Array.isArray(setoresUsuario) ? setoresUsuario.map(normalizarChave) : [];
+    if (setoresNorm.includes("todos")) return true;
+
+    const permitidos = Array.isArray(card?.acessosPermitidos)
+      ? card.acessosPermitidos.map(normalizarChave)
+      : [normalizarChave(card?.chaveAcesso)];
+
+    return permitidos.some(perm => perm && setoresNorm.includes(perm));
+  }
+
   function buscarTodosOsModulos() {
     return Object.keys(PAGINAS_CONFIG).flatMap(pag => montarListaCardsDaPagina(pag));
   }
 
-  // Expõe a configuração e funções no objeto global `window.ELLCA_PORTAL_CONFIG`
   global.ELLCA_PORTAL_CONFIG = {
     PAGINAS_CONFIG,
     detectarPaginaAtual,
     montarListaCardsDaPagina,
+    cardPermitidoParaUsuario,
     buscarTodosOsModulos
   };
 })(window);

@@ -2,22 +2,8 @@
  * ============================================================================
  * SCRIPT PRINCIPAL DO PORTAL (portal-clone.js)
  * ============================================================================
- * DEPENDE DE: `js/portal-config.js` carregado antes no HTML.
- *
- * ÍNDICE DAS SEÇÕES:
- *   1. Carregamento da configuração da página atual
- *   2. Estado global da interface e helpers de DOM/rotas
- *   3. Mapa de ícones SVG nativos (offline/fallback)
- *   4. Ícones externos Lucide CDN com cache no localStorage
- *   5. Identificação do usuário logado, avatar e botão de suporte
- *   6. Menu suspenso mobile
- *   7. Histórico de navegação entre abas, botão Voltar e Sair
- *   8. Saudação dinâmica, relógio ao vivo e clima local (Open-Meteo)
- *   9. Favoritos, filtros por categoria, busca e regras do carrossel
- *  10. Renderização dos cards e eventos (Event Delegation + Tilt 3D)
- *  11. Gaveta lateral (Drawer) de detalhes do card
- *  12. Controles de navegação (Setas, Touch Swipe, Teclado, AutoPlay e Modos)
- *  13. Inicialização geral do portal
+ * DEPENDE DE: `js/portal-config.js` (e opcionalmente `js/auth-guard.js`)
+ * carregados antes no HTML.
  * ============================================================================
  */
 (function iniciarPortalClone() {
@@ -36,28 +22,48 @@
   const PAGINA_KEY = PORTAL_CFG.detectarPaginaAtual();
   const CFG_PAGINA = PAGINAS_CONFIG[PAGINA_KEY] || PAGINAS_CONFIG.home;
 
-  // Lista pronta de cards apenas da página que está aberta agora
-  const MODULOS_ATUAIS = PORTAL_CFG.montarListaCardsDaPagina(PAGINA_KEY);
+  function verificarAcessoCardSeguro(mod) {
+    if (!window.ELLCA_ACCESS || typeof window.ELLCA_ACCESS.podeAcessarCard !== "function") {
+      return true;
+    }
+    return Boolean(window.ELLCA_ACCESS.podeAcessarCard(mod));
+  }
+
+  // Carrega os cards da página e aplica o filtro de permissão do usuário logado
+  const MODULOS_DA_PAGINA = PORTAL_CFG.montarListaCardsDaPagina(PAGINA_KEY);
+  const MODULOS_ATUAIS = MODULOS_DA_PAGINA.filter(verificarAcessoCardSeguro);
   const MODULOS_POR_KEY = new Map(MODULOS_ATUAIS.map(m => [m.key, m]));
   const TOTAL_CARDS_PAGINA = MODULOS_ATUAIS.length;
 
   // --------------------------------------------------------------------------
   // 2. ESTADO GLOBAL DA INTERFACE E HELPERS DE DOM / ROTAS
   // --------------------------------------------------------------------------
-  let modoVisualizacao = "carrossel"; // Modos possíveis: "carrossel" | "3d" | "grade"
+  let modoVisualizacao = "carrossel"; // "carrossel" | "3d" | "grade"
   let categoriaAtiva = "TODOS";
   let somenteFavoritos = false;
   let indiceCarrossel = 0;
   let autoPlayAtivo = true;
   let mouseSobreCarrossel = false;
   let timerCarrossel = null;
+  let timerRelogio = null;
+  let timerClima = null;
   let itemAtualDrawer = null;
   let assinaturaDomAtual = "";
   let saindoParaIndex = false;
   let duracaoVoltaCacheSeg = 3.2;
   const pilhaHistoricoAbas = [`${PAGINA_KEY}.html`];
 
-  // Lista branca de páginas internas reconhecidas pelo portal
+  const SUBPASTAS_PORTAL = [
+    "home",
+    "dashboard",
+    "planilha",
+    "supervisao",
+    "supervisor",
+    "gerencia",
+    "organograma",
+    "portal-dashboards"
+  ];
+
   const ROTAS_PORTAL = new Set([
     "index.html",
     "home.html",
@@ -77,11 +83,10 @@
     "instalacao.html"
   ]);
 
-  let modoIconeAtivo = "nativo"; // Alterna para "site" quando os SVGs do Lucide carregam
+  let modoIconeAtivo = "nativo";
   const cacheIconesSite = {};
   let siteCdnDisponivel = null;
 
-  // Atalhos seguros para manipular elementos HTML sem quebrar caso algum ID não exista na página
   function byId(id) {
     return document.getElementById(id);
   }
@@ -96,7 +101,6 @@
     if (el) el.innerHTML = String(html ?? "");
   }
 
-  // Protege textos dinâmicos contra quebra de HTML / XSS
   function escaparHtml(texto) {
     return String(texto || "")
       .replace(/&/g, "&amp;")
@@ -106,7 +110,6 @@
       .replace(/'/g, "&#39;");
   }
 
-  // Evita disparos excessivos durante digitação na busca ou redimensionamento de tela
   function debounce(fn, delay = 140) {
     let t = null;
     return (...args) => {
@@ -126,21 +129,23 @@
     return ROTAS_PORTAL.has(arquivo) ? arquivo : fallback;
   }
 
-  // Calcula quantos "../" são necessários para voltar até a raiz do projeto
   function resolverCaminhoRelativoParaRaiz(nomeArquivo) {
     const pathname = String(window.location.pathname || "/");
     const partes = pathname.split("/").filter(Boolean);
     const ultimo = partes[partes.length - 1] || "";
     const diretorios = /\.[a-z0-9]+$/i.test(ultimo) ? partes.slice(0, -1) : partes;
-    const idxPasta = diretorios.map(d => d.toLowerCase()).lastIndexOf(PAGINA_KEY);
+
+    const idxPasta = diretorios.findIndex(d =>
+      SUBPASTAS_PORTAL.includes(String(d).toLowerCase())
+    );
+
     if (idxPasta !== -1) {
       const profundidade = diretorios.length - idxPasta;
-      return "../".repeat(profundidade) + nomeArquivo;
+      return "../".repeat(profundidade) + String(nomeArquivo || "").replace(/^\/+/, "");
     }
-    return "../" + nomeArquivo;
+    return "../" + String(nomeArquivo || "").replace(/^\/+/, "");
   }
 
-  // Converte nomes simples (ex: "dashboard.html") no caminho relativo correto entre pastas
   function resolverCaminhoPaginaPortal(url) {
     const raw = String(url || "").trim();
     if (!raw || raw === "#") return "";
@@ -154,6 +159,7 @@
     if (arquivo === `${PAGINA_KEY}.html`) {
       return `${PAGINA_KEY}.html`;
     }
+
     const mapaPastas = {
       "home.html": "../home/home.html",
       "dashboard.html": "../dashboard/dashboard.html",
@@ -166,23 +172,25 @@
     return mapaPastas[arquivo] || raw;
   }
 
-  // Limpa os dados de sessão ao clicar em "SAIR" e redireciona para o login (index.html)
   function voltarParaIndexSemLoop() {
     if (saindoParaIndex) return;
     saindoParaIndex = true;
 
-    if (timerCarrossel) {
-      clearInterval(timerCarrossel);
-      timerCarrossel = null;
-    }
+    if (timerCarrossel) { clearInterval(timerCarrossel); timerCarrossel = null; }
+    if (timerRelogio) { clearInterval(timerRelogio); timerRelogio = null; }
+    if (timerClima) { clearInterval(timerClima); timerClima = null; }
 
     try {
-      sessionStorage.removeItem("ellca_auth");
-      sessionStorage.removeItem("ellca_user_name");
-      sessionStorage.removeItem("ellca_user_setores");
-      sessionStorage.removeItem("ellca_navbar_permitido");
-      sessionStorage.removeItem("ellca_cards_permitidos");
-      sessionStorage.removeItem("ellca_tab_history");
+      [
+        "ellca_auth",
+        "ellca_user_name",
+        "ellca_user_email",
+        "ellca_user_nivel",
+        "ellca_user_setores",
+        "ellca_navbar_permitido",
+        "ellca_cards_permitidos",
+        "ellca_tab_history"
+      ].forEach(chave => sessionStorage.removeItem(chave));
       localStorage.removeItem("ellca_user_name");
     } catch {}
 
@@ -259,7 +267,6 @@
     keyboard: "keyboard", close: "x", headset: "headphones", logout: "log-out"
   };
 
-  // Retorna o SVG do cache do Lucide (se disponível) ou o SVG nativo
   function svg(name) {
     if (modoIconeAtivo === "site" && siteCdnDisponivel === true && cacheIconesSite[name]) {
       return cacheIconesSite[name];
@@ -276,7 +283,6 @@
     return `<svg class="${extraClass}"${filledStyle} viewBox="0 0 24 24">${innerMatch[1]}</svg>`;
   }
 
-  // Baixa os SVGs uma única vez e guarda no localStorage para abertura instantânea nas outras abas
   async function tentarAtivarIconesDoSite() {
     if (saindoParaIndex) return;
 
@@ -368,7 +374,6 @@
   } catch {}
   const nomeExibicao = formatarNomeSobrenome(usuarioAtual);
 
-  // Referências aos containers principais da página
   const cardsWrapper = byId("cardsWrapper");
   const paginationDots = byId("paginationDots");
   const detailsBackdrop = byId("detailsBackdrop");
@@ -388,7 +393,6 @@
   const avatarEl = byId("userAvatarInitials");
   if (avatarEl) avatarEl.title = usuarioAtual;
 
-  // Botão de suporte no rodapé: copia o e-mail para a área de transferência
   const btnFooterSupport = byId("btnFooterSupport");
   if (btnFooterSupport) {
     btnFooterSupport.addEventListener("click", async () => {
@@ -401,14 +405,22 @@
         }
       } catch {}
 
-      if (copiado) {
-        const spanLabel = btnFooterSupport.querySelector("[data-support-label]");
-        const textoOriginal = spanLabel ? spanLabel.textContent : "";
-        if (spanLabel) spanLabel.textContent = `Copiado: ${emailSuporte}`;
+      const infoEl = byId("supportInfo");
+      if (infoEl) {
+        infoEl.classList.add("show");
+        infoEl.textContent = copiado
+          ? `Copiado: ${emailSuporte}`
+          : `Suporte BI/TI: ${emailSuporte}`;
+      }
+
+      const spanLabel = btnFooterSupport.querySelector("[data-support-label]");
+      if (copiado && spanLabel) {
+        const textoOriginal = spanLabel.textContent;
+        spanLabel.textContent = `Copiado: ${emailSuporte}`;
         setTimeout(() => {
-          if (spanLabel && textoOriginal) spanLabel.textContent = textoOriginal;
+          spanLabel.textContent = textoOriginal;
         }, 2600);
-      } else {
+      } else if (!copiado && !infoEl) {
         alert(`E-mail de suporte: ${emailSuporte}`);
       }
     });
@@ -491,7 +503,6 @@
     return "home.html";
   }
 
-  // Destaca no menu superior qual aba corresponde à página aberta
   function sincronizarLinkAtivoMenu() {
     const path = (window.location.pathname || "").split("?")[0].split("#")[0];
     let paginaAtual = path.split("/").filter(Boolean).pop() || PAGINA_KEY;
@@ -695,7 +706,6 @@
 
   function iniciarLocalizacaoClima() {
     if (saindoParaIndex) return;
-    // Coordenadas padrão (Ananindeua - PA) caso o navegador bloqueie geolocalização
     const defaultLat = -1.3656, defaultLon = -48.3722;
     if ("geolocation" in navigator) {
       navigator.geolocation.getCurrentPosition(
@@ -728,7 +738,6 @@
     window.location.href = destino;
   }
 
-  // Chave única de favoritos por página no localStorage (ex: "ellca_dashboard_favs")
   const STORAGE_FAVS_KEY = `ellca_${PAGINA_KEY}_favs`;
 
   function obterFavoritos() {
@@ -748,7 +757,6 @@
   }
   setText("favCountTxt", obterFavoritos().length);
 
-  // Filtra os cards pela categoria, favoritos e campo de busca, mantendo favoritos no topo
   function obterItensFiltrados() {
     const searchInput = byId("moduleSearch");
     const termo = searchInput ? searchInput.value.trim().toLowerCase() : "";
@@ -769,7 +777,6 @@
       });
   }
 
-  // Define quantos cards cabem lado a lado conforme a largura da tela
   function obterQtdVisivelCarrossel() {
     if (window.innerWidth <= 640) return 1;
     if (window.innerWidth <= 1180) return 2;
@@ -889,7 +896,7 @@
           <div class="card-surface">
             <div class="card-body" style="text-align:center; padding:24px; min-height:160px;">
               <strong style="color:#7dd3fc; font-size:15px;">Nenhum card encontrado para o filtro atual.</strong>
-              <span style="font-size:12px; color:#94a3b8; margin-top:4px;">Limpe a busca ou altere a categoria selecionada.</span>
+              <span style="font-size:12px; color:#94a3b8; margin-top:4px;">Limpe a busca, altere a categoria ou verifique suas permissões.</span>
             </div>
           </div>
         </div>
@@ -953,13 +960,11 @@
     }
   }
 
-  // Listener único (Event Delegation) para todos os cliques dentro dos cards
   if (cardsWrapper) {
     cardsWrapper.addEventListener("click", (e) => {
       const wrap = e.target.closest(".card-3d-wrap");
       const isCardLateral3D = modoVisualizacao === "3d" && wrap && !wrap.classList.contains("slot-center");
 
-      // 1. Clique na estrela de favorito
       const btnFav = e.target.closest(".btn-fav-card");
       if (btnFav) {
         e.stopPropagation();
@@ -972,7 +977,6 @@
         return;
       }
 
-      // 2. No modo 3D, clicar em um card lateral apenas gira ele para o centro
       if (isCardLateral3D) {
         e.preventDefault();
         const slotIdx = Number(wrap.getAttribute("data-slot-idx"));
@@ -983,7 +987,6 @@
         return;
       }
 
-      // 3. Clique em "DETALHES" ou no ícone "(i)" abre a gaveta lateral
       const btnDet = e.target.closest(".btn-detalhes-mod");
       if (btnDet) {
         e.stopPropagation();
@@ -991,7 +994,6 @@
         return;
       }
 
-      // 4. Clique em "ACESSAR" registra o histórico e segue o link
       const linkAbrir = e.target.closest(".btn-abrir-mod");
       if (linkAbrir) {
         e.stopPropagation();
@@ -1007,12 +1009,10 @@
       }
     });
 
-    // Pausa a rotação automática enquanto o cursor estiver sobre os cards
     cardsWrapper.addEventListener("mouseenter", () => { mouseSobreCarrossel = true; });
     cardsWrapper.addEventListener("mouseleave", () => { mouseSobreCarrossel = false; });
   }
 
-  // Clique nas bolinhas de paginação abaixo do carrossel
   if (paginationDots) {
     paginationDots.addEventListener("click", (e) => {
       const dot = e.target.closest(".p-dot");
@@ -1022,7 +1022,6 @@
     });
   }
 
-  // Efeito sutil de inclinação 3D ao passar o mouse sobre o card
   function aplicarTilt3D() {
     document.querySelectorAll(".card-3d-wrap:not(.slot-left):not(.slot-right):not(.slot-hidden)").forEach(wrap => {
       const surface = wrap.querySelector(".card-surface");
@@ -1052,6 +1051,7 @@
     if (!mod) return;
     itemAtualDrawer = mod;
     const rotaResolvida = resolverCaminhoPaginaPortal(mod.url);
+    const temAcesso = verificarAcessoCardSeguro(mod);
 
     setText("drawerModTitulo", mod.titulo);
     setText("drawerModDesc", mod.desc);
@@ -1061,8 +1061,8 @@
 
     const permEl = byId("drawerModPerm");
     if (permEl) {
-      permEl.textContent = "DISPONÍVEL";
-      permEl.style.color = "#34d399";
+      permEl.textContent = temAcesso ? "AUTORIZADO" : "RESTRITO";
+      permEl.style.color = temAcesso ? "#34d399" : "#f87171";
     }
 
     setHtml("drawerModRecursos", (mod.recursos || []).map(rec => `
@@ -1071,10 +1071,10 @@
 
     const btnDrawer = byId("btnDrawerAcessar");
     if (btnDrawer) {
-      btnDrawer.disabled = false;
-      btnDrawer.style.opacity = "1";
-      btnDrawer.style.pointerEvents = "auto";
-      btnDrawer.innerHTML = `ACESSAR MÓDULO ${svg("rocket")}`;
+      btnDrawer.disabled = !temAcesso;
+      btnDrawer.style.opacity = temAcesso ? "1" : "0.5";
+      btnDrawer.style.pointerEvents = temAcesso ? "auto" : "none";
+      btnDrawer.innerHTML = `${temAcesso ? "ACESSAR MÓDULO" : "ACESSO RESTRITO"} ${svg("rocket")}`;
     }
 
     if (detailsBackdrop) detailsBackdrop.classList.add("open");
@@ -1098,7 +1098,7 @@
   const btnDrawerAcessar = byId("btnDrawerAcessar");
   if (btnDrawerAcessar) {
     btnDrawerAcessar.addEventListener("click", () => {
-      if (itemAtualDrawer) {
+      if (itemAtualDrawer && verificarAcessoCardSeguro(itemAtualDrawer)) {
         const mod = itemAtualDrawer;
         fecharDrawerDetalhes();
         navegarParaModulo(mod);
@@ -1121,7 +1121,6 @@
   if (btnPrevCard) btnPrevCard.addEventListener("click", () => avancarCarrossel(-1));
   if (btnNextCard) btnNextCard.addEventListener("click", () => avancarCarrossel(1));
 
-  // Suporte a deslizar o dedo (swipe) no celular/tablet
   let touchStartX = 0;
   let touchStartY = 0;
   if (cardsWrapper) {
@@ -1141,7 +1140,6 @@
     }, { passive: true });
   }
 
-  // Só avança automaticamente se o mouse não estiver em cima, a aba estiver visível e os drawers fechados
   function podeAvancarAutomaticamente() {
     if (!autoPlayAtivo || saindoParaIndex || mouseSobreCarrossel || document.hidden) return false;
     if (detailsDrawer && detailsDrawer.classList.contains("open")) return false;
@@ -1191,7 +1189,6 @@
     });
   }
 
-  // Atalhos de teclado: Setas (navegar), Espaço (pausar/retomar AutoPlay) e ESC (fechar painéis)
   document.addEventListener("keydown", (e) => {
     const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : "";
     if (["INPUT", "TEXTAREA", "SELECT"].includes(tag)) return;
@@ -1205,7 +1202,6 @@
     else if (e.code === "Space" || e.key === " ") { e.preventDefault(); alternarAutoPlay(); }
   });
 
-  // Alterna entre Carrossel, Carrossel 3D e Modo Grade
   function atualizarBotoesModo(novoModo) {
     modoVisualizacao = novoModo;
     const pares = [
@@ -1254,7 +1250,6 @@
     });
   }
 
-  // Botão filtro "Somente Favoritos"
   const btnFiltroFavoritos = byId("btnFiltroFavoritos");
   if (btnFiltroFavoritos) {
     btnFiltroFavoritos.addEventListener("click", () => {
@@ -1265,7 +1260,6 @@
     });
   }
 
-  // Botões de filtro por categoria (ex: TODOS, BI_DADOS, OPERACIONAL, etc.)
   document.querySelectorAll("#categoryPills .cat-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       document.querySelectorAll("#categoryPills .cat-btn").forEach(b => b.classList.remove("active"));
@@ -1276,7 +1270,6 @@
     });
   });
 
-  // Campo de pesquisa por texto
   const moduleSearch = byId("moduleSearch");
   if (moduleSearch) {
     moduleSearch.addEventListener("input", debounce(() => {
@@ -1285,7 +1278,6 @@
     }, 130));
   }
 
-  // Botão para ocultar/mostrar o cabeçalho superior (modo foco)
   const btnToggleMenu = byId("btnToggleMenu");
   if (btnToggleMenu) {
     btnToggleMenu.addEventListener("click", () => {
@@ -1308,8 +1300,8 @@
   // --------------------------------------------------------------------------
   reaplicarTodosOsIcones();
   iniciarLocalizacaoClima();
-  setInterval(renderizarSaudacaoEHorario, 1000);           // Atualiza relógio a cada 1 segundo
-  setInterval(iniciarLocalizacaoClima, 15 * 60 * 1000);   // Atualiza clima a cada 15 minutos
+  timerRelogio = setInterval(renderizarSaudacaoEHorario, 1000);
+  timerClima = setInterval(iniciarLocalizacaoClima, 15 * 60 * 1000);
   renderizarCards(true);
   iniciarAutoPlay();
   tentarAtivarIconesDoSite();

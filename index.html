@@ -6,8 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>ELLCA | PORTAL GERENCIAL</title>
 
-    <!-- Fonte -->
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
 
     <!-- Ícones -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -22,38 +24,51 @@
         }
 
         :root {
+            --capa-primaria: #3b82f6;
+            --capa-secundaria: #1d4ed8;
+            --capa-destaque: #dbeafe;
+            --capa-sucesso: #2dd4bf;
+            --capa-glow-rgb: 59, 130, 246;
+            --capa-bg-rgb: 10, 15, 28;
+
             --grid-cell: clamp(28px, 3.6vw, 48px);
-            --wrapper-max-w: clamp(320px, 88vw, 720px);
-            --wrapper-pad-y: clamp(20px, 4.2vh, 42px);
-            --wrapper-pad-x: clamp(14px, 3.5vw, 32px);
+            --wrapper-max-w: clamp(320px, 90vw, 760px);
+            --card-pad-y: clamp(22px, 4.2vh, 42px);
+            --card-pad-x: clamp(16px, 3.6vw, 38px);
+
             --pill-pad-y: clamp(5px, 0.8vh, 8px);
             --pill-pad-x: clamp(12px, 1.8vw, 20px);
-            --pill-font: clamp(8.5px, 1.05vw, 10.5px);
-            --pill-gap: clamp(6px, 0.9vw, 10px);
-            --pill-mb: clamp(14px, 2.6vh, 24px);
-            --logo-h: clamp(64px, 11vh, 96px);
-            --logo-mb: clamp(14px, 2.6vh, 24px);
-            --halo-size: clamp(125px, 20vw, 190px);
-            --halo-blur: clamp(10px, 1.6vw, 16px);
-            --title-size: clamp(24px, 4.3vw, 48px);
+            --pill-font: clamp(8.5px, 1vw, 10.5px);
+            --pill-gap: clamp(7px, 1vw, 10px);
+            --pill-mb: clamp(14px, 2.4vh, 22px);
+
+            --logo-h: clamp(58px, 10.5vh, 92px);
+            --logo-mb: clamp(14px, 2.4vh, 22px);
+            --halo-size: clamp(120px, 19vw, 185px);
+            --halo-blur: clamp(12px, 1.8vw, 18px);
+
+            --title-size: clamp(24px, 4.2vw, 46px);
             --title-mb: clamp(10px, 1.8vh, 16px);
             --subtitle-size: clamp(11.5px, 1.25vw, 14.5px);
-            --subtitle-max-w: clamp(280px, 76vw, 560px);
-            --subtitle-mb: clamp(22px, 3.8vh, 34px);
-            --btn-pad-y: clamp(11px, 1.6vh, 15px);
-            --btn-pad-x: clamp(26px, 4.2vw, 42px);
-            --btn-font: clamp(11px, 1.3vw, 13.5px);
-            --btn-gap: clamp(8px, 1.2vw, 13px);
-            --hint-size: clamp(9.5px, 1.1vw, 11px);
-            --hint-mt: clamp(12px, 2vh, 18px);
-            --version-size: clamp(8.5px, 1vw, 10px);
-            --version-mt: clamp(18px, 4vh, 36px);
+            --subtitle-max-w: clamp(280px, 78vw, 560px);
+            --subtitle-mb: clamp(22px, 3.6vh, 32px);
+
+            --btn-pad-y: clamp(11px, 1.55vh, 14px);
+            --btn-pad-x: clamp(24px, 3.8vw, 38px);
+            --btn-font: clamp(11px, 1.22vw, 13px);
+            --btn-gap: clamp(8px, 1.1vw, 12px);
+
+            --hint-size: clamp(9.5px, 1.05vw, 11px);
+            --hint-mt: clamp(12px, 1.9vh, 16px);
+            --version-size: clamp(8.5px, 0.95vw, 10px);
+            --version-mt: clamp(18px, 3.4vh, 28px);
         }
 
         html, body {
             width: 100%;
             max-width: 100%;
             overflow-x: hidden;
+            font-family: 'Inter', 'Montserrat', system-ui, -apple-system, sans-serif;
         }
 
         body {
@@ -64,40 +79,50 @@
             min-height: 100dvh;
             margin: 0;
             padding:
-                max(env(safe-area-inset-top, 0px), 8px)
-                max(env(safe-area-inset-right, 0px), 8px)
-                max(env(safe-area-inset-bottom, 0px), 8px)
-                max(env(safe-area-inset-left, 0px), 8px);
+                max(env(safe-area-inset-top, 0px), 10px)
+                max(env(safe-area-inset-right, 0px), 10px)
+                max(env(safe-area-inset-bottom, 0px), 10px)
+                max(env(safe-area-inset-left, 0px), 10px);
             position: relative;
             overflow-y: auto;
-            background: #02050a;
+            background: #030509;
+            color: #f8fafc;
         }
 
+        /* Fundo executivo em camadas */
         .capa-bg {
             position: fixed;
             inset: 0;
             background:
-                radial-gradient(circle at 50% 45%, rgba(2, 6, 15, 0.55) 0%, rgba(2, 6, 15, 0.78) 55%, rgba(2, 5, 10, 0.95) 100%),
+                radial-gradient(ellipse 75% 55% at 50% 35%, rgba(var(--capa-glow-rgb), 0.16) 0%, transparent 65%),
+                radial-gradient(circle at 50% 45%, rgba(3, 6, 14, 0.52) 0%, rgba(3, 6, 14, 0.80) 58%, rgba(2, 4, 9, 0.96) 100%),
                 url('capa_gerencial.jpg') center / cover no-repeat;
             z-index: 0;
             transform: scale(1.03);
-            animation: capaZoom 18s ease-in-out infinite alternate;
+            animation: capaZoom 20s ease-in-out infinite alternate;
+        }
+
+        .capa-bg.sem-imagem {
+            background:
+                radial-gradient(ellipse 75% 55% at 50% 30%, rgba(var(--capa-glow-rgb), 0.22) 0%, transparent 65%),
+                radial-gradient(ellipse 65% 50% at 85% 85%, rgba(29, 78, 216, 0.14) 0%, transparent 65%),
+                linear-gradient(165deg, #050914 0%, #030509 100%);
         }
 
         @keyframes capaZoom {
             0% { transform: scale(1.02); }
-            100% { transform: scale(1.07); }
+            100% { transform: scale(1.06); }
         }
 
         .capa-grid-overlay {
             position: fixed;
             inset: 0;
             background-image:
-                linear-gradient(rgba(0, 212, 255, 0.04) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 212, 255, 0.04) 1px, transparent 1px);
+                linear-gradient(rgba(147, 197, 253, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(147, 197, 253, 0.04) 1px, transparent 1px);
             background-size: var(--grid-cell) var(--grid-cell);
-            mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.85) 20%, transparent 80%);
-            -webkit-mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.85) 20%, transparent 80%);
+            mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.85) 22%, transparent 82%);
+            -webkit-mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.85) 22%, transparent 82%);
             z-index: 1;
             pointer-events: none;
         }
@@ -109,18 +134,40 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            text-align: center;
-            padding: var(--wrapper-pad-y) var(--wrapper-pad-x);
-            max-width: var(--wrapper-max-w);
             width: 100%;
+            max-width: var(--wrapper-max-w);
             min-width: 0;
-            transition: opacity 0.38s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), filter 0.38s ease;
+            transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
         }
 
         .capa-wrapper.saindo {
             opacity: 0;
-            transform: scale(1.06);
-            filter: blur(8px);
+            transform: translateY(-6px) scale(1.03);
+            filter: blur(6px);
+            pointer-events: none;
+        }
+
+        .capa-card {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: var(--card-pad-y) var(--card-pad-x);
+            border-radius: clamp(16px, 2.2vw, 24px);
+            background: linear-gradient(
+                165deg,
+                rgba(var(--capa-bg-rgb), 0.78) 0%,
+                rgba(var(--capa-glow-rgb), 0.08) 50%,
+                rgba(4, 7, 15, 0.90) 100%
+            );
+            border: 1px solid rgba(147, 197, 253, 0.24);
+            backdrop-filter: blur(18px) saturate(145%);
+            -webkit-backdrop-filter: blur(18px) saturate(145%);
+            box-shadow:
+                0 24px 60px rgba(0, 0, 0, 0.72),
+                0 0 40px rgba(var(--capa-glow-rgb), 0.14),
+                inset 0 1px 0 rgba(255, 255, 255, 0.14);
         }
 
         .capa-status-pill {
@@ -130,18 +177,32 @@
             flex-wrap: wrap;
             gap: var(--pill-gap);
             max-width: 100%;
-            background: rgba(2, 10, 24, 0.72);
-            border: 1px solid rgba(0, 212, 255, 0.35);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
+            background: rgba(15, 23, 42, 0.78);
+            border: 1px solid rgba(96, 165, 250, 0.35);
             padding: var(--pill-pad-y) var(--pill-pad-x);
-            border-radius: clamp(24px, 4vw, 50px);
+            border-radius: 999px;
             font-size: var(--pill-font);
             font-weight: 700;
-            letter-spacing: clamp(0.7px, 0.16vw, 1.5px);
-            color: var(--primary);
+            letter-spacing: clamp(0.65px, 0.14vw, 1.35px);
+            text-transform: uppercase;
+            color: var(--capa-destaque);
             margin-bottom: var(--pill-mb);
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.55);
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+        }
+
+        .capa-status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--capa-sucesso);
+            box-shadow: 0 0 10px var(--capa-sucesso);
+            flex-shrink: 0;
+            animation: capaPulse 2.2s ease-in-out infinite;
+        }
+
+        @keyframes capaPulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.32); opacity: 0.65; }
         }
 
         .capa-logo-box {
@@ -158,127 +219,191 @@
             width: var(--halo-size);
             height: var(--halo-size);
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(0, 212, 255, 0.36) 0%, rgba(0, 85, 255, 0.14) 55%, transparent 75%);
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.34) 0%, rgba(29, 78, 216, 0.12) 55%, transparent 75%);
             filter: blur(var(--halo-blur));
-            animation: logoHaloPulse 3.5s ease-in-out infinite;
+            animation: logoHaloPulse 3.8s ease-in-out infinite;
             z-index: -1;
         }
 
         @keyframes logoHaloPulse {
             0%, 100% { transform: scale(0.95); opacity: 0.75; }
-            50% { transform: scale(1.12); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 1; }
         }
 
         .capa-logo {
             height: var(--logo-h);
             width: auto;
-            max-width: min(280px, 65vw);
+            max-width: min(270px, 65vw);
             object-fit: contain;
             display: block;
-            filter: drop-shadow(0 0 18px rgba(0, 212, 255, 0.5));
+            filter: drop-shadow(0 0 18px rgba(59, 130, 246, 0.42));
+        }
+
+        .capa-logo-fallback {
+            display: none;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 18px;
+            border-radius: 12px;
+            background: rgba(15, 23, 42, 0.88);
+            border: 1px solid rgba(147, 197, 253, 0.35);
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(18px, 2.5vw, 24px);
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: #ffffff;
+        }
+
+        .capa-logo-fallback i {
+            color: #60a5fa;
         }
 
         .capa-title {
+            font-family: 'Montserrat', sans-serif;
             font-size: var(--title-size) !important;
             font-weight: 900;
             line-height: 1.14;
-            letter-spacing: clamp(0.5px, 0.12vw, 1.2px);
+            letter-spacing: clamp(0.4px, 0.1vw, 1px);
+            color: #ffffff;
             margin: 0 0 var(--title-mb);
-            text-shadow: 0 4px 26px rgba(0, 0, 0, 0.92);
+            text-shadow: 0 4px 24px rgba(0, 0, 0, 0.85);
             overflow-wrap: anywhere;
+        }
+
+        .capa-title span {
+            background: linear-gradient(90deg, #93c5fd 0%, #3b82f6 55%, #dbeafe 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
         }
 
         .capa-subtitle {
             font-size: var(--subtitle-size);
-            color: #e2e8f0;
-            line-height: 1.55;
+            color: #cbd5e1;
+            line-height: 1.58;
             max-width: var(--subtitle-max-w);
             margin: 0 0 var(--subtitle-mb);
-            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
             overflow-wrap: anywhere;
         }
 
         .btn-iniciar {
             position: relative;
+            overflow: hidden;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: var(--btn-gap);
-            min-height: clamp(44px, 6vh, 52px);
+            min-height: clamp(44px, 5.8vh, 50px);
             padding: var(--btn-pad-y) var(--btn-pad-x);
-            border-radius: clamp(28px, 4vw, 50px);
-            background: linear-gradient(135deg, rgba(0, 212, 255, 0.28) 0%, rgba(0, 142, 191, 0.58) 100%);
-            border: 1.5px solid var(--primary);
+            border-radius: 999px;
+            background: linear-gradient(135deg, rgba(29, 78, 216, 0.42) 0%, rgba(59, 130, 246, 0.72) 100%);
+            border: 1.5px solid rgba(191, 219, 254, 0.75);
             color: #ffffff !important;
+            font-family: 'Montserrat', sans-serif;
             font-size: var(--btn-font);
             font-weight: 800;
-            letter-spacing: clamp(1.1px, 0.22vw, 2px);
+            letter-spacing: clamp(1px, 0.2vw, 1.8px);
             text-transform: uppercase;
             text-decoration: none;
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
             box-shadow:
-                0 0 26px rgba(0, 212, 255, 0.42),
-                inset 0 0 12px rgba(0, 212, 255, 0.28);
-            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+                0 8px 26px rgba(29, 78, 216, 0.36),
+                inset 0 1px 0 rgba(255, 255, 255, 0.32);
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
             cursor: pointer;
         }
 
+        .btn-iniciar::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.28) 50%, transparent 80%);
+            transform: translateX(-140%);
+            transition: transform 0.55s ease;
+            pointer-events: none;
+        }
+
         .btn-iniciar:hover {
-            background: var(--primary);
+            background: linear-gradient(90deg, #2563eb, #60a5fa);
             border-color: #ffffff;
-            color: #02060f !important;
-            transform: translateY(-2px) scale(1.03);
+            color: #030917 !important;
+            transform: translateY(-2px) scale(1.02);
             box-shadow:
-                0 0 34px var(--primary),
-                0 0 12px rgba(255, 255, 255, 0.9);
+                0 12px 32px rgba(59, 130, 246, 0.50),
+                0 0 14px rgba(219, 234, 254, 0.65);
+        }
+
+        .btn-iniciar:hover::before {
+            transform: translateX(140%);
         }
 
         .btn-iniciar:active {
             transform: scale(0.98);
         }
 
+        .btn-iniciar:focus-visible {
+            outline: 2px solid #dbeafe;
+            outline-offset: 3px;
+        }
+
         .capa-hint {
             margin-top: var(--hint-mt);
             font-size: var(--hint-size);
-            color: rgba(255, 255, 255, 0.65);
-            letter-spacing: clamp(0.4px, 0.08vw, 0.7px);
+            color: rgba(203, 213, 225, 0.72);
+            letter-spacing: clamp(0.35px, 0.08vw, 0.6px);
         }
 
-        .capa-hint strong {
-            color: var(--primary);
+        .capa-hint kbd {
+            display: inline-block;
+            padding: 1.5px 6px;
+            border-radius: 5px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.92em;
             font-weight: 700;
+            color: var(--capa-destaque);
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(147, 197, 253, 0.35);
         }
 
         .version-tag {
             margin-top: var(--version-mt);
             font-size: var(--version-size);
             font-weight: 700;
-            letter-spacing: clamp(1px, 0.2vw, 1.8px);
-            color: rgba(255, 255, 255, 0.45);
+            letter-spacing: clamp(1px, 0.2vw, 1.7px);
+            color: rgba(148, 163, 184, 0.58);
             text-transform: uppercase;
             overflow-wrap: anywhere;
         }
 
-        /* Ajustes finos para telas em modo paisagem curto */
-        @media (max-height: 540px) and (orientation: landscape) {
+        @media (max-height: 560px) and (orientation: landscape) {
             body {
                 align-items: flex-start;
             }
 
-            .capa-wrapper {
-                padding: clamp(12px, 2.5vh, 22px) clamp(16px, 3vw, 28px);
+            .capa-card {
+                padding: clamp(14px, 2.5vh, 22px) clamp(16px, 3vw, 28px);
             }
 
             .capa-status-pill,
             .capa-logo-box,
             .capa-title,
             .capa-subtitle {
-                margin-bottom: clamp(6px, 1.4vh, 14px);
+                margin-bottom: clamp(6px, 1.3vh, 12px);
             }
 
             .version-tag {
-                margin-top: clamp(10px, 2vh, 20px);
+                margin-top: clamp(10px, 1.8vh, 18px);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .capa-bg,
+            .capa-status-dot,
+            .capa-logo-box::before,
+            .btn-iniciar,
+            .btn-iniciar::before,
+            .capa-wrapper {
+                animation: none !important;
+                transition: none !important;
             }
         }
     </style>
@@ -286,58 +411,89 @@
 
 <body>
 
-    <div class="capa-bg"></div>
-    <div class="capa-grid-overlay"></div>
+    <div class="capa-bg" id="capaBg" aria-hidden="true"></div>
+    <div class="capa-grid-overlay" aria-hidden="true"></div>
 
-    <div class="capa-wrapper" id="capaWrapper">
-        <!-- Badge Gerencial Superior -->
-        <div class="capa-status-pill">
-            <span class="pulse-dot"></span>
-            <span>GOVERNANÇA EXECUTIVA • VISÃO GERENCIAL</span>
-        </div>
+    <main class="capa-wrapper" id="capaWrapper">
+        <section class="capa-card" aria-label="Boas-vindas ao Portal Gerencial ELLCA">
+            <!-- Badge Gerencial Superior -->
+            <div class="capa-status-pill">
+                <span class="capa-status-dot" aria-hidden="true"></span>
+                <span>GOVERNANÇA EXECUTIVA • VISÃO GERENCIAL</span>
+            </div>
 
-        <!-- Logo animada com halo de luz -->
-        <div class="capa-logo-box">
-            <img src="logo_ellca.png" alt="Logo ELLCA" class="capa-logo">
-        </div>
+            <!-- Logo com halo de luz -->
+            <div class="capa-logo-box">
+                <img src="logo_ellca.png" alt="Logo ELLCA" class="capa-logo" id="capaLogo">
+                <div class="capa-logo-fallback" id="capaLogoFallback">
+                    <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+                    <span>ELLCA</span>
+                </div>
+            </div>
 
-        <!-- Título Gerencial -->
-        <h1 class="capa-title title">
-            PORTAL DE <br><span>GESTÃO GERENCIAL</span>
-        </h1>
+            <!-- Título Gerencial -->
+            <h1 class="capa-title title">
+                PORTAL DE <br><span>GESTÃO GERENCIAL</span>
+            </h1>
 
-        <p class="capa-subtitle">
-            Monitoramento executivo de indicadores operacionais, metas de campo e apoio à decisão estratégica.
-        </p>
+            <p class="capa-subtitle">
+                Monitoramento executivo de indicadores operacionais, metas de campo e apoio à decisão estratégica.
+            </p>
 
-        <!-- Botão que direciona para o login -->
-        <a href="login.html" class="btn-iniciar" id="btnIniciar">
-            <span>IR PARA LOGIN</span>
-            <i class="fa-solid fa-arrow-right-to-bracket"></i>
-        </a>
+            <!-- Botão que direciona para o login -->
+            <a href="login.html" class="btn-iniciar" id="btnIniciar">
+                <span>IR PARA LOGIN</span>
+                <i class="fa-solid fa-arrow-right-to-bracket" aria-hidden="true"></i>
+            </a>
 
-        <span class="capa-hint">Pressione <strong>ENTER</strong> ou clique para acessar o login</span>
+            <span class="capa-hint">Pressione <kbd>ENTER</kbd> ou clique para acessar o login</span>
 
-        <!-- Rodapé gerencial -->
-        <div class="version-tag">ELLCA V2.5.0 • NÍVEL GERENCIAL</div>
-    </div>
+            <!-- Rodapé gerencial -->
+            <div class="version-tag">ELLCA V2.5.0 • NÍVEL GERENCIAL</div>
+        </section>
+    </main>
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const btnIniciar = document.getElementById('btnIniciar');
             const capaWrapper = document.getElementById('capaWrapper');
+            const capaLogo = document.getElementById('capaLogo');
+            const capaLogoFallback = document.getElementById('capaLogoFallback');
+            const capaBg = document.getElementById('capaBg');
+
+            let navegando = false;
+
+            // Fallback elegante se o logo ou a imagem de fundo não existirem no ambiente
+            if (capaLogo && capaLogoFallback) {
+                capaLogo.addEventListener('error', () => {
+                    capaLogo.style.display = 'none';
+                    capaLogoFallback.style.display = 'inline-flex';
+                }, { once: true });
+            }
+
+            if (capaBg) {
+                const bgProbe = new Image();
+                bgProbe.onerror = () => capaBg.classList.add('sem-imagem');
+                bgProbe.src = 'capa_gerencial.jpg';
+            }
 
             function entrarNoSistema(e) {
                 if (e) e.preventDefault();
+                if (navegando) return;
+                navegando = true;
+
                 const destino = btnIniciar ? btnIniciar.getAttribute('href') : 'login.html';
-                if (!capaWrapper) {
+                const reduzirMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+                if (!capaWrapper || reduzirMovimento) {
                     window.location.href = destino;
                     return;
                 }
+
                 capaWrapper.classList.add('saindo');
                 setTimeout(() => {
                     window.location.href = destino;
-                }, 380);
+                }, 340);
             }
 
             if (btnIniciar) {
@@ -345,9 +501,12 @@
             }
 
             document.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter') {
-                    entrarNoSistema(e);
+                if (e.key !== 'Enter' || e.repeat) return;
+                const ativo = document.activeElement;
+                if (ativo && ativo !== document.body && ativo.matches('a, button, input, textarea, select, [tabindex]')) {
+                    return;
                 }
+                entrarNoSistema(e);
             });
         });
     </script>

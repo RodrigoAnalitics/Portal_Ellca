@@ -596,132 +596,43 @@
   const TOTAL_CARDS_PAGINA = MODULOS_ATUAIS.length;
 
   // ------------------------------------------------------------------------
-  // 2B. REGRAS DE ACESSO VINDAS DO LOGIN (ellca_user_nivel, setores, cards)
+  // 2B. REGRAS DE ACESSO UNIFICADAS COM js/auth-guard.js (window.ELLCA_ACCESS)
   // ------------------------------------------------------------------------
-  const ALIAS_CARDS_LOGIN = {
-    "PROGRAMACAO DE CAMPO": ["ORDEM DE SERVICOS (OS)", "PROGRAMACAO", "PROGRAMACAO.HTML"],
-    "PROGRAMACAO": ["ORDEM DE SERVICOS (OS)", "PROGRAMACAO DE CAMPO", "PROGRAMACAO.HTML"],
-    "PRODUCAO DE CAMPO": ["PRODUCAO", "PRODUTIVIDADE", "PRODUCAO.HTML"],
-    "PRODUTIVIDADE": ["PRODUCAO", "PRODUCAO DE CAMPO", "PRODUCAO.HTML"],
-    "ESTRUTURA OPERACIONAL": ["ESTRUTURA", "ESTRUTURA.HTML"],
-    "ESTRUTURA": ["ESTRUTURA", "ESTRUTURA OPERACIONAL", "ESTRUTURA.HTML"],
-    "GERENCIA": ["GERENCIAL", "GERENCIA 🏆", "GERENCIA.HTML"],
-    "BANCO DE DADOS": ["BANCO DE DADOS", "PLANILHA", "PLANILHA.HTML"],
-    "DASHBOARDS": ["DASHBOARDS", "DASHBOARD", "DASHBOARD.HTML"]
-  };
-
-  function normAcesso(val) {
-    return String(val || "")
-      .trim()
-      .toUpperCase()
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "");
-  }
-
-  function lerArraySessao(chave) {
-    try {
-      const bruto = sessionStorage.getItem(chave);
-      if (!bruto) return null;
-      const parsed = JSON.parse(bruto);
-      return Array.isArray(parsed) ? parsed.map(normAcesso).filter(Boolean) : [];
-    } catch {
-      return [];
-    }
-  }
-
-  function obterPermissoesSessao() {
-    let nivel = "";
-    try {
-      nivel = normAcesso(sessionStorage.getItem("ellca_user_nivel") || "");
-    } catch {}
-
-    const setores = lerArraySessao("ellca_user_setores");
-    const cards = lerArraySessao("ellca_cards_permitidos");
-    const navbar = lerArraySessao("ellca_navbar_permitido");
-
-    const semRestricaoDefinida =
-      !nivel &&
-      (!Array.isArray(setores) || setores.length === 0) &&
-      (!Array.isArray(cards) || cards.length === 0) &&
-      (!Array.isArray(navbar) || navbar.length === 0);
-
-    const acessoTotal =
-      semRestricaoDefinida ||
-      nivel === "GERENCIAL" ||
-      (Array.isArray(setores) && (setores.includes("TODOS") || setores.includes("*"))) ||
-      (Array.isArray(cards) && cards.includes("*"));
-
-    return { nivel, setores, cards, navbar, acessoTotal };
-  }
-
-  function expandirTokensCardPermitido(token) {
-    const t = normAcesso(token);
-    const set = new Set([t]);
-    if (ALIAS_CARDS_LOGIN[t]) {
-      ALIAS_CARDS_LOGIN[t].forEach(a => set.add(normAcesso(a)));
-    }
-    Object.entries(ALIAS_CARDS_LOGIN).forEach(([chave, valores]) => {
-      if (valores.map(normAcesso).includes(t)) {
-        set.add(normAcesso(chave));
-      }
-    });
-    return set;
-  }
-
   function usuarioTemAcessoAoCard(mod) {
     if (!mod) return false;
-    const perm = obterPermissoesSessao();
-
-    if (perm.acessoTotal) return true;
-
-    if (Array.isArray(perm.cards)) {
-      if (perm.cards.length === 0) return false;
-
-      const tokensPermitidos = new Set();
-      perm.cards.forEach(c => {
-        expandirTokensCardPermitido(c).forEach(exp => tokensPermitidos.add(exp));
-      });
-
-      const candidatosCard = [
-        normAcesso(mod.titulo),
-        normAcesso(mod.key),
-        normAcesso(mod.classificacao),
-        normAcesso(mod.categoria),
-        normAcesso(String(mod.url || "").split("/").pop())
-      ].filter(Boolean);
-
-      return candidatosCard.some(cand => tokensPermitidos.has(cand));
+    if (window.ELLCA_ACCESS && typeof window.ELLCA_ACCESS.podeAcessarCard === "function") {
+      return window.ELLCA_ACCESS.podeAcessarCard(mod);
     }
-
-    if (Array.isArray(perm.setores) && perm.setores.length > 0) {
-      const setorCard = normAcesso(mod.classificacao || mod.categoria);
-      return perm.setores.includes(setorCard);
-    }
-
     return !mod.restrito;
   }
 
-  function usuarioTemAcessoAoLinkNavbar(href) {
-    const perm = obterPermissoesSessao();
-    if (perm.acessoTotal || !Array.isArray(perm.navbar) || perm.navbar.length === 0 || perm.navbar.includes("*")) {
+  function usuarioTemAcessoAoLinkNavbar(hrefOuKey) {
+    if (!hrefOuKey || hrefOuKey.startsWith("#") || hrefOuKey.startsWith("javascript:")) {
       return true;
     }
-    const arq = normAcesso(String(href || "").split("/").pop().split("?")[0]);
-    if (!arq) return true;
-    const permitidosSet = new Set(perm.navbar.map(n => normAcesso(String(n).split("/").pop())));
-    return permitidosSet.has(arq);
+    if (window.ELLCA_ACCESS && typeof window.ELLCA_ACCESS.podeAcessarPagina === "function") {
+      return window.ELLCA_ACCESS.podeAcessarPagina(hrefOuKey);
+    }
+    return true;
   }
 
   function aplicarEstadoVisualNavbar() {
+    if (window.ELLCA_ACCESS && typeof window.ELLCA_ACCESS.aplicarNavbar === "function") {
+      window.ELLCA_ACCESS.aplicarNavbar();
+      return;
+    }
     document.querySelectorAll(".top-nav-link").forEach(link => {
       const href = link.getAttribute("href") || "";
-      if (!href || href.startsWith("#") || href.startsWith("javascript:")) return;
-      const permitido = usuarioTemAcessoAoLinkNavbar(href);
+      const navKey = link.getAttribute("data-nav-key") || "";
+      const alvo = navKey || href;
+      if (!alvo || alvo.startsWith("#") || alvo.startsWith("javascript:")) return;
+      const permitido = usuarioTemAcessoAoLinkNavbar(alvo);
+      link.classList.toggle("nav-sem-acesso", !permitido);
       link.classList.toggle("nav-bloqueado", !permitido);
       link.setAttribute("aria-disabled", String(!permitido));
       if (!permitido) {
         link.dataset.bloqueado = "1";
-        link.title = "Acesso restrito para o seu perfil";
+        link.title = "Acesso não autorizado para o seu perfil";
       } else {
         delete link.dataset.bloqueado;
       }
@@ -1225,12 +1136,13 @@
   document.querySelectorAll(".top-nav-link").forEach(link => {
     link.addEventListener("click", (e) => {
       const href = link.getAttribute("href") || "";
+      const navKey = link.getAttribute("data-nav-key") || "";
       if (!href || href === "#" || href.startsWith("#") || href.startsWith("javascript:")) {
         e.preventDefault();
         alternarMenuSuspensoMobile(false);
         return;
       }
-      if (!usuarioTemAcessoAoLinkNavbar(href)) {
+      if (!usuarioTemAcessoAoLinkNavbar(navKey || href)) {
         e.preventDefault();
         alternarMenuSuspensoMobile(false);
         return;

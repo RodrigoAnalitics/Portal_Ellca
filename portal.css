@@ -22,28 +22,28 @@
   --page-gap: clamp(7px, 1.05vh, 11px);
 
   /* ========================================================================
-     [AJUSTE DE DIMENSÕES DOS CARDS - TELAS GRANDES E PADRÃO]
-     A função clamp(MÍNIMO, IDEAL_FLUIDO, MÁXIMO) controla a escala responsiva:
-     - --card-w: aumentamos de (248px, 21.8vw, 354px) para (264px, 22.8vw, 384px)
-       para deixar os cards mais largos em todas as resoluções.
-     - --card-h: reduzimos de (366px, 46.5vh, 448px) para (352px, 43vh, 412px),
-       diminuindo o tamanho vertical principalmente em monitores grandes.
-     - --card-img-h: reduzimos proporcionalmente o teto máximo (de 218px para 190px)
-       para que a foto acompanhe a nova altura sem esmagar textos e botões.
+     [PROPORÇÃO EXECUTIVA DOS CARDS - GRADE E CARROSSEL]
+     - Razão largura/altura calibrada em ~0.81 (formato retrato profissional),
+       evitando o aspecto quadrado/achatado (400x380) da versão anterior.
+     - --card-w: máximo de 348px permite exibir 4 cards lado a lado com folga
+       em telas de 1366px, 1440px e 1920px sem estourar a largura útil.
+     - --card-h: 428px no teto garante ~45px de respiro interno entre foto,
+       título, 3 linhas de descrição, badges KPI e os 2 botões de ação.
+     - --card-img-h: 174px mantém proporção ~2:1 (widescreen) para banners.
      ======================================================================== */
-  --card-w: clamp(284px, 24.8vw, 400px);
-  --card-h: clamp(342px, 39vh, 380px);
-  --card-img-h: clamp(118px, 13.5vh, 150px);
+  --card-w: clamp(260px, 21.5vw, 348px);
+  --card-h: clamp(376px, 44.5vh, 428px);
+  --card-img-h: clamp(134px, 16.5vh, 174px);
 
   /* ========================================================================
-     [AJUSTE DOS CARDS NO MODO PALCO 3D]
-     - --card-3d-w: largura aumentada de (232px, 21.5vw, 322px) para (252px, 23vw, 356px).
-     - --card-3d-h: altura máxima reduzida de 458px para 422px em telas grandes.
+     [PROPORÇÃO DOS CARDS NO MODO PALCO 3D]
+     - Ligeiramente maior que o card da grade (~10px a mais) para dar foco
+       visual ao card ativo no centro do palco 3D sem parecer desproporcional.
      ======================================================================== */
-  --card-3d-w: clamp(272px, 25vw, 386px);
-  --card-3d-h: clamp(360px, 44.5vh, 422px);
+  --card-3d-w: clamp(268px, 22.5vw, 356px);
+  --card-3d-h: clamp(384px, 46vh, 438px);
 
-  --card-img-gap: clamp(8px, 1.05vh, 11px);
+  --card-img-gap: clamp(10px, 1.25vh, 14px);
 
   /* Altura dos botões principais dos cards */
   --btn-acessar-h: clamp(34px, 4vh, 40px);
@@ -1133,8 +1133,8 @@ body.menu-hidden .hero-btn-menu-toggle {
   backdrop-filter: blur(16px);
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.56);
   flex: 1 1 auto;
-  /* [AJUSTE] Altura mínima reduzida de clamp(402px, 50vh, 498px) para acompanhar os cards mais baixos */
-  min-height: clamp(382px, 46.5vh, 456px);
+  /* [AJUSTE] Altura mínima proporcional à nova altura do card (428px + header/dots) */
+  min-height: clamp(412px, 49vh, 480px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -1204,15 +1204,14 @@ body.menu-hidden .hero-btn-menu-toggle {
 }
 
 /* ==========================================================================
-   [AJUSTE DE LARGURA NA GRADE PRINCIPAL]
-   O minmax() define a largura mínima e máxima de cada uma das 4 colunas.
-   Subimos o piso mínimo de 228px para 244px e o máximo de 314px para 340px
-   (permitindo crescer até --card-w: 384px) para que os cards fiquem mais largos.
+   [GRADE DE 4 CARDS - LARGURA CALIBRADA]
+   - Piso mínimo de 240px e teto de 326px (até --card-w: 348px) garantem
+     que 4 cards caibam confortavelmente lado a lado sem comprimir o grid.
    ========================================================================== */
 .cards-track {
   display: grid;
-  grid-template-columns: repeat(4, minmax(clamp(244px, 22.4vw, 340px), var(--card-w)));
-  gap: clamp(14px, 1.65vw, 24px);
+  grid-template-columns: repeat(4, minmax(clamp(240px, 21.2vw, 326px), var(--card-w)));
+  gap: clamp(14px, 1.55vw, 22px);
   justify-content: center;
   align-items: center;
   align-content: center;
@@ -1237,37 +1236,37 @@ body.menu-hidden .hero-btn-menu-toggle {
 
 .cards-track .card-img-banner { height: var(--card-img-h); }
 
-/* Modo grade completa ("Ver Todos") acompanha a mesma largura ampliada */
+/* Modo grade completa ("Ver Todos") com a mesma proporção executiva */
 .cards-track.grid-mode {
   display: grid;
-  grid-template-columns: repeat(4, minmax(clamp(244px, 22.4vw, 340px), var(--card-w)));
-  gap: clamp(14px, 1.65vw, 24px);
+  grid-template-columns: repeat(4, minmax(clamp(240px, 21.2vw, 326px), var(--card-w)));
+  gap: clamp(14px, 1.55vw, 22px);
   justify-content: center;
   align-items: center;
   align-content: center;
   padding: 6px 2px 11px;
 }
 
-/* Em telas até 1240px (ajuste leve do breakpoint devido à largura maior), quebra para 2 colunas mais largas */
-@media (max-width: 1240px) {
+/* Em telas até 1180px, quebra para 2 colunas largas e equilibradas */
+@media (max-width: 1180px) {
   .cards-track.grid-mode {
-    grid-template-columns: repeat(2, minmax(clamp(250px, 44vw, 360px), var(--card-w)));
+    grid-template-columns: repeat(2, minmax(clamp(246px, 43vw, 344px), var(--card-w)));
   }
 }
 
-/* Modo Palco 3D: altura mínima acompanha os cards mais compactos em telas grandes */
+/* Modo Palco 3D: altura mínima acompanha --card-3d-h (438px) */
 .cards-track.mode-3d {
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
-  min-height: clamp(382px, 46.5vh, 456px);
+  min-height: clamp(412px, 49vh, 480px);
   overflow: hidden;
   padding: clamp(7px, 1.1vh, 13px) 0;
   touch-action: pan-y;
 }
 
-/* Aplica as variáveis --card-3d-w (mais larga) e --card-3d-h (mais baixa em telas grandes) */
+/* Aplica as variáveis --card-3d-w e --card-3d-h proporcionais */
 .cards-track.mode-3d .card-3d-wrap {
   position: absolute;
   width: var(--card-3d-w);
@@ -1558,11 +1557,11 @@ body.glow-paused .card-surface::before { animation-play-state: paused !important
   cursor: not-allowed !important;
 }
 
-/* Conteúdo interno do card com limitação de overflow para não empurrar os botões */
+/* Conteúdo interno do card com respiro equilibrado entre foto, texto e botões */
 .card-body {
   position: relative;
   z-index: 2;
-  padding: clamp(10.5px, 1.3vh, 15px) clamp(13px, 1.5vw, 18.5px) clamp(11.5px, 1.4vh, 16px);
+  padding: clamp(11px, 1.35vh, 15px) clamp(13px, 1.5vw, 18px) clamp(12px, 1.45vh, 16px);
   border-radius: clamp(11px, 1.25vw, 16px);
   height: 100%;
   min-height: 0;
@@ -2067,11 +2066,11 @@ body[data-clone="planilha"] .btn-info-aba {
 10. RESPONSIVIDADE E MODO MOBILE PERSONALIZADO (CLAMP EM TUDO)
    ========================================================================== */
 
-/* [AJUSTE TABLET / NOTEBOOK COMPACTO]
-   Quebra para 2 colunas até 1240px com largura mínima maior (250px -> 360px) */
-@media (max-width: 1240px) {
+/* [TABLET / NOTEBOOK COMPACTO]
+   Quebra de 4 para 2 colunas abaixo de 1180px mantendo proporção executiva */
+@media (max-width: 1180px) {
   .cards-track {
-    grid-template-columns: repeat(2, minmax(clamp(250px, 44vw, 360px), var(--card-w)));
+    grid-template-columns: repeat(2, minmax(clamp(246px, 43vw, 344px), var(--card-w)));
   }
 }
 
@@ -2083,8 +2082,8 @@ body[data-clone="planilha"] .btn-info-aba {
   .kbd-hint { display: none; }
 }
 
-/* [AJUSTE TELAS MÉDIAS <= 760px]
-   Mantemos a altura do palco 3D e ampliamos a largura dos cards 3D (de 208-294px para 236-326px) */
+/* [TELAS MÉDIAS <= 760px - PALCO 3D]
+   Card central proporcionado (~246x366px até ~316x408px) com respiro lateral */
 @media (max-width: 760px) {
   .carousel-shell {
     padding: clamp(10px, 2.4vw, 15px) clamp(10px, 2.8vw, 18px);
@@ -2093,27 +2092,24 @@ body[data-clone="planilha"] .btn-info-aba {
   }
 
   .cards-track.mode-3d {
-    min-height: clamp(338px, 46.5vh, 408px);
+    min-height: clamp(354px, 47.5vh, 422px);
     padding: clamp(6px, 1.4vw, 11px) 0;
   }
 
   .cards-track.mode-3d .card-3d-wrap {
-    /* [AJUSTE] Largura aumentada no modo 3D em tablets/celulares médios */
-    width: clamp(236px, 76vw, 326px);
-    min-width: clamp(236px, 76vw, 326px);
-    max-width: clamp(236px, 76vw, 326px);
-    /* Altura mantida conforme original */
-    height: clamp(330px, 45vh, 396px);
-    min-height: clamp(330px, 45vh, 396px);
-    max-height: clamp(330px, 45vh, 396px);
+    width: clamp(232px, 72vw, 314px);
+    min-width: clamp(232px, 72vw, 314px);
+    max-width: clamp(232px, 72vw, 314px);
+    height: clamp(346px, 46vh, 408px);
+    min-height: clamp(346px, 46vh, 408px);
+    max-height: clamp(346px, 46vh, 408px);
   }
   .cards-track.mode-3d .card-3d-wrap.slot-left { transform: translate3d(-66%, 0, 0) scale(0.76); }
   .cards-track.mode-3d .card-3d-wrap.slot-right { transform: translate3d(66%, 0, 0) scale(0.76); }
 }
 
-/* [AJUSTE MOBILE <= 640px]
-   Mantemos alturas originais de mobile e aumentamos a largura dos cards tanto no carrossel
-   quanto no modo grade de 2 colunas */
+/* [MOBILE <= 640px]
+   Proporção retrato limpa tanto no carrossel de 1 card quanto na grade de 2 colunas */
 @media (max-width: 640px) {
   :root {
     --page-pad-y: clamp(6px, 1.4vh, 11px);
@@ -2230,7 +2226,7 @@ body[data-clone="planilha"] .btn-info-aba {
   .carousel-shell {
     padding: clamp(9px, 2.4vw, 14px) clamp(9px, 2.5vw, 15px);
     gap: clamp(7px, 1.8vw, 11px);
-    min-height: clamp(336px, 46vh, 408px);
+    min-height: clamp(348px, 46.5vh, 416px);
   }
 
   .carousel-status-label {
@@ -2243,34 +2239,34 @@ body[data-clone="planilha"] .btn-info-aba {
     height: clamp(25px, 7vw, 30px);
   }
 
-  /* [AJUSTE] Reduzimos o padding horizontal (de 14-28px para 6-14px) e aumentamos a largura mínima da coluna */
+  /* Carrossel mobile: 1 card centralizado com largura confortável (84vw) e margem lateral limpa */
   .cards-track {
-    grid-template-columns: minmax(clamp(232px, 86vw, 340px), 1fr);
-    padding: clamp(4px, 1.2vw, 7px) clamp(6px, 3vw, 14px);
+    grid-template-columns: minmax(clamp(228px, 84vw, 332px), 1fr);
+    padding: clamp(4px, 1.2vw, 7px) clamp(10px, 4vw, 18px);
     gap: clamp(9px, 2.4vw, 13px);
   }
 
-  /* [AJUSTE] No grid-mode de 2 colunas no mobile, ampliamos o piso mínimo (de 136px para 144px) e reduzimos o gap */
+  /* Grade mobile ("Ver Todos"): 2 colunas proporcionais sem esmagar textos ou botões */
   .cards-track.grid-mode {
-    grid-template-columns: repeat(2, minmax(clamp(144px, 45.5vw, 210px), 1fr));
+    grid-template-columns: repeat(2, minmax(clamp(142px, 44.5vw, 206px), 1fr));
     padding: clamp(4px, 1.2vw, 7px) 0 clamp(8px, 2.2vw, 12px);
-    gap: clamp(6px, 1.8vw, 10px);
+    gap: clamp(7px, 2vw, 10px);
   }
 
-  /* [AJUSTE] Card no carrossel mobile mais largo (de 224-316px para 250-352px), mantendo a altura original */
+  /* Card no carrossel mobile: razão ~0.82 (ex.: 300x368px) */
   .cards-track .card-3d-wrap {
-    max-width: clamp(250px, 90vw, 352px);
-    height: clamp(344px, 46vh, 404px);
-    min-height: clamp(344px, 46vh, 404px);
-    max-height: clamp(344px, 46vh, 404px);
+    max-width: clamp(244px, 86vw, 336px);
+    height: clamp(354px, 46.5vh, 412px);
+    min-height: clamp(354px, 46.5vh, 412px);
+    max-height: clamp(354px, 46.5vh, 412px);
   }
 
-  /* [AJUSTE] Card no grid-mode mobile mais largo (de 154-196px para 164-215px), mantendo a altura original */
+  /* Card na grade 2x2 mobile */
   .cards-track.grid-mode .card-3d-wrap {
-    max-width: clamp(164px, 47.5vw, 215px);
-    height: clamp(326px, 43.5vh, 378px);
-    min-height: clamp(326px, 43.5vh, 378px);
-    max-height: clamp(326px, 43.5vh, 378px);
+    max-width: clamp(160px, 46.5vw, 210px);
+    height: clamp(332px, 44vh, 384px);
+    min-height: clamp(332px, 44vh, 384px);
+    max-height: clamp(332px, 44vh, 384px);
   }
 
   .card-body {
@@ -2278,7 +2274,7 @@ body[data-clone="planilha"] .btn-info-aba {
     gap: clamp(5.5px, 1.5vw, 8.5px);
   }
 
-  .card-img-banner { height: clamp(112px, 14.8vh, 148px); }
+  .card-img-banner { height: clamp(116px, 15vh, 150px); }
 
   .card-title-txt {
     font-size: clamp(9.6px, 2.6vw, 11.4px);
@@ -2323,8 +2319,8 @@ body[data-clone="planilha"] .btn-info-aba {
   }
 }
 
-/* [AJUSTE TELAS ULTRA-COMPACTAS <= 400px]
-   Aproveita até 90% da largura da tela para os cards, mantendo as alturas intactas */
+/* [TELAS ULTRA-COMPACTAS <= 400px]
+   1 coluna centralizada com margem lateral equilibrada e altura proporcional */
 @media (max-width: 400px) {
   .module-pill { display: none; }
   .hero-greeting-pill {
@@ -2332,24 +2328,23 @@ body[data-clone="planilha"] .btn-info-aba {
     padding: clamp(3px, 0.8vw, 4px) clamp(6.5px, 2vw, 8.5px);
     gap: clamp(3.5px, 1.1vw, 5px);
   }
-  /* [AJUSTE] Largura da coluna e padding lateral ajustados para dar mais respiro horizontal ao card */
   .cards-track {
-    grid-template-columns: minmax(clamp(218px, 86vw, 300px), 1fr);
-    padding: clamp(4px, 1.2vw, 6px) clamp(6px, 2.5vw, 12px);
+    grid-template-columns: minmax(clamp(216px, 84vw, 294px), 1fr);
+    padding: clamp(4px, 1.2vw, 6px) clamp(8px, 3vw, 14px);
   }
   .cards-track .card-3d-wrap {
-    max-width: clamp(232px, 90vw, 308px);
-    height: clamp(332px, 44.5vh, 384px);
-    min-height: clamp(332px, 44.5vh, 384px);
-    max-height: clamp(332px, 44.5vh, 384px);
+    max-width: clamp(228px, 88vw, 302px);
+    height: clamp(340px, 45vh, 390px);
+    min-height: clamp(340px, 45vh, 390px);
+    max-height: clamp(340px, 45vh, 390px);
   }
   .cards-track.grid-mode {
-    grid-template-columns: minmax(clamp(218px, 86vw, 300px), 1fr);
+    grid-template-columns: minmax(clamp(216px, 84vw, 294px), 1fr);
   }
   .cards-track.grid-mode .card-3d-wrap {
-    max-width: clamp(232px, 90vw, 308px);
-    height: clamp(322px, 43vh, 370px);
-    min-height: clamp(322px, 43vh, 370px);
-    max-height: clamp(322px, 43vh, 370px);
+    max-width: clamp(228px, 88vw, 302px);
+    height: clamp(330px, 44vh, 378px);
+    min-height: clamp(330px, 44vh, 378px);
+    max-height: clamp(330px, 44vh, 378px);
   }
 }

@@ -158,9 +158,13 @@
     <div class="filter-toolbar">
       <div class="category-pills" id="categoryPills">
         <button type="button" class="cat-btn active" data-cat="TODOS" data-svg="layers">Todos (<span id="catTodosCount">10</span>)</button>
-        <button type="button" class="cat-btn" data-cat="BI_DADOS" data-svg="pie">BI &amp; Dados</button>
-        <button type="button" class="cat-btn" data-cat="EXECUTIVO" data-svg="crown">Executivo &amp; Equipe</button>
-        <button type="button" class="cat-btn" data-cat="SUPERVISAO" data-svg="shieldUser">Supervisão</button>
+        <button type="button" class="cat-btn" data-cat="SUPRIMENTOS" data-svg="cube">Suprimentos</button>
+        <button type="button" class="cat-btn" data-cat="OPERACIONAL" data-svg="layers">Operacional</button>
+        <button type="button" class="cat-btn" data-cat="PESSOAS" data-svg="users">Pessoas</button>
+        <button type="button" class="cat-btn" data-cat="SEGURANÇA" data-svg="shieldUser">Segurança</button>
+        <button type="button" class="cat-btn" data-cat="LOGÍSTICA" data-svg="rocket">Logística</button>
+        <button type="button" class="cat-btn" data-cat="ADMINISTRATIVO" data-svg="clipboardCheck">Administrativo</button>
+        <button type="button" class="cat-btn" data-cat="TECNOLOGIA" data-svg="sliders">T.I</button>
       </div>
 
       <div class="search-box-wrap" id="searchBoxWrap">
@@ -234,7 +238,7 @@
   <script src="../portal-config.js"></script>
   <script src="../portal.js"></script>
 
-  <!-- Integração de Segurança e Perfil de Acesso -->
+  <!-- Identidade do Usuário -->
   <script>
     (function () {
       const nomeUsuario = sessionStorage.getItem("ellca_user_name") || "Usuário";
@@ -246,10 +250,9 @@
         return (partes[0][0] + partes[partes.length - 1][0]).toUpperCase();
       }
 
-      function aplicarIdentidadeUsuario() {
+      document.addEventListener("DOMContentLoaded", () => {
         const avatarEl = document.getElementById("userAvatarInitials");
         const footerNameEl = document.getElementById("footerUserName");
-        const greetingTextEl = document.getElementById("homeGreetingText");
 
         if (avatarEl) {
           avatarEl.textContent = gerarIniciais(nomeUsuario);
@@ -257,76 +260,6 @@
         }
         if (footerNameEl) {
           footerNameEl.textContent = nomeUsuario;
-        }
-        if (greetingTextEl && greetingTextEl.textContent.includes("Rodrigo Lopes")) {
-          greetingTextEl.textContent = greetingTextEl.textContent.replace("Rodrigo Lopes", nomeUsuario);
-        }
-      }
-
-      function filtrarCardsAutorizados() {
-        if (!window.ELLCA_ACCESS) return;
-
-        window.ELLCA_ACCESS.aplicarNavbar();
-
-        const wrapper = document.getElementById("cardsWrapper");
-        if (!wrapper) return;
-
-        const cards = Array.from(wrapper.children);
-        if (!cards.length) return;
-
-        let visiveis = 0;
-
-        cards.forEach((card) => {
-          const tituloEl = card.querySelector("h2, h3, .card-title, [data-card-title]");
-          const nomeCard =
-            card.getAttribute("data-card") ||
-            (tituloEl ? tituloEl.textContent.trim() : "");
-
-          const autorizado = nomeCard
-            ? window.ELLCA_ACCESS.podeAcessarCard(nomeCard)
-            : true;
-
-          if (!autorizado) {
-            card.style.display = "none";
-            card.setAttribute("aria-hidden", "true");
-          } else {
-            visiveis++;
-          }
-        });
-
-        const statModulos = document.getElementById("heroTotalModulos");
-        const catTodos = document.getElementById("catTodosCount");
-        if (statModulos) statModulos.textContent = `${visiveis} ${visiveis === 1 ? "Card" : "Cards"}`;
-        if (catTodos) catTodos.textContent = String(visiveis);
-      }
-
-      document.addEventListener("DOMContentLoaded", () => {
-        aplicarIdentidadeUsuario();
-        filtrarCardsAutorizados();
-
-        const wrapper = document.getElementById("cardsWrapper");
-        if (wrapper) {
-          const observer = new MutationObserver(() => {
-            filtrarCardsAutorizados();
-          });
-          observer.observe(wrapper, { childList: true });
-        }
-
-        const btnSair = document.getElementById("btnSairRodape");
-        if (btnSair) {
-          btnSair.addEventListener("click", (e) => {
-            e.preventDefault();
-            [
-              "ellca_auth",
-              "ellca_user_name",
-              "ellca_user_email",
-              "ellca_user_nivel",
-              "ellca_user_setores",
-              "ellca_navbar_permitido",
-              "ellca_cards_permitidos"
-            ].forEach((k) => sessionStorage.removeItem(k));
-            window.location.replace("../login.html");
-          });
         }
       });
     })();

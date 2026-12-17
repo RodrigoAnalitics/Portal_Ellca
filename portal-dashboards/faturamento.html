@@ -1,904 +1,204 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="violet-tablet">
+<html lang="pt-BR" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Faturamento Gerencial — Previsto vs. Realizado | ELLCA</title>
+  <title>Faturamento Gerencial — Black Panther Green | ELLCA</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 
+  <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
 
   <style>
+    /* ==========================================================================
+       TEMAS: BLACK PANTHER GREEN (DARK) & FROSTED GLASS (LIGHT)
+       ========================================================================== */
     :root,
-    :root[data-theme="clean-light"] {
-      --bg-canvas: #eef1f6;
-      --app-bg: #f7f8fc;
-      --app-surface: #ffffff;
-      --app-surface-soft: #f2f4fa;
-
-      --accent-primary: #6366f1;
-      --accent-purple: #7c5dfa;
-      --accent-cyan: #38bdf8;
-      --accent-pink: #f472b6;
-      --accent-mint: #22c55e;
-      --hero-grad-start: #7b7cf8;
-      --hero-grad-mid: #63b3ed;
-      --hero-grad-end: #f472b6;
-
-      --ink-primary: #1e2235;
-      --ink-secondary: #5e657d;
-      --ink-muted: #8c93ab;
-      --ink-inverse: #ffffff;
-      --line-soft: #e6e9f2;
-
-      --cor-primaria: #6366f1;
-      --cor-secundaria: #4f46e5;
-      --cor-destaque: #ec4899;
-      --cor-sucesso: #16a34a;
-      --cor-alerta: #6366f1;
-      --bp-rose: #e11d48;
-      --bp-gelo: #1e2235;
-      --bp-gelo-soft: #474e68;
-      --bp-muted: #7c839c;
-      --bp-surface: #ffffff;
-      --bp-surface-solid: #ffffff;
-      --bp-surface-hover: #f3f4fc;
-      --bp-borda-gelo: #e6e9f2;
-      --bp-borda-glow: #6366f1;
-      --bp-bg-deep: #eef1f6;
-      --bp-shadow-card: 0 8px 24px rgba(30, 34, 53, 0.045);
+    :root[data-theme="dark"] {
+      --bg-canvas: #030706;
+      --bg-glow-1: rgba(16, 185, 129, 0.16);
+      --bg-glow-2: rgba(59, 130, 246, 0.14);
+      --bg-glow-3: rgba(248, 250, 252, 0.05);
+      --glass-bg: rgba(9, 18, 16, 0.68);
+      --glass-bg-hover: rgba(13, 26, 23, 0.84);
+      --glass-subtle: rgba(11, 22, 20, 0.56);
+      --glass-border: rgba(16, 185, 129, 0.20);
+      --glass-border-hover: rgba(52, 211, 153, 0.48);
+      --text-main: #f8fafc;
+      --text-soft: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-cyan: #34d399;
+      --accent-teal: #10b981;
+      --accent-purple: #60a5fa;
+      --accent-blue: #2563eb;
+      --accent-good: #34d399;
+      --accent-bad: #fb7185;
+      --shadow-glass: 0 14px 40px rgba(0, 0, 0, 0.68);
+      --input-bg: rgba(6, 12, 11, 0.92);
     }
 
-    :root[data-theme="clean-dark"] {
-      --bg-canvas: #141726;
-      --app-bg: #191d30;
-      --app-surface: #222740;
-      --app-surface-soft: #2a304e;
-
-      --accent-primary: #818cf8;
-      --accent-purple: #9b82ff;
-      --accent-cyan: #38bdf8;
-      --accent-pink: #f472b6;
-      --accent-mint: #34d399;
-      --hero-grad-start: #6d6ef5;
-      --hero-grad-mid: #38bdf8;
-      --hero-grad-end: #ec4899;
-
-      --ink-primary: #f1f3fa;
-      --ink-secondary: #b6bdd6;
-      --ink-muted: #8289a8;
-      --ink-inverse: #ffffff;
-      --line-soft: #32395c;
-
-      --cor-primaria: #818cf8;
-      --cor-secundaria: #6366f1;
-      --cor-destaque: #f472b6;
-      --cor-sucesso: #34d399;
-      --cor-alerta: #a5b4fc;
-      --bp-rose: #fb7185;
-      --bp-gelo: #f1f3fa;
-      --bp-gelo-soft: #cbd2e8;
-      --bp-muted: #8e96b5;
-      --bp-surface: #222740;
-      --bp-surface-solid: #2a304e;
-      --bp-surface-hover: #303759;
-      --bp-borda-gelo: #32395c;
-      --bp-borda-glow: #818cf8;
-      --bp-bg-deep: #141726;
-      --bp-shadow-card: 0 10px 26px rgba(8, 10, 20, 0.35);
+    :root[data-theme="light"] {
+      --bg-canvas: #eef4fa;
+      --bg-glow-1: rgba(16, 185, 129, 0.18);
+      --bg-glow-2: rgba(59, 130, 246, 0.16);
+      --bg-glow-3: rgba(255, 255, 255, 0.40);
+      --glass-bg: rgba(255, 255, 255, 0.78);
+      --glass-bg-hover: rgba(255, 255, 255, 0.92);
+      --glass-subtle: rgba(255, 255, 255, 0.58);
+      --glass-border: rgba(16, 185, 129, 0.22);
+      --glass-border-hover: rgba(16, 185, 129, 0.48);
+      --text-main: #0f172a;
+      --text-soft: #334155;
+      --text-muted: #64748b;
+      --accent-cyan: #059669;
+      --accent-teal: #0d9488;
+      --accent-purple: #2563eb;
+      --accent-blue: #2563eb;
+      --accent-good: #059669;
+      --accent-bad: #e11d48;
+      --shadow-glass: 0 12px 32px rgba(15, 23, 42, 0.08);
+      --input-bg: rgba(255, 255, 255, 0.96);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg-canvas);
-      color: var(--ink-primary);
+      background-color: var(--bg-canvas);
+      background-image:
+        linear-gradient(rgba(52, 211, 153, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(52, 211, 153, 0.03) 1px, transparent 1px),
+        radial-gradient(circle at 8% 10%, var(--bg-glow-1) 0%, transparent 40%),
+        radial-gradient(circle at 92% 14%, var(--bg-glow-2) 0%, transparent 42%),
+        radial-gradient(circle at 52% 88%, var(--bg-glow-3) 0%, transparent 46%);
+      background-size: 42px 42px, 42px 42px, 100% 100%, 100% 100%, 100% 100%;
+      background-attachment: fixed;
+      color: var(--text-main);
       min-height: 100vh;
-      padding: 18px;
-      transition: background 0.2s ease, color 0.2s ease;
-      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    body.fullscreen-mode {
-      padding: 0;
-    }
+    body.fullscreen-mode { padding: 0 !important; }
+    body.fullscreen-mode .workspace-container { max-width: 100%; padding: 12px; }
+    body.analytics-compact #secAnalyticsDrawer { display: none; }
 
-    body.fullscreen-mode .workspace-container {
-      max-width: 100%;
-      border-radius: 0;
-      min-height: 100vh;
-    }
+    .tabular { font-variant-numeric: tabular-nums; }
 
-    .tabular {
-      font-variant-numeric: tabular-nums;
-    }
-
-    .c-emerald { color: var(--cor-sucesso) !important; }
-    .c-rose { color: var(--bp-rose) !important; }
-    .c-blue { color: var(--cor-primaria) !important; }
-
-    /* CONTAINER PRINCIPAL SEM BARRA LATERAL */
-    .workspace-container {
-      max-width: 1440px;
-      margin: 0 auto;
-      background: var(--app-bg);
-      border-radius: 24px;
-      padding: 20px 24px 26px 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      box-shadow: 0 20px 50px rgba(30, 34, 53, 0.08);
-      border: 1px solid var(--line-soft);
-    }
-
-    /* BARRA SUPERIOR UNIFICADA */
-    .top-nav-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--line-soft);
-    }
-
-    .brand-left {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .brand-logo-box {
-      height: 36px;
-      padding: 0 12px;
-      border-radius: 11px;
-      background: var(--app-surface);
-      border: 1px solid var(--line-soft);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      font-size: 13px;
-      color: var(--cor-primaria);
-      text-decoration: none;
-    }
-
-    .brand-logo-box img {
-      max-height: 22px;
-      max-width: 82px;
-      object-fit: contain;
-    }
-
-    .top-nav-links {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      flex-wrap: wrap;
-    }
-
-    .top-nav-btn {
-      height: 34px;
-      padding: 0 12px;
-      border-radius: 10px;
-      border: none;
-      background: transparent;
-      color: var(--ink-secondary);
-      font-size: 12px;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-      text-decoration: none;
-      transition: all 0.15s ease;
-    }
-
-    .top-nav-btn:hover {
-      background: var(--app-surface-soft);
-      color: var(--ink-primary);
-    }
-
-    .top-nav-btn.active {
-      background: rgba(99, 102, 241, 0.11);
-      color: var(--cor-primaria);
-      font-weight: 700;
-    }
-
-    .header-right-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .search-pill-box {
+    .glass-card {
       position: relative;
-      width: 195px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 20px;
+      box-shadow: var(--shadow-glass), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      transition: border-color 0.22s ease, background 0.22s ease, transform 0.22s ease;
     }
 
-    .search-pill-box i {
+    .glass-card::before {
+      content: "";
       position: absolute;
-      left: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--ink-muted);
-      font-size: 12px;
+      top: 0; left: 16%; right: 16%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent-cyan), var(--accent-purple), transparent);
+      opacity: 0.65;
+      pointer-events: none;
     }
 
-    .search-pill-input {
-      width: 100%;
-      height: 34px;
-      padding: 0 12px 0 34px;
-      border-radius: 10px;
-      border: 1px solid var(--line-soft);
-      background: var(--app-surface);
-      color: var(--ink-primary);
-      font-size: 12px;
-      font-weight: 500;
-      outline: none;
+    .glass-card:hover {
+      background: var(--glass-bg-hover);
+      border-color: var(--glass-border-hover);
     }
 
-    .search-pill-input:focus {
-      border-color: var(--cor-primaria);
-    }
-
-    .icon-square-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      border: 1px solid var(--line-soft);
-      background: var(--app-surface);
-      color: var(--ink-secondary);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      font-size: 13px;
-      transition: all 0.15s ease;
-    }
-
-    .icon-square-btn:hover {
-      border-color: var(--cor-primaria);
-      color: var(--cor-primaria);
-    }
-
-    .user-profile-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 3px 10px 3px 4px;
-      border-radius: 999px;
-      background: var(--app-surface);
-      border: 1px solid var(--line-soft);
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--ink-primary);
-    }
-
-    .user-avatar-circle {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent-purple), var(--accent-pink));
-      color: #ffffff;
-      font-size: 10px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* TÍTULO E ABAS DE PERÍODO NO TOPO DO CONTEÚDO */
-    .section-title-strip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .page-main-heading {
-      font-size: 19px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--ink-primary);
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .period-pills-bar {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      flex-wrap: wrap;
-    }
-
-    .period-pill-btn {
-      height: 30px;
-      padding: 0 13px;
-      border-radius: 999px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--ink-secondary);
-      font-size: 11.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .period-pill-btn:hover {
-      background: var(--app-surface);
-      color: var(--ink-primary);
-    }
-
-    .period-pill-btn.active {
-      background: var(--cor-primaria);
-      color: #ffffff;
-      font-weight: 700;
-      box-shadow: 0 6px 14px rgba(99, 102, 241, 0.25);
-    }
-
-    /* BARRA DE FILTROS E AÇÕES */
-    .filter-toolbar {
-      background: var(--app-surface);
-      border: 1px solid var(--line-soft);
-      border-radius: 16px;
-      padding: 11px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      box-shadow: var(--bp-shadow-card);
+    /* Cartão de Crédito Executivo */
+    .exec-credit-card {
       position: relative;
-      z-index: 25;
-    }
-
-    .filters-row {
-      display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 8px;
-    }
-
-    .filter-field {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .filter-field label {
-      font-size: 9.5px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-      padding-left: 2px;
-    }
-
-    .multi-select-trigger {
-      width: 100%;
-      height: 32px;
-      padding: 0 10px;
-      border-radius: 9px;
-      border: 1px solid var(--line-soft);
-      background: var(--app-surface-soft);
-      color: var(--ink-primary);
-      font-size: 11.5px;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      cursor: pointer;
-    }
-
-    .multi-select-trigger span {
-      white-space: nowrap;
+      border-radius: 20px;
+      padding: 18px 20px;
+      background:
+        radial-gradient(circle at 88% 12%, rgba(52, 211, 153, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 12% 92%, rgba(59, 130, 246, 0.26) 0%, transparent 50%),
+        linear-gradient(135deg, #050a09 0%, #0b1c18 52%, #0a1728 100%);
+      border: 1px solid rgba(52, 211, 153, 0.38);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
       overflow: hidden;
-      text-overflow: ellipsis;
     }
 
-    .multi-select-trigger.open {
-      border-color: var(--cor-primaria);
-      background: var(--app-surface);
+    .card-chip {
+      width: 34px;
+      height: 24px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #fde68a 0%, #d97706 100%);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.16);
     }
 
-    .multi-select-dropdown {
+    .kpi-featured-grad {
+      background: linear-gradient(128deg, #064e3b 0%, #059669 50%, #2563eb 100%);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #ffffff;
+      box-shadow: 0 14px 34px rgba(16, 185, 129, 0.28);
+    }
+    .kpi-featured-grad::before { display: none; }
+
+    .sparkline-box {
+      width: 100%;
+      height: 44px;
+      position: relative;
+      margin: 4px 0;
+    }
+
+    .glass-pill {
+      background: var(--glass-subtle);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(12px);
+      border-radius: 999px;
+      color: var(--text-main);
+      transition: all 0.18s ease;
+      cursor: pointer;
+    }
+    .glass-pill:hover { border-color: var(--glass-border-hover); transform: translateY(-1px); }
+    .glass-pill.active {
+      background: linear-gradient(135deg, var(--accent-teal), var(--accent-blue));
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.32);
+    }
+
+    .glass-input {
+      background: var(--input-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--text-main);
+      border-radius: 12px;
+      outline: none;
+      transition: border-color 0.18s ease;
+    }
+    .glass-input:focus { border-color: var(--accent-cyan); }
+
+    .ms-dropdown {
       display: none;
       position: absolute;
-      top: calc(100% + 5px);
+      top: calc(100% + 6px);
       left: 0;
-      min-width: 210px;
       width: 100%;
-      background: var(--app-surface);
-      border: 1px solid var(--line-soft);
-      border-radius: 12px;
+      min-width: 210px;
+      background: var(--input-bg);
+      border: 1px solid var(--glass-border-hover);
+      backdrop-filter: blur(20px);
+      border-radius: 14px;
       padding: 8px;
-      box-shadow: 0 14px 30px rgba(30, 34, 53, 0.14);
+      box-shadow: var(--shadow-glass);
       z-index: 90;
     }
+    .ms-dropdown.open { display: block; }
 
-    .multi-select-dropdown.open {
-      display: block;
-    }
-
-    .multi-select-actions {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 6px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid var(--line-soft);
-    }
-
-    .multi-select-mini-btn {
-      flex: 1;
-      padding: 4px 6px;
-      border-radius: 6px;
-      border: 1px solid rgba(99, 102, 241, 0.25);
-      background: rgba(99, 102, 241, 0.1);
-      color: var(--cor-primaria);
-      font-size: 10.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .multi-select-mini-btn.uncheck {
-      border-color: var(--line-soft);
-      background: transparent;
-      color: var(--ink-muted);
-    }
-
-    .multi-select-list {
-      max-height: 175px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .multi-select-option {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      padding: 5px 6px;
-      border-radius: 6px;
-      font-size: 11.5px;
-      color: var(--ink-primary);
-      cursor: pointer;
-    }
-
-    .multi-select-option:hover {
-      background: var(--app-surface-soft);
-    }
-
-    .multi-select-option input {
-      accent-color: var(--cor-primaria);
-    }
-
-    .multi-select-option span {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .actions-meta-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .action-pills-group {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .soft-action-btn {
-      height: 29px;
-      padding: 0 11px;
-      border-radius: 8px;
-      border: 1px solid var(--line-soft);
-      background: var(--app-surface-soft);
-      color: var(--ink-primary);
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      text-decoration: none;
-      transition: all 0.15s ease;
-    }
-
-    .soft-action-btn:hover {
-      background: var(--cor-primaria);
-      color: #ffffff;
-      border-color: var(--cor-primaria);
-    }
-
-    .meta-pills-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .status-chip {
-      height: 28px;
-      padding: 0 10px;
-      border-radius: 999px;
-      background: var(--app-surface-soft);
-      border: 1px solid var(--line-soft);
-      color: var(--ink-secondary);
-      font-size: 10.5px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .status-chip.live {
-      background: rgba(22, 163, 74, 0.1);
-      border-color: rgba(22, 163, 74, 0.25);
-      color: var(--cor-sucesso);
-    }
-
-    /* BLOCO SUPERIOR: GRÁFICO DE LINHA À ESQUERDA + GRADE 2x2 DE KPIs À DIREITA */
-    .top-grid-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1.38fr) minmax(300px, 1fr);
-      gap: 16px;
-      align-items: stretch;
-    }
-
-    .line-chart-panel {
-      background: var(--app-surface);
-      border: 1px solid var(--line-soft);
-      border-radius: 18px;
-      padding: 18px 20px;
-      box-shadow: var(--bp-shadow-card);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .line-panel-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .line-panel-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--ink-primary);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .line-panel-sub {
-      font-size: 11px;
-      color: var(--ink-muted);
-      margin-top: 2px;
-    }
-
-    .line-panel-big-num {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--ink-primary);
-      text-align: right;
-    }
-
-    .line-canvas-wrap {
-      position: relative;
-      height: 195px;
-      width: 100%;
-    }
-
-    /* GRADE 2x2 DE KPIs */
-    .kpi-2x2-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .kpi-tile {
-      background: var(--app-surface);
-      border: 1px solid var(--line-soft);
-      border-radius: 18px;
-      padding: 16px;
-      box-shadow: var(--bp-shadow-card);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-      min-height: 118px;
-    }
-
-    .kpi-tile.featured-grad {
-      background: linear-gradient(125deg, var(--hero-grad-start) 0%, var(--hero-grad-mid) 52%, var(--hero-grad-end) 100%);
-      border: none;
-      color: #ffffff;
-      box-shadow: 0 14px 28px rgba(99, 102, 241, 0.24);
-    }
-
-    .kpi-tile-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .kpi-tile-icon {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background: var(--app-surface-soft);
-      color: var(--cor-primaria);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12px;
-    }
-
-    .kpi-tile.featured-grad .kpi-tile-icon {
-      background: rgba(255, 255, 255, 0.24);
-      color: #ffffff;
-    }
-
-    .kpi-delta-txt {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--cor-sucesso);
-    }
-
-    .kpi-delta-txt.neg {
-      color: var(--bp-rose);
-    }
-
-    .kpi-tile-main {
-      font-size: 21px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-    }
-
-    .kpi-tile.featured-grad .kpi-tile-main {
-      font-size: 24px;
-      color: #ffffff;
-    }
-
-    .kpi-tile-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      font-size: 11px;
-      color: var(--ink-muted);
-    }
-
-    .kpi-tile.featured-grad .kpi-tile-bottom {
-      color: rgba(255, 255, 255, 0.88);
-    }
-
-    /* BLOCO INFERIOR: DOIS PAINÉIS DE LISTA + DONUT */
-    .bottom-two-panels {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .list-donut-card {
-      background: var(--app-surface);
-      border: 1px solid var(--line-soft);
-      border-radius: 18px;
-      padding: 18px 20px;
-      box-shadow: var(--bp-shadow-card);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .list-donut-body {
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) 152px;
-      gap: 16px;
-      align-items: center;
-    }
-
-    .mini-rank-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 11.5px;
-    }
-
-    .mini-rank-table thead th {
-      font-size: 10px;
-      font-weight: 600;
-      color: var(--ink-muted);
-      text-align: left;
-      padding: 4px 6px;
-      border-bottom: 1px solid var(--line-soft);
-    }
-
-    .mini-rank-table thead th.num,
-    .mini-rank-table tbody td.num {
-      text-align: right;
-    }
-
-    .mini-rank-table tbody td {
-      padding: 7px 6px;
-      border-bottom: 1px solid rgba(230, 233, 242, 0.55);
-      color: var(--ink-primary);
-    }
-
-    .mini-rank-row {
-      cursor: pointer;
-      transition: background 0.14s ease;
-    }
-
-    .mini-rank-row:hover {
-      background: var(--app-surface-soft);
-    }
-
-    .mini-rank-row.selected {
-      background: rgba(99, 102, 241, 0.1);
-      font-weight: 700;
-    }
-
-    .rank-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      display: inline-block;
-      margin-right: 7px;
-      vertical-align: middle;
-    }
-
-    .donut-holder {
-      position: relative;
-      width: 152px;
-      height: 152px;
-      margin: 0 auto;
-    }
-
-    .donut-center-label {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
-      text-align: center;
-    }
-
-    .donut-center-pct {
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--ink-primary);
-      line-height: 1.1;
-    }
-
-    .donut-center-sub {
-      font-size: 10px;
-      color: var(--ink-muted);
-      margin-top: 2px;
-    }
-
-    /* SEÇÃO DETALHADA (EXPANSÍVEL) */
-    .analytics-drawer-section {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    body.analytics-compact .analytics-drawer-section {
-      display: none;
-    }
-
-    .analytics-two-col {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .surface-panel {
-      background: var(--app-surface);
-      border: 1px solid var(--line-soft);
-      border-radius: 18px;
-      padding: 16px 18px;
-      box-shadow: var(--bp-shadow-card);
-    }
-
-    .panel-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .panel-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--ink-primary);
-    }
-
-    .panel-sub {
-      font-size: 11px;
-      color: var(--ink-muted);
-    }
-
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      max-height: 300px;
-      overflow-y: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 11.5px;
-    }
-
-    thead th {
-      position: sticky;
-      top: 0;
-      background: var(--app-surface-soft);
-      color: var(--ink-secondary);
-      font-size: 10.5px;
-      font-weight: 700;
-      text-align: left;
-      padding: 8px 10px;
-      border-bottom: 1px solid var(--line-soft);
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    thead th.num,
-    tbody td.num,
-    tfoot td.num {
-      text-align: right;
-    }
-
-    tbody td {
-      padding: 8px 10px;
-      border-bottom: 1px solid var(--line-soft);
-      color: var(--ink-primary);
-      white-space: nowrap;
-    }
-
-    tbody tr:hover {
-      background: var(--app-surface-soft);
-    }
-
-    tfoot td {
-      padding: 9px 10px;
-      font-weight: 800;
-      background: var(--app-surface-soft);
-      border-top: 1px solid var(--line-soft);
-    }
-
-    /* TOOLTIP & POPOVERS */
     #ellcaModernTooltip {
       position: fixed;
       z-index: 9999;
@@ -906,131 +206,32 @@
       opacity: 0;
       transform: translateY(4px);
       transition: opacity 0.14s ease, transform 0.14s ease;
-      background: #1c2033;
-      color: #ffffff;
-      border-radius: 10px;
-      padding: 8px 11px;
-      min-width: 165px;
-      max-width: 260px;
-      box-shadow: 0 12px 26px rgba(20, 23, 38, 0.25);
-      font-size: 11px;
-    }
-
-    #ellcaModernTooltip.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .tt-title { font-weight: 700; font-size: 11.5px; margin-bottom: 3px; }
-    .tt-desc { font-size: 10px; opacity: 0.78; margin-bottom: 5px; }
-    .tt-row { display: flex; justify-content: space-between; gap: 10px; font-size: 10.5px; margin: 2px 0; }
-    .tt-dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; margin-right: 5px; }
-    .tt-footer-pill { margin-top: 5px; padding-top: 4px; border-top: 1px solid rgba(255,255,255,0.14); display: flex; justify-content: space-between; font-size: 10px; }
-
-    .help-trigger-btn {
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      border: 1px solid var(--line-soft);
-      background: var(--app-surface-soft);
-      color: var(--ink-secondary);
-      font-size: 10px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: help;
-    }
-
-    #ellcaHelpPopover {
-      position: fixed;
-      z-index: 9998;
-      width: 310px;
-      max-width: calc(100vw - 24px);
-      background: var(--app-surface);
-      color: var(--ink-primary);
-      border: 1px solid var(--line-soft);
+      background: var(--input-bg);
+      border: 1px solid var(--glass-border-hover);
+      backdrop-filter: blur(18px);
       border-radius: 14px;
-      padding: 12px 14px;
-      box-shadow: 0 16px 36px rgba(30, 34, 53, 0.18);
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transition: opacity 0.14s ease, visibility 0.14s ease;
+      padding: 10px 13px;
+      min-width: 205px;
+      box-shadow: var(--shadow-glass);
+      font-size: 11.5px;
+      color: var(--text-main);
     }
+    #ellcaModernTooltip.visible { opacity: 1; transform: translateY(0); }
 
-    #ellcaHelpPopover.visible {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-    }
-
-    .hp-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
-    .hp-badge { font-size: 10px; font-weight: 800; color: var(--cor-primaria); text-transform: uppercase; }
-    .hp-close { background: none; border: none; color: var(--ink-muted); cursor: pointer; }
-    .hp-title { font-size: 13px; font-weight: 800; margin-bottom: 4px; }
-    .hp-desc { font-size: 11px; color: var(--ink-secondary); line-height: 1.45; margin-bottom: 6px; }
-    .hp-formula { padding: 6px 8px; border-radius: 8px; background: var(--app-surface-soft); font-size: 10.5px; margin-bottom: 6px; }
-    .hp-tip { font-size: 10.5px; color: var(--cor-destaque); display: flex; gap: 6px; align-items: flex-start; }
-
-    /* MODAL & DRAWER */
     .modal-backdrop,
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(20, 23, 38, 0.42);
-      backdrop-filter: blur(3px);
+      background: rgba(2, 6, 23, 0.62);
+      backdrop-filter: blur(5px);
       z-index: 9500;
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
     }
-
     .modal-backdrop.open,
-    .drawer-backdrop.open {
-      display: flex;
-    }
-
-    .guide-modal-box {
-      width: 100%;
-      max-width: 620px;
-      background: var(--app-surface);
-      color: var(--ink-primary);
-      border: 1px solid var(--line-soft);
-      border-radius: 18px;
-      padding: 18px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      box-shadow: 0 22px 48px rgba(20, 23, 38, 0.22);
-    }
-
-    .guide-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    .guide-item {
-      padding: 10px 12px;
-      border-radius: 11px;
-      background: var(--app-surface-soft);
-      border: 1px solid var(--line-soft);
-    }
-
-    .guide-item h4 {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--cor-primaria);
-      margin-bottom: 4px;
-    }
-
-    .guide-item p {
-      font-size: 11px;
-      line-height: 1.4;
-      color: var(--ink-secondary);
-    }
+    .drawer-backdrop.open { display: flex; }
 
     .side-drawer {
       position: fixed;
@@ -1038,9 +239,9 @@
       right: -300px;
       width: 285px;
       height: 100vh;
-      background: var(--app-surface);
-      color: var(--ink-primary);
-      border-left: 1px solid var(--line-soft);
+      background: var(--input-bg);
+      border-left: 1px solid var(--glass-border-hover);
+      backdrop-filter: blur(20px);
       z-index: 9600;
       padding: 18px;
       display: flex;
@@ -1048,502 +249,492 @@
       gap: 10px;
       transition: right 0.22s ease;
     }
+    .side-drawer.open { right: 0; }
 
-    .side-drawer.open {
-      right: 0;
-    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.28); border-radius: 999px; }
 
-    .portal-link-item {
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--line-soft);
-      background: var(--app-surface-soft);
-      color: var(--ink-primary);
-      text-decoration: none;
-      font-size: 12px;
+    table { width: 100%; border-collapse: collapse; }
+    th {
+      font-size: 10px;
       font-weight: 700;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .portal-link-item:hover {
-      background: var(--cor-primaria);
-      color: #ffffff;
-    }
-
-    .btn-icon-round {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: 1px solid var(--line-soft);
-      background: var(--app-surface-soft);
-      color: var(--ink-primary);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--glass-border);
       cursor: pointer;
+      white-space: nowrap;
+    }
+    td {
+      font-size: 11.5px;
+      padding: 8px 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+      white-space: nowrap;
+    }
+    tbody tr.clickable-row { cursor: pointer; }
+    tbody tr:hover { background: rgba(16, 185, 129, 0.09); }
+    tbody tr.selected { background: rgba(52, 211, 153, 0.16); font-weight: 700; }
+    tfoot td {
+      font-weight: 800;
+      border-top: 1px solid var(--glass-border-hover);
+      background: rgba(16, 185, 129, 0.10);
     }
 
-    @media (max-width: 1050px) {
-      .filters-row {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-      .top-grid-layout,
-      .bottom-two-panels,
-      .analytics-two-col {
-        grid-template-columns: 1fr;
-      }
+    .rank-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 7px;
+      vertical-align: middle;
     }
 
-    @media (max-width: 680px) {
-      body {
-        padding: 8px;
-      }
-      .workspace-container {
-        padding: 14px 14px 20px 14px;
-        border-radius: 18px;
-      }
-      .filters-row,
-      .kpi-2x2-grid,
-      .list-donut-body,
-      .guide-grid {
-        grid-template-columns: 1fr;
-      }
-      .search-pill-box {
-        width: 100%;
-      }
+    .badge-up {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.36);
+      color: var(--accent-good);
+    }
+    .badge-down {
+      background: rgba(251, 113, 133, 0.16);
+      border: 1px solid rgba(251, 113, 133, 0.36);
+      color: var(--accent-bad);
     }
   </style>
 </head>
-<body class="analytics-compact">
-  <div id="ellcaModernTooltip"></div>
-  <div id="ellcaHelpPopover" role="dialog" aria-live="polite"></div>
 
-  <!-- MODAL GUIA -->
+<body class="p-3 sm:p-5 analytics-compact">
+  <!-- Tooltip Flutuante -->
+  <div id="ellcaModernTooltip"></div>
+
+  <!-- Modal Guia -->
   <div class="modal-backdrop" id="guideModalBackdrop">
-    <div class="guide-modal-box">
-      <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:8px; border-bottom:1px solid var(--line-soft);">
+    <div class="glass-card w-full max-w-xl p-5 flex flex-col gap-3">
+      <div class="flex items-center justify-between pb-2" style="border-bottom: 1px solid var(--glass-border);">
         <div>
-          <div style="font-size:10px; font-weight:800; color:var(--cor-primaria); text-transform:uppercase;">BI Financeiro • ELLCA</div>
-          <h2 style="font-size:15px; font-weight:800;">Guia Rápido do Painel</h2>
+          <div class="text-[10px] font-extrabold uppercase tracking-wider" style="color: var(--accent-cyan);">BI Financeiro • ELLCA</div>
+          <h2 class="text-base font-extrabold">Guia Rápido do Painel</h2>
         </div>
-        <button type="button" class="btn-icon-round" id="btnCloseGuideModal"><i class="fa-solid fa-xmark"></i></button>
+        <button type="button" class="glass-pill w-8 h-8 flex items-center justify-center" id="btnCloseGuideModal">
+          <i class="fa-solid fa-xmark text-xs"></i>
+        </button>
       </div>
-      <div class="guide-grid">
-        <div class="guide-item">
-          <h4>Curva Principal</h4>
-          <p>Mostra a evolução do <strong>Realizado</strong> vs. <strong>Previsto</strong> no modo Diário, Acumulado ou Dia da Semana.</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs" style="color: var(--text-soft);">
+        <div class="p-3 rounded-xl" style="background: var(--glass-subtle); border: 1px solid var(--glass-border);">
+          <strong class="block mb-1" style="color: var(--accent-cyan);">Curva Principal</strong>
+          Acompanhe o Realizado vs. Previsto com área sombreada e bolinha luminosa percorrendo suavemente o período.
         </div>
-        <div class="guide-item">
-          <h4>KPIs Principais</h4>
-          <p>O cartão em gradiente destaca a <strong>Aderência ao Previsto</strong>, acompanhado por Realizado, Projeção Mensal e Gap.</p>
+        <div class="p-3 rounded-xl" style="background: var(--glass-subtle); border: 1px solid var(--glass-border);">
+          <strong class="block mb-1" style="color: var(--accent-cyan);">Cartão Executivo &amp; KPIs</strong>
+          Veja a meta mensal utilizada no cartão executivo e os sparklines sombreados nos indicadores de performance.
         </div>
-        <div class="guide-item">
-          <h4>Supervisores &amp; Top Equipes</h4>
-          <p>Clique em qualquer linha das tabelas inferiores para filtrar o painel e ver o percentual no gráfico rosca.</p>
+        <div class="p-3 rounded-xl" style="background: var(--glass-subtle); border: 1px solid var(--glass-border);">
+          <strong class="block mb-1" style="color: var(--accent-cyan);">Supervisores &amp; Top Equipes</strong>
+          Clique em uma linha da tabela de supervisores para filtrar todo o painel e atualizar as roscas.
         </div>
-        <div class="guide-item">
-          <h4>Detalhes &amp; Relatório A4</h4>
-          <p>Expanda <strong>Detalhes</strong> para tabela completa e gráficos extras, ou clique em <strong>Relatório A4</strong> para impressão.</p>
+        <div class="p-3 rounded-xl" style="background: var(--glass-subtle); border: 1px solid var(--glass-border);">
+          <strong class="block mb-1" style="color: var(--accent-cyan);">Detalhes &amp; Relatório A4</strong>
+          Expanda <strong>Detalhes</strong> para ver a tabela completa e gráficos extras, ou clique em <strong>Relatório A4</strong>.
         </div>
       </div>
-      <div style="display:flex; justify-content:flex-end;">
-        <button type="button" class="soft-action-btn" id="btnOkGuideModal" style="background:var(--cor-primaria); color:#fff; border-color:var(--cor-primaria);">Entendi</button>
+      <div class="flex justify-end">
+        <button type="button" class="glass-pill active px-4 py-1.5 text-xs font-bold" id="btnOkGuideModal">Entendi</button>
       </div>
     </div>
   </div>
 
+  <!-- Drawer Módulos -->
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="side-drawer" id="portalDrawer" aria-label="Módulos ELLCA">
-    <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:10px; border-bottom:1px solid var(--line-soft);">
-      <strong style="font-size:13.5px;">Módulos ELLCA</strong>
-      <button type="button" class="btn-icon-round" id="btnClosePortalDrawer"><i class="fa-solid fa-xmark"></i></button>
+    <div class="flex items-center justify-between pb-2" style="border-bottom: 1px solid var(--glass-border);">
+      <strong class="text-sm">Módulos ELLCA</strong>
+      <button type="button" class="glass-pill w-8 h-8 flex items-center justify-center" id="btnClosePortalDrawer">
+        <i class="fa-solid fa-xmark text-xs"></i>
+      </button>
     </div>
-    <a href="../home/home.html" class="portal-link-item"><span><i class="fa-solid fa-house" style="margin-right:8px;"></i>Home</span><i class="fa-solid fa-chevron-right"></i></a>
-    <a href="../portal-dashboards/programacao.html" class="portal-link-item"><span><i class="fa-solid fa-calendar-check" style="margin-right:8px;"></i>Programação</span><i class="fa-solid fa-chevron-right"></i></a>
-    <a href="../portal-dashboards/producao.html" class="portal-link-item"><span><i class="fa-solid fa-file-invoice" style="margin-right:8px;"></i>Ordem de Serviço</span><i class="fa-solid fa-chevron-right"></i></a>
-    <a href="../portal-dashboards/faturamento.html" class="portal-link-item"><span><i class="fa-solid fa-coins" style="margin-right:8px;"></i>Faturamento</span><i class="fa-solid fa-chevron-right"></i></a>
-    <a href="../supervisao/supervisao.html" class="portal-link-item"><span><i class="fa-solid fa-user-tie" style="margin-right:8px;"></i>Supervisores</span><i class="fa-solid fa-chevron-right"></i></a>
-    <a href="../gerencia/gerencia.html" class="portal-link-item"><span><i class="fa-solid fa-crown" style="margin-right:8px;"></i>Gerencial</span><i class="fa-solid fa-chevron-right"></i></a>
+    <a href="../home/home.html" class="glass-pill px-3.5 py-2.5 text-xs font-bold flex items-center justify-between no-underline"><span><i class="fa-solid fa-house mr-2"></i>Home</span><i class="fa-solid fa-chevron-right text-[10px]"></i></a>
+    <a href="../portal-dashboards/programacao.html" class="glass-pill px-3.5 py-2.5 text-xs font-bold flex items-center justify-between no-underline"><span><i class="fa-solid fa-calendar-check mr-2"></i>Programação</span><i class="fa-solid fa-chevron-right text-[10px]"></i></a>
+    <a href="../portal-dashboards/producao.html" class="glass-pill px-3.5 py-2.5 text-xs font-bold flex items-center justify-between no-underline"><span><i class="fa-solid fa-file-invoice mr-2"></i>Ordem de Serviço</span><i class="fa-solid fa-chevron-right text-[10px]"></i></a>
+    <a href="../portal-dashboards/faturamento.html" class="glass-pill px-3.5 py-2.5 text-xs font-bold flex items-center justify-between no-underline"><span><i class="fa-solid fa-coins mr-2"></i>Faturamento</span><i class="fa-solid fa-chevron-right text-[10px]"></i></a>
+    <a href="../supervisao/supervisao.html" class="glass-pill px-3.5 py-2.5 text-xs font-bold flex items-center justify-between no-underline"><span><i class="fa-solid fa-user-tie mr-2"></i>Supervisores</span><i class="fa-solid fa-chevron-right text-[10px]"></i></a>
+    <a href="../gerencia/gerencia.html" class="glass-pill px-3.5 py-2.5 text-xs font-bold flex items-center justify-between no-underline"><span><i class="fa-solid fa-crown mr-2"></i>Gerencial</span><i class="fa-solid fa-chevron-right text-[10px]"></i></a>
   </aside>
 
-  <div class="workspace-container">
-    <!-- NAVEGAÇÃO SUPERIOR (SEM BARRA LATERAL) -->
-    <header class="top-nav-header">
-      <div class="brand-left">
-        <a href="home.html" class="brand-logo-box" title="ELLCA">
-          <img src="../logo_ellca.png" alt="ELLCA"
-               onload="this.style.display='block'; this.nextElementSibling.style.display='none';"
-               onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
-          <span style="display:none;">ELLCA</span>
-        </a>
+  <div class="workspace-container max-w-[1480px] mx-auto flex flex-col gap-4">
 
-        <nav class="top-nav-links" aria-label="Navegação principal">
-          <button type="button" class="top-nav-btn active" id="navBtnOverview">
-            <i class="fa-solid fa-chart-line"></i> Overview
-          </button>
-          <button type="button" class="top-nav-btn" id="navBtnDetails">
-            <i class="fa-solid fa-table"></i> Detalhes
-          </button>
-          <button type="button" class="top-nav-btn" id="navBtnReport">
-            <i class="fa-solid fa-file-pdf"></i> Relatório A4
-          </button>
-          <button type="button" class="top-nav-btn" id="navBtnGuide">
-            <i class="fa-regular fa-circle-question"></i> Guia
-          </button>
-          <button type="button" class="top-nav-btn" id="navBtnPortal">
-            <i class="fa-solid fa-grip"></i> Módulos
-          </button>
-        </nav>
+    <!-- 1. TOPO -->
+    <header class="glass-card px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="home.html" class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 shadow-lg no-underline transition-transform hover:scale-105"
+           style="background: linear-gradient(135deg, #10b981, #2563eb, #f8fafc);">
+          <i class="fa-solid fa-bolt text-sm" style="color:#030706;"></i>
+        </a>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-extrabold tracking-tight leading-snug">
+            Painel Executivo de Faturamento Gerencial &amp; Projeção de Receita — ELLCA
+          </h1>
+          <div class="flex items-center gap-2 text-[10.5px] flex-wrap" style="color: var(--text-muted);">
+            <span id="liveStatusTxt">Previsto vs. Realizado · Metas Mensais · Ritmo Diário</span>
+            <span class="opacity-40">•</span>
+            <span class="inline-flex items-center gap-1 font-semibold" style="color: var(--accent-cyan);">
+              <i class="fa-regular fa-clock text-[10px]"></i>
+              <span id="liveClockTxt">--:--</span>
+            </span>
+          </div>
+        </div>
       </div>
 
-      <div class="header-right-controls">
-        <div class="search-pill-box">
-          <i class="fa-solid fa-magnifying-glass"></i>
-          <input type="text" id="buscaRapida" class="search-pill-input" placeholder="Buscar equipe, supervisor..." />
-        </div>
-
-        <button type="button" class="icon-square-btn" id="btnToggleTheme" title="Alternar Tema">
-          <i class="fa-solid fa-circle-half-stroke"></i>
+      <div class="flex items-center gap-2 flex-wrap">
+        <button type="button" class="glass-pill px-3 py-1.5 text-[11px] font-bold flex items-center gap-1.5" id="navBtnOverview">
+          <i class="fa-solid fa-chart-line text-[10px]"></i> Visão Geral
         </button>
-
-        <button type="button" class="icon-square-btn" id="btnToggleFullscreen" title="Tela Cheia">
-          <i class="fa-solid fa-expand" id="iconToggleFullscreen"></i>
+        <button type="button" class="glass-pill px-3 py-1.5 text-[11px] font-bold flex items-center gap-1.5" id="navBtnDetails">
+          <i class="fa-solid fa-table-list text-[10px]"></i> Detalhes
         </button>
-
-        <div class="user-profile-chip" title="Rodrigo Lopes">
-          <span class="user-avatar-circle">RL</span>
-          <span>Gerência</span>
-        </div>
+        <button type="button" class="glass-pill px-3 py-1.5 text-[11px] font-bold flex items-center gap-1.5" id="navBtnGuide">
+          <i class="fa-solid fa-circle-question text-[10px]"></i> Guia
+        </button>
+        <button type="button" class="glass-pill px-3 py-1.5 text-[11px] font-bold flex items-center gap-1.5" id="navBtnPortal">
+          <i class="fa-solid fa-grip text-[10px]"></i> Módulos
+        </button>
+        <button type="button" class="glass-pill active px-3.5 py-1.5 text-[11px] font-bold flex items-center gap-1.5" id="navBtnReport">
+          <i class="fa-solid fa-file-pdf text-[10px]"></i> Relatório A4
+        </button>
+        <button type="button" class="glass-pill w-8 h-8 flex items-center justify-center" id="btnToggleTheme" title="Alternar tema">
+          <i class="fa-solid fa-sun text-xs" id="iconTheme"></i>
+        </button>
+        <button type="button" class="glass-pill w-8 h-8 flex items-center justify-center" id="btnToggleFullscreen" title="Tela cheia">
+          <i class="fa-solid fa-expand text-xs" id="iconToggleFullscreen"></i>
+        </button>
       </div>
     </header>
 
-    <!-- TÍTULO DA PÁGINA + ABAS DE MODO DA CURVA -->
-    <div class="section-title-strip">
-      <div class="page-main-heading">
-        <span>Faturamento Gerencial</span>
-        <button type="button" class="help-trigger-btn" data-help="overview" aria-label="Ajuda">?</button>
-      </div>
-
-      <div class="period-pills-bar" role="tablist" aria-label="Visualização da curva">
-        <button type="button" class="period-pill-btn active" data-serie="diario">Diário</button>
-        <button type="button" class="period-pill-btn" data-serie="acumulado">Acumulado</button>
-        <button type="button" class="period-pill-btn" data-serie="diaSemana">Dia Semana</button>
-        <button type="button" class="period-pill-btn" id="btnToggleRotulos" title="Exibir valores nos pontos">Rótulos</button>
-      </div>
-    </div>
-
-    <!-- BARRA DE FILTROS & AÇÕES -->
-    <section class="filter-toolbar">
-      <div class="filters-row">
-        <div class="filter-field" data-ms-field="processo">
-          <label>Processo</label>
-          <button type="button" class="multi-select-trigger" id="msTrigger_processo">
-            <span id="msLabel_processo">Todos</span>
-            <i class="fa-solid fa-chevron-down" style="font-size:10px; color:var(--ink-muted);"></i>
+    <!-- 2. BARRA DE FILTROS -->
+    <section class="glass-card p-3 sm:p-3.5 flex flex-wrap items-center justify-between gap-2.5 z-40">
+      <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[260px]">
+        <div class="relative min-w-[140px]">
+          <button type="button" class="glass-input w-full px-3 py-1.5 text-xs font-semibold flex items-center justify-between gap-2" id="msTrigger_processo">
+            <span class="truncate" id="msLabel_processo">Processos</span>
+            <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
           </button>
-          <div class="multi-select-dropdown" id="msDropdown_processo">
-            <div class="multi-select-actions">
-              <button type="button" class="multi-select-mini-btn" data-ms-all="processo">Todas</button>
-              <button type="button" class="multi-select-mini-btn uncheck" data-ms-none="processo">Limpar</button>
+          <div class="ms-dropdown" id="msDropdown_processo">
+            <div class="flex justify-between px-1 pb-1.5 mb-1 border-b border-slate-500/20 text-[10px] font-bold">
+              <button type="button" data-ms-all="processo" style="color:var(--accent-cyan);">Todos</button>
+              <button type="button" data-ms-none="processo" style="color:var(--text-muted);">Limpar</button>
             </div>
-            <div class="multi-select-list" id="msList_processo"></div>
+            <div class="max-h-44 overflow-y-auto flex flex-col gap-0.5" id="msList_processo"></div>
           </div>
         </div>
 
-        <div class="filter-field" data-ms-field="ano">
-          <label>Ano</label>
-          <button type="button" class="multi-select-trigger" id="msTrigger_ano">
-            <span id="msLabel_ano">Todos</span>
-            <i class="fa-solid fa-chevron-down" style="font-size:10px; color:var(--ink-muted);"></i>
+        <div class="relative min-w-[100px]">
+          <button type="button" class="glass-input w-full px-3 py-1.5 text-xs font-semibold flex items-center justify-between gap-2" id="msTrigger_ano">
+            <span class="truncate" id="msLabel_ano">Ano</span>
+            <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
           </button>
-          <div class="multi-select-dropdown" id="msDropdown_ano">
-            <div class="multi-select-actions">
-              <button type="button" class="multi-select-mini-btn" data-ms-all="ano">Todas</button>
-              <button type="button" class="multi-select-mini-btn uncheck" data-ms-none="ano">Limpar</button>
+          <div class="ms-dropdown" id="msDropdown_ano">
+            <div class="flex justify-between px-1 pb-1.5 mb-1 border-b border-slate-500/20 text-[10px] font-bold">
+              <button type="button" data-ms-all="ano" style="color:var(--accent-cyan);">Todos</button>
+              <button type="button" data-ms-none="ano" style="color:var(--text-muted);">Limpar</button>
             </div>
-            <div class="multi-select-list" id="msList_ano"></div>
+            <div class="max-h-44 overflow-y-auto flex flex-col gap-0.5" id="msList_ano"></div>
           </div>
         </div>
 
-        <div class="filter-field" data-ms-field="mes">
-          <label>Mês</label>
-          <button type="button" class="multi-select-trigger" id="msTrigger_mes">
-            <span id="msLabel_mes">Todos</span>
-            <i class="fa-solid fa-chevron-down" style="font-size:10px; color:var(--ink-muted);"></i>
+        <div class="relative min-w-[125px]">
+          <button type="button" class="glass-input w-full px-3 py-1.5 text-xs font-semibold flex items-center justify-between gap-2" id="msTrigger_mes">
+            <span class="truncate" id="msLabel_mes">Mês</span>
+            <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
           </button>
-          <div class="multi-select-dropdown" id="msDropdown_mes">
-            <div class="multi-select-actions">
-              <button type="button" class="multi-select-mini-btn" data-ms-all="mes">Todas</button>
-              <button type="button" class="multi-select-mini-btn uncheck" data-ms-none="mes">Limpar</button>
+          <div class="ms-dropdown" id="msDropdown_mes">
+            <div class="flex justify-between px-1 pb-1.5 mb-1 border-b border-slate-500/20 text-[10px] font-bold">
+              <button type="button" data-ms-all="mes" style="color:var(--accent-cyan);">Todos</button>
+              <button type="button" data-ms-none="mes" style="color:var(--text-muted);">Limpar</button>
             </div>
-            <div class="multi-select-list" id="msList_mes"></div>
+            <div class="max-h-44 overflow-y-auto flex flex-col gap-0.5" id="msList_mes"></div>
           </div>
         </div>
 
-        <div class="filter-field" data-ms-field="data">
-          <label>Datas</label>
-          <button type="button" class="multi-select-trigger" id="msTrigger_data">
-            <span id="msLabel_data">Todas</span>
-            <i class="fa-solid fa-chevron-down" style="font-size:10px; color:var(--ink-muted);"></i>
+        <div class="relative min-w-[130px]">
+          <button type="button" class="glass-input w-full px-3 py-1.5 text-xs font-semibold flex items-center justify-between gap-2" id="msTrigger_data">
+            <span class="truncate" id="msLabel_data">Datas</span>
+            <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
           </button>
-          <div class="multi-select-dropdown" id="msDropdown_data">
-            <div class="multi-select-actions">
-              <button type="button" class="multi-select-mini-btn" data-ms-all="data">Todas</button>
-              <button type="button" class="multi-select-mini-btn uncheck" data-ms-none="data">Limpar</button>
+          <div class="ms-dropdown" id="msDropdown_data">
+            <div class="flex justify-between px-1 pb-1.5 mb-1 border-b border-slate-500/20 text-[10px] font-bold">
+              <button type="button" data-ms-all="data" style="color:var(--accent-cyan);">Todas</button>
+              <button type="button" data-ms-none="data" style="color:var(--text-muted);">Limpar</button>
             </div>
-            <div class="multi-select-list" id="msList_data"></div>
+            <div class="max-h-44 overflow-y-auto flex flex-col gap-0.5" id="msList_data"></div>
           </div>
         </div>
 
-        <div class="filter-field" data-ms-field="supervisor">
-          <label>Supervisor</label>
-          <button type="button" class="multi-select-trigger" id="msTrigger_supervisor">
-            <span id="msLabel_supervisor">Todos</span>
-            <i class="fa-solid fa-chevron-down" style="font-size:10px; color:var(--ink-muted);"></i>
+        <div class="relative min-w-[140px]">
+          <button type="button" class="glass-input w-full px-3 py-1.5 text-xs font-semibold flex items-center justify-between gap-2" id="msTrigger_supervisor">
+            <span class="truncate" id="msLabel_supervisor">Supervisores</span>
+            <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
           </button>
-          <div class="multi-select-dropdown" id="msDropdown_supervisor">
-            <div class="multi-select-actions">
-              <button type="button" class="multi-select-mini-btn" data-ms-all="supervisor">Todas</button>
-              <button type="button" class="multi-select-mini-btn uncheck" data-ms-none="supervisor">Limpar</button>
+          <div class="ms-dropdown" id="msDropdown_supervisor">
+            <div class="flex justify-between px-1 pb-1.5 mb-1 border-b border-slate-500/20 text-[10px] font-bold">
+              <button type="button" data-ms-all="supervisor" style="color:var(--accent-cyan);">Todos</button>
+              <button type="button" data-ms-none="supervisor" style="color:var(--text-muted);">Limpar</button>
             </div>
-            <div class="multi-select-list" id="msList_supervisor"></div>
+            <div class="max-h-44 overflow-y-auto flex flex-col gap-0.5" id="msList_supervisor"></div>
           </div>
         </div>
 
-        <div class="filter-field" data-ms-field="tipo">
-          <label>Tipo Equipe</label>
-          <button type="button" class="multi-select-trigger" id="msTrigger_tipo">
-            <span id="msLabel_tipo">Todos</span>
-            <i class="fa-solid fa-chevron-down" style="font-size:10px; color:var(--ink-muted);"></i>
+        <div class="relative min-w-[115px]">
+          <button type="button" class="glass-input w-full px-3 py-1.5 text-xs font-semibold flex items-center justify-between gap-2" id="msTrigger_tipo">
+            <span class="truncate" id="msLabel_tipo">Tipos</span>
+            <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
           </button>
-          <div class="multi-select-dropdown" id="msDropdown_tipo">
-            <div class="multi-select-actions">
-              <button type="button" class="multi-select-mini-btn" data-ms-all="tipo">Todas</button>
-              <button type="button" class="multi-select-mini-btn uncheck" data-ms-none="tipo">Limpar</button>
+          <div class="ms-dropdown" id="msDropdown_tipo">
+            <div class="flex justify-between px-1 pb-1.5 mb-1 border-b border-slate-500/20 text-[10px] font-bold">
+              <button type="button" data-ms-all="tipo" style="color:var(--accent-cyan);">Todos</button>
+              <button type="button" data-ms-none="tipo" style="color:var(--text-muted);">Limpar</button>
             </div>
-            <div class="multi-select-list" id="msList_tipo"></div>
+            <div class="max-h-44 overflow-y-auto flex flex-col gap-0.5" id="msList_tipo"></div>
           </div>
+        </div>
+
+        <div class="relative flex-1 min-w-[160px] max-w-[240px]">
+          <i class="fa-solid fa-magnifying-glass text-[10px] absolute left-3 top-1/2 -translate-y-1/2 opacity-50"></i>
+          <input type="text" id="buscaRapida" placeholder="Buscar equipe..." class="glass-input w-full pl-8 pr-3 py-1.5 text-xs" />
         </div>
       </div>
 
-      <div class="actions-meta-row">
-        <div class="action-pills-group">
-          <button type="button" class="soft-action-btn" id="btnToggleAnalytics">
-            <i class="fa-solid fa-table-cells"></i> <span id="txtToggleAnalytics">Detalhes</span>
-          </button>
-          <button type="button" class="soft-action-btn" id="btnGerarRelatorioExec">
-            <i class="fa-solid fa-file-pdf"></i> Relatório A4
-          </button>
-          <button type="button" class="soft-action-btn" id="btnBaixarPlanilha">
-            <i class="fa-solid fa-file-csv"></i> CSV
-          </button>
-          <button type="button" class="soft-action-btn" id="btnAtualizarDados">
-            <i class="fa-solid fa-rotate"></i> Atualizar
-          </button>
-          <button type="button" class="soft-action-btn" id="btnLimparFiltros">
-            <i class="fa-solid fa-filter-circle-xmark"></i> Limpar
-          </button>
-          <a href="https://docs.google.com/spreadsheets/d/1ubU0AoJJBgZ0gxreF0_XSK_-AhYgz003id5Vg1AMbpk/edit?gid=0#gid=0"
-             id="linkEditarPlanilha" target="_blank" rel="noopener noreferrer" class="soft-action-btn">
-            <i class="fa-solid fa-pen-to-square"></i> Planilha
-          </a>
-        </div>
-
-        <div class="meta-pills-right tabular">
-          <span class="status-chip" id="badgeDiasUteis">22d úteis</span>
-          <span class="status-chip" id="badgeDiasTrabalhados">0d trab.</span>
-          <span class="status-chip live" id="liveClockBadge">
-            <i class="fa-solid fa-circle" style="font-size:6px;"></i>
-            <span id="liveClockTxt">--:--</span>
-          </span>
-        </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="text-[10.5px] font-bold px-2.5 py-1 rounded-full" style="background:var(--glass-subtle); border:1px solid var(--glass-border); color:var(--text-soft);" id="badgeDiasUteis">22d úteis</span>
+        <span class="text-[10.5px] font-bold px-2.5 py-1 rounded-full" style="background:rgba(16,185,129,0.14); border:1px solid rgba(52,211,153,0.3); color:var(--accent-cyan);" id="badgeDiasTrabalhados">0d trab.</span>
+        <button type="button" class="glass-pill px-2.5 py-1.5 text-[11px] font-bold" id="btnLimparFiltros" title="Limpar filtros">
+          <i class="fa-solid fa-filter-circle-xmark"></i>
+        </button>
+        <button type="button" class="glass-pill px-3 py-1.5 text-[11px] font-bold" id="btnBaixarPlanilha" title="Exportar CSV">
+          <i class="fa-solid fa-download mr-1"></i> CSV
+        </button>
+        <button type="button" class="glass-pill active px-3 py-1.5 text-[11px] font-bold" id="btnAtualizarDados">
+          <i class="fa-solid fa-rotate mr-1"></i> Atualizar
+        </button>
       </div>
     </section>
 
-    <!-- BLOCO SUPERIOR: GRÁFICO DE LINHA + 4 KPIs (COM 1 CARD GRADIENTE) -->
-    <section class="top-grid-layout tabular">
-      <div class="line-chart-panel">
-        <div class="line-panel-head">
+    <!-- 3. BLOCO SUPERIOR: GRÁFICO PRINCIPAL + CARTÃO EXECUTIVO & GRADE 2x2 DE KPIs -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 tabular items-stretch">
+      <!-- Gráfico Principal -->
+      <div class="glass-card p-5 lg:col-span-7 flex flex-col justify-between gap-3">
+        <div class="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <div class="line-panel-title">Realizado vs. Previsto</div>
-            <div class="line-panel-sub" id="subLinhaInfo">Ritmo no período selecionado</div>
+            <div class="text-[10.5px] font-bold uppercase tracking-widest mb-1" style="color: var(--accent-cyan);">
+              Realizado vs. Previsto
+            </div>
+            <div class="text-2xl sm:text-3xl font-extrabold tracking-tight" id="kpiRealizadoTopo">R$ 0,00</div>
+            <div class="text-[11px] mt-0.5" style="color: var(--text-muted);" id="subLinhaInfo">0 dias trabalhados · 0 equipes</div>
           </div>
-          <div class="line-panel-big-num" id="kpiRealizadoTopo">R$ 0</div>
+
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <button type="button" class="glass-pill active px-3 py-1 text-[11px] font-bold" data-serie="diario">Diário</button>
+            <button type="button" class="glass-pill px-3 py-1 text-[11px] font-bold" data-serie="acumulado">Acumulado</button>
+            <button type="button" class="glass-pill px-3 py-1 text-[11px] font-bold" data-serie="diaSemana">Semana</button>
+            <button type="button" class="glass-pill px-2.5 py-1 text-[11px] font-bold active" id="btnToggleRotulos" title="Mostrar/Ocultar rótulos">
+              <i class="fa-solid fa-tag"></i>
+            </button>
+            <button type="button" class="glass-pill px-3 py-1 text-[11px] font-bold" id="btnToggleAnalytics">
+              <i class="fa-solid fa-chart-column mr-1"></i> <span id="txtToggleAnalytics">Detalhes</span>
+            </button>
+          </div>
         </div>
-        <div class="line-canvas-wrap">
+
+        <div class="relative flex-1 min-h-[300px] w-full">
           <canvas id="chartFaturamentoPrincipal"></canvas>
         </div>
       </div>
 
-      <div class="kpi-2x2-grid">
-        <div class="kpi-tile featured-grad">
-          <div class="kpi-tile-top">
-            <span class="kpi-tile-icon"><i class="fa-solid fa-bullseye"></i></span>
-            <span style="font-size:10.5px; font-weight:700; opacity:0.92;">Aderência</span>
+      <!-- Coluna Direita: Cartão de Crédito Executivo + KPIs 2x2 -->
+      <div class="lg:col-span-5 flex flex-col gap-3.5 justify-between">
+        <!-- Cartão de Crédito Executivo -->
+        <div class="exec-credit-card">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2.5">
+              <div class="card-chip"></div>
+              <div>
+                <div class="text-[10px] uppercase tracking-widest opacity-70">Cartão Corporativo</div>
+                <div class="text-xs font-extrabold tracking-wide">ELLCA • BLACK PANTHER</div>
+              </div>
+            </div>
+            <i class="fa-solid fa-wifi rotate-90 text-sm opacity-60"></i>
           </div>
-          <div class="kpi-tile-main" id="kpiAderenciaGrad">0,0%</div>
-          <div class="kpi-tile-bottom">
-            <span>Meta mensal atingida</span>
-            <strong id="kpiPctMetaGrad">0%</strong>
+
+          <div class="font-mono text-sm tracking-[0.2em] opacity-90 mb-3">•••• &nbsp;•••• &nbsp;•••• &nbsp;2026</div>
+
+          <div class="grid grid-cols-2 gap-3 text-xs mb-2.5">
+            <div>
+              <div class="text-[10px] opacity-65">Meta Mensal (Limite)</div>
+              <div class="font-extrabold text-sm" id="ccMetaValor">R$ 0,00</div>
+            </div>
+            <div class="text-right">
+              <div class="text-[10px] opacity-65">Faturado (Utilizado)</div>
+              <div class="font-extrabold text-sm" style="color:#34d399;" id="ccRealValor">R$ 0,00</div>
+            </div>
+          </div>
+
+          <div class="w-full h-1.5 rounded-full overflow-hidden" style="background:rgba(255,255,255,0.12);">
+            <div id="ccProgressBar" class="h-full rounded-full transition-all duration-500" style="width:0%; background:linear-gradient(90deg, #10b981, #60a5fa);"></div>
           </div>
         </div>
 
-        <div class="kpi-tile">
-          <div class="kpi-tile-top">
-            <span class="kpi-tile-icon"><i class="fa-solid fa-calendar-check"></i></span>
-            <span class="kpi-delta-txt" id="subDiasTrabBadge">0d trab.</span>
+        <!-- Grade 2x2 de KPIs com Sparklines Sombreados -->
+        <div class="grid grid-cols-2 gap-3">
+          <!-- KPI 1: Aderência em gradiente -->
+          <div class="glass-card kpi-featured-grad p-4 flex flex-col justify-between min-h-[126px]">
+            <div class="flex items-center justify-between text-[11px] font-bold opacity-90">
+              <span>Aderência</span>
+              <span id="kpiPctMetaGrad">0% meta</span>
+            </div>
+            <div class="text-2xl sm:text-3xl font-extrabold tracking-tight my-1" id="kpiAderenciaGrad">0,0%</div>
+            <div class="text-[10.5px] opacity-85" id="resumoRitmoCurto">No ritmo</div>
           </div>
-          <div class="kpi-tile-main" id="kpiPrevisto">R$ 0</div>
-          <div class="kpi-tile-bottom">
-            <span>Previsto no período</span>
-            <span id="kpiMetaMensalCurto">Meta: R$ 0</span>
-          </div>
-        </div>
 
-        <div class="kpi-tile">
-          <div class="kpi-tile-top">
-            <span class="kpi-tile-icon"><i class="fa-solid fa-coins"></i></span>
-            <span class="kpi-delta-txt" id="subFatEqDia">R$ 0/eq/d</span>
+          <!-- KPI 2: Previsto -->
+          <div class="glass-card p-4 flex flex-col justify-between min-h-[126px]">
+            <div class="flex items-center justify-between text-[11px] font-semibold" style="color:var(--text-muted);">
+              <span>Previsto</span>
+              <span class="text-[10px]" id="subDiasTrabBadge">0d trab.</span>
+            </div>
+            <div class="text-lg font-extrabold tracking-tight" id="kpiPrevisto">R$ 0</div>
+            <div class="sparkline-box"><canvas id="sparkPrevisto"></canvas></div>
+            <div class="text-[10px]" style="color:var(--text-muted);" id="kpiMetaMensalCurto">Meta: R$ 0</div>
           </div>
-          <div class="kpi-tile-main" id="kpiRealizado">R$ 0</div>
-          <div class="kpi-tile-bottom">
-            <span>Faturamento realizado</span>
-            <span id="subQtdEquipes">0 equipes</span>
-          </div>
-        </div>
 
-        <div class="kpi-tile">
-          <div class="kpi-tile-top">
-            <span class="kpi-tile-icon"><i class="fa-solid fa-arrow-trend-up"></i></span>
-            <span class="kpi-delta-txt" id="kpiGapBadge">Gap R$ 0</span>
+          <!-- KPI 3: Realizado -->
+          <div class="glass-card p-4 flex flex-col justify-between min-h-[126px]">
+            <div class="flex items-center justify-between text-[11px] font-semibold" style="color:var(--text-muted);">
+              <span>Realizado</span>
+              <span class="text-[10px]" id="subQtdEquipes">0 equipes</span>
+            </div>
+            <div class="text-lg font-extrabold tracking-tight" style="color:var(--accent-cyan);" id="kpiRealizado">R$ 0</div>
+            <div class="sparkline-box"><canvas id="sparkRealizado"></canvas></div>
+            <div class="text-[10px]" style="color:var(--text-muted);" id="subFatEqDia">R$ 0/eq/d</div>
           </div>
-          <div class="kpi-tile-main" id="kpiProjecaoMensal">R$ 0</div>
-          <div class="kpi-tile-bottom">
-            <span>Projeção mensal</span>
-            <span id="kpiProjecaoPct">0% meta</span>
+
+          <!-- KPI 4: Projeção & Gap -->
+          <div class="glass-card p-4 flex flex-col justify-between min-h-[126px]">
+            <div class="flex items-center justify-between text-[11px] font-semibold" style="color:var(--text-muted);">
+              <span>Projeção</span>
+              <span class="text-[10px] font-bold" style="color:var(--accent-cyan);" id="kpiProjecaoPct">0% meta</span>
+            </div>
+            <div class="flex items-center justify-between gap-1">
+              <div class="text-lg font-extrabold tracking-tight" id="kpiProjecaoMensal">R$ 0</div>
+              <span id="kpiGapBadge" class="badge-up px-2 py-0.5 rounded-full text-[10px] font-bold">R$ 0</span>
+            </div>
+            <div class="sparkline-box"><canvas id="sparkProjecao"></canvas></div>
+            <div class="text-[10px]" style="color:var(--text-muted);">Ritmo projetado</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- BLOCO INFERIOR: 2 CARDS COM TABELA COMPACTA + ROSCA -->
-    <section class="bottom-two-panels tabular">
-      <div class="list-donut-card">
-        <div class="panel-head" style="margin-bottom:4px;">
+    <!-- 4. BLOCO DE PARTICIPAÇÃO: SUPERVISORES & TOP EQUIPES -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-4 tabular">
+      <!-- Supervisores -->
+      <div class="glass-card p-5 flex flex-col gap-3">
+        <div class="flex items-center justify-between">
           <div>
-            <div class="panel-title">Participação por Supervisor</div>
-            <div class="panel-sub">Clique em uma linha para filtrar</div>
+            <h2 class="text-sm font-bold">Participação por Supervisor</h2>
+            <p class="text-[11px]" style="color:var(--text-muted);">Clique em uma linha para filtrar o painel</p>
           </div>
-          <button type="button" class="soft-action-btn" id="btnLimparSupFiltro" style="height:25px; padding:0 8px; font-size:10.5px;">Todos</button>
+          <button type="button" class="glass-pill px-3 py-1 text-[10.5px] font-bold" id="btnLimparSupFiltro">Todos</button>
         </div>
 
-        <div class="list-donut-body">
-          <table class="mini-rank-table">
-            <thead>
-              <tr>
-                <th>Supervisor</th>
-                <th class="num">Realizado</th>
-                <th class="num">%</th>
-              </tr>
-            </thead>
-            <tbody id="tbodySupervisoresMini"></tbody>
-          </table>
-
-          <div class="donut-holder">
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+          <div class="sm:col-span-7 overflow-x-auto">
+            <table>
+              <thead>
+                <tr>
+                  <th class="text-left">Supervisor</th>
+                  <th class="text-right">Realizado</th>
+                  <th class="text-right">%</th>
+                </tr>
+              </thead>
+              <tbody id="tbodySupervisoresMini"></tbody>
+            </table>
+          </div>
+          <div class="sm:col-span-5 relative h-[180px]">
             <canvas id="chartDonutSupervisores"></canvas>
-            <div class="donut-center-label">
-              <div class="donut-center-pct" id="donutSupPct">0%</div>
-              <div class="donut-center-sub" id="donutSupNome">Geral</div>
+            <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+              <div class="text-lg font-extrabold" id="donutSupPct">0%</div>
+              <div class="text-[10px]" style="color:var(--text-muted);" id="donutSupNome">Geral</div>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="list-donut-card">
-        <div class="panel-head" style="margin-bottom:4px;">
-          <div>
-            <div class="panel-title">Top Equipes no Período</div>
-            <div class="panel-sub">Destaque de receita e aderência</div>
-          </div>
-          <span class="panel-sub" id="resumoRitmoCurto">No ritmo</span>
+      <!-- Top Equipes -->
+      <div class="glass-card p-5 flex flex-col gap-3">
+        <div>
+          <h2 class="text-sm font-bold">Top Equipes</h2>
+          <p class="text-[11px]" style="color:var(--text-muted);">Maiores receitas realizadas no período</p>
         </div>
 
-        <div class="list-donut-body">
-          <table class="mini-rank-table">
-            <thead>
-              <tr>
-                <th>Equipe</th>
-                <th class="num">Realizado</th>
-                <th class="num">Ader.</th>
-              </tr>
-            </thead>
-            <tbody id="tbodyEquipesMini"></tbody>
-          </table>
-
-          <div class="donut-holder">
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+          <div class="sm:col-span-7 overflow-x-auto">
+            <table>
+              <thead>
+                <tr>
+                  <th class="text-left">Equipe</th>
+                  <th class="text-right">Realizado</th>
+                  <th class="text-right">Ader.</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyEquipesMini"></tbody>
+            </table>
+          </div>
+          <div class="sm:col-span-5 relative h-[180px]">
             <canvas id="chartDonutEquipes"></canvas>
-            <div class="donut-center-label">
-              <div class="donut-center-pct" id="donutEqPct">0%</div>
-              <div class="donut-center-sub" id="donutEqNome">Top 5</div>
+            <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+              <div class="text-lg font-extrabold" id="donutEqPct">0%</div>
+              <div class="text-[10px]" style="color:var(--text-muted);" id="donutEqNome">Top Equipes</div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SEÇÃO ANALÍTICA EXPANSÍVEL -->
-    <section class="analytics-drawer-section tabular" id="analyticsSection">
-      <div class="analytics-two-col">
-        <div class="surface-panel">
-          <div class="panel-head">
-            <div>
-              <div class="panel-title">Previsto x Realizado por Supervisor</div>
-              <div class="panel-sub">Comparativo de ritmo</div>
-            </div>
-            <button type="button" class="help-trigger-btn" data-help="supcomp">?</button>
-          </div>
-          <div style="height:200px;">
-            <canvas id="chartSupComparativo"></canvas>
-          </div>
+    <!-- 5. SEÇÃO EXPANSÍVEL: DETALHES -->
+    <section id="secAnalyticsDrawer" class="flex flex-col gap-4 tabular">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="glass-card p-5">
+          <h2 class="text-sm font-bold mb-1">Previsto x Realizado por Supervisor</h2>
+          <p class="text-[11px] mb-3" style="color:var(--text-muted);">Comparativo direto entre metas e realizado</p>
+          <div class="relative h-[220px]"><canvas id="chartSupComparativo"></canvas></div>
         </div>
-
-        <div class="surface-panel">
-          <div class="panel-head">
-            <div>
-              <div class="panel-title">Faturamento por Dia da Semana</div>
-              <div class="panel-sub">Distribuição semanal</div>
-            </div>
-            <button type="button" class="help-trigger-btn" data-help="diasemana">?</button>
-          </div>
-          <div style="height:200px;">
-            <canvas id="chartDiaSemana"></canvas>
-          </div>
+        <div class="glass-card p-5">
+          <h2 class="text-sm font-bold mb-1">Faturamento por Dia da Semana</h2>
+          <p class="text-[11px] mb-3" style="color:var(--text-muted);">Distribuição semanal</p>
+          <div class="relative h-[220px]"><canvas id="chartDiaSemana"></canvas></div>
         </div>
       </div>
 
-      <div class="surface-panel">
-        <div class="panel-head">
+      <div class="glass-card p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div>
-            <div class="panel-title">Detalhamento por Equipe</div>
-            <div class="panel-sub" id="qtdLinhasTabela">0 registros</div>
+            <h2 class="text-sm font-bold">Detalhamento por Equipe</h2>
+            <p class="text-[11px]" style="color:var(--text-muted);" id="qtdLinhasTabela">0 registros</p>
           </div>
-          <span class="panel-sub">Clique nos cabeçalhos para ordenar</span>
+          <span class="text-[11px]" style="color:var(--text-muted);">Clique nos cabeçalhos para ordenar</span>
         </div>
-        <div class="table-wrap">
+        <div class="overflow-x-auto rounded-xl" style="border: 1px solid var(--glass-border);">
           <table>
             <thead>
               <tr>
-                <th data-sort="supervisor">Supervisor</th>
-                <th data-sort="equipe">Equipe</th>
-                <th data-sort="processo">Processo</th>
-                <th data-sort="tipo">Tipo</th>
-                <th class="num" data-sort="metaMensal">Meta Mensal</th>
-                <th class="num" data-sort="previsto">Previsto</th>
-                <th class="num" data-sort="realizado">Realizado</th>
-                <th class="num" data-sort="aderencia">% Prev.</th>
-                <th class="num" data-sort="delta">Gap</th>
+                <th data-sort="supervisor" class="text-left">Supervisor</th>
+                <th data-sort="equipe" class="text-left">Equipe</th>
+                <th data-sort="processo" class="text-left">Processo</th>
+                <th data-sort="tipo" class="text-left">Tipo</th>
+                <th data-sort="metaMensal" class="text-right">Meta Mensal</th>
+                <th data-sort="previsto" class="text-right">Previsto</th>
+                <th data-sort="realizado" class="text-right">Realizado</th>
+                <th data-sort="aderencia" class="text-right">% Prev.</th>
+                <th data-sort="delta" class="text-right">Gap</th>
               </tr>
             </thead>
             <tbody id="tbodyResumo"></tbody>
@@ -1556,138 +747,134 @@
 
 <script>
   const API_URL = "https://script.google.com/macros/s/AKfycbwhFjFhTamq91OcNe2nuK8T_qQQgBD5Eu_rrpeVBlz59kA-i21G5ZIM53Nyu7bORKDw/exec";
-  const PLANILHA_EDIT_URL = "https://docs.google.com/spreadsheets/d/1ubU0AoJJBgZ0gxreF0_XSK_-AhYgz003id5Vg1AMbpk/edit?gid=0#gid=0";
-
-  const DIAS_UTEIS_MES = {
-    1: 22, 2: 20, 3: 22, 4: 22, 5: 21, 6: 22,
-    7: 23, 8: 22, 9: 22, 10: 22, 11: 21, 12: 22
-  };
-
-  const NOMES_MESES = [
-    "", "JANEIRO", "FEVEREIRO", "MARÇO", "ABRIL", "MAIO", "JUNHO",
-    "JULHO", "AGOSTO", "SETEMBRO", "OUTUBRO", "NOVEMBRO", "DEZEMBRO"
-  ];
-
-  const DIAS_SEMANA_ORDEM = [
-    "SEGUNDA-FEIRA", "TERÇA-FEIRA", "QUARTA-FEIRA",
-    "QUINTA-FEIRA", "SEXTA-FEIRA", "SÁBADO", "DOMINGO"
-  ];
-
-  const PALETA_DONUT = ["#6366f1", "#38bdf8", "#f472b6", "#34d399", "#a78bfa", "#94a3b8"];
-
-  const AJUDA_POPOVER = {
-    overview: {
-      cat: "Série Temporal",
-      title: "Realizado vs. Previsto",
-      desc: "Compara a evolução do faturamento realizado com o ritmo previsto linear no recorte filtrado.",
-      formula: "Previsto Linear = (Meta Mensal ÷ Dias Úteis) × Dias Trabalhados",
-      tip: "Alternar entre Diário, Acumulado e Dia Semana muda a leitura da curva."
-    },
-    supcomp: {
-      cat: "Liderança",
-      title: "Previsto x Realizado por Supervisor",
-      desc: "Compara meta proporcional e faturamento realizado das principais supervisões.",
-      formula: "Índigo = Previsto · Verde = Realizado",
-      tip: "Clique em um supervisor na tabela inferior para filtrar o painel."
-    },
-    diasemana: {
-      cat: "Sazonalidade",
-      title: "Faturamento por Dia da Semana",
-      desc: "Mostra o comportamento da receita ao longo dos dias da semana.",
-      formula: "Σ Valor / Dia agrupado por dia da semana",
-      tip: "Facilita identificar dias de maior ou menor faturamento."
-    }
-  };
-
-  let rawFaturamento = [];
-  let serieAtiva = "diario";
-  let mostrarRotulos = false;
-  let charts = {};
-  let ultimoEstado = null;
-  let sortColuna = "realizado";
-  let sortAsc = false;
+  const DIAS_UTEIS_MES = { 1: 22, 2: 20, 3: 22, 4: 22, 5: 21, 6: 22, 7: 23, 8: 22, 9: 22, 10: 22, 11: 21, 12: 22 };
+  const NOMES_MESES = ["", "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
+  const DIAS_SEMANA_ORDEM = ["SEGUNDA-FEIRA", "TERÇA-FEIRA", "QUARTA-FEIRA", "QUINTA-FEIRA", "SEXTA-FEIRA", "SÁBADO", "DOMINGO"];
+  const PALETA_DONUT = ["#10b981", "#3b82f6", "#34d399", "#60a5fa", "#f8fafc", "#64748b"];
 
   const multiFiltros = {
-    processo:   { disponiveis: [], selecionados: new Set(), nomeTodos: "Todos" },
-    ano:        { disponiveis: [], selecionados: new Set(), nomeTodos: "Todos" },
-    mes:        { disponiveis: [], selecionados: new Set(), nomeTodos: "Todos" },
-    data:       { disponiveis: [], selecionados: new Set(), nomeTodos: "Todas" },
-    supervisor: { disponiveis: [], selecionados: new Set(), nomeTodos: "Todos" },
-    tipo:       { disponiveis: [], selecionados: new Set(), nomeTodos: "Todos" }
+    processo: { nomeTodos: "Processos", disponiveis: [], selecionados: new Set() },
+    ano: { nomeTodos: "Anos", disponiveis: [], selecionados: new Set() },
+    mes: { nomeTodos: "Meses", disponiveis: [], selecionados: new Set() },
+    data: { nomeTodos: "Datas", disponiveis: [], selecionados: new Set() },
+    supervisor: { nomeTodos: "Supervisores", disponiveis: [], selecionados: new Set() },
+    tipo: { nomeTodos: "Tipos", disponiveis: [], selecionados: new Set() }
   };
 
+  const isDark = () => (document.documentElement.getAttribute("data-theme") || "dark") === "dark";
   const fmtBRL = (v) => Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
   const fmtCompacto = (v) => Math.abs(v) >= 1000 ? "R$ " + (v / 1000).toFixed(1).replace(".", ",") + "k" : fmtBRL(v);
-
-  function parseNumero(val) {
+  const parseNumero = (val) => {
     if (typeof val === "number") return Number.isFinite(val) ? val : 0;
     if (!val) return 0;
     const n = parseFloat(String(val).replace(/[R$\s.]/g, "").replace(",", "."));
     return Number.isFinite(n) ? n : 0;
-  }
-
-  function normTexto(t) {
-    return String(t || "").trim().toUpperCase();
-  }
-
-  function isDarkTheme() {
-    return document.documentElement.getAttribute("data-theme") === "clean-dark";
-  }
+  };
+  const normTexto = (t) => String(t || "").trim().toUpperCase();
 
   function gerarFallbackGerencial() {
-    const equipesBase = [
-      { supervisor: "JOSE AMIEL", equipe: "ELLCA - 04", tipo: "CESTO DUPLO - 4H", veiculo: "CESTO DUPLO LV", valorMensal: 116709.28, valorDia: 6142.59, processo: "SUSTENTAÇÃO" },
-      { supervisor: "JOSE AMIEL", equipe: "ELLCA - 15", tipo: "GUINDAUTO - 5H", veiculo: "GUINDAUTO", valorMensal: 126004.96, valorDia: 6631.84, processo: "SUSTENTAÇÃO" },
-      { supervisor: "JOSE AMIEL", equipe: "ELLCA - 32", tipo: "CESTO SIMPLES - 6H", veiculo: "CESTO SIMPLES", valorMensal: 132312.49, valorDia: 6963.82, processo: "SUSTENTAÇÃO" },
-      { supervisor: "ADRIANO LEITE", equipe: "ELLCA - 23", tipo: "CESTO SIMPLES - 2H", veiculo: "CESTO SIMPLES", valorMensal: 72733.52, valorDia: 3828.08, processo: "SUSTENTAÇÃO" },
-      { supervisor: "ADRIANO LEITE", equipe: "ELLCA - 24", tipo: "CESTO SIMPLES - 2H", veiculo: "CESTO SIMPLES", valorMensal: 72733.52, valorDia: 3828.08, processo: "SUSTENTAÇÃO" },
-      { supervisor: "CARLOS MENDES", equipe: "ELLCA - 51", tipo: "LINHA VIVA - 8H", veiculo: "PESADO LV", valorMensal: 168400.00, valorDia: 8420.00, processo: "SUSTENTAÇÃO" }
+    const base = [
+      { supervisor: "JOSE AMIEL", equipe: "ELLCA - 04", tipo: "PESADA", valorMensal: 116709.28, valorDia: 6142.59, processo: "SUSTENTAÇÃO" },
+      { supervisor: "JOSE AMIEL", equipe: "ELLCA - 15", tipo: "PESADA", valorMensal: 126004.96, valorDia: 6631.84, processo: "SUSTENTAÇÃO" },
+      { supervisor: "ADRIANO LEITE", equipe: "ELLCA - 23", tipo: "LEVE", valorMensal: 72733.52, valorDia: 3828.08, processo: "SUSTENTAÇÃO" },
+      { supervisor: "CARLOS MENDES", equipe: "ELLCA - 51", tipo: "PESADA", valorMensal: 168400.00, valorDia: 8420.00, processo: "SUSTENTAÇÃO" }
     ];
-    const datas = ["2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10"];
-    const fatores = [0.94, 1.03, 1.01, 1.07, 0.92, 1.05, 1.02, 1.08];
-    const linhas = [];
-    datas.forEach((dtStr, i) => {
-      const [ano, mes, dia] = dtStr.split("-").map(Number);
-      const f = fatores[i % fatores.length];
-      equipesBase.forEach((eq, j) => {
-        linhas.push({
-          data: dtStr, ano, mes, dia,
-          supervisor: eq.supervisor, equipe: eq.equipe, tipo: eq.tipo,
-          veiculo: eq.veiculo, valorMensal: eq.valorMensal,
-          valorDia: Number((eq.valorDia * f * (0.95 + ((i + j) % 3) * 0.03)).toFixed(2)),
-          processo: eq.processo
+    const datas = ["2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-07", "2026-12-08"];
+    const out = [];
+    datas.forEach((dt, i) => {
+      const [ano, mes, dia] = dt.split("-").map(Number);
+      base.forEach((b, j) => {
+        out.push({
+          data: dt, ano, mes, dia,
+          supervisor: b.supervisor, equipe: b.equipe, tipo: b.tipo, processo: b.processo,
+          valorMensal: b.valorMensal,
+          valorDia: Number((b.valorDia * (0.94 + ((i + j) % 4) * 0.04)).toFixed(2))
         });
       });
     });
-    return linhas;
+    return out;
   }
 
-  /* TEMA & TELA CHEIA */
-  document.getElementById("btnToggleTheme").addEventListener("click", () => {
-    const next = isDarkTheme() ? "clean-light" : "clean-dark";
-    document.documentElement.setAttribute("data-theme", next);
-    try { localStorage.setItem("ellca_clean_theme", next); } catch (e) {}
-    atualizarDashboard();
-  });
+  let rawFaturamento = [];
+  let serieAtiva = "diario";
+  let mostrarRotulos = true;
+  let charts = {};
+  let ultimoEstado = null;
+  let sortColuna = "realizado";
+  let sortAsc = false;
+  let orbPhase = 0;
+  let orbAnimId = null;
 
-  (function initTema() {
-    try {
-      const saved = localStorage.getItem("ellca_clean_theme");
-      if (saved === "clean-dark" || saved === "clean-light") {
-        document.documentElement.setAttribute("data-theme", saved);
+  /* Bolinha luminosa piscando que percorre lentamente a curva */
+  const orbTravelingPlugin = {
+    id: "orbTravelingPlugin",
+    afterDatasetsDraw(chart) {
+      if (chart.config.type !== "line") return;
+      const meta = chart.getDatasetMeta(0);
+      if (!meta || !meta.data || meta.data.length < 2) return;
+      const pts = meta.data;
+      const totalSeg = pts.length - 1;
+      const scaled = (orbPhase % 1) * totalSeg;
+      const idx = Math.min(Math.floor(scaled), totalSeg - 1);
+      const t = scaled - idx;
+      const p0 = pts[idx], p1 = pts[idx + 1];
+      const x = p0.x + (p1.x - p0.x) * t;
+      const y = p0.y + (p1.y - p0.y) * t;
+      const pulse = 0.55 + 0.45 * Math.sin(Date.now() * 0.008);
+      const ctx = chart.ctx;
+      const d = isDark();
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(x, y, 7 + pulse * 6, 0, Math.PI * 2);
+      ctx.fillStyle = d ? `rgba(52, 211, 153, ${0.14 + pulse * 0.22})` : `rgba(5, 150, 105, ${0.14 + pulse * 0.20})`;
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(x, y, 4.5, 0, Math.PI * 2);
+      ctx.fillStyle = d ? "#34d399" : "#059669";
+      ctx.fill();
+      ctx.lineWidth = 1.6;
+      ctx.strokeStyle = "#ffffff";
+      ctx.stroke();
+      ctx.restore();
+    }
+  };
+
+  function iniciarOrbLoop() {
+    if (orbAnimId) return;
+    function tick() {
+      orbPhase = (orbPhase + 0.0018) % 1;
+      if (charts.principal && charts.principal.canvas && charts.principal.canvas.isConnected) {
+        charts.principal.draw();
       }
-    } catch (e) {}
+      orbAnimId = requestAnimationFrame(tick);
+    }
+    orbAnimId = requestAnimationFrame(tick);
+  }
+
+  function aplicarTema(tema) {
+    document.documentElement.setAttribute("data-theme", tema);
+    try { localStorage.setItem("ellca_glass_theme", tema); } catch (e) {}
+    const iconEl = document.getElementById("iconTheme");
+    if (iconEl) iconEl.className = tema === "dark" ? "fa-solid fa-sun text-xs" : "fa-solid fa-moon text-xs";
+    if (rawFaturamento.length) atualizarDashboard();
+  }
+  (function initTema() {
+    let saved = "dark";
+    try { saved = localStorage.getItem("ellca_glass_theme") || "dark"; } catch (e) {}
+    aplicarTema(saved === "light" ? "light" : "dark");
   })();
 
+  document.getElementById("btnToggleTheme").addEventListener("click", () => aplicarTema(isDark() ? "light" : "dark"));
   document.getElementById("btnToggleFullscreen").addEventListener("click", () => {
     const isFull = document.body.classList.toggle("fullscreen-mode");
-    document.getElementById("iconToggleFullscreen").className = isFull ? "fa-solid fa-compress" : "fa-solid fa-expand";
+    const fsIcon = document.getElementById("iconToggleFullscreen");
+    if (fsIcon) fsIcon.className = isFull ? "fa-solid fa-compress text-xs" : "fa-solid fa-expand text-xs";
   });
 
   function alternarAnalytics(forcarAbrir) {
-    const abre = typeof forcarAbrir === "boolean"
-      ? forcarAbrir
-      : document.body.classList.contains("analytics-compact");
+    const abre = typeof forcarAbrir === "boolean" ? forcarAbrir : document.body.classList.contains("analytics-compact");
     document.body.classList.toggle("analytics-compact", !abre);
     document.getElementById("txtToggleAnalytics").textContent = abre ? "Ocultar" : "Detalhes";
     if (abre && ultimoEstado) {
@@ -1695,20 +882,16 @@
       renderizarDiaSemana(ultimoEstado.dadosFiltrados);
     }
   }
-
   document.getElementById("btnToggleAnalytics").addEventListener("click", () => alternarAnalytics());
   document.getElementById("navBtnDetails").addEventListener("click", () => {
     alternarAnalytics(true);
-    document.getElementById("analyticsSection").scrollIntoView({ behavior: "smooth" });
+    document.getElementById("secAnalyticsDrawer").scrollIntoView({ behavior: "smooth" });
   });
-  document.getElementById("navBtnOverview").addEventListener("click", () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  });
+  document.getElementById("navBtnOverview").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
-  /* ABAS DE SÉRIE DA CURVA */
-  document.querySelectorAll(".period-pill-btn[data-serie]").forEach(btn => {
+  document.querySelectorAll("[data-serie]").forEach(btn => {
     btn.addEventListener("click", () => {
-      document.querySelectorAll(".period-pill-btn[data-serie]").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll("[data-serie]").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
       serieAtiva = btn.getAttribute("data-serie");
       atualizarDashboard();
@@ -1718,16 +901,14 @@
   document.getElementById("btnToggleRotulos").addEventListener("click", () => {
     mostrarRotulos = !mostrarRotulos;
     document.getElementById("btnToggleRotulos").classList.toggle("active", mostrarRotulos);
-    if (charts.principal) charts.principal.update();
+    atualizarDashboard();
   });
 
-  /* MODAL & DRAWER */
   const guideModal = document.getElementById("guideModalBackdrop");
-  const fecharGuia = () => guideModal.classList.remove("open");
   document.getElementById("navBtnGuide").addEventListener("click", () => guideModal.classList.add("open"));
-  document.getElementById("btnCloseGuideModal").addEventListener("click", fecharGuia);
-  document.getElementById("btnOkGuideModal").addEventListener("click", fecharGuia);
-  guideModal.addEventListener("click", (e) => { if (e.target === guideModal) fecharGuia(); });
+  document.getElementById("btnCloseGuideModal").addEventListener("click", () => guideModal.classList.remove("open"));
+  document.getElementById("btnOkGuideModal").addEventListener("click", () => guideModal.classList.remove("open"));
+  guideModal.addEventListener("click", (e) => { if (e.target === guideModal) guideModal.classList.remove("open"); });
 
   const drawerBackdrop = document.getElementById("drawerBackdrop");
   const portalDrawer = document.getElementById("portalDrawer");
@@ -1736,90 +917,47 @@
   document.getElementById("btnClosePortalDrawer").addEventListener("click", fecharDrawer);
   drawerBackdrop.addEventListener("click", fecharDrawer);
 
-  /* POPOVER AJUDA (?) */
-  const helpPop = document.getElementById("ellcaHelpPopover");
-  function fecharHelp() { helpPop.classList.remove("visible"); }
-  document.querySelectorAll(".help-trigger-btn").forEach(btn => {
-    btn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const info = AJUDA_POPOVER[btn.getAttribute("data-help")];
-      if (!info) return;
-      helpPop.innerHTML = `
-        <div class="hp-head">
-          <span class="hp-badge">${info.cat}</span>
-          <button type="button" class="hp-close" id="closeHpBtn"><i class="fa-solid fa-xmark"></i></button>
-        </div>
-        <div class="hp-title">${info.title}</div>
-        <div class="hp-desc">${info.desc}</div>
-        <div class="hp-formula"><strong>Fórmula:</strong> ${info.formula}</div>
-        <div class="hp-tip"><i class="fa-solid fa-lightbulb"></i><span>${info.tip}</span></div>
-      `;
-      document.getElementById("closeHpBtn").addEventListener("click", fecharHelp);
-      const r = btn.getBoundingClientRect();
-      helpPop.style.left = `${Math.min(Math.max(12, r.left - 120), window.innerWidth - 325)}px`;
-      helpPop.style.top = `${Math.min(r.bottom + 8, window.innerHeight - 190)}px`;
-      helpPop.classList.add("visible");
-    });
-  });
-  document.addEventListener("click", fecharHelp);
-
-  /* TOOLTIP HOVER */
-  const ttEl = document.getElementById("ellcaModernTooltip");
-  function esconderTooltip() { ttEl.classList.remove("visible"); }
-  function mostrarTooltip(titulo, desc, rows, x, y, footerLeft, footerRight, footerColor) {
-    ttEl.innerHTML = `
-      <div class="tt-title">${titulo}</div>
-      ${desc ? `<div class="tt-desc">${desc}</div>` : ""}
-      ${rows.map(r => `<div class="tt-row"><span>${r.color ? `<span class="tt-dot" style="background:${r.color};"></span>` : ""}${r.label}</span><strong>${r.val}</strong></div>`).join("")}
-      ${(footerLeft || footerRight) ? `<div class="tt-footer-pill"><span>${footerLeft || ""}</span><strong style="color:${footerColor || "#34d399"};">${footerRight || ""}</strong></div>` : ""}
-    `;
-    const w = ttEl.offsetWidth || 190;
-    const h = ttEl.offsetHeight || 85;
-    ttEl.style.left = `${Math.min(Math.max(12, x + 14), window.innerWidth - w - 12)}px`;
-    ttEl.style.top = `${Math.min(Math.max(12, y + 14), window.innerHeight - h - 12)}px`;
-    ttEl.classList.add("visible");
-  }
-
-  function externalTooltipHandler(context) {
-    const { chart, tooltip } = context;
-    if (tooltip.opacity === 0) {
-      esconderTooltip();
-      return;
-    }
-    const title = (tooltip.title && tooltip.title[0]) || "";
-    const dps = tooltip.dataPoints || [];
-    if (!dps.length) return;
-    let valReal = null, valPrev = null;
-    const rows = dps.map(dp => {
-      const lbl = dp.dataset.label || dp.label || "";
-      const val = typeof dp.parsed === "object" && dp.parsed !== null
-        ? (chart.options.indexAxis === "y" ? dp.parsed.x : dp.parsed.y)
-        : dp.parsed;
-      const isPrev = lbl.toLowerCase().includes("previsto");
-      if (isPrev) valPrev = val; else valReal = val;
-      return { label: lbl, val: fmtBRL(val), color: isPrev ? "#94a3b8" : "#6366f1" };
-    });
-    let fLeft = "", fRight = "", fColor = "#34d399";
-    if (valReal !== null && valPrev !== null && valPrev > 0) {
-      const pct = ((valReal / valPrev) * 100).toFixed(1).replace(".", ",");
-      fLeft = "Aderência";
-      fRight = `${pct}%`;
-      fColor = valReal >= valPrev ? "#34d399" : "#fb7185";
-    }
-    const rect = chart.canvas.getBoundingClientRect();
-    mostrarTooltip(title, "", rows, rect.left + tooltip.caretX, rect.top + tooltip.caretY, fLeft, fRight, fColor);
-  }
-
-  /* RELÓGIO */
   function atualizarRelogio() {
-    const agora = new Date();
-    document.getElementById("liveClockTxt").textContent =
-      `${String(agora.getHours()).padStart(2, "0")}:${String(agora.getMinutes()).padStart(2, "0")}`;
+    const a = new Date();
+    document.getElementById("liveClockTxt").textContent = `${String(a.getHours()).padStart(2, "0")}:${String(a.getMinutes()).padStart(2, "0")}`;
   }
   atualizarRelogio();
   setInterval(atualizarRelogio, 30000);
 
-  /* MULTI-SELECT */
+  function externalTooltipHandler(context) {
+    const { chart, tooltip } = context;
+    const el = document.getElementById("ellcaModernTooltip");
+    if (!tooltip || tooltip.opacity === 0) { el.classList.remove("visible"); return; }
+    const title = (tooltip.title && tooltip.title[0]) || "";
+    const dps = tooltip.dataPoints || [];
+    if (!dps.length) return;
+    let rows = "", realV = null, prevV = null;
+    dps.forEach(dp => {
+      const lbl = dp.dataset.label || dp.label || "";
+      const val = typeof dp.parsed === "object" && dp.parsed !== null ? (chart.options.indexAxis === "y" ? dp.parsed.x : dp.parsed.y) : dp.parsed;
+      const isPrev = lbl.toLowerCase().includes("previsto");
+      if (isPrev) prevV = val; else realV = val;
+      rows += `<div class="flex items-center justify-between gap-4 my-1">
+        <span class="flex items-center gap-1.5" style="color:var(--text-muted);"><span class="rank-dot" style="margin:0; background:${isPrev ? "#60a5fa" : "#34d399"};"></span>${lbl}</span>
+        <strong class="tabular">${fmtBRL(val)}</strong>
+      </div>`;
+    });
+    let foot = "";
+    if (realV !== null && prevV !== null && prevV > 0) {
+      const pct = ((realV / prevV) * 100).toFixed(1).replace(".", ",");
+      foot = `<div class="flex items-center justify-between mt-1.5 pt-1.5 text-[10.5px]" style="border-top:1px solid var(--glass-border);"><span style="color:var(--text-muted);">Aderência</span><strong style="color:${realV >= prevV ? "var(--accent-good)" : "var(--accent-bad)"};">${pct}%</strong></div>`;
+    }
+    el.innerHTML = `<div class="font-bold text-[11px] pb-1 mb-1" style="border-bottom:1px solid var(--glass-border); color:var(--accent-cyan);">${title}</div>${rows}${foot}`;
+    const rect = chart.canvas.getBoundingClientRect();
+    let left = rect.left + tooltip.caretX + 14;
+    let top = rect.top + tooltip.caretY - (el.offsetHeight || 90) / 2;
+    if (left + 220 > window.innerWidth) left = rect.left + tooltip.caretX - 220;
+    if (top < 10) top = 10;
+    el.style.left = `${Math.max(10, left)}px`;
+    el.style.top = `${top}px`;
+    el.classList.add("visible");
+  }
+
   function configurarMultiSelects() {
     Object.keys(multiFiltros).forEach(campo => {
       const trigger = document.getElementById(`msTrigger_${campo}`);
@@ -1827,36 +965,24 @@
       trigger.addEventListener("click", (e) => {
         e.stopPropagation();
         const aberto = dropdown.classList.contains("open");
-        document.querySelectorAll(".multi-select-dropdown").forEach(d => d.classList.remove("open"));
-        document.querySelectorAll(".multi-select-trigger").forEach(t => t.classList.remove("open"));
-        if (!aberto) {
-          dropdown.classList.add("open");
-          trigger.classList.add("open");
-        }
+        document.querySelectorAll(".ms-dropdown").forEach(d => d.classList.remove("open"));
+        if (!aberto) dropdown.classList.add("open");
       });
       dropdown.addEventListener("click", e => e.stopPropagation());
     });
-
-    document.addEventListener("click", () => {
-      document.querySelectorAll(".multi-select-dropdown").forEach(d => d.classList.remove("open"));
-      document.querySelectorAll(".multi-select-trigger").forEach(t => t.classList.remove("open"));
-    });
-
+    document.addEventListener("click", () => document.querySelectorAll(".ms-dropdown").forEach(d => d.classList.remove("open")));
     document.querySelectorAll("[data-ms-all]").forEach(btn => {
       btn.addEventListener("click", () => {
         const c = btn.getAttribute("data-ms-all");
         multiFiltros[c].selecionados = new Set(multiFiltros[c].disponiveis.map(o => String(o.valor)));
-        sincronizarMulti(c);
-        aoMudarMulti(c);
+        sincronizarMulti(c); aoMudarMulti(c);
       });
     });
-
     document.querySelectorAll("[data-ms-none]").forEach(btn => {
       btn.addEventListener("click", () => {
         const c = btn.getAttribute("data-ms-none");
         multiFiltros[c].selecionados.clear();
-        sincronizarMulti(c);
-        aoMudarMulti(c);
+        sincronizarMulti(c); aoMudarMulti(c);
       });
     });
   }
@@ -1866,17 +992,15 @@
     st.disponiveis = opcoes;
     st.selecionados = new Set((iniciais || opcoes.map(o => o.valor)).map(String));
     const list = document.getElementById(`msList_${campo}`);
-    list.innerHTML = opcoes.map(op => {
-      const v = String(op.valor);
-      const chk = st.selecionados.has(v) ? "checked" : "";
-      return `<label class="multi-select-option"><input type="checkbox" value="${v}" ${chk} /><span title="${op.rotulo}">${op.rotulo}</span></label>`;
-    }).join("");
+    list.innerHTML = opcoes.map(op => `
+      <label class="flex items-center gap-2 px-2 py-1 rounded-lg cursor-pointer hover:bg-emerald-500/10 text-xs">
+        <input type="checkbox" value="${op.valor}" ${st.selecionados.has(String(op.valor)) ? "checked" : ""} class="accent-emerald-400" />
+        <span class="truncate">${op.rotulo}</span>
+      </label>`).join("");
     list.querySelectorAll("input").forEach(cb => {
       cb.addEventListener("change", () => {
-        if (cb.checked) st.selecionados.add(cb.value);
-        else st.selecionados.delete(cb.value);
-        atualizarTriggerMulti(campo);
-        aoMudarMulti(campo);
+        if (cb.checked) st.selecionados.add(cb.value); else st.selecionados.delete(cb.value);
+        atualizarTriggerMulti(campo); aoMudarMulti(campo);
       });
     });
     atualizarTriggerMulti(campo);
@@ -1884,29 +1008,27 @@
 
   function sincronizarMulti(campo) {
     const st = multiFiltros[campo];
-    document.getElementById(`msList_${campo}`).querySelectorAll("input").forEach(cb => {
-      cb.checked = st.selecionados.has(cb.value);
-    });
+    document.getElementById(`msList_${campo}`).querySelectorAll("input").forEach(cb => { cb.checked = st.selecionados.has(cb.value); });
     atualizarTriggerMulti(campo);
   }
 
   function atualizarTriggerMulti(campo) {
     const st = multiFiltros[campo];
     const lbl = document.getElementById(`msLabel_${campo}`);
-    const total = st.disponiveis.length;
-    const sel = st.selecionados.size;
-    if (!total) { lbl.textContent = "Sem opções"; return; }
-    if (sel === 0 || sel === total) { lbl.textContent = `${st.nomeTodos} (${total})`; return; }
+    if (!st.disponiveis.length) { lbl.textContent = "—"; return; }
+    if (st.selecionados.size === 0 || st.selecionados.size === st.disponiveis.length) {
+      lbl.textContent = `${st.nomeTodos} (${st.disponiveis.length})`;
+      return;
+    }
     const nomes = st.disponiveis.filter(o => st.selecionados.has(String(o.valor))).map(o => o.rotulo);
-    lbl.textContent = sel === 1 ? nomes[0] : `${sel} selecionados`;
+    lbl.textContent = st.selecionados.size === 1 ? nomes[0] : `${st.selecionados.size} sel.`;
   }
 
   function ativosMulti(campo) {
     const st = multiFiltros[campo];
-    if (st.selecionados.size === 0 || st.selecionados.size === st.disponiveis.length) {
-      return new Set(st.disponiveis.map(o => String(o.valor)));
-    }
-    return st.selecionados;
+    return (st.selecionados.size === 0 || st.selecionados.size === st.disponiveis.length)
+      ? new Set(st.disponiveis.map(o => String(o.valor)))
+      : st.selecionados;
   }
 
   function aoMudarMulti(campo) {
@@ -1916,7 +1038,7 @@
   }
 
   let filtrosProntos = false;
-  let cacheOpcoes = { processos: [], anos: [], supervisores: [], tipos: [], procPadrao: [], anoPadrao: [] };
+  let cacheOpcoes = {};
 
   function popularFiltros() {
     const processos = [...new Set(rawFaturamento.map(r => r.processo).filter(Boolean))].sort();
@@ -1950,45 +1072,32 @@
   }
 
   function atualizarMeses(maisRecente = false) {
-    const anosAtivos = ativosMulti("ano");
-    const mesesDisp = [...new Set(rawFaturamento.filter(r => anosAtivos.has(String(r.ano))).map(r => r.mes))].sort((a, b) => b - a);
-    renderizarMulti("mes", mesesDisp.map(m => ({ valor: m, rotulo: NOMES_MESES[m] })), maisRecente && mesesDisp.length ? [mesesDisp[0]] : mesesDisp);
+    const anosAt = ativosMulti("ano");
+    const meses = [...new Set(rawFaturamento.filter(r => anosAt.has(String(r.ano))).map(r => r.mes))].sort((a, b) => b - a);
+    renderizarMulti("mes", meses.map(m => ({ valor: m, rotulo: NOMES_MESES[m] })), maisRecente && meses.length ? [meses[0]] : meses);
     atualizarDatas();
   }
 
   function atualizarDatas() {
-    const anosAtivos = ativosMulti("ano");
-    const mesesAtivos = ativosMulti("mes");
-    const procsAtivos = ativosMulti("processo");
-    const datasDisp = [...new Set(rawFaturamento.filter(r =>
-      anosAtivos.has(String(r.ano)) && mesesAtivos.has(String(r.mes)) && procsAtivos.has(r.processo)
-    ).map(r => r.data))].sort();
-    renderizarMulti("data", datasDisp.map(d => {
-      const [y, m, day] = d.split("-");
-      return { valor: d, rotulo: `${day}/${m}/${y}` };
-    }));
+    const anosAt = ativosMulti("ano"), mesesAt = ativosMulti("mes"), procsAt = ativosMulti("processo");
+    const datas = [...new Set(rawFaturamento.filter(r => anosAt.has(String(r.ano)) && mesesAt.has(String(r.mes)) && procsAt.has(r.processo)).map(r => r.data))].sort();
+    renderizarMulti("data", datas.map(d => { const [y, m, day] = d.split("-"); return { valor: d, rotulo: `${day}/${m}/${y}` }; }));
   }
 
   async function carregarDados() {
-    document.getElementById("linkEditarPlanilha").href = PLANILHA_EDIT_URL;
-    const btnAtt = document.getElementById("btnAtualizarDados");
-    btnAtt.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i> Atualizando`;
+    const btn = document.getElementById("btnAtualizarDados");
+    btn.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin mr-1"></i> Atualizando`;
     try {
       const resp = await fetch(API_URL);
       const json = await resp.json();
-      if (json.erro) throw new Error(json.erro);
       const parsed = (json.faturamento || []).map(r => {
         const dtStr = String(r["DATA"] || "");
         const [ano, mes, dia] = dtStr.split("-").map(Number);
         return {
           data: dtStr, ano, mes, dia,
-          supervisor: normTexto(r["SUPERVISOR"]),
-          equipe: normTexto(r["EQUIPE"]),
-          tipo: normTexto(r["TIPO"]),
-          veiculo: normTexto(r["VEÍCULOS"]),
-          valorMensal: parseNumero(r["VALOR MENSAL"]),
-          valorDia: parseNumero(r["VALOR / DIA"]),
-          processo: normTexto(r["PROCESSO"])
+          supervisor: normTexto(r["SUPERVISOR"]), equipe: normTexto(r["EQUIPE"]),
+          tipo: normTexto(r["TIPO"]), processo: normTexto(r["PROCESSO"]),
+          valorMensal: parseNumero(r["VALOR MENSAL"]), valorDia: parseNumero(r["VALOR / DIA"])
         };
       }).filter(r => r.ano && r.mes && r.equipe);
       rawFaturamento = parsed.length ? parsed : gerarFallbackGerencial();
@@ -1997,115 +1106,82 @@
     } finally {
       popularFiltros();
       atualizarDashboard();
-      btnAtt.innerHTML = `<i class="fa-solid fa-rotate"></i> Atualizar`;
+      btn.innerHTML = `<i class="fa-solid fa-rotate mr-1"></i> Atualizar`;
     }
   }
 
   function atualizarDashboard() {
-    const procsAtivos = ativosMulti("processo");
-    const anosAtivos = ativosMulti("ano");
-    const mesesAtivos = ativosMulti("mes");
-    const datasAtivas = ativosMulti("data");
-    const supsAtivos = ativosMulti("supervisor");
-    const tiposAtivos = ativosMulti("tipo");
+    const pAt = ativosMulti("processo"), aAt = ativosMulti("ano"), mAt = ativosMulti("mes"), dAt = ativosMulti("data"), sAt = ativosMulti("supervisor"), tAt = ativosMulti("tipo");
     const busca = document.getElementById("buscaRapida").value.trim().toLowerCase();
 
     const baseComp = rawFaturamento.filter(r =>
-      anosAtivos.has(String(r.ano)) &&
-      mesesAtivos.has(String(r.mes)) &&
-      procsAtivos.has(r.processo) &&
-      supsAtivos.has(r.supervisor) &&
-      tiposAtivos.has(r.tipo) &&
+      aAt.has(String(r.ano)) && mAt.has(String(r.mes)) && pAt.has(r.processo) && sAt.has(r.supervisor) && tAt.has(r.tipo) &&
       (!busca || `${r.equipe} ${r.supervisor} ${r.processo} ${r.tipo}`.toLowerCase().includes(busca))
     );
-
-    const dadosFiltrados = baseComp.filter(r => datasAtivas.has(r.data));
+    const dadosFiltrados = baseComp.filter(r => dAt.has(r.data));
 
     const comps = new Set(baseComp.map(r => `${r.ano}-${r.mes}`));
     let diasUteis = 0;
-    comps.forEach(c => { diasUteis += (DIAS_UTEIS_MES[Number(c.split("-")[1])] || 22); });
-    if (!diasUteis) {
-      mesesAtivos.forEach(m => { diasUteis += (DIAS_UTEIS_MES[Number(m)] || 22); });
-      if (!diasUteis) diasUteis = 22;
-    }
+    comps.forEach(c => { diasUteis += DIAS_UTEIS_MES[Number(c.split("-")[1])] || 22; });
+    if (!diasUteis) diasUteis = 22;
 
     const datasUnicas = [...new Set(dadosFiltrados.map(r => r.data))].sort();
-    const diasTrabalhados = datasUnicas.length;
+    const diasTrab = datasUnicas.length;
 
-    const mapaEq = new Map();
-    const metasComp = new Map();
+    const mapaEq = new Map(), metasComp = new Map();
     baseComp.forEach(r => {
       const k = `${r.processo}|${r.equipe}`;
-      if (!mapaEq.has(k)) {
-        mapaEq.set(k, {
-          supervisor: r.supervisor, equipe: r.equipe, processo: r.processo,
-          tipo: r.tipo, metaMensal: 0, realizado: 0
-        });
-      }
+      if (!mapaEq.has(k)) mapaEq.set(k, { supervisor: r.supervisor, equipe: r.equipe, processo: r.processo, tipo: r.tipo, metaMensal: 0, realizado: 0 });
       if (r.valorMensal > 0) metasComp.set(`${k}|${r.ano}-${r.mes}`, r.valorMensal);
     });
-    metasComp.forEach((v, kc) => {
-      const [p, e] = kc.split("|");
-      if (mapaEq.has(`${p}|${e}`)) mapaEq.get(`${p}|${e}`).metaMensal += v;
-    });
-    dadosFiltrados.forEach(r => {
-      const k = `${r.processo}|${r.equipe}`;
-      if (mapaEq.has(k)) mapaEq.get(k).realizado += r.valorDia;
-    });
+    metasComp.forEach((v, kc) => { const [p, e] = kc.split("|"); if (mapaEq.has(`${p}|${e}`)) mapaEq.get(`${p}|${e}`).metaMensal += v; });
+    dadosFiltrados.forEach(r => { const k = `${r.processo}|${r.equipe}`; if (mapaEq.has(k)) mapaEq.get(k).realizado += r.valorDia; });
 
     const listaEquipes = Array.from(mapaEq.values()).map(eq => {
-      const previsto = diasUteis > 0 ? (eq.metaMensal / diasUteis) * diasTrabalhados : 0;
-      const delta = previsto - eq.realizado;
-      const aderencia = previsto > 0 ? (eq.realizado / previsto) * 100 : 0;
-      return { ...eq, previsto, delta, aderencia };
+      const previsto = diasUteis > 0 ? (eq.metaMensal / diasUteis) * diasTrab : 0;
+      return { ...eq, previsto, delta: previsto - eq.realizado, aderencia: previsto > 0 ? (eq.realizado / previsto) * 100 : 0 };
     });
 
     const totalMetaMensal = listaEquipes.reduce((s, e) => s + e.metaMensal, 0);
-    const totalPrevisto = diasUteis > 0 ? (totalMetaMensal / diasUteis) * diasTrabalhados : 0;
+    const totalPrevisto = diasUteis > 0 ? (totalMetaMensal / diasUteis) * diasTrab : 0;
     const totalRealizado = dadosFiltrados.reduce((s, r) => s + r.valorDia, 0);
     const totalDelta = totalPrevisto - totalRealizado;
-    const qtdEquipes = listaEquipes.length;
-    const fatEquipeDia = (qtdEquipes > 0 && diasTrabalhados > 0) ? totalRealizado / (qtdEquipes * diasTrabalhados) : 0;
     const pctPrevisto = totalPrevisto > 0 ? (totalRealizado / totalPrevisto) * 100 : 0;
     const pctMetaMensal = totalMetaMensal > 0 ? (totalRealizado / totalMetaMensal) * 100 : 0;
-    const projecaoMensal = diasTrabalhados > 0 ? (totalRealizado / diasTrabalhados) * diasUteis : 0;
+    const projecaoMensal = diasTrab > 0 ? (totalRealizado / diasTrab) * diasUteis : 0;
     const pctProjecaoMeta = totalMetaMensal > 0 ? (projecaoMensal / totalMetaMensal) * 100 : 0;
+    const fatEqDia = (listaEquipes.length && diasTrab) ? totalRealizado / (listaEquipes.length * diasTrab) : 0;
 
     document.getElementById("badgeDiasUteis").textContent = `${diasUteis}d úteis`;
-    document.getElementById("badgeDiasTrabalhados").textContent = `${diasTrabalhados}d trab.`;
-
+    document.getElementById("badgeDiasTrabalhados").textContent = `${diasTrab}d trab.`;
     document.getElementById("kpiRealizadoTopo").textContent = fmtBRL(totalRealizado);
-    document.getElementById("subLinhaInfo").textContent = `${diasTrabalhados} dias trabalhados · ${qtdEquipes} equipes`;
+    document.getElementById("subLinhaInfo").textContent = `${diasTrab} dias trabalhados · ${listaEquipes.length} equipes`;
+
+    document.getElementById("ccMetaValor").textContent = fmtBRL(totalMetaMensal);
+    document.getElementById("ccRealValor").textContent = fmtBRL(totalRealizado);
+    document.getElementById("ccProgressBar").style.width = `${Math.min(100, Math.max(0, pctMetaMensal))}%`;
 
     document.getElementById("kpiAderenciaGrad").textContent = `${pctPrevisto.toFixed(1).replace(".", ",")}%`;
     document.getElementById("kpiPctMetaGrad").textContent = `${pctMetaMensal.toFixed(0)}% meta`;
-
     document.getElementById("kpiPrevisto").textContent = fmtCompacto(totalPrevisto);
-    document.getElementById("subDiasTrabBadge").textContent = `${diasTrabalhados}d trab.`;
+    document.getElementById("subDiasTrabBadge").textContent = `${diasTrab}d trab.`;
     document.getElementById("kpiMetaMensalCurto").textContent = `Meta: ${fmtCompacto(totalMetaMensal)}`;
-
     document.getElementById("kpiRealizado").textContent = fmtCompacto(totalRealizado);
-    document.getElementById("subFatEqDia").textContent = `${fmtCompacto(fatEquipeDia)}/eq/d`;
-    document.getElementById("subQtdEquipes").textContent = `${qtdEquipes} equipes`;
-
+    document.getElementById("subFatEqDia").textContent = `${fmtCompacto(fatEqDia)}/eq/d`;
+    document.getElementById("subQtdEquipes").textContent = `${listaEquipes.length} equipes`;
     document.getElementById("kpiProjecaoMensal").textContent = fmtCompacto(projecaoMensal);
     document.getElementById("kpiProjecaoPct").textContent = `${pctProjecaoMeta.toFixed(0)}% meta`;
     const gapEl = document.getElementById("kpiGapBadge");
     gapEl.textContent = `${totalDelta <= 0 ? "+" : "-"}${fmtCompacto(Math.abs(totalDelta))}`;
-    gapEl.className = `kpi-delta-txt ${totalDelta > 0 ? "neg" : ""}`;
-
+    gapEl.className = `${totalDelta <= 0 ? "badge-up" : "badge-down"} px-2 py-0.5 rounded-full text-[10px] font-bold`;
     document.getElementById("resumoRitmoCurto").textContent = totalDelta <= 0 ? "Acima do previsto" : "Abaixo do previsto";
 
-    ultimoEstado = {
-      totalMetaMensal, totalPrevisto, totalRealizado, totalDelta,
-      pctPrevisto, pctMetaMensal, diasTrabalhados, diasUteis,
-      projecaoMensal, pctProjecaoMeta, fatEquipeDia, listaEquipes, dadosFiltrados
-    };
+    ultimoEstado = { totalMetaMensal, totalPrevisto, totalRealizado, totalDelta, pctPrevisto, diasTrab, diasUteis, projecaoMensal, listaEquipes, dadosFiltrados };
 
     renderizarGraficoPrincipal(dadosFiltrados, datasUnicas, totalMetaMensal, diasUteis);
+    renderizarSparklines(dadosFiltrados, datasUnicas, totalMetaMensal, diasUteis);
     renderizarPainelSupervisores(listaEquipes, totalRealizado);
     renderizarPainelEquipes(listaEquipes, totalRealizado);
-
     if (!document.body.classList.contains("analytics-compact")) {
       renderizarSupComparativo(listaEquipes);
       renderizarDiaSemana(dadosFiltrados);
@@ -2114,276 +1190,174 @@
   }
 
   function renderizarGraficoPrincipal(dados, datasUnicas, totalMetaMensal, diasUteis) {
-    const ctx = document.getElementById("chartFaturamentoPrincipal");
-    const metaDiaria = diasUteis > 0 ? totalMetaMensal / diasUteis : 0;
-    const dark = isDarkTheme();
-    let labels = [];
-    let serieReal = [];
-    let seriePrev = [];
-
+    const metaDia = diasUteis > 0 ? totalMetaMensal / diasUteis : 0;
+    const d = isDark();
+    let labels = [], real = [], prev = [];
     if (serieAtiva === "diaSemana") {
       const nomes = ["DOMINGO", "SEGUNDA-FEIRA", "TERÇA-FEIRA", "QUARTA-FEIRA", "QUINTA-FEIRA", "SEXTA-FEIRA", "SÁBADO"];
       const abrev = { "SEGUNDA-FEIRA": "Seg", "TERÇA-FEIRA": "Ter", "QUARTA-FEIRA": "Qua", "QUINTA-FEIRA": "Qui", "SEXTA-FEIRA": "Sex", "SÁBADO": "Sáb", "DOMINGO": "Dom" };
       const soma = {}, cnt = {};
-      DIAS_SEMANA_ORDEM.forEach(d => { soma[d] = 0; cnt[d] = new Set(); });
-      dados.forEach(r => {
-        const [y, m, d] = r.data.split("-").map(Number);
-        const dn = nomes[new Date(y, m - 1, d).getDay()];
-        soma[dn] += r.valorDia;
-        cnt[dn].add(r.data);
-      });
-      const ativos = DIAS_SEMANA_ORDEM.filter(d => soma[d] > 0 || d !== "DOMINGO");
-      labels = ativos.map(d => abrev[d]);
-      serieReal = ativos.map(d => soma[d]);
-      seriePrev = ativos.map(d => metaDiaria * cnt[d].size);
+      DIAS_SEMANA_ORDEM.forEach(x => { soma[x] = 0; cnt[x] = new Set(); });
+      dados.forEach(r => { const [y, m, dia] = r.data.split("-").map(Number); const dn = nomes[new Date(y, m - 1, dia).getDay()]; soma[dn] += r.valorDia; cnt[dn].add(r.data); });
+      const ativos = DIAS_SEMANA_ORDEM.filter(x => soma[x] > 0 || x !== "DOMINGO");
+      labels = ativos.map(x => abrev[x]); real = ativos.map(x => soma[x]); prev = ativos.map(x => metaDia * cnt[x].size);
     } else {
-      labels = datasUnicas.map(d => {
-        const [, m, dia] = d.split("-");
-        return `${Number(dia)}/${Number(m)}`;
-      });
+      labels = datasUnicas.map(x => { const [, m, dia] = x.split("-"); return `${Number(dia)}/${Number(m)}`; });
       let accR = 0, accP = 0;
-      datasUnicas.forEach(d => {
-        const dv = dados.filter(r => r.data === d).reduce((s, r) => s + r.valorDia, 0);
-        accR += dv;
-        accP += metaDiaria;
-        serieReal.push(serieAtiva === "acumulado" ? accR : dv);
-        seriePrev.push(serieAtiva === "acumulado" ? accP : metaDiaria);
-      });
+      datasUnicas.forEach(x => { const dv = dados.filter(r => r.data === x).reduce((s, r) => s + r.valorDia, 0); accR += dv; accP += metaDia; real.push(serieAtiva === "acumulado" ? accR : dv); prev.push(serieAtiva === "acumulado" ? accP : metaDia); });
     }
 
+    const canvas = document.getElementById("chartFaturamentoPrincipal");
     if (charts.principal) charts.principal.destroy();
-    charts.principal = new Chart(ctx, {
+    const ctx2d = canvas.getContext("2d");
+    const grad = ctx2d.createLinearGradient(0, 0, 0, 260);
+    grad.addColorStop(0, d ? "rgba(16,185,129,0.40)" : "rgba(5,150,105,0.28)");
+    grad.addColorStop(0.65, d ? "rgba(59,130,246,0.12)" : "rgba(59,130,246,0.08)");
+    grad.addColorStop(1, "rgba(16,185,129,0.0)");
+
+    charts.principal = new Chart(canvas, {
       type: "line",
+      plugins: [orbTravelingPlugin],
       data: {
         labels,
         datasets: [
-          {
-            label: "Realizado",
-            data: serieReal,
-            borderColor: "#6366f1",
-            backgroundColor: (c) => {
-              const { ctx: gCtx, chartArea } = c.chart;
-              if (!chartArea) return "rgba(99,102,241,0.14)";
-              const grad = gCtx.createLinearGradient(0, chartArea.top, 0, chartArea.bottom);
-              grad.addColorStop(0, "rgba(99,102,241,0.22)");
-              grad.addColorStop(1, "rgba(99,102,241,0.0)");
-              return grad;
-            },
-            fill: true,
-            borderWidth: 2.4,
-            tension: 0.42,
-            pointRadius: 3.5,
-            pointHoverRadius: 6,
-            pointBackgroundColor: "#ffffff",
-            pointBorderColor: "#6366f1",
-            pointBorderWidth: 2.2
-          },
-          {
-            label: "Previsto",
-            data: seriePrev,
-            borderColor: dark ? "rgba(182,189,214,0.45)" : "rgba(140,147,171,0.5)",
-            borderWidth: 1.5,
-            borderDash: [4, 4],
-            tension: 0.42,
-            pointRadius: 0
-          }
+          { label: "Realizado", data: real, borderColor: d ? "#34d399" : "#059669", backgroundColor: grad, fill: true, borderWidth: 2.6, tension: 0.42, pointRadius: 3, pointHoverRadius: 6, pointBackgroundColor: d ? "#34d399" : "#059669" },
+          { label: "Previsto", data: prev, borderColor: d ? "#60a5fa" : "#2563eb", borderWidth: 1.7, borderDash: [5, 4], tension: 0.42, pointRadius: 0 }
         ]
       },
       options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        interaction: { mode: "index", intersect: false },
-        layout: { padding: { top: 12, right: 8, left: 0, bottom: 0 } },
+        responsive: true, maintainAspectRatio: false, interaction: { mode: "index", intersect: false },
+        layout: { padding: { top: 20, right: 10 } },
         plugins: {
           legend: { display: false },
-          datalabels: {
-            display: (c) => mostrarRotulos && c.datasetIndex === 0,
-            align: "top",
-            color: dark ? "#f1f3fa" : "#1e2235",
-            font: { size: 9, weight: "700" },
-            formatter: v => v > 0 ? fmtCompacto(v) : ""
-          },
+          datalabels: { display: (c) => mostrarRotulos && c.datasetIndex === 0 && real.length <= 15, align: "top", color: d ? "#f8fafc" : "#0f172a", font: { size: 9, weight: "700" }, formatter: v => v > 0 ? fmtCompacto(v) : "" },
           tooltip: { enabled: false, external: externalTooltipHandler }
         },
         scales: {
-          x: {
-            border: { display: false },
-            ticks: { color: dark ? "#8e96b5" : "#8c93ab", font: { size: 10.5 } },
-            grid: { display: false }
-          },
-          y: {
-            border: { display: false },
-            ticks: {
-              color: dark ? "#8e96b5" : "#8c93ab",
-              font: { size: 10 },
-              maxTicksLimit: 4,
-              callback: v => v >= 1000 ? (v / 1000).toFixed(0) + "k" : v
-            },
-            grid: { color: dark ? "rgba(255,255,255,0.05)" : "rgba(30,34,53,0.05)" }
-          }
+          x: { border: { display: false }, grid: { display: false }, ticks: { color: d ? "#94a3b8" : "#64748b", font: { size: 10.5 } } },
+          y: { border: { display: false }, grid: { color: d ? "rgba(148,163,184,0.08)" : "rgba(100,116,139,0.14)" }, ticks: { color: d ? "#94a3b8" : "#64748b", font: { size: 10 }, maxTicksLimit: 4, callback: v => v >= 1000 ? `${(v / 1000).toFixed(0)}k` : v } }
         }
+      }
+    });
+    iniciarOrbLoop();
+  }
+
+  function criarSparkline(key, canvasId, valores, corLinha, corTopo) {
+    const canvas = document.getElementById(canvasId);
+    if (!canvas) return;
+    if (charts[key]) charts[key].destroy();
+    const ctx = canvas.getContext("2d");
+    const grad = ctx.createLinearGradient(0, 0, 0, 44);
+    grad.addColorStop(0, corTopo);
+    grad.addColorStop(1, "rgba(0, 0, 0, 0)");
+
+    charts[key] = new Chart(canvas, {
+      type: "line",
+      data: {
+        labels: valores.map((_, i) => i + 1),
+        datasets: [{ data: valores, borderColor: corLinha, backgroundColor: grad, fill: true, borderWidth: 2, tension: 0.45, pointRadius: 0 }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display: false }, datalabels: { display: false }, tooltip: { enabled: false } },
+        scales: { x: { display: false }, y: { display: false } }
       }
     });
   }
 
+  function renderizarSparklines(dados, datasUnicas, totalMetaMensal, diasUteis) {
+    const metaDia = diasUteis > 0 ? totalMetaMensal / diasUteis : 0;
+    const serieReal = datasUnicas.map(dt => dados.filter(r => r.data === dt).reduce((s, r) => s + r.valorDia, 0));
+    const valsReal = serieReal.length >= 2 ? serieReal : [0, 1, 2];
+    let accP = 0;
+    const valsPrev = valsReal.map(() => (accP += metaDia));
+    let accR = 0;
+    const valsProj = valsReal.map((v, i) => ((accR += v) / (i + 1)) * diasUteis);
+
+    criarSparkline("sparkPrev", "sparkPrevisto", valsPrev, "#60a5fa", "rgba(96, 165, 250, 0.36)");
+    criarSparkline("sparkReal", "sparkRealizado", valsReal, "#34d399", "rgba(52, 211, 153, 0.38)");
+    criarSparkline("sparkProj", "sparkProjecao", valsProj, "#10b981", "rgba(16, 185, 129, 0.34)");
+  }
+
   function renderizarPainelSupervisores(listaEquipes, totalRealizado) {
     const porSup = {};
-    listaEquipes.forEach(e => {
-      const s = e.supervisor || "NÃO INFORMADO";
-      if (!porSup[s]) porSup[s] = 0;
-      porSup[s] += e.realizado;
-    });
-
+    listaEquipes.forEach(e => { porSup[e.supervisor || "NÃO INFORMADO"] = (porSup[e.supervisor || "NÃO INFORMADO"] || 0) + e.realizado; });
     const sorted = Object.entries(porSup).sort((a, b) => b[1] - a[1]);
     const top5 = sorted.slice(0, 5);
-    const othersVal = sorted.slice(5).reduce((s, x) => s + x[1], 0);
-    const itensDonut = othersVal > 0 ? [...top5, ["OUTROS", othersVal]] : top5;
+    const others = sorted.slice(5).reduce((s, x) => s + x[1], 0);
+    const itens = others > 0 ? [...top5, ["OUTROS", others]] : top5;
 
     const stSup = multiFiltros.supervisor;
     const tbody = document.getElementById("tbodySupervisoresMini");
-    tbody.innerHTML = itensDonut.map(([nome, val], idx) => {
+    tbody.innerHTML = itens.map(([nome, val], idx) => {
       const pct = totalRealizado > 0 ? ((val / totalRealizado) * 100).toFixed(0) : "0";
-      const cor = PALETA_DONUT[idx % PALETA_DONUT.length];
       const isSel = nome !== "OUTROS" && stSup.selecionados.size < stSup.disponiveis.length && stSup.selecionados.has(nome);
-      return `
-        <tr class="mini-rank-row ${isSel ? "selected" : ""}" data-sup-row="${nome}">
-          <td><span class="rank-dot" style="background:${cor};"></span>${nome}</td>
-          <td class="num tabular">${fmtCompacto(val)}</td>
-          <td class="num tabular" style="font-weight:700;">${pct}%</td>
-        </tr>
-      `;
+      return `<tr class="clickable-row ${isSel ? "selected" : ""}" data-sup-row="${nome}">
+        <td><span class="rank-dot" style="background:${PALETA_DONUT[idx % PALETA_DONUT.length]};"></span>${nome}</td>
+        <td class="text-right">${fmtCompacto(val)}</td>
+        <td class="text-right font-bold">${pct}%</td>
+      </tr>`;
     }).join("");
 
     tbody.querySelectorAll("[data-sup-row]").forEach(tr => {
       tr.addEventListener("click", () => {
         const nome = tr.getAttribute("data-sup-row");
         if (nome === "OUTROS") return;
-        if (stSup.selecionados.size === 1 && stSup.selecionados.has(nome)) {
-          stSup.selecionados = new Set(stSup.disponiveis.map(o => String(o.valor)));
-        } else {
-          stSup.selecionados = new Set([nome]);
-        }
+        stSup.selecionados = (stSup.selecionados.size === 1 && stSup.selecionados.has(nome))
+          ? new Set(stSup.disponiveis.map(o => String(o.valor)))
+          : new Set([nome]);
         sincronizarMulti("supervisor");
         atualizarDashboard();
       });
     });
 
-    const lead = itensDonut[0];
-    const leadPct = (lead && totalRealizado > 0) ? Math.round((lead[1] / totalRealizado) * 100) : 0;
-    document.getElementById("donutSupPct").textContent = `${leadPct}%`;
+    const lead = itens[0];
+    document.getElementById("donutSupPct").textContent = `${(lead && totalRealizado > 0) ? Math.round((lead[1] / totalRealizado) * 100) : 0}%`;
     document.getElementById("donutSupNome").textContent = lead ? lead[0].split(" ")[0] : "Geral";
 
-    const dark = isDarkTheme();
     if (charts.donutSup) charts.donutSup.destroy();
     charts.donutSup = new Chart(document.getElementById("chartDonutSupervisores"), {
       type: "doughnut",
-      data: {
-        labels: itensDonut.map(x => x[0]),
-        datasets: [{
-          data: itensDonut.map(x => x[1]),
-          backgroundColor: itensDonut.map((_, i) => PALETA_DONUT[i % PALETA_DONUT.length]),
-          borderColor: dark ? "#222740" : "#ffffff",
-          borderWidth: 2,
-          hoverOffset: 4
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        cutout: "74%",
-        plugins: {
-          legend: { display: false },
-          datalabels: { display: false },
-          tooltip: { enabled: false, external: externalTooltipHandler }
-        }
-      }
+      data: { labels: itens.map(x => x[0]), datasets: [{ data: itens.map(x => x[1]), backgroundColor: itens.map((_, i) => PALETA_DONUT[i % PALETA_DONUT.length]), borderWidth: 0, hoverOffset: 5 }] },
+      options: { responsive: true, maintainAspectRatio: false, cutout: "72%", plugins: { legend: { display: false }, datalabels: { display: false }, tooltip: { enabled: false, external: externalTooltipHandler } } }
     });
   }
 
   function renderizarPainelEquipes(listaEquipes, totalRealizado) {
     const sorted = [...listaEquipes].sort((a, b) => b.realizado - a.realizado);
     const top5 = sorted.slice(0, 5);
-    const othersVal = sorted.slice(5).reduce((s, x) => s + x.realizado, 0);
-    const itensDonut = othersVal > 0 ? [...top5, { equipe: "OUTRAS", realizado: othersVal, aderencia: 0 }] : top5;
+    const others = sorted.slice(5).reduce((s, x) => s + x.realizado, 0);
+    const itens = others > 0 ? [...top5, { equipe: "OUTRAS", realizado: others, aderencia: 0 }] : top5;
 
-    const tbody = document.getElementById("tbodyEquipesMini");
-    tbody.innerHTML = itensDonut.map((eq, idx) => {
-      const cor = PALETA_DONUT[idx % PALETA_DONUT.length];
-      const aderTxt = eq.equipe === "OUTRAS" ? "—" : `${Math.round(eq.aderencia)}%`;
-      return `
-        <tr class="mini-rank-row">
-          <td><span class="rank-dot" style="background:${cor};"></span>${eq.equipe}</td>
-          <td class="num tabular">${fmtCompacto(eq.realizado)}</td>
-          <td class="num tabular" style="font-weight:700;">${aderTxt}</td>
-        </tr>
-      `;
-    }).join("");
+    document.getElementById("tbodyEquipesMini").innerHTML = itens.map((eq, idx) => `
+      <tr>
+        <td><span class="rank-dot" style="background:${PALETA_DONUT[idx % PALETA_DONUT.length]};"></span>${eq.equipe}</td>
+        <td class="text-right">${fmtCompacto(eq.realizado)}</td>
+        <td class="text-right font-bold">${eq.equipe === "OUTRAS" ? "—" : `${Math.round(eq.aderencia)}%`}</td>
+      </tr>`).join("");
 
     const sumTop = top5.reduce((s, x) => s + x.realizado, 0);
-    const sharePct = totalRealizado > 0 ? Math.round((sumTop / totalRealizado) * 100) : 0;
-    document.getElementById("donutEqPct").textContent = `${sharePct}%`;
+    document.getElementById("donutEqPct").textContent = `${totalRealizado > 0 ? Math.round((sumTop / totalRealizado) * 100) : 0}%`;
     document.getElementById("donutEqNome").textContent = "Top Equipes";
 
-    const dark = isDarkTheme();
     if (charts.donutEq) charts.donutEq.destroy();
     charts.donutEq = new Chart(document.getElementById("chartDonutEquipes"), {
       type: "doughnut",
-      data: {
-        labels: itensDonut.map(x => x.equipe),
-        datasets: [{
-          data: itensDonut.map(x => x.realizado),
-          backgroundColor: itensDonut.map((_, i) => PALETA_DONUT[i % PALETA_DONUT.length]),
-          borderColor: dark ? "#222740" : "#ffffff",
-          borderWidth: 2,
-          hoverOffset: 4
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        cutout: "74%",
-        plugins: {
-          legend: { display: false },
-          datalabels: { display: false },
-          tooltip: { enabled: false, external: externalTooltipHandler }
-        }
-      }
+      data: { labels: itens.map(x => x.equipe), datasets: [{ data: itens.map(x => x.realizado), backgroundColor: itens.map((_, i) => PALETA_DONUT[i % PALETA_DONUT.length]), borderWidth: 0, hoverOffset: 5 }] },
+      options: { responsive: true, maintainAspectRatio: false, cutout: "72%", plugins: { legend: { display: false }, datalabels: { display: false }, tooltip: { enabled: false, external: externalTooltipHandler } } }
     });
   }
 
   function renderizarSupComparativo(listaEquipes) {
     const porSup = {};
-    listaEquipes.forEach(e => {
-      const s = e.supervisor.split(" ")[0] || "SUP";
-      if (!porSup[s]) porSup[s] = { previsto: 0, realizado: 0 };
-      porSup[s].previsto += e.previsto;
-      porSup[s].realizado += e.realizado;
-    });
-    const top = Object.entries(porSup).sort((a, b) => b[1].realizado - a[1].realizado).slice(0, 6);
-    const dark = isDarkTheme();
+    listaEquipes.forEach(e => { const s = (e.supervisor || "SUP").split(" ")[0]; if (!porSup[s]) porSup[s] = { p: 0, r: 0 }; porSup[s].p += e.previsto; porSup[s].r += e.realizado; });
+    const top = Object.entries(porSup).sort((a, b) => b[1].r - a[1].r).slice(0, 6);
+    const d = isDark();
     if (charts.supComp) charts.supComp.destroy();
     charts.supComp = new Chart(document.getElementById("chartSupComparativo"), {
       type: "bar",
-      data: {
-        labels: top.map(t => t[0]),
-        datasets: [
-          { label: "Previsto", data: top.map(t => t[1].previsto), backgroundColor: "#a5b4fc", borderRadius: 6 },
-          { label: "Realizado", data: top.map(t => t[1].realizado), backgroundColor: "#6366f1", borderRadius: 6 }
-        ]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-          legend: { labels: { color: dark ? "#f1f3fa" : "#1e2235", font: { size: 10 } } },
-          datalabels: { display: false },
-          tooltip: { enabled: false, external: externalTooltipHandler }
-        },
-        scales: {
-          x: { ticks: { color: dark ? "#8e96b5" : "#8c93ab", font: { size: 10 } }, grid: { display: false } },
-          y: { ticks: { color: dark ? "#8e96b5" : "#8c93ab", font: { size: 10 }, callback: v => (v / 1000).toFixed(0) + "k" }, grid: { display: false } }
-        }
-      }
+      data: { labels: top.map(t => t[0]), datasets: [{ label: "Previsto", data: top.map(t => t[1].p), backgroundColor: d ? "#60a5fa" : "#2563eb", borderRadius: 6 }, { label: "Realizado", data: top.map(t => t[1].r), backgroundColor: d ? "#34d399" : "#059669", borderRadius: 6 }] },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: d ? "#f8fafc" : "#0f172a", font: { size: 10 } } }, datalabels: { display: false }, tooltip: { enabled: false, external: externalTooltipHandler } }, scales: { x: { grid: { display: false }, border: { display: false }, ticks: { color: d ? "#94a3b8" : "#64748b", font: { size: 10 } } }, y: { border: { display: false }, grid: { color: d ? "rgba(148,163,184,0.08)" : "rgba(100,116,139,0.14)" }, ticks: { color: d ? "#94a3b8" : "#64748b", font: { size: 10 }, callback: v => `${(v / 1000).toFixed(0)}k` } } } }
     });
   }
 
@@ -2391,76 +1365,40 @@
     const nomes = ["DOMINGO", "SEGUNDA-FEIRA", "TERÇA-FEIRA", "QUARTA-FEIRA", "QUINTA-FEIRA", "SEXTA-FEIRA", "SÁBADO"];
     const abrev = { "SEGUNDA-FEIRA": "Seg", "TERÇA-FEIRA": "Ter", "QUARTA-FEIRA": "Qua", "QUINTA-FEIRA": "Qui", "SEXTA-FEIRA": "Sex", "SÁBADO": "Sáb", "DOMINGO": "Dom" };
     const soma = {};
-    DIAS_SEMANA_ORDEM.forEach(d => soma[d] = 0);
-    dados.forEach(r => {
-      const [y, m, d] = r.data.split("-").map(Number);
-      soma[nomes[new Date(y, m - 1, d).getDay()]] += r.valorDia;
-    });
-    const ativos = DIAS_SEMANA_ORDEM.filter(d => soma[d] > 0 || d !== "DOMINGO");
-    const dark = isDarkTheme();
+    DIAS_SEMANA_ORDEM.forEach(x => soma[x] = 0);
+    dados.forEach(r => { const [y, m, dia] = r.data.split("-").map(Number); soma[nomes[new Date(y, m - 1, dia).getDay()]] += r.valorDia; });
+    const ativos = DIAS_SEMANA_ORDEM.filter(x => soma[x] > 0 || x !== "DOMINGO");
+    const d = isDark();
     if (charts.diaSem) charts.diaSem.destroy();
     charts.diaSem = new Chart(document.getElementById("chartDiaSemana"), {
       type: "bar",
-      data: {
-        labels: ativos.map(d => abrev[d]),
-        datasets: [{
-          label: "Realizado",
-          data: ativos.map(d => soma[d]),
-          backgroundColor: "#6366f1",
-          borderRadius: 6
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-          legend: { display: false },
-          datalabels: { display: false },
-          tooltip: { enabled: false, external: externalTooltipHandler }
-        },
-        scales: {
-          x: { ticks: { color: dark ? "#8e96b5" : "#8c93ab", font: { size: 10 } }, grid: { display: false } },
-          y: { ticks: { color: dark ? "#8e96b5" : "#8c93ab", font: { size: 10 }, callback: v => (v / 1000).toFixed(0) + "k" }, grid: { display: false } }
-        }
-      }
+      data: { labels: ativos.map(x => abrev[x]), datasets: [{ label: "Realizado", data: ativos.map(x => soma[x]), backgroundColor: d ? "#10b981" : "#0d9488", borderRadius: 6 }] },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, datalabels: { display: false }, tooltip: { enabled: false, external: externalTooltipHandler } }, scales: { x: { grid: { display: false }, border: { display: false }, ticks: { color: d ? "#94a3b8" : "#64748b", font: { size: 10 } } }, y: { border: { display: false }, grid: { color: d ? "rgba(148,163,184,0.08)" : "rgba(100,116,139,0.14)" }, ticks: { color: d ? "#94a3b8" : "#64748b", font: { size: 10 }, callback: v => `${(v / 1000).toFixed(0)}k` } } } }
     });
   }
 
   function renderizarTabelaResumo(listaEquipes) {
-    const ordenadas = [...listaEquipes].sort((a, b) => {
+    const ord = [...listaEquipes].sort((a, b) => {
       const va = a[sortColuna], vb = b[sortColuna];
-      if (typeof va === "number" && typeof vb === "number") return sortAsc ? va - vb : vb - va;
-      return sortAsc ? String(va || "").localeCompare(String(vb || "")) : String(vb || "").localeCompare(String(va || ""));
+      return typeof va === "number" && typeof vb === "number" ? (sortAsc ? va - vb : vb - va) : (sortAsc ? String(va).localeCompare(String(vb)) : String(vb).localeCompare(String(va)));
     });
-    document.getElementById("qtdLinhasTabela").textContent = `${ordenadas.length} registros`;
+    document.getElementById("qtdLinhasTabela").textContent = `${ord.length} registros`;
     let tm = 0, tp = 0, tr = 0, td = 0;
-    document.getElementById("tbodyResumo").innerHTML = ordenadas.map(e => {
+    document.getElementById("tbodyResumo").innerHTML = ord.map(e => {
       tm += e.metaMensal; tp += e.previsto; tr += e.realizado; td += e.delta;
-      const ader = e.previsto > 0 ? `${e.aderencia.toFixed(0)}%` : "—";
-      return `
-        <tr>
-          <td>${e.supervisor}</td>
-          <td><strong>${e.equipe}</strong></td>
-          <td>${e.processo}</td>
-          <td>${e.tipo}</td>
-          <td class="num">${fmtBRL(e.metaMensal)}</td>
-          <td class="num">${fmtBRL(e.previsto)}</td>
-          <td class="num c-blue">${fmtBRL(e.realizado)}</td>
-          <td class="num ${e.aderencia >= 100 ? "c-emerald" : "c-rose"}">${ader}</td>
-          <td class="num ${e.delta <= 0 ? "c-emerald" : "c-rose"}">${fmtBRL(e.delta)}</td>
-        </tr>
-      `;
+      return `<tr>
+        <td>${e.supervisor}</td><td><strong>${e.equipe}</strong></td><td>${e.processo}</td><td>${e.tipo}</td>
+        <td class="text-right">${fmtBRL(e.metaMensal)}</td><td class="text-right">${fmtBRL(e.previsto)}</td>
+        <td class="text-right font-bold" style="color:var(--accent-cyan);">${fmtBRL(e.realizado)}</td>
+        <td class="text-right font-bold" style="color:${e.aderencia >= 100 ? "var(--accent-good)" : "var(--accent-bad)"};">${e.previsto > 0 ? `${e.aderencia.toFixed(0)}%` : "—"}</td>
+        <td class="text-right font-bold" style="color:${e.delta <= 0 ? "var(--accent-good)" : "var(--accent-bad)"};">${fmtBRL(e.delta)}</td>
+      </tr>`;
     }).join("");
-    document.getElementById("tfootResumo").innerHTML = `
-      <tr>
-        <td colspan="4">TOTAL</td>
-        <td class="num">${fmtBRL(tm)}</td>
-        <td class="num">${fmtBRL(tp)}</td>
-        <td class="num c-blue">${fmtBRL(tr)}</td>
-        <td class="num">${tp > 0 ? `${((tr / tp) * 100).toFixed(0)}%` : "—"}</td>
-        <td class="num">${fmtBRL(td)}</td>
-      </tr>
-    `;
+    document.getElementById("tfootResumo").innerHTML = `<tr>
+      <td colspan="4">TOTAL</td><td class="text-right">${fmtBRL(tm)}</td><td class="text-right">${fmtBRL(tp)}</td>
+      <td class="text-right" style="color:var(--accent-cyan);">${fmtBRL(tr)}</td>
+      <td class="text-right">${tp > 0 ? `${((tr / tp) * 100).toFixed(0)}%` : "—"}</td><td class="text-right">${fmtBRL(td)}</td>
+    </tr>`;
   }
 
   document.querySelectorAll("thead th[data-sort]").forEach(th => {
@@ -2481,85 +1419,29 @@
   document.getElementById("btnBaixarPlanilha").addEventListener("click", () => {
     if (!ultimoEstado || !ultimoEstado.listaEquipes.length) return;
     const cols = ["SUPERVISOR", "EQUIPE", "PROCESSO", "TIPO", "META_MENSAL", "PREVISTO", "REALIZADO", "GAP"];
-    const rows = ultimoEstado.listaEquipes.map(e => [
-      e.supervisor, e.equipe, e.processo, e.tipo,
-      e.metaMensal.toFixed(2).replace(".", ","),
-      e.previsto.toFixed(2).replace(".", ","),
-      e.realizado.toFixed(2).replace(".", ","),
-      e.delta.toFixed(2).replace(".", ",")
-    ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(";"));
-    const blob = new Blob(["\uFEFF" + [cols.join(";"), ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
+    const rows = ultimoEstado.listaEquipes.map(e => [e.supervisor, e.equipe, e.processo, e.tipo, e.metaMensal.toFixed(2).replace(".", ","), e.previsto.toFixed(2).replace(".", ","), e.realizado.toFixed(2).replace(".", ","), e.delta.toFixed(2).replace(".", ",")].map(v => `"${String(v).replace(/"/g, '""')}"`).join(";"));
     const a = document.createElement("a");
-    a.href = url;
+    a.href = URL.createObjectURL(new Blob(["\uFEFF" + [cols.join(";"), ...rows].join("\n")], { type: "text/csv;charset=utf-8;" }));
     a.download = `faturamento_ellca_${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
-    URL.revokeObjectURL(url);
   });
 
   function abrirRelatorioA4() {
     if (!ultimoEstado) return;
-    const { totalMetaMensal, totalPrevisto, totalRealizado, totalDelta, pctPrevisto, diasTrabalhados, diasUteis, projecaoMensal, listaEquipes } = ultimoEstado;
+    const { totalMetaMensal, totalPrevisto, totalRealizado, totalDelta, pctPrevisto, diasTrab, diasUteis, projecaoMensal, listaEquipes } = ultimoEstado;
     const win = window.open("", "_blank");
     if (!win) return;
-    const linhas = listaEquipes.map(e => `
-      <tr>
-        <td>${e.supervisor}</td>
-        <td><strong>${e.equipe}</strong></td>
-        <td>${e.processo}</td>
-        <td style="text-align:right;">${fmtBRL(e.metaMensal)}</td>
-        <td style="text-align:right;">${fmtBRL(e.previsto)}</td>
-        <td style="text-align:right;">${fmtBRL(e.realizado)}</td>
-        <td style="text-align:right;">${e.previsto > 0 ? e.aderencia.toFixed(1) + "%" : "—"}</td>
-        <td style="text-align:right;">${fmtBRL(e.delta)}</td>
-      </tr>
-    `).join("");
-
-    win.document.write(`<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8" />
-  <title>Relatório Executivo — ELLCA</title>
-  <style>
-    @page { size: A4 portrait; margin: 8mm; }
-    body { font-family: 'Inter', sans-serif; color: #1e2235; font-size: 10px; }
-    .hdr { background: linear-gradient(125deg, #7b7cf8, #38bdf8, #f472b6); color: #fff; padding: 12px 16px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
-    .kpi { border: 1px solid #e6e9f2; border-radius: 8px; padding: 8px 10px; background: #f7f8fc; }
-    .kpi span { font-size: 8.5px; color: #5e657d; display: block; text-transform: uppercase; font-weight: 700; }
-    .kpi strong { font-size: 12px; font-weight: 800; }
-    table { width: 100%; border-collapse: collapse; font-size: 9px; }
-    th { background: #6366f1; color: #fff; padding: 5px 6px; text-align: left; }
-    td { padding: 4px 6px; border-bottom: 1px solid #e6e9f2; }
-    .no-print { margin-bottom: 10px; }
-    @media print { .no-print { display: none; } }
-  </style>
-</head>
-<body>
-  <div class="no-print"><button onclick="window.print()">Imprimir / Salvar PDF</button></div>
-  <div class="hdr">
-    <div><strong style="font-size:14px;">Relatório Executivo de Faturamento — ELLCA</strong><div>Dias trabalhados: ${diasTrabalhados} / ${diasUteis} dias úteis</div></div>
-    <div style="text-align:right;">Emissão: ${new Date().toLocaleDateString("pt-BR")}</div>
-  </div>
-  <div class="kpis">
-    <div class="kpi"><span>Meta Mensal</span><strong>${fmtBRL(totalMetaMensal)}</strong></div>
-    <div class="kpi"><span>Previsto Período</span><strong>${fmtBRL(totalPrevisto)}</strong></div>
-    <div class="kpi"><span>Realizado (${pctPrevisto.toFixed(1)}%)</span><strong>${fmtBRL(totalRealizado)}</strong></div>
-    <div class="kpi"><span>Projeção / Gap</span><strong>${fmtCompacto(projecaoMensal)} · ${fmtCompacto(totalDelta)}</strong></div>
-  </div>
-  <table>
-    <thead><tr><th>Supervisor</th><th>Equipe</th><th>Processo</th><th style="text-align:right;">Meta</th><th style="text-align:right;">Previsto</th><th style="text-align:right;">Realizado</th><th style="text-align:right;">% Prev.</th><th style="text-align:right;">Gap</th></tr></thead>
-    <tbody>${linhas}</tbody>
-  </table>
-</body>
-</html>`);
+    const linhas = listaEquipes.map(e => `<tr><td>${e.supervisor}</td><td><strong>${e.equipe}</strong></td><td>${e.processo}</td><td style="text-align:right;">${fmtBRL(e.metaMensal)}</td><td style="text-align:right;">${fmtBRL(e.previsto)}</td><td style="text-align:right;">${fmtBRL(e.realizado)}</td><td style="text-align:right;">${e.previsto > 0 ? e.aderencia.toFixed(1) + "%" : "—"}</td><td style="text-align:right;">${fmtBRL(e.delta)}</td></tr>`).join("");
+    win.document.write(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8" /><title>Relatório Executivo — ELLCA</title><style>@page{size:A4 portrait;margin:8mm;}body{font-family:'Inter',sans-serif;color:#1e2235;font-size:10px;}.hdr{background:linear-gradient(125deg,#064e3b,#059669,#2563eb);color:#fff;padding:12px 16px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px;}.kpi{border:1px solid #e6e9f2;border-radius:8px;padding:8px 10px;background:#f7f8fc;}.kpi span{font-size:8.5px;color:#5e657d;display:block;text-transform:uppercase;font-weight:700;}.kpi strong{font-size:12px;font-weight:800;}table{width:100%;border-collapse:collapse;font-size:9px;}th{background:#0f172a;color:#fff;padding:5px 6px;text-align:left;}td{padding:4px 6px;border-bottom:1px solid #e6e9f2;}@media print{.no-print{display:none;}}</style></head><body><div class="no-print" style="margin-bottom:10px;"><button onclick="window.print()">Imprimir / Salvar PDF</button></div><div class="hdr"><div><strong style="font-size:14px;">Relatório Executivo de Faturamento — ELLCA</strong><div>Dias trabalhados: ${diasTrab} / ${diasUteis} dias úteis</div></div><div>Emissão: ${new Date().toLocaleDateString("pt-BR")}</div></div><div class="kpis"><div class="kpi"><span>Meta Mensal</span><strong>${fmtBRL(totalMetaMensal)}</strong></div><div class="kpi"><span>Previsto Período</span><strong>${fmtBRL(totalPrevisto)}</strong></div><div class="kpi"><span>Realizado (${pctPrevisto.toFixed(1)}%)</span><strong>${fmtBRL(totalRealizado)}</strong></div><div class="kpi"><span>Projeção / Gap</span><strong>${fmtCompacto(projecaoMensal)} · ${fmtCompacto(totalDelta)}</strong></div></div><table><thead><tr><th>Supervisor</th><th>Equipe</th><th>Processo</th><th style="text-align:right;">Meta</th><th style="text-align:right;">Previsto</th><th style="text-align:right;">Realizado</th><th style="text-align:right;">% Prev.</th><th style="text-align:right;">Gap</th></tr></thead><tbody>${linhas}</tbody></table></body></html>`);
     win.document.close();
   }
 
-  document.getElementById("btnGerarRelatorioExec").addEventListener("click", abrirRelatorioA4);
   document.getElementById("navBtnReport").addEventListener("click", abrirRelatorioA4);
   document.getElementById("btnAtualizarDados").addEventListener("click", carregarDados);
 
+  if (typeof Chart !== "undefined" && typeof ChartDataLabels !== "undefined") {
+    Chart.register(ChartDataLabels);
+  }
   carregarDados();
 </script>
 </body>

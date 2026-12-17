@@ -14,6 +14,9 @@
   --cor-bg-rgb: 15, 23, 42;
   --card-superficie-base: rgba(5, 9, 19, 0.84);
   --card-superficie-ativa: rgba(7, 13, 27, 0.92);
+  /* Superfície 100% opaca para o card ativo no Carrossel 3D */
+  --card-3d-ativo-bg: #070d1b;
+  --card-3d-ativo-topo: #10203d;
 
   /* Respiros ampliados da página e seções */
   --page-max-w: clamp(280px, 96.5vw, 1740px);
@@ -23,20 +26,17 @@
 
   /* ========================================================================
      [PROPORÇÃO DOS CARDS - MAIS LARGOS E MAIS BAIXOS]
-     - --card-w ampliado até 412px para deixar o card mais largo e horizontal.
-     - --card-h reduzido para teto de 366px com --card-img-h em 142px,
-       preservando o espaço das 3 linhas de descrição, KPIs e botões.
      ======================================================================== */
   --card-w: clamp(310px, 25.5vw, 412px);
   --card-h: clamp(342px, 38.5vh, 366px);
   --card-img-h: clamp(112px, 13.8vh, 142px);
 
   /* ========================================================================
-     [PROPORÇÃO DOS CARDS NO MODO PALCO 3D]
-     - Acompanha o formato mais largo e baixo, mantendo leve destaque central.
+     [PROPORÇÃO DOS CARDS NO MODO PALCO 3D - AJUSTADA]
+     - Mais proporcional e sem corte vertical no palco 3D
      ======================================================================== */
-  --card-3d-w: clamp(296px, 25vw, 392px);
-  --card-3d-h: clamp(354px, 41vh, 388px);
+  --card-3d-w: clamp(300px, 26vw, 404px);
+  --card-3d-h: clamp(350px, 40vh, 376px);
 
   --card-img-gap: clamp(10px, 1.25vh, 14px);
 
@@ -63,6 +63,8 @@ body[data-clone="home"] {
   --cor-bg-rgb: 8, 47, 73;
   --card-superficie-base: rgba(5, 11, 20, 0.84);
   --card-superficie-ativa: rgba(7, 15, 27, 0.92);
+  --card-3d-ativo-bg: #06101d;
+  --card-3d-ativo-topo: #0b2c42;
 }
 
 /* Tema 2: DASHBOARD — Azul safira + navy executivo */
@@ -78,6 +80,8 @@ body[data-clone="dashboard"] {
   --cor-bg-rgb: 15, 23, 42;
   --card-superficie-base: rgba(5, 9, 19, 0.84);
   --card-superficie-ativa: rgba(7, 13, 27, 0.92);
+  --card-3d-ativo-bg: #070d1b;
+  --card-3d-ativo-topo: #10203d;
 }
 
 /* Tema 3: PLANILHAS — Obsidian Black + esmeralda sofisticado */
@@ -93,6 +97,8 @@ body[data-clone="planilha"] {
   --cor-bg-rgb: 9, 13, 22;
   --card-superficie-base: rgba(4, 6, 11, 0.92);
   --card-superficie-ativa: rgba(6, 10, 17, 0.96);
+  --card-3d-ativo-bg: #060a11;
+  --card-3d-ativo-topo: #0d1d18;
 }
 
 /* Tema 4: SUPERVISOR — Azul cerúleo + marinho profundo */
@@ -108,6 +114,8 @@ body[data-clone="supervisor"] {
   --cor-bg-rgb: 23, 37, 84;
   --card-superficie-base: rgba(5, 10, 20, 0.84);
   --card-superficie-ativa: rgba(7, 14, 28, 0.92);
+  --card-3d-ativo-bg: #070e1c;
+  --card-3d-ativo-topo: #142552;
 }
 
 /* Tema 5: GERÊNCIA — Midnight Black + azul royal elegante */
@@ -123,6 +131,8 @@ body[data-clone="gerencia"] {
   --cor-bg-rgb: 10, 14, 24;
   --card-superficie-base: rgba(4, 6, 12, 0.93);
   --card-superficie-ativa: rgba(7, 11, 22, 0.97);
+  --card-3d-ativo-bg: #070b16;
+  --card-3d-ativo-topo: #0f1b38;
 }
 
 /* Propriedades customizadas animáveis para varredura cônica de borda */
@@ -311,7 +321,7 @@ body[data-clone="gerencia"] .hero-btn-menu-toggle {
 }
 
 /* ==========================================================================
-3. SISTEMA DE ÍCONES SVG DUOTONE PREMIUM (TRAÇO MAIS LEVE E REFINADO)
+3. SISTEMA DE ÍCONES SVG DUOTONE PREMIUM
    ========================================================================== */
 .ico-svg {
   width: 1.08em;
@@ -1128,7 +1138,7 @@ body.menu-hidden .hero-btn-menu-toggle {
   backdrop-filter: blur(16px);
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.56);
   flex: 1 1 auto;
-  min-height: clamp(380px, 44.5vh, 436px);
+  min-height: clamp(390px, 45vh, 444px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -1197,9 +1207,7 @@ body.menu-hidden .hero-btn-menu-toggle {
   transform: scale(1.05);
 }
 
-/* ==========================================================================
-   [GRADE DE 4 CARDS - LARGURA AMPLIADA PROPORCIONALMENTE]
-   ========================================================================== */
+/* [GRADE DE 4 CARDS] */
 .cards-track {
   display: grid;
   grid-template-columns: repeat(4, minmax(clamp(256px, 22vw, 344px), var(--card-w)));
@@ -1213,7 +1221,7 @@ body.menu-hidden .hero-btn-menu-toggle {
   touch-action: pan-y;
 }
 
-/* Cada wrapper recebe a largura e altura definidas nas variáveis :root */
+/* Transição mais fluida nos cards */
 .cards-track .card-3d-wrap {
   width: 100%;
   min-width: 0;
@@ -1223,12 +1231,15 @@ body.menu-hidden .hero-btn-menu-toggle {
   max-height: var(--card-h);
   perspective: 1450px;
   margin: 0 auto;
-  transition: opacity 0.35s ease, transform 0.35s ease;
+  will-change: transform, opacity;
+  transition:
+    transform 0.46s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .cards-track .card-img-banner { height: var(--card-img-h); }
 
-/* Modo grade completa ("Ver Todos") com a mesma proporção */
+/* Modo grade completa ("Ver Todos") */
 .cards-track.grid-mode {
   display: grid;
   grid-template-columns: repeat(4, minmax(clamp(256px, 22vw, 344px), var(--card-w)));
@@ -1239,26 +1250,25 @@ body.menu-hidden .hero-btn-menu-toggle {
   padding: 6px 2px 11px;
 }
 
-/* Em telas até 1180px, quebra para 2 colunas largas e equilibradas */
 @media (max-width: 1180px) {
   .cards-track.grid-mode {
     grid-template-columns: repeat(2, minmax(clamp(264px, 45vw, 376px), var(--card-w)));
   }
 }
 
-/* Modo Palco 3D: altura mínima acompanha --card-3d-h */
+/* Modo Palco 3D — altura e posicionamento ajustados */
 .cards-track.mode-3d {
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
-  min-height: clamp(380px, 44.5vh, 436px);
+  min-height: clamp(390px, 44.5vh, 438px);
   overflow: hidden;
-  padding: clamp(7px, 1.1vh, 13px) 0;
+  padding: clamp(12px, 1.6vh, 20px) 0;
   touch-action: pan-y;
 }
 
-/* Aplica as variáveis --card-3d-w e --card-3d-h proporcionais */
+/* Dimensões e transição suave no Carrossel 3D */
 .cards-track.mode-3d .card-3d-wrap {
   position: absolute;
   width: var(--card-3d-w);
@@ -1267,7 +1277,11 @@ body.menu-hidden .hero-btn-menu-toggle {
   height: var(--card-3d-h);
   min-height: var(--card-3d-h);
   max-height: var(--card-3d-h);
-  transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, filter 0.45s ease, z-index 0.2s ease;
+  will-change: transform, opacity;
+  transition:
+    transform 0.56s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.42s ease;
 }
 
 .cards-track.mode-3d .card-img-banner { height: var(--card-img-h); }
@@ -1275,29 +1289,31 @@ body.menu-hidden .hero-btn-menu-toggle {
 .cards-track.mode-3d .card-3d-wrap.slot-center {
   transform: translate3d(0, 0, 0) scale(1);
   opacity: 1;
-  filter: blur(0px);
+  filter: none;
   z-index: 5;
   pointer-events: auto;
 }
 
 .cards-track.mode-3d .card-3d-wrap.slot-left {
-  transform: translate3d(-86%, 0, 0) scale(0.86);
-  opacity: 0.48;
+  transform: translate3d(-84%, 0, 0) scale(0.86);
+  opacity: 0.52;
   z-index: 2;
   pointer-events: auto;
   cursor: pointer;
 }
 
 .cards-track.mode-3d .card-3d-wrap.slot-right {
-  transform: translate3d(86%, 0, 0) scale(0.86);
-  opacity: 0.48;
+  transform: translate3d(84%, 0, 0) scale(0.86);
+  opacity: 0.52;
   z-index: 2;
   pointer-events: auto;
   cursor: pointer;
 }
 
 .cards-track.mode-3d .card-3d-wrap.slot-left:hover,
-.cards-track.mode-3d .card-3d-wrap.slot-right:hover { opacity: 0.68; }
+.cards-track.mode-3d .card-3d-wrap.slot-right:hover {
+  opacity: 0.74;
+}
 
 .cards-track.mode-3d .card-3d-wrap.slot-left .card-surface,
 .cards-track.mode-3d .card-3d-wrap.slot-right .card-surface {
@@ -1305,7 +1321,7 @@ body.menu-hidden .hero-btn-menu-toggle {
   opacity: 1;
   background: linear-gradient(
     160deg,
-    rgba(var(--cor-bg-rgb), 0.76) 0%,
+    rgba(var(--cor-bg-rgb), 0.80) 0%,
     rgba(var(--cor-glow-rgb), 0.10) 50%,
     var(--card-superficie-base) 100%
   );
@@ -1321,18 +1337,21 @@ body.menu-hidden .hero-btn-menu-toggle {
   opacity: 0 !important;
 }
 
+/* CARD ATIVO NO CARROSSEL 3D: 100% SÓLIDO, SEM TRANSPARÊNCIA */
 .cards-track.mode-3d .card-3d-wrap.slot-center .card-surface {
   animation: paletteCycle360 calc(var(--card-turn) * 4) steps(1, end) infinite;
-  opacity: 1;
+  opacity: 1 !important;
   background: linear-gradient(
     165deg,
-    rgba(var(--cor-bg-rgb), 0.88) 0%,
-    rgba(var(--cor-glow-rgb), 0.17) 52%,
-    var(--card-superficie-ativa) 100%
-  );
+    var(--card-3d-ativo-topo) 0%,
+    var(--card-3d-ativo-bg) 62%,
+    var(--card-3d-ativo-bg) 100%
+  ) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   border-color: var(--cor-borda-forte);
   box-shadow:
-    0 22px 48px rgba(0, 0, 0, 0.76),
+    0 24px 52px rgba(0, 0, 0, 0.82),
     0 0 34px rgba(var(--cor-glow-rgb), 0.30),
     0 0 12px rgba(var(--cor-glow-rgb), 0.20),
     inset 0 1px 0 rgba(255, 255, 255, 0.28);
@@ -1344,7 +1363,7 @@ body.menu-hidden .hero-btn-menu-toggle {
 }
 
 .cards-track.mode-3d .card-3d-wrap.slot-hidden {
-  transform: translate3d(0, 8px, 0) scale(0.72);
+  transform: translate3d(0, 10px, 0) scale(0.74);
   opacity: 0;
   z-index: 1;
   pointer-events: none;
@@ -1371,9 +1390,14 @@ body.menu-hidden .hero-btn-menu-toggle {
   box-shadow:
     0 14px 32px rgba(0, 0, 0, 0.58),
     inset 0 1px 0 rgba(255, 255, 255, 0.14);
-  opacity: 0.88;
+  opacity: 0.90;
   transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transition: transform 0.35s ease-out, background 0.35s ease, opacity 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, filter 0.35s ease;
+  transition:
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.3s ease,
+    opacity 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.32s ease;
   height: 100%;
   width: 100%;
   overflow: hidden;
@@ -1431,7 +1455,7 @@ body.glow-paused .card-surface,
 body.glow-paused .card-surface::before { animation-play-state: paused !important; }
 
 /* ==========================================================================
-   7B. ESTADOS DE BLOQUEIO / SEM ACESSO NOS CARDS (SEM ESCURECIMENTO + CADEADO + FAIXA)
+   7B. ESTADOS DE BLOQUEIO / SEM ACESSO NOS CARDS
    ========================================================================== */
 .card-3d-wrap.card-sem-acesso,
 .cards-track.mode-3d .card-3d-wrap.card-sem-acesso.slot-left,
@@ -1449,7 +1473,7 @@ body.glow-paused .card-surface::before { animation-play-state: paused !important
   animation: none !important;
   opacity: 1 !important;
   filter: none !important;
-  background: rgba(8, 13, 24, 0.62) !important;
+  background: rgba(8, 13, 24, 0.88) !important;
   backdrop-filter: blur(12px) saturate(120%) !important;
   -webkit-backdrop-filter: blur(12px) saturate(120%) !important;
   border: 1px dashed rgba(226, 232, 240, 0.28) !important;
@@ -1480,7 +1504,6 @@ body.glow-paused .card-surface::before { animation-play-state: paused !important
   opacity: 1 !important;
 }
 
-/* Faixa diagonal no canto superior esquerdo da foto */
 .card-ribbon-bloqueado {
   position: absolute;
   top: 13px;
@@ -1500,7 +1523,6 @@ body.glow-paused .card-surface::before { animation-play-state: paused !important
   pointer-events: none;
 }
 
-/* Cadeado centralizado no meio da foto (sem escurecimento) */
 .card-center-lock {
   position: absolute;
   inset: 0;
@@ -1549,7 +1571,7 @@ body.glow-paused .card-surface::before { animation-play-state: paused !important
   cursor: not-allowed !important;
 }
 
-/* Conteúdo interno do card com respiro equilibrado entre foto, texto e botões */
+/* Conteúdo interno do card */
 .card-body {
   position: relative;
   z-index: 2;
@@ -2055,11 +2077,8 @@ body[data-clone="planilha"] .btn-info-aba {
 .btn-footer-sair:hover { background: rgba(239, 68, 68, 0.30); border-color: #f87171; color: #ffffff; transform: translateY(-1px); }
 
 /* ==========================================================================
-10. RESPONSIVIDADE E MODO MOBILE PERSONALIZADO (CLAMP EM TUDO)
+10. RESPONSIVIDADE E MODO MOBILE PERSONALIZADO
    ========================================================================== */
-
-/* [TABLET / NOTEBOOK COMPACTO]
-   Quebra de 4 para 2 colunas abaixo de 1180px mantendo proporção executiva */
 @media (max-width: 1180px) {
   .cards-track {
     grid-template-columns: repeat(2, minmax(clamp(264px, 45vw, 376px), var(--card-w)));
@@ -2074,8 +2093,6 @@ body[data-clone="planilha"] .btn-info-aba {
   .kbd-hint { display: none; }
 }
 
-/* [TELAS MÉDIAS <= 760px - PALCO 3D]
-   Card central mais largo e baixo (~252x324px até ~344x372px) com respiro lateral */
 @media (max-width: 760px) {
   .carousel-shell {
     padding: clamp(10px, 2.4vw, 15px) clamp(10px, 2.8vw, 18px);
@@ -2084,24 +2101,22 @@ body[data-clone="planilha"] .btn-info-aba {
   }
 
   .cards-track.mode-3d {
-    min-height: clamp(326px, 43.5vh, 386px);
-    padding: clamp(6px, 1.4vw, 11px) 0;
+    min-height: clamp(348px, 45vh, 398px);
+    padding: clamp(8px, 1.8vw, 14px) 0;
   }
 
   .cards-track.mode-3d .card-3d-wrap {
-    width: clamp(252px, 78vw, 344px);
-    min-width: clamp(252px, 78vw, 344px);
-    max-width: clamp(252px, 78vw, 344px);
-    height: clamp(318px, 42vh, 372px);
-    min-height: clamp(318px, 42vh, 372px);
-    max-height: clamp(318px, 42vh, 372px);
+    width: clamp(264px, 80vw, 356px);
+    min-width: clamp(264px, 80vw, 356px);
+    max-width: clamp(264px, 80vw, 356px);
+    height: clamp(332px, 42.5vh, 372px);
+    min-height: clamp(332px, 42.5vh, 372px);
+    max-height: clamp(332px, 42.5vh, 372px);
   }
-  .cards-track.mode-3d .card-3d-wrap.slot-left { transform: translate3d(-66%, 0, 0) scale(0.76); }
-  .cards-track.mode-3d .card-3d-wrap.slot-right { transform: translate3d(66%, 0, 0) scale(0.76); }
+  .cards-track.mode-3d .card-3d-wrap.slot-left { transform: translate3d(-64%, 0, 0) scale(0.76); }
+  .cards-track.mode-3d .card-3d-wrap.slot-right { transform: translate3d(64%, 0, 0) scale(0.76); }
 }
 
-/* [MOBILE <= 640px]
-   Proporção mais larga e baixa tanto no carrossel de 1 card quanto na grade de 2 colunas */
 @media (max-width: 640px) {
   :root {
     --page-pad-y: clamp(6px, 1.4vh, 11px);
@@ -2231,21 +2246,18 @@ body[data-clone="planilha"] .btn-info-aba {
     height: clamp(25px, 7vw, 30px);
   }
 
-  /* Carrossel mobile: 1 card centralizado mais largo (88vw) */
   .cards-track {
     grid-template-columns: minmax(clamp(244px, 88vw, 360px), 1fr);
     padding: clamp(4px, 1.2vw, 7px) clamp(8px, 3vw, 14px);
     gap: clamp(9px, 2.4vw, 13px);
   }
 
-  /* Grade mobile ("Ver Todos"): 2 colunas proporcionais */
   .cards-track.grid-mode {
     grid-template-columns: repeat(2, minmax(clamp(146px, 45.5vw, 214px), 1fr));
     padding: clamp(4px, 1.2vw, 7px) 0 clamp(8px, 2.2vw, 12px);
     gap: clamp(7px, 2vw, 10px);
   }
 
-  /* Card no carrossel mobile: mais largo e mais baixo */
   .cards-track .card-3d-wrap {
     max-width: clamp(260px, 90vw, 366px);
     height: clamp(324px, 42.5vh, 374px);
@@ -2253,7 +2265,6 @@ body[data-clone="planilha"] .btn-info-aba {
     max-height: clamp(324px, 42.5vh, 374px);
   }
 
-  /* Card na grade 2x2 mobile */
   .cards-track.grid-mode .card-3d-wrap {
     max-width: clamp(164px, 47vw, 218px);
     height: clamp(304px, 40vh, 350px);
@@ -2311,8 +2322,6 @@ body[data-clone="planilha"] .btn-info-aba {
   }
 }
 
-/* [TELAS ULTRA-COMPACTAS <= 400px]
-   1 coluna centralizada mais larga e mais baixa */
 @media (max-width: 400px) {
   .module-pill { display: none; }
   .hero-greeting-pill {
@@ -2344,8 +2353,6 @@ body[data-clone="planilha"] .btn-info-aba {
 /* ==========================================================================
    11. EFEITOS SAAS: TRANSIÇÃO DE TEMA, LIGHT MODE, SPOTLIGHT E STAGGER
    ========================================================================== */
-
-/* Transição suave global ao alternar tema */
 body,
 .hero-banner,
 .filter-toolbar,
@@ -2367,23 +2374,21 @@ body,
     box-shadow 0.35s ease;
 }
 
-/* Animação escalonada (stagger) na troca de filtros / modo / busca */
+/* Animação escalonada (stagger) mais suave na troca de filtros / modo / busca */
 @keyframes cardEnterSaaS {
   0% {
     opacity: 0;
-    transform: translateY(18px) scale(0.96);
-    filter: blur(4px);
+    transform: translateY(14px) scale(0.97);
   }
   100% {
     opacity: 1;
     transform: translateY(0) scale(1);
-    filter: blur(0);
   }
 }
 
 .cards-track:not(.mode-3d) .card-3d-wrap.card-animate-in {
-  animation: cardEnterSaaS 0.48s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-  animation-delay: calc(var(--stagger-i, 0) * 65ms);
+  animation: cardEnterSaaS 0.44s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: calc(var(--stagger-i, 0) * 55ms);
 }
 
 /* Efeito Spotlight que segue o cursor dentro do card */
@@ -2500,6 +2505,15 @@ body.theme-light .card-surface {
   opacity: 1 !important;
 }
 
+/* Card ativo 100% sólido também no Light Mode em Carrossel 3D */
+body.theme-light .cards-track.mode-3d .card-3d-wrap.slot-center .card-surface {
+  background: #ffffff !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-color: var(--cor-primaria) !important;
+  box-shadow: 0 20px 42px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(var(--cor-glow-rgb), 0.18) !important;
+}
+
 body.theme-light .card-surface:hover {
   border-color: var(--cor-primaria) !important;
   box-shadow: 0 18px 36px rgba(var(--cor-glow-rgb), 0.16) !important;
@@ -2553,3 +2567,4 @@ body.theme-light .btn-footer-support {
   color: #1e293b;
   border-color: rgba(15, 23, 42, 0.14);
 }
+

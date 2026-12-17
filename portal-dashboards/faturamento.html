@@ -576,7 +576,7 @@
               <div class="card-chip"></div>
               <div>
                 <div class="text-[10px] uppercase tracking-widest opacity-70">Performance Consolidada</div>
-                <div class="text-xs font-extrabold tracking-wide">ELLCA •  Ellca 2 Serviços & Locações Ltda</div>
+                <div class="text-xs font-extrabold tracking-wide">ELLCA •  ELLCA 2 SERVIÇOS & LOCAÇÕES LTDA</div>
               </div>
             </div>
             <i class="fa-solid fa-wifi rotate-90 text-sm opacity-60"></i>
@@ -1305,18 +1305,34 @@
     const ctx = canvas.getContext("2d");
     const grad = ctx.createLinearGradient(0, 0, 0, 44);
     grad.addColorStop(0, corTopo);
+    grad.addColorStop(0.7, corTopo.replace(/[\d.]+\)$/, "0.10)"));
     grad.addColorStop(1, "rgba(0, 0, 0, 0)");
+
+    const sparkShadowPlugin = {
+      id: "sparkShadowPlugin",
+      beforeDatasetsDraw(chart) {
+        const c = chart.ctx;
+        c.save();
+        c.shadowColor = corLinha;
+        c.shadowBlur = 10;
+        c.shadowOffsetX = 0;
+        c.shadowOffsetY = 5;
+      },
+      afterDatasetsDraw(chart) {
+        chart.ctx.restore();
+      }
+    };
 
     charts[key] = new Chart(canvas, {
       type: "line",
-      plugins: [orbTravelingPlugin],
+      plugins: [sparkShadowPlugin, orbTravelingPlugin],
       data: {
         labels: valores.map((_, i) => i + 1),
         datasets: [{ data: valores, borderColor: corLinha, backgroundColor: grad, fill: true, borderWidth: 2, tension: 0.45, pointRadius: 0 }]
       },
       options: {
         responsive: true, maintainAspectRatio: false,
-        layout: { padding: { top: 8, bottom: 8, left: 8, right: 8 } },
+        layout: { padding: { top: 8, bottom: 10, left: 8, right: 8 } },
         plugins: { legend: { display: false }, datalabels: { display: false }, tooltip: { enabled: false } },
         scales: { x: { display: false }, y: { display: false } }
       }

@@ -1222,6 +1222,9 @@
       const oculto = document.body.classList.contains("menu-hidden");
       setHtml("iconToggleMenuWrap", svg(oculto ? "menu" : "eyeOff"));
 
+      const isLight = document.body.classList.contains("theme-light");
+      setHtml("iconThemeToggle", svg(isLight ? "moon" : "sun"));
+
       const searchBoxWrap = byId("searchBoxWrap");
       if (searchBoxWrap) {
         const lupaAntiga = searchBoxWrap.querySelector("svg.ico-svg");
@@ -1638,19 +1641,31 @@
   }
 
   function aplicarTilt3D() {
-    document.querySelectorAll(".card-3d-wrap:not(.slot-left):not(.slot-right):not(.slot-hidden)").forEach(wrap => {
+    document.querySelectorAll(".card-3d-wrap:not(.slot-left):not(.slot-right):not(.slot-hidden)").forEach((wrap, idx) => {
       const surface = wrap.querySelector(".card-surface");
       if (!surface || wrap.dataset.tiltBound) return;
       wrap.dataset.tiltBound = "1";
+
+      // Índice para a animação escalonada (stagger)
+      wrap.style.setProperty("--stagger-i", idx);
+      wrap.classList.add("card-animate-in");
+
       wrap.addEventListener("mousemove", (e) => {
         if (modoVisualizacao === "3d") return;
         const rect = wrap.getBoundingClientRect();
         if (!rect.width || !rect.height) return;
-        const nx = (e.clientX - rect.left) / rect.width - 0.5;
-        const ny = (e.clientY - rect.top) / rect.height - 0.5;
-        surface.style.setProperty("--ry", `${(nx * 2.2).toFixed(2)}deg`);
-        surface.style.setProperty("--rx", `${(-ny * 2.2).toFixed(2)}deg`);
+
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const nx = x / rect.width - 0.5;
+        const ny = y / rect.height - 0.5;
+
+        surface.style.setProperty("--ry", `${(nx * 2.4).toFixed(2)}deg`);
+        surface.style.setProperty("--rx", `${(-ny * 2.4).toFixed(2)}deg`);
+        surface.style.setProperty("--spot-x", `${x.toFixed(1)}px`);
+        surface.style.setProperty("--spot-y", `${y.toFixed(1)}px`);
       });
+
       wrap.addEventListener("mouseleave", () => {
         surface.style.setProperty("--ry", "0deg");
         surface.style.setProperty("--rx", "0deg");
@@ -1915,6 +1930,31 @@
   // ------------------------------------------------------------------------
   // 14. INICIALIZAÇÃO GERAL DO PORTAL
   // ------------------------------------------------------------------------
+  // Alternância de Tema (Dark / Light Mode) com persistência
+  const THEME_KEY = "ellca_portal_theme";
+  const btnThemeToggle = byId("btnThemeToggle");
+
+  function aplicarTemaPortal(tema) {
+    const isLight = tema === "light";
+    document.body.classList.toggle("theme-light", isLight);
+    setHtml("iconThemeToggle", svg(isLight ? "moon" : "sun"));
+    if (btnThemeToggle) {
+      btnThemeToggle.title = isLight ? "Mudar para modo escuro" : "Mudar para modo claro";
+    }
+    try { localStorage.setItem(THEME_KEY, isLight ? "light" : "dark"); } catch {}
+  }
+
+  let temaSalvo = "dark";
+  try { temaSalvo = localStorage.getItem(THEME_KEY) || "dark"; } catch {}
+  aplicarTemaPortal(temaSalvo);
+
+  if (btnThemeToggle) {
+    btnThemeToggle.addEventListener("click", () => {
+      const proximo = document.body.classList.contains("theme-light") ? "dark" : "light";
+      aplicarTemaPortal(proximo);
+    });
+  }
+
   reaplicarTodosOsIcones();
   iniciarLocalizacaoClima();
   setInterval(renderizarSaudacaoEHorario, 1000);

@@ -2340,3 +2340,216 @@ body[data-clone="planilha"] .btn-info-aba {
     max-height: clamp(304px, 40vh, 346px);
   }
 }
+
+/* ==========================================================================
+   11. EFEITOS SAAS: TRANSIÇÃO DE TEMA, LIGHT MODE, SPOTLIGHT E STAGGER
+   ========================================================================== */
+
+/* Transição suave global ao alternar tema */
+body,
+.hero-banner,
+.filter-toolbar,
+.carousel-shell,
+.card-surface,
+.details-drawer,
+.top-nav-link,
+.cat-btn,
+.hero-btn,
+.search-input,
+.kpi-pill-item,
+.quick-stat-pill,
+.hero-greeting-pill {
+  transition:
+    background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.25s ease,
+    border-color 0.3s ease,
+    box-shadow 0.35s ease;
+}
+
+/* Animação escalonada (stagger) na troca de filtros / modo / busca */
+@keyframes cardEnterSaaS {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.cards-track:not(.mode-3d) .card-3d-wrap.card-animate-in {
+  animation: cardEnterSaaS 0.48s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: calc(var(--stagger-i, 0) * 65ms);
+}
+
+/* Efeito Spotlight que segue o cursor dentro do card */
+.card-surface::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    360px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(var(--cor-glow-rgb), 0.16),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.card-surface:hover::after {
+  opacity: 1;
+}
+
+/* Light Mode — Paleta SaaS limpa e minimalista */
+body.theme-light {
+  background-color: #f4f7fb;
+  background-image:
+    radial-gradient(ellipse 75% 52% at 12% 2%, rgba(var(--cor-glow-rgb), 0.10) 0%, transparent 62%),
+    radial-gradient(ellipse 68% 48% at 88% 8%, rgba(59, 130, 246, 0.08) 0%, transparent 60%);
+  color: #0f172a;
+}
+
+body.theme-light .top-nav-link {
+  color: #334155;
+}
+
+body.theme-light .top-nav-link:hover {
+  color: #0f172a;
+  background: rgba(var(--cor-glow-rgb), 0.10);
+}
+
+body.theme-light .top-nav-link.active {
+  color: #0c4a6e !important;
+  background: rgba(var(--cor-glow-rgb), 0.14) !important;
+  border-color: rgba(var(--cor-glow-rgb), 0.35) !important;
+  box-shadow: 0 2px 10px rgba(var(--cor-glow-rgb), 0.12) !important;
+}
+
+body.theme-light .module-pill {
+  background: rgba(var(--cor-glow-rgb), 0.10);
+  color: #0369a1;
+  border-color: rgba(var(--cor-glow-rgb), 0.28);
+}
+
+body.theme-light .hero-banner {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(241, 245, 249, 0.92) 100%);
+  border-color: rgba(15, 23, 42, 0.10);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+}
+
+body.theme-light .hero-main-title { color: #0f172a; }
+body.theme-light .hero-main-title span { color: var(--cor-secundaria); }
+body.theme-light .hero-subtitle { color: #475569; }
+
+body.theme-light .hero-greeting-pill,
+body.theme-light .quick-stat-pill {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(15, 23, 42, 0.09);
+  color: #1e293b;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+body.theme-light .quick-stat-pill small { color: #64748b; }
+body.theme-light .quick-stat-pill strong { color: #0f172a; }
+
+body.theme-light .filter-toolbar,
+body.theme-light .carousel-shell {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(15, 23, 42, 0.09);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
+}
+
+body.theme-light .cat-btn {
+  background: #f8fafc;
+  color: #475569;
+  border-color: rgba(15, 23, 42, 0.10);
+}
+
+body.theme-light .cat-btn:hover {
+  color: #0f172a;
+  background: #eef2f6;
+}
+
+body.theme-light .search-input {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: rgba(15, 23, 42, 0.14);
+}
+
+body.theme-light .carousel-status-label { color: var(--cor-secundaria); }
+
+body.theme-light .carousel-arrow,
+body.theme-light .btn-back-circle {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: rgba(15, 23, 42, 0.14);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+
+body.theme-light .card-surface {
+  background: linear-gradient(165deg, #ffffff 0%, #f8fafc 100%) !important;
+  border-color: rgba(15, 23, 42, 0.10) !important;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08) !important;
+  opacity: 1 !important;
+}
+
+body.theme-light .card-surface:hover {
+  border-color: var(--cor-primaria) !important;
+  box-shadow: 0 18px 36px rgba(var(--cor-glow-rgb), 0.16) !important;
+}
+
+body.theme-light .card-title-txt { color: #0f172a; }
+body.theme-light .card-desc-txt { color: #475569; }
+
+body.theme-light .kpi-pill-item {
+  background: #f1f5f9;
+  color: #1e293b;
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+body.theme-light .btn-glass-card,
+body.theme-light .btn-info-aba {
+  background: #f1f5f9;
+  color: #0f172a;
+  border-color: rgba(15, 23, 42, 0.12);
+}
+
+body.theme-light .btn-primary-card {
+  background: linear-gradient(90deg, var(--cor-secundaria), var(--cor-primaria));
+  color: #ffffff;
+  border-color: transparent;
+}
+
+body.theme-light .ellca-official-footer,
+body.theme-light .footer-system-text,
+body.theme-light .footer-system-text strong {
+  color: #334155;
+}
+
+body.theme-light .details-drawer {
+  background: #ffffff;
+  border-left-color: rgba(15, 23, 42, 0.12);
+}
+
+body.theme-light .details-drawer-top h3,
+body.theme-light .details-meta-box strong { color: #0f172a; }
+
+body.theme-light .details-meta-box,
+body.theme-light .details-sublist li {
+  background: #f8fafc;
+  border-color: rgba(15, 23, 42, 0.08);
+  color: #1e293b;
+}
+
+body.theme-light .btn-footer-support {
+  background: #ffffff;
+  color: #1e293b;
+  border-color: rgba(15, 23, 42, 0.14);
+}

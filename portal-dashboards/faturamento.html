@@ -141,10 +141,36 @@
     }
 
     .kpi-featured-grad {
-      background: linear-gradient(128deg, #064e3b 0%, #059669 50%, #2563eb 100%);
-      border: 1px solid rgba(52, 211, 153, 0.45);
+      background: linear-gradient(132deg, #0b192c 0%, #0e7490 48%, #1d4ed8 100%);
+      border: 1px solid rgba(56, 189, 248, 0.42);
       color: #ffffff;
-      box-shadow: 0 14px 34px rgba(16, 185, 129, 0.28);
+      box-shadow: 0 14px 34px rgba(14, 116, 144, 0.30);
+    }
+    .kpi-featured-grad::before { display: none; }
+
+    .sparkline-box {
+      width: 100%;
+      height: 44px;
+      position: relative;
+      margin: 4px 0;
+    }
+
+    /* Scroll vertical fino, suave e quase transparente */
+    .scroll-thin-soft {
+      max-height: 210px;
+      overflow-y: auto;
+      padding-right: 4px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(148, 163, 184, 0.22) transparent;
+    }
+    .scroll-thin-soft::-webkit-scrollbar { width: 4px; }
+    .scroll-thin-soft::-webkit-scrollbar-track { background: transparent; }
+    .scroll-thin-soft::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.20);
+      border-radius: 999px;
+    }
+    .scroll-thin-soft::-webkit-scrollbar-thumb:hover {
+      background: rgba(52, 211, 153, 0.45);
     }
     .kpi-featured-grad::before { display: none; }
 
@@ -549,22 +575,22 @@
         </div>
       </div>
 
-      <!-- Coluna Direita: Cartão de Crédito Executivo + KPIs 2x2 -->
-      <div class="lg:col-span-5 flex flex-col gap-3.5 justify-between">
-        <!-- Cartão de Crédito Executivo -->
+        <!-- Cartão Executivo -->
         <div class="exec-credit-card">
           <div class="flex items-center justify-between mb-3">
             <div class="flex items-center gap-2.5">
               <div class="card-chip"></div>
               <div>
-                <div class="text-[10px] uppercase tracking-widest opacity-70">Cartão Corporativo</div>
+                <div class="text-[10px] uppercase tracking-widest opacity-70">Performance Consolidada</div>
                 <div class="text-xs font-extrabold tracking-wide">ELLCA • BLACK PANTHER</div>
               </div>
             </div>
             <i class="fa-solid fa-wifi rotate-90 text-sm opacity-60"></i>
           </div>
 
-          <div class="font-mono text-sm tracking-[0.2em] opacity-90 mb-3">•••• &nbsp;•••• &nbsp;•••• &nbsp;2026</div>
+          <div class="text-xs font-bold tracking-[0.22em] uppercase opacity-90 mb-3" style="color: #93c5fd;">
+            EXERCÍCIO 2026 &nbsp;|&nbsp; MÊS ATUAL
+          </div>
 
           <div class="grid grid-cols-2 gap-3 text-xs mb-2.5">
             <div>
@@ -676,7 +702,7 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
-          <div class="sm:col-span-7 overflow-x-auto">
+          <div class="sm:col-span-7 overflow-x-auto scroll-thin-soft">
             <table>
               <thead>
                 <tr>
@@ -844,10 +870,15 @@
   function iniciarOrbLoop() {
     if (orbAnimId) return;
     function tick() {
-      orbPhase = (orbPhase + 0.0018) % 1;
+      orbPhase = (orbPhase + 0.0012) % 1;
       if (charts.principal && charts.principal.canvas && charts.principal.canvas.isConnected) {
         charts.principal.draw();
       }
+      ["sparkPrev", "sparkReal", "sparkProj"].forEach(k => {
+        if (charts[k] && charts[k].canvas && charts[k].canvas.isConnected) {
+          charts[k].draw();
+        }
+      });
       orbAnimId = requestAnimationFrame(tick);
     }
     orbAnimId = requestAnimationFrame(tick);
@@ -1227,6 +1258,18 @@
       },
       options: {
         responsive: true, maintainAspectRatio: false, interaction: { mode: "index", intersect: false },
+        onClick: (evt, elements) => {
+          if (!elements || !elements.length || serieAtiva === "diaSemana") return;
+          const idx = elements[0].index;
+          const dtClicada = datasUnicas[idx];
+          if (!dtClicada) return;
+          const stData = multiFiltros.data;
+          stData.selecionados = (stData.selecionados.size === 1 && stData.selecionados.has(dtClicada))
+            ? new Set(stData.disponiveis.map(o => String(o.valor)))
+            : new Set([dtClicada]);
+          sincronizarMulti("data");
+          atualizarDashboard();
+        },
         layout: { padding: { top: 20, right: 10 } },
         plugins: {
           legend: { display: false },
@@ -1253,6 +1296,7 @@
 
     charts[key] = new Chart(canvas, {
       type: "line",
+      plugins: [orbTravelingPlugin],
       data: {
         labels: valores.map((_, i) => i + 1),
         datasets: [{ data: valores, borderColor: corLinha, backgroundColor: grad, fill: true, borderWidth: 2, tension: 0.45, pointRadius: 0 }]
@@ -1319,7 +1363,99 @@
     charts.donutSup = new Chart(document.getElementById("chartDonutSupervisores"), {
       type: "doughnut",
       data: { labels: itens.map(x => x[0]), datasets: [{ data: itens.map(x => x[1]), backgroundColor: itens.map((_, i) => PALETA_DONUT[i % PALETA_DONUT.length]), borderWidth: 0, hoverOffset: 5 }] },
-      options: { responsive: true, maintainAspectRatio: false, cutout: "72%", plugins: { legend: { display: false }, datalabels: { display: false }, tooltip: { enabled: false, external: externalTooltipHandler } } }
+      options: {
+        responsive: true, maintainAspectRatio: false, cutout: "72%",
+        onClick: (evt, elements) => {
+          if (!elements || !elements.length) return;
+          const nome = itens[elements[0].index]?.[0];
+          if (!nome || nome === "OUTROS") return;
+          stSup.selecionados = (stSup.selecionados.size === 1 && stSup.selecionados.has(nome))
+            ? new Set(stSup.disponiveis.map(o => String(o.valor)))
+            : new Set([nome]);
+          sincronizarMulti("supervisor");
+          atualizarDashboard();
+        },
+        plugins: { legend: { display: false }, datalabels: { display: false }, tooltip: { enabled: false, external: externalTooltipHandler } }
+      }
+    });
+  }
+
+  function renderizarPainelEquipes(listaEquipes, totalRealizado) {
+    const sorted = [...listaEquipes].sort((a, b) => b.realizado - a.realizado);
+    const top5 = sorted.slice(0, 5);
+    const others = sorted.slice(5).reduce((s, x) => s + x.realizado, 0);
+    const itensDonut = others > 0 ? [...top5, { equipe: "OUTRAS", realizado: others, aderencia: 0 }] : top5;
+    const buscaEl = document.getElementById("buscaRapida");
+
+    document.getElementById("tbodyEquipesMini").innerHTML = sorted.map((eq, idx) => {
+      const ativo = buscaEl.value.trim().toUpperCase() === eq.equipe.toUpperCase();
+      return `<tr class="clickable-row ${ativo ? "selected" : ""}" data-eq-row="${eq.equipe}">
+        <td><span class="rank-dot" style="background:${PALETA_DONUT[idx % PALETA_DONUT.length]};"></span>${eq.equipe}</td>
+        <td class="text-right">${fmtCompacto(eq.realizado)}</td>
+        <td class="text-right font-bold">${eq.previsto > 0 ? `${Math.round(eq.aderencia)}%` : "—"}</td>
+      </tr>`;
+    }).join("");
+
+    document.getElementById("tbodyEquipesMini").querySelectorAll("[data-eq-row]").forEach(tr => {
+      tr.addEventListener("click", () => {
+        const eqNome = tr.getAttribute("data-eq-row");
+        buscaEl.value = buscaEl.value.trim().toUpperCase() === eqNome.toUpperCase() ? "" : eqNome;
+        atualizarDashboard();
+      });
+    });
+
+    const sumTop = top5.reduce((s, x) => s + x.realizado, 0);
+    document.getElementById("donutEqPct").textContent = `${totalRealizado > 0 ? Math.round((sumTop / totalRealizado) * 100) : 0}%`;
+    document.getElementById("donutEqNome").textContent = `${sorted.length} Equipes`;
+
+    if (charts.donutEq) charts.donutEq.destroy();
+    charts.donutEq = new Chart(document.getElementById("chartDonutEquipes"), {
+      type: "doughnut",
+      data: { labels: itensDonut.map(x => x.equipe), datasets: [{ data: itensDonut.map(x => x.realizado), backgroundColor: itensDonut.map((_, i) => PALETA_DONUT[i % PALETA_DONUT.length]), borderWidth: 0, hoverOffset: 5 }] },
+      options: {
+        responsive: true, maintainAspectRatio: false, cutout: "72%",
+        onClick: (evt, elements) => {
+          if (!elements || !elements.length) return;
+          const eqNome = itensDonut[elements[0].index]?.equipe;
+          if (!eqNome || eqNome === "OUTRAS") return;
+          buscaEl.value = buscaEl.value.trim().toUpperCase() === eqNome.toUpperCase() ? "" : eqNome;
+          atualizarDashboard();
+        },
+        plugins: { legend: { display: false }, datalabels: { display: false }, tooltip: { enabled: false, external: externalTooltipHandler } }
+      }
+    });
+  }
+
+  function renderizarSupComparativo(listaEquipes) {
+    const porSup = {};
+    listaEquipes.forEach(e => {
+      const chave = e.supervisor || "SUP";
+      if (!porSup[chave]) porSup[chave] = { p: 0, r: 0, label: chave.split(" ")[0] };
+      porSup[chave].p += e.previsto;
+      porSup[chave].r += e.realizado;
+    });
+    const top = Object.entries(porSup).sort((a, b) => b[1].r - a[1].r).slice(0, 6);
+    const d = isDark();
+    if (charts.supComp) charts.supComp.destroy();
+    charts.supComp = new Chart(document.getElementById("chartSupComparativo"), {
+      type: "bar",
+      data: { labels: top.map(t => t[1].label), datasets: [{ label: "Previsto", data: top.map(t => t[1].p), backgroundColor: d ? "#60a5fa" : "#2563eb", borderRadius: 6 }, { label: "Realizado", data: top.map(t => t[1].r), backgroundColor: d ? "#34d399" : "#059669", borderRadius: 6 }] },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        onClick: (evt, elements) => {
+          if (!elements || !elements.length) return;
+          const nomeSup = top[elements[0].index]?.[0];
+          if (!nomeSup) return;
+          const stSup = multiFiltros.supervisor;
+          stSup.selecionados = (stSup.selecionados.size === 1 && stSup.selecionados.has(nomeSup))
+            ? new Set(stSup.disponiveis.map(o => String(o.valor)))
+            : new Set([nomeSup]);
+          sincronizarMulti("supervisor");
+          atualizarDashboard();
+        },
+        plugins: { legend: { labels: { color: d ? "#f8fafc" : "#0f172a", font: { size: 10 } } }, datalabels: { display: false }, tooltip: { enabled: false, external: externalTooltipHandler } },
+        scales: { x: { grid: { display: false }, border: { display: false }, ticks: { color: d ? "#94a3b8" : "#64748b", font: { size: 10 } } }, y: { border: { display: false }, grid: { color: d ? "rgba(148,163,184,0.08)" : "rgba(100,116,139,0.14)" }, ticks: { color: d ? "#94a3b8" : "#64748b", font: { size: 10 }, callback: v => `${(v / 1000).toFixed(0)}k` } } }
+      }
     });
   }
 

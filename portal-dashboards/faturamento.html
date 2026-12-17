@@ -172,14 +172,6 @@
     .scroll-thin-soft::-webkit-scrollbar-thumb:hover {
       background: rgba(52, 211, 153, 0.45);
     }
-    .kpi-featured-grad::before { display: none; }
-
-    .sparkline-box {
-      width: 100%;
-      height: 44px;
-      position: relative;
-      margin: 4px 0;
-    }
 
     .glass-pill {
       background: var(--glass-subtle);
@@ -575,6 +567,8 @@
         </div>
       </div>
 
+      <!-- Coluna Direita: Cartão Executivo + Grade 2x2 de KPIs -->
+      <div class="lg:col-span-5 flex flex-col gap-4">
         <!-- Cartão Executivo -->
         <div class="exec-credit-card">
           <div class="flex items-center justify-between mb-3">
@@ -1456,44 +1450,6 @@
         plugins: { legend: { labels: { color: d ? "#f8fafc" : "#0f172a", font: { size: 10 } } }, datalabels: { display: false }, tooltip: { enabled: false, external: externalTooltipHandler } },
         scales: { x: { grid: { display: false }, border: { display: false }, ticks: { color: d ? "#94a3b8" : "#64748b", font: { size: 10 } } }, y: { border: { display: false }, grid: { color: d ? "rgba(148,163,184,0.08)" : "rgba(100,116,139,0.14)" }, ticks: { color: d ? "#94a3b8" : "#64748b", font: { size: 10 }, callback: v => `${(v / 1000).toFixed(0)}k` } } }
       }
-    });
-  }
-
-  function renderizarPainelEquipes(listaEquipes, totalRealizado) {
-    const sorted = [...listaEquipes].sort((a, b) => b.realizado - a.realizado);
-    const top5 = sorted.slice(0, 5);
-    const others = sorted.slice(5).reduce((s, x) => s + x.realizado, 0);
-    const itens = others > 0 ? [...top5, { equipe: "OUTRAS", realizado: others, aderencia: 0 }] : top5;
-
-    document.getElementById("tbodyEquipesMini").innerHTML = itens.map((eq, idx) => `
-      <tr>
-        <td><span class="rank-dot" style="background:${PALETA_DONUT[idx % PALETA_DONUT.length]};"></span>${eq.equipe}</td>
-        <td class="text-right">${fmtCompacto(eq.realizado)}</td>
-        <td class="text-right font-bold">${eq.equipe === "OUTRAS" ? "—" : `${Math.round(eq.aderencia)}%`}</td>
-      </tr>`).join("");
-
-    const sumTop = top5.reduce((s, x) => s + x.realizado, 0);
-    document.getElementById("donutEqPct").textContent = `${totalRealizado > 0 ? Math.round((sumTop / totalRealizado) * 100) : 0}%`;
-    document.getElementById("donutEqNome").textContent = "Top Equipes";
-
-    if (charts.donutEq) charts.donutEq.destroy();
-    charts.donutEq = new Chart(document.getElementById("chartDonutEquipes"), {
-      type: "doughnut",
-      data: { labels: itens.map(x => x.equipe), datasets: [{ data: itens.map(x => x.realizado), backgroundColor: itens.map((_, i) => PALETA_DONUT[i % PALETA_DONUT.length]), borderWidth: 0, hoverOffset: 5 }] },
-      options: { responsive: true, maintainAspectRatio: false, cutout: "72%", plugins: { legend: { display: false }, datalabels: { display: false }, tooltip: { enabled: false, external: externalTooltipHandler } } }
-    });
-  }
-
-  function renderizarSupComparativo(listaEquipes) {
-    const porSup = {};
-    listaEquipes.forEach(e => { const s = (e.supervisor || "SUP").split(" ")[0]; if (!porSup[s]) porSup[s] = { p: 0, r: 0 }; porSup[s].p += e.previsto; porSup[s].r += e.realizado; });
-    const top = Object.entries(porSup).sort((a, b) => b[1].r - a[1].r).slice(0, 6);
-    const d = isDark();
-    if (charts.supComp) charts.supComp.destroy();
-    charts.supComp = new Chart(document.getElementById("chartSupComparativo"), {
-      type: "bar",
-      data: { labels: top.map(t => t[0]), datasets: [{ label: "Previsto", data: top.map(t => t[1].p), backgroundColor: d ? "#60a5fa" : "#2563eb", borderRadius: 6 }, { label: "Realizado", data: top.map(t => t[1].r), backgroundColor: d ? "#34d399" : "#059669", borderRadius: 6 }] },
-      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: d ? "#f8fafc" : "#0f172a", font: { size: 10 } } }, datalabels: { display: false }, tooltip: { enabled: false, external: externalTooltipHandler } }, scales: { x: { grid: { display: false }, border: { display: false }, ticks: { color: d ? "#94a3b8" : "#64748b", font: { size: 10 } } }, y: { border: { display: false }, grid: { color: d ? "rgba(148,163,184,0.08)" : "rgba(100,116,139,0.14)" }, ticks: { color: d ? "#94a3b8" : "#64748b", font: { size: 10 }, callback: v => `${(v / 1000).toFixed(0)}k` } } } }
     });
   }
 

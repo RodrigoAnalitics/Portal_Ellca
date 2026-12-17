@@ -576,7 +576,7 @@
               <div class="card-chip"></div>
               <div>
                 <div class="text-[10px] uppercase tracking-widest opacity-70">Performance Consolidada</div>
-                <div class="text-xs font-extrabold tracking-wide">ELLCA • ELLCA 2 SERVIÇOS & LOCAÇÕES LTDA</div>
+                <div class="text-xs font-extrabold tracking-wide">ELLCA • BLACK PANTHER</div>
               </div>
             </div>
             <i class="fa-solid fa-wifi rotate-90 text-sm opacity-60"></i>
@@ -843,20 +843,39 @@
       const pulse = 0.55 + 0.45 * Math.sin(Date.now() * 0.008);
       const ctx = chart.ctx;
       const d = isDark();
+      const isSpark = chart.canvas && String(chart.canvas.id || "").startsWith("spark");
+      const corLinha = (chart.data.datasets[0] && chart.data.datasets[0].borderColor) || (d ? "#34d399" : "#059669");
 
       ctx.save();
-      ctx.beginPath();
-      ctx.arc(x, y, 7 + pulse * 6, 0, Math.PI * 2);
-      ctx.fillStyle = d ? `rgba(52, 211, 153, ${0.14 + pulse * 0.22})` : `rgba(5, 150, 105, ${0.14 + pulse * 0.20})`;
-      ctx.fill();
+      if (isSpark) {
+        ctx.beginPath();
+        ctx.arc(x, y, 4 + pulse * 3, 0, Math.PI * 2);
+        ctx.fillStyle = corLinha;
+        ctx.globalAlpha = 0.16 + pulse * 0.16;
+        ctx.fill();
 
-      ctx.beginPath();
-      ctx.arc(x, y, 4.5, 0, Math.PI * 2);
-      ctx.fillStyle = d ? "#34d399" : "#059669";
-      ctx.fill();
-      ctx.lineWidth = 1.6;
-      ctx.strokeStyle = "#ffffff";
-      ctx.stroke();
+        ctx.globalAlpha = 1;
+        ctx.beginPath();
+        ctx.arc(x, y, 2.7, 0, Math.PI * 2);
+        ctx.fillStyle = corLinha;
+        ctx.fill();
+        ctx.lineWidth = 1.1;
+        ctx.strokeStyle = "#ffffff";
+        ctx.stroke();
+      } else {
+        ctx.beginPath();
+        ctx.arc(x, y, 7 + pulse * 6, 0, Math.PI * 2);
+        ctx.fillStyle = d ? `rgba(52, 211, 153, ${0.14 + pulse * 0.22})` : `rgba(5, 150, 105, ${0.14 + pulse * 0.20})`;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(x, y, 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = d ? "#34d399" : "#059669";
+        ctx.fill();
+        ctx.lineWidth = 1.6;
+        ctx.strokeStyle = "#ffffff";
+        ctx.stroke();
+      }
       ctx.restore();
     }
   };
@@ -1297,6 +1316,7 @@
       },
       options: {
         responsive: true, maintainAspectRatio: false,
+        layout: { padding: { top: 8, bottom: 8, left: 8, right: 8 } },
         plugins: { legend: { display: false }, datalabels: { display: false }, tooltip: { enabled: false } },
         scales: { x: { display: false }, y: { display: false } }
       }

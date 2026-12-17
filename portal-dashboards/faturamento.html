@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Faturamento Gerencial | ELLCA</title>
+  <title>Faturamento Gerencial — Black Panther Green | ELLCA</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -141,18 +141,43 @@
     }
 
     .kpi-featured-grad {
-      background: linear-gradient(132deg, #0b192c 0%, #0e7490 48%, #1d4ed8 100%);
-      border: 1px solid rgba(56, 189, 248, 0.42);
-      color: #ffffff;
-      box-shadow: 0 14px 34px rgba(14, 116, 144, 0.30);
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(52, 211, 153, 0.14) 0%, transparent 52%),
+        radial-gradient(circle at 12% 90%, rgba(59, 130, 246, 0.12) 0%, transparent 55%),
+        linear-gradient(145deg, #05070a 0%, #0b1117 58%, #070b10 100%);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      color: #f8fafc;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.10);
     }
     .kpi-featured-grad::before { display: none; }
+    .kpi-featured-grad::after {
+      content: "";
+      position: absolute;
+      inset: -40% -60%;
+      background: linear-gradient(115deg, transparent 42%, rgba(255, 255, 255, 0.08) 50%, transparent 58%);
+      transform: translateX(-60%);
+      animation: aderenciaSheen 6.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes aderenciaSheen {
+      0%, 100% { transform: translateX(-65%); }
+      50% { transform: translateX(65%); }
+    }
+    .kpi-featured-grad:hover {
+      background:
+        radial-gradient(circle at 85% 15%, rgba(52, 211, 153, 0.14) 0%, transparent 52%),
+        radial-gradient(circle at 12% 90%, rgba(59, 130, 246, 0.12) 0%, transparent 55%),
+        linear-gradient(145deg, #05070a 0%, #0b1117 58%, #070b10 100%);
+      border-color: rgba(52, 211, 153, 0.28);
+      transform: none;
+    }
 
     .sparkline-box {
+      height: 36px;
       width: 100%;
-      height: 44px;
-      position: relative;
-      margin: 4px 0;
+      margin-top: 2px;
     }
 
     /* Scroll vertical fino, suave e quase transparente */
@@ -539,13 +564,13 @@
     <!-- 3. BLOCO SUPERIOR: GRÁFICO PRINCIPAL + CARTÃO EXECUTIVO & GRADE 2x2 DE KPIs -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 tabular items-stretch">
       <!-- Gráfico Principal -->
-      <div class="glass-card p-5 lg:col-span-7 flex flex-col justify-between gap-3">
+      <div class="glass-card p-4 lg:col-span-7 flex flex-col justify-between gap-2.5">
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div>
             <div class="text-[10.5px] font-bold uppercase tracking-widest mb-1" style="color: var(--accent-cyan);">
               Realizado vs. Previsto
             </div>
-            <div class="text-2xl sm:text-3xl font-extrabold tracking-tight" id="kpiRealizadoTopo">R$ 0,00</div>
+            <div class="text-2xl font-extrabold tracking-tight" id="kpiRealizadoTopo">R$ 0,00</div>
             <div class="text-[11px] mt-0.5" style="color: var(--text-muted);" id="subLinhaInfo">0 dias trabalhados · 0 equipes</div>
           </div>
 
@@ -562,31 +587,47 @@
           </div>
         </div>
 
-        <div class="relative flex-1 min-h-[300px] w-full">
+        <div class="relative h-[215px] w-full">
           <canvas id="chartFaturamentoPrincipal"></canvas>
+        </div>
+
+        <!-- Mini resumo abaixo do gráfico -->
+        <div class="grid grid-cols-3 gap-2 pt-2" style="border-top: 1px solid var(--glass-border);">
+          <div class="px-2.5 py-1.5 rounded-xl" style="background: var(--glass-subtle);">
+            <div class="text-[10px]" style="color: var(--text-muted);">Média Diária</div>
+            <div class="text-xs font-extrabold" id="miniMediaDiaria">R$ 0</div>
+          </div>
+          <div class="px-2.5 py-1.5 rounded-xl" style="background: var(--glass-subtle);">
+            <div class="text-[10px]" style="color: var(--text-muted);">Meta Diária</div>
+            <div class="text-xs font-extrabold" style="color: #60a5fa;" id="miniMetaDiaria">R$ 0</div>
+          </div>
+          <div class="px-2.5 py-1.5 rounded-xl" style="background: var(--glass-subtle);">
+            <div class="text-[10px]" style="color: var(--text-muted);">Melhor Dia</div>
+            <div class="text-xs font-extrabold" style="color: var(--accent-cyan);" id="miniMelhorDia">—</div>
+          </div>
         </div>
       </div>
 
       <!-- Coluna Direita: Cartão Executivo + Grade 2x2 de KPIs -->
-      <div class="lg:col-span-5 flex flex-col gap-4">
+      <div class="lg:col-span-5 flex flex-col gap-3">
         <!-- Cartão Executivo -->
-        <div class="exec-credit-card">
-          <div class="flex items-center justify-between mb-3">
+        <div class="exec-credit-card" style="padding: 14px 16px;">
+          <div class="flex items-center justify-between mb-2">
             <div class="flex items-center gap-2.5">
               <div class="card-chip"></div>
               <div>
-                <div class="text-[10px] uppercase tracking-widest opacity-70">Performance Consolidada</div>
-                <div class="text-xs font-extrabold tracking-wide">ELLCA •  ELLCA 2 SERVIÇOS & LOCAÇÕES LTDA</div>
+                <div class="text-[9.5px] uppercase tracking-widest opacity-70">Performance Consolidada</div>
+                <div class="text-xs font-extrabold tracking-wide">ELLCA • BLACK PANTHER</div>
               </div>
             </div>
             <i class="fa-solid fa-wifi rotate-90 text-sm opacity-60"></i>
           </div>
 
-          <div class="text-xs font-bold tracking-[0.22em] uppercase opacity-90 mb-3" style="color: #93c5fd;">
+          <div class="text-[11px] font-bold tracking-[0.20em] uppercase opacity-90 mb-2" style="color: #93c5fd;">
             EXERCÍCIO 2026 &nbsp;|&nbsp; MÊS ATUAL
           </div>
 
-          <div class="grid grid-cols-2 gap-3 text-xs mb-2.5">
+          <div class="grid grid-cols-2 gap-3 text-xs mb-2">
             <div>
               <div class="text-[10px] opacity-65">Meta Mensal (Limite)</div>
               <div class="font-extrabold text-sm" id="ccMetaValor">R$ 0,00</div>
@@ -603,51 +644,51 @@
         </div>
 
         <!-- Grade 2x2 de KPIs com Sparklines Sombreados -->
-        <div class="grid grid-cols-2 gap-3">
-          <!-- KPI 1: Aderência em gradiente -->
-          <div class="glass-card kpi-featured-grad p-4 flex flex-col justify-between min-h-[126px]">
-            <div class="flex items-center justify-between text-[11px] font-bold opacity-90">
+        <div class="grid grid-cols-2 gap-2.5">
+          <!-- KPI 1: Aderência em black premium com brilho diagonal -->
+          <div class="glass-card kpi-featured-grad p-3 flex flex-col justify-between min-h-[104px]">
+            <div class="flex items-center justify-between text-[10.5px] font-bold opacity-90">
               <span>Aderência</span>
               <span id="kpiPctMetaGrad">0% meta</span>
             </div>
-            <div class="text-2xl sm:text-3xl font-extrabold tracking-tight my-1" id="kpiAderenciaGrad">0,0%</div>
-            <div class="text-[10.5px] opacity-85" id="resumoRitmoCurto">No ritmo</div>
+            <div class="text-2xl font-extrabold tracking-tight my-0.5" id="kpiAderenciaGrad">0,0%</div>
+            <div class="text-[10px] opacity-85" id="resumoRitmoCurto">No ritmo</div>
           </div>
 
           <!-- KPI 2: Previsto -->
-          <div class="glass-card p-4 flex flex-col justify-between min-h-[126px]">
-            <div class="flex items-center justify-between text-[11px] font-semibold" style="color:var(--text-muted);">
+          <div class="glass-card p-3 flex flex-col justify-between min-h-[104px]">
+            <div class="flex items-center justify-between text-[10.5px] font-semibold" style="color:var(--text-muted);">
               <span>Previsto</span>
-              <span class="text-[10px]" id="subDiasTrabBadge">0d trab.</span>
+              <span class="text-[9.5px]" id="subDiasTrabBadge">0d trab.</span>
             </div>
-            <div class="text-lg font-extrabold tracking-tight" id="kpiPrevisto">R$ 0</div>
+            <div class="text-base font-extrabold tracking-tight" id="kpiPrevisto">R$ 0</div>
             <div class="sparkline-box"><canvas id="sparkPrevisto"></canvas></div>
-            <div class="text-[10px]" style="color:var(--text-muted);" id="kpiMetaMensalCurto">Meta: R$ 0</div>
+            <div class="text-[9.5px]" style="color:var(--text-muted);" id="kpiMetaMensalCurto">Meta: R$ 0</div>
           </div>
 
           <!-- KPI 3: Realizado -->
-          <div class="glass-card p-4 flex flex-col justify-between min-h-[126px]">
-            <div class="flex items-center justify-between text-[11px] font-semibold" style="color:var(--text-muted);">
+          <div class="glass-card p-3 flex flex-col justify-between min-h-[104px]">
+            <div class="flex items-center justify-between text-[10.5px] font-semibold" style="color:var(--text-muted);">
               <span>Realizado</span>
-              <span class="text-[10px]" id="subQtdEquipes">0 equipes</span>
+              <span class="text-[9.5px]" id="subQtdEquipes">0 equipes</span>
             </div>
-            <div class="text-lg font-extrabold tracking-tight" style="color:var(--accent-cyan);" id="kpiRealizado">R$ 0</div>
+            <div class="text-base font-extrabold tracking-tight" style="color:var(--accent-cyan);" id="kpiRealizado">R$ 0</div>
             <div class="sparkline-box"><canvas id="sparkRealizado"></canvas></div>
-            <div class="text-[10px]" style="color:var(--text-muted);" id="subFatEqDia">R$ 0/eq/d</div>
+            <div class="text-[9.5px]" style="color:var(--text-muted);" id="subFatEqDia">R$ 0/eq/d</div>
           </div>
 
           <!-- KPI 4: Projeção & Gap -->
-          <div class="glass-card p-4 flex flex-col justify-between min-h-[126px]">
-            <div class="flex items-center justify-between text-[11px] font-semibold" style="color:var(--text-muted);">
+          <div class="glass-card p-3 flex flex-col justify-between min-h-[104px]">
+            <div class="flex items-center justify-between text-[10.5px] font-semibold" style="color:var(--text-muted);">
               <span>Projeção</span>
-              <span class="text-[10px] font-bold" style="color:var(--accent-cyan);" id="kpiProjecaoPct">0% meta</span>
+              <span class="text-[9.5px] font-bold" style="color:var(--accent-cyan);" id="kpiProjecaoPct">0% meta</span>
             </div>
             <div class="flex items-center justify-between gap-1">
-              <div class="text-lg font-extrabold tracking-tight" id="kpiProjecaoMensal">R$ 0</div>
-              <span id="kpiGapBadge" class="badge-up px-2 py-0.5 rounded-full text-[10px] font-bold">R$ 0</span>
+              <div class="text-base font-extrabold tracking-tight" id="kpiProjecaoMensal">R$ 0</div>
+              <span id="kpiGapBadge" class="badge-up px-1.5 py-0.5 rounded-full text-[9.5px] font-bold">R$ 0</span>
             </div>
             <div class="sparkline-box"><canvas id="sparkProjecao"></canvas></div>
-            <div class="text-[10px]" style="color:var(--text-muted);">Ritmo projetado</div>
+            <div class="text-[9.5px]" style="color:var(--text-muted);">Ritmo projetado</div>
           </div>
         </div>
       </div>
@@ -1089,30 +1130,28 @@
     const anos = [...new Set(rawFaturamento.map(r => r.ano))].sort((a, b) => b - a);
     const supervisores = [...new Set(rawFaturamento.map(r => r.supervisor).filter(Boolean))].sort();
     const tipos = [...new Set(rawFaturamento.map(r => r.tipo).filter(Boolean))].sort();
-    const procPadrao = processos.includes("SUSTENTAÇÃO") ? ["SUSTENTAÇÃO"] : processos;
-    const anoPadrao = anos.length ? [anos[0]] : [];
-    cacheOpcoes = { processos, anos, supervisores, tipos, procPadrao, anoPadrao };
+    cacheOpcoes = { processos, anos, supervisores, tipos };
 
     if (!filtrosProntos) {
       configurarMultiSelects();
       document.getElementById("buscaRapida").addEventListener("input", atualizarDashboard);
       document.getElementById("btnLimparFiltros").addEventListener("click", () => {
-        renderizarMulti("processo", cacheOpcoes.processos.map(p => ({ valor: p, rotulo: p })), cacheOpcoes.procPadrao);
-        renderizarMulti("ano", cacheOpcoes.anos.map(a => ({ valor: a, rotulo: String(a) })), cacheOpcoes.anoPadrao);
+        renderizarMulti("processo", cacheOpcoes.processos.map(p => ({ valor: p, rotulo: p })));
+        renderizarMulti("ano", cacheOpcoes.anos.map(a => ({ valor: a, rotulo: String(a) })));
         renderizarMulti("supervisor", cacheOpcoes.supervisores.map(s => ({ valor: s, rotulo: s })));
         renderizarMulti("tipo", cacheOpcoes.tipos.map(t => ({ valor: t, rotulo: t })));
-        atualizarMeses(true);
+        atualizarMeses(false);
         document.getElementById("buscaRapida").value = "";
         atualizarDashboard();
       });
       filtrosProntos = true;
     }
 
-    renderizarMulti("processo", processos.map(p => ({ valor: p, rotulo: p })), procPadrao);
-    renderizarMulti("ano", anos.map(a => ({ valor: a, rotulo: String(a) })), anoPadrao);
+    renderizarMulti("processo", processos.map(p => ({ valor: p, rotulo: p })));
+    renderizarMulti("ano", anos.map(a => ({ valor: a, rotulo: String(a) })));
     renderizarMulti("supervisor", supervisores.map(s => ({ valor: s, rotulo: s })));
     renderizarMulti("tipo", tipos.map(t => ({ valor: t, rotulo: t })));
-    atualizarMeses(true);
+    atualizarMeses(false);
   }
 
   function atualizarMeses(maisRecente = false) {
@@ -1125,7 +1164,13 @@
   function atualizarDatas() {
     const anosAt = ativosMulti("ano"), mesesAt = ativosMulti("mes"), procsAt = ativosMulti("processo");
     const datas = [...new Set(rawFaturamento.filter(r => anosAt.has(String(r.ano)) && mesesAt.has(String(r.mes)) && procsAt.has(r.processo)).map(r => r.data))].sort();
-    renderizarMulti("data", datas.map(d => { const [y, m, day] = d.split("-"); return { valor: d, rotulo: `${day}/${m}/${y}` }; }));
+    renderizarMulti("data", datas.map(d => { const [y, m, day] = d.split("-"); return { valor: d, rotulo: `${day}/${m}/${y}` }; }), datas);
+  }
+
+  function aoMudarMulti(campo) {
+    if (campo === "ano") atualizarMeses(false);
+    else if (campo === "mes" || campo === "processo") atualizarDatas();
+    atualizarDashboard();
   }
 
   async function carregarDados() {
@@ -1201,26 +1246,54 @@
     document.getElementById("kpiRealizadoTopo").textContent = fmtBRL(totalRealizado);
     document.getElementById("subLinhaInfo").textContent = `${diasTrab} dias trabalhados · ${listaEquipes.length} equipes`;
 
+    // Mini resumo abaixo do gráfico principal
+    const mediaDiaria = diasTrab > 0 ? totalRealizado / diasTrab : 0;
+    const metaDiaria = diasUteis > 0 ? totalMetaMensal / diasUteis : 0;
+    let melhorDt = "", melhorVal = 0;
+    datasUnicas.forEach(dt => {
+      const somaDt = dadosFiltrados.filter(r => r.data === dt).reduce((s, r) => s + r.valorDia, 0);
+      if (somaDt > melhorVal) { melhorVal = somaDt; melhorDt = dt; }
+    });
+    const elMiniMedia = document.getElementById("miniMediaDiaria");
+    const elMiniMeta = document.getElementById("miniMetaDiaria");
+    const elMiniMelhor = document.getElementById("miniMelhorDia");
+    if (elMiniMedia) elMiniMedia.textContent = fmtCompacto(mediaDiaria);
+    if (elMiniMeta) elMiniMeta.textContent = fmtCompacto(metaDiaria);
+    if (elMiniMelhor) {
+      elMiniMelhor.textContent = melhorDt
+        ? `${melhorDt.slice(8, 10)}/${melhorDt.slice(5, 7)} · ${fmtCompacto(melhorVal)}`
+        : "—";
+    }
+
+    // Cartão Executivo
     document.getElementById("ccMetaValor").textContent = fmtBRL(totalMetaMensal);
     document.getElementById("ccRealValor").textContent = fmtBRL(totalRealizado);
     document.getElementById("ccProgressBar").style.width = `${Math.min(100, Math.max(0, pctMetaMensal))}%`;
 
+    // KPIs 2x2
     document.getElementById("kpiAderenciaGrad").textContent = `${pctPrevisto.toFixed(1).replace(".", ",")}%`;
     document.getElementById("kpiPctMetaGrad").textContent = `${pctMetaMensal.toFixed(0)}% meta`;
+    document.getElementById("resumoRitmoCurto").textContent = pctPrevisto >= 100 ? "Acima do ritmo previsto" : "Abaixo do ritmo previsto";
+
     document.getElementById("kpiPrevisto").textContent = fmtCompacto(totalPrevisto);
     document.getElementById("subDiasTrabBadge").textContent = `${diasTrab}d trab.`;
     document.getElementById("kpiMetaMensalCurto").textContent = `Meta: ${fmtCompacto(totalMetaMensal)}`;
+
     document.getElementById("kpiRealizado").textContent = fmtCompacto(totalRealizado);
-    document.getElementById("subFatEqDia").textContent = `${fmtCompacto(fatEqDia)}/eq/d`;
     document.getElementById("subQtdEquipes").textContent = `${listaEquipes.length} equipes`;
+    document.getElementById("subFatEqDia").textContent = `${fmtCompacto(fatEqDia)}/eq/d`;
+
     document.getElementById("kpiProjecaoMensal").textContent = fmtCompacto(projecaoMensal);
     document.getElementById("kpiProjecaoPct").textContent = `${pctProjecaoMeta.toFixed(0)}% meta`;
     const gapEl = document.getElementById("kpiGapBadge");
-    gapEl.textContent = `${totalDelta <= 0 ? "+" : "-"}${fmtCompacto(Math.abs(totalDelta))}`;
-    gapEl.className = `${totalDelta <= 0 ? "badge-up" : "badge-down"} px-2 py-0.5 rounded-full text-[10px] font-bold`;
-    document.getElementById("resumoRitmoCurto").textContent = totalDelta <= 0 ? "Acima do previsto" : "Abaixo do previsto";
+    gapEl.textContent = (totalDelta <= 0 ? "+" : "-") + fmtCompacto(Math.abs(totalDelta));
+    gapEl.className = `${totalDelta <= 0 ? "badge-up" : "badge-down"} px-1.5 py-0.5 rounded-full text-[9.5px] font-bold`;
 
-    ultimoEstado = { totalMetaMensal, totalPrevisto, totalRealizado, totalDelta, pctPrevisto, diasTrab, diasUteis, projecaoMensal, listaEquipes, dadosFiltrados };
+    ultimoEstado = {
+      dadosFiltrados, listaEquipes, datasUnicas,
+      totalMetaMensal, totalPrevisto, totalRealizado, totalDelta,
+      pctPrevisto, diasTrab, diasUteis, projecaoMensal
+    };
 
     renderizarGraficoPrincipal(dadosFiltrados, datasUnicas, totalMetaMensal, diasUteis);
     renderizarSparklines(dadosFiltrados, datasUnicas, totalMetaMensal, diasUteis);

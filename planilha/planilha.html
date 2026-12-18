@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>ELLCA | PLANILHAS</title>
+  <title>ELLCA | CENTRAL DE CONTROLE</title>
 
   <!-- Proteção de rota e controle de acesso (na raiz em js/auth-guard.js) -->
   <script src="../js/auth-guard.js"></script>
@@ -16,17 +16,9 @@
 
   <!-- Folha de estilos separada (na raiz) -->
   <link rel="stylesheet" href="../portal.css" />
-
-  <style>
-    .top-nav-link.nav-sem-acesso {
-      opacity: 0.35;
-      pointer-events: none;
-      filter: grayscale(1);
-    }
-  </style>
 </head>
 
-<body data-clone="planilha" data-pagina="planilha">
+<body data-clone="home" data-pagina="home">
   <div class="page-container">
 
     <!-- ========================================================================
@@ -43,10 +35,15 @@
 
           <span class="module-pill">
             <span class="dot"></span>
-            REDES ONLINE • 12ms · PLANILHAS
+            REDES ONLINE • 12ms · CENTRAL
           </span>
 
           <span class="user-avatar-ring" id="userAvatarInitials" title="Usuário">EL</span>
+
+          <!-- Botão para alternar tema (Dark / Light) -->
+          <button type="button" id="btnThemeToggle" class="btn-back-circle" title="Mudar para modo claro" aria-label="Alternar tema claro/escuro">
+            <span id="iconThemeToggle"></span>
+          </button>
         </div>
 
         <!-- Botões compactos exibidos apenas no mobile -->
@@ -60,9 +57,9 @@
 
         <!-- Menu de navegação horizontal completo para desktop -->
         <nav class="nav-links-side" aria-label="Menu do Portal">
-          <a href="../home/home.html" class="top-nav-link" data-svg="home">HOME</a>
+          <a href="home.html" class="top-nav-link active" data-svg="home">HOME</a>
           <a href="../dashboard/dashboard.html" class="top-nav-link" data-svg="pie">DASHBOARD</a>
-          <a href="planilha.html" class="top-nav-link active" data-svg="sheet">PLANILHAS</a>
+          <a href="../planilha/planilha.html" class="top-nav-link" data-svg="sheet">PLANILHAS</a>
           <a href="../supervisao/supervisao.html" class="top-nav-link" data-svg="shieldUser">SUPERVISÃO</a>
           <a href="../gerencia/gerencia.html" class="top-nav-link" data-svg="crown">GERÊNCIA</a>
           <a href="../organograma/organograma.html" class="top-nav-link" data-svg="sitemap">ORGANOGRAMA</a>
@@ -78,9 +75,9 @@
     <div class="mobile-dropdown-panel" id="mobileDropdownPanel" aria-hidden="true">
       <div class="mobile-dd-section-title">Navegação do Portal</div>
       <div class="mobile-dd-nav-grid">
-        <a href="../home/home.html" class="top-nav-link" data-svg="home">HOME</a>
+        <a href="home.html" class="top-nav-link active" data-svg="home">HOME</a>
         <a href="../dashboard/dashboard.html" class="top-nav-link" data-svg="pie">DASHBOARD</a>
-        <a href="planilha.html" class="top-nav-link active" data-svg="sheet">PLANILHAS</a>
+        <a href="../planilha/planilha.html" class="top-nav-link" data-svg="sheet">PLANILHAS</a>
         <a href="../supervisao/supervisao.html" class="top-nav-link" data-svg="shieldUser">SUPERVISÃO</a>
         <a href="../gerencia/gerencia.html" class="top-nav-link" data-svg="crown">GERÊNCIA</a>
         <a href="../organograma/organograma.html" class="top-nav-link" data-svg="sitemap">ORGANOGRAMA</a>
@@ -109,19 +106,21 @@
               <span id="homeGreetingIconWrap"></span>
               <span id="homeGreetingText">Olá • Carregando local e clima...</span>
             </div>
-            <h1 class="hero-main-title">CENTRAL DE <span>PLANILHAS ELLCA</span></h1>
-            <p class="hero-subtitle">Bases de dados, controles operacionais e registros por área em ordem alfabética.</p>
+            <h1 class="hero-main-title">CENTRAL DE <span>CONTROLE ELLCA</span></h1>
+            <p class="hero-subtitle">
+              Acesso unificado aos painéis analíticos, planilhas operacionais e módulos de gestão do portal.
+            </p>
           </div>
         </div>
 
         <div class="hero-right-stats tabular">
           <div class="quick-stat-pill">
-            <small>Bases Ativas</small>
-            <strong id="heroTotalModulos">10 Cards</strong>
+            <small>Módulos Disponíveis</small>
+            <strong id="heroTotalModulos">5 Cards</strong>
           </div>
           <div class="quick-stat-pill">
-            <small>Ordenação</small>
-            <strong style="color:#7dd3fc;">A – Z</strong>
+            <small>Ambiente</small>
+            <strong style="color:#7dd3fc;">Integrado</strong>
           </div>
           <div class="quick-stat-pill">
             <small>Status</small>
@@ -153,22 +152,18 @@
     </section>
 
     <!-- ========================================================================
-         BLOCO 3: BARRA DE FILTROS POR CATEGORIA E PESQUISA INSTÂNTÂNEA
+         BLOCO 3: BARRA DE FILTROS POR CATEGORIA E PESQUISA INSTANTÂNEA
          ======================================================================== -->
     <div class="filter-toolbar">
       <div class="category-pills" id="categoryPills">
-        <button type="button" class="cat-btn active" data-cat="TODOS" data-svg="layers">Todos (<span id="catTodosCount">10</span>)</button>
-        <button type="button" class="cat-btn" data-cat="SUPRIMENTOS" data-svg="cube">Suprimentos</button>
-        <button type="button" class="cat-btn" data-cat="OPERACIONAL" data-svg="layers">Operacional</button>
-        <button type="button" class="cat-btn" data-cat="PESSOAS" data-svg="users">Pessoas</button>
-        <button type="button" class="cat-btn" data-cat="SEGURANÇA" data-svg="shieldUser">Segurança</button>
-        <button type="button" class="cat-btn" data-cat="LOGÍSTICA" data-svg="rocket">Logística</button>
-        <button type="button" class="cat-btn" data-cat="ADMINISTRATIVO" data-svg="clipboardCheck">Administrativo</button>
-        <button type="button" class="cat-btn" data-cat="TECNOLOGIA" data-svg="sliders">T.I</button>
+        <button type="button" class="cat-btn active" data-cat="TODOS" data-svg="layers">Todos (<span id="catTodosCount">5</span>)</button>
+        <button type="button" class="cat-btn" data-cat="BI_DADOS" data-svg="pie">BI &amp; Dados</button>
+        <button type="button" class="cat-btn" data-cat="EXECUTIVO" data-svg="crown">Executivo &amp; Equipe</button>
+        <button type="button" class="cat-btn" data-cat="SUPERVISAO" data-svg="shieldUser">Supervisão</button>
       </div>
 
       <div class="search-box-wrap" id="searchBoxWrap">
-        <input type="search" id="moduleSearch" class="search-input" aria-label="Pesquisar planilha ou área..." placeholder="Pesquisar planilha ou área..." />
+        <input type="search" id="moduleSearch" class="search-input" aria-label="Pesquisar módulo na Central de Controle" placeholder="Pesquisar módulo na Central de Controle..." />
       </div>
     </div>
 
@@ -199,7 +194,7 @@
       <div class="footer-system-text" id="footerSysText">
         <span>Sistema ELLCA <strong>v2.5.0</strong></span>
         <span>•</span>
-        <span>Módulo: <strong>Planilhas</strong></span>
+        <span>Módulo: <strong>Central de Controle</strong></span>
       </div>
 
       <div class="footer-right-actions">
@@ -224,7 +219,7 @@
     <div class="details-meta-grid">
       <div class="details-meta-box"><small>Categoria</small><strong id="drawerModCat">BI &amp; DADOS</strong></div>
       <div class="details-meta-box"><small>Indicador</small><strong id="drawerModKpi">Ativo</strong></div>
-      <div class="details-meta-box"><small>Rota</small><strong id="drawerModRota">planilha.html</strong></div>
+      <div class="details-meta-box"><small>Rota</small><strong id="drawerModRota">dashboard.html</strong></div>
       <div class="details-meta-box"><small>Status</small><strong id="drawerModPerm" style="color:#34d399;">DISPONÍVEL</strong></div>
     </div>
     <div style="font-size:10px; font-weight:800; color:#38bdf8; text-transform:uppercase; letter-spacing:1px;">
@@ -238,10 +233,20 @@
   <script src="../portal-config.js"></script>
   <script src="../portal.js"></script>
 
-  <!-- Identidade do Usuário -->
+  <!-- Integração complementar de identidade, permissões e encerramento de sessão -->
   <script>
     (function () {
-      const nomeUsuario = sessionStorage.getItem("ellca_user_name") || "Usuário";
+      function obterNomeSessao() {
+        try {
+          return (
+            sessionStorage.getItem("ellca_user_name") ||
+            localStorage.getItem("ellca_user_name") ||
+            "Usuário"
+          );
+        } catch {
+          return "Usuário";
+        }
+      }
 
       function gerarIniciais(nome) {
         const partes = String(nome || "").trim().split(/\s+/).filter(Boolean);
@@ -250,16 +255,61 @@
         return (partes[0][0] + partes[partes.length - 1][0]).toUpperCase();
       }
 
-      document.addEventListener("DOMContentLoaded", () => {
+      function sincronizarIdentidadeENavbar() {
+        const nome = obterNomeSessao();
         const avatarEl = document.getElementById("userAvatarInitials");
         const footerNameEl = document.getElementById("footerUserName");
+        const greetingTextEl = document.getElementById("homeGreetingText");
 
         if (avatarEl) {
-          avatarEl.textContent = gerarIniciais(nomeUsuario);
-          avatarEl.title = nomeUsuario;
+          avatarEl.textContent = gerarIniciais(nome);
+          avatarEl.title = nome;
         }
         if (footerNameEl) {
-          footerNameEl.textContent = nomeUsuario;
+          footerNameEl.textContent = nome;
+        }
+        if (greetingTextEl && greetingTextEl.textContent.includes("Rodrigo Lopes")) {
+          greetingTextEl.textContent = greetingTextEl.textContent.replace("Rodrigo Lopes", nome);
+        }
+        if (window.ELLCA_ACCESS && typeof window.ELLCA_ACCESS.aplicarNavbar === "function") {
+          window.ELLCA_ACCESS.aplicarNavbar();
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        sincronizarIdentidadeENavbar();
+
+        // Reaplica navbar após renderizações dinâmicas do portal.js sem esconder cards
+        const wrapper = document.getElementById("cardsWrapper");
+        if (wrapper) {
+          const observer = new MutationObserver(() => {
+            if (window.ELLCA_ACCESS && typeof window.ELLCA_ACCESS.aplicarNavbar === "function") {
+              window.ELLCA_ACCESS.aplicarNavbar();
+            }
+          });
+          observer.observe(wrapper, { childList: true });
+        }
+
+        // Botão Sair: limpa estado de sessão e retorna ao index na raiz
+        const btnSair = document.getElementById("btnSairRodape");
+        if (btnSair) {
+          btnSair.addEventListener("click", (e) => {
+            e.preventDefault();
+            try {
+              [
+                "ellca_auth",
+                "ellca_user_name",
+                "ellca_user_email",
+                "ellca_user_nivel",
+                "ellca_user_setores",
+                "ellca_navbar_permitido",
+                "ellca_cards_permitidos",
+                "ellca_tab_history"
+              ].forEach((k) => sessionStorage.removeItem(k));
+              localStorage.removeItem("ellca_user_name");
+            } catch {}
+            window.location.replace("../index.html");
+          });
         }
       });
     })();

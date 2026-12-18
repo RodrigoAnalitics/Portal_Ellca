@@ -1755,6 +1755,9 @@ body[data-clone="gerencia"] .kpi-pill-item {
   height: var(--btn-acessar-h);
 }
 
+/* ==========================================================================
+   BOTÃO ACESSAR — DESTAQUE AZUL PREMIUM (GLOBAL)
+   ========================================================================== */
 .btn-primary-card {
   flex: 1 1 auto;
   width: 100%;
@@ -1763,8 +1766,9 @@ body[data-clone="gerencia"] .kpi-pill-item {
   max-height: var(--btn-acessar-h);
   padding: 0 clamp(11px, 1.2vw, 15px);
   border-radius: clamp(7.5px, 0.8vw, 9.5px);
-  border: 1px solid var(--cor-borda-suave);
-  background: linear-gradient(180deg, rgba(var(--cor-glow-rgb), 0.34) 0%, rgba(var(--cor-bg-rgb), 0.28) 100%);
+  /* Gradiente Azul Royal / Safira Premium com mais presença */
+  background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 52%, #3b82f6 100%);
+  border: 1px solid rgba(191, 219, 254, 0.55);
   color: #ffffff;
   font-size: clamp(8.5px, 0.88vw, 10.1px);
   font-weight: 800;
@@ -1775,34 +1779,30 @@ body[data-clone="gerencia"] .kpi-pill-item {
   align-items: center;
   justify-content: center;
   gap: clamp(6px, 0.66vw, 9px);
-  box-shadow: 0 4px 12px rgba(var(--cor-bg-rgb), 0.26);
+  box-shadow:
+    0 6px 18px rgba(37, 99, 235, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
   transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
 }
 
-body[data-clone="planilha"] .btn-primary-card {
-  background: linear-gradient(180deg, rgba(24, 24, 27, 0.96) 0%, rgba(16, 185, 129, 0.22) 100%);
-  border-color: rgba(167, 243, 208, 0.34);
-  color: #ecfdf5;
-}
-
+body[data-clone="planilha"] .btn-primary-card,
 body[data-clone="gerencia"] .btn-primary-card {
-  background: linear-gradient(180deg, rgba(29, 78, 216, 0.36) 0%, rgba(15, 23, 42, 0.96) 100%);
-  border-color: rgba(96, 165, 250, 0.42);
-  color: #eff6ff;
+  background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 52%, #3b82f6 100%);
+  border-color: rgba(191, 219, 254, 0.55);
+  color: #ffffff;
 }
 
-.btn-primary-card:hover {
-  background: linear-gradient(90deg, var(--cor-secundaria), var(--cor-primaria));
-  border-color: var(--cor-destaque);
-  color: #040d1e;
-  box-shadow: 0 6px 18px rgba(var(--cor-glow-rgb), 0.40);
-  transform: translateY(-1px);
-}
-
+.btn-primary-card:hover,
+body[data-clone="planilha"] .btn-primary-card:hover,
 body[data-clone="gerencia"] .btn-primary-card:hover {
-  background: linear-gradient(90deg, #1d4ed8, #3b82f6);
+  background: linear-gradient(135deg, #2563eb 0%, #3b82f6 55%, #60a5fa 100%);
   border-color: #dbeafe;
-  color: #040d1e;
+  color: #ffffff;
+  box-shadow:
+    0 8px 24px rgba(59, 130, 246, 0.52),
+    0 0 16px rgba(96, 165, 250, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transform: translateY(-1px);
 }
 
 .btn-primary-card:active { transform: translateY(0) scale(0.98); }
@@ -2535,10 +2535,18 @@ body.theme-light .btn-info-aba {
   border-color: rgba(15, 23, 42, 0.12);
 }
 
+/* Ajuste Azul Premium para Light Mode */
 body.theme-light .btn-primary-card {
-  background: linear-gradient(90deg, var(--cor-secundaria), var(--cor-primaria));
+  background: linear-gradient(135deg, #1e40af 0%, #2563eb 55%, #3b82f6 100%);
+  border-color: rgba(29, 78, 216, 0.25);
   color: #ffffff;
-  border-color: transparent;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
+}
+
+body.theme-light .btn-primary-card:hover {
+  background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 55%, #60a5fa 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.38);
 }
 
 body.theme-light .ellca-official-footer,
@@ -2567,4 +2575,3 @@ body.theme-light .btn-footer-support {
   color: #1e293b;
   border-color: rgba(15, 23, 42, 0.14);
 }
-

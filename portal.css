@@ -25,18 +25,17 @@
   --page-gap: clamp(7px, 1.05vh, 11px);
 
   /* ========================================================================
-     [PROPORÇÃO DOS CARDS - MAIS LARGOS E MAIS BAIXOS]
+     [PROPORÇÃO DOS CARDS - MAIS LARGOS E MAIS BAIXOS/COMPACTOS]
      ======================================================================== */
   --card-w: clamp(310px, 25.5vw, 412px);
-  --card-h: clamp(342px, 38.5vh, 366px);
+  --card-h: auto;
   --card-img-h: clamp(112px, 13.8vh, 142px);
 
   /* ========================================================================
      [PROPORÇÃO DOS CARDS NO MODO PALCO 3D - AJUSTADA]
-     - Mais proporcional e sem corte vertical no palco 3D
      ======================================================================== */
   --card-3d-w: clamp(300px, 26vw, 404px);
-  --card-3d-h: clamp(350px, 40vh, 376px);
+  --card-3d-h: clamp(318px, 37vh, 344px);
 
   --card-img-gap: clamp(10px, 1.25vh, 14px);
 
@@ -1159,7 +1158,7 @@ body.menu-hidden .hero-btn-menu-toggle {
   backdrop-filter: blur(16px);
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.56);
   flex: 1 1 auto;
-  min-height: clamp(390px, 45vh, 444px);
+  min-height: 0;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -1186,19 +1185,10 @@ body.menu-hidden .hero-btn-menu-toggle {
   gap: clamp(6px, 0.72vw, 9px);
 }
 
+/* Aviso "← → Navegar · Espaço Pausar" removido */
+#kbdHintEl,
 .kbd-hint {
-  font-size: clamp(7.9px, 0.79vw, 9.4px);
-  font-weight: 600;
-  color: #94a3b8;
-  text-transform: none;
-  letter-spacing: 0.22px;
-  padding: 3.5px clamp(7px, 0.8vw, 10px);
-  border-radius: 6.5px;
-  background: rgba(15, 23, 42, 0.76);
-  border: 1px solid rgba(148, 163, 184, 0.22);
-  display: inline-flex;
-  align-items: center;
-  gap: 6.5px;
+  display: none !important;
 }
 
 .carousel-nav-controls {
@@ -1234,7 +1224,7 @@ body.menu-hidden .hero-btn-menu-toggle {
   grid-template-columns: repeat(4, minmax(clamp(256px, 22vw, 344px), var(--card-w)));
   gap: clamp(14px, 1.55vw, 22px);
   justify-content: center;
-  align-items: center;
+  align-items: stretch;
   align-content: center;
   flex: 1 1 auto;
   width: 100%;
@@ -1242,14 +1232,13 @@ body.menu-hidden .hero-btn-menu-toggle {
   touch-action: pan-y;
 }
 
-/* Transição mais fluida nos cards */
+/* Transição mais fluida nos cards + altura compacta */
 .cards-track .card-3d-wrap {
   width: 100%;
   min-width: 0;
   max-width: var(--card-w);
-  height: var(--card-h);
-  min-height: var(--card-h);
-  max-height: var(--card-h);
+  height: auto;
+  min-height: 0;
   perspective: 1450px;
   margin: 0 auto;
   will-change: transform;
@@ -1266,7 +1255,7 @@ body.menu-hidden .hero-btn-menu-toggle {
   grid-template-columns: repeat(4, minmax(clamp(256px, 22vw, 344px), var(--card-w)));
   gap: clamp(14px, 1.55vw, 22px);
   justify-content: center;
-  align-items: center;
+  align-items: stretch;
   align-content: center;
   padding: 6px 2px 11px;
 }
@@ -1283,7 +1272,7 @@ body.menu-hidden .hero-btn-menu-toggle {
   align-items: center;
   justify-content: center;
   position: relative;
-  min-height: clamp(390px, 44.5vh, 438px);
+  min-height: clamp(348px, 40vh, 386px);
   overflow: hidden;
   padding: clamp(12px, 1.6vh, 20px) 0;
   touch-action: pan-y;
@@ -1295,9 +1284,9 @@ body.menu-hidden .hero-btn-menu-toggle {
   width: var(--card-3d-w);
   min-width: var(--card-3d-w);
   max-width: var(--card-3d-w);
-  height: var(--card-3d-h);
+  height: auto;
   min-height: var(--card-3d-h);
-  max-height: var(--card-3d-h);
+  max-height: none;
   will-change: transform, opacity;
   transition:
     transform 0.56s cubic-bezier(0.22, 1, 0.36, 1),
@@ -1419,7 +1408,8 @@ body.menu-hidden .hero-btn-menu-toggle {
     opacity 0.3s ease,
     border-color 0.3s ease,
     box-shadow 0.32s ease;
-  height: 100%;
+  height: auto;
+  min-height: 0;
   width: 100%;
   overflow: hidden;
   animation:
@@ -1592,13 +1582,13 @@ body.glow-paused .card-surface::before { animation-play-state: paused !important
   cursor: not-allowed !important;
 }
 
-/* Conteúdo interno do card */
+/* Conteúdo interno do card — mais compacto no final */
 .card-body {
   position: relative;
   z-index: 2;
-  padding: clamp(9px, 1.15vh, 13px) clamp(13px, 1.5vw, 18px) clamp(10px, 1.25vh, 14px);
+  padding: clamp(9px, 1.15vh, 13px) clamp(13px, 1.5vw, 18px) 12px;
   border-radius: clamp(11px, 1.25vw, 16px);
-  height: 100%;
+  height: auto;
   min-height: 0;
   overflow: hidden;
   display: flex;
@@ -1762,8 +1752,9 @@ body[data-clone="gerencia"] .kpi-pill-item {
 .card-actions-stack {
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  margin-top: 4px;
+  gap: 4px;
+  margin-top: 6px;
+  margin-bottom: 0;
   padding-top: 2px;
   flex-shrink: 0;
 }
@@ -2111,7 +2102,7 @@ body[data-clone="planilha"] .btn-info-aba {
   .nav-brand-side { gap: clamp(5.5px, 0.82vw, 9px); }
   .nav-links-side { gap: clamp(3.5px, 0.5vw, 5.5px); }
   .top-nav-link { padding: 3.75px clamp(5.5px, 0.82vw, 8.5px); gap: 4.5px; font-size: clamp(7.6px, 1.38vw, 8.9px); }
-  .kbd-hint { display: none; }
+  .kbd-hint { display: none !important; }
 }
 
 @media (max-width: 760px) {
@@ -2122,7 +2113,7 @@ body[data-clone="planilha"] .btn-info-aba {
   }
 
   .cards-track.mode-3d {
-    min-height: clamp(348px, 45vh, 398px);
+    min-height: clamp(328px, 41vh, 368px);
     padding: clamp(8px, 1.8vw, 14px) 0;
   }
 
@@ -2130,9 +2121,9 @@ body[data-clone="planilha"] .btn-info-aba {
     width: clamp(264px, 80vw, 356px);
     min-width: clamp(264px, 80vw, 356px);
     max-width: clamp(264px, 80vw, 356px);
-    height: clamp(332px, 42.5vh, 372px);
-    min-height: clamp(332px, 42.5vh, 372px);
-    max-height: clamp(332px, 42.5vh, 372px);
+    height: auto;
+    min-height: 0;
+    max-height: none;
   }
   .cards-track.mode-3d .card-3d-wrap.slot-left { transform: translate3d(-64%, 0, 0) scale(0.76); }
   .cards-track.mode-3d .card-3d-wrap.slot-right { transform: translate3d(64%, 0, 0) scale(0.76); }
@@ -2254,7 +2245,7 @@ body[data-clone="planilha"] .btn-info-aba {
   .carousel-shell {
     padding: clamp(9px, 2.4vw, 14px) clamp(9px, 2.5vw, 15px);
     gap: clamp(7px, 1.8vw, 11px);
-    min-height: clamp(322px, 42.5vh, 380px);
+    min-height: 0;
   }
 
   .carousel-status-label {
@@ -2279,22 +2270,16 @@ body[data-clone="planilha"] .btn-info-aba {
     gap: clamp(7px, 2vw, 10px);
   }
 
-  .cards-track .card-3d-wrap {
-    max-width: clamp(260px, 90vw, 366px);
-    height: clamp(324px, 42.5vh, 374px);
-    min-height: clamp(324px, 42.5vh, 374px);
-    max-height: clamp(324px, 42.5vh, 374px);
-  }
-
+  .cards-track .card-3d-wrap,
   .cards-track.grid-mode .card-3d-wrap {
-    max-width: clamp(164px, 47vw, 218px);
-    height: clamp(304px, 40vh, 350px);
-    min-height: clamp(304px, 40vh, 350px);
-    max-height: clamp(304px, 40vh, 350px);
+    max-width: clamp(260px, 90vw, 366px);
+    height: auto;
+    min-height: 0;
+    max-height: none;
   }
 
   .card-body {
-    padding: clamp(8px, 2.1vw, 11px) clamp(10px, 2.8vw, 14px);
+    padding: clamp(8px, 2.1vw, 11px) clamp(10px, 2.8vw, 14px) 11px;
     gap: clamp(4.5px, 1.3vw, 7px);
   }
 
@@ -2354,20 +2339,15 @@ body[data-clone="planilha"] .btn-info-aba {
     grid-template-columns: minmax(clamp(232px, 88vw, 320px), 1fr);
     padding: clamp(4px, 1.2vw, 6px) clamp(6px, 2.5vw, 12px);
   }
-  .cards-track .card-3d-wrap {
+  .cards-track .card-3d-wrap,
+  .cards-track.grid-mode .card-3d-wrap {
     max-width: clamp(244px, 91vw, 328px);
-    height: clamp(312px, 41vh, 356px);
-    min-height: clamp(312px, 41vh, 356px);
-    max-height: clamp(312px, 41vh, 356px);
+    height: auto;
+    min-height: 0;
+    max-height: none;
   }
   .cards-track.grid-mode {
     grid-template-columns: minmax(clamp(232px, 88vw, 320px), 1fr);
-  }
-  .cards-track.grid-mode .card-3d-wrap {
-    max-width: clamp(244px, 91vw, 328px);
-    height: clamp(304px, 40vh, 346px);
-    min-height: clamp(304px, 40vh, 346px);
-    max-height: clamp(304px, 40vh, 346px);
   }
 }
 
@@ -2592,7 +2572,7 @@ html[data-theme="light"] .live-badge {
   color: #067647;
 }
 
-/* Botões da barra de ações no Light Mode (remove cinzas e melhora leitura) */
+/* Botões da barra de ações no Light Mode */
 body.theme-light .hero-btn-blue,
 body.theme-light .hero-btn-cyan,
 body.theme-light .hero-btn-gold,
@@ -2686,13 +2666,6 @@ html[data-theme="light"] .search-box-wrap .search-ico {
 body.theme-light .carousel-status-label,
 html[data-theme="light"] .carousel-status-label { color: #005596; }
 
-body.theme-light .kbd-hint,
-html[data-theme="light"] .kbd-hint {
-  background: #eaf2fb;
-  border-color: #d5e3f2;
-  color: #1e3a5f;
-}
-
 body.theme-light .carousel-arrow,
 body.theme-light .btn-back-circle,
 html[data-theme="light"] .carousel-arrow,
@@ -2769,6 +2742,73 @@ html[data-theme="light"] .btn-primary-card {
   background: linear-gradient(135deg, #0077c8 0%, #005596 100%);
   color: #ffffff;
   border-color: transparent;
+}
+
+/* ==========================================================================
+   LIGHT MODE — CARDS SEM ACESSO (CORREÇÃO DE CONTRASTE)
+   ========================================================================== */
+body.theme-light .card-3d-wrap.card-sem-acesso .card-surface,
+body.theme-light .card-3d-wrap.card-sem-acesso .card-surface:hover,
+body.theme-light .cards-track.mode-3d .card-3d-wrap.card-sem-acesso.slot-center .card-surface,
+body.theme-light .cards-track.mode-3d .card-3d-wrap.card-sem-acesso.slot-left .card-surface,
+body.theme-light .cards-track.mode-3d .card-3d-wrap.card-sem-acesso.slot-right .card-surface,
+html[data-theme="light"] .card-3d-wrap.card-sem-acesso .card-surface,
+html[data-theme="light"] .card-3d-wrap.card-sem-acesso .card-surface:hover,
+html[data-theme="light"] .cards-track.mode-3d .card-3d-wrap.card-sem-acesso.slot-center .card-surface,
+html[data-theme="light"] .cards-track.mode-3d .card-3d-wrap.card-sem-acesso.slot-left .card-surface,
+html[data-theme="light"] .cards-track.mode-3d .card-3d-wrap.card-sem-acesso.slot-right .card-surface {
+  background: #e2e8f0 !important;
+  border: 1px dashed #94a3b8 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+body.theme-light .card-3d-wrap.card-sem-acesso .card-title-txt,
+html[data-theme="light"] .card-3d-wrap.card-sem-acesso .card-title-txt {
+  color: #334155 !important;
+}
+
+body.theme-light .card-3d-wrap.card-sem-acesso .card-desc-txt,
+html[data-theme="light"] .card-3d-wrap.card-sem-acesso .card-desc-txt {
+  color: #475569 !important;
+}
+
+body.theme-light .card-3d-wrap.card-sem-acesso .kpi-pill-item,
+html[data-theme="light"] .card-3d-wrap.card-sem-acesso .kpi-pill-item {
+  background: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+  color: #475569 !important;
+}
+
+body.theme-light .card-3d-wrap.card-sem-acesso .btn-abrir-mod,
+body.theme-light .card-3d-wrap.card-sem-acesso .btn-abrir-mod:hover,
+body.theme-light .card-3d-wrap.card-sem-acesso .btn-primary-card,
+body.theme-light .card-3d-wrap.card-sem-acesso .btn-primary-card:hover,
+html[data-theme="light"] .card-3d-wrap.card-sem-acesso .btn-abrir-mod,
+html[data-theme="light"] .card-3d-wrap.card-sem-acesso .btn-abrir-mod:hover,
+html[data-theme="light"] .card-3d-wrap.card-sem-acesso .btn-primary-card,
+html[data-theme="light"] .card-3d-wrap.card-sem-acesso .btn-primary-card:hover {
+  background: #64748b !important;
+  border-color: #64748b !important;
+  color: #ffffff !important;
+}
+
+body.theme-light .card-3d-wrap.card-sem-acesso .btn-glass-card,
+body.theme-light .card-3d-wrap.card-sem-acesso .btn-info-aba,
+html[data-theme="light"] .card-3d-wrap.card-sem-acesso .btn-glass-card,
+html[data-theme="light"] .card-3d-wrap.card-sem-acesso .btn-info-aba {
+  background: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  color: #334155 !important;
+}
+
+body.theme-light .card-3d-wrap.card-sem-acesso .card-ribbon-bloqueado,
+html[data-theme="light"] .card-3d-wrap.card-sem-acesso .card-ribbon-bloqueado {
+  background: #334155 !important;
+  color: #ffffff !important;
+  border-top-color: #64748b !important;
+  border-bottom-color: #64748b !important;
 }
 
 /* Rodapé — Correção do "Olá + nome do usuário" no Light Mode */

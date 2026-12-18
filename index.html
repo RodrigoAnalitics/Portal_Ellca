@@ -14,6 +14,9 @@
     <!-- Ícones -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
+    <!-- GSAP (animações SaaS ultra fluidas) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+
     <!-- CSS Unificado -->
     <link rel="stylesheet" href="styles_index.css">
 
@@ -33,8 +36,6 @@
             --capa-glow-rgb: 59, 130, 246;
             --spot-x: 50%;
             --spot-y: 45%;
-            --mx: 0px;
-            --my: 0px;
 
             /* Escala compacta e proporcional com clamp() */
             --pad-y: clamp(10px, 2vh, 20px);
@@ -63,38 +64,15 @@
             --footer-font: clamp(8.2px, 0.78vw, 9.5px);
         }
 
-        @keyframes capaZoom {
-            0%   { transform: scale(1.02) translate3d(0, 0, 0); }
-            100% { transform: scale(1.06) translate3d(-0.5%, -0.5%, 0); }
-        }
-
         @keyframes pulseDot {
             0%, 100% { transform: scale(1); opacity: 1; }
             50%      { transform: scale(1.35); opacity: 0.6; }
         }
 
-        @keyframes floatSoft {
-            0%, 100% { transform: translateY(0px); }
-            50%      { transform: translateY(-4px); }
-        }
-
         @keyframes beamSweep {
             0%   { transform: translateX(-140%); }
-            55%  { transform: translateX(140%); }
+            52%  { transform: translateX(140%); }
             100% { transform: translateX(140%); }
-        }
-
-        @keyframes fadeUp {
-            from {
-                opacity: 0;
-                transform: translateY(14px);
-                filter: blur(3px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-                filter: blur(0);
-            }
         }
 
         html, body {
@@ -104,6 +82,7 @@
             font-family: 'Inter', 'Montserrat', system-ui, -apple-system, sans-serif;
             background-color: #030509;
             color: #f8fafc;
+            -webkit-font-smoothing: antialiased;
         }
 
         body {
@@ -123,14 +102,14 @@
         /* ================= CAMADAS DE FUNDO ================= */
         .capa-bg {
             position: fixed;
-            inset: -2%;
+            inset: -3%;
             background:
                 radial-gradient(ellipse 72% 58% at 50% 40%, rgba(var(--capa-glow-rgb), 0.16) 0%, transparent 64%),
-                radial-gradient(circle at 50% 46%, rgba(3, 6, 14, 0.36) 0%, rgba(3, 6, 14, 0.72) 55%, rgba(2, 4, 9, 0.96) 100%),
+                radial-gradient(circle at 50% 46%, rgba(3, 6, 14, 0.36) 0%, rgba(3, 6, 14, 0.74) 55%, rgba(2, 4, 9, 0.96) 100%),
                 url('capa_gerencial.jpg') center / cover no-repeat;
             z-index: 0;
-            animation: capaZoom 24s ease-in-out infinite alternate;
             will-change: transform;
+            transform: scale(1.05);
         }
 
         .capa-bg.sem-imagem {
@@ -140,22 +119,33 @@
                 linear-gradient(165deg, #060b18 0%, #030509 100%);
         }
 
+        #ambientCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.75;
+        }
+
         .capa-spotlight {
             position: fixed;
             inset: 0;
-            z-index: 1;
+            z-index: 2;
             pointer-events: none;
             background: radial-gradient(
-                clamp(280px, 38vw, 480px) circle at var(--spot-x) var(--spot-y),
-                rgba(59, 130, 246, 0.12),
+                clamp(280px, 38vw, 520px) circle at var(--spot-x) var(--spot-y),
+                rgba(59, 130, 246, 0.13),
                 transparent 62%
             );
+            will-change: background;
         }
 
         .capa-grid-overlay {
             position: fixed;
             inset: 0;
-            z-index: 2;
+            z-index: 3;
             pointer-events: none;
             background-image:
                 linear-gradient(rgba(147, 197, 253, 0.04) 1px, transparent 1px),
@@ -168,13 +158,13 @@
         .capa-vignette {
             position: fixed;
             inset: 0;
-            z-index: 3;
+            z-index: 4;
             pointer-events: none;
             background: linear-gradient(
                 180deg,
                 rgba(2, 4, 10, 0.72) 0%,
-                rgba(2, 4, 10, 0.10) 28%,
-                rgba(2, 4, 10, 0.14) 72%,
+                rgba(2, 4, 10, 0.08) 28%,
+                rgba(2, 4, 10, 0.12) 72%,
                 rgba(2, 4, 10, 0.88) 100%
             );
         }
@@ -191,7 +181,6 @@
             width: 100%;
             max-width: clamp(320px, 94vw, 1200px);
             margin: 0 auto;
-            animation: fadeUp 0.55s ease both;
         }
 
         .topbar-status {
@@ -234,6 +223,7 @@
             border: 1px solid rgba(255, 255, 255, 0.08);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
+            font-variant-numeric: tabular-nums;
         }
 
         .topbar-meta i {
@@ -252,14 +242,7 @@
             align-items: center;
             text-align: center;
             padding: clamp(10px, 2vh, 22px) 0;
-            transition: opacity 0.34s ease, transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), filter 0.34s ease;
-        }
-
-        .capa-wrapper.saindo {
-            opacity: 0;
-            transform: scale(1.03) translateY(-8px);
-            filter: blur(6px);
-            pointer-events: none;
+            will-change: transform, opacity, filter;
         }
 
         .capa-logo-stage {
@@ -268,8 +251,7 @@
             align-items: center;
             justify-content: center;
             margin-bottom: var(--logo-mb);
-            animation: fadeUp 0.65s ease 0.06s both, floatSoft 6s ease-in-out 0.7s infinite;
-            transform: translate3d(calc(var(--mx) * 0.35), calc(var(--my) * 0.35), 0);
+            will-change: transform;
         }
 
         .capa-logo-halo {
@@ -322,7 +304,6 @@
             color: #93c5fd;
             margin-bottom: clamp(6px, 1vh, 10px);
             text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
-            animation: fadeUp 0.65s ease 0.12s both;
         }
 
         .capa-title {
@@ -335,7 +316,6 @@
             color: #ffffff;
             text-shadow: 0 6px 26px rgba(0, 0, 0, 0.88);
             margin-bottom: clamp(8px, 1.3vh, 14px);
-            animation: fadeUp 0.7s ease 0.18s both;
         }
 
         .capa-title .grad-text {
@@ -353,7 +333,6 @@
             max-width: clamp(270px, 68vw, 490px);
             margin-bottom: clamp(16px, 2.6vh, 24px);
             text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
-            animation: fadeUp 0.7s ease 0.24s both;
         }
 
         .capa-cta-row {
@@ -361,7 +340,6 @@
             flex-direction: column;
             align-items: center;
             gap: clamp(8px, 1.2vh, 11px);
-            animation: fadeUp 0.7s ease 0.3s both;
         }
 
         .btn-iniciar {
@@ -387,7 +365,8 @@
                 0 10px 26px rgba(29, 78, 216, 0.42),
                 0 0 20px rgba(59, 130, 246, 0.22),
                 inset 0 1px 0 rgba(255, 255, 255, 0.36);
-            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, filter 0.22s ease;
+            transition: box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
+            will-change: transform;
             cursor: pointer;
         }
 
@@ -397,21 +376,16 @@
             inset: 0;
             background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.30) 50%, transparent 80%);
             transform: translateX(-140%);
-            animation: beamSweep 4.5s ease-in-out 1.4s infinite;
+            animation: beamSweep 4.8s ease-in-out 1.4s infinite;
             pointer-events: none;
         }
 
         .btn-iniciar:hover {
-            transform: translateY(-2px) scale(1.02);
             filter: brightness(1.08);
             box-shadow:
-                0 12px 30px rgba(37, 99, 235, 0.54),
-                0 0 24px rgba(34, 211, 238, 0.34),
+                0 14px 34px rgba(37, 99, 235, 0.56),
+                0 0 26px rgba(34, 211, 238, 0.36),
                 inset 0 1px 0 rgba(255, 255, 255, 0.5);
-        }
-
-        .btn-iniciar:active {
-            transform: scale(0.98);
         }
 
         .btn-iniciar:focus-visible {
@@ -420,11 +394,11 @@
         }
 
         .btn-iniciar i {
-            transition: transform 0.2s ease;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .btn-iniciar:hover i {
-            transform: translateX(3px);
+            transform: translateX(4px);
         }
 
         .capa-hint {
@@ -463,7 +437,6 @@
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: clamp(6px, 0.9vw, 10px);
-            animation: fadeUp 0.75s ease 0.38s both;
         }
 
         .pillar-item {
@@ -482,13 +455,13 @@
             letter-spacing: 0.3px;
             color: #e2e8f0;
             text-transform: uppercase;
-            transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+            transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .pillar-item:hover {
-            border-color: rgba(147, 197, 253, 0.40);
-            background: rgba(15, 28, 56, 0.70);
-            transform: translateY(-1px);
+            border-color: rgba(147, 197, 253, 0.42);
+            background: rgba(15, 28, 56, 0.72);
+            transform: translateY(-2px);
         }
 
         .pillar-item i {
@@ -509,44 +482,16 @@
             letter-spacing: 0.8px;
             color: rgba(148, 163, 184, 0.65);
             text-transform: uppercase;
-            animation: fadeUp 0.75s ease 0.44s both;
         }
 
         @media (max-width: 720px) {
-            .capa-pillars {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            .topbar-meta {
-                display: none;
-            }
+            .capa-pillars { grid-template-columns: repeat(2, 1fr); }
+            .topbar-meta { display: none; }
         }
 
         @media (max-width: 420px) {
-            .capa-pillars {
-                grid-template-columns: 1fr;
-            }
-            .capa-footer {
-                justify-content: center;
-                text-align: center;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .capa-bg,
-            .status-dot,
-            .capa-logo-stage,
-            .btn-iniciar::before,
-            .capa-topbar,
-            .capa-kicker,
-            .capa-title,
-            .capa-subtitle,
-            .capa-cta-row,
-            .capa-pillars,
-            .capa-footer,
-            .capa-wrapper {
-                animation: none !important;
-                transition: none !important;
-            }
+            .capa-pillars { grid-template-columns: 1fr; }
+            .capa-footer { justify-content: center; text-align: center; }
         }
     </style>
 </head>
@@ -555,12 +500,13 @@
 
     <!-- Camadas de Fundo -->
     <div class="capa-bg" id="capaBg" aria-hidden="true"></div>
+    <canvas id="ambientCanvas" aria-hidden="true"></canvas>
     <div class="capa-spotlight" aria-hidden="true"></div>
     <div class="capa-grid-overlay" aria-hidden="true"></div>
     <div class="capa-vignette" aria-hidden="true"></div>
 
     <!-- Barra Superior -->
-    <header class="capa-topbar">
+    <header class="capa-topbar anim-top">
         <div class="topbar-status">
             <span class="status-dot" aria-hidden="true"></span>
             <span>Sistema Online • Governança Executiva</span>
@@ -573,8 +519,8 @@
 
     <!-- Conteúdo Central -->
     <main class="capa-wrapper" id="capaWrapper">
-        <div class="capa-logo-stage">
-            <div class="capa-logo-halo" aria-hidden="true"></div>
+        <div class="capa-logo-stage anim-hero" id="logoStage">
+            <div class="capa-logo-halo" id="logoHalo" aria-hidden="true"></div>
             <img src="logo_ellca.png" alt="Logo ELLCA" class="capa-logo" id="capaLogo">
             <div class="capa-logo-fallback" id="capaLogoFallback">
                 <i class="fa-solid fa-bolt" aria-hidden="true"></i>
@@ -582,20 +528,20 @@
             </div>
         </div>
 
-        <div class="capa-kicker">
+        <div class="capa-kicker anim-hero">
             <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
             <span>Inteligência Operacional &amp; Estratégica</span>
         </div>
 
-        <h1 class="capa-title">
+        <h1 class="capa-title anim-hero">
             Portal de <br><span class="grad-text">Gestão Gerencial</span>
         </h1>
 
-        <p class="capa-subtitle">
+        <p class="capa-subtitle anim-hero">
             Monitoramento executivo de indicadores operacionais, metas de campo, dashboards e bases consolidadas para apoio à decisão na ELLCA.
         </p>
 
-        <div class="capa-cta-row">
+        <div class="capa-cta-row anim-hero">
             <a href="login.html" class="btn-iniciar" id="btnIniciar">
                 <span>Ir para Login</span>
                 <i class="fa-solid fa-arrow-right-to-bracket" aria-hidden="true"></i>
@@ -607,25 +553,25 @@
     <!-- Pilares do Portal + Rodapé -->
     <div class="capa-bottom-group">
         <section class="capa-pillars" aria-label="Pilares do Portal">
-            <div class="pillar-item">
+            <div class="pillar-item anim-pillar">
                 <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
                 <span>BI &amp; Dashboards</span>
             </div>
-            <div class="pillar-item">
+            <div class="pillar-item anim-pillar">
                 <i class="fa-solid fa-users-gear" aria-hidden="true"></i>
                 <span>Supervisão</span>
             </div>
-            <div class="pillar-item">
+            <div class="pillar-item anim-pillar">
                 <i class="fa-solid fa-table" aria-hidden="true"></i>
                 <span>Bases &amp; Planilhas</span>
             </div>
-            <div class="pillar-item">
+            <div class="pillar-item anim-pillar">
                 <i class="fa-solid fa-lock" aria-hidden="true"></i>
                 <span>Acesso por Alçada</span>
             </div>
         </section>
 
-        <footer class="capa-footer">
+        <footer class="capa-footer anim-footer">
             <span>ELLCA v2.5.0 • Nível Gerencial</span>
             <span>Ambiente Corporativo Seguro</span>
         </footer>
@@ -638,11 +584,16 @@
             const capaLogo = document.getElementById('capaLogo');
             const capaLogoFallback = document.getElementById('capaLogoFallback');
             const capaBg = document.getElementById('capaBg');
+            const logoStage = document.getElementById('logoStage');
+            const logoHalo = document.getElementById('logoHalo');
             const capaClock = document.getElementById('capaClock');
+            const canvas = document.getElementById('ambientCanvas');
             const root = document.documentElement;
 
+            const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             let navegando = false;
 
+            /* 1. Relógio em tempo real */
             function atualizarRelogio() {
                 if (!capaClock) return;
                 const agora = new Date();
@@ -653,51 +604,180 @@
             atualizarRelogio();
             setInterval(atualizarRelogio, 15000);
 
-            const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            if (!prefersReduced) {
-                window.addEventListener('mousemove', (e) => {
-                    const xPct = (e.clientX / window.innerWidth) * 100;
-                    const yPct = (e.clientY / window.innerHeight) * 100;
-                    root.style.setProperty('--spot-x', `${xPct}%`);
-                    root.style.setProperty('--spot-y', `${yPct}%`);
-                    root.style.setProperty('--mx', `${(e.clientX / window.innerWidth - 0.5) * 14}px`);
-                    root.style.setProperty('--my', `${(e.clientY / window.innerHeight - 0.5) * 10}px`);
-                }, { passive: true });
-            }
-
+            /* 2. Fallbacks de logo e imagem de fundo */
             if (capaLogo && capaLogoFallback) {
                 capaLogo.addEventListener('error', () => {
                     capaLogo.style.display = 'none';
                     capaLogoFallback.style.display = 'inline-flex';
                 }, { once: true });
             }
-
             if (capaBg) {
                 const bgProbe = new Image();
                 bgProbe.onerror = () => capaBg.classList.add('sem-imagem');
                 bgProbe.src = 'capa_gerencial.jpg';
             }
 
+            /* 3. Animação de entrada cinematográfica com GSAP */
+            if (!prefersReduced && typeof gsap !== 'undefined') {
+                const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+
+                tl.from('.anim-top', { y: -14, opacity: 0, duration: 0.65 })
+                  .from('.anim-hero', {
+                      y: 22,
+                      opacity: 0,
+                      duration: 0.78,
+                      stagger: 0.08,
+                      clearProps: 'filter'
+                  }, '-=0.4')
+                  .from('.anim-pillar', {
+                      y: 16,
+                      opacity: 0,
+                      duration: 0.6,
+                      stagger: 0.06
+                  }, '-=0.45')
+                  .from('.anim-footer', {
+                      opacity: 0,
+                      y: 8,
+                      duration: 0.5
+                  }, '-=0.35');
+
+                // Flutuação contínua sutil na logo e respiração no halo
+                gsap.to(logoStage, {
+                    y: -6,
+                    duration: 3.2,
+                    ease: 'sine.inOut',
+                    yoyo: true,
+                    repeat: -1
+                });
+                gsap.to(logoHalo, {
+                    scale: 1.18,
+                    opacity: 0.85,
+                    duration: 3.8,
+                    ease: 'sine.inOut',
+                    yoyo: true,
+                    repeat: -1
+                });
+            }
+
+            /* 4. Parallax + Spotlight com inércia (Lerp 60fps) */
+            if (!prefersReduced) {
+                let targetX = 0.5, targetY = 0.45;
+                let curX = 0.5, curY = 0.45;
+
+                window.addEventListener('mousemove', (e) => {
+                    targetX = e.clientX / window.innerWidth;
+                    targetY = e.clientY / window.innerHeight;
+                }, { passive: true });
+
+                function tickParallax() {
+                    curX += (targetX - curX) * 0.065;
+                    curY += (targetY - curY) * 0.065;
+
+                    root.style.setProperty('--spot-x', `${(curX * 100).toFixed(2)}%`);
+                    root.style.setProperty('--spot-y', `${(curY * 100).toFixed(2)}%`);
+
+                    const dx = (curX - 0.5) * 18;
+                    const dy = (curY - 0.5) * 12;
+
+                    if (capaBg) {
+                        capaBg.style.transform = `scale(1.06) translate3d(${(-dx).toFixed(2)}px, ${(-dy).toFixed(2)}px, 0)`;
+                    }
+                    requestAnimationFrame(tickParallax);
+                }
+                requestAnimationFrame(tickParallax);
+            }
+
+            /* 5. Efeito magnético sutil no botão principal */
+            if (btnIniciar && !prefersReduced && typeof gsap !== 'undefined') {
+                btnIniciar.addEventListener('mousemove', (e) => {
+                    const rect = btnIniciar.getBoundingClientRect();
+                    const x = (e.clientX - rect.left - rect.width / 2) * 0.18;
+                    const y = (e.clientY - rect.top - rect.height / 2) * 0.22;
+                    gsap.to(btnIniciar, { x, y, duration: 0.35, ease: 'power2.out' });
+                });
+                btnIniciar.addEventListener('mouseleave', () => {
+                    gsap.to(btnIniciar, { x: 0, y: 0, duration: 0.5, ease: 'elastic.out(1, 0.5)' });
+                });
+            }
+
+            /* 6. Partículas ambientais super leves em Canvas */
+            if (canvas && !prefersReduced) {
+                const ctx = canvas.getContext('2d');
+                let w = 0, h = 0;
+                const count = window.innerWidth < 640 ? 22 : 42;
+                const particles = [];
+
+                function resize() {
+                    w = canvas.width = window.innerWidth;
+                    h = canvas.height = window.innerHeight;
+                }
+                resize();
+                window.addEventListener('resize', resize, { passive: true });
+
+                for (let i = 0; i < count; i++) {
+                    particles.push({
+                        x: Math.random() * w,
+                        y: Math.random() * h,
+                        r: Math.random() * 1.4 + 0.5,
+                        vx: (Math.random() - 0.5) * 0.22,
+                        vy: (Math.random() - 0.5) * 0.22,
+                        a: Math.random() * 0.45 + 0.15
+                    });
+                }
+
+                function drawParticles() {
+                    ctx.clearRect(0, 0, w, h);
+                    for (const p of particles) {
+                        p.x += p.vx;
+                        p.y += p.vy;
+                        if (p.x < 0) p.x = w;
+                        if (p.x > w) p.x = 0;
+                        if (p.y < 0) p.y = h;
+                        if (p.y > h) p.y = 0;
+
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                        ctx.fillStyle = `rgba(147, 197, 253, ${p.a})`;
+                        ctx.fill();
+                    }
+                    requestAnimationFrame(drawParticles);
+                }
+                requestAnimationFrame(drawParticles);
+            }
+
+            /* 7. Saída cinematográfica para login.html */
             function entrarNoSistema(e) {
                 if (e) e.preventDefault();
                 if (navegando) return;
                 navegando = true;
 
                 const destino = btnIniciar ? btnIniciar.getAttribute('href') : 'login.html';
-                if (!capaWrapper || prefersReduced) {
+
+                if (prefersReduced || typeof gsap === 'undefined') {
                     window.location.href = destino;
                     return;
                 }
 
-                capaWrapper.classList.add('saindo');
-                setTimeout(() => {
-                    window.location.href = destino;
-                }, 340);
+                const tlOut = gsap.timeline({
+                    onComplete: () => { window.location.href = destino; }
+                });
+                tlOut.to(['.capa-topbar', '.capa-bottom-group'], {
+                        opacity: 0,
+                        y: 10,
+                        duration: 0.28,
+                        ease: 'power2.in'
+                    }, 0)
+                    .to(capaWrapper, {
+                        opacity: 0,
+                        scale: 1.04,
+                        y: -12,
+                        filter: 'blur(6px)',
+                        duration: 0.36,
+                        ease: 'power2.in'
+                    }, 0);
             }
 
-            if (btnIniciar) {
-                btnIniciar.addEventListener('click', entrarNoSistema);
-            }
+            if (btnIniciar) btnIniciar.addEventListener('click', entrarNoSistema);
 
             document.addEventListener('keydown', (e) => {
                 if (e.key !== 'Enter' || e.repeat) return;

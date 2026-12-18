@@ -627,6 +627,110 @@
       .pos-balance, .pos-structure, .pos-inflow, .pos-goals, .pos-costs, .pos-budget, .pos-compare, .pos-annual { grid-column: 1 / 2; }
       .budget-body, .annual-wrap { grid-template-columns: 1fr; }
     }
+
+    /* ===== BOTÃO RÓTULOS ON/OFF ===== */
+    .labels-toggle {
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: inherit;
+      box-shadow: var(--shadow-card);
+      transition: 0.2s ease;
+      white-space: nowrap;
+    }
+    .labels-toggle:hover {
+      border-color: var(--navy-soft);
+    }
+    .labels-toggle.active {
+      background: var(--navy-pale);
+      border-color: var(--navy-soft);
+      color: var(--navy);
+    }
+    [data-theme="dark"] .labels-toggle.active {
+      background: rgba(26, 50, 88, 0.55);
+      border-color: #3d6299;
+      color: #e8edf5;
+    }
+
+    /* ===== CARD EM DESTAQUE PREMIUM ===== */
+    .card-dark.pos-balance {
+      background: linear-gradient(145deg, #0b1629 0%, #142747 52%, #1d365e 100%);
+      border: 1px solid rgba(148, 197, 255, 0.22);
+      box-shadow: 0 20px 44px rgba(10, 22, 42, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      overflow: hidden;
+    }
+    .card-dark.pos-balance::before {
+      content: "";
+      position: absolute;
+      top: -60px;
+      right: -50px;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(96, 165, 250, 0.22) 0%, rgba(96, 165, 250, 0) 72%);
+      pointer-events: none;
+    }
+    .premium-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: #93c5fd;
+      background: rgba(96, 165, 250, 0.14);
+      border: 1px solid rgba(96, 165, 250, 0.28);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .premium-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 8px rgba(74, 222, 128, 0.9);
+    }
+    .premium-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 8px 0 10px;
+    }
+    .pm-box {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 8px 10px;
+      backdrop-filter: blur(8px);
+    }
+    .pm-box small {
+      display: block;
+      font-size: 10px;
+      color: #94a3b8;
+      margin-bottom: 2px;
+      font-weight: 600;
+    }
+    .pm-box strong {
+      font-size: 13px;
+      color: #f8fafc;
+      font-weight: 800;
+    }
+    .pm-spark {
+      width: 100%;
+      height: 24px;
+      margin-top: 3px;
+    }
   </style>
 </head>
 <body>
@@ -655,6 +759,7 @@
           <button class="year-pill active" data-year="2026">2026</button>
           <button class="year-pill" data-year="2027">2027</button>
         </div>
+        <button class="labels-toggle active" id="labelsToggle" title="Ativar ou desativar rótulos de dados nos gráficos">🏷 Rótulos: ON</button>
         <button class="theme-toggle" id="themeToggle" title="Alternar tema Claro / Dark">🌙 Dark</button>
         <button class="icon-btn" title="Imprimir painel" onclick="window.print()">🖨</button>
       </div>
@@ -662,8 +767,9 @@
 
     <!-- BENTO GRID PRINCIPAL -->
     <main class="bento-grid">
-      <!-- 1. SALDO / FATURAMENTO LÍQUIDO (ESCURO) -->
+      <!-- 1. SALDO / FATURAMENTO LÍQUIDO (ESCURO PREMIUM) -->
       <section class="card card-dark pos-balance">
+        <div class="premium-eyebrow"><span class="premium-dot"></span><span>Consolidado • <span id="premiumYear">2026</span></span></div>
         <div class="card-head" style="margin-bottom:4px">
           <div>
             <div class="card-sub">Saldo Faturado Líquido</div>
@@ -672,7 +778,7 @@
           <div class="balance-chip">💼</div>
         </div>
 
-        <div class="balance-meta-row">
+        <div class="balance-meta-row" style="margin:10px 0 8px;padding-top:10px">
           <div>
             <div class="balance-sub-val" id="valTotalFlow">R$ 1,99 mi</div>
             <div class="balance-sub-lbl">Volume Total Medido</div>
@@ -681,6 +787,19 @@
         </div>
 
         <svg class="spark-mini" viewBox="0 0 260 54" id="miniSparkBalance" aria-label="Evolução do saldo"></svg>
+
+        <div class="premium-metrics">
+          <div class="pm-box">
+            <small>Ticket Médio</small>
+            <strong id="pmTicket">R$ 87,5k</strong>
+            <svg class="pm-spark" viewBox="0 0 110 24" id="miniSparkTicket" aria-hidden="true"></svg>
+          </div>
+          <div class="pm-box">
+            <small>Margem Oper.</small>
+            <strong id="pmMargem">24,8%</strong>
+            <svg class="pm-spark" viewBox="0 0 110 24" id="miniSparkMargem" aria-hidden="true"></svg>
+          </div>
+        </div>
 
         <div class="balance-foot">
           <span>Variação Real</span>
@@ -915,19 +1034,77 @@
     }
 
     function renderMiniSpark() {
-      const d = "M 0,40 Q 32,20 65,30 T 130,18 T 195,24 T 260,10";
-      const area = d + " L 260,54 L 0,54 Z";
+      const d = "M 4,40 Q 36,20 68,30 T 132,18 T 196,24 T 256,10";
+      const area = d + " L 256,54 L 4,54 Z";
       document.getElementById("miniSparkBalance").innerHTML = `
         <defs>
           <linearGradient id="balGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="rgba(96,165,250,0.42)" />
+            <stop offset="0%" stop-color="rgba(96,165,250,0.45)" />
             <stop offset="100%" stop-color="rgba(96,165,250,0.0)" />
           </linearGradient>
+          <filter id="dotGlow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="2.5" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
         </defs>
         <path d="${area}" fill="url(#balGrad)" />
         <path d="${d}" fill="none" stroke="#60a5fa" stroke-width="2.5" stroke-linecap="round" />
+        <circle r="4.2" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2" filter="url(#dotGlow)">
+          <animateMotion dur="7s" repeatCount="indefinite" path="${d}" />
+        </circle>
+      `;
+
+      const dTicket = "M 4,18 Q 28,8 55,14 T 106,6";
+      document.getElementById("miniSparkTicket").innerHTML = `
+        <path d="${dTicket}" fill="none" stroke="#60a5fa" stroke-width="1.8" stroke-linecap="round" />
+        <circle r="2.8" fill="#ffffff" stroke="#60a5fa" stroke-width="1.4">
+          <animateMotion dur="5.5s" repeatCount="indefinite" path="${dTicket}" />
+        </circle>
+      `;
+
+      const dMargem = "M 4,17 Q 30,20 56,10 T 106,5";
+      document.getElementById("miniSparkMargem").innerHTML = `
+        <path d="${dMargem}" fill="none" stroke="#4ade80" stroke-width="1.8" stroke-linecap="round" />
+        <circle r="2.8" fill="#ffffff" stroke="#4ade80" stroke-width="1.4">
+          <animateMotion dur="6.2s" repeatCount="indefinite" path="${dMargem}" />
+        </circle>
       `;
     }
+
+    let showLabels = localStorage.getItem("ellca_faturamento_labels") !== "off";
+
+    const dataLabelsPlugin = {
+      id: "ellcaDataLabels",
+      afterDatasetsDraw(chart) {
+        if (!showLabels) return;
+        const ctx = chart.ctx;
+        const dark = document.body.getAttribute("data-theme") === "dark";
+        const textColor = dark ? "#e2e8f0" : "#162b4d";
+        ctx.save();
+        ctx.font = "700 10px Inter, system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "bottom";
+
+        chart.data.datasets.forEach((dataset, i) => {
+          const meta = chart.getDatasetMeta(i);
+          if (meta.hidden) return;
+          meta.data.forEach((el, index) => {
+            const val = dataset.data[index];
+            if (val === null || val === undefined) return;
+            if (chart.config.type === "doughnut") return;
+            if (chart.config.type === "radar") return;
+            ctx.fillStyle = textColor;
+            const yOffset = chart.config.type === "line" ? -6 : -4;
+            ctx.fillText(val, el.x, el.y + yOffset);
+          });
+        });
+        ctx.restore();
+      }
+    };
+    Chart.register(dataLabelsPlugin);
 
     function renderCostsLegend() {
       document.getElementById("costsLegend").innerHTML = COST_ITEMS.map(c => `
@@ -955,6 +1132,7 @@
       document.getElementById("valMarginRing").textContent = d.ring;
       document.getElementById("valDelta").textContent = d.delta;
       document.getElementById("inflowTotal").textContent = d.inflowTotal;
+      const py = document.getElementById("premiumYear"); if (py) py.textContent = currentYear;
 
       // 1. Inflow Bar Chart
       const series = d[currentInflowTab];
@@ -978,7 +1156,7 @@
           plugins: { legend: { display: false } },
           scales: {
             x: { grid: { display: false }, ticks: { color: tc.text, font: { size: 11 } } },
-            y: { grid: { color: tc.grid }, ticks: { color: tc.text, font: { size: 11 } } }
+            y: { grid: { display: false }, border: { display: false }, ticks: { color: tc.text, font: { size: 11 } } }
           }
         }
       });
@@ -1084,7 +1262,7 @@
           plugins: { legend: { display: false } },
           scales: {
             x: { grid: { display: false }, ticks: { color: tc.text, font: { size: 10.5 } } },
-            y: { grid: { color: tc.grid }, ticks: { color: tc.text, font: { size: 10.5 } } }
+            y: { grid: { display: false }, border: { display: false }, ticks: { color: tc.text, font: { size: 10.5 } } }
           }
         }
       });
@@ -1117,7 +1295,7 @@
           plugins: { legend: { display: false } },
           scales: {
             x: { grid: { display: false }, ticks: { color: tc.text, font: { size: 11.5, weight: "700" } } },
-            y: { grid: { color: tc.grid }, ticks: { color: tc.text, font: { size: 10.5 } } }
+            y: { grid: { display: false }, border: { display: false }, ticks: { color: tc.text, font: { size: 10.5 } } }
           }
         }
       });
@@ -1169,6 +1347,18 @@
 
     renderMiniSpark();
     renderCostsLegend();
+
+    const labelsToggleBtn = document.getElementById("labelsToggle");
+    function applyLabels(on) {
+      showLabels = on;
+      labelsToggleBtn.classList.toggle("active", on);
+      labelsToggleBtn.textContent = on ? "🏷 Rótulos: ON" : "🏷 Rótulos: OFF";
+      localStorage.setItem("ellca_faturamento_labels", on ? "on" : "off");
+      Object.values(charts).forEach(ch => ch && ch.update());
+    }
+    labelsToggleBtn.addEventListener("click", () => applyLabels(!showLabels));
+    applyLabels(showLabels);
+
     const savedTheme = localStorage.getItem("ellca_faturamento_theme") || "light";
     applyTheme(savedTheme);
   </script>

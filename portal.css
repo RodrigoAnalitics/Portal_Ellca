@@ -166,6 +166,53 @@ body[data-clone="gerencia"] {
   to   { --sweep-angle: 360deg; }
 }
 
+/* ==========================================================================
+   ANIMAÇÃO DE GIRO 360° SUAVE (APENAS 1 VOLTA) NO CARD
+   ========================================================================== */
+@keyframes spinCardOneTurnLeft {
+  0% {
+    transform: perspective(1450px) rotateY(0deg) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: perspective(1450px) rotateY(-180deg) scale(0.95);
+    opacity: 0.88;
+  }
+  100% {
+    transform: perspective(1450px) rotateY(-360deg) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes spinCardOneTurnRight {
+  0% {
+    transform: perspective(1450px) rotateY(0deg) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: perspective(1450px) rotateY(180deg) scale(0.95);
+    opacity: 0.88;
+  }
+  100% {
+    transform: perspective(1450px) rotateY(360deg) scale(1);
+    opacity: 1;
+  }
+}
+
+.card-3d-wrap.is-spinning-left .card-surface {
+  animation: spinCardOneTurnLeft 0.82s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+  transform-style: preserve-3d;
+  backface-visibility: visible;
+  z-index: 12;
+}
+
+.card-3d-wrap.is-spinning-right .card-surface {
+  animation: spinCardOneTurnRight 0.82s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+  transform-style: preserve-3d;
+  backface-visibility: visible;
+  z-index: 12;
+}
+
 /* Revezamento de brilho e superfície dos cards usando a cor do tema ativo */
 @keyframes cardGlowRelay {
   0%, 100% {
@@ -358,6 +405,7 @@ body[data-clone="gerencia"] .hero-btn-menu-toggle {
 #iconAutoPlayWrap,
 #iconAutoPlayWrapMob,
 #iconToggleMenuWrap,
+#iconThemeToggle,
 #homeGreetingIconWrap,
 #kbdIconSlot {
   display: inline-flex;
@@ -618,7 +666,8 @@ body.menu-hidden .top-navbar-collapse {
   border-color: rgba(148, 163, 184, 0.38);
 }
 
-.btn-back-circle {
+.btn-back-circle,
+#btnThemeToggle {
   position: relative;
   overflow: hidden;
   width: clamp(27px, 2.65vw, 32.5px);
@@ -639,7 +688,8 @@ body.menu-hidden .top-navbar-collapse {
   transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, background 0.22s ease, box-shadow 0.25s ease, color 0.2s ease;
 }
 
-.btn-back-circle::before {
+.btn-back-circle::before,
+#btnThemeToggle::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -649,16 +699,19 @@ body.menu-hidden .top-navbar-collapse {
   pointer-events: none;
 }
 
-.btn-back-circle:hover {
-  transform: translateX(-2px) scale(1.06);
+.btn-back-circle:hover,
+#btnThemeToggle:hover {
+  transform: scale(1.06);
   border-color: var(--cor-destaque);
   background: linear-gradient(135deg, var(--cor-secundaria), var(--cor-primaria));
   color: #040d1e;
   box-shadow: 0 0 18px rgba(var(--cor-glow-rgb), 0.58), 0 6px 18px rgba(var(--cor-bg-rgb), 0.38);
 }
 
-.btn-back-circle:hover::before { transform: translateX(140%); }
-.btn-back-circle:active { transform: translateX(-1px) scale(0.95); }
+.btn-back-circle:hover::before,
+#btnThemeToggle:hover::before { transform: translateX(140%); }
+.btn-back-circle:active,
+#btnThemeToggle:active { transform: scale(0.95); }
 
 /* ==========================================================================
    4B. PAINEL SUSPENSO MOBILE
@@ -1165,7 +1218,7 @@ body.menu-hidden .hero-btn-menu-toggle {
   gap: clamp(6px, 0.72vw, 9px);
 }
 
-/* Legenda de atalhos removida */
+/* AVISO EXPLICATIVO (← → Navegar · Espaço Pausar) REMOVIDO */
 .kbd-hint,
 #kbdHintEl {
   display: none !important;
@@ -1746,9 +1799,6 @@ body[data-clone="gerencia"] .kpi-pill-item {
   height: var(--btn-acessar-h);
 }
 
-/* ==========================================================================
-   BOTÃO ACESSAR — DESTAQUE AZUL PREMIUM (GLOBAL)
-   ========================================================================== */
 .btn-primary-card {
   flex: 1 1 auto;
   width: 100%;
@@ -1757,8 +1807,8 @@ body[data-clone="gerencia"] .kpi-pill-item {
   max-height: var(--btn-acessar-h);
   padding: 0 clamp(11px, 1.2vw, 15px);
   border-radius: clamp(7.5px, 0.8vw, 9.5px);
-  background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 52%, #3b82f6 100%);
-  border: 1px solid rgba(191, 219, 254, 0.55);
+  border: 1px solid var(--cor-borda-suave);
+  background: linear-gradient(180deg, rgba(var(--cor-glow-rgb), 0.34) 0%, rgba(var(--cor-bg-rgb), 0.28) 100%);
   color: #ffffff;
   font-size: clamp(8.5px, 0.88vw, 10.1px);
   font-weight: 800;
@@ -1769,30 +1819,34 @@ body[data-clone="gerencia"] .kpi-pill-item {
   align-items: center;
   justify-content: center;
   gap: clamp(6px, 0.66vw, 9px);
-  box-shadow:
-    0 6px 18px rgba(37, 99, 235, 0.38),
-    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  box-shadow: 0 4px 12px rgba(var(--cor-bg-rgb), 0.26);
   transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
 }
 
-body[data-clone="planilha"] .btn-primary-card,
-body[data-clone="gerencia"] .btn-primary-card {
-  background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 52%, #3b82f6 100%);
-  border-color: rgba(191, 219, 254, 0.55);
-  color: #ffffff;
+body[data-clone="planilha"] .btn-primary-card {
+  background: linear-gradient(180deg, rgba(24, 24, 27, 0.96) 0%, rgba(16, 185, 129, 0.22) 100%);
+  border-color: rgba(167, 243, 208, 0.34);
+  color: #ecfdf5;
 }
 
-.btn-primary-card:hover,
-body[data-clone="planilha"] .btn-primary-card:hover,
-body[data-clone="gerencia"] .btn-primary-card:hover {
-  background: linear-gradient(135deg, #2563eb 0%, #3b82f6 55%, #60a5fa 100%);
-  border-color: #dbeafe;
-  color: #ffffff;
-  box-shadow:
-    0 8px 24px rgba(59, 130, 246, 0.52),
-    0 0 16px rgba(96, 165, 250, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+body[data-clone="gerencia"] .btn-primary-card {
+  background: linear-gradient(180deg, rgba(29, 78, 216, 0.36) 0%, rgba(15, 23, 42, 0.96) 100%);
+  border-color: rgba(96, 165, 250, 0.42);
+  color: #eff6ff;
+}
+
+.btn-primary-card:hover {
+  background: linear-gradient(90deg, var(--cor-secundaria), var(--cor-primaria));
+  border-color: var(--cor-destaque);
+  color: #040d1e;
+  box-shadow: 0 6px 18px rgba(var(--cor-glow-rgb), 0.40);
   transform: translateY(-1px);
+}
+
+body[data-clone="gerencia"] .btn-primary-card:hover {
+  background: linear-gradient(90deg, #1d4ed8, #3b82f6);
+  border-color: #dbeafe;
+  color: #040d1e;
 }
 
 .btn-primary-card:active { transform: translateY(0) scale(0.98); }
@@ -2080,7 +2134,6 @@ body[data-clone="planilha"] .btn-info-aba {
   .nav-brand-side { gap: clamp(5.5px, 0.82vw, 9px); }
   .nav-links-side { gap: clamp(3.5px, 0.5vw, 5.5px); }
   .top-nav-link { padding: 3.75px clamp(5.5px, 0.82vw, 8.5px); gap: 4.5px; font-size: clamp(7.6px, 1.38vw, 8.9px); }
-  .kbd-hint { display: none; }
 }
 
 @media (max-width: 760px) {
@@ -2364,6 +2417,7 @@ body,
     box-shadow 0.35s ease;
 }
 
+/* Animação escalonada (stagger) mais suave na troca de filtros / modo / busca */
 @keyframes cardEnterSaaS {
   0% {
     opacity: 0;
@@ -2380,6 +2434,7 @@ body,
   animation-delay: calc(var(--stagger-i, 0) * 55ms);
 }
 
+/* Efeito Spotlight que segue o cursor dentro do card */
 .card-surface::after {
   content: "";
   position: absolute;
@@ -2400,7 +2455,9 @@ body,
   opacity: 1;
 }
 
-/* Light Mode — Paleta SaaS limpa e minimalista */
+/* ==========================================================================
+   12. TEMA LIGHT SAAS PREMIUM (AZUL DO BOTÃO ACESSAR APENAS NO LIGHT)
+   ========================================================================== */
 body.theme-light {
   background-color: #f4f7fb;
   background-image:
@@ -2409,8 +2466,15 @@ body.theme-light {
   color: #0f172a;
 }
 
-body.theme-light .top-nav-link { color: #334155; }
-body.theme-light .top-nav-link:hover { color: #0f172a; background: rgba(var(--cor-glow-rgb), 0.10); }
+body.theme-light .top-nav-link {
+  color: #334155;
+}
+
+body.theme-light .top-nav-link:hover {
+  color: #0f172a;
+  background: rgba(var(--cor-glow-rgb), 0.10);
+}
+
 body.theme-light .top-nav-link.active {
   color: #0c4a6e !important;
   background: rgba(var(--cor-glow-rgb), 0.14) !important;
@@ -2458,7 +2522,10 @@ body.theme-light .cat-btn {
   border-color: rgba(15, 23, 42, 0.10);
 }
 
-body.theme-light .cat-btn:hover { color: #0f172a; background: #eef2f6; }
+body.theme-light .cat-btn:hover {
+  color: #0f172a;
+  background: #eef2f6;
+}
 
 body.theme-light .search-input {
   background: #ffffff;
@@ -2469,7 +2536,8 @@ body.theme-light .search-input {
 body.theme-light .carousel-status-label { color: var(--cor-secundaria); }
 
 body.theme-light .carousel-arrow,
-body.theme-light .btn-back-circle {
+body.theme-light .btn-back-circle,
+body.theme-light #btnThemeToggle {
   background: #ffffff;
   color: #0f172a;
   border-color: rgba(15, 23, 42, 0.14);
@@ -2483,6 +2551,7 @@ body.theme-light .card-surface {
   opacity: 1 !important;
 }
 
+/* Card ativo 100% sólido também no Light Mode em Carrossel 3D */
 body.theme-light .cards-track.mode-3d .card-3d-wrap.slot-center .card-surface {
   background: #ffffff !important;
   backdrop-filter: none !important;
@@ -2512,17 +2581,18 @@ body.theme-light .btn-info-aba {
   border-color: rgba(15, 23, 42, 0.12);
 }
 
+/* AZUL VIBRANTE DO BOTÃO ACESSAR MANTIDO EXCLUSIVAMENTE NO TEMA LIGHT */
 body.theme-light .btn-primary-card {
-  background: linear-gradient(135deg, #1e40af 0%, #2563eb 55%, #3b82f6 100%);
-  border-color: rgba(29, 78, 216, 0.25);
-  color: #ffffff;
-  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
+  background: linear-gradient(90deg, #1d4ed8, #3b82f6) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.28) !important;
 }
 
 body.theme-light .btn-primary-card:hover {
-  background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 55%, #60a5fa 100%);
-  color: #ffffff;
-  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.38);
+  background: linear-gradient(90deg, #1e40af, #2563eb) !important;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.38) !important;
+  transform: translateY(-1px);
 }
 
 body.theme-light .ellca-official-footer,
@@ -2551,71 +2621,3 @@ body.theme-light .btn-footer-support {
   color: #1e293b;
   border-color: rgba(15, 23, 42, 0.14);
 }
-
-/* ==========================================================================
-   12. GIRO 360° (3 VOLTAS COMPLETAS = 1080°) AO PASSAR OS CARDS
-   ========================================================================== */
-@keyframes cardSpin3TurnsLeft {
-  0% {
-    transform: translate3d(0, 0, 0) rotateY(0deg) scale(1);
-    opacity: 1;
-    z-index: 6;
-  }
-  75% {
-    opacity: 0.9;
-  }
-  100% {
-    transform: translate3d(-84%, 0, 0) rotateY(-1080deg) scale(0.86);
-    opacity: 0.52;
-    z-index: 2;
-  }
-}
-
-@keyframes cardSpin3TurnsRight {
-  0% {
-    transform: translate3d(0, 0, 0) rotateY(0deg) scale(1);
-    opacity: 1;
-    z-index: 6;
-  }
-  75% {
-    opacity: 0.9;
-  }
-  100% {
-    transform: translate3d(84%, 0, 0) rotateY(1080deg) scale(0.86);
-    opacity: 0.52;
-    z-index: 2;
-  }
-}
-
-@keyframes cardSpin3TurnsGrid {
-  0% {
-    transform: translate3d(0, 0, 0) rotateY(0deg) scale(1);
-    opacity: 1;
-  }
-  100% {
-    transform: translate3d(-36px, 0, 0) rotateY(-1080deg) scale(0.92);
-    opacity: 0.35;
-  }
-}
-
-.cards-track.mode-3d .card-3d-wrap.is-spinning-left {
-  animation: cardSpin3TurnsLeft 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
-  transform-style: preserve-3d;
-  backface-visibility: visible;
-  z-index: 6 !important;
-}
-
-.cards-track.mode-3d .card-3d-wrap.is-spinning-right {
-  animation: cardSpin3TurnsRight 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
-  transform-style: preserve-3d;
-  backface-visibility: visible;
-  z-index: 6 !important;
-}
-
-.cards-track:not(.mode-3d) .card-3d-wrap.is-spinning-left,
-.cards-track:not(.mode-3d) .card-3d-wrap.is-spinning-right {
-  animation: cardSpin3TurnsGrid 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
-  transform-style: preserve-3d;
-  backface-visibility: visible;
-}
-

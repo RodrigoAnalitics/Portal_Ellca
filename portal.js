@@ -11,7 +11,7 @@
     home: {
       ordenarAlfabetico: false,
       badge: "PORTAL",
-      urlDestino: "home.html",
+      urlDestino: "../home/home.html",
       itens: [
         {
           key: "dashboards",
@@ -658,7 +658,7 @@
 
   const ROTAS_PORTAL = new Set(CFG_GLOBAL.rotasValidas || [
     "index.html",
-    "home.html",
+    "../home/home.html",
     "dashboard.html",
     "planilha.html",
     "supervisao.html",
@@ -677,7 +677,7 @@
   ]);
 
   const MAPA_PASTAS_PORTAL = CFG_GLOBAL.mapaPastas || {
-    "home.html": "../home/home.html",
+    "../home/home.html": "../home/../home/home.html",
     "dashboard.html": "../dashboard/dashboard.html",
     "planilha.html": "../planilha/planilha.html",
     "supervisao.html": "../supervisao/supervisao.html",
@@ -721,7 +721,7 @@
     };
   }
 
-  function obterNomeArquivoRota(url, fallback = "home.html") {
+  function obterNomeArquivoRota(url, fallback = "../home/home.html") {
     const arquivo = String(url || "")
       .split("/")
       .pop()
@@ -1084,10 +1084,10 @@
     const atual = obterAbaAtual();
     for (let i = pilhaHistoricoAbas.length - 1; i >= 0; i--) {
       if (pilhaHistoricoAbas[i] && pilhaHistoricoAbas[i] !== atual) {
-        return obterNomeArquivoRota(pilhaHistoricoAbas[i], "home.html");
+        return obterNomeArquivoRota(pilhaHistoricoAbas[i], "../home/home.html");
       }
     }
-    return "home.html";
+    return "../home/home.html";
   }
 
   function sincronizarLinkAtivoMenu() {
@@ -1126,8 +1126,8 @@
     while (pilhaHistoricoAbas.length > 0 && pilhaHistoricoAbas[pilhaHistoricoAbas.length - 1] === atual) {
       pilhaHistoricoAbas.pop();
     }
-    const candidata = pilhaHistoricoAbas.pop() || (btnVoltarPortal && btnVoltarPortal.dataset.prevTab) || "home.html";
-    const abaAnterior = obterNomeArquivoRota(candidata, "home.html");
+    const candidata = pilhaHistoricoAbas.pop() || (btnVoltarPortal && btnVoltarPortal.dataset.prevTab) || "../home/home.html";
+    const abaAnterior = obterNomeArquivoRota(candidata, "../home/home.html");
     try { sessionStorage.setItem("ellca_tab_history", JSON.stringify(pilhaHistoricoAbas)); } catch {}
     const destino = resolverCaminhoPaginaPortal(abaAnterior);
     if (destino) {

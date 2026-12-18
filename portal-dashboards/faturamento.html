@@ -731,6 +731,91 @@
       height: 24px;
       margin-top: 3px;
     }
+
+    /* ===== CORREÇÃO DE ESPAÇO VAZIO NOS GRÁFICOS ===== */
+    .card {
+      display: flex;
+      flex-direction: column;
+    }
+    .pos-inflow .chart-box,
+    .pos-structure .chart-box-radar,
+    .pos-compare .chart-box,
+    .pos-annual .annual-wrap,
+    .pos-budget .budget-body {
+      flex: 1;
+      min-height: 0;
+    }
+    .pos-inflow .chart-box {
+      height: auto;
+      min-height: 225px;
+    }
+    .pos-structure .chart-box-radar {
+      height: auto;
+      min-height: 225px;
+    }
+    .pos-compare .chart-box {
+      height: auto;
+      min-height: 160px;
+    }
+    .pos-annual .chart-box {
+      height: 170px;
+    }
+    .pos-costs .donut-wrap {
+      margin: 6px auto 12px;
+    }
+
+    /* ===== EFEITO PROFISSIONAL DE CARTÕES EMPILHADOS (STYLE DECK) NO CARD PRINCIPAL ===== */
+    .pos-balance-wrap {
+      position: relative;
+      grid-column: 1 / 2;
+      grid-row: 1 / 2;
+      z-index: 1;
+      padding-left: 12px;
+    }
+    .pos-balance-wrap::before,
+    .pos-balance-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 4px 10px 4px 6px;
+      border-radius: var(--radius-lg);
+      pointer-events: none;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    }
+    /* Camada de trás (contorno suave / estilo wireframe sutil) */
+    .pos-balance-wrap::before {
+      background: rgba(255, 255, 255, 0.35);
+      border: 1.5px solid rgba(56, 189, 248, 0.35);
+      transform: translateX(-10px) rotate(-6.5deg);
+      z-index: -2;
+    }
+    [data-theme="dark"] .pos-balance-wrap::before {
+      background: rgba(15, 23, 42, 0.45);
+      border: 1.5px solid rgba(96, 165, 250, 0.32);
+    }
+    /* Camada intermediária (escura) */
+    .pos-balance-wrap::after {
+      background: linear-gradient(160deg, #070b14 0%, #0f172a 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transform: translateX(-5px) rotate(-3.2deg);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
+      z-index: -1;
+    }
+    .pos-balance-wrap:hover::before {
+      transform: translateX(-15px) rotate(-8.5deg);
+    }
+    .pos-balance-wrap:hover::after {
+      transform: translateX(-8px) rotate(-4.5deg);
+    }
+    .pos-balance-wrap .card-dark.pos-balance {
+      height: 100%;
+      justify-content: space-between;
+    }
+    @media (max-width: 1180px) {
+      .pos-balance-wrap { grid-column: 1 / 2; grid-row: auto; padding-left: 10px; }
+    }
+    @media (max-width: 720px) {
+      .pos-balance-wrap { grid-column: 1 / 2; padding-left: 6px; }
+    }
   </style>
 </head>
 <body>
@@ -768,6 +853,7 @@
     <!-- BENTO GRID PRINCIPAL -->
     <main class="bento-grid">
       <!-- 1. SALDO / FATURAMENTO LÍQUIDO (ESCURO PREMIUM) -->
+      <div class="pos-balance-wrap">
       <section class="card card-dark pos-balance">
         <div class="premium-eyebrow"><span class="premium-dot"></span><span>Consolidado • <span id="premiumYear">2026</span></span></div>
         <div class="card-head" style="margin-bottom:4px">
@@ -806,6 +892,7 @@
           <strong id="valDelta">+R$ 20,6 mil (+10,8%)</strong>
         </div>
       </section>
+      </div>
 
       <!-- 2. ENTRADAS / MEDIÇÃO MENSAL (BARRAS) -->
       <section class="card pos-inflow">
@@ -1105,6 +1192,98 @@
       }
     };
     Chart.register(dataLabelsPlugin);
+
+    // ===== BOLINHA ANIMADA EM TODOS OS GRÁFICOS (CHART.JS) =====
+    let animPhase = 0;
+    const movingDotPlugin = {
+      id: "ellcaMovingDot",
+      afterDatasetsDraw(chart) {
+        const ctx = chart.ctx;
+        const type = chart.config.type;
+        const dark = document.body.getAttribute("data-theme") === "dark";
+        const dotFill = dark ? "#e0f2fe" : "#ffffff";
+        const dotStroke = dark ? "#38bdf8" : "#162b4d";
+
+        ctx.save();
+        if (type === "line" || type === "bar") {
+          const meta = chart.getDatasetMeta(0);
+          if (!meta || !meta.data || meta.data.length < 2) { ctx.restore(); return; }
+          const pts = meta.data.map(el => ({ x: el.x, y: el.y }));
+          const segCount = pts.length - 1;
+          const t = (animPhase % 1) * segCount;
+          const idx = Math.min(Math.floor(t), segCount - 1);
+          const local = t - idx;
+          const p0 = pts[idx], p1 = pts[idx + 1];
+          const x = p0.x + (p1.x - p0.x) * local;
+          const y = p0.y + (p1.y - p0.y) * local;
+
+          ctx.beginPath();
+          ctx.arc(x, y, 4.2, 0, Math.PI * 2);
+          ctx.fillStyle = dotFill;
+          ctx.shadowColor = "rgba(56, 189, 248, 0.85)";
+          ctx.shadowBlur = 10;
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = dotStroke;
+          ctx.stroke();
+        } else if (type === "radar") {
+          const meta = chart.getDatasetMeta(0);
+          if (!meta || !meta.data || meta.data.length < 3) { ctx.restore(); return; }
+          const pts = meta.data.map(el => ({ x: el.x, y: el.y }));
+          const segCount = pts.length;
+          const t = (animPhase % 1) * segCount;
+          const idx = Math.floor(t) % segCount;
+          const next = (idx + 1) % segCount;
+          const local = t - Math.floor(t);
+          const x = pts[idx].x + (pts[next].x - pts[idx].x) * local;
+          const y = pts[idx].y + (pts[next].y - pts[idx].y) * local;
+
+          ctx.beginPath();
+          ctx.arc(x, y, 4.2, 0, Math.PI * 2);
+          ctx.fillStyle = dotFill;
+          ctx.shadowColor = "rgba(56, 189, 248, 0.85)";
+          ctx.shadowBlur = 10;
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = dotStroke;
+          ctx.stroke();
+        } else if (type === "doughnut") {
+          const meta = chart.getDatasetMeta(0);
+          if (!meta || !meta.data || !meta.data.length) { ctx.restore(); return; }
+          const arc = meta.data[0];
+          const r = (arc.outerRadius + arc.innerRadius) / 2;
+          const angle = -Math.PI / 2 + (animPhase % 1) * Math.PI * 2;
+          const x = arc.x + Math.cos(angle) * r;
+          const y = arc.y + Math.sin(angle) * r;
+
+          ctx.beginPath();
+          ctx.arc(x, y, 4.2, 0, Math.PI * 2);
+          ctx.fillStyle = dotFill;
+          ctx.shadowColor = "rgba(56, 189, 248, 0.9)";
+          ctx.shadowBlur = 10;
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = dotStroke;
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+    };
+    Chart.register(movingDotPlugin);
+
+    function startDotLoop() {
+      let last = performance.now();
+      function frame(now) {
+        const dt = (now - last) / 1000;
+        last = now;
+        animPhase = (animPhase + dt * 0.14) % 1;
+        Object.values(charts).forEach(ch => ch && ch.draw());
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+    startDotLoop();
+
 
     function renderCostsLegend() {
       document.getElementById("costsLegend").innerHTML = COST_ITEMS.map(c => `

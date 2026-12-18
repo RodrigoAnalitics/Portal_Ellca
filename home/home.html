@@ -1,131 +1,142 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Portal ELLCA — Home</title>
+  <title>ELLCA | CENTRAL DE CONTROLE</title>
+
+  <!-- Proteção de rota e controle de acesso (na raiz em js/auth-guard.js) -->
+  <script src="../js/auth-guard.js"></script>
+
+  <!-- Fonte principal do portal -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Folha de estilos separada (na raiz) -->
   <link rel="stylesheet" href="../portal.css" />
-  <script src="../js/auth-guard.js" defer></script>
-  <script src="../js/portal-config.js" defer></script>
-  <script src="../portal.js" defer></script>
 </head>
-<body data-clone="home">
+
+<body data-clone="home" data-pagina="home">
   <div class="page-container">
-    <!-- ==================================================================
-         1. BARRA SUPERIOR (DESKTOP) & MENU MOBILE
-         ================================================================== -->
-    <header class="top-navbar-collapse">
-      <div class="top-navbar">
+
+    <!-- ========================================================================
+         BLOCO 1: BARRA SUPERIOR DE NAVEGAÇÃO (DESKTOP + BOTÃO SUSPENSO MOBILE)
+         ======================================================================== -->
+    <div class="top-navbar-collapse">
+      <header class="top-navbar">
         <div class="nav-brand-side">
-          <a href="home.html" class="brand-logo" aria-label="Portal ELLCA">
-            <img src="../imagens/logo_ellca.png" alt="ELLCA" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';" />
-            <span class="brand-fallback">ELLCA</span>
+          <a href="../index.html" class="brand-logo" title="ELLCA">
+            <img src="../logo_ellca.png" alt="Logo ELLCA"
+                 onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='inline-flex';" />
+            <span id="logoFallback" class="brand-fallback">🌀Ellca</span>
           </a>
+
           <span class="module-pill">
-            <span class="dot" aria-hidden="true"></span>
-            PORTAL HOME
+            <span class="dot"></span>
+            REDES ONLINE • 12ms · CENTRAL
           </span>
-          <span class="user-avatar-ring" id="userAvatarInitials" title="Usuário">RL</span>
+
+          <span class="user-avatar-ring" id="userAvatarInitials" title="Usuário">EL</span>
         </div>
 
-        <nav class="nav-links-side" aria-label="Navegação principal">
-          <a href="../home/home.html" class="top-nav-link active" data-nav-key="home" data-svg="home">HOME</a>
-          <a href="../dashboard/dashboard.html" class="top-nav-link" data-nav-key="dashboard" data-svg="chart">DASHBOARDS</a>
-          <a href="../planilha/planilha.html" class="top-nav-link" data-nav-key="planilha" data-svg="sheet">PLANILHAS</a>
-          <a href="../supervisao/supervisao.html" class="top-nav-link" data-nav-key="supervisao" data-svg="shieldUser">SUPERVISOR</a>
-          <a href="../gerencia/gerencia.html" class="top-nav-link" data-nav-key="gerencia" data-svg="crown">GERÊNCIA</a>
-          <a href="../organograma/organograma.html" class="top-nav-link" data-nav-key="organograma" data-svg="sitemap">ORGANOGRAMA</a>
-
-          <button type="button" class="btn-back-circle" id="btnThemeToggle" title="Alternar tema Claro / Escuro" aria-label="Alternar tema">
-            <span id="iconThemeToggle"></span>
-          </button>
-          <button type="button" class="btn-back-circle" id="btnVoltarHome" title="Voltar para a aba anterior" aria-label="Voltar para a aba anterior"></button>
-        </nav>
-
+        <!-- Botões compactos exibidos apenas no mobile -->
         <div class="mobile-menu-actions">
           <button type="button" class="btn-back-circle" id="btnVoltarMobile" title="Voltar para a aba anterior" aria-label="Voltar para a aba anterior"></button>
           <button type="button" class="btn-mobile-dropdown" id="btnToggleMobileDropdown" aria-expanded="false" aria-controls="mobileDropdownPanel">
             <span id="iconMobileMenuBtn"></span>
-            MENU
+            <span>Menu</span>
           </button>
         </div>
-      </div>
-    </header>
 
-    <!-- Painel suspenso mobile -->
+        <!-- Menu de navegação horizontal completo para desktop -->
+        <nav class="nav-links-side" aria-label="Menu do Portal">
+          <a href="home.html" class="top-nav-link active" data-svg="home">HOME</a>
+          <a href="../dashboard/dashboard.html" class="top-nav-link" data-svg="pie">DASHBOARD</a>
+          <a href="../planilha/planilha.html" class="top-nav-link" data-svg="sheet">PLANILHAS</a>
+          <a href="../supervisao/supervisao.html" class="top-nav-link" data-svg="shieldUser">SUPERVISÃO</a>
+          <a href="../gerencia/gerencia.html" class="top-nav-link" data-svg="crown">GERÊNCIA</a>
+          <a href="../organograma/organograma.html" class="top-nav-link" data-svg="sitemap">ORGANOGRAMA</a>
+          <button type="button" class="btn-back-circle" id="btnVoltarHome" title="Voltar para a aba anterior" aria-label="Voltar para a aba anterior"></button>
+        </nav>
+      </header>
+    </div>
+
+    <!-- ========================================================================
+         BLOCO 1B: MENU SUSPENSO MOBILE
+         ======================================================================== -->
     <div class="mobile-dropdown-backdrop" id="mobileDropdownBackdrop"></div>
-    <aside class="mobile-dropdown-panel" id="mobileDropdownPanel" aria-hidden="true">
+    <div class="mobile-dropdown-panel" id="mobileDropdownPanel" aria-hidden="true">
       <div class="mobile-dd-section-title">Navegação do Portal</div>
       <div class="mobile-dd-nav-grid">
-        <a href="../home/home.html" class="top-nav-link active" data-nav-key="home" data-svg="home">HOME</a>
-        <a href="../dashboard/dashboard.html" class="top-nav-link" data-nav-key="dashboard" data-svg="chart">DASHBOARDS</a>
-        <a href="../planilha/planilha.html" class="top-nav-link" data-nav-key="planilha" data-svg="sheet">PLANILHAS</a>
-        <a href="../supervisao/supervisao.html" class="top-nav-link" data-nav-key="supervisao" data-svg="shieldUser">SUPERVISOR</a>
-        <a href="../gerencia/gerencia.html" class="top-nav-link" data-nav-key="gerencia" data-svg="crown">GERÊNCIA</a>
-        <a href="../organograma/organograma.html" class="top-nav-link" data-nav-key="organograma" data-svg="sitemap">ORGANOGRAMA</a>
+        <a href="home.html" class="top-nav-link active" data-svg="home">HOME</a>
+        <a href="../dashboard/dashboard.html" class="top-nav-link" data-svg="pie">DASHBOARD</a>
+        <a href="../planilha/planilha.html" class="top-nav-link" data-svg="sheet">PLANILHAS</a>
+        <a href="../supervisao/supervisao.html" class="top-nav-link" data-svg="shieldUser">SUPERVISÃO</a>
+        <a href="../gerencia/gerencia.html" class="top-nav-link" data-svg="crown">GERÊNCIA</a>
+        <a href="../organograma/organograma.html" class="top-nav-link" data-svg="sitemap">ORGANOGRAMA</a>
       </div>
 
-      <div class="mobile-dd-section-title">Controles de Exibição</div>
+      <div class="mobile-dd-section-title">Modo de Exibição</div>
       <div class="mobile-dd-controls-grid">
-        <button type="button" class="hero-btn hero-btn-cyan active" id="btnModoCarrosselMob" data-svg="layers">CARROSSEL</button>
-        <button type="button" class="hero-btn hero-btn-blue" id="btnModoCarrossel3DMob" data-svg="cube">PALCO 3D</button>
-        <button type="button" class="hero-btn hero-btn-blue" id="btnModoGradeMob" data-svg="grid">GRADE</button>
+        <button type="button" class="hero-btn hero-btn-cyan active" id="btnModoCarrosselMob" data-svg="sliders">CARROSSEL</button>
+        <button type="button" class="hero-btn hero-btn-blue" id="btnModoCarrossel3DMob" data-svg="cube">CARROSSEL 3D</button>
+        <button type="button" class="hero-btn hero-btn-blue" id="btnModoGradeMob" data-svg="grid">MODO GRADE</button>
         <button type="button" class="hero-btn hero-btn-blue" id="btnAutoPlayMob">
-          <span id="iconAutoPlayWrapMob"></span>
-          <span id="txtAutoPlayMob">AUTOPLAY: ON</span>
+          <span id="iconAutoPlayWrapMob"></span> <span id="txtAutoPlayMob">AUTOPLAY: ON</span>
         </button>
       </div>
-    </aside>
+    </div>
 
-    <!-- ==================================================================
-         2. HERO BANNER SUPERIOR
-         ================================================================== -->
-    <section class="hero-banner" aria-label="Resumo do Portal">
+    <!-- ========================================================================
+         BLOCO 2: HERO BANNER (CABEÇALHO PRINCIPAL)
+         ======================================================================== -->
+    <section class="hero-banner" id="heroBanner">
       <div class="hero-top-split">
         <div class="hero-title-row">
-          <div class="hero-icon-box" id="heroMainIconBox" aria-hidden="true"></div>
+          <div class="hero-icon-box" id="heroMainIconBox"></div>
           <div class="hero-title-col">
-            <div class="hero-greeting-pill" id="homeGreetingPill">
+            <div class="hero-greeting-pill tabular" id="homeGreetingPill">
               <span id="homeGreetingIconWrap"></span>
-              <span id="homeGreetingText">Carregando saudação...</span>
+              <span id="homeGreetingText">Olá • Carregando local e clima...</span>
             </div>
-            <h1 class="hero-main-title">PORTAL INTEGRADO <span>ELLCA</span></h1>
-            <p class="hero-subtitle">Central executiva de dashboards, planilhas, supervisão e governança operacional em um único ambiente.</p>
+            <h1 class="hero-main-title">CENTRAL DE <span>CONTROLE ELLCA</span></h1>
+            <p class="hero-subtitle">
+              Acesso unificado aos painéis analíticos, planilhas operacionais e módulos de gestão do portal.
+            </p>
           </div>
         </div>
 
-        <div class="hero-right-stats">
+        <div class="hero-right-stats tabular">
           <div class="quick-stat-pill">
-            <small>Total disponível</small>
-            <strong id="heroTotalModulos" class="tabular">5 Cards</strong>
+            <small>Módulos Disponíveis</small>
+            <strong id="heroTotalModulos">5 Cards</strong>
           </div>
           <div class="quick-stat-pill">
             <small>Ambiente</small>
-            <strong>Produção · Web</strong>
+            <strong style="color:#7dd3fc;">Integrado</strong>
+          </div>
+          <div class="quick-stat-pill">
+            <small>Status</small>
+            <strong style="color:#6ee7b7;">Online</strong>
           </div>
         </div>
       </div>
 
       <div class="hero-actions-row">
-        <span class="live-badge" id="liveBadgeEl">
-          <span id="liveClockTxt">Portal ativo · --:--</span>
-        </span>
+        <span class="live-badge tabular" id="liveBadgeEl"></span>
 
-        <button type="button" class="hero-btn hero-btn-cyan active desktop-only-control" id="btnModoCarrossel" data-svg="layers">CARROSSEL</button>
-        <button type="button" class="hero-btn hero-btn-blue desktop-only-control" id="btnModoCarrossel3D" data-svg="cube">PALCO 3D</button>
-        <button type="button" class="hero-btn hero-btn-blue desktop-only-control" id="btnModoGrade" data-svg="grid">GRADE</button>
-
-        <button type="button" class="hero-btn hero-btn-blue desktop-only-control" id="btnAutoPlay">
-          <span id="iconAutoPlayWrap"></span>
-          <span id="txtAutoPlay">AUTOPLAY: ON</span>
-        </button>
+        <button type="button" class="hero-btn hero-btn-cyan active desktop-only-control" id="btnModoCarrossel" data-svg="sliders">MODO CARROSSEL</button>
+        <button type="button" class="hero-btn hero-btn-blue desktop-only-control" id="btnModoCarrossel3D" data-svg="cube">MODO CARROSSEL 3D</button>
+        <button type="button" class="hero-btn hero-btn-blue desktop-only-control" id="btnModoGrade" data-svg="grid">MODO GRADE</button>
 
         <button type="button" class="hero-btn hero-btn-gold" id="btnFiltroFavoritos">
-          <span id="favStarIcon"></span>
-          FAVORITOS (<span id="favCountTxt" class="tabular">0</span>)
+          <span id="favStarIcon"></span> FAVORITOS (<span id="favCountTxt">0</span>)
+        </button>
+
+        <button type="button" class="hero-btn hero-btn-blue desktop-only-control" id="btnAutoPlay">
+          <span id="iconAutoPlayWrap"></span> <span id="txtAutoPlay">AUTOPLAY: ON</span>
         </button>
 
         <button type="button" class="hero-btn hero-btn-menu-toggle desktop-only-control" id="btnToggleMenu">
@@ -135,108 +146,169 @@
       </div>
     </section>
 
-    <!-- ==================================================================
-         3. BARRA DE FILTROS E PESQUISA
-         ================================================================== -->
-    <section class="filter-toolbar" aria-label="Filtros e busca">
+    <!-- ========================================================================
+         BLOCO 3: BARRA DE FILTROS POR CATEGORIA E PESQUISA INSTANTÂNEA
+         ======================================================================== -->
+    <div class="filter-toolbar">
       <div class="category-pills" id="categoryPills">
-        <button type="button" class="cat-btn active" data-cat="TODOS">
-          TODOS (<span id="catTodosCount" class="tabular">5</span>)
-        </button>
-        <button type="button" class="cat-btn" data-cat="BI_DADOS" data-svg="chart">BI &amp; DADOS</button>
-        <button type="button" class="cat-btn" data-cat="EXECUTIVO" data-svg="crown">EXECUTIVO</button>
-        <button type="button" class="cat-btn" data-cat="SUPERVISAO" data-svg="shieldUser">SUPERVISÃO</button>
+        <button type="button" class="cat-btn active" data-cat="TODOS" data-svg="layers">Todos (<span id="catTodosCount">5</span>)</button>
+        <button type="button" class="cat-btn" data-cat="BI_DADOS" data-svg="pie">BI &amp; Dados</button>
+        <button type="button" class="cat-btn" data-cat="EXECUTIVO" data-svg="crown">Executivo &amp; Equipe</button>
+        <button type="button" class="cat-btn" data-cat="SUPERVISAO" data-svg="shieldUser">Supervisão</button>
       </div>
 
       <div class="search-box-wrap" id="searchBoxWrap">
-        <input
-          type="search"
-          id="moduleSearch"
-          class="search-input"
-          placeholder="Buscar módulo, setor ou categoria..."
-          autocomplete="off"
-          aria-label="Buscar módulo, setor ou categoria"
-        />
+        <input type="search" id="moduleSearch" class="search-input" aria-label="Pesquisar módulo na Central de Controle" placeholder="Pesquisar módulo na Central de Controle..." />
       </div>
+    </div>
+
+    <!-- ========================================================================
+         BLOCO 4: ÁREA DOS CARDS (CARROSSEL / CARROSSEL 3D / GRADE)
+         ======================================================================== -->
+    <section class="carousel-shell">
+      <div class="carousel-header-bar">
+        <span class="carousel-status-label" id="carouselStatusLabel"></span>
+
+        <div class="carousel-nav-controls" id="carouselNavControls">
+          <span class="kbd-hint" id="kbdHintEl" title="Use as setas do teclado para navegar e Espaço para pausar">
+            ← → Navegar · Espaço Pausar
+          </span>
+          <button type="button" class="carousel-arrow" id="btnPrevCard" title="Anterior (Seta Esquerda)" aria-label="Anterior"></button>
+          <button type="button" class="carousel-arrow" id="btnNextCard" title="Próximo (Seta Direita)" aria-label="Próximo"></button>
+        </div>
+      </div>
+
+      <div class="cards-track" id="cardsWrapper"></div>
+      <div class="pagination-dots" id="paginationDots"></div>
     </section>
 
-    <!-- ==================================================================
-         4. ÁREA PRINCIPAL: CARROSSEL / PALCO 3D / GRADE DE CARDS
-         ================================================================== -->
-    <main class="carousel-shell">
-      <div class="carousel-header-bar">
-        <div class="carousel-status-label" id="carouselStatusLabel">CARREGANDO MÓDULOS...</div>
-        <div class="kbd-hint" id="kbdHintEl">
-          Setas <strong>&larr; / &rarr;</strong> navegam · <strong>Espaço</strong> pausa
-        </div>
-        <div class="carousel-nav-controls" id="carouselNavControls">
-          <button type="button" class="carousel-arrow" id="btnPrevCard" aria-label="Card anterior"></button>
-          <button type="button" class="carousel-arrow" id="btnNextCard" aria-label="Próximo card"></button>
-        </div>
-      </div>
-
-      <div class="cards-track" id="cardsWrapper" aria-live="polite"></div>
-
-      <div class="pagination-dots" id="paginationDots" aria-label="Paginação dos cards"></div>
-    </main>
-
-    <!-- ==================================================================
-         5. RODAPÉ OFICIAL
-         ================================================================== -->
+    <!-- ========================================================================
+         BLOCO 5: RODAPÉ DO SISTEMA
+         ======================================================================== -->
     <footer class="ellca-official-footer">
       <div class="footer-system-text" id="footerSysText">
-        <strong>Portal ELLCA</strong> · Inteligência Operacional &amp; Governança
+        <span>Sistema ELLCA <strong>v2.5.0</strong></span>
+        <span>•</span>
+        <span>Módulo: <strong>Central de Controle</strong></span>
       </div>
 
       <div class="footer-right-actions">
-        <span id="footerUserWrap">
-          <span id="footerUserName">Usuário</span>
-        </span>
-        <button type="button" class="btn-footer-support" id="btnFooterSupport">Suporte</button>
-        <button type="button" class="btn-footer-sair" id="btnSairRodape">Sair</button>
+        <button type="button" class="btn-footer-support" id="btnFooterSupport" title="Rodrigo.lopes@ellca2.com.br">Suporte</button>
+        <span style="color:#cbd5e1;" id="footerUserWrap">Olá, <strong id="footerUserName" style="color:#fff;">Usuário</strong></span>
+        <button type="button" class="btn-footer-sair" id="btnSairRodape" title="Encerrar sessão">Sair</button>
       </div>
     </footer>
+
   </div>
 
-  <!-- ====================================================================
-       6. DRAWER LATERAL DE DETALHES DO MÓDULO
-       ==================================================================== -->
+  <!-- ==========================================================================
+       BLOCO 6: GAVETA LATERAL (DRAWER) DE DETALHES DO MÓDULO
+       ========================================================================== -->
   <div class="details-drawer-backdrop" id="detailsBackdrop"></div>
-  <aside class="details-drawer" id="detailsDrawer" aria-hidden="true" aria-labelledby="drawerModTitulo">
+  <aside class="details-drawer" id="detailsDrawer" aria-hidden="true">
     <div class="details-drawer-top">
-      <h3 id="drawerModTitulo">Detalhes do Módulo</h3>
-      <button type="button" class="details-drawer-close" id="btnFecharDrawer" aria-label="Fechar detalhes"></button>
+      <h3 id="drawerModTitulo">Módulo</h3>
+      <button type="button" class="details-drawer-close" id="btnFecharDrawer" title="Fechar Detalhes" aria-label="Fechar Detalhes"></button>
     </div>
-
-    <p id="drawerModDesc" style="font-size: 13px; line-height: 1.5; color: #cbd5e1;"></p>
-
+    <p id="drawerModDesc" style="font-size:12px; color:#cbd5e1; line-height:1.55;"></p>
     <div class="details-meta-grid">
-      <div class="details-meta-box">
-        <small>Categoria</small>
-        <strong id="drawerModCat">—</strong>
-      </div>
-      <div class="details-meta-box">
-        <small>Status / KPI</small>
-        <strong id="drawerModKpi">—</strong>
-      </div>
-      <div class="details-meta-box">
-        <small>Permissão</small>
-        <strong id="drawerModPerm">—</strong>
-      </div>
-      <div class="details-meta-box">
-        <small>Rota</small>
-        <strong id="drawerModRota" style="word-break: break-all;">—</strong>
-      </div>
+      <div class="details-meta-box"><small>Categoria</small><strong id="drawerModCat">BI &amp; DADOS</strong></div>
+      <div class="details-meta-box"><small>Indicador</small><strong id="drawerModKpi">Ativo</strong></div>
+      <div class="details-meta-box"><small>Rota</small><strong id="drawerModRota">dashboard.html</strong></div>
+      <div class="details-meta-box"><small>Status</small><strong id="drawerModPerm" style="color:#34d399;">DISPONÍVEL</strong></div>
     </div>
-
-    <div>
-      <div class="mobile-dd-section-title" style="margin-bottom: 8px;">Recursos disponíveis</div>
-      <ul class="details-sublist" id="drawerModRecursos"></ul>
+    <div style="font-size:10px; font-weight:800; color:#38bdf8; text-transform:uppercase; letter-spacing:1px;">
+      Recursos Disponíveis
     </div>
-
-    <button type="button" class="btn-primary-card" id="btnDrawerAcessar" style="margin-top: auto; flex: 0 0 40px;">
-      ACESSAR MÓDULO
-    </button>
+    <ul class="details-sublist" id="drawerModRecursos"></ul>
+    <button type="button" class="btn-primary-card" id="btnDrawerAcessar" style="margin-top:auto; height:38px; min-height:38px; max-height:38px;"></button>
   </aside>
+
+  <!-- Scripts separados (na raiz) -->
+  <script src="../portal-config.js"></script>
+  <script src="../portal.js"></script>
+
+  <!-- Integração complementar de identidade, permissões e encerramento de sessão -->
+  <script>
+    (function () {
+      function obterNomeSessao() {
+        try {
+          return (
+            sessionStorage.getItem("ellca_user_name") ||
+            localStorage.getItem("ellca_user_name") ||
+            "Usuário"
+          );
+        } catch {
+          return "Usuário";
+        }
+      }
+
+      function gerarIniciais(nome) {
+        const partes = String(nome || "").trim().split(/\s+/).filter(Boolean);
+        if (!partes.length) return "EL";
+        if (partes.length === 1) return partes[0].slice(0, 2).toUpperCase();
+        return (partes[0][0] + partes[partes.length - 1][0]).toUpperCase();
+      }
+
+      function sincronizarIdentidadeENavbar() {
+        const nome = obterNomeSessao();
+        const avatarEl = document.getElementById("userAvatarInitials");
+        const footerNameEl = document.getElementById("footerUserName");
+        const greetingTextEl = document.getElementById("homeGreetingText");
+
+        if (avatarEl) {
+          avatarEl.textContent = gerarIniciais(nome);
+          avatarEl.title = nome;
+        }
+        if (footerNameEl) {
+          footerNameEl.textContent = nome;
+        }
+        if (greetingTextEl && greetingTextEl.textContent.includes("Rodrigo Lopes")) {
+          greetingTextEl.textContent = greetingTextEl.textContent.replace("Rodrigo Lopes", nome);
+        }
+        if (window.ELLCA_ACCESS && typeof window.ELLCA_ACCESS.aplicarNavbar === "function") {
+          window.ELLCA_ACCESS.aplicarNavbar();
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        sincronizarIdentidadeENavbar();
+
+        // Reaplica navbar após renderizações dinâmicas do portal.js sem esconder cards
+        const wrapper = document.getElementById("cardsWrapper");
+        if (wrapper) {
+          const observer = new MutationObserver(() => {
+            if (window.ELLCA_ACCESS && typeof window.ELLCA_ACCESS.aplicarNavbar === "function") {
+              window.ELLCA_ACCESS.aplicarNavbar();
+            }
+          });
+          observer.observe(wrapper, { childList: true });
+        }
+
+        // Botão Sair: limpa estado de sessão e retorna ao index na raiz
+        const btnSair = document.getElementById("btnSairRodape");
+        if (btnSair) {
+          btnSair.addEventListener("click", (e) => {
+            e.preventDefault();
+            try {
+              [
+                "ellca_auth",
+                "ellca_user_name",
+                "ellca_user_email",
+                "ellca_user_nivel",
+                "ellca_user_setores",
+                "ellca_navbar_permitido",
+                "ellca_cards_permitidos",
+                "ellca_tab_history"
+              ].forEach((k) => sessionStorage.removeItem(k));
+              localStorage.removeItem("ellca_user_name");
+            } catch {}
+            window.location.replace("../index.html");
+          });
+        }
+      });
+    })();
+  </script>
 </body>
+
 </html>

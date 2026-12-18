@@ -179,7 +179,33 @@
       width: 100%;
       margin-top: 2px;
     }
+    .kpi-featured-grad::before { display: none; }
+    .kpi-featured-grad:hover {
+      background: linear-gradient(145deg, #05070a 0%, #0b1117 58%, #070b10 100%);
+      border-color: rgba(148, 163, 184, 0.22);
+      transform: none;
+    }
 
+    .sparkline-box {
+    renderizarMulti("processo", processos.map(p => ({ valor: p, rotulo: p })), []);
+    renderizarMulti("ano", anos.map(a => ({ valor: a, rotulo: String(a) })), []);
+    renderizarMulti("supervisor", supervisores.map(s => ({ valor: s, rotulo: s })), []);
+    renderizarMulti("tipo", tipos.map(t => ({ valor: t, rotulo: t })), []);
+    atualizarMeses(false);
+  }
+
+  function atualizarMeses(maisRecente = false) {
+    const anosAt = ativosMulti("ano");
+    const meses = [...new Set(rawFaturamento.filter(r => anosAt.has(String(r.ano))).map(r => r.mes))].sort((a, b) => b - a);
+    renderizarMulti("mes", meses.map(m => ({ valor: m, rotulo: NOMES_MESES[m] })), maisRecente && meses.length ? [meses[0]] : []);
+    atualizarDatas();
+  }
+
+  function atualizarDatas() {
+    const anosAt = ativosMulti("ano"), mesesAt = ativosMulti("mes"), procsAt = ativosMulti("processo");
+    const datas = [...new Set(rawFaturamento.filter(r => anosAt.has(String(r.ano)) && mesesAt.has(String(r.mes)) && procsAt.has(r.processo)).map(r => r.data))].sort();
+    renderizarMulti("data", datas.map(d => { const [y, m, day] = d.split("-"); return { valor: d, rotulo: `${day}/${m}/${y}` }; }), []);
+  }
 
     /* Scroll vertical fino, suave e quase transparente */
     .scroll-thin-soft {
@@ -345,59 +371,10 @@
       border: 1px solid rgba(251, 113, 133, 0.36);
       color: var(--accent-bad);
     }
-
-    /* ===== AJUSTE SUAVE: FUNDO COMPACTO + CARTÃO PRINCIPAL EMPILHADO QUE CABE NA TELA ===== */
-    .workspace-container {
-      gap: 12px !important;
-    }
-    .exec-card-stack {
-      position: relative;
-      z-index: 1;
-      padding: 6px 0 4px 12px;
-      margin: 0;
-    }
-    .exec-card-stack::before,
-    .exec-card-stack::after {
-      content: "";
-      position: absolute;
-      inset: 8px 8px 6px 10px;
-      border-radius: 18px;
-      pointer-events: none;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    /* Camada de trás: contorno sutil verde esmeralda */
-    .exec-card-stack::before {
-      background: rgba(5, 10, 9, 0.28);
-      border: 1px solid rgba(52, 211, 153, 0.35);
-      transform: translateX(-8px) rotate(-3.4deg);
-      z-index: -2;
-    }
-    :root[data-theme="light"] .exec-card-stack::before {
-      background: rgba(255, 255, 255, 0.55);
-      border: 1px solid rgba(5, 150, 105, 0.32);
-    }
-    /* Camada intermediária: preta elegante */
-    .exec-card-stack::after {
-      background: linear-gradient(150deg, #030605 0%, #0a1412 100%);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      transform: translateX(-4px) rotate(-1.7deg);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
-      z-index: -1;
-    }
-    .exec-card-stack:hover::before {
-      transform: translateX(-11px) rotate(-4.2deg);
-    }
-    .exec-card-stack:hover::after {
-      transform: translateX(-5px) rotate(-2.2deg);
-    }
-    .exec-card-stack .exec-credit-card {
-      padding: 12px 16px !important;
-      border-radius: 18px;
-    }
   </style>
 </head>
 
-<body class="p-2 sm:p-3 analytics-compact">
+<body class="p-3 sm:p-5 analytics-compact">
   <!-- Tooltip Flutuante -->
   <div id="ellcaModernTooltip"></div>
 
@@ -661,8 +638,7 @@
       <!-- Coluna Direita: Cartão Executivo + Grade 2x2 de KPIs -->
       <div class="lg:col-span-5 flex flex-col gap-3">
         <!-- Cartão Executivo -->
-        <div class="exec-card-stack">
-        <div class="exec-credit-card">
+        <div class="exec-credit-card" style="padding: 14px 16px;">
           <div class="flex items-center justify-between mb-2">
             <div class="flex items-center gap-2.5">
               <div class="card-chip"></div>
@@ -692,7 +668,6 @@
           <div class="w-full h-1.5 rounded-full overflow-hidden" style="background:rgba(255,255,255,0.12);">
             <div id="ccProgressBar" class="h-full rounded-full transition-all duration-500" style="width:0%; background:linear-gradient(90deg, #10b981, #60a5fa);"></div>
           </div>
-        </div>
         </div>
 
         <!-- Grade 2x2 de KPIs com Sparklines Sombreados -->
@@ -922,17 +897,15 @@
   const orbTravelingPlugin = {
     id: "orbTravelingPlugin",
     afterDatasetsDraw(chart) {
-      if (chart.config.type !== "line" && chart.config.type !== "radar") return;
+      if (chart.config.type !== "line") return;
       const meta = chart.getDatasetMeta(0);
       if (!meta || !meta.data || meta.data.length < 2) return;
       const pts = meta.data;
-      const isRadar = chart.config.type === "radar";
-      const totalSeg = isRadar ? pts.length : pts.length - 1;
+      const totalSeg = pts.length - 1;
       const scaled = (orbPhase % 1) * totalSeg;
-      const idx = Math.floor(scaled) % pts.length;
-      const nextIdx = isRadar ? (idx + 1) % pts.length : Math.min(idx + 1, pts.length - 1);
-      const t = scaled - Math.floor(scaled);
-      const p0 = pts[idx], p1 = pts[nextIdx];
+      const idx = Math.min(Math.floor(scaled), totalSeg - 1);
+      const t = scaled - idx;
+      const p0 = pts[idx], p1 = pts[idx + 1];
       const x = p0.x + (p1.x - p0.x) * t;
       const y = p0.y + (p1.y - p0.y) * t;
       const pulse = 0.55 + 0.45 * Math.sin(Date.now() * 0.008);

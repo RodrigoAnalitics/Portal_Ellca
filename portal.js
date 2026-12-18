@@ -1739,13 +1739,39 @@
   }
 
   // ------------------------------------------------------------------------
-  // 13. CONTROLES DE NAVEGAÇÃO (SETAS, TOUCH SWIPE, TECLADO E MODOS)
+  // 13. CONTROLES DE NAVEGAÇÃO (SETAS, TOUCH SWIPE, TECLADO, GIRO 360° E MODOS)
   // ------------------------------------------------------------------------
+  let emTransicaoGiro = false; // Evita cliques repetidos durante o giro de 3 voltas
+
   function avancarCarrossel(passo) {
-    const total = obterItensFiltrados().length;
-    if (total <= 1) return;
-    indiceCarrossel = (indiceCarrossel + passo + total) % total;
-    renderizarCards(false);
+    const total = obterItensFiltrados().length; // Total de cards visíveis no filtro atual
+    if (total <= 1 || emTransicaoGiro) return; // Ignora se só houver 1 card ou se já estiver girando
+
+    // Seleciona o card central no modo 3D ou o primeiro card no modo carrossel comum
+    const cardQueVaiGirar = modoVisualizacao === "3d"
+      ? cardsWrapper && cardsWrapper.querySelector(".card-3d-wrap.slot-center")
+      : cardsWrapper && cardsWrapper.querySelector(".card-3d-wrap");
+
+    // Define se o giro será para a esquerda (avançar) ou direita (voltar)
+    const classeGiro = passo >= 0 ? "is-spinning-left" : "is-spinning-right";
+
+    if (cardQueVaiGirar && modoVisualizacao !== "grade") {
+      emTransicaoGiro = true; // Bloqueia novas trocas até o giro finalizar
+      cardQueVaiGirar.classList.remove("is-spinning-left", "is-spinning-right");
+      void cardQueVaiGirar.offsetWidth; // Força reflow para reiniciar a animação CSS
+      cardQueVaiGirar.classList.add(classeGiro); // Dispara as 3 voltas 360°
+
+      // Atualiza os índices e renderiza o próximo card ao final da animação
+      setTimeout(() => {
+        indiceCarrossel = (indiceCarrossel + passo + total) % total;
+        cardQueVaiGirar.classList.remove(classeGiro);
+        renderizarCards(false);
+        emTransicaoGiro = false; // Libera novamente a navegação
+      }, modoVisualizacao === "3d" ? 900 : 800);
+    } else {
+      indiceCarrossel = (indiceCarrossel + passo + total) % total;
+      renderizarCards(false);
+    }
   }
 
   const btnPrevCard = byId("btnPrevCard");

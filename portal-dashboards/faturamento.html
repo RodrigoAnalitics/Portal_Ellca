@@ -731,6 +731,74 @@
       height: 24px;
       margin-top: 3px;
     }
+
+    /* ===== AJUSTES: FUNDO COMPACTO + CARTÃO PRINCIPAL EMPILHADO ===== */
+    body {
+      padding: 12px !important;
+    }
+    .app-shell {
+      padding: 14px 16px 18px !important;
+    }
+    .topbar {
+      margin-bottom: 12px !important;
+      padding-bottom: 10px !important;
+    }
+    .bento-grid {
+      gap: 12px !important;
+    }
+    .pos-balance-stack {
+      grid-column: 1 / 2;
+      grid-row: 1 / 2;
+      position: relative;
+      z-index: 1;
+      padding: 4px 0 4px 12px;
+      display: flex;
+    }
+    .pos-balance-stack::before,
+    .pos-balance-stack::after {
+      content: "";
+      position: absolute;
+      inset: 6px 8px 6px 10px;
+      border-radius: var(--radius-lg);
+      pointer-events: none;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    /* Camada de trás: contorno sutil azul/ciano */
+    .pos-balance-stack::before {
+      background: rgba(16, 32, 58, 0.16);
+      border: 1px solid rgba(96, 165, 250, 0.42);
+      transform: translateX(-8px) rotate(-3.2deg);
+      z-index: -2;
+    }
+    [data-theme="dark"] .pos-balance-stack::before {
+      background: rgba(13, 26, 48, 0.35);
+      border: 1px solid rgba(96, 165, 250, 0.36);
+    }
+    /* Camada intermediária: escura elegante */
+    .pos-balance-stack::after {
+      background: linear-gradient(150deg, #07101f 0%, #10203a 100%);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      transform: translateX(-4px) rotate(-1.6deg);
+      box-shadow: 0 12px 26px rgba(10, 22, 42, 0.32);
+      z-index: -1;
+    }
+    .pos-balance-stack:hover::before {
+      transform: translateX(-11px) rotate(-4deg);
+    }
+    .pos-balance-stack:hover::after {
+      transform: translateX(-5px) rotate(-2.1deg);
+    }
+    .pos-balance-stack > .card-dark.pos-balance {
+      width: 100%;
+      padding: 14px 16px !important;
+      margin: 0;
+    }
+    @media (max-width: 1180px) {
+      .pos-balance-stack { grid-column: 1 / 2; grid-row: auto; }
+    }
+    @media (max-width: 720px) {
+      .pos-balance-stack { grid-column: 1 / 2; }
+    }
   </style>
 </head>
 <body>
@@ -768,6 +836,7 @@
     <!-- BENTO GRID PRINCIPAL -->
     <main class="bento-grid">
       <!-- 1. SALDO / FATURAMENTO LÍQUIDO (ESCURO PREMIUM) -->
+      <div class="pos-balance-stack">
       <section class="card card-dark pos-balance">
         <div class="premium-eyebrow"><span class="premium-dot"></span><span>Consolidado • <span id="premiumYear">2026</span></span></div>
         <div class="card-head" style="margin-bottom:4px">
@@ -806,6 +875,7 @@
           <strong id="valDelta">+R$ 20,6 mil (+10,8%)</strong>
         </div>
       </section>
+      </div>
 
       <!-- 2. ENTRADAS / MEDIÇÃO MENSAL (BARRAS) -->
       <section class="card pos-inflow">
@@ -1106,6 +1176,63 @@
     };
     Chart.register(dataLabelsPlugin);
 
+    /* Bolinha luminosa percorrendo suavemente apenas gráficos de LINHA e RADAR */
+    let orbPhase = 0;
+    let orbAnimId = null;
+    const orbTravelingPlugin = {
+      id: "orbTravelingPlugin",
+      afterDatasetsDraw(chart) {
+        if (chart.config.type !== "line" && chart.config.type !== "radar") return;
+        const meta = chart.getDatasetMeta(0);
+        if (!meta || !meta.data || meta.data.length < 2) return;
+        const pts = meta.data;
+        const isRadar = chart.config.type === "radar";
+        const totalSeg = isRadar ? pts.length : pts.length - 1;
+        const scaled = (orbPhase % 1) * totalSeg;
+        const idx = Math.floor(scaled) % pts.length;
+        const nextIdx = isRadar ? (idx + 1) % pts.length : Math.min(idx + 1, pts.length - 1);
+        const t = scaled - Math.floor(scaled);
+        const p0 = pts[idx], p1 = pts[nextIdx];
+        const x = p0.x + (p1.x - p0.x) * t;
+        const y = p0.y + (p1.y - p0.y) * t;
+        const pulse = 0.55 + 0.45 * Math.sin(Date.now() * 0.008);
+        const ctx = chart.ctx;
+        const dark = document.body.getAttribute("data-theme") === "dark";
+        const glowColor = isRadar
+          ? (dark ? `rgba(96, 165, 250, ${0.18 + pulse * 0.24})` : `rgba(22, 43, 77, ${0.16 + pulse * 0.20})`)
+          : `rgba(96, 165, 250, ${0.18 + pulse * 0.24})`;
+        const dotColor = isRadar ? (dark ? "#60a5fa" : "#162b4d") : "#60a5fa";
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(x, y, 6 + pulse * 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = glowColor;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(x, y, 3.8, 0, Math.PI * 2);
+        ctx.fillStyle = dotColor;
+        ctx.fill();
+        ctx.lineWidth = 1.4;
+        ctx.strokeStyle = "#ffffff";
+        ctx.stroke();
+        ctx.restore();
+      }
+    };
+    Chart.register(orbTravelingPlugin);
+
+    function startOrbLoop() {
+      if (orbAnimId) return;
+      function tick() {
+        orbPhase = (orbPhase + 0.0014) % 1;
+        if (charts.radar && charts.radar.canvas && charts.radar.canvas.isConnected) charts.radar.draw();
+        if (charts.compare && charts.compare.canvas && charts.compare.canvas.isConnected) charts.compare.draw();
+        orbAnimId = requestAnimationFrame(tick);
+      }
+      orbAnimId = requestAnimationFrame(tick);
+    }
+
+
     function renderCostsLegend() {
       document.getElementById("costsLegend").innerHTML = COST_ITEMS.map(c => `
         <div class="cost-row">
@@ -1346,6 +1473,7 @@
     });
 
     renderMiniSpark();
+    startOrbLoop();
     renderCostsLegend();
 
     const labelsToggleBtn = document.getElementById("labelsToggle");

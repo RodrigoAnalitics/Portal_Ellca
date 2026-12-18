@@ -1007,77 +1007,6 @@
     const SVG_SUBMIT_IDLE = '<svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg><span>Entrar no Portal</span>';
     const SVG_SUBMIT_LOADING = '<span class="btn-spinner" aria-hidden="true"></span><span>Validando...</span>';
 
-    const MAPA_CHAVES_ACESSO = {
-      almoxarifado: {
-        navbar: ['home.html', 'dashboard.html', 'planilha.html'],
-        cards: ['ALMOXARIFADO']
-      },
-      almox_epi_epc: {
-        navbar: ['home.html', 'dashboard.html', 'planilha.html'],
-        cards: ['ALMOX. EPI/EPC', 'ALMOXARIFADO EPI/EPC', 'EPI/EPC']
-      },
-      backoffice: {
-        navbar: ['home.html', 'dashboard.html', 'planilha.html'],
-        cards: ['BACKOFFICE']
-      },
-      dp: {
-        navbar: ['home.html', 'dashboard.html', 'planilha.html', 'organograma.html'],
-        cards: ['DP', 'ORGANOGRAMA']
-      },
-      rh: {
-        navbar: ['home.html', 'dashboard.html', 'planilha.html', 'organograma.html'],
-        cards: ['RH', 'ORGANOGRAMA']
-      },
-      dsc: {
-        navbar: ['home.html', 'dashboard.html'],
-        cards: ['DSC']
-      },
-      infraestrutura: {
-        navbar: ['home.html', 'dashboard.html', 'planilha.html'],
-        cards: ['INFRAESTRUTURA']
-      },
-      projeto: {
-        navbar: ['home.html', 'dashboard.html', 'planilha.html'],
-        cards: ['PROJETO', 'PROJETOS']
-      },
-      sesmt: {
-        navbar: ['home.html', 'dashboard.html', 'planilha.html'],
-        cards: ['SESMT']
-      },
-      ti: {
-        navbar: ['home.html', 'dashboard.html', 'planilha.html'],
-        cards: ['T.I', 'TI']
-      },
-      frota: {
-        navbar: ['home.html', 'dashboard.html', 'planilha.html'],
-        cards: ['FROTA']
-      },
-      programacao: {
-        navbar: ['home.html', 'dashboard.html'],
-        cards: ['PROGRAMAÇÃO', 'PROGRAMAÇÃO DE CAMPO', 'ORDEM DE SERVIÇOS', 'OS']
-      },
-      produtividade: {
-        navbar: ['home.html', 'dashboard.html'],
-        cards: ['PRODUTIVIDADE', 'PRODUÇÃO DE CAMPO', 'PRODUÇÃO']
-      },
-      estrutura: {
-        navbar: ['home.html', 'dashboard.html'],
-        cards: ['ESTRUTURA', 'ESTRUTURA OPERACIONAL']
-      },
-      gerencia: {
-        navbar: ['home.html', 'gerencia.html'],
-        cards: ['GERÊNCIA', 'GERENCIA']
-      },
-      organograma: {
-        navbar: ['home.html', 'organograma.html'],
-        cards: ['ORGANOGRAMA']
-      },
-      supervisor: {
-        navbar: ['home.html', 'dashboard.html', 'supervisor.html', 'supervisao.html'],
-        cards: ['SUPERVISOR', 'SUPERVISÃO', 'PROGRAMAÇÃO DE CAMPO', 'PRODUÇÃO DE CAMPO', 'ESTRUTURA OPERACIONAL']
-      }
-    };
-
     const form = document.getElementById('loginForm');
     const errorBox = document.getElementById('loginError');
     const errorText = errorBox.querySelector('span');
@@ -1100,46 +1029,6 @@
         .normalize('NFD')
         .replace(/[\u0300-\u036f]/g, '')
         .replace(/\s+/g, '_');
-    }
-
-    function derivarPermissoes(nivel, acessos) {
-      const lista = Array.isArray(acessos) ? acessos.map(normalizarChave).filter(Boolean) : [];
-      const nivelNorm = normalizarChave(nivel);
-
-      if (nivelNorm === 'gerencial' || lista.includes('todos') || lista.includes('*')) {
-        return {
-          navbar: ['*'],
-          cards: ['*']
-        };
-      }
-
-      const navbarSet = new Set(['home.html']);
-      const cardsSet = new Set();
-
-      for (const chave of lista) {
-        const regra = MAPA_CHAVES_ACESSO[chave];
-        if (regra) {
-          regra.navbar.forEach(item => navbarSet.add(item));
-          regra.cards.forEach(item => cardsSet.add(item));
-        } else if (chave) {
-          navbarSet.add('dashboard.html');
-          cardsSet.add(chave.replace(/_/g, ' ').toUpperCase());
-        }
-      }
-
-      const navbarList = Array.from(navbarSet);
-      const temAcessoDashboardNavbar = navbarList.some(item =>
-        String(item).toLowerCase().includes('dashboard')
-      );
-
-      if (temAcessoDashboardNavbar && !cardsSet.has('DASHBOARD')) {
-        cardsSet.add('DASHBOARD');
-      }
-
-      return {
-        navbar: navbarList,
-        cards: Array.from(cardsSet)
-      };
     }
 
     function definirBadgePerfil(estado, texto) {
@@ -1239,8 +1128,20 @@
         if (data && data.ok && data.usuario) {
           const u = data.usuario;
           const nivel = normalizarChave(u.nivel || 'operacional') === 'gerencial' ? 'gerencial' : 'operacional';
-          const acessos = Array.isArray(u.acessos) ? u.acessos.map(normalizarChave).filter(Boolean) : [];
-          const permissoes = derivarPermissoes(nivel, acessos);
+
+          // Lê diretamente as colunas novas (navbar e cards) enviadas pelo Code.gs
+          const navbarPermitido = Array.isArray(u.navbar) && u.navbar.length
+            ? u.navbar
+            : (nivel === 'gerencial' ? ['todos'] : ['home.html']);
+
+          const cardsPermitidos = Array.isArray(u.cards) && u.cards.length
+            ? u.cards
+            : (nivel === 'gerencial' ? ['todos'] : []);
+
+          const permissoes = {
+            navbar: navbarPermitido,
+            cards: cardsPermitidos
+          };
 
           if (nivel === 'gerencial') {
             definirBadgePerfil('gerencial', 'Alçada: Gerencial / Acesso Global');
@@ -1256,9 +1157,9 @@
           sessionStorage.setItem('ellca_user_name', u.nome || u.email);
           sessionStorage.setItem('ellca_user_email', u.email || emailDigitado);
           sessionStorage.setItem('ellca_user_nivel', nivel);
-          sessionStorage.setItem('ellca_user_setores', JSON.stringify(acessos.length ? acessos : (nivel === 'gerencial' ? ['todos'] : [])));
-          sessionStorage.setItem('ellca_navbar_permitido', JSON.stringify(permissoes.navbar));
-          sessionStorage.setItem('ellca_cards_permitidos', JSON.stringify(permissoes.cards));
+          sessionStorage.setItem('ellca_user_setores', JSON.stringify(cardsPermitidos));
+          sessionStorage.setItem('ellca_navbar_permitido', JSON.stringify(navbarPermitido));
+          sessionStorage.setItem('ellca_cards_permitidos', JSON.stringify(cardsPermitidos));
 
           window.location.href = 'home/home.html';
           return;

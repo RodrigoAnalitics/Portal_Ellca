@@ -1165,19 +1165,10 @@ body.menu-hidden .hero-btn-menu-toggle {
   gap: clamp(6px, 0.72vw, 9px);
 }
 
-.kbd-hint {
-  font-size: clamp(7.9px, 0.79vw, 9.4px);
-  font-weight: 600;
-  color: #94a3b8;
-  text-transform: none;
-  letter-spacing: 0.22px;
-  padding: 3.5px clamp(7px, 0.8vw, 10px);
-  border-radius: 6.5px;
-  background: rgba(15, 23, 42, 0.76);
-  border: 1px solid rgba(148, 163, 184, 0.22);
-  display: inline-flex;
-  align-items: center;
-  gap: 6.5px;
+/* Legenda de atalhos removida */
+.kbd-hint,
+#kbdHintEl {
+  display: none !important;
 }
 
 .carousel-nav-controls {
@@ -1766,7 +1757,6 @@ body[data-clone="gerencia"] .kpi-pill-item {
   max-height: var(--btn-acessar-h);
   padding: 0 clamp(11px, 1.2vw, 15px);
   border-radius: clamp(7.5px, 0.8vw, 9.5px);
-  /* Gradiente Azul Royal / Safira Premium com mais presença */
   background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 52%, #3b82f6 100%);
   border: 1px solid rgba(191, 219, 254, 0.55);
   color: #ffffff;
@@ -2374,7 +2364,6 @@ body,
     box-shadow 0.35s ease;
 }
 
-/* Animação escalonada (stagger) mais suave na troca de filtros / modo / busca */
 @keyframes cardEnterSaaS {
   0% {
     opacity: 0;
@@ -2391,7 +2380,6 @@ body,
   animation-delay: calc(var(--stagger-i, 0) * 55ms);
 }
 
-/* Efeito Spotlight que segue o cursor dentro do card */
 .card-surface::after {
   content: "";
   position: absolute;
@@ -2421,15 +2409,8 @@ body.theme-light {
   color: #0f172a;
 }
 
-body.theme-light .top-nav-link {
-  color: #334155;
-}
-
-body.theme-light .top-nav-link:hover {
-  color: #0f172a;
-  background: rgba(var(--cor-glow-rgb), 0.10);
-}
-
+body.theme-light .top-nav-link { color: #334155; }
+body.theme-light .top-nav-link:hover { color: #0f172a; background: rgba(var(--cor-glow-rgb), 0.10); }
 body.theme-light .top-nav-link.active {
   color: #0c4a6e !important;
   background: rgba(var(--cor-glow-rgb), 0.14) !important;
@@ -2477,10 +2458,7 @@ body.theme-light .cat-btn {
   border-color: rgba(15, 23, 42, 0.10);
 }
 
-body.theme-light .cat-btn:hover {
-  color: #0f172a;
-  background: #eef2f6;
-}
+body.theme-light .cat-btn:hover { color: #0f172a; background: #eef2f6; }
 
 body.theme-light .search-input {
   background: #ffffff;
@@ -2505,7 +2483,6 @@ body.theme-light .card-surface {
   opacity: 1 !important;
 }
 
-/* Card ativo 100% sólido também no Light Mode em Carrossel 3D */
 body.theme-light .cards-track.mode-3d .card-3d-wrap.slot-center .card-surface {
   background: #ffffff !important;
   backdrop-filter: none !important;
@@ -2535,7 +2512,6 @@ body.theme-light .btn-info-aba {
   border-color: rgba(15, 23, 42, 0.12);
 }
 
-/* Ajuste Azul Premium para Light Mode */
 body.theme-light .btn-primary-card {
   background: linear-gradient(135deg, #1e40af 0%, #2563eb 55%, #3b82f6 100%);
   border-color: rgba(29, 78, 216, 0.25);
@@ -2575,3 +2551,71 @@ body.theme-light .btn-footer-support {
   color: #1e293b;
   border-color: rgba(15, 23, 42, 0.14);
 }
+
+/* ==========================================================================
+   12. GIRO 360° (3 VOLTAS COMPLETAS = 1080°) AO PASSAR OS CARDS
+   ========================================================================== */
+@keyframes cardSpin3TurnsLeft {
+  0% {
+    transform: translate3d(0, 0, 0) rotateY(0deg) scale(1);
+    opacity: 1;
+    z-index: 6;
+  }
+  75% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(-84%, 0, 0) rotateY(-1080deg) scale(0.86);
+    opacity: 0.52;
+    z-index: 2;
+  }
+}
+
+@keyframes cardSpin3TurnsRight {
+  0% {
+    transform: translate3d(0, 0, 0) rotateY(0deg) scale(1);
+    opacity: 1;
+    z-index: 6;
+  }
+  75% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(84%, 0, 0) rotateY(1080deg) scale(0.86);
+    opacity: 0.52;
+    z-index: 2;
+  }
+}
+
+@keyframes cardSpin3TurnsGrid {
+  0% {
+    transform: translate3d(0, 0, 0) rotateY(0deg) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-36px, 0, 0) rotateY(-1080deg) scale(0.92);
+    opacity: 0.35;
+  }
+}
+
+.cards-track.mode-3d .card-3d-wrap.is-spinning-left {
+  animation: cardSpin3TurnsLeft 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+  transform-style: preserve-3d;
+  backface-visibility: visible;
+  z-index: 6 !important;
+}
+
+.cards-track.mode-3d .card-3d-wrap.is-spinning-right {
+  animation: cardSpin3TurnsRight 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+  transform-style: preserve-3d;
+  backface-visibility: visible;
+  z-index: 6 !important;
+}
+
+.cards-track:not(.mode-3d) .card-3d-wrap.is-spinning-left,
+.cards-track:not(.mode-3d) .card-3d-wrap.is-spinning-right {
+  animation: cardSpin3TurnsGrid 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+  transform-style: preserve-3d;
+  backface-visibility: visible;
+}
+

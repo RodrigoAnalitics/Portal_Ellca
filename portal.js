@@ -677,7 +677,7 @@
   ]);
 
   const MAPA_PASTAS_PORTAL = CFG_GLOBAL.mapaPastas || {
-    "../home/home.html": "../home/../home/home.html",
+    "home.html": "../home/home.html",
     "dashboard.html": "../dashboard/dashboard.html",
     "planilha.html": "../planilha/planilha.html",
     "supervisao.html": "../supervisao/supervisao.html",

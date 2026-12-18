@@ -859,6 +859,207 @@
       width: 100% !important;
       height: 100% !important;
     }
+
+    /* ===== V2.5: ZERO ESPAÇO VAZIO EM METAS & ORÇAMENTO + EQUILÍBRIO COM CARDS BRANCOS NO DARK ===== */
+    .pos-goals,
+    .pos-budget,
+    .pos-costs {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Distribui os itens de Metas do Ciclo ocupando 100% da altura sem espaço morto embaixo */
+    .pos-goals .goal-item {
+      flex: 1 1 auto;
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 12px;
+      align-items: center;
+      padding: 10px 0;
+    }
+    .pos-goals .goal-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+    .pos-goals .goal-bar {
+      height: 8px;
+    }
+
+    /* Orçamento: preenche toda a altura vertical com o donut maior e a lista bem distribuída */
+    .pos-budget .budget-body {
+      flex: 1 1 auto;
+      display: grid;
+      grid-template-columns: 195px 1fr;
+      gap: 22px;
+      align-items: center;
+      padding: 6px 0;
+    }
+    .pos-budget .donut-wrap {
+      width: 185px !important;
+      height: 185px !important;
+    }
+    .pos-budget .budget-row {
+      margin-bottom: 14px;
+    }
+    .pos-budget .budget-bar {
+      height: 9px;
+    }
+    .pos-budget .budget-mini-list {
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 14px;
+    }
+    .pos-budget .b-mini-item {
+      padding: 10px 12px;
+      font-size: 12px;
+    }
+
+    /* Custos: legenda ocupa o espaço restante com equilíbrio */
+    .pos-costs .costs-legend {
+      flex: 1 1 auto;
+      justify-content: space-between;
+      margin-top: 14px;
+    }
+
+    /* ===== EQUILÍBRIO NO TEMA DARK: CARDS BRANCOS DE CONTRASTE (METAS & CUSTOS) ===== */
+    [data-theme="dark"] .pos-goals,
+    [data-theme="dark"] .pos-costs {
+      background: linear-gradient(160deg, #ffffff 0%, #f4f7fb 100%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.85) !important;
+      color: #162b4d !important;
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.48),
+        inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+    }
+    [data-theme="dark"] .pos-goals::after,
+    [data-theme="dark"] .pos-costs::after {
+      background: linear-gradient(90deg, transparent, rgba(22, 43, 77, 0.18), transparent);
+    }
+    [data-theme="dark"] .pos-goals .card-title,
+    [data-theme="dark"] .pos-costs .card-title,
+    [data-theme="dark"] .pos-goals .goal-top span:first-child,
+    [data-theme="dark"] .pos-costs .cost-row span:nth-child(2),
+    [data-theme="dark"] .pos-costs .cost-val,
+    [data-theme="dark"] .pos-costs .donut-center strong {
+      color: #162b4d !important;
+    }
+    [data-theme="dark"] .pos-goals .card-sub,
+    [data-theme="dark"] .pos-costs .card-sub,
+    [data-theme="dark"] .pos-goals .goal-top span:last-child,
+    [data-theme="dark"] .pos-costs .cost-pct,
+    [data-theme="dark"] .pos-costs .donut-center small {
+      color: #5b6b82 !important;
+    }
+    [data-theme="dark"] .pos-goals .goal-item {
+      border-bottom: 1px solid rgba(22, 43, 77, 0.10);
+    }
+    [data-theme="dark"] .pos-goals .goal-icon {
+      background: #e8eef5;
+      color: #162b4d;
+    }
+    [data-theme="dark"] .pos-goals .goal-bar {
+      background: #e2e8f0;
+    }
+    [data-theme="dark"] .pos-goals .goal-bar > span {
+      background: linear-gradient(90deg, #10203a 0%, #294570 100%);
+    }
+    [data-theme="dark"] .pos-goals .badge-ok {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    @media (max-width: 720px) {
+      .pos-budget .budget-body { grid-template-columns: 1fr; }
+    }
+
+    /* ===== V2.6 FIX: CARDS BRANCOS NO DARK (ALTA ESPECIFICIDADE) + ZERO ESPAÇO EM METAS & ORÇAMENTO ===== */
+    body[data-theme="dark"] section.card.pos-goals,
+    body[data-theme="dark"] section.card.pos-costs {
+      background: #ffffff !important;
+      background-image: linear-gradient(160deg, #ffffff 0%, #f1f5f9 100%) !important;
+      border: 1px solid #e2e8f0 !important;
+      color: #162b4d !important;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.52), inset 0 1px 0 #ffffff !important;
+    }
+    body[data-theme="dark"] section.card.pos-goals::after,
+    body[data-theme="dark"] section.card.pos-costs::after {
+      background: linear-gradient(90deg, transparent, rgba(22, 43, 77, 0.22), transparent) !important;
+    }
+    body[data-theme="dark"] section.card.pos-goals .card-title,
+    body[data-theme="dark"] section.card.pos-costs .card-title,
+    body[data-theme="dark"] section.card.pos-goals .goal-top span:first-child,
+    body[data-theme="dark"] section.card.pos-costs .cost-row span:nth-child(2),
+    body[data-theme="dark"] section.card.pos-costs .cost-val,
+    body[data-theme="dark"] section.card.pos-costs .donut-center strong {
+      color: #162b4d !important;
+    }
+    body[data-theme="dark"] section.card.pos-goals .card-sub,
+    body[data-theme="dark"] section.card.pos-costs .card-sub,
+    body[data-theme="dark"] section.card.pos-goals .goal-top span:last-child,
+    body[data-theme="dark"] section.card.pos-costs .cost-pct,
+    body[data-theme="dark"] section.card.pos-costs .donut-center small {
+      color: #475569 !important;
+    }
+    body[data-theme="dark"] section.card.pos-goals .goal-item {
+      border-bottom: 1px solid rgba(22, 43, 77, 0.12) !important;
+    }
+    body[data-theme="dark"] section.card.pos-goals .goal-icon {
+      background: #e2e8f0 !important;
+      color: #162b4d !important;
+    }
+    body[data-theme="dark"] section.card.pos-goals .goal-bar {
+      background: #e2e8f0 !important;
+    }
+    body[data-theme="dark"] section.card.pos-goals .goal-bar > span {
+      background: linear-gradient(90deg, #0f1f38 0%, #294570 100%) !important;
+    }
+    body[data-theme="dark"] section.card.pos-goals .badge-ok {
+      background: #dcfce7 !important;
+      color: #15803d !important;
+    }
+
+    /* Zero espaço vazio na linha do meio (Metas, Orçamento e Custos alinhados pela altura total) */
+    section.card.pos-goals,
+    section.card.pos-budget,
+    section.card.pos-costs {
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: space-between !important;
+      height: 100% !important;
+    }
+    section.card.pos-goals .goal-item {
+      flex: 1 1 0 !important;
+      padding: 12px 0 !important;
+      align-items: center !important;
+    }
+    section.card.pos-budget .budget-body {
+      flex: 1 1 auto !important;
+      display: grid !important;
+      grid-template-columns: 200px 1fr !important;
+      gap: 24px !important;
+      align-items: center !important;
+      align-content: center !important;
+    }
+    section.card.pos-budget .donut-wrap {
+      width: 190px !important;
+      height: 190px !important;
+    }
+    section.card.pos-budget .b-mini-item {
+      padding: 12px 14px !important;
+      font-size: 12.5px !important;
+    }
+    section.card.pos-costs .costs-legend {
+      flex: 1 1 auto !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: space-evenly !important;
+      margin-top: 10px !important;
+    }
+    @media (max-width: 720px) {
+      section.card.pos-budget .budget-body { grid-template-columns: 1fr !important; }
+    }
   </style>
 </head>
 <body>

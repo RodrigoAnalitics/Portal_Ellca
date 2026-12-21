@@ -253,6 +253,7 @@
     .top-nav-link:focus-visible,
     .form-input:focus-visible,
     .toggle-pass-btn:focus-visible,
+    .forgot-pass-btn:focus-visible,
     .btn-entrar:focus-visible,
     .btn-google:focus-visible,
     .btn-footer-support:focus-visible,
@@ -552,12 +553,40 @@
       padding: 0 2px;
     }
 
+    .field-label-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
     .field-label {
       font-size: var(--label-font);
       font-weight: 700;
       letter-spacing: clamp(0.45px, 0.08vw, 0.7px);
       text-transform: uppercase;
       color: #93c5fd;
+    }
+
+    .forgot-pass-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 10px;
+      font-weight: 700;
+      color: #93c5fd;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .forgot-pass-btn:hover:not(:disabled) {
+      color: #eff6ff;
+    }
+
+    .forgot-pass-btn:disabled {
+      opacity: 0.6;
+      cursor: wait;
     }
 
     .caps-indicator {
@@ -654,9 +683,19 @@
       gap: clamp(7px, 0.9vw, 9px);
     }
 
+    .feedback-msg.is-success {
+      background: rgba(45, 212, 191, 0.14);
+      border-color: rgba(45, 212, 191, 0.45);
+      color: #ccfbf1;
+    }
+
     .feedback-msg.show {
       display: flex;
       animation: shakeError 0.35s ease;
+    }
+
+    .feedback-msg.is-success.show {
+      animation: none;
     }
 
     .login-actions-group {
@@ -1100,7 +1139,7 @@
             <div class="login-header-row">
               <div>
                 <h2>IDENTIFICAÇÃO</h2>
-                <p>Informe seu usuário e senha corporativos ou use o Google</p>
+                <p>Informe seu e-mail e senha cadastrados ou use o Google</p>
                 <span class="role-badge" id="roleBadge">
                   <span class="badge-dot" aria-hidden="true"></span>
                   <span id="roleBadgeText">Perfil: Verificação automática</span>
@@ -1112,17 +1151,17 @@
             <div class="login-fields-group">
               <div id="loginError" class="feedback-msg" role="alert">
                 <svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><circle cx="12" cy="17" r="0.7" fill="currentColor" stroke="none"/></svg>
-                <span>Credenciais inválidas. Verifique usuário e senha.</span>
+                <span>Credenciais inválidas. Verifique e-mail e senha.</span>
               </div>
 
               <div class="field-group">
                 <div class="field-label-row">
-                  <label class="field-label" for="username">Usuário Corporativo</label>
+                  <label class="field-label" for="username">E-mail Corporativo</label>
                 </div>
                 <div class="input-wrap">
                   <svg class="ico-svg prefix-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                   <input
-                    type="text"
+                    type="email"
                     id="username"
                     class="form-input"
                     placeholder="usuario@ellca2.com.br"
@@ -1135,10 +1174,15 @@
               <div class="field-group">
                 <div class="field-label-row">
                   <label class="field-label" for="password">Senha de Acesso</label>
-                  <span class="caps-indicator" id="capsIndicator" aria-live="polite">
-                    <svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><polyline points="18 15 12 9 6 15"/><line x1="6" y1="19" x2="18" y2="19"/></svg>
-                    Caps Lock
-                  </span>
+                  <div class="field-label-meta">
+                    <span class="caps-indicator" id="capsIndicator" aria-live="polite">
+                      <svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><polyline points="18 15 12 9 6 15"/><line x1="6" y1="19" x2="18" y2="19"/></svg>
+                      Caps Lock
+                    </span>
+                    <button type="button" class="forgot-pass-btn" id="forgotPassBtn">
+                      Esqueci minha senha
+                    </button>
+                  </div>
                 </div>
                 <div class="input-wrap">
                   <svg class="ico-svg prefix-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="11" width="17" height="10.5" rx="2.2"/><path d="M7.5 11V7.2a4.5 4.5 0 0 1 9 0V11"/></svg>
@@ -1247,6 +1291,7 @@
   <script type="module">
     import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
+    // API de permissões/perfil (sem envio de senha)
     const URL_API = 'https://script.google.com/macros/s/AKfycby0XZFIYUUbfsH3iPCgyd0Z4xnyhkT_4isw5u3GkaQ_9ESnSB2utP6oNQmGwYgNgYavng/exec';
     const EMAIL_SUPORTE = 'Rodrigo.lopes@ellca2.com.br';
     const TERMS_VERSION = 'v1.0';
@@ -1256,7 +1301,7 @@
     const SUPABASE_ANON_KEY = 'sb_publishable_pd7DN32VUV7Xsm_b0pxzWQ_4TnV8yqn';
     const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    // E-mails com acesso gerencial direto via OAuth Google (ajuste conforme necessário)
+    // E-mails com acesso gerencial direto (ajuste conforme necessário)
     const EMAILS_GERENCIAIS_OAUTH = new Set([
       'rodrigo.investimentos14@gmail.com',
       'rodrigo.lopes@ellca2.com.br'
@@ -1285,11 +1330,13 @@
     const SVG_EYE_CLOSED = '<svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.9 17.9A10 10 0 0 1 12 20c-6.8 0-10.5-8-10.5-8a18 18 0 0 1 4.9-5.8M9.9 4.3A9 9 0 0 1 12 4c6.8 0 10.5 8 10.5 8a18 18 0 0 1-2.1 3.1m-6.6-1a3 3 0 1 1-4.2-4.2"/><line x1="2" y1="2" x2="22" y2="22"/></svg>';
     const SVG_SUBMIT_IDLE = '<svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg><span>Entrar no Portal</span>';
     const SVG_SUBMIT_LOADING = '<span class="btn-spinner" aria-hidden="true"></span><span>Validando...</span>';
+    const SVG_ALERT = '<svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><circle cx="12" cy="17" r="0.7" fill="currentColor" stroke="none"/></svg>';
+    const SVG_OK = '<svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><polyline points="8.5 12.2 11 14.7 16 9.7"/></svg>';
 
     const form = document.getElementById('loginForm');
     const errorBox = document.getElementById('loginError');
-    const errorText = errorBox.querySelector('span');
     const togglePassBtn = document.getElementById('togglePass');
+    const forgotPassBtn = document.getElementById('forgotPassBtn');
     const userInput = document.getElementById('username');
     const passInput = document.getElementById('password');
     const capsIndicator = document.getElementById('capsIndicator');
@@ -1343,11 +1390,17 @@
         : (prefixo.slice(0, 2).toUpperCase() || 'EL');
     }
 
-    function exibirErro(mensagem) {
-      errorText.textContent = mensagem;
+    function exibirFeedback(mensagem, tipo = 'error') {
+      const isOk = tipo === 'success';
+      errorBox.classList.toggle('is-success', isOk);
+      errorBox.innerHTML = `${isOk ? SVG_OK : SVG_ALERT}<span>${mensagem}</span>`;
       errorBox.classList.remove('show');
       void errorBox.offsetWidth;
       errorBox.classList.add('show');
+    }
+
+    function esconderFeedback() {
+      errorBox.classList.remove('show', 'is-success');
     }
 
     function atualizarCapsLock(e) {
@@ -1402,7 +1455,7 @@
       sessionStorage.setItem('ellca_user_name', nome || email);
       sessionStorage.setItem('ellca_user_email', email || '');
       sessionStorage.setItem('ellca_user_nivel', nivelNormalizado);
-      sessionStorage.setItem('ellca_auth_provider', provider || 'local');
+      sessionStorage.setItem('ellca_auth_provider', provider || 'supabase_email');
       if (userId) {
         sessionStorage.setItem('ellca_user_uid', userId);
       }
@@ -1411,10 +1464,26 @@
       sessionStorage.setItem('ellca_cards_permitidos', JSON.stringify(cardsPermitidos));
     }
 
-    async function resolverPerfilSupabase(user) {
+    async function buscarPermissoesPlanilhaPorEmail(email) {
+      if (!URL_API || !email) return null;
+      try {
+        const endpoint = `${URL_API}?acao=perfil&email=${encodeURIComponent(email)}`;
+        const resp = await fetch(endpoint, { method: 'GET', cache: 'no-store' });
+        if (!resp.ok) return null;
+        const data = await resp.json();
+        if (data && data.ok && data.usuario) {
+          return data.usuario;
+        }
+      } catch (err) {
+        console.warn('Consulta de permissões na planilha indisponível:', err);
+      }
+      return null;
+    }
+
+    async function resolverPerfilSupabase(user, provider = 'supabase_email') {
       const email = String(user?.email || '').trim().toLowerCase();
       const meta = user?.user_metadata || {};
-      const nomePadrao = meta.full_name || meta.name || email.split('@')[0] || 'Usuário Google';
+      const nomePadrao = meta.full_name || meta.name || email.split('@')[0] || 'Usuário ELLCA';
 
       let perfilBanco = null;
       try {
@@ -1431,31 +1500,38 @@
         console.warn('Consulta a public.profiles indisponível no momento:', err);
       }
 
+      const perfilPlanilha = await buscarPermissoesPlanilhaPorEmail(email);
+
       if (perfilBanco && perfilBanco.ativo === false) {
         return { autorizado: false, motivo: 'Seu perfil está inativo no portal.' };
       }
+      if (perfilPlanilha && perfilPlanilha.ativo === false) {
+        return { autorizado: false, motivo: 'Seu usuário está inativo na governança do portal.' };
+      }
 
+      const origemPerm = perfilBanco || perfilPlanilha || {};
       const ehGerencial = Boolean(
-        normalizarChave(perfilBanco?.nivel) === 'gerencial' ||
+        normalizarChave(origemPerm?.nivel) === 'gerencial' ||
         EMAILS_GERENCIAIS_OAUTH.has(email)
       );
 
       const nivel = ehGerencial ? 'gerencial' : 'operacional';
-      const navbar = Array.isArray(perfilBanco?.navbar) && perfilBanco.navbar.length
-        ? perfilBanco.navbar
+      const navbar = Array.isArray(origemPerm?.navbar) && origemPerm.navbar.length
+        ? origemPerm.navbar
         : (ehGerencial ? ['todos'] : ['home.html']);
 
-      const cards = Array.isArray(perfilBanco?.cards) && perfilBanco.cards.length
-        ? perfilBanco.cards
+      const cards = Array.isArray(origemPerm?.cards) && origemPerm.cards.length
+        ? origemPerm.cards
         : (ehGerencial ? ['todos'] : []);
 
       return {
         autorizado: true,
-        nome: perfilBanco?.nome || nomePadrao,
+        nome: origemPerm?.nome || nomePadrao,
         email,
         nivel,
         navbar,
-        cards
+        cards,
+        provider
       };
     }
 
@@ -1468,18 +1544,18 @@
       }
     }
 
-    async function processarSessaoSupabase(session) {
+    async function processarSessaoSupabase(session, provider = 'google') {
       if (!session || !session.user || redirecionandoSessao) return;
 
       redirecionandoSessao = true;
-      definirBadgePerfil('padrao', 'Perfil: Sincronizando Google...');
+      definirBadgePerfil('padrao', 'Perfil: Sincronizando sessão...');
 
-      const perfil = await resolverPerfilSupabase(session.user);
+      const perfil = await resolverPerfilSupabase(session.user, provider);
       if (!perfil.autorizado) {
         redirecionandoSessao = false;
-        await supabase.auth.signOut();
+        await supabase.auth.signOut({ scope: 'local' });
         definirBadgePerfil('padrao', 'Perfil: Verificação automática');
-        exibirErro(perfil.motivo || 'Acesso não autorizado para esta conta Google.');
+        exibirFeedback(perfil.motivo || 'Acesso não autorizado para esta conta.', 'error');
         return;
       }
 
@@ -1489,7 +1565,7 @@
         nivel: perfil.nivel,
         navbar: perfil.navbar,
         cards: perfil.cards,
-        provider: 'google',
+        provider: perfil.provider,
         userId: session.user.id
       });
 
@@ -1541,6 +1617,7 @@
         return;
       }
 
+      sessionStorage.removeItem('ellca_logout_manual');
       registrarLogAuditoriaLGPD('google');
 
       const redirectTo = new URL('login.html', window.location.href).href;
@@ -1551,34 +1628,83 @@
 
       if (error) {
         console.error('Erro OAuth Google:', error);
-        exibirErro('Não foi possível iniciar o login com Google.');
+        exibirFeedback('Não foi possível iniciar o login com Google.', 'error');
       }
     });
 
-    // Escuta retorno/mudanças de sessão do Supabase OAuth
+    // Esqueci minha senha -> envia link de redefinição via Supabase Auth
+    forgotPassBtn.addEventListener('click', async () => {
+      esconderFeedback();
+      const emailDigitado = userInput.value.trim().toLowerCase();
+      if (!emailDigitado) {
+        exibirFeedback('Digite seu e-mail corporativo acima para redefinir a senha.', 'error');
+        userInput.focus();
+        return;
+      }
+
+      forgotPassBtn.disabled = true;
+      const textoOriginal = forgotPassBtn.textContent;
+      forgotPassBtn.textContent = 'Enviando...';
+
+      try {
+        const redirectTo = new URL('reset-password.html', window.location.href).href;
+        const { error } = await supabase.auth.resetPasswordForEmail(emailDigitado, {
+          redirectTo
+        });
+
+        if (error) {
+          exibirFeedback('Não foi possível enviar o link de redefinição: ' + error.message, 'error');
+          return;
+        }
+
+        exibirFeedback(
+          `Enviamos um link de redefinição para ${emailDigitado}. Verifique sua caixa de entrada e spam.`,
+          'success'
+        );
+      } catch (err) {
+        console.error('Erro ao solicitar redefinição de senha:', err);
+        exibirFeedback('Erro ao comunicar com o serviço de recuperação de senha.', 'error');
+      } finally {
+        forgotPassBtn.disabled = false;
+        forgotPassBtn.textContent = textoOriginal;
+      }
+    });
+
+    // Escuta retorno/mudanças de sessão do Supabase (respeita logout manual)
     supabase.auth.onAuthStateChange(async (event, session) => {
+      if (event === 'PASSWORD_RECOVERY') {
+        window.location.replace(new URL('reset-password.html', window.location.href).href);
+        return;
+      }
+      if (sessionStorage.getItem('ellca_logout_manual') === '1') {
+        return;
+      }
       if ((event === 'SIGNED_IN' || event === 'INITIAL_SESSION') && session?.user) {
-        await processarSessaoSupabase(session);
+        const provider = session.user.app_metadata?.provider || 'google';
+        await processarSessaoSupabase(session, provider);
       }
     });
 
-    // Verifica sessão existente ao abrir login.html
+    // Verifica sessão existente ao abrir login.html (respeita logout manual)
     try {
-      const { data: { session } } = await supabase.auth.getSession();
-      if (session?.user) {
-        await processarSessaoSupabase(session);
+      if (sessionStorage.getItem('ellca_logout_manual') !== '1') {
+        const { data: { session } } = await supabase.auth.getSession();
+        if (session?.user) {
+          const provider = session.user.app_metadata?.provider || 'google';
+          await processarSessaoSupabase(session, provider);
+        }
       }
     } catch (err) {
       console.warn('Falha ao verificar sessão inicial do Supabase:', err);
     }
 
     userInput.addEventListener('input', () => {
-      errorBox.classList.remove('show');
+      esconderFeedback();
       atualizarAvatarPreview();
     });
 
     passInput.addEventListener('input', () => {
-      errorBox.classList.remove('show');
+      esconderFeedback();
     });
 
     passInput.addEventListener('keydown', atualizarCapsLock);
@@ -1608,70 +1734,44 @@
       }
     });
 
+    // Login com E-mail e Senha via Supabase Auth (sem enviar senha para a planilha)
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      errorBox.classList.remove('show');
+      esconderFeedback();
 
       const emailDigitado = userInput.value.trim().toLowerCase();
-      const senhaDigitada = passInput.value.trim();
+      const senhaDigitada = passInput.value;
+
+      if (!emailDigitado || !senhaDigitada) {
+        exibirFeedback('Informe seu e-mail corporativo e senha para entrar.', 'error');
+        return;
+      }
 
       submitBtn.disabled = true;
       submitBtn.innerHTML = SVG_SUBMIT_LOADING;
       definirBadgePerfil('padrao', 'Perfil: Validando credenciais...');
 
       try {
-        const endpoint = `${URL_API}?email=${encodeURIComponent(emailDigitado)}&senha=${encodeURIComponent(senhaDigitada)}`;
-        const response = await fetch(endpoint, {
-          method: 'GET',
-          cache: 'no-store'
+        sessionStorage.removeItem('ellca_logout_manual');
+
+        const { data, error } = await supabase.auth.signInWithPassword({
+          email: emailDigitado,
+          password: senhaDigitada
         });
 
-        if (!response.ok) {
-          throw new Error(`Falha HTTP ${response.status}`);
-        }
-
-        const data = await response.json();
-
-        if (data && data.ok && data.usuario) {
-          const u = data.usuario;
-          const nivel = normalizarChave(u.nivel || 'operacional') === 'gerencial' ? 'gerencial' : 'operacional';
-
-          const navbarPermitido = Array.isArray(u.navbar) && u.navbar.length
-            ? u.navbar
-            : (nivel === 'gerencial' ? ['todos'] : ['home.html']);
-
-          const cardsPermitidos = Array.isArray(u.cards) && u.cards.length
-            ? u.cards
-            : (nivel === 'gerencial' ? ['todos'] : []);
-
-          if (nivel === 'gerencial') {
-            definirBadgePerfil('gerencial', 'Alçada: Gerencial / Acesso Global');
-          } else {
-            definirBadgePerfil('setorial', 'Alçada: Setorial / Operacional');
-          }
-
-          gravarSessaoPortal({
-            nome: u.nome || u.email,
-            email: u.email || emailDigitado,
-            nivel,
-            navbar: navbarPermitido,
-            cards: cardsPermitidos,
-            provider: 'api_sheets',
-            userId: u.id || ''
-          });
-
-          window.location.href = 'home/home.html';
+        if (error || !data?.session?.user) {
+          definirBadgePerfil('padrao', 'Perfil: Verificação automática');
+          exibirFeedback('E-mail ou senha inválidos. Verifique suas credenciais.', 'error');
+          passInput.value = '';
+          passInput.focus();
           return;
         }
 
-        definirBadgePerfil('padrao', 'Perfil: Verificação automática');
-        exibirErro((data && data.mensagem) || 'Credenciais inválidas. Verifique e-mail e senha.');
-        passInput.value = '';
-        passInput.focus();
+        await processarSessaoSupabase(data.session, 'supabase_email');
       } catch (err) {
-        console.error('Erro ao autenticar na API:', err);
+        console.error('Erro ao autenticar no Supabase:', err);
         definirBadgePerfil('padrao', 'Perfil: Verificação automática');
-        exibirErro('Não foi possível consultar a base de usuários. Tente novamente.');
+        exibirFeedback('Não foi possível validar sua conta agora. Tente novamente.', 'error');
       } finally {
         submitBtn.disabled = false;
         submitBtn.innerHTML = SVG_SUBMIT_IDLE;

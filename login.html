@@ -254,8 +254,11 @@
     .form-input:focus-visible,
     .toggle-pass-btn:focus-visible,
     .btn-entrar:focus-visible,
+    .btn-google:focus-visible,
     .btn-footer-support:focus-visible,
-    .copy-mail-btn:focus-visible {
+    .copy-mail-btn:focus-visible,
+    .lgpd-link:focus-visible,
+    .modal-close-btn:focus-visible {
       outline: 2px solid #dbeafe;
       outline-offset: 2px;
     }
@@ -439,7 +442,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: clamp(12px, 1.8vh, 16px);
+      gap: clamp(12px, 1.7vh, 15px);
     }
 
     .login-header-row {
@@ -447,7 +450,7 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: clamp(10px, 1.4vw, 14px);
-      padding-bottom: clamp(12px, 1.5vh, 15px);
+      padding-bottom: clamp(11px, 1.4vh, 14px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
@@ -470,7 +473,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      margin-top: 8px;
+      margin-top: 7px;
       padding: 3.5px 10px;
       border-radius: 999px;
       font-size: 9px;
@@ -531,15 +534,14 @@
     .login-fields-group {
       display: flex;
       flex-direction: column;
-      gap: clamp(11px, 1.5vh, 14px);
-      margin: auto 0;
+      gap: clamp(10px, 1.3vh, 12px);
       width: 100%;
     }
 
     .field-group {
       display: flex;
       flex-direction: column;
-      gap: clamp(4px, 0.6vh, 6px);
+      gap: clamp(4px, 0.55vh, 5px);
     }
 
     .field-label-row {
@@ -660,7 +662,7 @@
     .login-actions-group {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
       width: 100%;
     }
 
@@ -717,6 +719,120 @@
       cursor: wait;
     }
 
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #64748b;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin: 2px 0;
+    }
+
+    .auth-divider::before,
+    .auth-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: rgba(147, 197, 253, 0.16);
+    }
+
+    /* LGPD + GOOGLE OAUTH */
+    .lgpd-consent-box {
+      padding: 9px 11px;
+      border-radius: var(--input-radius);
+      background: rgba(6, 12, 26, 0.78);
+      border: 1px solid rgba(147, 197, 253, 0.18);
+    }
+
+    .lgpd-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 11px;
+      line-height: 1.45;
+      color: #cbd5e1;
+      cursor: pointer;
+    }
+
+    .lgpd-checkbox {
+      width: 16px;
+      height: 16px;
+      margin-top: 1px;
+      accent-color: #3b82f6;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .lgpd-link {
+      color: #93c5fd;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: inherit;
+      cursor: pointer;
+    }
+
+    .lgpd-link:hover {
+      color: #eff6ff;
+    }
+
+    .btn-google {
+      width: 100%;
+      height: var(--btn-h);
+      padding: 0 16px;
+      border-radius: var(--input-radius);
+      border: 1px solid rgba(203, 213, 225, 0.45);
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .btn-google:hover:not(.is-locked) {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(255, 255, 255, 0.16);
+    }
+
+    .btn-google.is-locked {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .google-consent-error {
+      display: none;
+      font-size: 11px;
+      font-weight: 600;
+      color: #f87171;
+      line-height: 1.35;
+      padding-left: 2px;
+    }
+
+    .google-consent-error.show {
+      display: block;
+      animation: shakeError 0.3s ease;
+    }
+
+    .privacy-notice {
+      font-size: 10px;
+      line-height: 1.45;
+      color: #94a3b8;
+      text-align: center;
+    }
+
     .btn-spinner {
       width: 14px;
       height: 14px;
@@ -725,6 +841,84 @@
       border-top-color: #ffffff;
       animation: spinBtn 0.75s linear infinite;
       flex-shrink: 0;
+    }
+
+    /* MODAL LGPD */
+    .lgpd-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(2, 6, 15, 0.82);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .lgpd-modal-backdrop.open {
+      display: flex;
+    }
+
+    .lgpd-modal {
+      width: 100%;
+      max-width: 560px;
+      max-height: 82dvh;
+      display: flex;
+      flex-direction: column;
+      border-radius: 16px;
+      background: #0b1326;
+      border: 1px solid rgba(147, 197, 253, 0.34);
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.85);
+      overflow: hidden;
+    }
+
+    .lgpd-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      border-bottom: 1px solid rgba(147, 197, 253, 0.16);
+    }
+
+    .lgpd-modal-header h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      color: #ffffff;
+      text-transform: uppercase;
+    }
+
+    .modal-close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid rgba(147, 197, 253, 0.25);
+      background: rgba(15, 23, 42, 0.85);
+      color: #e2e8f0;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .lgpd-modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .lgpd-modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      padding: 14px 20px;
+      border-top: 1px solid rgba(147, 197, 253, 0.16);
+      background: rgba(6, 11, 23, 0.75);
     }
 
     /* ================= RODAPÉ ================= */
@@ -830,7 +1024,8 @@
       .module-pill .dot,
       .btn-spinner,
       .btn-entrar::before,
-      .feedback-msg.show {
+      .feedback-msg.show,
+      .google-consent-error.show {
         animation: none !important;
       }
     }
@@ -869,9 +1064,9 @@
             <svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
             PORTAL GERENCIAL · ACESSO CORPORATIVO
           </div>
-          <h1 class="hero-title">CONTROLE <span>EXECUTIVO</span></h1>
+          <h1 class="hero-title">ACESSE SUA <span>CONTA</span></h1>
           <p class="hero-desc">
-            Autentique-se com suas credenciais corporativas para acessar painéis gerenciais, indicadores operacionais e bases consolidadas conforme sua alçada na ELLCA.
+            Autentique-se para acessar painéis gerenciais, indicadores operacionais e bases consolidadas conforme sua alçada no Portal Gerencial Ellca.
           </p>
         </div>
 
@@ -905,7 +1100,7 @@
             <div class="login-header-row">
               <div>
                 <h2>IDENTIFICAÇÃO</h2>
-                <p>Informe seu usuário e senha corporativos</p>
+                <p>Informe seu usuário e senha corporativos ou use o Google</p>
                 <span class="role-badge" id="roleBadge">
                   <span class="badge-dot" aria-hidden="true"></span>
                   <span id="roleBadgeText">Perfil: Verificação automática</span>
@@ -967,6 +1162,43 @@
                 <svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
                 <span>Entrar no Portal</span>
               </button>
+
+              <div class="auth-divider">ou acesso federado (LGPD)</div>
+
+              <div class="lgpd-consent-box">
+                <label class="lgpd-label" for="lgpdConsent">
+                  <input type="checkbox" id="lgpdConsent" class="lgpd-checkbox" />
+                  <span>
+                    Li e concordo com os
+                    <button type="button" class="lgpd-link" data-doc="terms">Termos de Uso</button>
+                    e a
+                    <button type="button" class="lgpd-link" data-doc="privacy">Política de Privacidade</button>.
+                  </span>
+                </label>
+              </div>
+
+              <button
+                type="button"
+                class="btn-google is-locked"
+                id="googleSignInBtn"
+                aria-disabled="true"
+              >
+                <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+                  <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                  <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+                  <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+                  <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+                </svg>
+                <span>Continuar com o Google</span>
+              </button>
+
+              <p class="google-consent-error" id="googleConsentError" role="alert">
+                Por favor, aceite os Termos de Uso e a Política de Privacidade para continuar.
+              </p>
+
+              <p class="privacy-notice">
+                Ao continuar, coletaremos apenas seu nome, e-mail e foto de perfil do Google para identificação na plataforma, conforme a LGPD.
+              </p>
             </div>
           </form>
         </div>
@@ -998,9 +1230,50 @@
 
   </div>
 
-  <script>
+  <!-- MODAL LGPD -->
+  <div class="lgpd-modal-backdrop" id="lgpdModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="lgpdModalTitle">
+    <div class="lgpd-modal">
+      <div class="lgpd-modal-header">
+        <h3 id="lgpdModalTitle">Termos de Uso</h3>
+        <button type="button" class="modal-close-btn" id="closeLgpdModal" aria-label="Fechar janela">&times;</button>
+      </div>
+      <div class="lgpd-modal-body" id="lgpdModalBody"></div>
+      <div class="lgpd-modal-footer">
+        <button type="button" class="btn-footer-support" id="acceptFromModalBtn">Aceitar e Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
     const URL_API = 'https://script.google.com/macros/s/AKfycby0XZFIYUUbfsH3iPCgyd0Z4xnyhkT_4isw5u3GkaQ_9ESnSB2utP6oNQmGwYgNgYavng/exec';
     const EMAIL_SUPORTE = 'Rodrigo.lopes@ellca2.com.br';
+    const TERMS_VERSION = 'v1.0';
+
+    // Configurado com o projeto portal-ellca no Supabase
+    const SUPABASE_URL = 'https://xfllkbwrkvavfunigtjp.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_pd7DN32VUV7Xsm_b0pxzWQ_4TnV8yqn';
+    const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const LGPD_DOCS = {
+      terms: {
+        title: `Termos de Uso (${TERMS_VERSION})`,
+        content: `
+          <p><strong>1. Finalidade:</strong> O Portal Gerencial Ellca destina-se ao acesso autenticado a painéis executivos, indicadores operacionais e rotinas internas.</p>
+          <p><strong>2. Responsabilidade:</strong> O usuário compromete-se a não compartilhar credenciais, sessões ativas ou dados extraídos fora das diretrizes corporativas.</p>
+          <p><strong>3. Auditoria:</strong> Acessos e aceites de termos podem ser registrados para conformidade e segurança da informação.</p>
+        `
+      },
+      privacy: {
+        title: `Política de Privacidade (${TERMS_VERSION})`,
+        content: `
+          <p><strong>1. Dados coletados no login Google:</strong> Coletamos apenas nome, e-mail e foto de perfil fornecidos pelo provedor para identificação na plataforma, em conformidade com a Lei nº 13.709/2018 (LGPD).</p>
+          <p><strong>2. Base legal e retenção:</strong> O tratamento ocorre para autenticação, controle de alçada e prevenção a fraudes, pelo tempo necessário à manutenção da conta ativa.</p>
+          <p><strong>3. Direitos do titular:</strong> Solicitações de confirmação, correção ou revogação podem ser enviadas para ${EMAIL_SUPORTE}.</p>
+        `
+      }
+    };
 
     const SVG_EYE_OPEN = '<svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>';
     const SVG_EYE_CLOSED = '<svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.9 17.9A10 10 0 0 1 12 20c-6.8 0-10.5-8-10.5-8a18 18 0 0 1 4.9-5.8M9.9 4.3A9 9 0 0 1 12 4c6.8 0 10.5 8 10.5 8a18 18 0 0 1-2.1 3.1m-6.6-1a3 3 0 1 1-4.2-4.2"/><line x1="2" y1="2" x2="22" y2="22"/></svg>';
@@ -1021,6 +1294,15 @@
     const btnSupport = document.getElementById('btnSupport');
     const supportInfo = document.getElementById('supportInfo');
     const btnCopySupport = document.getElementById('btnCopySupport');
+
+    const lgpdCheckbox = document.getElementById('lgpdConsent');
+    const googleBtn = document.getElementById('googleSignInBtn');
+    const googleConsentError = document.getElementById('googleConsentError');
+    const modalBackdrop = document.getElementById('lgpdModalBackdrop');
+    const modalTitle = document.getElementById('lgpdModalTitle');
+    const modalBody = document.getElementById('lgpdModalBody');
+    const closeModalBtn = document.getElementById('closeLgpdModal');
+    const acceptFromModalBtn = document.getElementById('acceptFromModalBtn');
 
     function normalizarChave(texto) {
       return String(texto || '')
@@ -1064,6 +1346,78 @@
       if (!capsIndicator || typeof e.getModifierState !== 'function') return;
       capsIndicator.classList.toggle('show', e.getModifierState('CapsLock'));
     }
+
+    function syncGoogleConsentState() {
+      const accepted = Boolean(lgpdCheckbox.checked);
+      googleBtn.classList.toggle('is-locked', !accepted);
+      googleBtn.setAttribute('aria-disabled', String(!accepted));
+      if (accepted) {
+        googleConsentError.classList.remove('show');
+      }
+    }
+
+    function registrarLogAuditoriaLGPD(provider) {
+      const auditPayload = {
+        provider,
+        accepted: true,
+        timestamp: new Date().toISOString(),
+        termsVersion: TERMS_VERSION
+      };
+      console.log('[LGPD_AUDIT_LOG]', auditPayload);
+      sessionStorage.setItem('ellca_lgpd_consent', JSON.stringify(auditPayload));
+      return auditPayload;
+    }
+
+    function openLgpdModal(docKey) {
+      const doc = LGPD_DOCS[docKey] || LGPD_DOCS.terms;
+      modalTitle.textContent = doc.title;
+      modalBody.innerHTML = doc.content;
+      modalBackdrop.classList.add('open');
+    }
+
+    function closeLgpdModal() {
+      modalBackdrop.classList.remove('open');
+    }
+
+    document.querySelectorAll('.lgpd-link[data-doc]').forEach((btn) => {
+      btn.addEventListener('click', () => openLgpdModal(btn.dataset.doc));
+    });
+
+    closeModalBtn.addEventListener('click', closeLgpdModal);
+    modalBackdrop.addEventListener('click', (e) => {
+      if (e.target === modalBackdrop) closeLgpdModal();
+    });
+
+    acceptFromModalBtn.addEventListener('click', () => {
+      lgpdCheckbox.checked = true;
+      syncGoogleConsentState();
+      closeLgpdModal();
+    });
+
+    lgpdCheckbox.addEventListener('change', syncGoogleConsentState);
+    syncGoogleConsentState();
+
+    googleBtn.addEventListener('click', async () => {
+      if (!lgpdCheckbox.checked) {
+        googleConsentError.classList.remove('show');
+        void googleConsentError.offsetWidth;
+        googleConsentError.classList.add('show');
+        return;
+      }
+
+      registrarLogAuditoriaLGPD('google');
+
+      const redirectTo = new URL('home/home.html', window.location.href).href;
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: { redirectTo }
+      });
+
+      if (error) {
+        console.error('Erro OAuth Google:', error);
+        exibirErro('Não foi possível iniciar o login com Google.');
+      }
+    });
 
     userInput.addEventListener('input', () => {
       errorBox.classList.remove('show');
@@ -1129,7 +1483,6 @@
           const u = data.usuario;
           const nivel = normalizarChave(u.nivel || 'operacional') === 'gerencial' ? 'gerencial' : 'operacional';
 
-          // Lê diretamente as colunas novas (navbar e cards) enviadas pelo Code.gs
           const navbarPermitido = Array.isArray(u.navbar) && u.navbar.length
             ? u.navbar
             : (nivel === 'gerencial' ? ['todos'] : ['home.html']);

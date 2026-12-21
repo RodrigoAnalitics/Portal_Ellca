@@ -71,6 +71,15 @@ window.ELLCA_ACCESS = (function (global) {
     return String(arquivoAlvo || "").replace(/^\/+/, "");
   }
 
+  function temCallbackOAuthNaUrl() {
+    const hash = String(window.location.hash || "");
+    const search = String(window.location.search || "");
+    return (
+      /access_token=|refresh_token=|provider_token=|error_description=/i.test(hash) ||
+      /[?&](code|error)=/i.test(search)
+    );
+  }
+
   function getUsuarioAtual() {
     return sessionStorage.getItem("ellca_user_name") || localStorage.getItem("ellca_user_name") || "";
   }
@@ -151,7 +160,6 @@ window.ELLCA_ACCESS = (function (global) {
       return pag || normalizarChave(item);
     });
 
-    // Aceita supervisor.html como equivalente de supervisao.html
     if (alvo === "supervisao.html" && permitidos.includes("supervisor.html")) return true;
     if (alvo === "supervisor.html" && permitidos.includes("supervisao.html")) return true;
 
@@ -221,6 +229,11 @@ window.ELLCA_ACCESS = (function (global) {
     const autenticado = sessionStorage.getItem("ellca_auth") === "true";
     const atual = extrairPagina(window.location.pathname) || "index.html";
 
+    // Permite que o callback OAuth do Supabase seja processado antes de redirecionar
+    if (!autenticado && atual === "login.html" && temCallbackOAuthNaUrl()) {
+      return;
+    }
+
     if (!autenticado && atual !== "login.html" && atual !== "index.html") {
       window.location.replace(resolverCaminhoRaiz("login.html"));
       return;
@@ -240,6 +253,7 @@ window.ELLCA_ACCESS = (function (global) {
     registrarPerfilSessao,
     podeAcessarPagina,
     podeAcessarCard,
-    aplicarNavbar
+    aplicarNavbar,
+    protegerPaginaAtual
   };
 })(window);

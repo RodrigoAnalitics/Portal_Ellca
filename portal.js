@@ -775,18 +775,43 @@
     }
 
     try {
-      sessionStorage.removeItem("ellca_auth");
-      sessionStorage.removeItem("ellca_user_name");
-      sessionStorage.removeItem("ellca_user_email");
-      sessionStorage.removeItem("ellca_user_nivel");
-      sessionStorage.removeItem("ellca_user_setores");
-      sessionStorage.removeItem("ellca_navbar_permitido");
-      sessionStorage.removeItem("ellca_cards_permitidos");
-      sessionStorage.removeItem("ellca_tab_history");
+      [
+        "ellca_auth",
+        "ellca_user_name",
+        "ellca_user_email",
+        "ellca_user_nivel",
+        "ellca_user_setores",
+        "ellca_navbar_permitido",
+        "ellca_cards_permitidos",
+        "ellca_tab_history",
+        "ellca_auth_provider",
+        "ellca_user_uid"
+      ].forEach(k => sessionStorage.removeItem(k));
+
+      // Evita re-login automático ao voltar para login.html
+      sessionStorage.setItem("ellca_logout_manual", "1");
+
       localStorage.removeItem("ellca_user_name");
+      Object.keys(localStorage)
+        .filter(k => k.startsWith("sb-") && k.endsWith("-auth-token"))
+        .forEach(k => localStorage.removeItem(k));
     } catch {}
 
-    window.location.replace(resolverCaminhoRelativoParaRaiz("index.html"));
+    const destinoLogin = resolverCaminhoRelativoParaRaiz("login.html");
+
+    // Encerra a sessão do Supabase no navegador antes de redirecionar
+    import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm")
+      .then(({ createClient }) => {
+        const sb = createClient(
+          "https://xfllkbwrkvavfunigtjp.supabase.co",
+          "sb_publishable_pd7DN32VUV7Xsm_b0pxzWQ_4TnV8yqn"
+        );
+        return sb.auth.signOut({ scope: "local" });
+      })
+      .catch(() => {})
+      .finally(() => {
+        window.location.replace(destinoLogin);
+      });
   }
 
   // ------------------------------------------------------------------------
@@ -1409,7 +1434,6 @@
 
   // ------------------------------------------------------------------------
   // 11. RENDERIZAÇÃO DOS CARDS E INTERAÇÕES (EVENT DELEGATION)
-  //     - Cards permanecem visíveis na horizontal com giro suave
   // ------------------------------------------------------------------------
   function dispararGiroHorizontal(direcao = 1) {
     if (!cardsWrapper || modoVisualizacao === "grade") return;
@@ -1667,7 +1691,6 @@
       if (!surface || wrap.dataset.tiltBound) return;
       wrap.dataset.tiltBound = "1";
 
-      // Índice para a animação escalonada (stagger)
       wrap.style.setProperty("--stagger-i", idx);
       wrap.classList.add("card-animate-in");
 
@@ -1761,7 +1784,6 @@
 
   // ------------------------------------------------------------------------
   // 13. CONTROLES DE NAVEGAÇÃO (SETAS, TOUCH SWIPE, TECLADO E MODOS)
-  //     - Regra do 4º -> 5º card: gira suavemente e volta para o 1º da fila
   // ------------------------------------------------------------------------
   function avancarCarrossel(passo) {
     const total = obterItensFiltrados().length;
@@ -1772,8 +1794,6 @@
       timerVoltaFila = null;
     }
 
-    // Avançando do 4º card (índice 3) para o 5º (índice 4):
-    // passa pelo 5º com o giro horizontal suave e retorna para o 1º (índice 0)
     if (passo > 0 && indiceCarrossel === 3 && total >= 5) {
       indiceCarrossel = 4;
       dispararGiroHorizontal(1);
@@ -1975,7 +1995,6 @@
   // ------------------------------------------------------------------------
   // 14. INICIALIZAÇÃO GERAL DO PORTAL
   // ------------------------------------------------------------------------
-  // Alternância de Tema (Dark / Light Mode) com persistência
   const THEME_KEY = "ellca_portal_theme";
   const btnThemeToggle = byId("btnThemeToggle");
 
@@ -2011,3 +2030,4 @@
   iniciarAutoPlay();
   tentarAtivarIconesDoSite();
 })();
+

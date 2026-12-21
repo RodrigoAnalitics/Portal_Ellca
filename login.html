@@ -1256,6 +1256,12 @@
     const SUPABASE_ANON_KEY = 'sb_publishable_pd7DN32VUV7Xsm_b0pxzWQ_4TnV8yqn';
     const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+    // E-mails com acesso gerencial direto via OAuth Google (ajuste conforme necessário)
+    const EMAILS_GERENCIAIS_OAUTH = new Set([
+      'rodrigo.investimentos14@gmail.com',
+      'rodrigo.lopes@ellca2.com.br'
+    ]);
+
     const LGPD_DOCS = {
       terms: {
         title: `Termos de Uso (${TERMS_VERSION})`,
@@ -1303,6 +1309,8 @@
     const modalBody = document.getElementById('lgpdModalBody');
     const closeModalBtn = document.getElementById('closeLgpdModal');
     const acceptFromModalBtn = document.getElementById('acceptFromModalBtn');
+
+    let redirecionandoSessao = false;
 
     function normalizarChave(texto) {
       return String(texto || '')
@@ -1368,6 +1376,134 @@
       return auditPayload;
     }
 
+    function gravarSessaoPortal({ nome, email, nivel, navbar, cards, provider, userId }) {
+      const nivelNormalizado = normalizarChave(nivel || 'operacional') === 'gerencial'
+        ? 'gerencial'
+        : 'operacional';
+
+      const navbarPermitido = Array.isArray(navbar) && navbar.length
+        ? navbar
+        : (nivelNormalizado === 'gerencial' ? ['todos'] : ['home.html']);
+
+      const cardsPermitidos = Array.isArray(cards) && cards.length
+        ? cards
+        : (nivelNormalizado === 'gerencial' ? ['todos'] : []);
+
+      const permissoes = {
+        navbar: navbarPermitido,
+        cards: cardsPermitidos
+      };
+
+      if (window.ELLCA_ACCESS && typeof window.ELLCA_ACCESS.registrarPerfilSessao === 'function') {
+        window.ELLCA_ACCESS.registrarPerfilSessao(nome, permissoes);
+      }
+
+      sessionStorage.setItem('ellca_auth', 'true');
+      sessionStorage.setItem('ellca_user_name', nome || email);
+      sessionStorage.setItem('ellca_user_email', email || '');
+      sessionStorage.setItem('ellca_user_nivel', nivelNormalizado);
+      sessionStorage.setItem('ellca_auth_provider', provider || 'local');
+      if (userId) {
+        sessionStorage.setItem('ellca_user_uid', userId);
+      }
+      sessionStorage.setItem('ellca_user_setores', JSON.stringify(cardsPermitidos));
+      sessionStorage.setItem('ellca_navbar_permitido', JSON.stringify(navbarPermitido));
+      sessionStorage.setItem('ellca_cards_permitidos', JSON.stringify(cardsPermitidos));
+    }
+
+    async function resolverPerfilSupabase(user) {
+      const email = String(user?.email || '').trim().toLowerCase();
+      const meta = user?.user_metadata || {};
+      const nomePadrao = meta.full_name || meta.name || email.split('@')[0] || 'Usuário Google';
+
+      let perfilBanco = null;
+      try {
+        const { data, error } = await supabase
+          .from('profiles')
+          .select('nome, email, nivel, ativo, navbar, cards')
+          .eq('id', user.id)
+          .maybeSingle();
+
+        if (!error && data) {
+          perfilBanco = data;
+        }
+      } catch (err) {
+        console.warn('Consulta a public.profiles indisponível no momento:', err);
+      }
+
+      if (perfilBanco && perfilBanco.ativo === false) {
+        return { autorizado: false, motivo: 'Seu perfil está inativo no portal.' };
+      }
+
+      const ehGerencial = Boolean(
+        normalizarChave(perfilBanco?.nivel) === 'gerencial' ||
+        EMAILS_GERENCIAIS_OAUTH.has(email)
+      );
+
+      const nivel = ehGerencial ? 'gerencial' : 'operacional';
+      const navbar = Array.isArray(perfilBanco?.navbar) && perfilBanco.navbar.length
+        ? perfilBanco.navbar
+        : (ehGerencial ? ['todos'] : ['home.html']);
+
+      const cards = Array.isArray(perfilBanco?.cards) && perfilBanco.cards.length
+        ? perfilBanco.cards
+        : (ehGerencial ? ['todos'] : []);
+
+      return {
+        autorizado: true,
+        nome: perfilBanco?.nome || nomePadrao,
+        email,
+        nivel,
+        navbar,
+        cards
+      };
+    }
+
+    function limparHashCallback() {
+      const temHashAuth = /access_token=|refresh_token=|error_description=|provider_token=/i.test(window.location.hash);
+      const temQueryCode = /[?&](code|error)=/i.test(window.location.search);
+      if (temHashAuth || temQueryCode) {
+        const urlLimpa = window.location.pathname;
+        window.history.replaceState({}, document.title, urlLimpa);
+      }
+    }
+
+    async function processarSessaoSupabase(session) {
+      if (!session || !session.user || redirecionandoSessao) return;
+
+      redirecionandoSessao = true;
+      definirBadgePerfil('padrao', 'Perfil: Sincronizando Google...');
+
+      const perfil = await resolverPerfilSupabase(session.user);
+      if (!perfil.autorizado) {
+        redirecionandoSessao = false;
+        await supabase.auth.signOut();
+        definirBadgePerfil('padrao', 'Perfil: Verificação automática');
+        exibirErro(perfil.motivo || 'Acesso não autorizado para esta conta Google.');
+        return;
+      }
+
+      gravarSessaoPortal({
+        nome: perfil.nome,
+        email: perfil.email,
+        nivel: perfil.nivel,
+        navbar: perfil.navbar,
+        cards: perfil.cards,
+        provider: 'google',
+        userId: session.user.id
+      });
+
+      definirBadgePerfil(
+        perfil.nivel === 'gerencial' ? 'gerencial' : 'setorial',
+        perfil.nivel === 'gerencial'
+          ? 'Alçada: Gerencial / Acesso Global'
+          : 'Alçada: Setorial / Operacional'
+      );
+
+      limparHashCallback();
+      window.location.replace('home/home.html');
+    }
+
     function openLgpdModal(docKey) {
       const doc = LGPD_DOCS[docKey] || LGPD_DOCS.terms;
       modalTitle.textContent = doc.title;
@@ -1407,7 +1543,7 @@
 
       registrarLogAuditoriaLGPD('google');
 
-      const redirectTo = new URL('home/home.html', window.location.href).href;
+      const redirectTo = new URL('login.html', window.location.href).href;
       const { error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
         options: { redirectTo }
@@ -1418,6 +1554,23 @@
         exibirErro('Não foi possível iniciar o login com Google.');
       }
     });
+
+    // Escuta retorno/mudanças de sessão do Supabase OAuth
+    supabase.auth.onAuthStateChange(async (event, session) => {
+      if ((event === 'SIGNED_IN' || event === 'INITIAL_SESSION') && session?.user) {
+        await processarSessaoSupabase(session);
+      }
+    });
+
+    // Verifica sessão existente ao abrir login.html
+    try {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (session?.user) {
+        await processarSessaoSupabase(session);
+      }
+    } catch (err) {
+      console.warn('Falha ao verificar sessão inicial do Supabase:', err);
+    }
 
     userInput.addEventListener('input', () => {
       errorBox.classList.remove('show');
@@ -1491,28 +1644,21 @@
             ? u.cards
             : (nivel === 'gerencial' ? ['todos'] : []);
 
-          const permissoes = {
-            navbar: navbarPermitido,
-            cards: cardsPermitidos
-          };
-
           if (nivel === 'gerencial') {
             definirBadgePerfil('gerencial', 'Alçada: Gerencial / Acesso Global');
           } else {
             definirBadgePerfil('setorial', 'Alçada: Setorial / Operacional');
           }
 
-          if (window.ELLCA_ACCESS && typeof window.ELLCA_ACCESS.registrarPerfilSessao === 'function') {
-            window.ELLCA_ACCESS.registrarPerfilSessao(u.nome, permissoes);
-          }
-
-          sessionStorage.setItem('ellca_auth', 'true');
-          sessionStorage.setItem('ellca_user_name', u.nome || u.email);
-          sessionStorage.setItem('ellca_user_email', u.email || emailDigitado);
-          sessionStorage.setItem('ellca_user_nivel', nivel);
-          sessionStorage.setItem('ellca_user_setores', JSON.stringify(cardsPermitidos));
-          sessionStorage.setItem('ellca_navbar_permitido', JSON.stringify(navbarPermitido));
-          sessionStorage.setItem('ellca_cards_permitidos', JSON.stringify(cardsPermitidos));
+          gravarSessaoPortal({
+            nome: u.nome || u.email,
+            email: u.email || emailDigitado,
+            nivel,
+            navbar: navbarPermitido,
+            cards: cardsPermitidos,
+            provider: 'api_sheets',
+            userId: u.id || ''
+          });
 
           window.location.href = 'home/home.html';
           return;

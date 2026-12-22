@@ -4,584 +4,645 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Autenticação | Portal Gerencial Ellca</title>
+  <title>Acesse sua conta | Portal Gerencial Ellca</title>
 
+  <!-- Tipografia moderna (Inter e Poppins) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
 
+  <!-- Guarda de rotas do Portal Ellca -->
   <script src="js/auth-guard.js"></script>
 
   <style>
+    /* =====================================================================
+       VARIÁVEIS E TEMA
+       ===================================================================== */
     :root {
-      --login-primaria: #3b82f6;
-      --login-secundaria: #1d4ed8;
-      --login-destaque: #dbeafe;
-      --login-sucesso: #2dd4bf;
-      --login-glow-rgb: 59, 130, 246;
-      --login-bg-rgb: 10, 15, 28;
+      --navy-950: #061021;
+      --navy-900: #0b1b36;
+      --navy-800: #112a52;
+      --blue-600: #1d4ed8;
+      --blue-500: #2563eb;
+      --cyan-500: #06b6d4;
+      --cyan-400: #22d3ee;
 
-      --shell-max-w: clamp(320px, 94vw, 1220px);
-      --shell-pad-y: clamp(12px, 2vh, 24px);
-      --shell-pad-x: clamp(14px, 2.8vw, 32px);
-      --shell-gap: clamp(12px, 1.8vh, 20px);
+      --bg-right: #f8fafc;
+      --surface: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
 
-      --nav-gap: clamp(8px, 1.2vw, 14px);
-      --logo-h: clamp(26px, 3.8vw, 34px);
-      --logo-font: clamp(15px, 1.9vw, 19px);
-      --pill-font: clamp(8.5px, 0.98vw, 10.5px);
-      --pill-pad-y: clamp(4px, 0.6vh, 6px);
-      --pill-pad-x: clamp(10px, 1.3vw, 14px);
-      --nav-link-font: clamp(9.2px, 1.02vw, 10.8px);
+      --error: #dc2626;
+      --error-bg: #fef2f2;
+      --error-border: #fecaca;
+      --success: #0f766e;
+      --success-bg: #f0fdfa;
+      --success-border: #99f6e4;
 
-      --stage-max-w: clamp(310px, 92vw, 1000px);
-      --stage-min-h: clamp(360px, 50vh, 480px);
-      --stage-gap: clamp(14px, 2.2vw, 28px);
-      --panel-radius: clamp(16px, 2vw, 22px);
-      --panel-pad: clamp(18px, 2.6vw, 28px);
-
-      --kicker-font: clamp(8.8px, 1vw, 10px);
-      --hero-title-font: clamp(19px, 2.4vw, 26px);
-      --hero-desc-font: clamp(11px, 1.18vw, 12.5px);
-      --highlight-gap: clamp(8px, 1.1vw, 12px);
-      --highlight-pad: clamp(10px, 1.2vw, 14px);
-      --highlight-radius: clamp(11px, 1.3vw, 13px);
-      --highlight-strong-font: clamp(10.5px, 1.12vw, 11.5px);
-      --highlight-small-font: clamp(9px, 1.02vw, 10px);
-
-      --avatar-size: clamp(38px, 4.4vw, 46px);
-      --avatar-font: clamp(11px, 1.25vw, 13.5px);
-      --card-h2-font: clamp(14px, 1.65vw, 17px);
-      --card-sub-font: clamp(10px, 1.12vw, 11.5px);
-      --label-font: clamp(9px, 1vw, 10px);
-      --input-h: clamp(40px, 5vh, 44px);
-      --input-font: clamp(12px, 1.25vw, 13px);
-      --input-radius: clamp(9px, 1.1vw, 11px);
-      --btn-h: clamp(41px, 5.2vh, 45px);
-      --btn-font: clamp(10.5px, 1.15vw, 11.5px);
-
-      --footer-font: clamp(9.8px, 1.1vw, 11.2px);
-      --footer-btn-h: clamp(26px, 3.6vh, 30px);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --transition: 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    @property --sweep-angle {
-      syntax: "<angle>";
-      initial-value: 0deg;
-      inherits: false;
-    }
-
-    @keyframes borderSweep {
-      to { --sweep-angle: 360deg; }
-    }
-
-    @keyframes pulseDot {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.35); opacity: 0.65; }
-    }
-
-    @keyframes spinBtn {
-      to { transform: rotate(360deg); }
-    }
-
-    @keyframes shakeError {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(clamp(-6px, -1vw, -4px)); }
-      75% { transform: translateX(clamp(4px, 1vw, 6px)); }
-    }
-
+    /* =====================================================================
+       RESET E BASE
+       ===================================================================== */
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Inter', 'Montserrat', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
 
     html, body {
-      min-height: 100%;
+      height: 100%;
     }
 
     body {
-      background-color: #030509;
-      background-image:
-        radial-gradient(ellipse 75% 55% at 20% 10%, rgba(var(--login-glow-rgb), 0.14) 0%, transparent 65%),
-        radial-gradient(ellipse 80% 60% at 50% 45%, rgba(3, 6, 15, 0.74) 0%, rgba(2, 4, 9, 0.95) 100%),
-        url('capa_gerencial.jpg'),
-        url('img/Capa_home.jpg');
-      background-position: center;
-      background-size: cover;
-      background-repeat: no-repeat;
-      background-attachment: fixed;
-      color: #f8fafc;
-      min-height: 100vh;
-      min-height: 100dvh;
-      padding:
-        calc(var(--shell-pad-y) + env(safe-area-inset-top, 0px))
-        calc(var(--shell-pad-x) + env(safe-area-inset-right, 0px))
-        calc(var(--shell-pad-y) + env(safe-area-inset-bottom, 0px))
-        calc(var(--shell-pad-x) + env(safe-area-inset-left, 0px));
-      display: flex;
-      flex-direction: column;
+      background-color: var(--bg-right);
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
 
     .ico-svg {
-      width: 1.12em;
-      height: 1.12em;
-      display: inline-block;
-      vertical-align: -0.17em;
+      width: 18px;
+      height: 18px;
       flex-shrink: 0;
       stroke: currentColor;
       fill: none;
       stroke-width: 1.9;
       stroke-linecap: round;
       stroke-linejoin: round;
-      overflow: visible;
     }
 
-    .page-shell {
-      max-width: var(--shell-max-w);
-      width: 100%;
-      min-height: calc(100dvh - (var(--shell-pad-y) * 2));
-      margin: 0 auto;
+    /* =====================================================================
+       ANIMAÇÕES
+       ===================================================================== */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes floatShapeA {
+      0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+      50% { transform: translate(22px, -28px) rotate(12deg) scale(1.06); }
+    }
+
+    @keyframes floatShapeB {
+      0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+      50% { transform: translate(-26px, 24px) rotate(-14deg) scale(1.08); }
+    }
+
+    @keyframes floatShapeC {
+      0%, 100% { transform: translateY(0) rotate(45deg); }
+      50% { transform: translateY(-18px) rotate(53deg); }
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.6; }
+    }
+
+    @keyframes spinBtn {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes shakeField {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    /* =====================================================================
+       LAYOUT SPLIT-SCREEN
+       ===================================================================== */
+    .split-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+
+    /* ----------------- PAINEL ESQUERDO (ESCURO + FORMAS) ----------------- */
+    .visual-panel {
+      position: relative;
+      background: linear-gradient(155deg, var(--navy-950) 0%, var(--navy-900) 52%, var(--navy-800) 100%);
+      color: #f8fafc;
+      padding: clamp(28px, 5vw, 56px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: var(--shell-gap);
+      overflow: hidden;
     }
 
-    /* ================= TOPO ================= */
-    .top-navbar {
+    /* Grid sutil de fundo */
+    .visual-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: radial-gradient(ellipse 80% 80% at 35% 40%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 80% at 35% 40%, #000 35%, transparent 100%);
+      pointer-events: none;
+    }
+
+    /* Formas geométricas abstratas animadas */
+    .geo-shape {
+      position: absolute;
+      pointer-events: none;
+      border-radius: 28%;
+      filter: blur(0.5px);
+    }
+
+    .geo-shape.s1 {
+      width: 340px;
+      height: 340px;
+      top: -90px;
+      right: -80px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(34, 211, 238, 0.28), rgba(37, 99, 235, 0.08) 65%, transparent 72%);
+      border: 1px solid rgba(34, 211, 238, 0.18);
+      animation: floatShapeA 14s ease-in-out infinite;
+    }
+
+    .geo-shape.s2 {
+      width: 280px;
+      height: 280px;
+      bottom: -70px;
+      left: -70px;
+      border-radius: 36px;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.26), rgba(6, 182, 212, 0.08));
+      border: 1px solid rgba(96, 165, 250, 0.2);
+      animation: floatShapeB 17s ease-in-out infinite;
+    }
+
+    .geo-shape.s3 {
+      width: 110px;
+      height: 110px;
+      top: 46%;
+      right: 12%;
+      border-radius: 22px;
+      background: rgba(34, 211, 238, 0.06);
+      border: 1px solid rgba(34, 211, 238, 0.22);
+      animation: floatShapeC 11s ease-in-out infinite;
+    }
+
+    .visual-top,
+    .visual-content,
+    .visual-footer {
+      position: relative;
+      z-index: 2;
+    }
+
+    .visual-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .panel-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: #e2e8f0;
+      backdrop-filter: blur(8px);
+    }
+
+    .panel-badge .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan-400);
+      box-shadow: 0 0 10px var(--cyan-400);
+      animation: pulseDot 2.2s infinite;
+    }
+
+    .back-link {
+      text-decoration: none;
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: rgba(255, 255, 255, 0.04);
+      transition: all var(--transition);
+    }
+
+    .back-link:hover {
+      color: #ffffff;
+      border-color: rgba(34, 211, 238, 0.5);
+      background: rgba(34, 211, 238, 0.1);
+    }
+
+    .visual-content {
+      max-width: 500px;
+      margin: auto 0;
+      padding: 36px 0;
+    }
+
+    .visual-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--cyan-400);
+      margin-bottom: 14px;
+    }
+
+    .visual-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(28px, 3.2vw, 42px);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      margin-bottom: 18px;
+    }
+
+    .visual-title span {
+      background: linear-gradient(90deg, #60a5fa 0%, #22d3ee 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .visual-desc {
+      font-size: 15px;
+      line-height: 1.68;
+      color: #cbd5e1;
+      margin-bottom: 30px;
+    }
+
+    .feature-pills {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .feature-pill {
+      padding: 13px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      backdrop-filter: blur(8px);
+      transition: transform var(--transition), border-color var(--transition);
+    }
+
+    .feature-pill:hover {
+      transform: translateY(-2px);
+      border-color: rgba(34, 211, 238, 0.38);
+    }
+
+    .feature-pill strong {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #f8fafc;
+      margin-bottom: 2px;
+    }
+
+    .feature-pill small {
+      display: block;
+      font-size: 11px;
+      color: #94a3b8;
+      line-height: 1.4;
+    }
+
+    .visual-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: var(--nav-gap);
-      padding: clamp(2px, 0.4vh, 4px);
-      flex-shrink: 0;
+      gap: 10px;
+      font-size: 12px;
+      color: #94a3b8;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+      padding-top: 18px;
     }
 
-    .nav-brand-side {
+    .visual-footer strong {
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+
+    /* ----------------- PAINEL DIREITO (FORMULÁRIO LIMPO) ----------------- */
+    .form-panel {
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: clamp(28px, 4vw, 52px) clamp(20px, 4vw, 48px);
+      position: relative;
+    }
+
+    .form-container {
+      width: 100%;
+      max-width: 420px;
+    }
+
+    /* Animação escalonada de entrada (fade-in + slide-up) */
+    .anim-in {
+      opacity: 0;
+      animation: fadeSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .delay-1 { animation-delay: 0.05s; }
+    .delay-2 { animation-delay: 0.12s; }
+    .delay-3 { animation-delay: 0.19s; }
+    .delay-4 { animation-delay: 0.26s; }
+    .delay-5 { animation-delay: 0.33s; }
+    .delay-6 { animation-delay: 0.40s; }
+
+    /* Logotipo no topo do formulário */
+    .brand-header {
       display: flex;
       align-items: center;
-      flex-wrap: wrap;
-      gap: clamp(8px, 1.2vw, 12px);
-      min-width: 0;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
     }
 
     .brand-logo {
       display: inline-flex;
       align-items: center;
-      gap: clamp(6px, 1vw, 10px);
+      gap: 10px;
       text-decoration: none;
-      color: #ffffff;
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 800;
-      font-size: var(--logo-font);
     }
 
     .brand-logo img {
-      height: var(--logo-h);
+      height: 36px;
       width: auto;
-      max-width: clamp(105px, 17vw, 148px);
+      max-width: 155px;
       object-fit: contain;
       display: block;
     }
 
     .brand-fallback {
       display: none;
-      align-items: center;
-      gap: 7px;
-      font-family: 'Montserrat', sans-serif;
+      font-family: 'Poppins', sans-serif;
+      font-size: 22px;
       font-weight: 800;
-      font-size: var(--logo-font);
-      color: #93c5fd;
+      color: var(--navy-900);
+      letter-spacing: -0.02em;
     }
 
-    .module-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: clamp(6px, 0.8vw, 8px);
-      padding: var(--pill-pad-y) var(--pill-pad-x);
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.78);
-      border: 1px solid rgba(96, 165, 250, 0.34);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      color: var(--login-destaque);
-      font-size: var(--pill-font);
-      font-weight: 700;
-      letter-spacing: clamp(0.4px, 0.08vw, 0.8px);
-      text-transform: uppercase;
-    }
-
-    .module-pill .dot {
-      width: clamp(5px, 0.7vw, 6.5px);
-      height: clamp(5px, 0.7vw, 6.5px);
-      border-radius: 50%;
-      background: var(--login-sucesso);
-      box-shadow: 0 0 8px var(--login-sucesso);
-      animation: pulseDot 2.1s infinite;
-      flex-shrink: 0;
-    }
-
-    .top-nav-link {
-      text-decoration: none;
-      color: #cbd5e1;
-      font-size: var(--nav-link-font);
-      font-weight: 700;
-      letter-spacing: clamp(0.25px, 0.05vw, 0.5px);
-      text-transform: uppercase;
-      display: inline-flex;
-      align-items: center;
-      gap: clamp(5px, 0.7vw, 7px);
-      min-height: clamp(32px, 4.2vh, 36px);
-      padding: clamp(5px, 0.7vh, 7px) clamp(11px, 1.4vw, 15px);
-      border-radius: 999px;
-      border: 1px solid rgba(147, 197, 253, 0.24);
-      background: rgba(8, 14, 28, 0.82);
-      backdrop-filter: blur(12px);
-      transition: all 0.2s ease;
-    }
-
-    .top-nav-link:hover {
-      color: #ffffff;
-      border-color: rgba(147, 197, 253, 0.65);
-      background: rgba(var(--login-glow-rgb), 0.18);
-      transform: translateY(-1px);
-    }
-
-    .top-nav-link:focus-visible,
-    .form-input:focus-visible,
-    .toggle-pass-btn:focus-visible,
-    .forgot-pass-btn:focus-visible,
-    .btn-entrar:focus-visible,
-    .btn-google:focus-visible,
-    .btn-footer-support:focus-visible,
-    .copy-mail-btn:focus-visible,
-    .lgpd-link:focus-visible,
-    .modal-close-btn:focus-visible {
-      outline: 2px solid #dbeafe;
-      outline-offset: 2px;
-    }
-
-    /* ================= ÁREA CENTRAL DE LOGIN ================= */
-    .login-stage {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(clamp(280px, 42vw, 440px), 1fr));
-      gap: var(--stage-gap);
-      align-items: stretch;
-      max-width: var(--stage-max-w);
-      width: 100%;
-      min-height: var(--stage-min-h);
-      margin: auto;
-      padding: clamp(2px, 0.5vh, 6px) 0;
-    }
-
-    .login-hero-side {
-      border-radius: var(--panel-radius);
-      padding: var(--panel-pad);
-      background: linear-gradient(
-        160deg,
-        rgba(var(--login-bg-rgb), 0.86) 0%,
-        rgba(var(--login-glow-rgb), 0.08) 52%,
-        rgba(4, 7, 15, 0.94) 100%
-      );
-      backdrop-filter: blur(18px) saturate(145%);
-      -webkit-backdrop-filter: blur(18px) saturate(145%);
-      border: 1px solid rgba(147, 197, 253, 0.24);
-      box-shadow:
-        0 20px 48px rgba(0, 0, 0, 0.65),
-        inset 0 1px 0 rgba(255, 255, 255, 0.12);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: clamp(14px, 2vh, 20px);
-    }
-
-    .login-hero-top {
-      display: flex;
-      flex-direction: column;
-      gap: clamp(6px, 0.9vh, 10px);
-    }
-
-    .hero-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: var(--kicker-font);
-      font-weight: 800;
-      letter-spacing: clamp(0.8px, 0.14vw, 1.2px);
-      text-transform: uppercase;
-      color: #93c5fd;
-    }
-
-    .hero-title {
-      font-family: 'Montserrat', sans-serif;
-      font-size: var(--hero-title-font);
-      font-weight: 900;
-      line-height: 1.15;
-      color: #ffffff;
-      text-transform: uppercase;
-    }
-
-    .hero-title span {
-      background: linear-gradient(90deg, #93c5fd 0%, #3b82f6 65%, #dbeafe 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .hero-desc {
-      font-size: var(--hero-desc-font);
-      line-height: 1.58;
-      color: #cbd5e1;
-    }
-
-    .hero-highlights {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(clamp(132px, 18vw, 185px), 1fr));
-      gap: var(--highlight-gap);
-    }
-
-    .highlight-box {
-      padding: var(--highlight-pad);
-      border-radius: var(--highlight-radius);
-      background: rgba(6, 11, 23, 0.84);
-      border: 1px solid rgba(147, 197, 253, 0.16);
-      transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
-    }
-
-    .highlight-box:hover {
-      border-color: rgba(147, 197, 253, 0.36);
-      background: rgba(var(--login-glow-rgb), 0.08);
-      transform: translateY(-1px);
-    }
-
-    .highlight-box .ico-svg {
-      color: #60a5fa;
-      width: clamp(15px, 1.6vw, 17px);
-      height: clamp(15px, 1.6vw, 17px);
-      margin-bottom: clamp(5px, 0.6vh, 7px);
-      display: block;
-    }
-
-    .highlight-box strong {
-      display: block;
-      font-size: var(--highlight-strong-font);
-      font-weight: 700;
-      color: #f8fafc;
-    }
-
-    .highlight-box small {
-      display: block;
-      font-size: var(--highlight-small-font);
-      line-height: 1.38;
-      color: #94a3b8;
-      margin-top: 3px;
-    }
-
-    /* CARD DE LOGIN */
-    .login-card-wrap {
-      display: flex;
-      height: 100%;
-    }
-
-    .login-card-surface {
-      --sweep-angle: 0deg;
-      --edge-a: #3b82f6;
-      --edge-b: #1d4ed8;
-      --edge-c: #dbeafe;
-      position: relative;
-      width: 100%;
-      border-radius: var(--panel-radius);
-      background: linear-gradient(
-        162deg,
-        rgba(12, 22, 44, 0.88) 0%,
-        rgba(var(--login-glow-rgb), 0.11) 50%,
-        rgba(4, 7, 15, 0.95) 100%
-      );
-      backdrop-filter: blur(22px) saturate(150%);
-      -webkit-backdrop-filter: blur(22px) saturate(150%);
-      border: 1px solid rgba(147, 197, 253, 0.30);
-      box-shadow:
-        0 24px 56px rgba(0, 0, 0, 0.72),
-        0 0 36px rgba(var(--login-glow-rgb), 0.16),
-        inset 0 1px 0 rgba(255, 255, 255, 0.16);
-      overflow: hidden;
-      display: flex;
-    }
-
-    .login-card-surface::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: var(--panel-radius);
-      padding: clamp(1.5px, 0.2vw, 2px);
-      background: conic-gradient(
-        from var(--sweep-angle),
-        transparent 0deg,
-        transparent 245deg,
-        var(--edge-b) 292deg,
-        var(--edge-a) 330deg,
-        var(--edge-c) 355deg,
-        transparent 360deg
-      );
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      animation: borderSweep 12s linear infinite;
-      opacity: 0.72;
-      pointer-events: none;
-      z-index: 4;
-    }
-
-    .login-card-body {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      padding: var(--panel-pad);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: clamp(12px, 1.7vh, 15px);
-    }
-
-    .login-header-row {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: clamp(10px, 1.4vw, 14px);
-      padding-bottom: clamp(11px, 1.4vh, 14px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .login-header-row h2 {
-      font-family: 'Montserrat', sans-serif;
-      font-size: var(--card-h2-font);
-      font-weight: 800;
-      color: #ffffff;
-      text-transform: uppercase;
-      letter-spacing: clamp(0.25px, 0.05vw, 0.45px);
-    }
-
-    .login-header-row p {
-      font-size: var(--card-sub-font);
-      color: #94a3b8;
-      margin-top: 3px;
+    .brand-fallback span {
+      color: var(--blue-500);
     }
 
     .role-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      margin-top: 7px;
-      padding: 3.5px 10px;
+      padding: 4px 10px;
       border-radius: 999px;
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      background: rgba(59, 130, 246, 0.14);
-      border: 1px solid rgba(147, 197, 253, 0.30);
-      color: #bfdbfe;
-      transition: all 0.2s ease;
-    }
-
-    .role-badge .badge-dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: #60a5fa;
-      flex-shrink: 0;
-    }
-
-    .role-badge.setorial {
-      background: rgba(45, 212, 191, 0.12);
-      border-color: rgba(45, 212, 191, 0.36);
-      color: #99f6e4;
-    }
-
-    .role-badge.setorial .badge-dot {
-      background: #2dd4bf;
+      font-size: 11px;
+      font-weight: 600;
+      background: #eff6ff;
+      color: var(--blue-600);
+      border: 1px solid #bfdbfe;
+      transition: all var(--transition);
     }
 
     .role-badge.gerencial {
-      background: rgba(250, 204, 21, 0.14);
-      border-color: rgba(250, 204, 21, 0.45);
-      color: #fde047;
+      background: #fefce8;
+      color: #a16207;
+      border-color: #fde047;
     }
 
-    .role-badge.gerencial .badge-dot {
-      background: #facc15;
+    .role-badge.setorial {
+      background: #f0fdfa;
+      color: #0f766e;
+      border-color: #99f6e4;
     }
 
-    .user-avatar-ring {
-      width: var(--avatar-size);
-      height: var(--avatar-size);
-      border-radius: 50%;
-      border: 1.5px solid rgba(147, 197, 253, 0.72);
-      background: linear-gradient(145deg, rgba(29, 78, 216, 0.32), rgba(8, 15, 32, 0.94));
-      box-shadow: 0 0 16px rgba(59, 130, 246, 0.28);
-      color: #eff6ff;
-      font-family: 'Montserrat', sans-serif;
-      font-size: var(--avatar-font);
-      font-weight: 800;
+    .form-heading {
+      margin-bottom: 22px;
+    }
+
+    .form-heading h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(24px, 2.4vw, 28px);
+      font-weight: 700;
+      color: var(--navy-950);
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .form-heading p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Mensagem de feedback global (erro / sucesso) */
+    .feedback-msg {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+      color: var(--error);
+      font-size: 12.5px;
+      font-weight: 500;
+      line-height: 1.4;
+      margin-bottom: 16px;
+    }
+
+    .feedback-msg.is-success {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success);
+    }
+
+    .feedback-msg.show {
+      display: flex;
+      animation: shakeField 0.35s ease;
+    }
+
+    .feedback-msg.is-success.show {
+      animation: fadeSlideUp 0.25s ease;
+    }
+
+    /* =====================================================================
+       INPUTS COM FLOATING LABELS
+       ===================================================================== */
+    .field-block {
+      margin-bottom: 16px;
+    }
+
+    .floating-group {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .floating-group.shake {
+      animation: shakeField 0.38s ease;
+    }
+
+    .floating-input {
+      width: 100%;
+      height: 52px;
+      padding: 18px 44px 4px 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 500;
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+    }
+
+    .floating-input:hover {
+      border-color: #94a3b8;
+    }
+
+    .floating-input:focus {
+      border-color: var(--blue-500);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+    }
+
+    .floating-group.is-invalid .floating-input {
+      border-color: var(--error);
+      box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.1);
+    }
+
+    .floating-label {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 14px;
+      color: var(--text-muted);
+      pointer-events: none;
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      background: transparent;
+    }
+
+    /* Sobe a label quando focado ou preenchido */
+    .floating-input:focus + .floating-label,
+    .floating-input:not(:placeholder-shown) + .floating-label {
+      top: 12px;
+      transform: translateY(0);
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--blue-500);
+      letter-spacing: 0.2px;
+    }
+
+    .floating-input:not(:focus):not(:placeholder-shown) + .floating-label {
+      color: var(--text-muted);
+    }
+
+    .floating-group.is-invalid .floating-input:focus + .floating-label,
+    .floating-group.is-invalid .floating-input:not(:placeholder-shown) + .floating-label {
+      color: var(--error);
+    }
+
+    .field-error {
+      display: none;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--error);
+      margin-top: 5px;
+      padding-left: 4px;
+    }
+
+    .field-error.show {
+      display: block;
+    }
+
+    .toggle-pass-btn {
+      position: absolute;
+      right: 8px;
+      width: 34px;
+      height: 34px;
+      border: none;
+      background: transparent;
+      color: #64748b;
+      border-radius: 8px;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
+      transition: color var(--transition), background var(--transition);
     }
 
-    .login-fields-group {
-      display: flex;
-      flex-direction: column;
-      gap: clamp(10px, 1.3vh, 12px);
-      width: 100%;
+    .toggle-pass-btn:hover {
+      color: var(--blue-500);
+      background: #eff6ff;
     }
 
-    .field-group {
-      display: flex;
-      flex-direction: column;
-      gap: clamp(4px, 0.55vh, 5px);
-    }
-
-    .field-label-row {
+    /* Linha Caps Lock + Esqueci minha senha */
+    .field-meta-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 0 2px;
+      gap: 10px;
+      margin: -6px 0 16px;
+      min-height: 20px;
     }
 
-    .field-label-meta {
-      display: inline-flex;
+    .caps-indicator {
+      display: none;
       align-items: center;
-      gap: 8px;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #b45309;
     }
 
-    .field-label {
-      font-size: var(--label-font);
-      font-weight: 700;
-      letter-spacing: clamp(0.45px, 0.08vw, 0.7px);
-      text-transform: uppercase;
-      color: #93c5fd;
+    .caps-indicator.show {
+      display: inline-flex;
     }
 
     .forgot-pass-btn {
+      margin-left: auto;
       background: none;
       border: none;
-      padding: 0;
-      font-size: 10px;
-      font-weight: 700;
-      color: #93c5fd;
-      text-decoration: underline;
-      text-underline-offset: 2px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--blue-500);
       cursor: pointer;
-      transition: color 0.2s ease;
+      text-decoration: none;
+      transition: color var(--transition);
     }
 
     .forgot-pass-btn:hover:not(:disabled) {
-      color: #eff6ff;
+      color: var(--navy-900);
+      text-decoration: underline;
     }
 
     .forgot-pass-btn:disabled {
@@ -589,306 +650,249 @@
       cursor: wait;
     }
 
-    .caps-indicator {
-      display: none;
-      align-items: center;
-      gap: 4px;
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-      text-transform: uppercase;
-      color: #fde047;
-    }
-
-    .caps-indicator.show {
-      display: inline-flex;
-    }
-
-    .input-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    .input-wrap .prefix-icon {
-      position: absolute;
-      left: clamp(11px, 1.5vw, 13px);
-      color: #94a3b8;
-      width: clamp(14px, 1.5vw, 15px);
-      height: clamp(14px, 1.5vw, 15px);
-      pointer-events: none;
-      transition: color 0.2s ease;
-    }
-
-    .form-input {
-      width: 100%;
-      height: var(--input-h);
-      padding: 0 clamp(38px, 4.5vw, 42px) 0 clamp(35px, 4.2vw, 39px);
-      border-radius: var(--input-radius);
-      background: rgba(4, 8, 18, 0.92);
-      border: 1px solid rgba(147, 197, 253, 0.26);
-      color: #f8fafc;
-      font-size: var(--input-font);
-      outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-    }
-
-    .form-input::placeholder {
-      color: #64748b;
-    }
-
-    .form-input:focus {
-      border-color: #60a5fa;
-      background: rgba(6, 12, 26, 0.96);
-      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
-    }
-
-    .input-wrap:focus-within .prefix-icon {
-      color: #60a5fa;
-    }
-
-    .toggle-pass-btn {
-      position: absolute;
-      right: clamp(8px, 1.2vw, 10px);
-      width: clamp(28px, 3.6vw, 32px);
-      height: clamp(28px, 3.6vh, 32px);
-      background: none;
-      border: none;
-      border-radius: 7px;
-      color: #94a3b8;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: color 0.2s ease, background 0.2s ease;
-    }
-
-    .toggle-pass-btn:hover {
-      color: #dbeafe;
-      background: rgba(59, 130, 246, 0.14);
-    }
-
-    .feedback-msg {
-      display: none;
-      padding: clamp(8px, 1vh, 10px) clamp(11px, 1.4vw, 14px);
-      border-radius: clamp(8px, 1vw, 10px);
-      background: rgba(239, 68, 68, 0.14);
-      border: 1px solid rgba(248, 113, 113, 0.45);
-      color: #fecaca;
-      font-size: clamp(10.5px, 1.12vw, 11.5px);
-      font-weight: 600;
-      line-height: 1.4;
-      align-items: center;
-      justify-content: flex-start;
-      gap: clamp(7px, 0.9vw, 9px);
-    }
-
-    .feedback-msg.is-success {
-      background: rgba(45, 212, 191, 0.14);
-      border-color: rgba(45, 212, 191, 0.45);
-      color: #ccfbf1;
-    }
-
-    .feedback-msg.show {
-      display: flex;
-      animation: shakeError 0.35s ease;
-    }
-
-    .feedback-msg.is-success.show {
-      animation: none;
-    }
-
-    .login-actions-group {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      width: 100%;
-    }
-
-    .btn-entrar {
-      position: relative;
-      overflow: hidden;
-      width: 100%;
-      height: var(--btn-h);
-      padding: 0 clamp(14px, 2vw, 20px);
-      border-radius: var(--input-radius);
-      border: 1px solid rgba(191, 219, 254, 0.72);
-      background: linear-gradient(90deg, #1d4ed8 0%, #3b82f6 55%, #60a5fa 100%);
-      color: #ffffff;
-      font-family: 'Montserrat', sans-serif;
-      font-size: var(--btn-font);
-      font-weight: 800;
-      letter-spacing: clamp(0.6px, 0.12vw, 1.1px);
-      text-transform: uppercase;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: clamp(7px, 0.9vw, 9px);
-      box-shadow: 0 8px 24px rgba(29, 78, 216, 0.38);
-      transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .btn-entrar::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.25) 50%, transparent 80%);
-      transform: translateX(-140%);
-      transition: transform 0.55s ease;
-      pointer-events: none;
-    }
-
-    .btn-entrar:hover:not(:disabled) {
-      filter: brightness(1.06);
-      transform: translateY(-1px);
-      box-shadow: 0 10px 28px rgba(59, 130, 246, 0.48);
-    }
-
-    .btn-entrar:hover:not(:disabled)::before {
-      transform: translateX(140%);
-    }
-
-    .btn-entrar:active:not(:disabled) {
-      transform: scale(0.99);
-    }
-
-    .btn-entrar:disabled {
-      opacity: 0.78;
-      cursor: wait;
-    }
-
-    .auth-divider {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: #64748b;
-      font-size: 9.5px;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      margin: 2px 0;
-    }
-
-    .auth-divider::before,
-    .auth-divider::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: rgba(147, 197, 253, 0.16);
-    }
-
-    /* LGPD + GOOGLE OAUTH */
-    .lgpd-consent-box {
-      padding: 9px 11px;
-      border-radius: var(--input-radius);
-      background: rgba(6, 12, 26, 0.78);
-      border: 1px solid rgba(147, 197, 253, 0.18);
+    /* Checkbox LGPD */
+    .lgpd-box {
+      margin-bottom: 18px;
     }
 
     .lgpd-label {
       display: flex;
       align-items: flex-start;
-      gap: 9px;
-      font-size: 11px;
+      gap: 10px;
+      font-size: 12px;
       line-height: 1.45;
-      color: #cbd5e1;
+      color: #475569;
       cursor: pointer;
+      user-select: none;
     }
 
     .lgpd-checkbox {
-      width: 16px;
-      height: 16px;
+      width: 17px;
+      height: 17px;
       margin-top: 1px;
-      accent-color: #3b82f6;
+      accent-color: var(--blue-500);
       cursor: pointer;
       flex-shrink: 0;
     }
 
     .lgpd-link {
-      color: #93c5fd;
-      font-weight: 600;
-      text-decoration: underline;
-      text-underline-offset: 2px;
       background: none;
       border: none;
       padding: 0;
-      font-size: inherit;
+      font: inherit;
+      font-weight: 600;
+      color: var(--blue-600);
+      text-decoration: underline;
+      text-underline-offset: 2px;
       cursor: pointer;
     }
 
     .lgpd-link:hover {
-      color: #eff6ff;
+      color: var(--navy-900);
+    }
+
+    .lgpd-error {
+      display: none;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--error);
+      margin-top: 6px;
+      padding-left: 27px;
+    }
+
+    .lgpd-error.show {
+      display: block;
+      animation: shakeField 0.35s ease;
+    }
+
+    /* =====================================================================
+       BOTÕES (ENTRAR + GOOGLE)
+       ===================================================================== */
+    .btn-primary {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      height: 48px;
+      border: none;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--blue-600) 0%, var(--blue-500) 55%, var(--cyan-500) 100%);
+      color: #ffffff;
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      box-shadow: 0 8px 22px rgba(37, 99, 235, 0.26);
+      transition: transform var(--transition), box-shadow var(--transition), filter var(--transition);
+    }
+
+    /* Efeito de brilho no hover */
+    .btn-primary::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.32) 50%, transparent 80%);
+      transform: translateX(-120%);
+      transition: transform 0.6s ease;
+      pointer-events: none;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(37, 99, 235, 0.36);
+      filter: brightness(1.04);
+    }
+
+    .btn-primary:hover:not(:disabled)::before {
+      transform: translateX(120%);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.8;
+      cursor: wait;
+    }
+
+    .btn-spinner {
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      border: 2.5px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #ffffff;
+      animation: spinBtn 0.7s linear infinite;
+      flex-shrink: 0;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 18px 0;
+      color: #94a3b8;
+      font-size: 11.5px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border-soft);
     }
 
     .btn-google {
       width: 100%;
-      height: var(--btn-h);
+      height: 46px;
       padding: 0 16px;
-      border-radius: var(--input-radius);
-      border: 1px solid rgba(203, 213, 225, 0.45);
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
       background: #ffffff;
-      color: #0f172a;
-      font-size: 12px;
-      font-weight: 700;
+      color: var(--text-main);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
-      cursor: pointer;
-      transition: opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition), opacity var(--transition);
     }
 
     .btn-google:hover:not(.is-locked) {
-      transform: translateY(-1px);
-      box-shadow: 0 10px 24px rgba(255, 255, 255, 0.16);
+      transform: translateY(-1.5px);
+      border-color: #94a3b8;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
     }
 
     .btn-google.is-locked {
-      opacity: 0.45;
+      opacity: 0.55;
       cursor: not-allowed;
-      box-shadow: none;
     }
 
-    .google-consent-error {
-      display: none;
-      font-size: 11px;
+    /* Rodapé de suporte no formulário */
+    .form-footer {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .support-btn {
+      background: none;
+      border: none;
+      color: var(--blue-600);
+      font-size: 11.5px;
       font-weight: 600;
-      color: #f87171;
-      line-height: 1.35;
-      padding-left: 2px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
 
-    .google-consent-error.show {
-      display: block;
-      animation: shakeError 0.3s ease;
+    .support-btn:hover {
+      text-decoration: underline;
     }
 
-    .privacy-notice {
-      font-size: 10px;
-      line-height: 1.45;
-      color: #94a3b8;
-      text-align: center;
+    .support-info {
+      display: none;
+      width: 100%;
+      margin-top: 6px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: var(--navy-900);
+      font-size: 11.5px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
 
-    .btn-spinner {
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      border: 2px solid rgba(255, 255, 255, 0.35);
-      border-top-color: #ffffff;
-      animation: spinBtn 0.75s linear infinite;
-      flex-shrink: 0;
+    .support-info.show {
+      display: flex;
     }
 
-    /* MODAL LGPD */
+    .copy-mail-btn {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--navy-900);
+      border-radius: 6px;
+      padding: 3px 9px;
+      font-size: 10.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .copy-mail-btn:hover {
+      border-color: var(--blue-500);
+      color: var(--blue-600);
+    }
+
+    /* =====================================================================
+       MODAL LGPD
+       ===================================================================== */
     .lgpd-modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 999;
-      background: rgba(2, 6, 15, 0.82);
-      backdrop-filter: blur(8px);
+      background: rgba(6, 16, 33, 0.65);
+      backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -901,51 +905,50 @@
 
     .lgpd-modal {
       width: 100%;
-      max-width: 560px;
+      max-width: 520px;
       max-height: 82dvh;
       display: flex;
       flex-direction: column;
-      border-radius: 16px;
-      background: #0b1326;
-      border: 1px solid rgba(147, 197, 253, 0.34);
-      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.85);
+      border-radius: var(--radius-lg);
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 24px 60px rgba(6, 16, 33, 0.3);
       overflow: hidden;
+      animation: fadeSlideUp 0.25s ease;
     }
 
     .lgpd-modal-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
       padding: 16px 20px;
-      border-bottom: 1px solid rgba(147, 197, 253, 0.16);
+      border-bottom: 1px solid var(--border-soft);
     }
 
     .lgpd-modal-header h3 {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 14px;
-      font-weight: 800;
-      color: #ffffff;
-      text-transform: uppercase;
+      font-family: 'Poppins', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy-950);
     }
 
     .modal-close-btn {
       width: 32px;
       height: 32px;
       border-radius: 8px;
-      border: 1px solid rgba(147, 197, 253, 0.25);
-      background: rgba(15, 23, 42, 0.85);
-      color: #e2e8f0;
-      font-size: 16px;
+      border: 1px solid var(--border-soft);
+      background: #f8fafc;
+      color: var(--text-main);
+      font-size: 18px;
       cursor: pointer;
     }
 
     .lgpd-modal-body {
       padding: 18px 20px;
       overflow-y: auto;
-      font-size: 12.5px;
+      font-size: 13px;
       line-height: 1.65;
-      color: #cbd5e1;
+      color: #334155;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -954,327 +957,303 @@
     .lgpd-modal-footer {
       display: flex;
       justify-content: flex-end;
-      gap: 10px;
       padding: 14px 20px;
-      border-top: 1px solid rgba(147, 197, 253, 0.16);
-      background: rgba(6, 11, 23, 0.75);
+      border-top: 1px solid var(--border-soft);
+      background: #f8fafc;
     }
 
-    /* ================= RODAPÉ ================= */
-    .ellca-official-footer {
-      padding: clamp(2px, 0.4vh, 6px) 2px 2px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: clamp(8px, 1.2vw, 12px);
-      font-size: var(--footer-font);
-      color: #94a3b8;
-      flex-shrink: 0;
-    }
-
-    .footer-system-text {
-      display: inline-flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: clamp(6px, 0.9vw, 8px);
-    }
-
-    .footer-system-text strong { color: #f8fafc; font-weight: 700; }
-
-    .support-wrap {
-      display: inline-flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .support-info {
-      display: none;
-      font-size: clamp(9.8px, 1.05vw, 11px);
-      color: #dbeafe;
-      background: rgba(10, 18, 36, 0.90);
-      border: 1px solid rgba(147, 197, 253, 0.30);
-      padding: 4px 10px;
-      border-radius: 999px;
-      gap: 7px;
-    }
-
-    .support-info.show {
-      display: inline-flex;
-      align-items: center;
-    }
-
-    .copy-mail-btn {
-      background: rgba(59, 130, 246, 0.18);
-      border: 1px solid rgba(147, 197, 253, 0.35);
-      color: #eff6ff;
-      border-radius: 999px;
-      padding: 2px 8px;
-      font-size: 9px;
-      font-weight: 700;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .copy-mail-btn:hover {
-      background: #3b82f6;
-      color: #030917;
-    }
-
-    .btn-footer-support {
-      height: var(--footer-btn-h);
-      padding: 0 clamp(10px, 1.4vw, 13px);
-      border-radius: 999px;
-      background: rgba(8, 15, 30, 0.88);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #cbd5e1;
-      font-size: clamp(9.8px, 1.08vw, 11px);
+    .btn-modal-accept {
+      padding: 9px 18px;
+      border-radius: 8px;
+      border: none;
+      background: var(--blue-600);
+      color: #ffffff;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: clamp(5px, 0.7vw, 7px);
-      transition: all 0.2s ease;
+      transition: background var(--transition);
     }
 
-    .btn-footer-support:hover {
-      border-color: #93c5fd;
-      color: #ffffff;
-      background: rgba(59, 130, 246, 0.16);
+    .btn-modal-accept:hover {
+      background: var(--navy-900);
     }
 
-    @media (max-width: 860px) {
-      body {
-        background-attachment: scroll;
+    /* =====================================================================
+       ACESSIBILIDADE E RESPONSIVIDADE
+       ===================================================================== */
+    button:focus-visible,
+    input:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--cyan-500);
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 900px) {
+      .split-layout {
+        grid-template-columns: 1fr;
       }
-      .login-stage {
-        max-width: clamp(320px, 88vw, 540px);
+
+      .visual-panel {
+        padding: 28px 22px;
         min-height: auto;
       }
-      .login-card-wrap {
-        height: auto;
+
+      .visual-content {
+        padding: 22px 0 10px;
+      }
+
+      .feature-pills {
+        display: none;
+      }
+
+      .visual-footer {
+        display: none;
+      }
+
+      .form-panel {
+        padding: 32px 20px 40px;
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .login-card-surface::before,
-      .module-pill .dot,
+      .geo-shape,
+      .panel-badge .dot,
+      .anim-in,
       .btn-spinner,
-      .btn-entrar::before,
+      .floating-group.shake,
       .feedback-msg.show,
-      .google-consent-error.show {
+      .lgpd-error.show {
         animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
       }
     }
   </style>
 </head>
 
 <body>
-  <div class="page-shell">
+  <div class="split-layout">
 
-    <!-- TOPO -->
-    <header class="top-navbar">
-      <div class="nav-brand-side">
-        <a href="index.html" class="brand-logo" title="ELLCA">
-          <img src="img/logo_ellca.png" alt="Logo ELLCA"
-               onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='inline-flex';" />
-          <span id="logoFallback" class="brand-fallback">🌀Ellca</span>
-        </a>
+    <!-- =================================================================
+         PAINEL ESQUERDO: VISUAL CORPORATIVO ESCURO
+         ================================================================= -->
+    <aside class="visual-panel" aria-label="Boas-vindas ao Portal Gerencial Ellca">
+      <!-- Formas geométricas abstratas animadas -->
+      <div class="geo-shape s1" aria-hidden="true"></div>
+      <div class="geo-shape s2" aria-hidden="true"></div>
+      <div class="geo-shape s3" aria-hidden="true"></div>
 
-        <span class="module-pill">
+      <div class="visual-top">
+        <span class="panel-badge">
           <span class="dot" aria-hidden="true"></span>
-          GOVERNANÇA EXECUTIVA • AUTENTICAÇÃO
+          Portal Gerencial • Ellca
         </span>
+
+        <a href="index.html" class="back-link">
+          <svg class="ico-svg" style="width:14px;height:14px;" viewBox="0 0 24 24" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          Voltar à capa
+        </a>
       </div>
 
-      <a href="index.html" class="top-nav-link">
-        <svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-        VOLTAR À CAPA
-      </a>
-    </header>
+      <div class="visual-content">
+        <p class="visual-kicker">Governança Executiva &amp; BI</p>
+        <h2 class="visual-title">
+          Inteligência operacional em um <span>único lugar</span>.
+        </h2>
+        <p class="visual-desc">
+          Bem-vindo ao ambiente corporativo da Ellca. Acesse painéis gerenciais, indicadores de desempenho e bases consolidadas com segurança e controle por alçada.
+        </p>
 
-    <!-- ÁREA CENTRAL -->
-    <main class="login-stage">
-      <section class="login-hero-side" aria-label="Informações do Portal Gerencial">
-        <div class="login-hero-top">
-          <div class="hero-kicker">
-            <svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            PORTAL GERENCIAL · ACESSO CORPORATIVO
-          </div>
-          <h1 class="hero-title">ACESSE SUA <span>CONTA</span></h1>
-          <p class="hero-desc">
-            Autentique-se para acessar painéis gerenciais, indicadores operacionais e bases consolidadas conforme sua alçada no Portal Gerencial Ellca.
-          </p>
-        </div>
-
-        <div class="hero-highlights">
-          <div class="highlight-box">
-            <svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.8s7.8-3.9 7.8-9.8V5.2L12 2.4 4.2 5.2V12c0 5.9 7.8 9.8 7.8 9.8z"/><circle cx="12" cy="10.2" r="2.4"/></svg>
+        <div class="feature-pills">
+          <div class="feature-pill">
             <strong>Governança por Alçada</strong>
-            <small>Permissões segmentadas por perfil e setor</small>
+            <small>Permissões segmentadas por perfil e setor.</small>
           </div>
-          <div class="highlight-box">
-            <svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15.8A9.5 9.5 0 1 1 8.2 3"/><path d="M21.5 12A9.5 9.5 0 0 0 12 2.5V12z"/></svg>
-            <strong>BI &amp; Indicadores</strong>
-            <small>Visão gerencial e acompanhamento de metas</small>
+          <div class="feature-pill">
+            <strong>Indicadores em Tempo Real</strong>
+            <small>Visão gerencial e acompanhamento de metas.</small>
           </div>
-          <div class="highlight-box">
-            <svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.2 2.5H6.2a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11.6a2 2 0 0 0 2-2V8z"/><polyline points="14.2 2.5 14.2 8 19.8 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+          <div class="feature-pill">
             <strong>Auditoria &amp; Bases</strong>
-            <small>Rastreabilidade de rotinas e planilhas</small>
+            <small>Rastreabilidade de rotinas e planilhas.</small>
           </div>
-          <div class="highlight-box">
-            <svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2.5 2.5 7.5 12 12.5 21.5 7.5 12 2.5"/><polyline points="2.5 16.8 12 21.5 21.5 16.8"/><polyline points="2.5 12.2 12 17 21.5 12.2"/></svg>
-            <strong>Liderança Executiva</strong>
-            <small>Jean • Arioston • Jhonattan</small>
+          <div class="feature-pill">
+            <strong>Conformidade LGPD</strong>
+            <small>Autenticação segura e consentimento auditado.</small>
           </div>
         </div>
-      </section>
+      </div>
 
-      <section class="login-card-wrap" aria-label="Formulário de autenticação">
-        <div class="login-card-surface">
-          <form class="login-card-body" id="loginForm" novalidate>
-            <div class="login-header-row">
-              <div>
-                <h2>IDENTIFICAÇÃO</h2>
-                <p>Informe seu e-mail e senha cadastrados ou use o Google</p>
-                <span class="role-badge" id="roleBadge">
-                  <span class="badge-dot" aria-hidden="true"></span>
-                  <span id="roleBadgeText">Perfil: Verificação automática</span>
-                </span>
-              </div>
-              <span class="user-avatar-ring" id="loginAvatarPreview" title="Iniciais do usuário">EL</span>
+      <div class="visual-footer">
+        <span>Sistema ELLCA <strong>v2.5.0</strong></span>
+        <span>Liderança: <strong>Jean • Arioston • Jhonattan</strong></span>
+      </div>
+    </aside>
+
+    <!-- =================================================================
+         PAINEL DIREITO: FORMULÁRIO DE ACESSO
+         ================================================================= -->
+    <main class="form-panel">
+      <div class="form-container">
+
+        <!-- Logotipo e badge de perfil -->
+        <div class="brand-header anim-in delay-1">
+          <a href="index.html" class="brand-logo" title="ELLCA">
+            <img
+              src="img/logo_ellca.png"
+              alt="Logo ELLCA"
+              onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='inline-flex';"
+            />
+            <span id="logoFallback" class="brand-fallback">ELL<span>CA</span></span>
+          </a>
+
+          <span class="role-badge" id="roleBadge">
+            <span id="roleBadgeText">Acesso Corporativo</span>
+          </span>
+        </div>
+
+        <!-- Título -->
+        <div class="form-heading anim-in delay-2">
+          <h1>Acesse sua conta</h1>
+          <p>Entre com seu e-mail corporativo e senha ou utilize sua conta Google.</p>
+        </div>
+
+        <!-- Formulário -->
+        <form id="loginForm" novalidate>
+          <!-- Alerta global -->
+          <div id="loginError" class="feedback-msg" role="alert" aria-live="polite"></div>
+
+          <!-- Campo E-mail com floating label -->
+          <div class="field-block anim-in delay-3">
+            <div class="floating-group" id="emailGroup">
+              <input
+                type="email"
+                id="username"
+                class="floating-input"
+                placeholder=" "
+                autocomplete="username"
+                required
+              />
+              <label for="username" class="floating-label">E-mail corporativo</label>
             </div>
+            <p class="field-error" id="emailError" role="alert"></p>
+          </div>
 
-            <div class="login-fields-group">
-              <div id="loginError" class="feedback-msg" role="alert">
-                <svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><circle cx="12" cy="17" r="0.7" fill="currentColor" stroke="none"/></svg>
-                <span>Credenciais inválidas. Verifique e-mail e senha.</span>
-              </div>
-
-              <div class="field-group">
-                <div class="field-label-row">
-                  <label class="field-label" for="username">E-mail Corporativo</label>
-                </div>
-                <div class="input-wrap">
-                  <svg class="ico-svg prefix-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                  <input
-                    type="email"
-                    id="username"
-                    class="form-input"
-                    placeholder="usuario@ellca2.com.br"
-                    autocomplete="username"
-                    required
-                  />
-                </div>
-              </div>
-
-              <div class="field-group">
-                <div class="field-label-row">
-                  <label class="field-label" for="password">Senha de Acesso</label>
-                  <div class="field-label-meta">
-                    <span class="caps-indicator" id="capsIndicator" aria-live="polite">
-                      <svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><polyline points="18 15 12 9 6 15"/><line x1="6" y1="19" x2="18" y2="19"/></svg>
-                      Caps Lock
-                    </span>
-                    <button type="button" class="forgot-pass-btn" id="forgotPassBtn">
-                      Esqueci minha senha
-                    </button>
-                  </div>
-                </div>
-                <div class="input-wrap">
-                  <svg class="ico-svg prefix-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="11" width="17" height="10.5" rx="2.2"/><path d="M7.5 11V7.2a4.5 4.5 0 0 1 9 0V11"/></svg>
-                  <input
-                    type="password"
-                    id="password"
-                    class="form-input"
-                    placeholder="Digite sua senha"
-                    autocomplete="current-password"
-                    required
-                  />
-                  <button type="button" class="toggle-pass-btn" id="togglePass" title="Mostrar ou ocultar senha" aria-label="Mostrar ou ocultar senha" aria-pressed="false">
-                    <svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <div class="login-actions-group">
-              <button type="submit" class="btn-entrar" id="submitLoginBtn">
-                <svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
-                <span>Entrar no Portal</span>
-              </button>
-
-              <div class="auth-divider">ou acesso federado (LGPD)</div>
-
-              <div class="lgpd-consent-box">
-                <label class="lgpd-label" for="lgpdConsent">
-                  <input type="checkbox" id="lgpdConsent" class="lgpd-checkbox" />
-                  <span>
-                    Li e concordo com os
-                    <button type="button" class="lgpd-link" data-doc="terms">Termos de Uso</button>
-                    e a
-                    <button type="button" class="lgpd-link" data-doc="privacy">Política de Privacidade</button>.
-                  </span>
-                </label>
-              </div>
-
+          <!-- Campo Senha com floating label + olho -->
+          <div class="field-block anim-in delay-4">
+            <div class="floating-group" id="passGroup">
+              <input
+                type="password"
+                id="password"
+                class="floating-input"
+                placeholder=" "
+                autocomplete="current-password"
+                required
+              />
+              <label for="password" class="floating-label">Senha</label>
               <button
                 type="button"
-                class="btn-google is-locked"
-                id="googleSignInBtn"
-                aria-disabled="true"
+                class="toggle-pass-btn"
+                id="togglePass"
+                title="Mostrar ou ocultar senha"
+                aria-label="Mostrar ou ocultar senha"
+                aria-pressed="false"
               >
-                <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
-                  <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
-                  <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
-                  <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
-                  <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+                <svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7-10-7-10-7z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
                 </svg>
-                <span>Continuar com o Google</span>
               </button>
-
-              <p class="google-consent-error" id="googleConsentError" role="alert">
-                Por favor, aceite os Termos de Uso e a Política de Privacidade para continuar.
-              </p>
-
-              <p class="privacy-notice">
-                Ao continuar, coletaremos apenas seu nome, e-mail e foto de perfil do Google para identificação na plataforma, conforme a LGPD.
-              </p>
             </div>
-          </form>
+            <p class="field-error" id="passError" role="alert"></p>
+          </div>
+
+          <!-- Caps Lock + Esqueci minha senha -->
+          <div class="field-meta-row anim-in delay-4">
+            <span class="caps-indicator" id="capsIndicator" aria-live="polite">
+              <svg class="ico-svg" style="width:14px;height:14px;" viewBox="0 0 24 24" aria-hidden="true">
+                <polyline points="18 15 12 9 6 15"></polyline>
+                <line x1="6" y1="19" x2="18" y2="19"></line>
+              </svg>
+              Caps Lock ativado
+            </span>
+            <button type="button" class="forgot-pass-btn" id="forgotPassBtn">
+              Esqueci minha senha
+            </button>
+          </div>
+
+          <!-- Aceite LGPD / Termos de Uso -->
+          <div class="lgpd-box anim-in delay-5">
+            <label class="lgpd-label" for="lgpdConsent">
+              <input type="checkbox" id="lgpdConsent" class="lgpd-checkbox" />
+              <span>
+                Li e concordo com os
+                <button type="button" class="lgpd-link" data-doc="terms">Termos de Uso</button>
+                e a
+                <button type="button" class="lgpd-link" data-doc="privacy">Política de Privacidade (LGPD)</button>.
+              </span>
+            </label>
+            <p class="lgpd-error" id="googleConsentError" role="alert">
+              Por favor, aceite os Termos de Uso e a Política de Privacidade para continuar.
+            </p>
+          </div>
+
+          <!-- Botão principal Entrar -->
+          <div class="anim-in delay-5">
+            <button type="submit" class="btn-primary" id="submitLoginBtn">
+              <span>Entrar</span>
+            </button>
+          </div>
+
+          <!-- Divisor -->
+          <div class="divider anim-in delay-6">ou</div>
+
+          <!-- Botão secundário Google -->
+          <div class="anim-in delay-6">
+            <button
+              type="button"
+              class="btn-google is-locked"
+              id="googleSignInBtn"
+              aria-disabled="true"
+            >
+              <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+                <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+                <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+                <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+              </svg>
+              <span>Continuar com Google</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Rodapé / Suporte -->
+        <div class="form-footer anim-in delay-6">
+          <span>© 2026 Ellca • Nível Gerencial</span>
+          <button type="button" class="support-btn" id="btnSupport">
+            <svg class="ico-svg" style="width:14px;height:14px;" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3.2 18v-6a8.8 8.8 0 0 1 17.6 0v6"></path>
+              <path d="M20.8 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3.2 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3.2z"></path>
+            </svg>
+            Suporte BI/TI
+          </button>
+
+          <div class="support-info" id="supportInfo">
+            <span>Rodrigo.lopes@ellca2.com.br</span>
+            <button type="button" class="copy-mail-btn" id="btnCopySupport">Copiar</button>
+          </div>
         </div>
-      </section>
+
+      </div>
     </main>
-
-    <!-- RODAPÉ -->
-    <footer class="ellca-official-footer">
-      <div class="footer-system-text">
-        <span>
-          <svg class="ico-svg" style="color:#64748b;" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.8s7.8-3.9 7.8-9.8V5.2L12 2.4 4.2 5.2V12c0 5.9 7.8 9.8 7.8 9.8z"/></svg>
-          Sistema ELLCA <strong>v2.5.0</strong>
-        </span>
-        <span>•</span>
-        <span>Nível: <strong>Gerencial</strong></span>
-      </div>
-
-      <div class="support-wrap">
-        <span class="support-info" id="supportInfo">
-          <span>Suporte BI/TI: Rodrigo.lopes@ellca2.com.br</span>
-          <button type="button" class="copy-mail-btn" id="btnCopySupport">Copiar</button>
-        </span>
-        <button type="button" class="btn-footer-support" id="btnSupport">
-          <svg class="ico-svg" style="color:#60a5fa;" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.2 18v-6a8.8 8.8 0 0 1 17.6 0v6"/><path d="M20.8 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3.2 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3.2z"/></svg>
-          Suporte
-        </button>
-      </div>
-    </footer>
-
   </div>
 
-  <!-- MODAL LGPD -->
+  <!-- =================================================================
+       MODAL DE TERMOS / POLÍTICA DE PRIVACIDADE (LGPD)
+       ================================================================= -->
   <div class="lgpd-modal-backdrop" id="lgpdModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="lgpdModalTitle">
     <div class="lgpd-modal">
       <div class="lgpd-modal-header">
@@ -1283,11 +1262,14 @@
       </div>
       <div class="lgpd-modal-body" id="lgpdModalBody"></div>
       <div class="lgpd-modal-footer">
-        <button type="button" class="btn-footer-support" id="acceptFromModalBtn">Aceitar e Fechar</button>
+        <button type="button" class="btn-modal-accept" id="acceptFromModalBtn">Aceitar e Fechar</button>
       </div>
     </div>
   </div>
 
+  <!-- =================================================================
+       LÓGICA DE AUTENTICAÇÃO (SUPABASE + PERMISSÕES + UI)
+       ================================================================= -->
   <script type="module">
     import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
@@ -1296,12 +1278,12 @@
     const EMAIL_SUPORTE = 'Rodrigo.lopes@ellca2.com.br';
     const TERMS_VERSION = 'v1.0';
 
-    // Configurado com o projeto portal-ellca no Supabase
+    // Projeto portal-ellca no Supabase
     const SUPABASE_URL = 'https://xfllkbwrkvavfunigtjp.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_pd7DN32VUV7Xsm_b0pxzWQ_4TnV8yqn';
     const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    // E-mails com acesso gerencial direto (ajuste conforme necessário)
+    // E-mails com acesso gerencial direto
     const EMAILS_GERENCIAIS_OAUTH = new Set([
       'rodrigo.investimentos14@gmail.com',
       'rodrigo.lopes@ellca2.com.br'
@@ -1328,25 +1310,24 @@
 
     const SVG_EYE_OPEN = '<svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>';
     const SVG_EYE_CLOSED = '<svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.9 17.9A10 10 0 0 1 12 20c-6.8 0-10.5-8-10.5-8a18 18 0 0 1 4.9-5.8M9.9 4.3A9 9 0 0 1 12 4c6.8 0 10.5 8 10.5 8a18 18 0 0 1-2.1 3.1m-6.6-1a3 3 0 1 1-4.2-4.2"/><line x1="2" y1="2" x2="22" y2="22"/></svg>';
-    const SVG_SUBMIT_IDLE = '<svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg><span>Entrar no Portal</span>';
-    const SVG_SUBMIT_LOADING = '<span class="btn-spinner" aria-hidden="true"></span><span>Validando...</span>';
-    const SVG_ALERT = '<svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><circle cx="12" cy="17" r="0.7" fill="currentColor" stroke="none"/></svg>';
-    const SVG_OK = '<svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><polyline points="8.5 12.2 11 14.7 16 9.7"/></svg>';
+    const SVG_ALERT = '<svg class="ico-svg" style="width:16px;height:16px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><circle cx="12" cy="17" r="0.8" fill="currentColor" stroke="none"/></svg>';
+    const SVG_OK = '<svg class="ico-svg" style="width:16px;height:16px;" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><polyline points="8.5 12.2 11 14.7 16 9.7"/></svg>';
 
+    // Referências de DOM
     const form = document.getElementById('loginForm');
     const errorBox = document.getElementById('loginError');
-    const togglePassBtn = document.getElementById('togglePass');
-    const forgotPassBtn = document.getElementById('forgotPassBtn');
+    const emailGroup = document.getElementById('emailGroup');
+    const passGroup = document.getElementById('passGroup');
+    const emailError = document.getElementById('emailError');
+    const passError = document.getElementById('passError');
     const userInput = document.getElementById('username');
     const passInput = document.getElementById('password');
+    const togglePassBtn = document.getElementById('togglePass');
+    const forgotPassBtn = document.getElementById('forgotPassBtn');
     const capsIndicator = document.getElementById('capsIndicator');
     const submitBtn = document.getElementById('submitLoginBtn');
-    const avatarPreview = document.getElementById('loginAvatarPreview');
     const roleBadge = document.getElementById('roleBadge');
     const roleBadgeText = document.getElementById('roleBadgeText');
-    const btnSupport = document.getElementById('btnSupport');
-    const supportInfo = document.getElementById('supportInfo');
-    const btnCopySupport = document.getElementById('btnCopySupport');
 
     const lgpdCheckbox = document.getElementById('lgpdConsent');
     const googleBtn = document.getElementById('googleSignInBtn');
@@ -1357,8 +1338,13 @@
     const closeModalBtn = document.getElementById('closeLgpdModal');
     const acceptFromModalBtn = document.getElementById('acceptFromModalBtn');
 
+    const btnSupport = document.getElementById('btnSupport');
+    const supportInfo = document.getElementById('supportInfo');
+    const btnCopySupport = document.getElementById('btnCopySupport');
+
     let redirecionandoSessao = false;
 
+    // Helpers de UI e validação
     function normalizarChave(texto) {
       return String(texto || '')
         .trim()
@@ -1368,26 +1354,30 @@
         .replace(/\s+/g, '_');
     }
 
+    function emailValido(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+    }
+
+    function dispararErroCampo(groupEl, errorEl, mensagem) {
+      groupEl.classList.add('is-invalid');
+      groupEl.classList.remove('shake');
+      void groupEl.offsetWidth; // força reflow para repetir a animação
+      groupEl.classList.add('shake');
+      errorEl.textContent = mensagem;
+      errorEl.classList.add('show');
+    }
+
+    function limparErroCampo(groupEl, errorEl) {
+      groupEl.classList.remove('is-invalid', 'shake');
+      errorEl.textContent = '';
+      errorEl.classList.remove('show');
+    }
+
     function definirBadgePerfil(estado, texto) {
       roleBadge.classList.remove('gerencial', 'setorial');
       if (estado === 'gerencial') roleBadge.classList.add('gerencial');
       if (estado === 'setorial') roleBadge.classList.add('setorial');
       roleBadgeText.textContent = texto;
-    }
-
-    function atualizarAvatarPreview() {
-      const digitado = userInput.value.trim().toLowerCase();
-      if (!digitado) {
-        avatarPreview.textContent = 'EL';
-        definirBadgePerfil('padrao', 'Perfil: Verificação automática');
-        return;
-      }
-
-      const prefixo = digitado.split('@')[0].replace(/[._-]+/g, ' ').trim();
-      const palavras = prefixo.split(/\s+/).filter(Boolean);
-      avatarPreview.textContent = palavras.length >= 2
-        ? (palavras[0][0] + palavras[palavras.length - 1][0]).toUpperCase()
-        : (prefixo.slice(0, 2).toUpperCase() || 'EL');
     }
 
     function exibirFeedback(mensagem, tipo = 'error') {
@@ -1406,6 +1396,13 @@
     function atualizarCapsLock(e) {
       if (!capsIndicator || typeof e.getModifierState !== 'function') return;
       capsIndicator.classList.toggle('show', e.getModifierState('CapsLock'));
+    }
+
+    function setLoadingSubmit(loading) {
+      submitBtn.disabled = loading;
+      submitBtn.innerHTML = loading
+        ? '<span class="btn-spinner" aria-hidden="true"></span><span>Entrando...</span>'
+        : '<span>Entrar</span>';
     }
 
     function syncGoogleConsentState() {
@@ -1429,6 +1426,7 @@
       return auditPayload;
     }
 
+    // Gravação da sessão do portal
     function gravarSessaoPortal({ nome, email, nivel, navbar, cards, provider, userId }) {
       const nivelNormalizado = normalizarChave(nivel || 'operacional') === 'gerencial'
         ? 'gerencial'
@@ -1539,8 +1537,7 @@
       const temHashAuth = /access_token=|refresh_token=|error_description=|provider_token=/i.test(window.location.hash);
       const temQueryCode = /[?&](code|error)=/i.test(window.location.search);
       if (temHashAuth || temQueryCode) {
-        const urlLimpa = window.location.pathname;
-        window.history.replaceState({}, document.title, urlLimpa);
+        window.history.replaceState({}, document.title, window.location.pathname);
       }
     }
 
@@ -1548,13 +1545,13 @@
       if (!session || !session.user || redirecionandoSessao) return;
 
       redirecionandoSessao = true;
-      definirBadgePerfil('padrao', 'Perfil: Sincronizando sessão...');
+      definirBadgePerfil('padrao', 'Sincronizando...');
 
       const perfil = await resolverPerfilSupabase(session.user, provider);
       if (!perfil.autorizado) {
         redirecionandoSessao = false;
         await supabase.auth.signOut({ scope: 'local' });
-        definirBadgePerfil('padrao', 'Perfil: Verificação automática');
+        definirBadgePerfil('padrao', 'Acesso Corporativo');
         exibirFeedback(perfil.motivo || 'Acesso não autorizado para esta conta.', 'error');
         return;
       }
@@ -1571,15 +1568,14 @@
 
       definirBadgePerfil(
         perfil.nivel === 'gerencial' ? 'gerencial' : 'setorial',
-        perfil.nivel === 'gerencial'
-          ? 'Alçada: Gerencial / Acesso Global'
-          : 'Alçada: Setorial / Operacional'
+        perfil.nivel === 'gerencial' ? 'Gerencial' : 'Operacional'
       );
 
       limparHashCallback();
       window.location.replace('home/home.html');
     }
 
+    // Modal LGPD
     function openLgpdModal(docKey) {
       const doc = LGPD_DOCS[docKey] || LGPD_DOCS.terms;
       modalTitle.textContent = doc.title;
@@ -1609,6 +1605,7 @@
     lgpdCheckbox.addEventListener('change', syncGoogleConsentState);
     syncGoogleConsentState();
 
+    // Login com Google (OAuth Supabase)
     googleBtn.addEventListener('click', async () => {
       if (!lgpdCheckbox.checked) {
         googleConsentError.classList.remove('show');
@@ -1632,37 +1629,37 @@
       }
     });
 
-    // Esqueci minha senha -> envia link de redefinição via Supabase Auth
+    // Esqueci minha senha
     forgotPassBtn.addEventListener('click', async () => {
       esconderFeedback();
       const emailDigitado = userInput.value.trim().toLowerCase();
-      if (!emailDigitado) {
-        exibirFeedback('Digite seu e-mail corporativo acima para redefinir a senha.', 'error');
+
+      if (!emailDigitado || !emailValido(emailDigitado)) {
+        dispararErroCampo(emailGroup, emailError, 'Informe um e-mail corporativo válido para redefinir a senha.');
         userInput.focus();
         return;
       }
 
+      limparErroCampo(emailGroup, emailError);
       forgotPassBtn.disabled = true;
       const textoOriginal = forgotPassBtn.textContent;
       forgotPassBtn.textContent = 'Enviando...';
 
       try {
         const redirectTo = new URL('reset-password.html', window.location.href).href;
-        const { error } = await supabase.auth.resetPasswordForEmail(emailDigitado, {
-          redirectTo
-        });
+        const { error } = await supabase.auth.resetPasswordForEmail(emailDigitado, { redirectTo });
 
         if (error) {
-          exibirFeedback('Não foi possível enviar o link de redefinição: ' + error.message, 'error');
+          exibirFeedback('Não foi possível enviar o link: ' + error.message, 'error');
           return;
         }
 
         exibirFeedback(
-          `Enviamos um link de redefinição para ${emailDigitado}. Verifique sua caixa de entrada e spam.`,
+          `Link de redefinição enviado para ${emailDigitado}. Verifique sua caixa de entrada e spam.`,
           'success'
         );
       } catch (err) {
-        console.error('Erro ao solicitar redefinição de senha:', err);
+        console.error('Erro ao solicitar redefinição:', err);
         exibirFeedback('Erro ao comunicar com o serviço de recuperação de senha.', 'error');
       } finally {
         forgotPassBtn.disabled = false;
@@ -1670,22 +1667,20 @@
       }
     });
 
-    // Escuta retorno/mudanças de sessão do Supabase (respeita logout manual)
+    // Monitoramento de sessão Supabase
     supabase.auth.onAuthStateChange(async (event, session) => {
       if (event === 'PASSWORD_RECOVERY') {
         window.location.replace(new URL('reset-password.html', window.location.href).href);
         return;
       }
-      if (sessionStorage.getItem('ellca_logout_manual') === '1') {
-        return;
-      }
+      if (sessionStorage.getItem('ellca_logout_manual') === '1') return;
       if ((event === 'SIGNED_IN' || event === 'INITIAL_SESSION') && session?.user) {
         const provider = session.user.app_metadata?.provider || 'google';
         await processarSessaoSupabase(session, provider);
       }
     });
 
-    // Verifica sessão existente ao abrir login.html (respeita logout manual)
+    // Verifica sessão existente ao carregar a página
     try {
       if (sessionStorage.getItem('ellca_logout_manual') !== '1') {
         const { data: { session } } = await supabase.auth.getSession();
@@ -1698,13 +1693,15 @@
       console.warn('Falha ao verificar sessão inicial do Supabase:', err);
     }
 
+    // Eventos de interação nos inputs
     userInput.addEventListener('input', () => {
       esconderFeedback();
-      atualizarAvatarPreview();
+      limparErroCampo(emailGroup, emailError);
     });
 
     passInput.addEventListener('input', () => {
       esconderFeedback();
+      limparErroCampo(passGroup, passError);
     });
 
     passInput.addEventListener('keydown', atualizarCapsLock);
@@ -1718,6 +1715,7 @@
       togglePassBtn.innerHTML = isPass ? SVG_EYE_CLOSED : SVG_EYE_OPEN;
     });
 
+    // Suporte BI/TI
     btnSupport.addEventListener('click', () => {
       supportInfo.classList.toggle('show');
     });
@@ -1725,31 +1723,41 @@
     btnCopySupport.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(EMAIL_SUPORTE);
-        btnCopySupport.textContent = 'Copiado';
-        setTimeout(() => {
-          btnCopySupport.textContent = 'Copiar';
-        }, 1800);
+        btnCopySupport.textContent = 'Copiado!';
+        setTimeout(() => { btnCopySupport.textContent = 'Copiar'; }, 1800);
       } catch (_) {
         btnCopySupport.textContent = EMAIL_SUPORTE;
       }
     });
 
-    // Login com E-mail e Senha via Supabase Auth (sem enviar senha para a planilha)
+    // Submissão do formulário com validação + shake + loading spinner
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       esconderFeedback();
+      limparErroCampo(emailGroup, emailError);
+      limparErroCampo(passGroup, passError);
 
       const emailDigitado = userInput.value.trim().toLowerCase();
       const senhaDigitada = passInput.value;
+      let invalido = false;
 
-      if (!emailDigitado || !senhaDigitada) {
-        exibirFeedback('Informe seu e-mail corporativo e senha para entrar.', 'error');
-        return;
+      if (!emailDigitado) {
+        dispararErroCampo(emailGroup, emailError, 'Informe seu e-mail corporativo.');
+        invalido = true;
+      } else if (!emailValido(emailDigitado)) {
+        dispararErroCampo(emailGroup, emailError, 'Digite um endereço de e-mail válido.');
+        invalido = true;
       }
 
-      submitBtn.disabled = true;
-      submitBtn.innerHTML = SVG_SUBMIT_LOADING;
-      definirBadgePerfil('padrao', 'Perfil: Validando credenciais...');
+      if (!senhaDigitada) {
+        dispararErroCampo(passGroup, passError, 'Digite sua senha de acesso.');
+        invalido = true;
+      }
+
+      if (invalido) return;
+
+      setLoadingSubmit(true);
+      definirBadgePerfil('padrao', 'Validando...');
 
       try {
         sessionStorage.removeItem('ellca_logout_manual');
@@ -1760,8 +1768,9 @@
         });
 
         if (error || !data?.session?.user) {
-          definirBadgePerfil('padrao', 'Perfil: Verificação automática');
+          definirBadgePerfil('padrao', 'Acesso Corporativo');
           exibirFeedback('E-mail ou senha inválidos. Verifique suas credenciais.', 'error');
+          dispararErroCampo(passGroup, passError, '');
           passInput.value = '';
           passInput.focus();
           return;
@@ -1770,11 +1779,10 @@
         await processarSessaoSupabase(data.session, 'supabase_email');
       } catch (err) {
         console.error('Erro ao autenticar no Supabase:', err);
-        definirBadgePerfil('padrao', 'Perfil: Verificação automática');
+        definirBadgePerfil('padrao', 'Acesso Corporativo');
         exibirFeedback('Não foi possível validar sua conta agora. Tente novamente.', 'error');
       } finally {
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = SVG_SUBMIT_IDLE;
+        setLoadingSubmit(false);
       }
     });
   </script>

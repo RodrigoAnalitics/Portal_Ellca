@@ -42,7 +42,7 @@
       --success-border: #99f6e4;
 
       --radius-lg: 18px;
-      --radius-md: 12px;
+      --radius-md: 11px;
       --radius-sm: 8px;
       --transition: 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -65,7 +65,7 @@
       background-color: var(--bg-right);
       color: var(--text-main);
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
+      overflow: hidden; /* Sem scroll vertical no desktop */
     }
 
     .ico-svg {
@@ -85,7 +85,7 @@
     @keyframes fadeSlideUp {
       from {
         opacity: 0;
-        transform: translateY(18px);
+        transform: translateY(16px);
       }
       to {
         opacity: 1;
@@ -95,17 +95,17 @@
 
     @keyframes floatShapeA {
       0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
-      50% { transform: translate(22px, -28px) rotate(12deg) scale(1.06); }
+      50% { transform: translate(22px, -24px) rotate(12deg) scale(1.06); }
     }
 
     @keyframes floatShapeB {
       0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
-      50% { transform: translate(-26px, 24px) rotate(-14deg) scale(1.08); }
+      50% { transform: translate(-24px, 22px) rotate(-14deg) scale(1.08); }
     }
 
     @keyframes floatShapeC {
       0%, 100% { transform: translateY(0) rotate(45deg); }
-      50% { transform: translateY(-18px) rotate(53deg); }
+      50% { transform: translateY(-16px) rotate(53deg); }
     }
 
     @keyframes pulseDot {
@@ -126,13 +126,14 @@
     }
 
     /* =====================================================================
-       LAYOUT SPLIT-SCREEN
+       LAYOUT SPLIT-SCREEN (100% DA VIEWPORT)
        ===================================================================== */
     .split-layout {
       display: grid;
       grid-template-columns: 1.05fr 1fr;
-      min-height: 100vh;
-      min-height: 100dvh;
+      height: 100vh;
+      height: 100dvh;
+      width: 100%;
     }
 
     /* ----------------- PAINEL ESQUERDO (ESCURO + FORMAS) ----------------- */
@@ -140,7 +141,7 @@
       position: relative;
       background: linear-gradient(155deg, var(--navy-950) 0%, var(--navy-900) 52%, var(--navy-800) 100%);
       color: #f8fafc;
-      padding: clamp(28px, 5vw, 56px);
+      padding: clamp(20px, 3.6vh, 40px) clamp(24px, 3.8vw, 48px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -170,8 +171,8 @@
     }
 
     .geo-shape.s1 {
-      width: 340px;
-      height: 340px;
+      width: 320px;
+      height: 320px;
       top: -90px;
       right: -80px;
       border-radius: 50%;
@@ -181,8 +182,8 @@
     }
 
     .geo-shape.s2 {
-      width: 280px;
-      height: 280px;
+      width: 260px;
+      height: 260px;
       bottom: -70px;
       left: -70px;
       border-radius: 36px;
@@ -192,8 +193,8 @@
     }
 
     .geo-shape.s3 {
-      width: 110px;
-      height: 110px;
+      width: 100px;
+      height: 100px;
       top: 46%;
       right: 12%;
       border-radius: 22px;
@@ -220,7 +221,7 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 14px;
+      padding: 5px 13px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(148, 163, 184, 0.22);
@@ -249,7 +250,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 12px;
+      padding: 5px 12px;
       border-radius: 999px;
       border: 1px solid rgba(148, 163, 184, 0.22);
       background: rgba(255, 255, 255, 0.04);
@@ -265,26 +266,26 @@
     .visual-content {
       max-width: 500px;
       margin: auto 0;
-      padding: 36px 0;
+      padding: clamp(12px, 2.5vh, 28px) 0;
     }
 
     .visual-kicker {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       letter-spacing: 1.2px;
       text-transform: uppercase;
       color: var(--cyan-400);
-      margin-bottom: 14px;
+      margin-bottom: clamp(8px, 1.4vh, 12px);
     }
 
     .visual-title {
       font-family: 'Poppins', sans-serif;
-      font-size: clamp(28px, 3.2vw, 42px);
+      font-size: clamp(26px, 3vw, 38px);
       font-weight: 700;
-      line-height: 1.18;
+      line-height: 1.16;
       letter-spacing: -0.02em;
       color: #ffffff;
-      margin-bottom: 18px;
+      margin-bottom: clamp(10px, 1.8vh, 16px);
     }
 
     .visual-title span {
@@ -295,20 +296,20 @@
     }
 
     .visual-desc {
-      font-size: 15px;
-      line-height: 1.68;
+      font-size: clamp(13px, 1.25vw, 14.5px);
+      line-height: 1.6;
       color: #cbd5e1;
-      margin-bottom: 30px;
+      margin-bottom: clamp(16px, 2.8vh, 26px);
     }
 
     .feature-pills {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+      gap: clamp(8px, 1.2vh, 12px);
     }
 
     .feature-pill {
-      padding: 13px 14px;
+      padding: clamp(10px, 1.5vh, 13px) 13px;
       border-radius: 12px;
       background: rgba(255, 255, 255, 0.045);
       border: 1px solid rgba(148, 163, 184, 0.16);
@@ -323,7 +324,7 @@
 
     .feature-pill strong {
       display: block;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       color: #f8fafc;
       margin-bottom: 2px;
@@ -331,9 +332,9 @@
 
     .feature-pill small {
       display: block;
-      font-size: 11px;
+      font-size: 10.5px;
       color: #94a3b8;
-      line-height: 1.4;
+      line-height: 1.35;
     }
 
     .visual-footer {
@@ -342,10 +343,10 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 10px;
-      font-size: 12px;
+      font-size: 11.5px;
       color: #94a3b8;
       border-top: 1px solid rgba(148, 163, 184, 0.14);
-      padding-top: 18px;
+      padding-top: clamp(10px, 1.8vh, 16px);
     }
 
     .visual-footer strong {
@@ -360,26 +361,27 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      padding: clamp(28px, 4vw, 52px) clamp(20px, 4vw, 48px);
+      padding: clamp(16px, 2.6vh, 32px) clamp(20px, 4vw, 44px);
       position: relative;
+      height: 100%;
     }
 
     .form-container {
       width: 100%;
-      max-width: 420px;
+      max-width: 410px;
     }
 
     /* Animação escalonada de entrada (fade-in + slide-up) */
     .anim-in {
       opacity: 0;
-      animation: fadeSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-    .delay-1 { animation-delay: 0.05s; }
-    .delay-2 { animation-delay: 0.12s; }
-    .delay-3 { animation-delay: 0.19s; }
-    .delay-4 { animation-delay: 0.26s; }
-    .delay-5 { animation-delay: 0.33s; }
-    .delay-6 { animation-delay: 0.40s; }
+    .delay-1 { animation-delay: 0.04s; }
+    .delay-2 { animation-delay: 0.10s; }
+    .delay-3 { animation-delay: 0.16s; }
+    .delay-4 { animation-delay: 0.22s; }
+    .delay-5 { animation-delay: 0.28s; }
+    .delay-6 { animation-delay: 0.34s; }
 
     /* Logotipo no topo do formulário */
     .brand-header {
@@ -387,7 +389,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 24px;
+      margin-bottom: clamp(12px, 2vh, 20px);
     }
 
     .brand-logo {
@@ -398,7 +400,7 @@
     }
 
     .brand-logo img {
-      height: 36px;
+      height: clamp(30px, 4.2vh, 38px);
       width: auto;
       max-width: 155px;
       object-fit: contain;
@@ -424,7 +426,7 @@
       gap: 6px;
       padding: 4px 10px;
       border-radius: 999px;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 600;
       background: #eff6ff;
       color: var(--blue-600);
@@ -445,38 +447,38 @@
     }
 
     .form-heading {
-      margin-bottom: 22px;
+      margin-bottom: clamp(12px, 2vh, 18px);
     }
 
     .form-heading h1 {
       font-family: 'Poppins', sans-serif;
-      font-size: clamp(24px, 2.4vw, 28px);
+      font-size: clamp(22px, 2.2vw, 26px);
       font-weight: 700;
       color: var(--navy-950);
       letter-spacing: -0.02em;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .form-heading p {
-      font-size: 13.5px;
+      font-size: 13px;
       color: var(--text-muted);
-      line-height: 1.5;
+      line-height: 1.45;
     }
 
     /* Mensagem de feedback global (erro / sucesso) */
     .feedback-msg {
       display: none;
       align-items: center;
-      gap: 10px;
-      padding: 11px 14px;
+      gap: 9px;
+      padding: 9px 12px;
       border-radius: var(--radius-sm);
       background: var(--error-bg);
       border: 1px solid var(--error-border);
       color: var(--error);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 500;
-      line-height: 1.4;
-      margin-bottom: 16px;
+      line-height: 1.35;
+      margin-bottom: 12px;
     }
 
     .feedback-msg.is-success {
@@ -498,7 +500,7 @@
        INPUTS COM FLOATING LABELS
        ===================================================================== */
     .field-block {
-      margin-bottom: 16px;
+      margin-bottom: clamp(10px, 1.6vh, 14px);
     }
 
     .floating-group {
@@ -513,13 +515,13 @@
 
     .floating-input {
       width: 100%;
-      height: 52px;
-      padding: 18px 44px 4px 14px;
+      height: clamp(46px, 6.2vh, 50px);
+      padding: 16px 42px 3px 14px;
       border-radius: var(--radius-md);
       border: 1.5px solid var(--border);
       background: var(--surface);
       color: var(--text-main);
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 500;
       outline: none;
       transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
@@ -531,12 +533,12 @@
 
     .floating-input:focus {
       border-color: var(--blue-500);
-      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+      box-shadow: 0 0 0 3.5px rgba(37, 99, 235, 0.12);
     }
 
     .floating-group.is-invalid .floating-input {
       border-color: var(--error);
-      box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.1);
+      box-shadow: 0 0 0 3.5px rgba(220, 38, 38, 0.1);
     }
 
     .floating-label {
@@ -544,7 +546,7 @@
       left: 14px;
       top: 50%;
       transform: translateY(-50%);
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--text-muted);
       pointer-events: none;
       transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
@@ -554,9 +556,9 @@
     /* Sobe a label quando focado ou preenchido */
     .floating-input:focus + .floating-label,
     .floating-input:not(:placeholder-shown) + .floating-label {
-      top: 12px;
+      top: 9px;
       transform: translateY(0);
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 600;
       color: var(--blue-500);
       letter-spacing: 0.2px;
@@ -573,10 +575,10 @@
 
     .field-error {
       display: none;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 500;
       color: var(--error);
-      margin-top: 5px;
+      margin-top: 4px;
       padding-left: 4px;
     }
 
@@ -587,8 +589,8 @@
     .toggle-pass-btn {
       position: absolute;
       right: 8px;
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border: none;
       background: transparent;
       color: #64748b;
@@ -611,8 +613,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin: -6px 0 16px;
-      min-height: 20px;
+      margin: -4px 0 clamp(10px, 1.6vh, 14px);
+      min-height: 18px;
     }
 
     .caps-indicator {
@@ -632,7 +634,7 @@
       margin-left: auto;
       background: none;
       border: none;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       color: var(--blue-500);
       cursor: pointer;
@@ -652,23 +654,23 @@
 
     /* Checkbox LGPD */
     .lgpd-box {
-      margin-bottom: 18px;
+      margin-bottom: clamp(12px, 1.8vh, 16px);
     }
 
     .lgpd-label {
       display: flex;
       align-items: flex-start;
-      gap: 10px;
-      font-size: 12px;
-      line-height: 1.45;
+      gap: 9px;
+      font-size: 11.5px;
+      line-height: 1.4;
       color: #475569;
       cursor: pointer;
       user-select: none;
     }
 
     .lgpd-checkbox {
-      width: 17px;
-      height: 17px;
+      width: 16px;
+      height: 16px;
       margin-top: 1px;
       accent-color: var(--blue-500);
       cursor: pointer;
@@ -693,11 +695,11 @@
 
     .lgpd-error {
       display: none;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 500;
       color: var(--error);
-      margin-top: 6px;
-      padding-left: 27px;
+      margin-top: 5px;
+      padding-left: 25px;
     }
 
     .lgpd-error.show {
@@ -712,13 +714,13 @@
       position: relative;
       overflow: hidden;
       width: 100%;
-      height: 48px;
+      height: clamp(42px, 5.8vh, 46px);
       border: none;
       border-radius: var(--radius-md);
       background: linear-gradient(135deg, var(--blue-600) 0%, var(--blue-500) 55%, var(--cyan-500) 100%);
       color: #ffffff;
       font-family: 'Poppins', sans-serif;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       letter-spacing: 0.2px;
       cursor: pointer;
@@ -726,7 +728,7 @@
       align-items: center;
       justify-content: center;
       gap: 9px;
-      box-shadow: 0 8px 22px rgba(37, 99, 235, 0.26);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.24);
       transition: transform var(--transition), box-shadow var(--transition), filter var(--transition);
     }
 
@@ -743,7 +745,7 @@
 
     .btn-primary:hover:not(:disabled) {
       transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(37, 99, 235, 0.36);
+      box-shadow: 0 12px 26px rgba(37, 99, 235, 0.34);
       filter: brightness(1.04);
     }
 
@@ -761,8 +763,8 @@
     }
 
     .btn-spinner {
-      width: 17px;
-      height: 17px;
+      width: 16px;
+      height: 16px;
       border-radius: 50%;
       border: 2.5px solid rgba(255, 255, 255, 0.35);
       border-top-color: #ffffff;
@@ -774,9 +776,9 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      margin: 18px 0;
+      margin: clamp(10px, 1.8vh, 16px) 0;
       color: #94a3b8;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 500;
       text-transform: uppercase;
       letter-spacing: 0.6px;
@@ -792,13 +794,13 @@
 
     .btn-google {
       width: 100%;
-      height: 46px;
+      height: clamp(41px, 5.5vh, 45px);
       padding: 0 16px;
       border-radius: var(--radius-md);
       border: 1.5px solid var(--border);
       background: #ffffff;
       color: var(--text-main);
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
@@ -821,15 +823,15 @@
 
     /* Rodapé de suporte no formulário */
     .form-footer {
-      margin-top: 24px;
-      padding-top: 16px;
+      margin-top: clamp(12px, 2.2vh, 20px);
+      padding-top: clamp(10px, 1.6vh, 14px);
       border-top: 1px solid var(--border-soft);
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--text-muted);
     }
 
@@ -837,7 +839,7 @@
       background: none;
       border: none;
       color: var(--blue-600);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
@@ -852,12 +854,12 @@
     .support-info {
       display: none;
       width: 100%;
-      margin-top: 6px;
-      padding: 8px 12px;
+      margin-top: 4px;
+      padding: 6px 10px;
       border-radius: 8px;
       background: #f1f5f9;
       color: var(--navy-900);
-      font-size: 11.5px;
+      font-size: 11px;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
@@ -872,8 +874,8 @@
       border: 1px solid var(--border);
       color: var(--navy-900);
       border-radius: 6px;
-      padding: 3px 9px;
-      font-size: 10.5px;
+      padding: 2px 8px;
+      font-size: 10px;
       font-weight: 600;
       cursor: pointer;
       transition: all var(--transition);
@@ -989,29 +991,32 @@
     }
 
     @media (max-width: 900px) {
+      body {
+        overflow-y: auto; /* Libera scroll apenas no mobile/tablet */
+      }
+
       .split-layout {
         grid-template-columns: 1fr;
+        height: auto;
+        min-height: 100dvh;
       }
 
       .visual-panel {
-        padding: 28px 22px;
-        min-height: auto;
+        padding: 24px 20px;
       }
 
       .visual-content {
-        padding: 22px 0 10px;
+        padding: 18px 0 6px;
       }
 
-      .feature-pills {
-        display: none;
-      }
-
+      .feature-pills,
       .visual-footer {
         display: none;
       }
 
       .form-panel {
-        padding: 32px 20px 40px;
+        height: auto;
+        padding: 28px 20px 36px;
       }
     }
 
@@ -1103,7 +1108,7 @@
         <div class="brand-header anim-in delay-1">
           <a href="index.html" class="brand-logo" title="ELLCA">
             <img
-              src="img/logo_ellca.png"
+              src="../logo_ellca.png"
               alt="Logo ELLCA"
               onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='inline-flex';"
             />
@@ -1364,7 +1369,7 @@
       void groupEl.offsetWidth; // força reflow para repetir a animação
       groupEl.classList.add('shake');
       errorEl.textContent = mensagem;
-      errorEl.classList.add('show');
+      errorEl.classList.toggle('show', Boolean(mensagem));
     }
 
     function limparErroCampo(groupEl, errorEl) {

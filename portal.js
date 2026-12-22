@@ -1684,8 +1684,7 @@
       renderizarCards(false);
     });
   }
-
-  function aplicarTilt3D() {
+ function aplicarTilt3D() {
     document.querySelectorAll(".card-3d-wrap:not(.slot-left):not(.slot-right):not(.slot-hidden)").forEach((wrap, idx) => {
       const surface = wrap.querySelector(".card-surface");
       if (!surface || wrap.dataset.tiltBound) return;
@@ -1695,17 +1694,19 @@
       wrap.classList.add("card-animate-in");
 
       wrap.addEventListener("mousemove", (e) => {
-        if (modoVisualizacao === "3d") return;
+        if (modoVisualizacao === "3d" && !wrap.classList.contains("slot-center")) return;
+        if (wrap.classList.contains("card-sem-acesso")) return;
+
         const rect = wrap.getBoundingClientRect();
         if (!rect.width || !rect.height) return;
 
         const x = e.clientX - rect.left;
         const y = e.clientY - rect.top;
-        const nx = x / rect.width - 0.5;
-        const ny = y / rect.height - 0.5;
+        const nx = (x / rect.width) - 0.5;
+        const ny = (y / rect.height) - 0.5;
 
-        surface.style.setProperty("--ry", `${(nx * 2.4).toFixed(2)}deg`);
-        surface.style.setProperty("--rx", `${(-ny * 2.4).toFixed(2)}deg`);
+        surface.style.setProperty("--ry", `${(nx * 11).toFixed(2)}deg`);
+        surface.style.setProperty("--rx", `${(-ny * 11).toFixed(2)}deg`);
         surface.style.setProperty("--spot-x", `${x.toFixed(1)}px`);
         surface.style.setProperty("--spot-y", `${y.toFixed(1)}px`);
       });
@@ -1714,6 +1715,30 @@
         surface.style.setProperty("--ry", "0deg");
         surface.style.setProperty("--rx", "0deg");
       });
+    });
+
+    document.querySelectorAll("#heroTotalModulos, #catTodosCount").forEach(el => {
+      if (el.dataset.counted) return;
+      const textoOriginal = el.textContent.trim();
+      const match = textoOriginal.match(/^(\d+)(.*)$/);
+      if (!match) return;
+
+      el.dataset.counted = "1";
+      const alvo = parseInt(match[1], 10);
+      const sufixo = match[2] || "";
+      let atual = 0;
+      const passo = Math.max(1, Math.ceil(alvo / 20));
+
+      const animarContagem = () => {
+        atual += passo;
+        if (atual < alvo) {
+          el.textContent = `${atual}${sufixo}`;
+          requestAnimationFrame(animarContagem);
+        } else {
+          el.textContent = `${alvo}${sufixo}`;
+        }
+      };
+      requestAnimationFrame(animarContagem);
     });
   }
 

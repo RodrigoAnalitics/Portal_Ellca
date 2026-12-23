@@ -16,14 +16,6 @@
 
   <!-- Folha de estilos separada (na raiz) -->
   <link rel="stylesheet" href="../portal.css" />
-
-  <style>
-    .top-nav-link.nav-sem-acesso {
-      opacity: 0.35;
-      pointer-events: none;
-      filter: grayscale(1);
-    }
-  </style>
 </head>
 
 <body data-clone="planilha" data-pagina="planilha">
@@ -47,6 +39,11 @@
           </span>
 
           <span class="user-avatar-ring" id="userAvatarInitials" title="Usuário">EL</span>
+
+          <!-- Botão para alternar tema (Dark / Light) -->
+          <button type="button" id="btnThemeToggle" class="btn-back-circle" title="Mudar para modo claro" aria-label="Alternar tema claro/escuro">
+            <span id="iconThemeToggle"></span>
+          </button>
         </div>
 
         <!-- Botões compactos exibidos apenas no mobile -->
@@ -110,7 +107,9 @@
               <span id="homeGreetingText">Olá • Carregando local e clima...</span>
             </div>
             <h1 class="hero-main-title">CENTRAL DE <span>PLANILHAS ELLCA</span></h1>
-            <p class="hero-subtitle">Bases de dados, controles operacionais e registros por área em ordem alfabética.</p>
+            <p class="hero-subtitle">
+              Bases de dados, controles operacionais e registros por área em ordem alfabética.
+            </p>
           </div>
         </div>
 
@@ -153,7 +152,7 @@
     </section>
 
     <!-- ========================================================================
-         BLOCO 3: BARRA DE FILTROS POR CATEGORIA E PESQUISA INSTÂNTÂNEA
+         BLOCO 3: BARRA DE FILTROS POR CATEGORIA E PESQUISA INSTANTÂNEA
          ======================================================================== -->
     <div class="filter-toolbar">
       <div class="category-pills" id="categoryPills">
@@ -238,10 +237,20 @@
   <script src="../portal-config.js"></script>
   <script src="../portal.js"></script>
 
-  <!-- Identidade do Usuário -->
+  <!-- Integração complementar de identidade, permissões e encerramento de sessão -->
   <script>
     (function () {
-      const nomeUsuario = sessionStorage.getItem("ellca_user_name") || "Usuário";
+      function obterNomeSessao() {
+        try {
+          return (
+            sessionStorage.getItem("ellca_user_name") ||
+            localStorage.getItem("ellca_user_name") ||
+            "Usuário"
+          );
+        } catch {
+          return "Usuário";
+        }
+      }
 
       function gerarIniciais(nome) {
         const partes = String(nome || "").trim().split(/\s+/).filter(Boolean);
@@ -250,16 +259,61 @@
         return (partes[0][0] + partes[partes.length - 1][0]).toUpperCase();
       }
 
-      document.addEventListener("DOMContentLoaded", () => {
+      function sincronizarIdentidadeENavbar() {
+        const nome = obterNomeSessao();
         const avatarEl = document.getElementById("userAvatarInitials");
         const footerNameEl = document.getElementById("footerUserName");
+        const greetingTextEl = document.getElementById("homeGreetingText");
 
         if (avatarEl) {
-          avatarEl.textContent = gerarIniciais(nomeUsuario);
-          avatarEl.title = nomeUsuario;
+          avatarEl.textContent = gerarIniciais(nome);
+          avatarEl.title = nome;
         }
         if (footerNameEl) {
-          footerNameEl.textContent = nomeUsuario;
+          footerNameEl.textContent = nome;
+        }
+        if (greetingTextEl && greetingTextEl.textContent.includes("Rodrigo Lopes")) {
+          greetingTextEl.textContent = greetingTextEl.textContent.replace("Rodrigo Lopes", nome);
+        }
+        if (window.ELLCA_ACCESS && typeof window.ELLCA_ACCESS.aplicarNavbar === "function") {
+          window.ELLCA_ACCESS.aplicarNavbar();
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        sincronizarIdentidadeENavbar();
+
+        // Reaplica navbar após renderizações dinâmicas do portal.js sem esconder cards
+        const wrapper = document.getElementById("cardsWrapper");
+        if (wrapper) {
+          const observer = new MutationObserver(() => {
+            if (window.ELLCA_ACCESS && typeof window.ELLCA_ACCESS.aplicarNavbar === "function") {
+              window.ELLCA_ACCESS.aplicarNavbar();
+            }
+          });
+          observer.observe(wrapper, { childList: true });
+        }
+
+        // Botão Sair: limpa estado de sessão e retorna ao index na raiz
+        const btnSair = document.getElementById("btnSairRodape");
+        if (btnSair) {
+          btnSair.addEventListener("click", (e) => {
+            e.preventDefault();
+            try {
+              [
+                "ellca_auth",
+                "ellca_user_name",
+                "ellca_user_email",
+                "ellca_user_nivel",
+                "ellca_user_setores",
+                "ellca_navbar_permitido",
+                "ellca_cards_permitidos",
+                "ellca_tab_history"
+              ].forEach((k) => sessionStorage.removeItem(k));
+              localStorage.removeItem("ellca_user_name");
+            } catch {}
+            window.location.replace("../index.html");
+          });
         }
       });
     })();

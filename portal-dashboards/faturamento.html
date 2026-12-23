@@ -651,6 +651,165 @@
       letter-spacing: 0.02em;
       color: var(--text-primary);
     }
+
+    /* Botão Voltar (Topbar) */
+    .btn-back-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: var(--card-bg);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s var(--ease);
+      flex-shrink: 0;
+    }
+    .btn-back-pill:hover {
+      color: var(--orange);
+      border-color: var(--border-strong);
+      transform: translateX(-2px);
+    }
+
+    /* Título da Página */
+    .dashboard-page-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .dashboard-title-wrap h1 {
+      font-size: clamp(20px, 2.3vw, 26px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      line-height: 1.15;
+    }
+    .dashboard-title-wrap h1 span {
+      color: var(--orange);
+    }
+    .dashboard-title-wrap p {
+      margin-top: 4px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+    .dashboard-live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .dashboard-live-pill .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10B981;
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.7);
+    }
+
+    /* Rodapé Oficial ELLCA (Estilo v2.5.0) */
+    .ellca-dashboard-footer {
+      margin-top: 24px;
+      padding: 12px 18px;
+      border-radius: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    body.theme-ellca-light .ellca-dashboard-footer {
+      background: rgba(255, 255, 255, 0.92);
+      border-color: rgba(0, 18, 71, 0.08);
+      box-shadow: 0 8px 24px rgba(0, 18, 71, 0.04);
+    }
+    .footer-left-info {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .footer-left-info svg {
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+    .footer-left-info strong {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+    .footer-right-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .footer-btn-support {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s var(--ease);
+    }
+    .footer-btn-support svg {
+      color: #009FE3;
+    }
+    .footer-btn-support:hover {
+      border-color: #009FE3;
+      background: rgba(0, 159, 227, 0.08);
+    }
+    .footer-user-greeting {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .footer-user-greeting strong {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+    .footer-btn-logout {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(239, 68, 68, 0.28);
+      background: rgba(239, 68, 68, 0.12);
+      color: #EF4444;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s var(--ease);
+    }
+    .footer-btn-logout:hover {
+      background: #EF4444;
+      border-color: #EF4444;
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(239, 68, 68, 0.28);
+    }
     body.theme-ellca-light .header-ellca-brand {
       background: #FFFFFF;
       border-color: rgba(0, 18, 71, 0.09);
@@ -1695,8 +1854,24 @@
               <span id="syncStatusText">Gestão Ellca</span>
             </div>
           </div>
+          <button type="button" class="btn-back-pill ripple-target" id="btnBackTop" title="Voltar para o Portal">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            <span>Portal</span>
+          </button>
         </div>
       </header>
+
+      <!-- Título Principal da Página -->
+      <section class="dashboard-page-header">
+        <div class="dashboard-title-wrap">
+          <h1>Dashboard de <span>Faturamento</span></h1>
+          <p>Acompanhamento consolidado de metas, previsto, realizado e desempenho por processo e supervisor.</p>
+        </div>
+        <div class="dashboard-live-pill">
+          <span class="live-dot"></span>
+          <span>Painel Executivo • ELLCA</span>
+        </div>
+      </section>
 
       <!-- 4 KPI Cards: Meta, Previsto, Realizado, Gap/Superávit -->
       <section class="kpi-summary-grid" id="kpiSummaryGrid">
@@ -2016,6 +2191,33 @@
           </div>
         </div>
       </section>
+
+      <!-- Rodapé Oficial ELLCA -->
+      <footer class="ellca-dashboard-footer">
+        <div class="footer-left-info">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>Sistema ELLCA <strong>v2.5.0</strong></span>
+          <span>•</span>
+          <span>Módulo: <strong>Faturamento</strong></span>
+        </div>
+
+        <div class="footer-right-group">
+          <button type="button" class="footer-btn-support ripple-target" id="btnFooterSupport" title="Rodrigo.lopes@ellca2.com.br">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+            <span>Suporte</span>
+          </button>
+
+          <span class="footer-user-greeting">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg>
+            Olá, <strong id="footerUserName">Rodrigo Lopes</strong>
+          </span>
+
+          <button type="button" class="footer-btn-logout ripple-target" id="btnFooterLogout" title="Encerrar sessão">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            <span>Sair</span>
+          </button>
+        </div>
+      </footer>
     </main>
   </div>
 
@@ -3037,6 +3239,41 @@
       });
 
       // Init
+      document.getElementById('btnBackTop')?.addEventListener('click', () => {
+        if (window.history.length > 1) {
+          window.history.back();
+        } else {
+          window.location.href = '../home/home.html';
+        }
+      });
+
+      document.getElementById('btnFooterSupport')?.addEventListener('click', () => {
+        showToast('Suporte: Rodrigo.lopes@ellca2.com.br');
+      });
+
+      const sessionUserName = sessionStorage.getItem('ellca_user_name') || localStorage.getItem('ellca_user_name');
+      if (sessionUserName) {
+        const footerNameEl = document.getElementById('footerUserName');
+        if (footerNameEl) footerNameEl.textContent = sessionUserName;
+      }
+
+      document.getElementById('btnFooterLogout')?.addEventListener('click', () => {
+        try {
+          [
+            'ellca_auth',
+            'ellca_user_name',
+            'ellca_user_email',
+            'ellca_user_nivel',
+            'ellca_user_setores',
+            'ellca_navbar_permitido',
+            'ellca_cards_permitidos',
+            'ellca_tab_history'
+          ].forEach((k) => sessionStorage.removeItem(k));
+          localStorage.removeItem('ellca_user_name');
+        } catch {}
+        window.location.replace('../index.html');
+      });
+
       populateDropdowns();
       attachRipple();
       renderAll();

@@ -1407,6 +1407,7 @@
   function obterQtdVisivelCarrossel() {
     if (window.innerWidth <= 640) return 1;
     if (window.innerWidth <= 1180) return 2;
+    if (PAGINA_KEY === "home" && window.innerWidth >= 1800) return 5;
     return 4;
   }
 
@@ -1684,7 +1685,8 @@
       renderizarCards(false);
     });
   }
- function aplicarTilt3D() {
+
+  function aplicarTilt3D() {
     document.querySelectorAll(".card-3d-wrap:not(.slot-left):not(.slot-right):not(.slot-hidden)").forEach((wrap, idx) => {
       const surface = wrap.querySelector(".card-surface");
       if (!surface || wrap.dataset.tiltBound) return;
@@ -2055,4 +2057,3 @@
   iniciarAutoPlay();
   tentarAtivarIconesDoSite();
 })();
-

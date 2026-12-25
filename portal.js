@@ -974,7 +974,10 @@
   }
 
   function formatarNomeSobrenome(nomeCompleto) {
-    const partes = String(nomeCompleto || "Rodrigo Lopes").trim().split(/\s+/).filter(Boolean);
+    const limpo = String(nomeCompleto || "Rodrigo Lopes")
+      .replace(/[._-]+/g, " ")
+      .trim();
+    const partes = limpo.split(/\s+/).filter(Boolean);
     if (partes.length === 0) return "Rodrigo Lopes";
     if (partes.length === 1) return capitalizarPrimeira(partes[0]);
     return `${capitalizarPrimeira(partes[0])} ${capitalizarPrimeira(partes[partes.length - 1])}`;
@@ -1212,20 +1215,18 @@
     const h = now.getHours();
     const hh = String(h).padStart(2, "0");
     const mm = String(now.getMinutes()).padStart(2, "0");
-    const ss = String(now.getSeconds()).padStart(2, "0");
     const saudacao = obterSaudacaoPorHorario(h);
 
     setHtml("homeGreetingIconWrap", svg(estadoClima.icone));
     setHtml("homeGreetingText", `
-      <span class="pill-item">Olá, ${escaparHtml(saudacao)}, ${escaparHtml(nomeExibicao)}</span>
+      <span class="pill-item">${escaparHtml(saudacao)}, ${escaparHtml(nomeExibicao)}</span>
       <span class="pill-sep">•</span>
       <span class="pill-item">${svg("pin")}${escaparHtml(estadoClima.cidade)}</span>
       <span class="pill-sep">•</span>
       <span class="pill-item pill-temp">${escaparHtml(estadoClima.temperatura)}</span>
-      <span class="pill-sep">•</span>
-      <span class="pill-item pill-clock">${hh}:${mm}:${ss}</span>
     `);
-    setText("liveClockTxt", `Portal ativo · ${hh}:${mm}`);
+
+    setText("liveClockTxt", `${hh}:${mm}`);
   }
 
   function reaplicarTodosOsIcones() {
@@ -1242,7 +1243,7 @@
       setHtml("heroMainIconBox", svg("layers"));
 
       const clockEl = byId("liveClockTxt");
-      const clockText = clockEl ? clockEl.textContent : "Portal ativo · --:--";
+      const clockText = clockEl ? clockEl.textContent : "--:--";
       setHtml("liveBadgeEl", `${svg("checkCircle")}<span id="liveClockTxt">${escaparHtml(clockText)}</span>`);
 
       setHtml("favStarIcon", svg("starFilled"));
@@ -1935,11 +1936,10 @@
     ];
     pares.forEach(([modo, idDesk, idMob]) => {
       const ativo = novoModo === modo;
-      const cls = ativo ? "hero-btn hero-btn-cyan active" : "hero-btn hero-btn-blue";
       const btnDesk = byId(idDesk);
       const btnMob = byId(idMob);
-      if (btnDesk) btnDesk.className = `${cls} desktop-only-control`;
-      if (btnMob) btnMob.className = cls;
+      if (btnDesk) btnDesk.className = `hero-btn hero-seg-btn${ativo ? " active" : ""}`;
+      if (btnMob) btnMob.className = ativo ? "hero-btn hero-btn-cyan active" : "hero-btn hero-btn-blue";
     });
     renderizarCards(true);
     iniciarAutoPlay();

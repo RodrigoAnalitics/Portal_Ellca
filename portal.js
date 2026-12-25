@@ -1408,9 +1408,9 @@
   function obterQtdVisivelCarrossel() {
     if (window.innerWidth <= 640) return 1;
     if (window.innerWidth <= 1180) return 2;
-    if (PAGINA_KEY === "home" && window.innerWidth >= 1800) return 5;
     return 4;
   }
+
 
   function lerDuracaoVoltaCssSegundos() {
     const fallback = 3.2;

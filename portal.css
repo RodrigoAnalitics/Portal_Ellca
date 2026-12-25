@@ -2987,3 +2987,195 @@ html[data-theme="light"] .btn-footer-support {
   animation: kpiNeonPulse 2.8s ease-in-out infinite;
 }
 
+/* ==========================================================================
+   13. HERO SAAS REFINADO (GLOW SUTIL, KPI UNIFICADO & SEGMENTED CONTROL)
+   ========================================================================== */
+
+/* Container do Hero: mais compacto, borda quase invisível e glow superior esquerdo */
+.hero-banner {
+  min-height: clamp(118px, 15.5vh, 154px);
+  padding: clamp(13px, 1.7vh, 18px) clamp(16px, 2vw, 26px);
+  gap: clamp(9px, 1.2vh, 13px);
+  border: 1px solid rgba(56, 189, 248, 0.18);
+  box-shadow:
+    0 16px 36px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.hero-banner::after {
+  top: -70px;
+  left: -50px;
+  right: auto;
+  width: clamp(220px, 28vw, 360px);
+  height: clamp(160px, 20vw, 240px);
+  background: radial-gradient(
+    circle,
+    rgba(var(--cor-glow-rgb), 0.18) 0%,
+    rgba(var(--cor-bg-rgb), 0.08) 45%,
+    transparent 72%
+  );
+}
+
+/* Barra de saudação mais limpa e discreta */
+.hero-greeting-pill {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.10);
+  box-shadow: none;
+  padding: 3.5px 11px;
+  margin-bottom: 5px;
+  min-height: 24px;
+}
+
+/* 3 mini-cards da direita unificados em um único bloco horizontal */
+.hero-right-stats {
+  display: inline-flex;
+  align-items: stretch;
+  flex-wrap: nowrap;
+  gap: 0;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.hero-right-stats .quick-stat-pill {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+  padding: clamp(7px, 0.95vh, 10px) clamp(12px, 1.3vw, 18px);
+  min-width: clamp(76px, 8.2vw, 112px);
+}
+
+.hero-right-stats .quick-stat-pill + .quick-stat-pill {
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Linha de ações mais limpa */
+.hero-actions-row {
+  padding-top: clamp(7px, 0.95vh, 11px);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  gap: clamp(6px, 0.75vw, 10px);
+}
+
+/* Remove o badge "Portal ativo · 12:04" de dentro da barra de ações */
+#liveBadgeEl,
+.hero-actions-row .live-badge {
+  display: none !important;
+}
+
+/* Segmented Control (Carrossel | 3D | Grade) */
+.hero-segmented-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(4, 9, 20, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+.hero-segmented-control .hero-btn,
+.hero-seg-btn {
+  height: clamp(24px, 2.85vh, 28px);
+  padding: 0 clamp(10px, 1.05vw, 14px);
+  border-radius: 999px !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  color: #94a3b8 !important;
+  box-shadow: none !important;
+  font-size: clamp(7.8px, 0.82vw, 9.4px);
+  font-weight: 700;
+  transform: none !important;
+}
+
+.hero-segmented-control .hero-btn:hover,
+.hero-seg-btn:hover {
+  color: #e2e8f0 !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+
+.hero-segmented-control .hero-btn.active,
+.hero-seg-btn.active {
+  background: linear-gradient(90deg, var(--cor-secundaria), var(--cor-primaria)) !important;
+  border-color: rgba(255, 255, 255, 0.20) !important;
+  color: #040d1e !important;
+  font-weight: 800;
+  box-shadow: 0 2px 10px rgba(var(--cor-glow-rgb), 0.30) !important;
+}
+
+/* Botão Ocultar Menu discreto (outline sutil) */
+.hero-btn-menu-toggle {
+  background: transparent !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  color: #cbd5e1 !important;
+  box-shadow: none !important;
+  font-weight: 700;
+  margin-left: auto;
+}
+
+.hero-btn-menu-toggle:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  color: #ffffff !important;
+}
+
+body.menu-hidden .hero-btn-menu-toggle {
+  background: rgba(var(--cor-glow-rgb), 0.14) !important;
+  border-color: var(--cor-borda-suave) !important;
+  color: var(--cor-destaque) !important;
+}
+
+/* ==========================================================================
+   AJUSTES LIGHT MODE PARA O NOVO HERO
+   ========================================================================== */
+body.theme-light .hero-banner,
+html[data-theme="light"] .hero-banner {
+  border-color: #d5e3f2;
+}
+
+body.theme-light .hero-right-stats,
+html[data-theme="light"] .hero-right-stats {
+  background: #f4f8fc;
+  border-color: #d5e3f2;
+}
+
+body.theme-light .hero-right-stats .quick-stat-pill + .quick-stat-pill,
+html[data-theme="light"] .hero-right-stats .quick-stat-pill + .quick-stat-pill {
+  border-left-color: #d5e3f2;
+}
+
+body.theme-light .hero-segmented-control,
+html[data-theme="light"] .hero-segmented-control {
+  background: #f1f5f9;
+  border-color: #d5e3f2;
+}
+
+body.theme-light .hero-segmented-control .hero-btn,
+html[data-theme="light"] .hero-segmented-control .hero-btn {
+  color: #475569 !important;
+}
+
+body.theme-light .hero-segmented-control .hero-btn.active,
+html[data-theme="light"] .hero-segmented-control .hero-btn.active {
+  background: linear-gradient(135deg, #0077c8 0%, #005596 100%) !important;
+  color: #ffffff !important;
+}
+
+body.theme-light .hero-btn-menu-toggle,
+html[data-theme="light"] .hero-btn-menu-toggle {
+  background: transparent !important;
+  border-color: #cbd5e1 !important;
+  color: #334155 !important;
+}
+
+body.theme-light .hero-btn-menu-toggle:hover,
+html[data-theme="light"] .hero-btn-menu-toggle:hover {
+  background: #f1f5f9 !important;
+  border-color: #94a3b8 !important;
+  color: #0b1f3a !important;
+}

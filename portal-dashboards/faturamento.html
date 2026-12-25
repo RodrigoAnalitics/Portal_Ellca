@@ -1848,9 +1848,9 @@
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
           <div class="user-pill" id="userPill">
-            <div class="user-avatar">RL</div>
+            <div class="user-avatar" id="userAvatarInitials">RL</div>
             <div class="user-meta">
-              <strong>Rodrigo Lopes</strong>
+              <strong id="headerUserName">Rodrigo Lopes</strong>
               <span id="syncStatusText">Gestão Ellca</span>
             </div>
           </div>
@@ -1869,7 +1869,7 @@
         </div>
         <div class="dashboard-live-pill">
           <span class="live-dot"></span>
-          <span>Painel Executivo • ELLCA</span>
+          <span id="headerGreetingPill">Painel Executivo • ELLCA</span>
         </div>
       </section>
 
@@ -3142,6 +3142,10 @@
           document.body.classList.add('theme-ellca-light');
           showToast('Tema Claro ELLCA ativado');
         }
+        const isLight = document.body.classList.contains('theme-ellca-light');
+        try {
+          localStorage.setItem('ellca_portal_theme', isLight ? 'light' : 'dark');
+        } catch {}
         renderAll();
       });
 
@@ -3238,25 +3242,129 @@
         reader.readAsText(file, 'utf-8');
       });
 
-      // Init
-      document.getElementById('btnBackTop')?.addEventListener('click', () => {
-        if (window.history.length > 1) {
-          window.history.back();
-        } else {
-          window.location.href = '../home/home.html';
+      // ------------------------------------------------------------------
+      // INTEGRAÇÃO PROFISSIONAL COM O PORTAL ELLCA (Saudação, Tema, Voltar e Logout)
+      // ------------------------------------------------------------------
+      const PORTAL_MAPA_PASTAS = {
+        'home.html': '../home/home.html',
+        'dashboard.html': '../dashboard/dashboard.html',
+        'planilha.html': '../planilha/planilha.html',
+        'supervisao.html': '../supervisao/supervisao.html',
+        'supervisor.html': '../supervisao/supervisao.html',
+        'gerencia.html': '../gerencia/gerencia.html',
+        'organograma.html': '../organograma/organograma.html'
+      };
+
+      const obterUsuarioPortal = () => {
+        try {
+          return (
+            sessionStorage.getItem('ellca_user_name') ||
+            localStorage.getItem('ellca_user_name') ||
+            'Rodrigo Lopes'
+          );
+        } catch {
+          return 'Rodrigo Lopes';
         }
+      };
+
+      const formatarNomeCurto = (nome) => {
+        const cap = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1).toLowerCase() : '');
+        const partes = String(nome || '').replace(/[._-]+/g, ' ').trim().split(/\s+/).filter(Boolean);
+        if (!partes.length) return 'Usuário';
+        if (partes.length === 1) return cap(partes[0]);
+        return `${cap(partes[0])} ${cap(partes[partes.length - 1])}`;
+      };
+
+      const obterIniciaisUsuario = (nome) => {
+        const partes = String(nome || 'RL').trim().split(/\s+/).filter(Boolean);
+        if (!partes.length) return 'RL';
+        if (partes.length === 1) return partes[0].slice(0, 2).toUpperCase();
+        return (partes[0][0] + partes[partes.length - 1][0]).toUpperCase();
+      };
+
+      const obterSaudacao = () => {
+        const h = new Date().getHours();
+        if (h >= 5 && h < 12) return 'Bom dia';
+        if (h >= 12 && h < 18) return 'Boa tarde';
+        return 'Boa noite';
+      };
+
+      const usuarioPortal = obterUsuarioPortal();
+      const nomeCurtoPortal = formatarNomeCurto(usuarioPortal);
+      const iniciaisPortal = obterIniciaisUsuario(usuarioPortal);
+
+      // Aplica usuário e iniciais na topbar e no rodapé
+      const avatarEl = document.getElementById('userAvatarInitials');
+      const headerNameEl = document.getElementById('headerUserName');
+      const footerNameEl = document.getElementById('footerUserName');
+      const userPillEl = document.getElementById('userPill');
+      if (avatarEl) avatarEl.textContent = iniciaisPortal;
+      if (headerNameEl) headerNameEl.textContent = nomeCurtoPortal;
+      if (footerNameEl) footerNameEl.textContent = usuarioPortal;
+      if (userPillEl) userPillEl.title = usuarioPortal;
+
+      // Atualiza saudação dinâmica + relógio no pill ao vivo
+      const atualizarSaudacaoHeader = () => {
+        const pill = document.getElementById('headerGreetingPill');
+        if (!pill) return;
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        pill.textContent = `${obterSaudacao()}, ${nomeCurtoPortal} • ${hh}:${mm}`;
+      };
+      atualizarSaudacaoHeader();
+      setInterval(atualizarSaudacaoHeader, 15000);
+
+      // Sincroniza o tema inicial com o Portal (ellca_portal_theme)
+      const aplicarTemaInicialDoPortal = () => {
+        let tema = 'light';
+        try {
+          tema = localStorage.getItem('ellca_portal_theme') || 'light';
+        } catch {}
+        if (tema === 'dark') {
+          document.body.classList.remove('theme-ellca-light', 'theme-oled');
+          document.body.classList.add('theme-panther');
+        } else {
+          document.body.classList.remove('theme-panther', 'theme-oled');
+          document.body.classList.add('theme-ellca-light');
+        }
+      };
+      aplicarTemaInicialDoPortal();
+
+      // Botão "Portal" (voltar inteligente usando o histórico do portal.js)
+      document.getElementById('btnBackTop')?.addEventListener('click', () => {
+        try {
+          const hist = JSON.parse(sessionStorage.getItem('ellca_tab_history') || '[]');
+          if (Array.isArray(hist) && hist.length > 0) {
+            const atual = (window.location.pathname.split('/').pop() || '').toLowerCase();
+            while (hist.length > 0 && String(hist[hist.length - 1]).toLowerCase() === atual) {
+              hist.pop();
+            }
+            const anterior = String(hist.pop() || '').toLowerCase();
+            sessionStorage.setItem('ellca_tab_history', JSON.stringify(hist));
+            if (PORTAL_MAPA_PASTAS[anterior]) {
+              window.location.href = PORTAL_MAPA_PASTAS[anterior];
+              return;
+            }
+          }
+        } catch {}
+        window.location.href = '../gerencia/gerencia.html';
       });
 
-      document.getElementById('btnFooterSupport')?.addEventListener('click', () => {
-        showToast('Suporte: Rodrigo.lopes@ellca2.com.br');
+      // Botão Suporte (copia e-mail ao clicar)
+      document.getElementById('btnFooterSupport')?.addEventListener('click', async () => {
+        const email = 'Rodrigo.lopes@ellca2.com.br';
+        try {
+          if (navigator.clipboard?.writeText) {
+            await navigator.clipboard.writeText(email);
+            showToast(`E-mail copiado: ${email}`);
+            return;
+          }
+        } catch {}
+        showToast(`Suporte: ${email}`);
       });
 
-      const sessionUserName = sessionStorage.getItem('ellca_user_name') || localStorage.getItem('ellca_user_name');
-      if (sessionUserName) {
-        const footerNameEl = document.getElementById('footerUserName');
-        if (footerNameEl) footerNameEl.textContent = sessionUserName;
-      }
-
+      // Botão Sair (alinhado ao portal.js + encerramento Supabase)
       document.getElementById('btnFooterLogout')?.addEventListener('click', () => {
         try {
           [
@@ -3267,11 +3375,29 @@
             'ellca_user_setores',
             'ellca_navbar_permitido',
             'ellca_cards_permitidos',
-            'ellca_tab_history'
+            'ellca_tab_history',
+            'ellca_auth_provider',
+            'ellca_user_uid'
           ].forEach((k) => sessionStorage.removeItem(k));
+          sessionStorage.setItem('ellca_logout_manual', '1');
           localStorage.removeItem('ellca_user_name');
+          Object.keys(localStorage)
+            .filter((k) => k.startsWith('sb-') && k.endsWith('-auth-token'))
+            .forEach((k) => localStorage.removeItem(k));
         } catch {}
-        window.location.replace('../index.html');
+
+        import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm')
+          .then(({ createClient }) => {
+            const sb = createClient(
+              'https://xfllkbwrkvavfunigtjp.supabase.co',
+              'sb_publishable_pd7DN32VUV7Xsm_b0pxzWQ_4TnV8yqn'
+            );
+            return sb.auth.signOut({ scope: 'local' });
+          })
+          .catch(() => {})
+          .finally(() => {
+            window.location.replace('../login.html');
+          });
       });
 
       populateDropdowns();

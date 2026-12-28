@@ -2652,6 +2652,32 @@
         setOptions('filterMes', meses, 'Todos os Meses');
       };
 
+      const aplicarUltimoPeriodo = () => {
+        const datasValidas = rawData
+          .map((r) => parseBRDate(r.data))
+          .filter((d) => d && !isNaN(d.getTime()));
+
+        if (!datasValidas.length) return;
+
+        // 1. Encontra o último (maior) ano da planilha
+        const ultimoAno = Math.max(...datasValidas.map((d) => d.getFullYear()));
+
+        // 2. Encontra o último (maior) mês dentro desse último ano
+        const mesesDoUltimoAno = datasValidas
+          .filter((d) => d.getFullYear() === ultimoAno)
+          .map((d) => d.getMonth() + 1);
+        const ultimoMes = String(Math.max(...mesesDoUltimoAno)).padStart(2, '0');
+
+        // 3. Aplica nos filtros globais e nos dropdowns
+        filters.ano = String(ultimoAno);
+        filters.mes = ultimoMes;
+
+        const selAno = document.getElementById('filterAno');
+        const selMes = document.getElementById('filterMes');
+        if (selAno) selAno.value = filters.ano;
+        if (selMes) selMes.value = filters.mes;
+      };
+
       const getFiltered = (ignoreProcess = false) => {
         return rawData.filter((r) => {
           if (!ignoreProcess && filters.processo !== 'TODOS' && r.processo !== filters.processo) return false;
@@ -3532,6 +3558,7 @@
           rawData = parsed;
           saveCache(parsed, origem);
           populateDropdowns();
+          aplicarUltimoPeriodo();
           renderAll();
           if (!silent) closeSyncModal();
           const nowStr = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
@@ -3569,6 +3596,7 @@
             rawData = parsed;
             saveCache(parsed, 'CSV Local');
             populateDropdowns();
+            aplicarUltimoPeriodo();
             renderAll();
             closeSyncModal();
             const statusEl = document.getElementById('syncStatusText');
@@ -3734,6 +3762,7 @@
       }
 
       populateDropdowns();
+      aplicarUltimoPeriodo();
       attachRipple();
       renderAll();
     });

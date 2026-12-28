@@ -709,6 +709,11 @@
       border-radius: 50%;
       background: #10B981;
       box-shadow: 0 0 8px rgba(16, 185, 129, 0.7);
+      animation: livePulse 2.2s ease-in-out infinite;
+    }
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.28); }
     }
 
     /* Rodapé Oficial ELLCA (Estilo v2.5.0) */
@@ -823,6 +828,18 @@
       overflow: hidden;
       transition: transform 0.25s var(--ease), border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
     }
+    .kpi-mini-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(0, 159, 227, 0.11), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+    .kpi-mini-card:hover::before {
+      opacity: 1;
+    }
     .kpi-mini-card:hover {
       transform: translateY(-2px);
       border-color: rgba(0, 159, 227, 0.35);
@@ -899,6 +916,24 @@
       transition: opacity 0.3s ease;
       pointer-events: none;
       z-index: 2;
+    }
+    .credit-card-3d::after {
+      content: '';
+      position: absolute;
+      top: -60%;
+      left: -80%;
+      width: 55%;
+      height: 220%;
+      background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.18) 50%, transparent 80%);
+      transform: rotate(18deg);
+      pointer-events: none;
+      z-index: 2;
+      animation: cardSheen 6.5s ease-in-out infinite;
+    }
+    @keyframes cardSheen {
+      0%, 60% { left: -80%; opacity: 0; }
+      72% { opacity: 1; }
+      100% { left: 150%; opacity: 0; }
     }
 
     .credit-card-3d[data-pos="0"]:hover {
@@ -1072,14 +1107,14 @@
       margin-top: 18px;
     }
 
-    /* Cards */
+    /* Cards com spotlight suave no hover */
     .card {
       background: var(--card-bg);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
       padding: 20px;
       position: relative;
-      transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+      transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease), transform 0.25s var(--ease);
     }
     .card-header {
       display: flex;
@@ -1145,11 +1180,17 @@
       position: relative;
       height: 220px;
       width: 100%;
+      transition: transform 0.3s var(--ease);
     }
     .chart-wrap-sm {
       position: relative;
       height: 205px;
       width: 100%;
+      transition: transform 0.3s var(--ease);
+    }
+    .card:hover .chart-wrap,
+    .card:hover .chart-wrap-sm {
+      transform: translateY(-2px);
     }
     .floating-tooltip {
       position: absolute;
@@ -1238,6 +1279,7 @@
     .mini-bar-item.active {
       background: rgba(255, 255, 255, 0.16);
       border-color: rgba(255, 255, 255, 0.38);
+      transform: translateX(3px);
     }
     .mini-bar-head {
       display: flex;
@@ -1255,7 +1297,7 @@
     .mini-bar-fill {
       height: 100%;
       border-radius: 999px;
-      transition: width 0.5s var(--ease);
+      transition: width 0.55s var(--ease);
     }
     .btn-white-pill {
       width: 100%;
@@ -1385,6 +1427,14 @@
       gap: 6px;
       font-size: 13px;
       font-weight: 800;
+    }
+    /* Tamanho exclusivo da logo dentro dos cartões 3D */
+    .cc-ellca-logo img {
+      width: 78px !important;
+      height: auto !important;
+      max-height: 30px;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.28));
     }
     .cc-brand {
       font-size: 11px;
@@ -1729,6 +1779,19 @@
       }
     }
 
+    /* Animação suave de entrada dos blocos */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(14px);
+      animation: revealUp 0.55s var(--ease) forwards;
+    }
+    @keyframes revealUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
     @media (max-width: 1120px) {
       .dashboard-grid {
         grid-template-columns: 1fr;
@@ -1789,28 +1852,22 @@
       </div>
 
       <div class="nav-group">
-        <!-- 1º ícone (mantido) -->
         <button class="nav-btn active ripple-target" data-tooltip="Dashboard" id="navDashboard">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z"/></svg>
         </button>
-        <!-- 2º ícone (mantido) -->
         <button class="nav-btn ripple-target" data-tooltip="Filtros" id="navFilters">
           <span class="filter-badge-dot" id="filterDot"></span>
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
         </button>
-        <!-- 3º ícone (mantido) -->
         <button class="nav-btn ripple-target" data-tooltip="Analytics" id="navAnalytics">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 16v-5"/><path d="M12 16V7"/><path d="M17 16v-3"/></svg>
         </button>
-        <!-- 4º ícone: Gráfico que leva para outra página -->
         <button class="nav-btn ripple-target" data-tooltip="Ir para Planilha / Detalhes" id="navOpenPage">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><polyline points="7 14 11 10 15 13 21 7"/></svg>
         </button>
-        <!-- 5º ícone: Bonecos que mostram a estrutura -->
         <button class="nav-btn ripple-target" data-tooltip="Estrutura de Equipes" id="navTeams">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
         </button>
-        <!-- 6º ícone: Download que gera relatório em documento -->
         <button class="nav-btn ripple-target" data-tooltip="Gerar Relatório (Documento)" id="navExport">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         </button>
@@ -1852,7 +1909,6 @@
     <main class="main-content">
       <header class="topbar">
         <div class="topbar-left">
-          <!-- Logo em destaque: apenas a imagem -->
           <div class="header-ellca-brand" title="Ellca Locações e Serviços">
             <img src="../logo_ellca.png" alt="Logo ELLCA" />
           </div>
@@ -1874,7 +1930,6 @@
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
 
-          <!-- Iniciais em destaque + Nome em outra pílula ao lado -->
           <div class="user-pills-group" id="userPill">
             <div class="user-initials-pill">
               <div class="user-avatar" id="userAvatarInitials">RL</div>
@@ -1887,7 +1942,6 @@
             </div>
           </div>
 
-          <!-- Botão Portal com SVG de casa -->
           <button type="button" class="btn-back-pill ripple-target" id="btnBackTop" title="Voltar para o Portal">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z"/></svg>
             <span>Portal</span>
@@ -1896,7 +1950,7 @@
       </header>
 
       <!-- Título Principal da Página -->
-      <section class="dashboard-page-header">
+      <section class="dashboard-page-header reveal-item" style="animation-delay: 0.04s;">
         <div class="dashboard-title-wrap">
           <h1>Dashboard de <span>Faturamento</span></h1>
           <p>Acompanhamento consolidado de metas, previsto, realizado e desempenho por processo e supervisor.</p>
@@ -1908,7 +1962,7 @@
       </section>
 
       <!-- 4 KPI Cards: Meta, Previsto, Realizado, Gap/Superávit -->
-      <section class="kpi-summary-grid" id="kpiSummaryGrid">
+      <section class="kpi-summary-grid reveal-item" id="kpiSummaryGrid" style="animation-delay: 0.09s;">
         <div class="kpi-mini-card">
           <div class="kpi-mini-head">
             <span>Meta</span>
@@ -1954,7 +2008,7 @@
         </div>
       </section>
 
-      <div class="dashboard-grid">
+      <div class="dashboard-grid reveal-item" style="animation-delay: 0.14s;">
         <div class="left-column">
           <!-- Faturamento Total Card -->
           <section class="card">
@@ -2041,7 +2095,7 @@
               <div class="cc-top">
                 <div class="cc-brand-wrap">
                   <div class="cc-ellca-logo">
-                    <img src="../logo_ellca.png" alt="Logo ELLCA" style="width: 40px; height: 40px; object-fit: contain;" />
+                    <img src="../logo_ellca.png" alt="Logo ELLCA" />
                   </div>
                   <span class="cc-brand">Todos os Processos</span>
                 </div>
@@ -2065,7 +2119,7 @@
               <div class="cc-top">
                 <div class="cc-brand-wrap">
                   <div class="cc-ellca-logo">
-                    <img src="../logo_ellca.png" alt="Logo ELLCA" style="width: 40px; height: 40px; object-fit: contain;" />
+                    <img src="../logo_ellca.png" alt="Logo ELLCA" />
                   </div>
                   <span class="cc-brand">Sustentação</span>
                 </div>
@@ -2089,7 +2143,7 @@
               <div class="cc-top">
                 <div class="cc-brand-wrap">
                   <div class="cc-ellca-logo">
-                    <img src="../logo_ellca.png" alt="Logo ELLCA" style="width: 40px; height: 40px; object-fit: contain;" />
+                    <img src="../logo_ellca.png" alt="Logo ELLCA" />
                   </div>
                   <span class="cc-brand">Receita</span>
                 </div>
@@ -2113,7 +2167,7 @@
               <div class="cc-top">
                 <div class="cc-brand-wrap">
                   <div class="cc-ellca-logo">
-                    <img src="../logo_ellca.png" alt="Logo ELLCA" style="width: 40px; height: 40px; object-fit: contain;" />
+                    <img src="../logo_ellca.png" alt="Logo ELLCA" />
                   </div>
                   <span class="cc-brand">SMC - Avanço</span>
                 </div>
@@ -2137,7 +2191,7 @@
               <div class="cc-top">
                 <div class="cc-brand-wrap">
                   <div class="cc-ellca-logo">
-                    <img src="../logo_ellca.png" alt="Logo ELLCA" style="width: 40px; height: 40px; object-fit: contain;" />
+                    <img src="../logo_ellca.png" alt="Logo ELLCA" />
                   </div>
                   <span class="cc-brand">Retrofit</span>
                 </div>
@@ -2175,7 +2229,7 @@
       </div>
 
       <!-- Extra Charts Section -->
-      <section class="extra-charts-grid" id="analyticsSection">
+      <section class="extra-charts-grid reveal-item" id="analyticsSection" style="animation-delay: 0.20s;">
         <div class="card">
           <div class="card-header">
             <div>
@@ -2202,7 +2256,7 @@
       </section>
 
       <!-- Rodapé Oficial ELLCA -->
-      <footer class="ellca-dashboard-footer">
+      <footer class="ellca-dashboard-footer reveal-item" style="animation-delay: 0.24s;">
         <div class="footer-left-info">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           <span>Sistema ELLCA <strong>v2.5.0</strong></span>
@@ -2270,7 +2324,6 @@
       const MONTHS = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
       const CACHE_KEY = 'ellca_faturamento_cache_v1';
 
-      // Configuração Supabase (pronta para leitura com RLS e log de auditoria)
       const SUPABASE_CONFIG = {
         url: 'https://xfllkbwrkvavfunigtjp.supabase.co',
         anonKey: 'sb_publishable_pd7DN32VUV7Xsm_b0pxzWQ_4TnV8yqn',
@@ -2279,7 +2332,6 @@
         useSupabaseFirst: false
       };
 
-      // Base realista da planilha Gestão Ellca - Faturamento (2024–2026)
       const DEMO_DATA = [
         { data: '12/08/2024', supervisor: 'JOSE AMIEL', equipe: 'ELLCA - 04', tipo: 'CESTO DUPLO - 4H', mensal: 116709.28, dia: 6142.59, processo: 'SUSTENTAÇÃO' },
         { data: '12/08/2024', supervisor: 'JOSE AMIEL', equipe: 'ELLCA - 15', tipo: 'GUINDAUTO - 5H', mensal: 126004.96, dia: 6631.84, processo: 'SUSTENTAÇÃO' },
@@ -2418,9 +2470,75 @@
           ctx.restore();
         }
       };
+
+      // Plugin de brilho suave + feixe de luz percorrendo a linha do gráfico principal
+      let lightProgress = 0;
+      const ellcaGlowLightPlugin = {
+        id: 'ellcaGlowLightPlugin',
+        beforeDatasetDraw(chart) {
+          const { ctx } = chart;
+          ctx.save();
+          if (chart.config.type === 'line') {
+            ctx.shadowColor = 'rgba(0, 159, 227, 0.48)';
+            ctx.shadowBlur = 11;
+          } else if (chart.config.type === 'bar') {
+            ctx.shadowColor = 'rgba(0, 159, 227, 0.22)';
+            ctx.shadowBlur = 8;
+          }
+        },
+        afterDatasetDraw(chart) {
+          const { ctx } = chart;
+          ctx.restore();
+
+          if (chart.canvas.id !== 'balanceChart') return;
+          const meta = chart.getDatasetMeta(0);
+          const pts = meta?.data;
+          if (!pts || pts.length < 2) return;
+
+          const totalSegs = pts.length - 1;
+          const exact = lightProgress * totalSegs;
+          const idx = Math.min(Math.floor(exact), totalSegs - 1);
+          const t = exact - idx;
+
+          const p0 = pts[idx];
+          const p1 = pts[idx + 1];
+          const x = p0.x + (p1.x - p0.x) * t;
+          const y = p0.y + (p1.y - p0.y) * t;
+
+          ctx.save();
+          // Halo suave
+          const grad = ctx.createRadialGradient(x, y, 1, x, y, 22);
+          grad.addColorStop(0, 'rgba(255, 255, 255, 0.96)');
+          grad.addColorStop(0.35, 'rgba(56, 217, 255, 0.68)');
+          grad.addColorStop(1, 'rgba(0, 159, 227, 0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(x, y, 22, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Ponto central brilhante
+          ctx.fillStyle = '#FFFFFF';
+          ctx.beginPath();
+          ctx.arc(x, y, 3.2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      };
+
       if (window.Chart && Chart.register) {
         Chart.register(ellcaLabelsPlugin);
+        Chart.register(ellcaGlowLightPlugin);
       }
+
+      // Loop contínuo suave para o feixe de luz na linha principal
+      const animateChartLight = () => {
+        lightProgress = (lightProgress + 0.0032) % 1;
+        if (balanceChart) {
+          balanceChart.draw();
+        }
+        requestAnimationFrame(animateChartLight);
+      };
+      requestAnimationFrame(animateChartLight);
 
       const filters = {
         processo: 'TODOS',
@@ -2478,6 +2596,15 @@
         };
         requestAnimationFrame(tick);
       };
+
+      // Spotlight sutil que segue o mouse nos 4 KPI cards
+      document.querySelectorAll('.kpi-mini-card').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+          card.style.setProperty('--my', `${e.clientY - r.top}px`);
+        });
+      });
 
       const attachRipple = () => {
         document.querySelectorAll('.ripple-target').forEach((btn) => {
@@ -2674,6 +2801,7 @@
           options: {
             responsive: true,
             maintainAspectRatio: false,
+            animation: { duration: 750, easing: 'easeOutQuart' },
             layout: { padding: { top: 24, right: 8 } },
             interaction: { mode: 'index', intersect: false },
             plugins: {
@@ -2751,6 +2879,7 @@
           options: {
             responsive: true,
             maintainAspectRatio: false,
+            animation: { duration: 700, easing: 'easeOutQuart' },
             layout: { padding: { top: 22 } },
             onClick: (_, els) => {
               if (!els.length) return;
@@ -2805,6 +2934,7 @@
           options: {
             responsive: true,
             maintainAspectRatio: false,
+            animation: { duration: 750, easing: 'easeOutQuart' },
             cutout: '46%',
             plugins: {
               legend: { position: 'right', labels: { color: axisColor, font: { size: 11, weight: '500' }, boxWidth: 10 } },
@@ -2838,6 +2968,7 @@
             indexAxis: 'y',
             responsive: true,
             maintainAspectRatio: false,
+            animation: { duration: 700, easing: 'easeOutQuart' },
             layout: { padding: { right: 54 } },
             plugins: {
               legend: { display: false },

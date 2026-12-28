@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gestão Ellca — Dashboard de Medição</title>
+  <title>Gestão Ellca — Medição de Metas e Faturamento</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -18,23 +18,21 @@
       --card-bg: #1A1412;
       --card-bg-elevated: #231B18;
       --border-subtle: rgba(255, 232, 214, 0.08);
-      --border-strong: rgba(232, 106, 36, 0.45);
-      --orange: #E86A24;
-      --orange-dark: #7A3210;
-      --emerald: #1E9E63;
-      --emerald-bright: #22C57B;
+      --border-strong: rgba(0, 159, 227, 0.45);
+      --orange: #009FE3;
+      --orange-dark: #006EA6;
+      --emerald: #10B981;
+      --emerald-bright: #34D399;
+      --amber: #F59E0B;
+      --red: #EF4444;
       --text-primary: #F7F1EC;
       --text-secondary: #B5A69B;
       --text-muted: #7C6E65;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    /* Tema Claro — Identidade Oficial ELLCA (Azul Marinho & Ciano) */
+    /* Tema Claro — Identidade Oficial ELLCA */
     body.theme-ellca-light {
       --bg-deep: #F2F7FC;
       --bg-mid: #E6EFF8;
@@ -44,8 +42,8 @@
       --border-strong: rgba(0, 159, 227, 0.45);
       --orange: #009FE3;
       --orange-dark: #006EA6;
-      --emerald: #0077B6;
-      --emerald-bright: #00A8E8;
+      --emerald: #059669;
+      --emerald-bright: #10B981;
       --text-primary: #001247;
       --text-secondary: #3B527A;
       --text-muted: #6E82A3;
@@ -55,345 +53,49 @@
         linear-gradient(160deg, #F8FBFF 0%, #EDF4FC 55%, #E4EEF9 100%);
       color: var(--text-primary);
     }
-    body.theme-ellca-light .sidebar {
-      background: rgba(255, 255, 255, 0.92);
-      border-color: rgba(0, 18, 71, 0.09);
-      box-shadow: 0 20px 44px rgba(0, 18, 71, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-    }
-    body.theme-ellca-light .nav-btn.active {
-      background: linear-gradient(135deg, #009FE3, #005B9E);
-      box-shadow: 0 6px 20px rgba(0, 159, 227, 0.38);
-    }
-    body.theme-ellca-light .nav-btn:hover {
-      background: rgba(0, 159, 227, 0.08);
-      color: #001247;
-    }
-    body.theme-ellca-light .nav-btn[data-tooltip]::after {
-      background: #001247;
-      color: #FFFFFF;
-    }
-    body.theme-ellca-light .brand-logo {
-      background: transparent;
-      border-color: transparent;
-      box-shadow: none;
-    }
-    body.theme-ellca-light .search-box,
-    body.theme-ellca-light .icon-btn,
-    body.theme-ellca-light .user-name-pill,
-    body.theme-ellca-light .user-initials-pill,
-    body.theme-ellca-light .btn-back-pill,
-    body.theme-ellca-light .dashboard-live-pill {
-      background: #FFFFFF;
-      border-color: rgba(0, 18, 71, 0.09);
-      box-shadow: 0 4px 12px rgba(0, 18, 71, 0.04);
-    }
-    body.theme-ellca-light .search-box:focus-within {
-      border-color: #009FE3;
-      box-shadow: 0 0 0 3px rgba(0, 159, 227, 0.16);
-    }
-    body.theme-ellca-light .user-avatar {
-      background: linear-gradient(135deg, #009FE3, #001247);
-    }
-    body.theme-ellca-light .kbd-shortcut {
-      background: #EEF4FA;
-      color: #3B527A;
-    }
-    body.theme-ellca-light .card,
-    body.theme-ellca-light .kpi-mini-card,
-    body.theme-ellca-light .ellca-dashboard-footer {
-      background: #FFFFFF;
-      border-color: rgba(0, 18, 71, 0.08);
-      box-shadow: 0 10px 28px rgba(0, 18, 71, 0.05);
-    }
-    body.theme-ellca-light .card:hover,
-    body.theme-ellca-light .kpi-mini-card:hover {
-      border-color: rgba(0, 159, 227, 0.35);
-      box-shadow: 0 14px 30px rgba(0, 159, 227, 0.12);
-    }
-    body.theme-ellca-light .badge-positive {
-      background: rgba(0, 159, 227, 0.12);
-      border-color: rgba(0, 159, 227, 0.35);
-      color: #0077B6;
-    }
-    body.theme-ellca-light .pill-tabs {
-      background: #EEF4FA;
-    }
-    body.theme-ellca-light .pill-tab.active {
-      background: linear-gradient(135deg, #009FE3, #006EA6);
-      color: #FFFFFF;
-      border-color: transparent;
-    }
-    body.theme-ellca-light .process-summary-card {
-      background:
-        radial-gradient(circle at 82% 14%, rgba(56, 189, 248, 0.38), transparent 44%),
-        linear-gradient(155deg, #009FE3 0%, #00509E 58%, #001247 100%);
-      border-color: rgba(0, 159, 227, 0.35);
-    }
-    body.theme-ellca-light .right-panel {
-      background:
-        radial-gradient(circle at 50% 0%, rgba(0, 159, 227, 0.16), rgba(255, 255, 255, 0.96) 55%);
-      border-color: rgba(0, 18, 71, 0.08);
-      box-shadow: 0 10px 28px rgba(0, 18, 71, 0.05);
-    }
-    body.theme-ellca-light .card-theme-all {
-      background: linear-gradient(135deg, #001B63 0%, #001247 60%, #003580 100%);
-      border-color: rgba(0, 159, 227, 0.55);
-    }
-    body.theme-ellca-light .card-theme-sust {
-      background: linear-gradient(135deg, #006EA6 0%, #003B73 65%, #009FE3 130%);
-    }
-    body.theme-ellca-light .card-theme-rec {
-      background: linear-gradient(135deg, #005F73 0%, #0A2540 68%, #00A8E8 130%);
-    }
-    body.theme-ellca-light .card-theme-smc {
-      background: linear-gradient(135deg, #023E8A 0%, #03045E 68%, #0096C7 130%);
-    }
-    body.theme-ellca-light .card-theme-ret {
-      background: linear-gradient(135deg, #004E92 0%, #001F54 68%, #00B4D8 130%);
-    }
-    body.theme-ellca-light .btn-action-orange {
-      background: linear-gradient(135deg, #009FE3, #006EA6);
-      box-shadow: 0 8px 20px rgba(0, 159, 227, 0.32);
-    }
-    body.theme-ellca-light .btn-action-orange:hover {
-      box-shadow: 0 12px 26px rgba(0, 159, 227, 0.44);
-    }
-    body.theme-ellca-light .tx-item {
-      background: #F4F8FC;
-      border-color: rgba(0, 18, 71, 0.06);
-    }
-    body.theme-ellca-light .tx-item:hover {
-      background: #E8F5FD;
-      border-color: rgba(0, 159, 227, 0.35);
-    }
-    body.theme-ellca-light .tx-icon {
-      color: #006EA6;
-      background: rgba(0, 159, 227, 0.14);
-      border-color: rgba(0, 159, 227, 0.3);
-    }
-    body.theme-ellca-light .tx-amount {
-      color: #0077B6;
-    }
-    body.theme-ellca-light .btn-action-dark {
-      background: #001247;
-      color: #FFFFFF;
-      border-color: #001247;
-    }
-    body.theme-ellca-light .btn-action-dark:hover {
-      background: #00237A;
-    }
-    body.theme-ellca-light .filter-popover,
-    body.theme-ellca-light .modal-box {
-      background: rgba(255, 255, 255, 0.98);
-      border-color: rgba(0, 159, 227, 0.35);
-      color: #001247;
-      box-shadow: 0 24px 48px rgba(0, 18, 71, 0.16);
-    }
-    body.theme-ellca-light .filter-field select,
-    body.theme-ellca-light .modal-input {
-      background: #F4F8FC;
-      color: #001247;
-      border-color: rgba(0, 18, 71, 0.14);
-    }
-    body.theme-ellca-light .clear-filters-btn {
-      color: #006EA6;
-      background: rgba(0, 159, 227, 0.12);
-      border-color: rgba(0, 159, 227, 0.35);
-    }
-    body.theme-ellca-light .clear-filters-btn:hover {
-      background: #009FE3;
-      color: #FFFFFF;
-    }
-    body.theme-ellca-light .toast {
-      background: #001247;
-      border-color: #009FE3;
-      color: #FFFFFF;
-    }
-    body.theme-ellca-light .floating-tooltip {
-      background: #001247;
-      color: #FFFFFF;
-    }
-    body.theme-ellca-light ::-webkit-scrollbar-track {
-      background: rgba(0, 18, 71, 0.04);
-    }
-    body.theme-ellca-light ::-webkit-scrollbar-thumb {
-      background: rgba(0, 159, 227, 0.42);
-    }
-    body.theme-ellca-light ::-webkit-scrollbar-thumb:hover {
-      background: rgba(0, 159, 227, 0.72);
-    }
-    body.theme-ellca-light,
-    body.theme-ellca-light * {
-      scrollbar-color: rgba(0, 159, 227, 0.42) rgba(0, 18, 71, 0.04);
-    }
 
-    /* Scrollbars finas e semitransparentes */
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: rgba(13, 10, 9, 0.25); }
-    ::-webkit-scrollbar-thumb { background: rgba(232, 106, 36, 0.32); border-radius: 999px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(232, 106, 36, 0.6); }
-    * { scrollbar-width: thin; scrollbar-color: rgba(232, 106, 36, 0.32) rgba(13, 10, 9, 0.2); }
-
-    html, body {
-      min-height: 100%;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background:
-        radial-gradient(circle at 12% 8%, rgba(232, 106, 36, 0.16), transparent 32%),
-        radial-gradient(circle at 88% 12%, rgba(232, 106, 36, 0.12), transparent 30%),
-        radial-gradient(circle at 50% 90%, rgba(30, 158, 99, 0.08), transparent 35%),
-        linear-gradient(160deg, var(--bg-deep) 0%, var(--bg-mid) 55%, #0A0807 100%);
-      color: var(--text-primary);
-      overflow-x: hidden;
-    }
-
-    /* Tema Black Panther 3D — Contraste Cinematográfico */
+    /* Tema Escuro — Black Panther 3D */
     body.theme-panther {
       --bg-deep: #04060A;
       --bg-mid: #070B12;
       --card-bg: #0B111C;
       --card-bg-elevated: #111A2B;
-      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-subtle: rgba(148, 163, 184, 0.16);
       --border-strong: rgba(56, 189, 248, 0.55);
       --orange: #38BDF8;
       --orange-dark: #0284C7;
-      --emerald: #0EA5E9;
-      --emerald-bright: #7DD3FC;
+      --emerald: #10B981;
+      --emerald-bright: #34D399;
       --text-primary: #F8FAFC;
       --text-secondary: #B8C5D6;
       --text-muted: #7C8FA6;
       background:
         radial-gradient(circle at 16% 6%, rgba(14, 165, 233, 0.16), transparent 36%),
         radial-gradient(circle at 86% 10%, rgba(56, 189, 248, 0.11), transparent 34%),
-        radial-gradient(circle at 50% 95%, rgba(2, 132, 199, 0.12), transparent 40%),
         linear-gradient(165deg, #04060A 0%, #060910 55%, #030508 100%);
       color: var(--text-primary);
     }
-    body.theme-panther .sidebar {
-      background: linear-gradient(180deg, rgba(13, 19, 32, 0.96), rgba(7, 11, 18, 0.98));
-      border-color: rgba(148, 163, 184, 0.22);
-      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-    }
-    body.theme-panther .nav-btn:hover { background: rgba(56, 189, 248, 0.14); color: #F0F9FF; }
-    body.theme-panther .nav-btn.active {
-      background: linear-gradient(135deg, #38BDF8 0%, #0369A1 100%);
-      color: #FFFFFF;
-      box-shadow: 0 6px 20px rgba(14, 165, 233, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.4);
-    }
-    body.theme-panther .nav-btn[data-tooltip]::after {
-      background: #0F172A;
-      border-color: rgba(148, 163, 184, 0.35);
-      color: #F8FAFC;
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.72);
-    }
-    body.theme-panther .brand-logo { background: transparent; border-color: transparent; box-shadow: none; }
-    body.theme-panther .search-box,
-    body.theme-panther .icon-btn,
-    body.theme-panther .user-name-pill,
-    body.theme-panther .user-initials-pill,
-    body.theme-panther .btn-back-pill,
-    body.theme-panther .dashboard-live-pill {
-      background: linear-gradient(155deg, rgba(19, 28, 46, 0.94), rgba(10, 15, 26, 0.96));
-      border-color: rgba(148, 163, 184, 0.22);
-      border-top-color: rgba(255, 255, 255, 0.2);
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    }
-    body.theme-panther .search-box:focus-within { border-color: #38BDF8; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2); }
-    body.theme-panther .icon-btn:hover,
-    body.theme-panther .btn-back-pill:hover { color: #7DD3FC; border-color: rgba(56, 189, 248, 0.5); }
-    body.theme-panther .icon-btn.active-toggle {
-      background: linear-gradient(135deg, #38BDF8 0%, #0284C7 100%);
-      color: #FFFFFF;
-      border-color: rgba(186, 230, 253, 0.45);
-      box-shadow: 0 4px 16px rgba(14, 165, 233, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.3);
-    }
-    body.theme-panther .user-avatar {
-      background: linear-gradient(135deg, #38BDF8, #0369A1);
-      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.38);
-    }
-    body.theme-panther .kpi-mini-card,
-    body.theme-panther .card,
-    body.theme-panther .right-panel,
-    body.theme-panther .ellca-dashboard-footer {
-      background: linear-gradient(165deg, rgba(16, 24, 40, 0.96) 0%, rgba(9, 14, 24, 0.98) 100%);
-      border-color: rgba(148, 163, 184, 0.16);
-      border-top-color: rgba(255, 255, 255, 0.16);
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    }
-    body.theme-panther .kpi-mini-card:hover,
-    body.theme-panther .card:hover {
-      border-color: rgba(56, 189, 248, 0.38);
-      border-top-color: rgba(186, 230, 253, 0.35);
-      box-shadow: 0 20px 42px rgba(0, 0, 0, 0.76), 0 0 22px rgba(14, 165, 233, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-    }
-    body.theme-panther .kpi-mini-icon {
-      background: rgba(56, 189, 248, 0.14);
-      color: #7DD3FC;
-      border: 1px solid rgba(56, 189, 248, 0.25);
-    }
-    body.theme-panther .badge-positive {
-      background: rgba(56, 189, 248, 0.15);
-      border-color: rgba(56, 189, 248, 0.42);
-      color: #7DD3FC;
-    }
-    body.theme-panther .pill-tabs { background: rgba(6, 10, 18, 0.88); border-color: rgba(148, 163, 184, 0.2); }
-    body.theme-panther .pill-tab.active {
-      background: linear-gradient(135deg, #38BDF8 0%, #0369A1 100%);
-      color: #FFFFFF;
-      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-    }
-    body.theme-panther .process-summary-card {
-      background:
-        radial-gradient(circle at 82% 12%, rgba(56, 189, 248, 0.22), transparent 46%),
-        linear-gradient(155deg, #0E2954 0%, #071329 58%, #040914 100%);
-      border-color: rgba(56, 189, 248, 0.3);
-      border-top-color: rgba(186, 230, 253, 0.32);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-    }
-    body.theme-panther .card-theme-all {
-      background: linear-gradient(135deg, #132A52 0%, #060D1C 62%, #0C4A6E 130%);
-      border-color: rgba(56, 189, 248, 0.5);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.78), 0 0 22px rgba(14, 165, 233, 0.18);
-    }
-    body.theme-panther .card-theme-sust { background: linear-gradient(135deg, #0B3566 0%, #050E21 64%, #0284C7 135%); border-color: rgba(125, 211, 252, 0.4); }
-    body.theme-panther .card-theme-rec { background: linear-gradient(135deg, #082F49 0%, #040B17 65%, #38BDF8 135%); border-color: rgba(56, 189, 248, 0.4); }
-    body.theme-panther .card-theme-smc { background: linear-gradient(135deg, #10285E 0%, #040814 66%, #0369A1 135%); border-color: rgba(147, 197, 253, 0.4); }
-    body.theme-panther .card-theme-ret { background: linear-gradient(135deg, #0A304A 0%, #040A14 66%, #0EA5E9 135%); border-color: rgba(56, 189, 248, 0.4); }
-    body.theme-panther .btn-action-dark { background: linear-gradient(145deg, #162238, #0B1220); border-color: rgba(148, 163, 184, 0.28); color: #F1F5F9; }
-    body.theme-panther .btn-action-dark:hover { border-color: rgba(56, 189, 248, 0.5); }
-    body.theme-panther .btn-action-orange {
-      background: linear-gradient(135deg, #38BDF8 0%, #0284C7 100%);
-      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.32);
-    }
-    body.theme-panther .tx-item { background: rgba(17, 26, 43, 0.82); border-color: rgba(148, 163, 184, 0.14); }
-    body.theme-panther .tx-item:hover { background: rgba(14, 165, 233, 0.14); border-color: rgba(56, 189, 248, 0.42); }
-    body.theme-panther .tx-icon { color: #7DD3FC; background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.3); }
-    body.theme-panther .tx-amount { color: #7DD3FC; }
-    body.theme-panther .filter-popover,
-    body.theme-panther .modal-box {
-      background: rgba(11, 17, 28, 0.98);
-      border-color: rgba(56, 189, 248, 0.42);
-      box-shadow: 0 26px 56px rgba(0, 0, 0, 0.84);
-    }
-    body.theme-panther .filter-field select,
-    body.theme-panther .modal-input { background: #111A2B; border-color: rgba(148, 163, 184, 0.25); color: #F8FAFC; }
-    body.theme-panther .clear-filters-btn { color: #7DD3FC; border-color: rgba(56, 189, 248, 0.4); background: rgba(56, 189, 248, 0.08); }
-    body.theme-panther .clear-filters-btn:hover { background: linear-gradient(135deg, #38BDF8, #0284C7); color: #FFFFFF; }
-    body.theme-panther .floating-tooltip,
-    body.theme-panther .toast { background: #0F172A; border: 1px solid #38BDF8; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.8); }
-    body.theme-panther ::-webkit-scrollbar-track { background: rgba(6, 10, 18, 0.65); }
-    body.theme-panther ::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.38); }
-    body.theme-panther ::-webkit-scrollbar-thumb:hover { background: rgba(56, 189, 248, 0.72); }
-    body.theme-panther,
-    body.theme-panther * { scrollbar-color: rgba(56, 189, 248, 0.38) rgba(6, 10, 18, 0.65); }
 
-    /* Sidebar em pílula */
+    /* Scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: rgba(13, 10, 9, 0.2); }
+    ::-webkit-scrollbar-thumb { background: rgba(0, 159, 227, 0.38); border-radius: 999px; }
+    * { scrollbar-width: thin; scrollbar-color: rgba(0, 159, 227, 0.38) rgba(13, 10, 9, 0.2); }
+
+    html, body {
+      min-height: 100%;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Sidebar em pílula flutuante */
     .sidebar {
       width: var(--sidebar-w);
       min-width: var(--sidebar-w);
-      background: rgba(20, 16, 14, 0.86);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 232, 214, 0.12);
+      border: 1px solid rgba(0, 18, 71, 0.09);
       border-radius: 999px;
       display: flex;
       flex-direction: column;
@@ -403,14 +105,36 @@
       left: 16px;
       top: 50%;
       transform: translateY(-50%);
-      height: auto;
       max-height: calc(100vh - 32px);
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      box-shadow: 0 20px 44px rgba(0, 18, 71, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.9);
       z-index: 40;
     }
-    .brand-logo { width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; margin-bottom: 18px; }
+    body.theme-panther .sidebar {
+      background: linear-gradient(180deg, rgba(13, 19, 32, 0.96), rgba(7, 11, 18, 0.98));
+      border-color: rgba(148, 163, 184, 0.22);
+      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .brand-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+    }
+
     .nav-group { display: flex; flex-direction: column; gap: 8px; align-items: center; }
-    .nav-bottom { display: flex; flex-direction: column; gap: 8px; align-items: center; margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--border-subtle); }
+    .nav-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: center;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
     .nav-btn {
       position: relative;
       width: 40px;
@@ -424,31 +148,49 @@
       cursor: pointer;
       transition: all 0.25s var(--ease);
     }
-    .nav-btn:hover { background: rgba(255, 255, 255, 0.06); color: var(--text-primary); transform: translateY(-1px); }
-    .nav-btn.active { background: linear-gradient(135deg, var(--orange), #B94B14); color: #fff; box-shadow: 0 6px 20px rgba(232, 106, 36, 0.42); }
+    .nav-btn:hover { background: rgba(0, 159, 227, 0.12); color: var(--text-primary); transform: translateY(-1px); }
+    .nav-btn.active {
+      background: linear-gradient(135deg, #009FE3, #005B9E);
+      color: #FFFFFF;
+      box-shadow: 0 6px 20px rgba(0, 159, 227, 0.38);
+    }
+    body.theme-panther .nav-btn.active {
+      background: linear-gradient(135deg, #38BDF8 0%, #0369A1 100%);
+    }
+
     .nav-btn[data-tooltip]::after {
       content: attr(data-tooltip);
       position: absolute;
-      left: 52px;
-      background: rgba(26, 20, 18, 0.96);
-      color: var(--text-primary);
-      border: 1px solid var(--border-subtle);
+      left: 54px;
+      background: #001247;
+      color: #FFFFFF;
       padding: 6px 10px;
       border-radius: 8px;
       font-size: 11px;
-      font-weight: 500;
+      font-weight: 600;
       white-space: nowrap;
       opacity: 0;
       pointer-events: none;
       transform: translateX(-6px);
       transition: all 0.2s var(--ease);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
       z-index: 60;
     }
+    body.theme-panther .nav-btn[data-tooltip]::after {
+      background: #0F172A;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+    }
     .nav-btn:hover::after { opacity: 1; transform: translateX(0); }
+
     .filter-badge-dot {
-      position: absolute; top: 7px; right: 7px; width: 7px; height: 7px;
-      border-radius: 50%; background: var(--emerald-bright); box-shadow: 0 0 8px var(--emerald-bright); display: none;
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald-bright);
+      box-shadow: 0 0 8px var(--emerald-bright);
+      display: none;
     }
     .filter-badge-dot.visible { display: block; }
 
@@ -456,728 +198,848 @@
     .main-content {
       flex: 1;
       margin-left: calc(var(--sidebar-w) + 28px);
-      padding: 18px 24px 32px;
+      padding: 18px 24px 36px;
       max-width: calc(100% - var(--sidebar-w) - 28px);
     }
 
     /* Topbar */
-    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 10px; flex-wrap: wrap; }
-    .topbar-left { display: flex; align-items: center; gap: 16px; flex: 1; min-width: 260px; }
-    .header-ellca-brand { display: inline-flex; align-items: center; justify-content: center; padding: 2px; flex-shrink: 0; }
-    .header-ellca-brand img { width: 108px; height: auto; max-height: 46px; object-fit: contain; filter: drop-shadow(0 4px 10px rgba(0, 159, 227, 0.25)); }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 260px; }
 
-    .btn-back-pill {
-      display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px;
-      border: 1px solid var(--border-subtle); background: var(--card-bg); color: var(--text-secondary);
-      font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.2s var(--ease); flex-shrink: 0;
+    .header-ellca-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      flex-shrink: 0;
     }
-    .btn-back-pill:hover { color: var(--orange); border-color: var(--border-strong); transform: translateY(-1px); }
-
-    .dashboard-page-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
-    .dashboard-title-wrap h1 { font-size: clamp(20px, 2.3vw, 26px); font-weight: 800; letter-spacing: -0.025em; color: var(--text-primary); line-height: 1.15; }
-    .dashboard-title-wrap h1 span { color: var(--orange); }
-    .dashboard-title-wrap p { margin-top: 4px; font-size: 12.5px; color: var(--text-secondary); }
-    .dashboard-live-pill {
-      display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 999px;
-      background: var(--card-bg); border: 1px solid var(--border-subtle); font-size: 11px; font-weight: 600; color: var(--text-secondary);
-    }
-    .dashboard-live-pill .live-dot {
-      width: 7px; height: 7px; border-radius: 50%; background: #10B981;
-      box-shadow: 0 0 8px rgba(16, 185, 129, 0.7); animation: livePulse 2.2s ease-in-out infinite;
-    }
-    @keyframes livePulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.28); } }
 
     .search-box {
-      display: flex; align-items: center; gap: 10px; flex: 1; max-width: 440px;
-      background: var(--card-bg); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 9px 14px; transition: all 0.2s var(--ease);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      max-width: 430px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 9px 14px;
+      transition: all 0.2s var(--ease);
     }
+    .search-box:focus-within { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(0, 159, 227, 0.16); }
     .search-box input { border: none; outline: none; background: transparent; color: var(--text-primary); font-size: 13px; width: 100%; }
     .search-box input::placeholder { color: var(--text-muted); }
-    .kbd-shortcut { font-size: 10px; font-weight: 600; padding: 3px 7px; border-radius: 6px; background: rgba(255, 255, 255, 0.06); color: var(--text-secondary); white-space: nowrap; }
-    .topbar-actions { display: flex; align-items: center; gap: 10px; }
+    .kbd-shortcut {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: rgba(0, 18, 71, 0.06);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    body.theme-panther .kbd-shortcut { background: rgba(255, 255, 255, 0.08); }
+
+    .topbar-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
     .icon-btn {
-      width: 38px; height: 38px; border-radius: 12px; border: 1px solid var(--border-subtle);
-      background: var(--card-bg); color: var(--text-secondary); display: grid; place-items: center; cursor: pointer; transition: all 0.2s var(--ease);
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: var(--card-bg);
+      color: var(--text-secondary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all 0.2s var(--ease);
     }
     .icon-btn:hover { color: var(--orange); border-color: var(--border-strong); transform: translateY(-1px); }
     .icon-btn.active-toggle {
-      background: linear-gradient(135deg, var(--orange), var(--orange-dark)); color: #FFFFFF; border-color: transparent;
-      box-shadow: 0 6px 16px rgba(0, 159, 227, 0.32);
+      background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+      color: #FFFFFF;
+      border-color: transparent;
+      box-shadow: 0 6px 16px rgba(0, 159, 227, 0.35);
     }
     .icon-btn.spinning svg { animation: spin 0.7s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* Iniciais e Nome limpos (sem status redundante embaixo) */
     .user-pills-group { display: inline-flex; align-items: center; gap: 6px; }
-    .user-initials-pill { display: grid; place-items: center; padding: 3px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--card-bg); }
+    .user-initials-pill {
+      display: grid;
+      place-items: center;
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--card-bg);
+    }
     .user-avatar {
-      width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, var(--orange), var(--orange-dark));
-      color: #FFFFFF; font-size: 12px; font-weight: 800; letter-spacing: 0.04em; display: grid; place-items: center;
-      box-shadow: 0 4px 12px rgba(0, 159, 227, 0.35);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #009FE3, #001247);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
     }
-    .user-name-pill { display: flex; align-items: center; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border-subtle); background: var(--card-bg); }
+    body.theme-panther .user-avatar { background: linear-gradient(135deg, #38BDF8, #0369A1); }
+    .user-name-pill {
+      display: flex;
+      align-items: center;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--card-bg);
+    }
     .user-meta { display: flex; flex-direction: column; line-height: 1.15; }
-    .user-meta strong { font-size: 12.5px; font-weight: 700; }
+    .user-meta strong { font-size: 12px; font-weight: 700; }
+    .user-meta span { font-size: 10px; color: var(--text-muted); }
 
-    /* 4 KPI Cards */
-    .kpi-summary-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
-    .kpi-mini-card {
-      background: linear-gradient(180deg, rgba(31, 24, 21, 0.96) 0%, rgba(22, 17, 15, 0.98) 100%);
-      border: 1px solid var(--border-subtle); border-radius: 18px; padding: 16px 18px;
-      display: flex; flex-direction: column; gap: 6px; position: relative; overflow: hidden;
-      transition: transform 0.25s var(--ease), border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+    .btn-back-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--card-bg);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s var(--ease);
     }
-    .kpi-mini-card::before {
-      content: ''; position: absolute; inset: 0;
-      background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(0, 159, 227, 0.11), transparent 65%);
-      opacity: 0; transition: opacity 0.3s ease; pointer-events: none;
+    .btn-back-pill:hover { color: var(--orange); border-color: var(--border-strong); transform: translateY(-1px); }
+
+    /* Page Header */
+    .dashboard-page-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
     }
-    .kpi-mini-card:hover::before { opacity: 1; }
-    .kpi-mini-card:hover { transform: translateY(-2px); border-color: rgba(0, 159, 227, 0.35); }
-    .kpi-mini-head { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 600; color: var(--text-secondary); }
-    .kpi-mini-icon { width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; background: rgba(0, 159, 227, 0.12); color: #009FE3; }
-    .kpi-mini-value { font-size: clamp(18px, 1.8vw, 22px); font-weight: 800; letter-spacing: -0.02em; color: var(--text-primary); }
-    .kpi-mini-sub { font-size: 11px; font-weight: 600; color: var(--text-secondary); display: flex; align-items: center; gap: 6px; }
-    .badge-positive {
-      display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px;
-      background: rgba(34, 197, 123, 0.14); border: 1px solid rgba(34, 197, 123, 0.35); color: var(--emerald-bright); font-size: 11px; font-weight: 600;
+    .dashboard-title-wrap h1 { font-size: clamp(20px, 2.3vw, 26px); font-weight: 800; letter-spacing: -0.025em; line-height: 1.15; }
+    .dashboard-title-wrap h1 span { color: var(--orange); }
+    .dashboard-title-wrap p { margin-top: 4px; font-size: 12.5px; color: var(--text-secondary); }
+
+    .dashboard-live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
     }
-    .badge-negative {
-      display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px;
-      background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.35); color: #DC2626; font-size: 11px; font-weight: 600;
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10B981;
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.7);
+      animation: livePulse 2.2s ease-in-out infinite;
+    }
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.28); }
     }
 
-    /* Main Grid */
-    .dashboard-grid { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(300px, 360px); gap: 18px; align-items: stretch; }
-    .left-column { display: flex; flex-direction: column; gap: 18px; height: 100%; }
-    .lower-left-grid { display: grid; grid-template-columns: minmax(220px, 0.9fr) minmax(0, 1.35fr); gap: 18px; flex: 1; align-items: stretch; }
-    .lower-left-grid > .card { height: 100%; display: flex; flex-direction: column; }
-    .lower-left-grid .chart-wrap-sm { flex: 1; min-height: 180px; max-height: 220px; }
-    .extra-charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; margin-top: 18px; }
-
-    .card {
-      background: var(--card-bg); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 20px;
-      position: relative; transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease), transform 0.25s var(--ease);
+    /* Barra de Filtros Rápidos */
+    .filters-bar {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 14px 18px;
+      border-radius: var(--radius-lg);
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 10px 28px rgba(0, 18, 71, 0.05);
+      margin-bottom: 16px;
     }
-    .card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
-    .card-title { font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 4px; }
-    .kpi-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .kpi-value { font-size: clamp(22px, 2.2vw, 28px); font-weight: 800; letter-spacing: -0.02em; }
-    .pill-tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-subtle); }
-    .pill-tab {
-      border: none; background: transparent; color: var(--text-secondary); font-size: 11px; font-weight: 600;
-      padding: 6px 14px; border-radius: 999px; cursor: pointer; transition: all 0.2s var(--ease);
+    body.theme-panther .filters-bar {
+      background: linear-gradient(165deg, rgba(16, 24, 40, 0.96) 0%, rgba(9, 14, 24, 0.98) 100%);
+      border-color: rgba(148, 163, 184, 0.16);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.68);
     }
-    .pill-tab.active { background: linear-gradient(135deg, var(--orange), var(--orange-dark)); color: #FFFFFF; }
-    .chart-wrap { position: relative; height: 220px; width: 100%; transition: transform 0.3s var(--ease); }
-    .chart-wrap-sm { position: relative; height: 205px; width: 100%; transition: transform 0.3s var(--ease); }
-    .card:hover .chart-wrap, .card:hover .chart-wrap-sm { transform: translateY(-2px); }
-    .floating-tooltip {
-      position: absolute; pointer-events: none; opacity: 0; transform: translate(-50%, -115%);
-      background: #001247; color: #FFFFFF; padding: 7px 11px; border-radius: 10px; font-size: 11px;
-      display: flex; flex-direction: column; gap: 2px; box-shadow: 0 10px 24px rgba(0, 18, 71, 0.28); transition: opacity 0.15s ease; z-index: 10;
+    .filters-grid { display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; flex: 1; }
+    .filter-group { display: flex; flex-direction: column; gap: 4px; min-width: 140px; flex: 1; max-width: 210px; }
+    .filter-group label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-secondary); padding-left: 2px; }
+    .filter-group select {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border-subtle);
+      background: var(--card-bg-elevated);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
     }
-    .balance-footer {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-      margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border-subtle); font-size: 11px; color: var(--text-secondary);
+    .filter-group select:focus { border-color: var(--orange); }
+    .filter-actions { display: flex; align-items: center; gap: 8px; }
+    .active-badge {
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(0, 159, 227, 0.12);
+      color: var(--orange);
+      border: 1px solid rgba(0, 159, 227, 0.3);
     }
-    .footer-stats { display: flex; gap: 16px; flex-wrap: wrap; }
-    .footer-stats b { margin-left: 5px; color: var(--text-primary); }
-    .legend-inline { display: flex; gap: 12px; align-items: center; }
-    .legend-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; }
-
-    /* Process Summary Card */
-    .process-summary-card {
-      color: #FFFFFF; display: flex; flex-direction: column; justify-content: flex-start; gap: 16px;
-      background: linear-gradient(155deg, #009FE3 0%, #00509E 58%, #001247 100%);
-    }
-    .process-summary-card h3 { font-size: 18px; font-weight: 800; line-height: 1.2; margin-bottom: 4px; }
-    .process-summary-card p { font-size: 11px; color: rgba(255, 255, 255, 0.8); }
-    .mini-bars { display: flex; flex-direction: column; gap: 10px; }
-    .mini-bar-item {
-      cursor: pointer; padding: 6px 8px; border-radius: 10px; background: rgba(255, 255, 255, 0.08);
-      border: 1px solid transparent; transition: all 0.2s var(--ease);
-    }
-    .mini-bar-item:hover, .mini-bar-item.active { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.38); transform: translateX(3px); }
-    .mini-bar-head { display: flex; justify-content: space-between; font-size: 10px; font-weight: 600; margin-bottom: 5px; }
-    .mini-bar-track { height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.18); overflow: hidden; }
-    .mini-bar-fill { height: 100%; border-radius: 999px; transition: width 0.55s var(--ease); }
-
-    /* Right Panel & 3D Stacked Cards */
-    .right-panel {
-      background: var(--card-bg); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);
-      padding: 20px; display: flex; flex-direction: column; gap: 14px; height: 100%;
-    }
-    .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .panel-head h2 { font-size: 15px; font-weight: 700; }
     .chip-btn {
-      padding: 5px 11px; border-radius: 999px; border: 1px solid var(--border-subtle); background: transparent;
-      color: var(--text-secondary); font-size: 11px; font-weight: 600; cursor: pointer; transition: all 0.2s var(--ease);
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s var(--ease);
     }
     .chip-btn:hover { border-color: var(--orange); color: var(--orange); }
-    .cards-stage { position: relative; height: 195px; perspective: 1100px; margin-top: 6px; cursor: pointer; }
-    .credit-card-3d {
-      position: absolute; inset: 0; height: 165px; border-radius: 18px; padding: 18px; color: #FFFFFF;
-      display: flex; flex-direction: column; justify-content: space-between; overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.18); box-shadow: 0 16px 32px rgba(0, 18, 71, 0.24);
-      will-change: transform; backface-visibility: hidden; transition: transform 0.35s var(--ease), opacity 0.3s ease, box-shadow 0.3s ease;
-    }
-    .credit-card-3d::before {
-      content: ''; position: absolute; inset: 0; border-radius: inherit;
-      background: radial-gradient(circle at var(--gx, 50%) var(--gy, 20%), rgba(255, 255, 255, 0.22), transparent 58%);
-      opacity: 0; transition: opacity 0.3s ease; pointer-events: none; z-index: 2;
-    }
-    .credit-card-3d::after {
-      content: ''; position: absolute; top: -60%; left: -80%; width: 55%; height: 220%;
-      background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.16) 50%, transparent 80%);
-      transform: rotate(18deg); pointer-events: none; z-index: 2; animation: cardSheen 12s ease-in-out infinite;
-    }
-    @keyframes cardSheen { 0%, 70% { left: -80%; opacity: 0; } 82% { opacity: 1; } 100% { left: 150%; opacity: 0; } }
-    .credit-card-3d[data-pos="0"] { z-index: 4; transform: translateY(0) scale(1); }
-    .credit-card-3d[data-pos="0"]:hover { transform: translateY(-4px) scale(1.015); }
-    .credit-card-3d.is-tilting { transition: opacity 0.3s ease, box-shadow 0.3s ease !important; }
-    .cards-stage:hover .credit-card-3d[data-pos="0"]::before { opacity: 1; }
-    .credit-card-3d[data-pos="1"] { z-index: 3; transform: translateY(16px) scale(0.95); opacity: 0.9; }
-    .credit-card-3d[data-pos="2"] { z-index: 2; transform: translateY(30px) scale(0.9); opacity: 0.78; }
-    .credit-card-3d[data-pos="3"] { z-index: 1; transform: translateY(42px) scale(0.85); opacity: 0.65; }
-    .credit-card-3d[data-pos="4"] { z-index: 0; transform: translateY(52px) scale(0.8); opacity: 0.45; }
-    .cc-watermark { position: absolute; right: -18px; bottom: -18px; width: 120px; height: 120px; opacity: 0.16; pointer-events: none; }
-    .cc-top, .cc-bottom { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; }
-    .cc-brand-wrap { display: flex; flex-direction: column; gap: 2px; }
-    .cc-ellca-logo img { width: 78px !important; height: auto !important; max-height: 30px; object-fit: contain; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.28)); }
-    .cc-brand { font-size: 11px; font-weight: 600; opacity: 0.85; text-transform: uppercase; letter-spacing: 0.04em; }
-    .cc-chip { width: 32px; height: 22px; border-radius: 6px; background: linear-gradient(135deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.15)); border: 1px solid rgba(255, 255, 255, 0.4); }
-    .cc-label { font-size: 10px; opacity: 0.8; }
-    .cc-amount { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
 
-    .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .btn-action-dark, .btn-action-orange {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 12px;
-      border-radius: 12px; font-size: 12px; font-weight: 700; cursor: pointer; border: 1px solid transparent; transition: all 0.2s var(--ease);
+    /* 5 KPI Cards */
+    .kpi-grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
     }
-    .btn-action-dark { background: #1A1412; color: #FFFFFF; border-color: var(--border-subtle); }
-    .btn-action-orange { background: linear-gradient(135deg, var(--orange), var(--orange-dark)); color: #FFFFFF; }
-
-    .tx-list { display: flex; flex-direction: column; gap: 8px; flex: 1; min-height: 180px; max-height: 270px; overflow-y: auto; padding-right: 4px; }
-    .tx-item {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 10px;
-      border-radius: 12px; border: 1px solid var(--border-subtle); background: rgba(255, 255, 255, 0.03); transition: all 0.2s var(--ease);
+    .kpi-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(0, 18, 71, 0.05);
+      transition: transform 0.25s var(--ease), border-color 0.25s var(--ease);
     }
-    .tx-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .tx-icon { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; font-size: 11px; font-weight: 800; flex-shrink: 0; }
-    .tx-info { display: flex; flex-direction: column; min-width: 0; }
-    .tx-info strong { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .tx-info span { font-size: 10px; color: var(--text-muted); }
-    .tx-amount { font-size: 12px; font-weight: 700; white-space: nowrap; }
-    .tx-loader { text-align: center; font-size: 10px; color: var(--text-muted); }
+    body.theme-panther .kpi-card {
+      background: linear-gradient(165deg, rgba(16, 24, 40, 0.96) 0%, rgba(9, 14, 24, 0.98) 100%);
+      border-color: rgba(148, 163, 184, 0.16);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.68);
+    }
+    .kpi-card:hover { transform: translateY(-3px); border-color: var(--border-strong); }
+    .kpi-head { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; font-weight: 600; color: var(--text-secondary); }
+    .kpi-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      background: rgba(0, 159, 227, 0.12);
+      color: var(--orange);
+    }
+    .kpi-val { font-size: clamp(17px, 1.55vw, 22px); font-weight: 800; letter-spacing: -0.02em; }
+    .kpi-sub { font-size: 11px; color: var(--text-secondary); display: flex; align-items: center; gap: 6px; }
+    .progress-track { width: 100%; height: 6px; border-radius: 999px; background: rgba(148, 163, 184, 0.18); overflow: hidden; margin-top: 2px; }
+    .progress-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--orange), var(--emerald)); transition: width 0.6s var(--ease); }
 
-    /* Filter Popover */
+    .text-emerald { color: var(--emerald) !important; }
+    .text-amber { color: var(--amber) !important; }
+    .text-red { color: var(--red) !important; }
+    .text-accent { color: var(--orange) !important; }
+
+    /* Cards & Charts */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: 0 10px 28px rgba(0, 18, 71, 0.05);
+      transition: border-color 0.25s var(--ease);
+    }
+    body.theme-panther .card {
+      background: linear-gradient(165deg, rgba(16, 24, 40, 0.96) 0%, rgba(9, 14, 24, 0.98) 100%);
+      border-color: rgba(148, 163, 184, 0.16);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.68);
+    }
+    .card:hover { border-color: var(--border-strong); }
+
+    .charts-main-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+    .card-full { grid-column: 1 / -1; }
+    .card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+    .card-title { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
+    .card-sub { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+    .chart-wrap { position: relative; height: 290px; width: 100%; }
+    .chart-wrap-sm { position: relative; height: 260px; width: 100%; }
+
+    .pill-tabs {
+      display: inline-flex;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(0, 18, 71, 0.06);
+      border: 1px solid var(--border-subtle);
+    }
+    body.theme-panther .pill-tabs { background: rgba(6, 10, 18, 0.88); }
+    .pill-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .pill-tab.active { background: linear-gradient(135deg, var(--orange), var(--orange-dark)); color: #FFFFFF; }
+
+    /* Tabela Detalhada */
+    .table-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+    .table-actions-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .btn-action-orange {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 15px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 159, 227, 0.28);
+    }
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      max-height: 410px;
+      overflow-y: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border-subtle);
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 860px; font-size: 12.5px; }
+    thead { position: sticky; top: 0; z-index: 2; background: var(--card-bg-elevated); }
+    th {
+      text-align: left;
+      padding: 11px 14px;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border-subtle);
+      white-space: nowrap;
+    }
+    td { padding: 11px 14px; border-bottom: 1px solid var(--border-subtle); white-space: nowrap; }
+    tbody tr:hover { background: rgba(0, 159, 227, 0.06); }
+    .num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 500; }
+
+    .badge-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .badge-atingida { background: rgba(16, 185, 129, 0.14); color: #059669; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .badge-alerta   { background: rgba(245, 158, 11, 0.14); color: #D97706; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .badge-abaixo   { background: rgba(239, 68, 68, 0.14); color: #DC2626; border: 1px solid rgba(239, 68, 68, 0.35); }
+    body.theme-panther .badge-atingida { color: #34D399; }
+    body.theme-panther .badge-alerta   { color: #FBBF24; }
+    body.theme-panther .badge-abaixo   { color: #F87171; }
+
+    /* Filter Popover da Sidebar */
     .filter-popover {
-      position: fixed; left: 92px; top: 50%; transform: translateY(-50%) scale(0.95); width: 268px; padding: 18px;
-      border-radius: 26px; border: 1px solid var(--border-strong); background: rgba(20, 16, 14, 0.96);
-      display: flex; flex-direction: column; gap: 12px; opacity: 0; pointer-events: none; transition: all 0.22s var(--ease); z-index: 50;
+      position: fixed;
+      left: 92px;
+      top: 50%;
+      transform: translateY(-50%) scale(0.95);
+      width: 274px;
+      padding: 18px;
+      border-radius: 24px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.98);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s var(--ease);
+      z-index: 50;
+      box-shadow: 0 24px 48px rgba(0, 18, 71, 0.16);
+    }
+    body.theme-panther .filter-popover {
+      background: rgba(11, 17, 28, 0.98);
+      box-shadow: 0 26px 56px rgba(0, 0, 0, 0.84);
     }
     .filter-popover.open { opacity: 1; pointer-events: auto; transform: translateY(-50%) scale(1); }
-    .filter-field { display: flex; flex-direction: column; gap: 5px; }
-    .filter-field label { font-size: 11px; font-weight: 600; color: var(--text-secondary); padding-left: 6px; }
-    .filter-field select { width: 100%; padding: 9px 14px; border-radius: 999px; border: 1px solid var(--border-subtle); background: #231B18; color: var(--text-primary); font-size: 12px; outline: none; }
-    .modal-input { width: 100%; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border-subtle); background: #231B18; color: var(--text-primary); font-size: 12px; outline: none; }
-    .clear-filters-btn {
-      width: 100%; padding: 9px 14px; border-radius: 999px; border: 1px solid var(--border-strong); background: transparent;
-      color: var(--orange); font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.2s var(--ease);
-    }
+    .popover-head { display: flex; align-items: center; justify-content: space-between; }
 
-    /* Modals */
+    /* Modal Sincronização */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0, 18, 71, 0.45); backdrop-filter: blur(6px);
-      display: grid; place-items: center; padding: 16px; opacity: 0; pointer-events: none; transition: opacity 0.2s ease; z-index: 80;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 18, 71, 0.48);
+      backdrop-filter: blur(6px);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 80;
     }
     .modal-backdrop.open { opacity: 1; pointer-events: auto; }
     .modal-box {
-      width: 100%; max-width: 440px; border-radius: 20px; border: 1px solid var(--border-strong);
-      background: #1A1412; padding: 22px; display: flex; flex-direction: column; gap: 12px;
+      width: 100%;
+      max-width: 470px;
+      border-radius: 20px;
+      border: 1px solid var(--border-strong);
+      background: var(--card-bg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      box-shadow: 0 24px 48px rgba(0, 18, 71, 0.2);
     }
     .modal-box h3 { font-size: 17px; font-weight: 800; }
-    .modal-box p { font-size: 12px; color: var(--text-secondary); }
+    .modal-box p { font-size: 12px; color: var(--text-secondary); line-height: 1.45; }
+    .modal-input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--card-bg-elevated);
+      color: var(--text-primary);
+      font-size: 12px;
+      outline: none;
+    }
     .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
 
-    /* Footer */
-    .ellca-dashboard-footer {
-      margin-top: 24px; padding: 12px 18px; border-radius: 16px; background: var(--card-bg); border: 1px solid var(--border-subtle);
-      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--text-secondary);
-    }
-    .footer-left-info { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .footer-left-info strong { color: var(--text-primary); font-weight: 700; }
-    .footer-right-group { display: inline-flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .footer-btn-support {
-      display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px;
-      border: 1px solid var(--border-subtle); background: transparent; color: var(--text-primary); font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.2s var(--ease);
-    }
-    .footer-btn-support svg { color: #009FE3; }
-    .footer-btn-support:hover { border-color: #009FE3; background: rgba(0, 159, 227, 0.08); }
-    .footer-user-greeting { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-secondary); }
-    .footer-user-greeting strong { color: var(--text-primary); font-weight: 700; }
-    .footer-btn-logout {
-      display: inline-flex; align-items: center; gap: 6px; padding: 7px 15px; border-radius: 999px;
-      border: 1px solid rgba(239, 68, 68, 0.28); background: rgba(239, 68, 68, 0.12); color: #EF4444; font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.2s var(--ease);
-    }
-    .footer-btn-logout:hover { background: #EF4444; border-color: #EF4444; color: #FFFFFF; box-shadow: 0 6px 16px rgba(239, 68, 68, 0.28); }
-
+    /* Toast */
     .toast {
-      position: fixed; bottom: 24px; right: 24px; padding: 10px 16px; border-radius: 12px;
-      background: #001247; border: 1px solid #009FE3; color: #FFFFFF; font-size: 12px; font-weight: 600;
-      opacity: 0; transform: translateY(12px); pointer-events: none; transition: all 0.25s var(--ease); z-index: 90;
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: #001247;
+      border: 1px solid #009FE3;
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.25s var(--ease);
+      z-index: 90;
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
-    .ripple-target { position: relative; overflow: hidden; }
-    .ripple-wave { position: absolute; border-radius: 50%; background: rgba(255, 255, 255, 0.35); transform: scale(0); animation: rippleAnim 0.6s linear; pointer-events: none; }
-    @keyframes rippleAnim { to { transform: scale(2.8); opacity: 0; } }
-
-    .reveal-item { opacity: 0; transform: translateY(14px); animation: revealUp 0.55s var(--ease) forwards; }
-    @keyframes revealUp { to { opacity: 1; transform: translateY(0); } }
-
-    @media (max-width: 1120px) {
-      .dashboard-grid { grid-template-columns: 1fr; }
-      .lower-left-grid { grid-template-columns: 1fr; }
-      .kpi-summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    /* Footer oficial v2.5.0 */
+    .ellca-dashboard-footer {
+      margin-top: 24px;
+      padding: 12px 18px;
+      border-radius: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--text-secondary);
     }
+    .footer-left-info, .footer-right-group { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .footer-btn-support {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .footer-btn-logout {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(239, 68, 68, 0.28);
+      background: rgba(239, 68, 68, 0.12);
+      color: #EF4444;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .footer-btn-logout:hover { background: #EF4444; color: #FFFFFF; }
+
+    /* Responsividade */
+    @media (max-width: 1280px) { .kpi-grid-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 1024px) { .charts-main-grid { grid-template-columns: 1fr; } }
     @media (max-width: 768px) {
       .main-content { padding: 14px 14px 86px; margin-left: 0; max-width: 100%; }
       .sidebar {
-        inset: auto 16px 14px 16px; top: auto; transform: none; width: auto; min-width: 0; height: 58px;
-        flex-direction: row; justify-content: space-around; padding: 0 10px; border-radius: 999px;
+        inset: auto 16px 14px 16px;
+        top: auto;
+        transform: none;
+        width: auto;
+        min-width: 0;
+        height: 58px;
+        flex-direction: row;
+        justify-content: space-around;
+        padding: 0 10px;
+        border-radius: 999px;
       }
       .brand-logo, .nav-bottom { display: none; }
       .nav-group { flex-direction: row; justify-content: space-around; width: 100%; }
       .nav-btn::after { display: none !important; }
       .filter-popover { left: 14px; right: 14px; width: auto; top: 66px; transform: none; }
       .user-name-pill { display: none; }
+      .kpi-grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-    @media (max-width: 560px) {
-      .kpi-summary-grid { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 520px) { .kpi-grid-5 { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body class="theme-ellca-light">
   <div class="app-shell">
-    <!-- Sidebar -->
+    <!-- Sidebar em pílula flutuante -->
     <aside class="sidebar">
       <div class="brand-logo" title="Gestão Ellca">
-        <img src="../logo_ellca.png" alt="Logo ELLCA" style="width: 46px; height: 46px; object-fit: contain;" />
+        <img src="../logo_ellca.png" alt="Logo Ellca" style="width: 44px; height: 44px; object-fit: contain; display: block;" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=&quot;font-weight:800;font-size:12px;color:var(--orange);&quot;>ELLCA</span>';" />
       </div>
 
       <div class="nav-group">
-        <button class="nav-btn ripple-target" data-tooltip="Faturamento" id="navFaturamento">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z"/></svg>
+        <button class="nav-btn" data-tooltip="Voltar ao Portal" id="navDashboard" title="Voltar ao Portal" onclick="window.location.href='../index.html'">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z"/></svg>
         </button>
-        <button class="nav-btn active ripple-target" data-tooltip="Medição" id="navMedicao">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"/><path d="M6 12v-3"/><path d="M10 12v-5"/><path d="M14 12v-3"/><path d="M18 12v-5"/><rect x="2" y="6" width="20" height="12" rx="2"/></svg>
-        </button>
-        <button class="nav-btn ripple-target" data-tooltip="Filtros" id="navFilters">
+        <button class="nav-btn" data-tooltip="Filtros" id="navFilters">
           <span class="filter-badge-dot" id="filterDot"></span>
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
         </button>
-        <button class="nav-btn ripple-target" data-tooltip="Analytics" id="navAnalytics">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 16v-5"/><path d="M12 16V7"/><path d="M17 16v-3"/></svg>
+        <button class="nav-btn" data-tooltip="Faturamento" id="navAnalytics" title="Faturamento" onclick="window.location.href='https://rodrigoanalitics.github.io/Portal_Ellca/portal-dashboards/faturamento.html'">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 16v-5"/><path d="M12 16V7"/><path d="M17 16v-3"/></svg>
         </button>
-        <button class="nav-btn ripple-target" data-tooltip="Ir para Planilha" id="navOpenPage">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><polyline points="7 14 11 10 15 13 21 7"/></svg>
+        <button class="nav-btn active" data-tooltip="Medição / Evolução" id="navOpenPage">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M4 16l5-5 4 4 7-8"/></svg>
         </button>
-        <button class="nav-btn ripple-target" data-tooltip="Exportar CSV" id="navExport">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <button class="nav-btn" data-tooltip="Estrutura de Equipes" id="navTeams">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>
+        </button>
+        <button class="nav-btn" data-tooltip="Exportar Relatório" id="navExport">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         </button>
       </div>
 
       <div class="nav-bottom">
-        <button class="nav-btn ripple-target" data-tooltip="Sincronizar Aba Medicao" id="navSync">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c0 .66.39 1.26 1 1.51.16.07.33.1.51.1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <button class="nav-btn" data-tooltip="Sincronizar Planilha" id="navSync">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c0 .66.39 1.26 1 1.51.16.07.33.1.51.1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         </button>
       </div>
     </aside>
 
-    <!-- Filter Popover -->
+    <!-- Popover de Filtros da Sidebar -->
     <div class="filter-popover" id="filterPopover">
-      <div class="panel-head">
-        <strong style="font-size: 13px;">Filtros de Medição</strong>
+      <div class="popover-head">
+        <strong style="font-size: 13px;">Filtros — Medicao</strong>
         <button class="chip-btn" id="closeFilterBtn">Fechar</button>
       </div>
-      <div class="filter-field">
-        <label for="filterProcesso">Processo</label>
-        <select id="filterProcesso"></select>
-      </div>
-      <div class="filter-field">
-        <label for="filterSupervisor">Supervisor</label>
-        <select id="filterSupervisor"></select>
-      </div>
-      <div class="filter-field">
+      <div class="filter-group" style="max-width:none;">
         <label for="filterAno">Ano</label>
         <select id="filterAno"></select>
       </div>
-      <div class="filter-field">
+      <div class="filter-group" style="max-width:none;">
         <label for="filterMes">Mês</label>
         <select id="filterMes"></select>
       </div>
-      <button class="clear-filters-btn ripple-target" id="clearFiltersBtn">Limpar filtros</button>
+      <div class="filter-group" style="max-width:none;">
+        <label for="filterProcesso">Processo</label>
+        <select id="filterProcesso"></select>
+      </div>
+      <div class="filter-group" style="max-width:none;">
+        <label for="filterStatus">Status</label>
+        <select id="filterStatus"></select>
+      </div>
+      <span class="active-badge" id="activeFiltersBadge" style="text-align:center;">0 filtros ativos</span>
+      <button class="chip-btn" style="width:100%; border-color: var(--orange); color: var(--orange); font-weight:700;" id="clearFiltersBtn">Limpar filtros</button>
     </div>
 
     <!-- Main Content -->
     <main class="main-content">
+      <!-- Topbar -->
       <header class="topbar">
         <div class="topbar-left">
-          <div class="header-ellca-brand" title="Ellca Locações e Serviços">
-            <img src="../logo_ellca.png" alt="Logo ELLCA" />
+          <div class="header-ellca-brand" style="display:flex;align-items:center;">
+            <img src="../logo_ellca.png" alt="ELLCA" style="width: 100px; height: 100px; object-fit: contain; display: block;" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=&quot;font-weight:800;font-size:16px;color:var(--orange);&quot;>ELLCA</span>';" />
           </div>
           <div class="search-box">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--text-muted);"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="text" id="searchInput" placeholder="Buscar equipe, supervisor, tipo ou processo na medição..." />
+            <input type="text" id="searchInput" placeholder="Buscar ano, mês, processo ou status..." />
             <span class="kbd-shortcut">⌘ + Space</span>
           </div>
         </div>
 
         <div class="topbar-actions">
-          <button class="icon-btn ripple-target" id="toggleLabelsBtn" title="Mostrar / Ocultar rótulos nos gráficos">
+          <button class="icon-btn" id="toggleLabelsBtn" title="Mostrar / Ocultar rótulos nos gráficos">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
           </button>
-          <button class="icon-btn ripple-target" id="refreshBtn" title="Atualizar dados da aba Medicao">
+          <button class="icon-btn" id="refreshBtn" title="Sincronizar aba Medicao">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
           </button>
-          <button class="icon-btn ripple-target" id="themeBtn" title="Alternar contraste">
+          <button class="icon-btn" id="themeBtn" title="Alternar tema Light / Black Panther 3D">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
 
           <div class="user-pills-group" id="userPill">
-            <div class="user-initials-pill">
-              <div class="user-avatar" id="userAvatarInitials">RL</div>
-            </div>
+            <div class="user-initials-pill"><div class="user-avatar">RL</div></div>
             <div class="user-name-pill">
               <div class="user-meta">
-                <strong id="headerUserName">Rodrigo Lopes</strong>
+                <strong>Rodrigo Lopes</strong>
               </div>
             </div>
           </div>
 
-          <button type="button" class="btn-back-pill ripple-target" id="btnBackTop" title="Voltar para o Portal">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z"/></svg>
+          <button type="button" class="btn-back-pill" id="btnBackTop" title="Voltar para o Portal">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z"/></svg>
             <span>Portal</span>
           </button>
         </div>
       </header>
 
-      <!-- Título Principal da Página -->
-      <section class="dashboard-page-header reveal-item" style="animation-delay: 0.04s;">
+      <!-- Cabeçalho da Página -->
+      <section class="dashboard-page-header">
         <div class="dashboard-title-wrap">
-          <h1>Dashboard de <span>Medição</span></h1>
-          <p>Acompanhamento consolidado da aba <strong>Medicao</strong> — metas, previsto, realizado e saldo por processo e supervisor.</p>
+          <h1>Medição de <span>Metas e Faturamento</span></h1>
+          <p>Visão consolidada de metas, realizado e faturamento por período e processo operacional.</p>
         </div>
         <div class="dashboard-live-pill">
           <span class="live-dot"></span>
-          <span id="headerGreetingPill">Painel de Medição • ELLCA</span>
+          <span id="headerGreetingPill">Bom dia, Rodrigo Lopes</span>
         </div>
       </section>
 
-      <!-- 4 KPI Cards: Total Medido, Meta, Previsto, Saldo/Glosa -->
-      <section class="kpi-summary-grid reveal-item" style="animation-delay: 0.09s;">
-        <div class="kpi-mini-card">
-          <div class="kpi-mini-head">
-            <span>Total Medido</span>
-            <span class="kpi-mini-icon">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h20"/><path d="M6 12v-3"/><path d="M10 12v-5"/><path d="M14 12v-3"/><path d="M18 12v-5"/></svg>
+      <!-- 5 Cards de KPI (Primeira versão com count-up) -->
+      <section class="kpi-grid-5">
+        <div class="kpi-card">
+          <div class="kpi-head">
+            <span>Meta Prevista</span>
+            <span class="kpi-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
             </span>
           </div>
-          <div class="kpi-mini-value" id="kpiMedidoVal">R$ 0,00</div>
-          <div class="kpi-mini-sub" id="kpiMedidoPct">0% da meta atingida</div>
+          <div class="kpi-val" id="kpiMeta">R$ 0,00</div>
+          <div class="kpi-sub">Meta consolidada do recorte</div>
         </div>
-
-        <div class="kpi-mini-card">
-          <div class="kpi-mini-head">
-            <span>Meta Medição</span>
-            <span class="kpi-mini-icon">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
+        <div class="kpi-card">
+          <div class="kpi-head">
+            <span>Realizado</span>
+            <span class="kpi-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
             </span>
           </div>
-          <div class="kpi-mini-value" id="kpiMetaVal">R$ 0,00</div>
-          <div class="kpi-mini-sub">Objetivo do período filtrado</div>
+          <div class="kpi-val text-accent" id="kpiRealizado">R$ 0,00</div>
+          <div class="kpi-sub" id="kpiRealizadoSub">0 registros considerados</div>
         </div>
-
-        <div class="kpi-mini-card">
-          <div class="kpi-mini-head">
-            <span>Previsto</span>
-            <span class="kpi-mini-icon">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        <div class="kpi-card">
+          <div class="kpi-head">
+            <span>Faturado</span>
+            <span class="kpi-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
             </span>
           </div>
-          <div class="kpi-mini-value" id="kpiPrevistoVal">R$ 0,00</div>
-          <div class="kpi-mini-sub">Projeção operacional ativa</div>
+          <div class="kpi-val" id="kpiFaturado">R$ 0,00</div>
+          <div class="kpi-sub">Faturamento apurado</div>
         </div>
-
-        <div class="kpi-mini-card">
-          <div class="kpi-mini-head">
-            <span id="kpiGapLabel">Saldo / Diferença</span>
-            <span class="kpi-mini-icon">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+        <div class="kpi-card">
+          <div class="kpi-head">
+            <span id="kpiDifLabel">Diferença (Gap)</span>
+            <span class="kpi-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
             </span>
           </div>
-          <div class="kpi-mini-value" id="kpiGapVal">R$ 0,00</div>
-          <div class="kpi-mini-sub"><span class="badge-positive" id="kpiGapBadge">0,0%</span> vs. Meta</div>
+          <div class="kpi-val" id="kpiDiferenca">R$ 0,00</div>
+          <div class="kpi-sub" id="kpiDifSub">Realizado vs. Meta Prevista</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-head">
+            <span>% Atingimento Médio</span>
+            <span class="kpi-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+            </span>
+          </div>
+          <div class="kpi-val" id="kpiAtingimento">0,0%</div>
+          <div class="progress-track"><div class="progress-fill" id="kpiAtingimentoBar"></div></div>
         </div>
       </section>
 
-      <div class="dashboard-grid reveal-item" style="animation-delay: 0.14s;">
-        <div class="left-column">
-          <!-- Evolução da Medição Card -->
-          <section class="card">
-            <div class="card-header">
-              <div>
-                <div class="card-title">Evolução da Medição</div>
-                <div class="kpi-row">
-                  <div class="kpi-value" id="totalBalanceValue">R$ 0,00</div>
-                  <span class="badge-positive" id="balanceDelta">Aba Medicao</span>
-                </div>
-              </div>
-              <div class="pill-tabs" id="granularityTabs">
-                <button class="pill-tab active ripple-target" data-gran="dia">Dia</button>
-                <button class="pill-tab ripple-target" data-gran="mes">Mês</button>
-                <button class="pill-tab ripple-target" data-gran="ano">Ano</button>
-              </div>
+      <!-- 3 Gráficos Interativos da Primeira Versão -->
+      <section class="charts-main-grid" id="analyticsSection">
+        <!-- (a) Barras agrupadas: Meta Prevista vs Realizado vs Faturado -->
+        <div class="card card-full">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Meta Prevista vs. Realizado vs. Faturado</div>
+              <div class="card-sub">Comparativo agrupado por Processo ou Mês/Ano</div>
             </div>
-
-            <div class="chart-wrap">
-              <canvas id="balanceChart"></canvas>
-              <div class="floating-tooltip" id="balanceTooltip">
-                <span id="ttDate">Data</span>
-                <strong id="ttVal">R$ 0,00</strong>
-              </div>
+            <div class="pill-tabs" id="groupedModeTabs">
+              <button class="pill-tab active" data-mode="processo">Por Processo</button>
+              <button class="pill-tab" data-mode="periodo">Por Mês/Ano</button>
             </div>
-
-            <div class="balance-footer">
-              <div class="footer-stats">
-                <span>Média Diária:<b id="statTicket">R$ 0,00</b></span>
-                <span>Média Mensal:<b id="statMensal">R$ 0,00</b></span>
-                <span>Equipes Medida:<b id="statEquipes">0</b></span>
-              </div>
-              <div class="legend-inline">
-                <span><i class="legend-dot" style="background: #009FE3;"></i>Valor Medido</span>
-                <span><i class="legend-dot" style="background: #001247;"></i>Meta</span>
-              </div>
-            </div>
-          </section>
-
-          <div class="lower-left-grid">
-            <!-- Resumo por Processo Card -->
-            <section class="card process-summary-card">
-              <div>
-                <h3>Resumo por<br />Processo</h3>
-                <p>Clique em um processo para filtrar toda a medição.</p>
-              </div>
-              <div class="mini-bars" id="processMiniBars"></div>
-            </section>
-
-            <!-- Medição por Supervisor Card -->
-            <section class="card">
-              <div class="card-header">
-                <div>
-                  <div class="card-title">Medição por Supervisor</div>
-                  <div class="kpi-row">
-                    <div class="kpi-value" style="font-size: 22px;" id="supervisorTotalValue">R$ 0,00</div>
-                  </div>
-                </div>
-                <div style="display: flex; gap: 6px;">
-                  <button class="chip-btn ripple-target" id="sortSupBtn">Ordenar ↑↓</button>
-                </div>
-              </div>
-              <div class="chart-wrap-sm">
-                <canvas id="supervisorChart"></canvas>
-              </div>
-            </section>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="groupedBarChart"></canvas>
           </div>
         </div>
 
-        <!-- Right Panel -->
-        <aside class="right-panel">
-          <div class="panel-head">
-            <h2>Processos</h2>
-            <button class="chip-btn ripple-target" id="showAllProcBtn">Ver Todos</button>
-          </div>
-
-          <div class="cards-stage" id="cardsStage">
-            <div class="credit-card-3d card-theme-all" data-process="TODOS" data-pos="0">
-              <svg class="cc-watermark" viewBox="0 0 60 60" fill="none">
-                <path d="M30 6C16.7 6 6 16.7 6 30s10.7 24 24 24c9.3 0 17.3-5.2 21.2-12.9" stroke="#009FE3" stroke-width="5" stroke-linecap="round"/>
-                <path d="M30 14c-8.8 0-16 7.2-16 16s7.2 16 16 16c6.3 0 11.8-3.7 14.3-9" stroke="#38BDF8" stroke-width="4.5" stroke-linecap="round"/>
-                <path d="M30 22c-4.4 0-8 3.6-8 8s3.6 8 8 8c3.2 0 6-1.9 7.2-4.6" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
-              </svg>
-              <div class="cc-top">
-                <div class="cc-brand-wrap">
-                  <div class="cc-ellca-logo"><img src="../logo_ellca.png" alt="Logo ELLCA" /></div>
-                  <span class="cc-brand">Todos os Processos</span>
-                </div>
-                <div class="cc-chip"></div>
-              </div>
-              <div class="cc-bottom">
-                <div>
-                  <div class="cc-label">Total Medido</div>
-                  <div class="cc-amount" id="ccValAll">R$ 0,00</div>
-                </div>
-                <span class="badge-positive" id="ccPctAll" style="background: rgba(0, 159, 227, 0.22); border-color: rgba(56, 189, 248, 0.55); color: #E0F2FE;">100%</span>
-              </div>
-            </div>
-
-            <div class="credit-card-3d card-theme-sust" data-process="SUSTENTAÇÃO" data-pos="1">
-              <div class="cc-top">
-                <div class="cc-brand-wrap">
-                  <div class="cc-ellca-logo"><img src="../logo_ellca.png" alt="Logo ELLCA" /></div>
-                  <span class="cc-brand">Sustentação</span>
-                </div>
-                <div class="cc-chip"></div>
-              </div>
-              <div class="cc-bottom">
-                <div>
-                  <div class="cc-label">Medição Sustentação</div>
-                  <div class="cc-amount" id="ccValSust">R$ 0,00</div>
-                </div>
-                <span class="badge-positive" id="ccPctSust" style="background: rgba(255,255,255,0.16); border-color: rgba(255,255,255,0.4); color:#fff;">0%</span>
-              </div>
-            </div>
-
-            <div class="credit-card-3d card-theme-rec" data-process="RECEITA" data-pos="2">
-              <div class="cc-top">
-                <div class="cc-brand-wrap">
-                  <div class="cc-ellca-logo"><img src="../logo_ellca.png" alt="Logo ELLCA" /></div>
-                  <span class="cc-brand">Receita</span>
-                </div>
-                <div class="cc-chip"></div>
-              </div>
-              <div class="cc-bottom">
-                <div>
-                  <div class="cc-label">Medição Receita</div>
-                  <div class="cc-amount" id="ccValRec">R$ 0,00</div>
-                </div>
-                <span class="badge-positive" id="ccPctRec" style="background: rgba(255,255,255,0.16); border-color: rgba(255,255,255,0.4); color:#fff;">0%</span>
-              </div>
-            </div>
-
-            <div class="credit-card-3d card-theme-smc" data-process="SMC - AVANÇO" data-pos="3">
-              <div class="cc-top">
-                <div class="cc-brand-wrap">
-                  <div class="cc-ellca-logo"><img src="../logo_ellca.png" alt="Logo ELLCA" /></div>
-                  <span class="cc-brand">SMC - Avanço</span>
-                </div>
-                <div class="cc-chip"></div>
-              </div>
-              <div class="cc-bottom">
-                <div>
-                  <div class="cc-label">Medição SMC</div>
-                  <div class="cc-amount" id="ccValSmc">R$ 0,00</div>
-                </div>
-                <span class="badge-positive" id="ccPctSmc" style="background: rgba(255,255,255,0.16); border-color: rgba(255,255,255,0.4); color:#fff;">0%</span>
-              </div>
-            </div>
-
-            <div class="credit-card-3d card-theme-ret" data-process="RETROFIT" data-pos="4">
-              <div class="cc-top">
-                <div class="cc-brand-wrap">
-                  <div class="cc-ellca-logo"><img src="../logo_ellca.png" alt="Logo ELLCA" /></div>
-                  <span class="cc-brand">Retrofit</span>
-                </div>
-                <div class="cc-chip"></div>
-              </div>
-              <div class="cc-bottom">
-                <div>
-                  <div class="cc-label">Medição Retrofit</div>
-                  <div class="cc-amount" id="ccValRet">R$ 0,00</div>
-                </div>
-                <span class="badge-positive" id="ccPctRet" style="background: rgba(255,255,255,0.16); border-color: rgba(255,255,255,0.4); color:#fff;">0%</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="card-actions">
-            <button class="btn-action-dark ripple-target" id="btnQuickFilter">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
-              Filtrar
-            </button>
-            <button class="btn-action-orange ripple-target" id="btnExportCsv">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              Exportar
-            </button>
-          </div>
-
-          <div class="panel-head" style="margin-top: 4px;">
-            <h2 style="font-size: 14px;">Lançamentos de Medição</h2>
-            <span style="font-size: 11px; color: var(--text-secondary);" id="txCountLabel">0 registros</span>
-          </div>
-
-          <div class="tx-list" id="txList"></div>
-          <div class="tx-loader" id="txLoader"></div>
-        </aside>
-      </div>
-
-      <!-- Extra Charts Section -->
-      <section class="extra-charts-grid reveal-item" id="analyticsSection" style="animation-delay: 0.20s;">
+        <!-- (b) Evolução Mensal: Realizado vs Meta Prevista -->
         <div class="card">
           <div class="card-header">
             <div>
-              <div class="card-title">Distribuição por Tipo de Equipe</div>
-              <div style="font-size: 14px; font-weight: 600;">Participação na medição</div>
+              <div class="card-title">Evolução Mensal: Realizado vs. Meta Prevista</div>
+              <div class="card-sub">Curva de desempenho ao longo dos meses</div>
             </div>
           </div>
           <div class="chart-wrap-sm">
-            <canvas id="typeDoughnutChart"></canvas>
+            <canvas id="evolutionAreaChart"></canvas>
           </div>
         </div>
 
-        <div class="card">
+        <!-- (c) Distribuição de STATUS (Rosca) + % Atingimento por Processo (Barras Horizontais) -->
+        <div class="card" id="teamsSection">
           <div class="card-header">
             <div>
-              <div class="card-title">Top Equipes (Medição)</div>
-              <div style="font-size: 14px; font-weight: 600;">Ranking das mais produtivas</div>
+              <div class="card-title">Distribuição de STATUS &amp; % Atingimento</div>
+              <div class="card-sub">Atingida, Em Alerta, Abaixo e aderência por processo</div>
+            </div>
+            <div class="pill-tabs" id="thirdChartTabs">
+              <button class="pill-tab active" data-view="status">Status (Rosca)</button>
+              <button class="pill-tab" data-view="atingimento">% Atingimento</button>
             </div>
           </div>
           <div class="chart-wrap-sm">
-            <canvas id="topTeamsChart"></canvas>
+            <canvas id="statusOrAttainmentChart"></canvas>
           </div>
         </div>
       </section>
 
-      <!-- Rodapé Oficial ELLCA -->
-      <footer class="ellca-dashboard-footer reveal-item" style="animation-delay: 0.24s;">
+      <!-- Resumo da Estrutura (Valor de Veículo / Total por Processo) -->
+      <section class="card" id="tableSection">
+        <div class="table-toolbar">
+          <div>
+            <div class="card-title" id="unifiedTableTitle">Detalhamento — Aba Medicao</div>
+            <div class="card-sub" id="tableCountText">0 registros exibidos</div>
+          </div>
+          <div class="table-actions-right">
+            <div class="pill-tabs" id="tableViewTabs">
+              <button class="pill-tab active" data-tab="detalhado">Detalhamento</button>
+              <button class="pill-tab" data-tab="resumo">Resumo por Processo</button>
+            </div>
+            <button class="btn-action-orange" id="btnExportCsv">Exportar CSV</button>
+          </div>
+        </div>
+
+        <!-- Visão: Detalhamento -->
+        <div class="table-scroll" id="detalhadoTableWrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ANO</th>
+                <th>MÊS</th>
+                <th>PROCESSO</th>
+                <th class="num">META PREVISTA (R$)</th>
+                <th class="num">REALIZADO (R$)</th>
+                <th class="num">FATURADO (R$)</th>
+                <th class="num">DIFERENÇA (R$)</th>
+                <th class="num">% ATINGIMENTO</th>
+                <th>STATUS</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+
+        <!-- Visão: Resumo por Processo -->
+        <div class="table-scroll" id="resumoTableWrap" style="display: none;">
+          <table>
+            <thead>
+              <tr>
+                <th>PROCESSO</th>
+                <th class="num">REGISTROS</th>
+                <th class="num">META / ESTRUTURA (R$)</th>
+                <th class="num">REALIZADO (R$)</th>
+                <th class="num">FATURADO (R$)</th>
+                <th class="num">DIFERENÇA (R$)</th>
+                <th class="num">% ATINGIMENTO</th>
+                <th>STATUS GERAL</th>
+              </tr>
+            </thead>
+            <tbody id="summaryTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Rodapé Oficial v2.5.0 -->
+      <footer class="ellca-dashboard-footer">
         <div class="footer-left-info">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           <span>Sistema ELLCA <strong>v2.5.0</strong></span>
           <span>•</span>
-          <span>Módulo: <strong>Medição</strong></span>
+          <span>Módulo: <strong>Medicao</strong></span>
         </div>
-
         <div class="footer-right-group">
-          <button type="button" class="footer-btn-support ripple-target" id="btnFooterSupport" title="Rodrigo.lopes@ellca2.com.br">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
-            <span>Suporte</span>
-          </button>
-          <span class="footer-user-greeting">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg>
-            Olá, <strong id="footerUserName">Rodrigo Lopes</strong>
-          </span>
-          <button type="button" class="footer-btn-logout ripple-target" id="btnFooterLogout" title="Encerrar sessão">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-            <span>Sair</span>
-          </button>
+          <button type="button" class="footer-btn-support" id="btnFooterSupport">Suporte</button>
+          <span>Olá, <strong>Rodrigo Lopes</strong></span>
+          <button type="button" class="footer-btn-logout" id="btnFooterLogout">Sair</button>
         </div>
       </footer>
     </main>
   </div>
 
-  <!-- Sync Modal (Aba Medicao) -->
+  <!-- Modal Sincronização / Conectar API -->
   <div class="modal-backdrop" id="syncModal">
     <div class="modal-box">
-      <h3>Sincronizar Aba Medicao</h3>
-      <p>Cole a <strong>URL do App da Web</strong> (Apps Script) com suporte à aba <strong>Medicao</strong> (ex: <code>?aba=Medicao</code>) ou importe um arquivo <strong>.csv</strong> local.</p>
-      <input type="text" class="modal-input" id="csvUrlInput" placeholder="https://script.google.com/macros/s/.../exec" value="https://script.google.com/macros/s/AKfycbxohydkk2FK1VvJIBWHsy7w1hHW6iw4GyJASSpE305AaTWqlF_Fqp6ZVtHttu_wVQou/exec" />
-      <input type="password" class="modal-input" id="apiTokenInput" placeholder="Token da API" value="ELLCA_FAT_2026_SEGURO" />
+      <h3>Sincronizar Planilha — Aba Medicao</h3>
+      <p>Informe a URL do Web App (Google Apps Script). A requisição será enviada com <code>?token=ELLCA_FAT_2026_SEGURO&amp;aba=Medicao</code>.</p>
+      <input type="text" class="modal-input" id="apiUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
+      <input type="password" class="modal-input" id="apiTokenInput" value="ELLCA_FAT_2026_SEGURO" />
+      <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text-secondary);cursor:pointer;">
+        <input type="checkbox" id="autoSyncToggle" />
+        Atualização automática a cada 60 segundos
+      </label>
       <input type="file" class="modal-input" id="csvFileInput" accept=".csv,text/csv" />
       <div class="modal-actions">
         <button class="chip-btn" id="closeSyncModal">Cancelar</button>
-        <button class="btn-action-orange ripple-target" style="padding: 8px 16px;" id="loadUrlBtn">Carregar Aba Medicao</button>
+        <button class="btn-action-orange" id="loadUrlBtn">Buscar Dados ao Vivo</button>
       </div>
     </div>
   </div>
@@ -1186,575 +1048,774 @@
 
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      const MONTHS = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
-      const CACHE_KEY = 'ellca_medicao_cache_v1';
-
-      const DEMO_DATA = [
-        { data: '26/11/2026', supervisor: 'JOSE AMIEL', equipe: 'ELLCA - 04', tipo: 'CESTO DUPLO - 4H', mensal: 118400.00, dia: 6231.58, processo: 'SUSTENTAÇÃO' },
-        { data: '26/11/2026', supervisor: 'JOSE AMIEL', equipe: 'ELLCA - 15', tipo: 'GUINDAUTO - 5H', mensal: 127800.00, dia: 6726.32, processo: 'SUSTENTAÇÃO' },
-        { data: '25/11/2026', supervisor: 'ADRIANO LEITE', equipe: 'ELLCA - 23', tipo: 'CESTO SIMPLES - 2H', mensal: 74200.00, dia: 3905.26, processo: 'RECEITA' },
-        { data: '25/11/2026', supervisor: 'JULIO WERDEL', equipe: 'ELLCA - 26', tipo: 'GUINDAUTO - 5H', mensal: 125500.00, dia: 6605.26, processo: 'SMC - AVANÇO' },
-        { data: '24/11/2026', supervisor: 'JANILSON', equipe: 'ELLCA - 27', tipo: 'CESTO DUPLO - 4H', mensal: 115900.00, dia: 6100.00, processo: 'SUSTENTAÇÃO' },
-        { data: '24/11/2026', supervisor: 'ELENILSON', equipe: 'ELLCA - 28', tipo: 'CESTO SIMPLES - 6H', mensal: 131200.00, dia: 6905.26, processo: 'RETROFIT' },
-        { data: '22/11/2026', supervisor: 'JOSE AMIEL', equipe: 'ELLCA - 32', tipo: 'CESTO SIMPLES - 6H', mensal: 133100.00, dia: 7005.26, processo: 'SUSTENTAÇÃO' },
-        { data: '20/11/2026', supervisor: 'ADRIANO LEITE', equipe: 'ELLCA - 24', tipo: 'CESTO SIMPLES - 2H', mensal: 72900.00, dia: 3836.84, processo: 'RECEITA' }
-      ];
-
-      let rawData = [...DEMO_DATA];
-      let granularity = 'dia';
-      let sortAsc = false;
-      let txVisibleCount = 8;
-      let selectedSupervisor = null;
-      let showDataLabels = false;
-
-      let balanceChart = null;
-      let supervisorChart = null;
-      let typeDoughnutChart = null;
-      let topTeamsChart = null;
-
-      const filters = { processo: 'TODOS', supervisor: 'TODOS', ano: 'TODOS', mes: 'TODOS', search: '' };
-      const cards = Array.from(document.querySelectorAll('.credit-card-3d'));
-
-      const fmtBRL = (val) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(Number(val) || 0);
-
-      const parseCurrency = (val) => {
-        if (typeof val === 'number') return val;
-        const clean = String(val || '').replace(/R\$/gi, '').replace(/\s/g, '').replace(/\./g, '').replace(',', '.');
-        return parseFloat(clean) || 0;
+      const CACHE_KEY = 'ellca_medicao_sidebar_cache_v1';
+      const API_CONFIG_KEY = 'ellca_medicao_api_config_v1';
+      const DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbxohydkk2FK1VvJIBWHsy7w1hHW6iw4GyJASSpE305AaTWqlF_Fqp6ZVtHttu_wVQou/exec';
+      const DEFAULT_API_TOKEN = 'ELLCA_FAT_2026_SEGURO';
+      const MONTH_ORDER = {
+        janeiro: 1, fevereiro: 2, março: 3, marco: 3, abril: 4, maio: 5, junho: 6,
+        julho: 7, agosto: 8, setembro: 9, outubro: 10, novembro: 11, dezembro: 12
       };
 
-      const parseBRDate = (str) => {
-        if (!str) return null;
-        const parts = String(str).split('/');
-        if (parts.length !== 3) return null;
-        const dt = new Date(parseInt(parts[2], 10), parseInt(parts[1], 10) - 1, parseInt(parts[0], 10));
-        return isNaN(dt.getTime()) ? null : dt;
+      const INITIAL_DATA = [
+        { ano: '2024', mes: 'agosto',   processo: 'Sustentação',           metaPrevista: 652428.33, realizado: 652428.33, faturado: 781438.48,  diferenca: 0,          atingimento: 100.0, status: 'Atingida' },
+        { ano: '2024', mes: 'agosto',   processo: 'Receita',               metaPrevista: 128936.69, realizado: 128936.69, faturado: 0,          diferenca: 0,          atingimento: 100.0, status: 'Atingida' },
+        { ano: '2024', mes: 'agosto',   processo: 'SMC - Avanço',          metaPrevista: 381334.26, realizado: 174890.77, faturado: 165065.11,  diferenca: -206443.49, atingimento: 45.9,  status: 'Abaixo' },
+        { ano: '2024', mes: 'agosto',   processo: 'SMC - Disponibilidade', metaPrevista: 0,         realizado: 0,         faturado: 0,          diferenca: 0,          atingimento: 0.0,   status: 'Abaixo' },
+        { ano: '2024', mes: 'agosto',   processo: 'Viagem',                metaPrevista: 0,         realizado: 0,         faturado: 0,          diferenca: 0,          atingimento: 0.0,   status: 'Abaixo' },
+        { ano: '2024', mes: 'setembro', processo: 'Sustentação',           metaPrevista: 956894.89, realizado: 956894.89, faturado: 1221426.70, diferenca: 0,          atingimento: 100.0, status: 'Atingida' },
+        { ano: '2024', mes: 'setembro', processo: 'Receita',               metaPrevista: 256148.48, realizado: 262473.14, faturado: 0,          diferenca: 6324.66,    atingimento: 102.5, status: 'Atingida' },
+        { ano: '2024', mes: 'setembro', processo: 'SMC - Avanço',          metaPrevista: 507339.22, realizado: 674618.75, faturado: 608654.89,  diferenca: 167279.53,  atingimento: 133.0, status: 'Atingida' },
+        { ano: '2024', mes: 'setembro', processo: 'SMC - Disponibilidade', metaPrevista: 0,         realizado: 0,         faturado: 0,          diferenca: 0,          atingimento: 0.0,   status: 'Abaixo' },
+        { ano: '2024', mes: 'setembro', processo: 'Viagem',                metaPrevista: 0,         realizado: 0,         faturado: 0,          diferenca: 0,          atingimento: 0.0,   status: 'Abaixo' },
+        { ano: '2024', mes: 'outubro',  processo: 'Sustentação',           metaPrevista: 956894.89, realizado: 956894.89, faturado: 1803388.03, diferenca: 0,          atingimento: 100.0, status: 'Atingida' },
+        { ano: '2024', mes: 'outubro',  processo: 'Receita',               metaPrevista: 581868.16, realizado: 581868.16, faturado: 0,          diferenca: 0,          atingimento: 100.0, status: 'Atingida' },
+        { ano: '2024', mes: 'outubro',  processo: 'SMC - Avanço',          metaPrevista: 624048.50, realizado: 584826.48, faturado: 564222.49,  diferenca: -39222.02,  atingimento: 93.7,  status: 'Em Alerta' },
+        { ano: '2024', mes: 'outubro',  processo: 'SMC - Disponibilidade', metaPrevista: 0,         realizado: 0,         faturado: 0,          diferenca: 0,          atingimento: 0.0,   status: 'Abaixo' },
+        { ano: '2024', mes: 'outubro',  processo: 'Viagem',                metaPrevista: 0,         realizado: 0,         faturado: 0,          diferenca: 0,          atingimento: 0.0,   status: 'Abaixo' },
+        { ano: '2024', mes: 'novembro', processo: 'Sustentação',           metaPrevista: 956894.89, realizado: 956894.89, faturado: 1803388.03, diferenca: 0,          atingimento: 100.0, status: 'Atingida' },
+        { ano: '2024', mes: 'novembro', processo: 'Receita',               metaPrevista: 581868.16, realizado: 581868.16, faturado: 0,          diferenca: 0,          atingimento: 100.0, status: 'Atingida' },
+        { ano: '2024', mes: 'novembro', processo: 'SMC - Avanço',          metaPrevista: 624048.50, realizado: 458096.58, faturado: 338354.56,  diferenca: -165951.92, atingimento: 73.4,  status: 'Abaixo' },
+        { ano: '2024', mes: 'novembro', processo: 'SMC - Disponibilidade', metaPrevista: 0,         realizado: 0,         faturado: 0,          diferenca: 0,          atingimento: 0.0,   status: 'Abaixo' },
+        { ano: '2024', mes: 'novembro', processo: 'Viagem',                metaPrevista: 0,         realizado: 0,         faturado: 0,          diferenca: 0,          atingimento: 0.0,   status: 'Abaixo' },
+        { ano: '2024', mes: 'dezembro', processo: 'Sustentação',           metaPrevista: 956894.89, realizado: 956894.89, faturado: 1602806.88, diferenca: 0,          atingimento: 100.0, status: 'Atingida' }
+      ];
+
+      let rawData = [...INITIAL_DATA];
+      let groupedMode = 'processo';
+      let thirdChartView = 'status';
+      let tableView = 'detalhado';
+      let showLabels = false;
+      let autoSyncTimer = null;
+
+      let groupedChart = null;
+      let evolutionChart = null;
+      let thirdChart = null;
+      let lightProgress = 0;
+
+      const filters = { ano: 'TODOS', mes: 'TODOS', processo: 'TODOS', status: 'TODOS', search: '' };
+
+      const fmtBRL = (v) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(Number(v) || 0);
+      const fmtShortBRL = (v) => {
+        const abs = Math.abs(v);
+        const sign = v < 0 ? '-' : '';
+        if (abs >= 1e6) return `${sign}R$ ${(abs / 1e6).toFixed(2).replace('.', ',')}M`;
+        if (abs >= 1e3) return `${sign}R$ ${(abs / 1e3).toFixed(0)}k`;
+        return `${sign}R$ ${abs.toFixed(0)}`;
+      };
+      const fmtPct = (v) => `${(Number(v) || 0).toFixed(1).replace('.', ',')}%`;
+      const cap = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : '');
+      const parseNum = (v) => {
+        if (typeof v === 'number') return v;
+        const clean = String(v || '').replace(/R\$/gi, '').replace(/%/g, '').replace(/\s/g, '').replace(/\./g, '').replace(',', '.');
+        return parseFloat(clean) || 0;
       };
 
       const showToast = (msg) => {
         const el = document.getElementById('toast');
-        if (!el) return;
         el.textContent = msg;
         el.classList.add('show');
-        clearTimeout(window.__ellcaToastTimer);
-        window.__ellcaToastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
       };
 
-      const animateValue = (el, endVal, duration = 420) => {
+      const animateNumber = (el, endVal, formatter, duration = 450) => {
         if (!el) return;
         const startVal = parseFloat(el.dataset.val || '0') || 0;
         const startTime = performance.now();
         el.dataset.val = String(endVal);
-        const tick = (now) => {
+        const step = (now) => {
           const p = Math.min(1, (now - startTime) / duration);
           const eased = 1 - Math.pow(1 - p, 3);
-          el.textContent = fmtBRL(startVal + (endVal - startVal) * eased);
-          if (p < 1) requestAnimationFrame(tick);
+          el.textContent = formatter(startVal + (endVal - startVal) * eased);
+          if (p < 1) requestAnimationFrame(step);
         };
-        requestAnimationFrame(tick);
+        requestAnimationFrame(step);
       };
 
-      const ellcaLabelsPlugin = {
-        id: 'ellcaLabelsPlugin',
+      const labelsPlugin = {
+        id: 'ellcaMedicaoLabels',
         afterDatasetsDraw(chart) {
-          if (!showDataLabels) return;
+          if (!showLabels) return;
           const { ctx } = chart;
-          const isDark = !document.body.classList.contains('theme-ellca-light');
-          const fmtShort = (v) => `R$ ${(v / 1000).toFixed(1).replace('.', ',')}k`;
+          const isDark = document.body.classList.contains('theme-panther');
           ctx.save();
           ctx.font = '700 10px Inter, sans-serif';
-          chart.data.datasets.forEach((dataset, i) => {
+          chart.data.datasets.forEach((ds, i) => {
             const meta = chart.getDatasetMeta(i);
             if (meta.hidden) return;
             meta.data.forEach((el, idx) => {
-              const raw = Number(dataset.data[idx] || 0);
-              if (!raw) return;
-              const label = fmtShort(raw);
+              const val = Number(ds.data[idx] || 0);
+              if (!val) return;
               if (chart.config.type === 'doughnut') {
                 const mid = (el.startAngle + el.endAngle) / 2;
-                const radius = (el.innerRadius + el.outerRadius) / 2;
-                ctx.save();
-                ctx.translate(el.x + Math.cos(mid) * radius, el.y + Math.sin(mid) * radius);
-                let angle = mid + Math.PI / 2;
-                if (mid > 0 && mid < Math.PI) angle += Math.PI;
-                ctx.rotate(angle);
+                const r = (el.innerRadius + el.outerRadius) / 2;
                 ctx.fillStyle = '#FFFFFF';
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
-                ctx.font = '700 9.5px Inter, sans-serif';
-                ctx.fillText(label, 0, 0);
-                ctx.restore();
-              } else if (chart.config.type === 'bar' && chart.config.options.indexAxis === 'y') {
-                ctx.fillStyle = isDark ? '#F7F1EC' : '#001247';
+                ctx.fillText(String(val), el.x + Math.cos(mid) * r, el.y + Math.sin(mid) * r);
+              } else if (chart.config.options.indexAxis === 'y') {
+                ctx.fillStyle = isDark ? '#F8FAFC' : '#001247';
                 ctx.textAlign = 'left';
                 ctx.textBaseline = 'middle';
-                ctx.fillText(label, el.x + 6, el.y);
+                ctx.fillText(fmtPct(val), el.x + 6, el.y);
               } else {
-                ctx.fillStyle = isDark ? '#F7F1EC' : '#001247';
+                ctx.fillStyle = isDark ? '#F8FAFC' : '#001247';
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'bottom';
-                ctx.fillText(label, el.x, Math.max(12, el.y - 6));
+                ctx.fillText(fmtShortBRL(val), el.x, Math.max(12, el.y - 4));
               }
             });
           });
           ctx.restore();
         }
       };
+      Chart.register(labelsPlugin);
 
-      let lightProgress = 0;
-      const ellcaGlowLightPlugin = {
-        id: 'ellcaGlowLightPlugin',
-        beforeDatasetDraw(chart) {
-          const { ctx } = chart;
-          ctx.save();
-          if (chart.config.type === 'line') {
-            ctx.shadowColor = 'rgba(0, 159, 227, 0.48)';
-            ctx.shadowBlur = 11;
-          } else if (chart.config.type === 'bar') {
-            ctx.shadowColor = 'rgba(0, 159, 227, 0.22)';
-            ctx.shadowBlur = 8;
-          }
-        },
+      const lineGlowPlugin = {
+        id: 'ellcaLineGlow',
         afterDatasetDraw(chart) {
+          if (chart.canvas.id !== 'evolutionAreaChart') return;
           const { ctx } = chart;
-          ctx.restore();
-          if (chart.canvas.id !== 'balanceChart') return;
-          const pts = chart.getDatasetMeta(0)?.data;
-          if (!pts || pts.length < 2) return;
-          const exact = lightProgress * (pts.length - 1);
-          const idx = Math.min(Math.floor(exact), pts.length - 2);
-          const t = exact - idx;
-          const x = pts[idx].x + (pts[idx + 1].x - pts[idx].x) * t;
-          const y = pts[idx].y + (pts[idx + 1].y - pts[idx].y) * t;
-          ctx.save();
-          const grad = ctx.createRadialGradient(x, y, 1, x, y, 22);
-          grad.addColorStop(0, 'rgba(255,255,255,0.96)');
-          grad.addColorStop(0.35, 'rgba(56,217,255,0.68)');
-          grad.addColorStop(1, 'rgba(0,159,227,0)');
-          ctx.fillStyle = grad;
-          ctx.beginPath();
-          ctx.arc(x, y, 22, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.fillStyle = '#FFFFFF';
-          ctx.beginPath();
-          ctx.arc(x, y, 3.2, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
+
+          chart.data.datasets.forEach((ds, dsIdx) => {
+            const pts = chart.getDatasetMeta(dsIdx)?.data;
+            if (!pts || pts.length < 2) return;
+            const segs = pts.length - 1;
+            const p = (lightProgress + (dsIdx * 0.35)) % 1;
+            const exact = p * segs;
+            const idx = Math.min(Math.floor(exact), segs - 1);
+            const t = exact - idx;
+            const x = pts[idx].x + (pts[idx + 1].x - pts[idx].x) * t;
+            const y = pts[idx].y + (pts[idx + 1].y - pts[idx].y) * t;
+
+            ctx.save();
+            const grad = ctx.createRadialGradient(x, y, 0.5, x, y, 9);
+            if (dsIdx === 0) {
+              grad.addColorStop(0, 'rgba(255, 255, 255, 0.75)');
+              grad.addColorStop(0.45, 'rgba(0, 159, 227, 0.5)');
+              grad.addColorStop(1, 'rgba(0, 159, 227, 0)');
+            } else {
+              grad.addColorStop(0, 'rgba(255, 255, 255, 0.7)');
+              grad.addColorStop(0.45, 'rgba(148, 163, 184, 0.45)');
+              grad.addColorStop(1, 'rgba(148, 163, 184, 0)');
+            }
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(x, y, 9, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          });
         }
       };
+      Chart.register(lineGlowPlugin);
 
-      if (window.Chart && Chart.register) {
-        Chart.register(ellcaLabelsPlugin);
-        Chart.register(ellcaGlowLightPlugin);
-      }
-
-      const animateChartLight = () => {
-        lightProgress = (lightProgress + 0.0010) % 1;
-        if (balanceChart) balanceChart.draw();
-        requestAnimationFrame(animateChartLight);
+      const animateEvolutionLight = () => {
+        lightProgress = (lightProgress + 0.0012) % 1;
+        if (evolutionChart) evolutionChart.draw();
+        requestAnimationFrame(animateEvolutionLight);
       };
-      requestAnimationFrame(animateChartLight);
+      requestAnimationFrame(animateEvolutionLight);
 
-      const populateDropdowns = () => {
-        const setOptions = (id, values, labelAll) => {
+      const populateSelects = () => {
+        const fill = (id, values, labelAll, formatter = (x) => x) => {
           const sel = document.getElementById(id);
-          if (!sel) return;
           const prev = sel.value || 'TODOS';
-          sel.innerHTML = `<option value="TODOS">${labelAll}</option>` + values.map((v) => `<option value="${v}">${v}</option>`).join('');
+          sel.innerHTML = `<option value="TODOS">${labelAll}</option>` + values.map((v) => `<option value="${v}">${formatter(v)}</option>`).join('');
           sel.value = values.includes(prev) ? prev : 'TODOS';
         };
-        setOptions('filterProcesso', [...new Set(rawData.map((r) => r.processo).filter(Boolean))].sort(), 'Todos os Processos');
-        setOptions('filterSupervisor', [...new Set(rawData.map((r) => r.supervisor).filter(Boolean))].sort(), 'Todos os Supervisores');
-        setOptions('filterAno', [...new Set(rawData.map((r) => parseBRDate(r.data)?.getFullYear()).filter(Boolean))].sort().map(String), 'Todos os Anos');
-        setOptions('filterMes', [...new Set(rawData.map((r) => { const d = parseBRDate(r.data); return d ? String(d.getMonth() + 1).padStart(2, '0') : null; }).filter(Boolean))].sort(), 'Todos os Meses');
+        const anos = [...new Set(rawData.map((r) => r.ano).filter(Boolean))].sort();
+        const meses = [...new Set(rawData.map((r) => r.mes.toLowerCase()).filter(Boolean))].sort((a, b) => (MONTH_ORDER[a] || 99) - (MONTH_ORDER[b] || 99));
+        const procs = [...new Set(rawData.map((r) => r.processo).filter(Boolean))].sort();
+        const stats = [...new Set(rawData.map((r) => r.status).filter(Boolean))].sort();
+        fill('filterAno', anos, 'Todos os Anos');
+        fill('filterMes', meses, 'Todos os Meses', cap);
+        fill('filterProcesso', procs, 'Todos os Processos');
+        fill('filterStatus', stats, 'Todos os Status');
       };
 
-      const aplicarUltimoPeriodo = () => {
-        const datasValidas = rawData.map((r) => parseBRDate(r.data)).filter((d) => d && !isNaN(d.getTime()));
-        if (!datasValidas.length) return;
-        const ultimoAno = Math.max(...datasValidas.map((d) => d.getFullYear()));
-        const ultimoMes = String(Math.max(...datasValidas.filter((d) => d.getFullYear() === ultimoAno).map((d) => d.getMonth() + 1))).padStart(2, '0');
-        filters.ano = String(ultimoAno);
-        filters.mes = ultimoMes;
-        document.getElementById('filterAno').value = filters.ano;
-        document.getElementById('filterMes').value = filters.mes;
-      };
-
-      const getFiltered = (ignoreProcess = false) => rawData.filter((r) => {
-        if (!ignoreProcess && filters.processo !== 'TODOS' && r.processo !== filters.processo) return false;
-        if (filters.supervisor !== 'TODOS' && r.supervisor !== filters.supervisor) return false;
-        if (selectedSupervisor && r.supervisor !== selectedSupervisor) return false;
-        const d = parseBRDate(r.data);
-        if (filters.ano !== 'TODOS' && (!d || String(d.getFullYear()) !== filters.ano)) return false;
-        if (filters.mes !== 'TODOS' && (!d || String(d.getMonth() + 1).padStart(2, '0') !== filters.mes)) return false;
+      const getFiltered = () => rawData.filter((r) => {
+        if (filters.ano !== 'TODOS' && r.ano !== filters.ano) return false;
+        if (filters.mes !== 'TODOS' && r.mes.toLowerCase() !== filters.mes.toLowerCase()) return false;
+        if (filters.processo !== 'TODOS' && r.processo !== filters.processo) return false;
+        if (filters.status !== 'TODOS' && r.status !== filters.status) return false;
         if (filters.search) {
-          const hay = `${r.equipe} ${r.supervisor} ${r.tipo} ${r.processo} ${r.data}`.toLowerCase();
-          if (!hay.includes(filters.search.toLowerCase())) return false;
+          const q = filters.search.toLowerCase();
+          if (!`${r.ano} ${r.mes} ${r.processo} ${r.status}`.toLowerCase().includes(q)) return false;
         }
         return true;
       });
 
-      const bringCardToFront = (processName) => {
-        const target = processName || 'TODOS';
-        const ordered = [target, ...cards.map((c) => c.dataset.process).filter((p) => p !== target)];
-        cards.forEach((card) => {
-          card.setAttribute('data-pos', String(ordered.indexOf(card.dataset.process)));
-          card.style.transform = '';
-        });
+      const syncFilterBadge = () => {
+        const count = ['ano', 'mes', 'processo', 'status'].filter((k) => filters[k] !== 'TODOS').length;
+        document.getElementById('activeFiltersBadge').textContent = `${count} ${count === 1 ? 'filtro ativo' : 'filtros ativos'}`;
+        document.getElementById('filterDot').classList.toggle('visible', count > 0 || !!filters.search);
       };
 
-      const renderProcessCardsAndBars = () => {
-        const base = getFiltered(true);
-        const totals = { 'SUSTENTAÇÃO': 0, 'RECEITA': 0, 'SMC - AVANÇO': 0, 'RETROFIT': 0 };
-        base.forEach((r) => { totals[r.processo] = (totals[r.processo] || 0) + r.dia; });
-        const grand = Object.values(totals).reduce((a, b) => a + b, 0) || 1;
-        const pct = (v) => `${Math.round((v / grand) * 100)}%`;
+      const renderKPIs = (data) => {
+        const meta = data.reduce((s, r) => s + r.metaPrevista, 0);
+        const real = data.reduce((s, r) => s + r.realizado, 0);
+        const fat  = data.reduce((s, r) => s + r.faturado, 0);
+        const dif  = real - meta;
+        const pct  = meta > 0 ? (real / meta) * 100 : 0;
 
-        document.getElementById('ccValAll').textContent = fmtBRL(base.reduce((s, r) => s + r.dia, 0));
-        document.getElementById('ccValSust').textContent = fmtBRL(totals['SUSTENTAÇÃO'] || 0);
-        document.getElementById('ccValRec').textContent = fmtBRL(totals['RECEITA'] || 0);
-        document.getElementById('ccValSmc').textContent = fmtBRL(totals['SMC - AVANÇO'] || 0);
-        document.getElementById('ccValRet').textContent = fmtBRL(totals['RETROFIT'] || 0);
-        document.getElementById('ccPctSust').textContent = pct(totals['SUSTENTAÇÃO'] || 0);
-        document.getElementById('ccPctRec').textContent = pct(totals['RECEITA'] || 0);
-        document.getElementById('ccPctSmc').textContent = pct(totals['SMC - AVANÇO'] || 0);
-        document.getElementById('ccPctRet').textContent = pct(totals['RETROFIT'] || 0);
-        bringCardToFront(filters.processo);
+        animateNumber(document.getElementById('kpiMeta'), meta, fmtBRL);
+        animateNumber(document.getElementById('kpiRealizado'), real, fmtBRL);
+        animateNumber(document.getElementById('kpiFaturado'), fat, fmtBRL);
+        animateNumber(document.getElementById('kpiDiferenca'), dif, fmtBRL);
+        animateNumber(document.getElementById('kpiAtingimento'), pct, fmtPct);
 
-        const mini = document.getElementById('processMiniBars');
-        const items = [
-          { name: 'SUSTENTAÇÃO', color: '#38BDF8' },
-          { name: 'RECEITA', color: '#009FE3' },
-          { name: 'SMC - AVANÇO', color: '#E0F2FE' },
-          { name: 'RETROFIT', color: '#00B4D8' }
-        ];
-        mini.innerHTML = items.map((it) => {
-          const val = totals[it.name] || 0;
-          const p = Math.round((val / grand) * 100);
-          return `<div class="mini-bar-item ${filters.processo === it.name ? 'active' : ''}" data-proc="${it.name}">
-            <div class="mini-bar-head"><span>${it.name}</span><span>${fmtBRL(val)} (${p}%)</span></div>
-            <div class="mini-bar-track"><div class="mini-bar-fill" style="width:${p}%; background:${it.color};"></div></div>
-          </div>`;
-        }).join('');
-        mini.querySelectorAll('.mini-bar-item').forEach((el) => {
-          el.addEventListener('click', () => {
-            filters.processo = filters.processo === el.dataset.proc ? 'TODOS' : el.dataset.proc;
-            document.getElementById('filterProcesso').value = filters.processo;
-            renderAll();
+        document.getElementById('kpiRealizadoSub').textContent = `${data.length} registros considerados`;
+        const difEl = document.getElementById('kpiDiferenca');
+        const difLabel = document.getElementById('kpiDifLabel');
+        if (dif >= 0) {
+          difEl.className = 'kpi-val text-emerald';
+          difLabel.textContent = 'Superávit';
+        } else {
+          difEl.className = 'kpi-val text-red';
+          difLabel.textContent = 'Diferença (Gap)';
+        }
+        document.getElementById('kpiAtingimentoBar').style.width = `${Math.min(100, Math.max(0, pct))}%`;
+      };
+
+      const renderCharts = (data) => {
+        const isDark = document.body.classList.contains('theme-panther');
+        const tick = isDark ? '#B8C5D6' : '#3B527A';
+        const grid = isDark ? 'rgba(148, 163, 184, 0.12)' : 'rgba(0, 18, 71, 0.07)';
+
+        // (a) Barras agrupadas
+        let labelsA = [], metaA = [], realA = [], fatA = [];
+        if (groupedMode === 'processo') {
+          const map = new Map();
+          data.forEach((r) => {
+            const cur = map.get(r.processo) || { meta: 0, real: 0, fat: 0 };
+            cur.meta += r.metaPrevista; cur.real += r.realizado; cur.fat += r.faturado;
+            map.set(r.processo, cur);
           });
-        });
-      };
+          labelsA = [...map.keys()];
+          metaA = labelsA.map((k) => map.get(k).meta);
+          realA = labelsA.map((k) => map.get(k).real);
+          fatA  = labelsA.map((k) => map.get(k).fat);
+        } else {
+          const map = new Map();
+          data.forEach((r) => {
+            const key = `${r.ano}-${r.mes.toLowerCase()}`;
+            const label = `${cap(r.mes).slice(0, 3)}/${r.ano.slice(-2)}`;
+            const sortKey = (parseInt(r.ano, 10) || 0) * 100 + (MONTH_ORDER[r.mes.toLowerCase()] || 99);
+            const cur = map.get(key) || { label, sortKey, meta: 0, real: 0, fat: 0 };
+            cur.meta += r.metaPrevista; cur.real += r.realizado; cur.fat += r.faturado;
+            map.set(key, cur);
+          });
+          const arr = [...map.values()].sort((a, b) => a.sortKey - b.sortKey);
+          labelsA = arr.map((x) => x.label);
+          metaA = arr.map((x) => x.meta);
+          realA = arr.map((x) => x.real);
+          fatA  = arr.map((x) => x.fat);
+        }
 
-      const renderBalanceChart = (data) => {
-        if (!window.Chart) return;
-        const isDark = !document.body.classList.contains('theme-ellca-light');
-        const axisColor = isDark ? '#F8FAFC' : '#3B527A';
-        const grouped = new Map();
-        data.forEach((r) => {
-          const d = parseBRDate(r.data);
-          if (!d) return;
-          let key = r.data, sortKey = d.getTime();
-          if (granularity === 'mes') { key = `${MONTHS[d.getMonth()]}/${d.getFullYear()}`; sortKey = d.getFullYear() * 100 + d.getMonth(); }
-          else if (granularity === 'ano') { key = String(d.getFullYear()); sortKey = d.getFullYear(); }
-          const cur = grouped.get(key) || { val: 0, sortKey };
-          cur.val += r.dia;
-          grouped.set(key, cur);
-        });
-        const sorted = [...grouped.entries()].sort((a, b) => a[1].sortKey - b[1].sortKey);
-        const labels = sorted.map((s) => s[0]);
-        const values = sorted.map((s) => Number(s[1].val.toFixed(2)));
-        const ctx = document.getElementById('balanceChart').getContext('2d');
-        const grad = ctx.createLinearGradient(0, 0, 0, 220);
-        grad.addColorStop(0, isDark ? 'rgba(56,189,248,0.34)' : 'rgba(0,159,227,0.42)');
-        grad.addColorStop(1, 'rgba(0,18,71,0)');
-        if (balanceChart) balanceChart.destroy();
-        const tooltipEl = document.getElementById('balanceTooltip');
-        balanceChart = new Chart(ctx, {
-          type: 'line',
-          data: { labels, datasets: [{ data: values, borderColor: isDark ? '#38BDF8' : '#009FE3', borderWidth: 2.8, backgroundColor: grad, fill: true, tension: 0.36, pointRadius: 0 }] },
+        if (groupedChart) groupedChart.destroy();
+        groupedChart = new Chart(document.getElementById('groupedBarChart').getContext('2d'), {
+          type: 'bar',
+          data: {
+            labels: labelsA,
+            datasets: [
+              { label: 'Meta Prevista', data: metaA, backgroundColor: isDark ? '#334155' : '#001247', borderRadius: 6 },
+              { label: 'Realizado',     data: realA, backgroundColor: '#009FE3', borderRadius: 6 },
+              { label: 'Faturado',      data: fatA,  backgroundColor: '#10B981', borderRadius: 6 }
+            ]
+          },
           options: {
-            responsive: true, maintainAspectRatio: false,
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: { legend: { labels: { color: tick, font: { size: 11.5, weight: '600' } } } },
+            scales: {
+              x: { grid: { display: false }, ticks: { color: tick, font: { size: 11, weight: '600' } } },
+              y: { grid: { display: false }, ticks: { color: tick, callback: (v) => fmtShortBRL(v) } }
+            }
+          }
+        });
+
+        // (b) Evolução Mensal (Área)
+        const mMap = new Map();
+        data.forEach((r) => {
+          const key = `${r.ano}-${r.mes.toLowerCase()}`;
+          const label = `${cap(r.mes).slice(0, 3)}/${r.ano.slice(-2)}`;
+          const sortKey = (parseInt(r.ano, 10) || 0) * 100 + (MONTH_ORDER[r.mes.toLowerCase()] || 99);
+          const cur = mMap.get(key) || { label, sortKey, meta: 0, real: 0 };
+          cur.meta += r.metaPrevista; cur.real += r.realizado;
+          mMap.set(key, cur);
+        });
+        const mArr = [...mMap.values()].sort((a, b) => a.sortKey - b.sortKey);
+
+        if (evolutionChart) evolutionChart.destroy();
+        const evCtx = document.getElementById('evolutionAreaChart').getContext('2d');
+        const evGrad = evCtx.createLinearGradient(0, 0, 0, 260);
+        evGrad.addColorStop(0, isDark ? 'rgba(56, 189, 248, 0.35)' : 'rgba(0, 159, 227, 0.28)');
+        evGrad.addColorStop(1, isDark ? 'rgba(56, 189, 248, 0.01)' : 'rgba(0, 159, 227, 0.0)');
+
+        evolutionChart = new Chart(evCtx, {
+          type: 'line',
+          data: {
+            labels: mArr.map((x) => x.label),
+            datasets: [
+              {
+                label: 'Realizado',
+                data: mArr.map((x) => x.real),
+                borderColor: '#009FE3',
+                backgroundColor: evGrad,
+                borderWidth: 2.8,
+                fill: true,
+                tension: 0.38,
+                pointRadius: 4,
+                pointHoverRadius: 6,
+                pointBackgroundColor: '#FFFFFF',
+                pointBorderColor: '#009FE3',
+                pointBorderWidth: 2.5
+              },
+              {
+                label: 'Meta Prevista',
+                data: mArr.map((x) => x.meta),
+                borderColor: isDark ? '#94A3B8' : '#001247',
+                borderWidth: 2,
+                borderDash: [6, 5],
+                tension: 0.38,
+                pointRadius: 3,
+                pointHoverRadius: 5,
+                pointBackgroundColor: isDark ? '#94A3B8' : '#001247'
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
             interaction: { mode: 'index', intersect: false },
             plugins: {
-              legend: { display: false },
+              legend: {
+                position: 'top',
+                align: 'end',
+                labels: {
+                  color: tick,
+                  usePointStyle: true,
+                  boxWidth: 8,
+                  padding: 14,
+                  font: { size: 11.5, weight: '600' }
+                }
+              },
               tooltip: {
-                enabled: false,
-                external: ({ tooltip }) => {
-                  if (tooltip.opacity === 0) { tooltipEl.style.opacity = '0'; return; }
-                  const idx = tooltip.dataPoints?.[0]?.dataIndex ?? 0;
-                  document.getElementById('ttDate').textContent = labels[idx] || '';
-                  document.getElementById('ttVal').textContent = fmtBRL(values[idx] || 0);
-                  tooltipEl.style.left = `${tooltip.caretX}px`;
-                  tooltipEl.style.top = `${tooltip.caretY}px`;
-                  tooltipEl.style.opacity = '1';
+                backgroundColor: isDark ? 'rgba(11, 17, 28, 0.96)' : 'rgba(0, 18, 71, 0.94)',
+                titleColor: '#FFFFFF',
+                bodyColor: '#E2E8F0',
+                padding: 12,
+                cornerRadius: 10,
+                callbacks: {
+                  label: (ctx) => `${ctx.dataset.label}: ${fmtBRL(ctx.raw)}`,
+                  afterBody: (items) => {
+                    if (items.length < 2) return '';
+                    const real = items[0].raw || 0;
+                    const meta = items[1].raw || 0;
+                    const pct = meta > 0 ? (real / meta) * 100 : 0;
+                    const gap = real - meta;
+                    return `\nAtingimento: ${fmtPct(pct)}\nGap: ${fmtBRL(gap)}`;
+                  }
                 }
               }
             },
             scales: {
-              x: { grid: { display: false }, border: { display: false }, ticks: { color: axisColor, font: { size: 11, weight: '500' } } },
-              y: { position: 'right', grid: { display: false }, border: { display: false }, ticks: { color: axisColor, callback: (v) => `R$ ${(v / 1000).toFixed(0)}k` } }
+              x: { grid: { display: false }, ticks: { color: tick, font: { size: 11, weight: '600' } } },
+              y: {
+                grid: { color: grid },
+                ticks: { color: tick, callback: (v) => fmtShortBRL(v) }
+              }
             }
           }
         });
+
+        // (c) Status (Rosca) ou % Atingimento por Processo (Barras Horizontais)
+        if (thirdChart) thirdChart.destroy();
+        const ctx3 = document.getElementById('statusOrAttainmentChart').getContext('2d');
+        if (thirdChartView === 'status') {
+          const stMap = { Atingida: 0, 'Em Alerta': 0, Abaixo: 0 };
+          data.forEach((r) => { stMap[r.status] = (stMap[r.status] || 0) + 1; });
+          thirdChart = new Chart(ctx3, {
+            type: 'doughnut',
+            data: {
+              labels: Object.keys(stMap),
+              datasets: [{
+                data: Object.values(stMap),
+                backgroundColor: ['#10B981', '#F59E0B', '#EF4444'],
+                borderColor: isDark ? '#0B111C' : '#FFFFFF',
+                borderWidth: 2
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              cutout: '56%',
+              plugins: { legend: { position: 'bottom', labels: { color: tick, font: { size: 11.5, weight: '600' } } } }
+            }
+          });
+        } else {
+          const pMap = new Map();
+          data.forEach((r) => {
+            const cur = pMap.get(r.processo) || { meta: 0, real: 0 };
+            cur.meta += r.metaPrevista; cur.real += r.realizado;
+            pMap.set(r.processo, cur);
+          });
+          const entries = [...pMap.entries()].map(([p, v]) => [p, v.meta > 0 ? Number(((v.real / v.meta) * 100).toFixed(1)) : 0]).sort((a, b) => b[1] - a[1]);
+          thirdChart = new Chart(ctx3, {
+            type: 'bar',
+            data: {
+              labels: entries.map((e) => e[0]),
+              datasets: [{
+                label: '% Atingimento',
+                data: entries.map((e) => e[1]),
+                backgroundColor: entries.map(([, v]) => v >= 100 ? '#10B981' : (v >= 85 ? '#F59E0B' : '#EF4444')),
+                borderRadius: 8
+              }]
+            },
+            options: {
+              indexAxis: 'y',
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { display: false } },
+              scales: {
+                x: { beginAtZero: true, suggestedMax: 120, grid: { display: false }, ticks: { color: tick, callback: (v) => `${v}%` } },
+                y: { grid: { display: false }, ticks: { color: tick, font: { size: 11, weight: '600' } } }
+              }
+            }
+          });
+        }
       };
 
-      const renderSupervisorChart = (data) => {
-        if (!window.Chart) return;
-        const isDark = !document.body.classList.contains('theme-ellca-light');
-        const axisColor = isDark ? '#F8FAFC' : '#3B527A';
-        const map = {};
-        data.forEach((r) => { map[r.supervisor] = (map[r.supervisor] || 0) + r.dia; });
-        const entries = Object.entries(map).sort((a, b) => sortAsc ? a[1] - b[1] : b[1] - a[1]);
-        const labels = entries.map((e) => e[0].split(' ')[0]);
-        const fullNames = entries.map((e) => e[0]);
-        const values = entries.map((e) => e[1]);
-        const maxVal = Math.max(...values, 0);
-        animateValue(document.getElementById('supervisorTotalValue'), values.reduce((a, b) => a + b, 0));
-        const ctx = document.getElementById('supervisorChart').getContext('2d');
-        if (supervisorChart) supervisorChart.destroy();
-        supervisorChart = new Chart(ctx, {
-          type: 'bar',
-          data: {
-            labels,
-            datasets: [{
-              data: values, borderRadius: 10,
-              backgroundColor: entries.map(([name, v]) => (selectedSupervisor === name || (!selectedSupervisor && v === maxVal && maxVal > 0)) ? (isDark ? '#38BDF8' : '#009FE3') : (isDark ? 'rgba(56,189,248,0.28)' : 'rgba(0,18,71,0.78)'))
-            }]
-          },
-          options: {
-            responsive: true, maintainAspectRatio: false,
-            onClick: (_, els) => { if (!els.length) return; const c = fullNames[els[0].index]; selectedSupervisor = selectedSupervisor === c ? null : c; renderAll(); },
-            plugins: { legend: { display: false }, tooltip: { backgroundColor: '#001247', callbacks: { title: (i) => fullNames[i[0].dataIndex], label: (i) => fmtBRL(i.raw) } } },
-            scales: { x: { grid: { display: false }, border: { display: false }, ticks: { color: axisColor, font: { size: 11, weight: '600' } } }, y: { display: false } }
-          }
-        });
+      const renderTable = (data) => {
+        const tbody = document.getElementById('tableBody');
+        if (tableView === 'detalhado') {
+          document.getElementById('tableCountText').textContent = `${data.length} ${data.length === 1 ? 'registro exibido' : 'registros exibidos'}`;
+        }
+        if (!data.length) {
+          tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;padding:24px;color:var(--text-secondary);">Nenhum registro encontrado.</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = data.map((r) => {
+          const st = r.status.toLowerCase();
+          const cls = st.includes('atingid') ? 'badge-atingida' : (st.includes('alerta') ? 'badge-alerta' : 'badge-abaixo');
+          const difCls = r.diferenca > 0 ? 'text-emerald' : (r.diferenca < 0 ? 'text-red' : '');
+          return `
+            <tr>
+              <td><strong>${r.ano}</strong></td>
+              <td>${cap(r.mes)}</td>
+              <td><strong>${r.processo}</strong></td>
+              <td class="num">${fmtBRL(r.metaPrevista)}</td>
+              <td class="num">${fmtBRL(r.realizado)}</td>
+              <td class="num">${fmtBRL(r.faturado)}</td>
+              <td class="num ${difCls}">${fmtBRL(r.diferenca)}</td>
+              <td class="num"><strong>${fmtPct(r.atingimento)}</strong></td>
+              <td><span class="badge-status ${cls}">${r.status}</span></td>
+            </tr>
+          `;
+        }).join('');
       };
 
-      const renderExtraCharts = (data) => {
-        if (!window.Chart) return;
-        const isDark = !document.body.classList.contains('theme-ellca-light');
-        const axisColor = isDark ? '#F8FAFC' : '#3B527A';
-        const typeMap = {};
-        data.forEach((r) => { typeMap[r.tipo] = (typeMap[r.tipo] || 0) + r.dia; });
-        const tEntries = Object.entries(typeMap).sort((a, b) => b[1] - a[1]);
-        if (typeDoughnutChart) typeDoughnutChart.destroy();
-        typeDoughnutChart = new Chart(document.getElementById('typeDoughnutChart').getContext('2d'), {
-          type: 'doughnut',
-          data: { labels: tEntries.map((e) => e[0]), datasets: [{ data: tEntries.map((e) => e[1]), backgroundColor: ['#001247', '#009FE3', '#0077B6', '#38BDF8', '#023E8A'], borderColor: isDark ? 'rgba(11,17,28,0.9)' : '#fff', borderWidth: 1 }] },
-          options: { responsive: true, maintainAspectRatio: false, cutout: '46%', plugins: { legend: { position: 'right', labels: { color: axisColor, font: { size: 11 }, boxWidth: 10 } } } }
+      const renderProcessSummaryTable = (data) => {
+        const tbody = document.getElementById('summaryTableBody');
+        if (!tbody) return;
+
+        const map = new Map();
+        data.forEach((r) => {
+          const proc = r.processo || 'GERAL';
+          const cur = map.get(proc) || { processo: proc, count: 0, meta: 0, real: 0, fat: 0 };
+          cur.count += 1;
+          cur.meta += r.metaPrevista;
+          cur.real += r.realizado;
+          cur.fat += r.faturado;
+          map.set(proc, cur);
         });
 
-        const eqMap = {};
-        data.forEach((r) => { eqMap[r.equipe] = (eqMap[r.equipe] || 0) + r.dia; });
-        const eqTop = Object.entries(eqMap).sort((a, b) => b[1] - a[1]).slice(0, 6);
-        if (topTeamsChart) topTeamsChart.destroy();
-        topTeamsChart = new Chart(document.getElementById('topTeamsChart').getContext('2d'), {
-          type: 'bar',
-          data: { labels: eqTop.map((e) => e[0]), datasets: [{ data: eqTop.map((e) => e[1]), backgroundColor: eqTop.map((_, i) => i === 0 ? (isDark ? '#38BDF8' : '#009FE3') : (isDark ? 'rgba(56,189,248,0.28)' : '#001247')), borderRadius: 8 }] },
-          options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false }, border: { display: false }, ticks: { color: axisColor, callback: (v) => `${(v / 1000).toFixed(0)}k` } }, y: { grid: { display: false }, border: { display: false }, ticks: { color: isDark ? '#F8FAFC' : '#001247', font: { size: 11, weight: '600' } } } } }
-        });
-      };
+        const rows = [...map.values()].sort((a, b) => (b.fat + b.real) - (a.fat + a.real));
+        if (tableView === 'resumo') {
+          document.getElementById('tableCountText').textContent = `${rows.length} ${rows.length === 1 ? 'processo consolidado' : 'processos consolidados'}`;
+        }
 
-      const renderTransactions = (data, reset = false) => {
-        if (reset) txVisibleCount = 8;
-        document.getElementById('txCountLabel').textContent = `${data.length} registros`;
-        const sorted = [...data].sort((a, b) => (parseBRDate(b.data)?.getTime() || 0) - (parseBRDate(a.data)?.getTime() || 0));
-        document.getElementById('txList').innerHTML = sorted.slice(0, txVisibleCount).map((r) => `
-          <div class="tx-item">
-            <div class="tx-left">
-              <div class="tx-icon">${(r.equipe || 'EL').replace(/\D/g, '').slice(-2) || 'EL'}</div>
-              <div class="tx-info"><strong>${r.equipe} • ${r.supervisor.split(' ')[0]}</strong><span>${r.data} • ${r.tipo}</span></div>
-            </div>
-            <div class="tx-amount">+${fmtBRL(r.dia)}</div>
-          </div>
-        `).join('');
-        document.getElementById('txLoader').textContent = txVisibleCount < sorted.length ? 'Role para carregar mais...' : 'Todos os lançamentos exibidos';
+        if (!rows.length) {
+          tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:20px;color:var(--text-secondary);">Nenhum processo encontrado para os filtros aplicados.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = rows.map((item) => {
+          const dif = item.real - item.meta;
+          const pct = item.meta > 0 ? (item.real / item.meta) * 100 : (item.real > 0 ? 100 : 0);
+          const status = pct >= 100 ? 'Atingida' : (pct >= 85 ? 'Em Alerta' : 'Abaixo');
+          const cls = status === 'Atingida' ? 'badge-atingida' : (status === 'Em Alerta' ? 'badge-alerta' : 'badge-abaixo');
+          const difCls = dif > 0 ? 'text-emerald' : (dif < 0 ? 'text-red' : '');
+
+          return `
+            <tr>
+              <td><strong>${item.processo}</strong></td>
+              <td class="num">${item.count}</td>
+              <td class="num">${fmtBRL(item.meta)}</td>
+              <td class="num"><strong>${fmtBRL(item.real)}</strong></td>
+              <td class="num">${fmtBRL(item.fat)}</td>
+              <td class="num ${difCls}">${fmtBRL(dif)}</td>
+              <td class="num"><strong>${fmtPct(pct)}</strong></td>
+              <td><span class="badge-status ${cls}">${status}</span></td>
+            </tr>
+          `;
+        }).join('');
       };
 
       const renderAll = () => {
-        const data = getFiltered(false);
-        const totalDia = data.reduce((s, r) => s + r.dia, 0);
-        const totalMensal = data.reduce((s, r) => s + r.mensal, 0);
-        const meta = totalDia * 0.96;
-        const previsto = totalDia * 1.045;
-        const gap = totalDia - meta;
-        const gapPct = meta > 0 ? (gap / meta) * 100 : 0;
-
-        animateValue(document.getElementById('kpiMedidoVal'), totalDia);
-        animateValue(document.getElementById('kpiMetaVal'), meta);
-        animateValue(document.getElementById('kpiPrevistoVal'), previsto);
-        animateValue(document.getElementById('kpiGapVal'), Math.abs(gap));
-        document.getElementById('kpiMedidoPct').textContent = `${meta > 0 ? ((totalDia / meta) * 100).toFixed(1) : '0.0'}% da meta atingida`;
-        document.getElementById('kpiGapLabel').textContent = gap >= 0 ? 'Superávit' : 'Gap';
-        const badge = document.getElementById('kpiGapBadge');
-        badge.className = gap >= 0 ? 'badge-positive' : 'badge-negative';
-        badge.textContent = `${gap >= 0 ? '+' : ''}${gapPct.toFixed(1)}%`;
-
-        animateValue(document.getElementById('totalBalanceValue'), totalDia);
-        document.getElementById('statTicket').textContent = fmtBRL(data.length ? totalDia / data.length : 0);
-        document.getElementById('statMensal').textContent = fmtBRL(data.length ? totalMensal / data.length : 0);
-        document.getElementById('statEquipes').textContent = String(new Set(data.map((r) => r.equipe)).size);
-
-        document.getElementById('filterDot').classList.toggle('visible', filters.processo !== 'TODOS' || filters.supervisor !== 'TODOS' || filters.ano !== 'TODOS' || filters.mes !== 'TODOS' || !!filters.search || !!selectedSupervisor);
-
-        renderProcessCardsAndBars();
-        renderBalanceChart(data);
-        renderSupervisorChart(data);
-        renderExtraCharts(data);
-        renderTransactions(data, true);
+        syncFilterBadge();
+        const data = getFiltered();
+        renderKPIs(data);
+        renderCharts(data);
+        renderProcessSummaryTable(data);
+        renderTable(data);
       };
 
-      const loadFromUrl = async (silent = false) => {
-        const refreshBtn = document.getElementById('refreshBtn');
-        refreshBtn?.classList.add('spinning');
-        try {
-          const rawUrl = document.getElementById('csvUrlInput')?.value?.trim();
-          const apiToken = document.getElementById('apiTokenInput')?.value?.trim() || '';
-          const sep = rawUrl.includes('?') ? '&' : '?';
-          const url = `${rawUrl}${sep}aba=Medicao&token=${encodeURIComponent(apiToken)}&_ts=${Date.now()}`;
-          const res = await fetch(url, { cache: 'no-store' });
-          if (!res.ok) throw new Error('Falha ao acessar aba Medicao');
-          const json = await res.json();
-          const rows = Array.isArray(json) ? json : (json.rows || []);
-          const parsed = rows.map((r) => ({
-            data: r.data || '',
-            supervisor: String(r.supervisor || 'N/I').toUpperCase(),
-            equipe: String(r.equipe || 'N/I').toUpperCase(),
-            tipo: String(r.tipo || 'N/I').toUpperCase(),
-            mensal: parseCurrency(r.valorMensal ?? r.mensal ?? 0),
-            dia: parseCurrency(r.valorDia ?? r.dia ?? 0),
-            processo: String(r.processo || 'SUSTENTAÇÃO').toUpperCase()
-          })).filter((r) => r.data || r.dia);
-          if (!parsed.length) throw new Error('Nenhum registro encontrado na aba Medicao');
-          rawData = parsed;
-          localStorage.setItem(CACHE_KEY, JSON.stringify({ rows: parsed }));
-          populateDropdowns();
-          aplicarUltimoPeriodo();
-          renderAll();
-          if (!silent) {
-            document.getElementById('syncModal').classList.remove('open');
-            showToast(`Aba Medicao sincronizada: ${parsed.length} registros`);
-          }
-        } catch (err) {
-          if (!silent) showToast(err?.message || 'Usando base local de demonstração');
-        } finally {
-          refreshBtn?.classList.remove('spinning');
-        }
-      };
-
-      // Navegação entre páginas
-      document.getElementById('navFaturamento')?.addEventListener('click', () => {
-        window.location.href = 'faturamento-v3_4.html';
-      });
-      document.getElementById('navMedicao')?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-      document.getElementById('navAnalytics')?.addEventListener('click', () => document.getElementById('analyticsSection').scrollIntoView({ behavior: 'smooth' }));
-      document.getElementById('navOpenPage')?.addEventListener('click', () => { window.location.href = '../planilha/planilha.html'; });
-      document.getElementById('btnBackTop')?.addEventListener('click', () => { window.location.href = '../gerencia/gerencia.html'; });
-
-      // Filtros & Ações
-      const filterPopover = document.getElementById('filterPopover');
-      document.getElementById('navFilters').addEventListener('click', () => filterPopover.classList.toggle('open'));
-      document.getElementById('btnQuickFilter').addEventListener('click', () => filterPopover.classList.toggle('open'));
-      document.getElementById('closeFilterBtn').addEventListener('click', () => filterPopover.classList.remove('open'));
-      ['filterProcesso', 'filterSupervisor', 'filterAno', 'filterMes'].forEach((id) => {
+      // Filtros dentro do popover da sidebar
+      ['ano', 'mes', 'processo', 'status'].forEach((key) => {
+        const id = `filter${cap(key)}`;
         document.getElementById(id).addEventListener('change', (e) => {
-          filters[id.replace('filter', '').toLowerCase()] = e.target.value;
-          selectedSupervisor = null;
+          filters[key] = e.target.value;
           renderAll();
         });
       });
-      const resetAll = () => {
-        Object.assign(filters, { processo: 'TODOS', supervisor: 'TODOS', ano: 'TODOS', mes: 'TODOS', search: '' });
-        selectedSupervisor = null;
-        document.getElementById('searchInput').value = '';
-        ['filterProcesso', 'filterSupervisor', 'filterAno', 'filterMes'].forEach((id) => { document.getElementById(id).value = 'TODOS'; });
-        renderAll();
-      };
-      document.getElementById('clearFiltersBtn').addEventListener('click', resetAll);
-      document.getElementById('showAllProcBtn').addEventListener('click', resetAll);
-      document.getElementById('searchInput').addEventListener('input', (e) => { filters.search = e.target.value.trim(); renderAll(); });
 
-      // Granularidade e ordenação
-      document.querySelectorAll('#granularityTabs .pill-tab').forEach((btn) => {
+      const clearFilters = () => {
+        filters.ano = filters.mes = filters.processo = filters.status = 'TODOS';
+        filters.search = '';
+        document.getElementById('searchInput').value = '';
+        populateSelects();
+        renderAll();
+        showToast('Filtros limpos.');
+      };
+      document.getElementById('clearFiltersBtn').addEventListener('click', clearFilters);
+
+      const searchInput = document.getElementById('searchInput');
+      searchInput.addEventListener('input', (e) => { filters.search = e.target.value.trim(); renderAll(); });
+      document.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.code === 'Space') { e.preventDefault(); searchInput.focus(); }
+      });
+
+      // Popover lateral
+      const popover = document.getElementById('filterPopover');
+      document.getElementById('navFilters').addEventListener('click', () => popover.classList.toggle('open'));
+      document.getElementById('closeFilterBtn').addEventListener('click', () => popover.classList.remove('open'));
+
+      // Tabs dos gráficos
+      document.querySelectorAll('#groupedModeTabs .pill-tab').forEach((btn) => {
         btn.addEventListener('click', () => {
-          document.querySelectorAll('#granularityTabs .pill-tab').forEach((b) => b.classList.remove('active'));
+          document.querySelectorAll('#groupedModeTabs .pill-tab').forEach((b) => b.classList.remove('active'));
           btn.classList.add('active');
-          granularity = btn.dataset.gran;
-          renderBalanceChart(getFiltered(false));
+          groupedMode = btn.dataset.mode;
+          renderCharts(getFiltered());
         });
       });
-      document.getElementById('sortSupBtn').addEventListener('click', () => { sortAsc = !sortAsc; renderSupervisorChart(getFiltered(false)); });
 
-      // Cartões 3D interativos
-      const cardsStageEl = document.getElementById('cardsStage');
-      cardsStageEl.addEventListener('mousemove', (e) => {
-        const front = cards.find((c) => c.getAttribute('data-pos') === '0');
-        if (!front) return;
-        const rect = cardsStageEl.getBoundingClientRect();
-        const px = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-        const py = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
-        front.classList.add('is-tilting');
-        front.style.setProperty('--gx', `${px * 100}%`);
-        front.style.setProperty('--gy', `${py * 100}%`);
-        front.style.transform = `translateY(-4px) scale(1.015) rotateX(${(0.5 - py) * 6}deg) rotateY(${(px - 0.5) * 8}deg)`;
-      });
-      cardsStageEl.addEventListener('mouseleave', () => {
-        const front = cards.find((c) => c.getAttribute('data-pos') === '0');
-        if (front) { front.classList.remove('is-tilting'); front.style.transform = ''; }
-      });
-      cardsStageEl.addEventListener('click', (e) => {
-        const clicked = e.target.closest('.credit-card-3d');
-        const order = ['TODOS', 'SUSTENTAÇÃO', 'RECEITA', 'SMC - AVANÇO', 'RETROFIT'];
-        const nextProc = (clicked && clicked.getAttribute('data-pos') !== '0') ? clicked.dataset.process : order[(order.indexOf(filters.processo) + 1) % order.length];
-        filters.processo = nextProc;
-        document.getElementById('filterProcesso').value = nextProc;
-        renderAll();
+      document.querySelectorAll('#thirdChartTabs .pill-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#thirdChartTabs .pill-tab').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          thirdChartView = btn.dataset.view;
+          renderCharts(getFiltered());
+        });
       });
 
-      // Labels, Tema & Sync
+      // Tabs da tabela unificada
+      document.querySelectorAll('#tableViewTabs .pill-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#tableViewTabs .pill-tab').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          tableView = btn.dataset.tab;
+          const isDetalhado = tableView === 'detalhado';
+          document.getElementById('detalhadoTableWrap').style.display = isDetalhado ? 'block' : 'none';
+          document.getElementById('resumoTableWrap').style.display = isDetalhado ? 'none' : 'block';
+          document.getElementById('unifiedTableTitle').textContent = isDetalhado
+            ? 'Detalhamento — Aba Medicao'
+            : 'Resumo da Estrutura — Total por Processo';
+          const data = getFiltered();
+          renderTable(data);
+          renderProcessSummaryTable(data);
+        });
+      });
+
+      // Toggle rótulos & tema
       document.getElementById('toggleLabelsBtn').addEventListener('click', (e) => {
-        showDataLabels = !showDataLabels;
-        e.currentTarget.classList.toggle('active-toggle', showDataLabels);
-        [balanceChart, supervisorChart, typeDoughnutChart, topTeamsChart].forEach((c) => c && c.update());
+        showLabels = !showLabels;
+        e.currentTarget.classList.toggle('active-toggle', showLabels);
+        [groupedChart, evolutionChart, thirdChart].forEach((c) => c && c.update());
+        showToast(showLabels ? 'Rótulos ativados nos gráficos' : 'Rótulos ocultados');
       });
-      document.getElementById('themeBtn').addEventListener('click', () => {
-        const isLight = document.body.classList.contains('theme-ellca-light');
-        document.body.classList.toggle('theme-ellca-light', !isLight);
-        document.body.classList.toggle('theme-panther', isLight);
-        try { localStorage.setItem('ellca_portal_theme', isLight ? 'dark' : 'light'); } catch {}
-        renderAll();
-      });
-      document.getElementById('navSync').addEventListener('click', () => document.getElementById('syncModal').classList.add('open'));
-      document.getElementById('closeSyncModal').addEventListener('click', () => document.getElementById('syncModal').classList.remove('open'));
-      document.getElementById('loadUrlBtn').addEventListener('click', () => loadFromUrl(false));
-      document.getElementById('refreshBtn').addEventListener('click', () => loadFromUrl(false));
 
-      // Export CSV
-      const exportCsv = () => {
-        const data = getFiltered(false);
-        const csv = ['DATA,SUPERVISOR,EQUIPE,TIPO,VALOR MENSAL,VALOR / DIA,PROCESSO', ...data.map((r) => `"${r.data}","${r.supervisor}","${r.equipe}","${r.tipo}",${r.mensal.toFixed(2)},${r.dia.toFixed(2)},"${r.processo}"`)].join('
-');
+      document.getElementById('themeBtn').addEventListener('click', () => {
+        const isLight = document.body.classList.toggle('theme-ellca-light');
+        document.body.classList.toggle('theme-panther', !isLight);
+        renderCharts(getFiltered());
+        showToast(isLight ? 'Tema Claro ELLCA ativado' : 'Tema Black Panther 3D ativado');
+      });
+
+      // Navegação sidebar
+      document.getElementById('navDashboard').addEventListener('click', () => {
+        showToast('Retornando ao Portal ELLCA...');
+      });
+      document.getElementById('navAnalytics').addEventListener('click', () => {
+        window.location.href = 'https://rodrigoanalitics.github.io/Portal_Ellca/portal-dashboards/faturamento.html';
+      });
+      document.getElementById('navOpenPage').addEventListener('click', () => document.getElementById('tableSection').scrollIntoView({ behavior: 'smooth' }));
+      document.getElementById('navTeams').addEventListener('click', () => document.getElementById('teamsSection').scrollIntoView({ behavior: 'smooth' }));
+
+      // Exportar CSV
+      const exportCSV = () => {
+        const data = getFiltered();
+        const header = 'ANO,MES,PROCESSO,META_PREVISTA,REALIZADO,FATURADO,DIFERENCA,ATINGIMENTO,STATUS';
+        const rows = data.map((r) => `"${r.ano}","${r.mes}","${r.processo}",${r.metaPrevista},${r.realizado},${r.faturado},${r.diferenca},${r.atingimento},"${r.status}"`);
+        const blob = new Blob([[header, ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
-        a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+        a.href = url;
         a.download = 'ellca_medicao_filtrado.csv';
         a.click();
-        showToast('CSV da Medição exportado!');
+        URL.revokeObjectURL(url);
+        showToast('CSV da aba Medicao exportado!');
       };
-      document.getElementById('btnExportCsv').addEventListener('click', exportCsv);
-      document.getElementById('navExport').addEventListener('click', exportCsv);
+      document.getElementById('btnExportCsv').addEventListener('click', exportCSV);
+      document.getElementById('navExport').addEventListener('click', exportCSV);
 
-      // Tema salvo
-      try {
-        if (localStorage.getItem('ellca_portal_theme') === 'dark') {
-          document.body.classList.remove('theme-ellca-light');
-          document.body.classList.add('theme-panther');
+      // Modal Sync (?token=ELLCA_FAT_2026_SEGURO&aba=Medicao)
+      const syncModal = document.getElementById('syncModal');
+      const openSync = () => syncModal.classList.add('open');
+      const closeSync = () => syncModal.classList.remove('open');
+      ['navSync', 'refreshBtn'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', openSync);
+      });
+      document.getElementById('closeSyncModal').addEventListener('click', closeSync);
+      syncModal.addEventListener('click', (e) => { if (e.target === syncModal) closeSync(); });
+
+      const fetchLiveMedicao = async (silent = false) => {
+        const urlBase = document.getElementById('apiUrlInput').value.trim();
+        const token = document.getElementById('apiTokenInput').value.trim() || DEFAULT_API_TOKEN;
+        const autoSync = document.getElementById('autoSyncToggle').checked;
+        if (!urlBase) {
+          if (!silent) {
+            showToast('Informe a URL do Google Apps Script.');
+            openSync();
+          }
+          return;
         }
-      } catch {}
+        const refreshBtn = document.getElementById('refreshBtn');
+        refreshBtn.classList.add('spinning');
+        try {
+          const sep = urlBase.includes('?') ? '&' : '?';
+          const fullUrl = `${urlBase}${sep}token=${encodeURIComponent(token)}&aba=Medicao&_ts=${Date.now()}`;
+          const resp = await fetch(fullUrl, { cache: 'no-store' });
+          if (!resp.ok) throw new Error(`Erro HTTP ${resp.status} ao acessar a planilha.`);
+          const json = await resp.json();
+          if (json.ok === false) throw new Error(json.erro || 'Acesso negado');
+          const rows = Array.isArray(json) ? json : (json.rows || []);
+          if (!rows.length) throw new Error('A planilha retornou 0 registros para a aba Medicao.');
+          rawData = rows.map((item) => ({
+            ano: String(item.ano ?? item.ANO ?? '').trim(),
+            mes: String(item.mes ?? item['MÊS'] ?? item.MES ?? '').trim().toLowerCase(),
+            processo: String(item.processo ?? item.PROCESSO ?? 'GERAL').trim(),
+            metaPrevista: parseNum(item.metaPrevista ?? item['META PREVISTA (R$)'] ?? 0),
+            realizado: parseNum(item.realizado ?? item['REALIZADO (R$)'] ?? 0),
+            faturado: parseNum(item.faturado ?? item['FATURADO (R$)'] ?? 0),
+            diferenca: parseNum(item.diferenca ?? item['DIFERENÇA (R$)'] ?? 0),
+            atingimento: parseNum(item.atingimento ?? item['% ATINGIMENTO'] ?? 0),
+            status: String(item.status ?? item.STATUS ?? 'N/I').trim()
+          }));
+          localStorage.setItem(API_CONFIG_KEY, JSON.stringify({ url: urlBase, token, autoSync }));
+          localStorage.setItem(CACHE_KEY, JSON.stringify({ updatedAt: new Date().toISOString(), rows: rawData }));
+          populateSelects();
+          renderAll();
+          if (!silent) closeSync();
+          showToast(`${rawData.length} registros reais carregados da aba Medicao!`);
+        } catch (err) {
+          if (!silent) showToast(err.message || 'Erro ao sincronizar Medicao.');
+        } finally {
+          refreshBtn.classList.remove('spinning');
+        }
+      };
 
-      populateDropdowns();
-      aplicarUltimoPeriodo();
+      document.getElementById('loadUrlBtn').addEventListener('click', () => fetchLiveMedicao(false));
+      document.getElementById('autoSyncToggle').addEventListener('change', (e) => {
+        clearInterval(autoSyncTimer);
+        const urlBase = document.getElementById('apiUrlInput').value.trim();
+        const token = document.getElementById('apiTokenInput').value.trim() || DEFAULT_API_TOKEN;
+        if (urlBase) {
+          localStorage.setItem(API_CONFIG_KEY, JSON.stringify({ url: urlBase, token, autoSync: e.target.checked }));
+        }
+        if (e.target.checked) autoSyncTimer = setInterval(() => fetchLiveMedicao(true), 60000);
+      });
+
+      document.getElementById('csvFileInput').addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const lines = String(reader.result || '').split(/\r?\n/).filter((l) => l.trim());
+          const rows = [];
+          for (let i = 1; i < lines.length; i++) {
+            const c = lines[i].split(',').map((s) => s.replace(/^"|"$/g, '').trim());
+            if (c.length < 3) continue;
+            rows.push({
+              ano: c[0] || '2024', mes: (c[1] || 'agosto').toLowerCase(), processo: c[2] || 'Sustentação',
+              metaPrevista: parseNum(c[3]), realizado: parseNum(c[4]), faturado: parseNum(c[5]),
+              diferenca: parseNum(c[6]), atingimento: parseNum(c[7]), status: c[8] || 'Abaixo'
+            });
+          }
+          if (rows.length) {
+            rawData = rows; populateSelects(); renderAll(); closeSync();
+            showToast(`CSV importado: ${rows.length} registros.`);
+          }
+        };
+        reader.readAsText(file, 'utf-8');
+      });
+
+      // Rodapé
+      document.getElementById('btnFooterSupport').addEventListener('click', () => {
+        const ta = document.createElement('textarea');
+        ta.value = 'Rodrigo.lopes@ellca2.com.br';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('E-mail copiado: Rodrigo.lopes@ellca2.com.br');
+      });
+      document.getElementById('btnFooterLogout').addEventListener('click', () => showToast('Sessão encerrada no painel.'));
+      document.getElementById('btnBackTop').addEventListener('click', () => showToast('Retornando ao Portal ELLCA...'));
+
+      // Inicialização
+      const cached = (() => { try { return JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); } catch { return null; } })();
+      if (cached && Array.isArray(cached.rows) && cached.rows.length) {
+        rawData = cached.rows;
+      }
+
+      const savedConfig = (() => { try { return JSON.parse(localStorage.getItem(API_CONFIG_KEY) || 'null'); } catch { return null; } })();
+      const initialUrl = (savedConfig && savedConfig.url) ? savedConfig.url : DEFAULT_API_URL;
+      const initialToken = (savedConfig && savedConfig.token) ? savedConfig.token : DEFAULT_API_TOKEN;
+      document.getElementById('apiUrlInput').value = initialUrl;
+      document.getElementById('apiTokenInput').value = initialToken;
+      document.getElementById('autoSyncToggle').checked = !!(savedConfig && savedConfig.autoSync);
+      if (savedConfig && savedConfig.autoSync) {
+        autoSyncTimer = setInterval(() => fetchLiveMedicao(true), 60000);
+      }
+      fetchLiveMedicao(true);
+
+      const updateGreeting = () => {
+        const now = new Date();
+        const h = now.getHours();
+        const saud = h >= 5 && h < 12 ? 'Bom dia' : (h >= 12 && h < 18 ? 'Boa tarde' : 'Boa noite');
+        const hora = now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+        document.getElementById('headerGreetingPill').textContent = `${saud}, Rodrigo Lopes • ${hora}`;
+      };
+      updateGreeting();
+      setInterval(updateGreeting, 15000);
+
+      populateSelects();
       renderAll();
-      loadFromUrl(true);
     });
   </script>
 </body>

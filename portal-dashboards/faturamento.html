@@ -615,7 +615,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      margin-bottom: 18px;
+      margin-bottom: 10px;
       flex-wrap: wrap;
     }
 
@@ -638,8 +638,9 @@
       flex-shrink: 0;
     }
     .header-ellca-brand img {
-      width: 100px;
-      height: 100px;
+      width: 108px;
+      height: auto;
+      max-height: 46px;
       object-fit: contain;
       filter: drop-shadow(0 4px 10px rgba(0, 159, 227, 0.25));
     }
@@ -673,7 +674,7 @@
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
     .dashboard-title-wrap h1 {
       font-size: clamp(20px, 2.3vw, 26px);
@@ -1061,7 +1062,8 @@
     }
     .lower-left-grid .chart-wrap-sm {
       flex: 1;
-      min-height: 205px;
+      min-height: 180px;
+      max-height: 220px;
     }
     .extra-charts-grid {
       display: grid;
@@ -1205,8 +1207,8 @@
       color: #FFFFFF;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
+      justify-content: flex-start;
+      gap: 16px;
       background: linear-gradient(155deg, #009FE3 0%, #00509E 58%, #001247 100%);
     }
     .process-summary-card h3 {
@@ -1310,7 +1312,7 @@
     }
     .cards-stage {
       position: relative;
-      height: 215px;
+      height: 195px;
       perspective: 1100px;
       margin-top: 6px;
       cursor: pointer;
@@ -1318,7 +1320,7 @@
     .credit-card-3d {
       position: absolute;
       inset: 0;
-      height: 175px;
+      height: 165px;
       border-radius: 18px;
       padding: 18px;
       color: #FFFFFF;
@@ -1440,8 +1442,8 @@
       flex-direction: column;
       gap: 8px;
       flex: 1;
-      min-height: 200px;
-      max-height: 360px;
+      min-height: 180px;
+      max-height: 270px;
       overflow-y: auto;
       padding-right: 4px;
     }
@@ -2274,7 +2276,7 @@
         anonKey: 'sb_publishable_pd7DN32VUV7Xsm_b0pxzWQ_4TnV8yqn',
         table: 'faturamento',
         auditTable: 'auditoria_faturamento',
-        useSupabaseFirst: false // mude para true quando a tabela `faturamento` estiver populada no Supabase
+        useSupabaseFirst: false
       };
 
       // Base realista da planilha Gestão Ellca - Faturamento (2024–2026)
@@ -2325,7 +2327,6 @@
       let typeDoughnutChart = null;
       let topTeamsChart = null;
 
-      // Utilitários de Cache Local (Stale-While-Revalidate)
       const saveCache = (rows, source) => {
         try {
           localStorage.setItem(CACHE_KEY, JSON.stringify({
@@ -2347,7 +2348,6 @@
         }
       };
 
-      // Cliente Supabase sob demanda + Auditoria silenciosa
       const getSupabaseClient = async () => {
         if (supabaseClientCache) return supabaseClientCache;
         const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
@@ -2364,12 +2364,9 @@
             detalhes,
             criado_em: new Date().toISOString()
           });
-        } catch {
-          // Silencioso se a tabela de auditoria ainda não existir
-        }
+        } catch {}
       };
 
-      // Plugin global para exibir/ocultar rótulos em todos os gráficos
       const ellcaLabelsPlugin = {
         id: 'ellcaLabelsPlugin',
         afterDatasetsDraw(chart) {
@@ -2935,7 +2932,6 @@
         attachRipple();
       };
 
-      // CSV Parsing
       const parseCSV = (text) => {
         const lines = text.split(/\r?\n/).filter((l) => l.trim());
         if (lines.length < 2) return [];
@@ -2970,7 +2966,6 @@
         return rows;
       };
 
-      // Exportação CSV rápida (botão do card direito)
       const exportFilteredCSV = () => {
         const data = getFiltered(false);
         const header = 'DATA,SUPERVISOR,EQUIPE,TIPO,VALOR MENSAL,VALOR / DIA,PROCESSO';
@@ -2986,7 +2981,6 @@
         showToast('CSV exportado com sucesso!');
       };
 
-      // Gera relatório executivo completo em formato de documento (pronto para imprimir / salvar PDF)
       const gerarRelatorioDocumento = () => {
         const data = getFiltered(false);
         const totalDia = data.reduce((s, r) => s + r.dia, 0);
@@ -3107,7 +3101,6 @@
         showToast('Relatório gerado! Abra o arquivo para imprimir ou salvar em PDF.');
       };
 
-      // Events
       const txListEl = document.getElementById('txList');
       txListEl.addEventListener('scroll', () => {
         if (txListEl.scrollTop + txListEl.clientHeight >= txListEl.scrollHeight - 20) {
@@ -3133,7 +3126,6 @@
         renderSupervisorChart(getFiltered(false));
       });
 
-      // Filter popover
       const filterPopover = document.getElementById('filterPopover');
       const toggleFilters = () => filterPopover.classList.toggle('open');
       document.getElementById('navFilters').addEventListener('click', toggleFilters);
@@ -3166,7 +3158,6 @@
       document.getElementById('clearFiltersBtn').addEventListener('click', resetAllFilters);
       document.getElementById('showAllProcBtn').addEventListener('click', resetAllFilters);
 
-      // Search & Ctrl/Cmd+Space
       const searchInput = document.getElementById('searchInput');
       searchInput.addEventListener('input', (e) => {
         filters.search = e.target.value.trim();
@@ -3179,7 +3170,6 @@
         }
       });
 
-      // 3D Cards tilt & cycle
       const cardsStageEl = document.getElementById('cardsStage');
       cardsStageEl.addEventListener('mousemove', (e) => {
         const front = cards.find((c) => c.getAttribute('data-pos') === '0');
@@ -3218,7 +3208,6 @@
         showToast(nextProc === 'TODOS' ? 'Exibindo todos os processos' : `Filtrando: ${nextProc}`);
       });
 
-      // Sidebar Nav
       document.getElementById('navDashboard').addEventListener('click', (e) => {
         document.querySelectorAll('.sidebar .nav-btn').forEach((b) => b.classList.remove('active'));
         e.currentTarget.classList.add('active');
@@ -3229,7 +3218,6 @@
         e.currentTarget.classList.add('active');
         document.getElementById('analyticsSection').scrollIntoView({ behavior: 'smooth' });
       });
-      // 4º ícone: leva para outra página (ajuste o destino se necessário)
       document.getElementById('navOpenPage').addEventListener('click', () => {
         window.location.href = '../planilha/planilha.html';
       });
@@ -3303,11 +3291,9 @@
         e.currentTarget.classList.add('active');
         openTeamsModal();
       });
-      // 6º ícone: gera relatório em documento
       document.getElementById('navExport').addEventListener('click', gerarRelatorioDocumento);
       document.getElementById('btnExportCsv').addEventListener('click', exportFilteredCSV);
 
-      // Toggle de rótulos em todos os gráficos
       const toggleLabelsBtn = document.getElementById('toggleLabelsBtn');
       toggleLabelsBtn?.addEventListener('click', () => {
         showDataLabels = !showDataLabels;
@@ -3318,7 +3304,6 @@
         showToast(showDataLabels ? 'Rótulos ativados em todos os gráficos' : 'Rótulos ocultados');
       });
 
-      // Theme & Refresh
       document.getElementById('themeBtn').addEventListener('click', () => {
         if (document.body.classList.contains('theme-ellca-light')) {
           document.body.classList.remove('theme-ellca-light', 'theme-oled');
@@ -3348,7 +3333,6 @@
         if (e.target === syncModal) closeSyncModal();
       });
 
-      // Leitura opcional direto do Supabase (com RLS)
       const loadFromSupabase = async () => {
         const sb = await getSupabaseClient();
         const { data, error } = await sb.from(SUPABASE_CONFIG.table).select('*');
@@ -3377,9 +3361,7 @@
             try {
               parsed = await loadFromSupabase();
               origem = 'Supabase';
-            } catch {
-              // Fallback automático para Apps Script
-            }
+            } catch {}
           }
 
           if (!parsed.length) {
@@ -3468,7 +3450,6 @@
         reader.readAsText(file, 'utf-8');
       });
 
-      // INTEGRAÇÃO COM O PORTAL ELLCA
       const PORTAL_MAPA_PASTAS = {
         'home.html': '../home/home.html',
         'dashboard.html': '../dashboard/dashboard.html',
@@ -3611,7 +3592,6 @@
         window.location.replace('../login.html');
       });
 
-      // Inicialização com Cache Local (Stale-While-Revalidate)
       const cached = loadCache();
       if (cached) {
         rawData = cached.rows;

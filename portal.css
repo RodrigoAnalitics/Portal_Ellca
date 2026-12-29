@@ -3278,16 +3278,40 @@ html[data-theme="light"] .hero-btn-menu-toggle:hover {
 }
 
 /* ==========================================================================
-   15. IMAGEM DE FUNDO SUAVE (SEMI-TRANSPARENTE) NO CARROSSEL DE PLANILHAS
+   15. IMAGEM DE FUNDO SUAVE (SEMI-TRANSPARENTE) EM TODAS AS ABAS
    ========================================================================== */
-body[data-clone="planilha"] .carousel-shell {
+.carousel-shell {
   position: relative;
   overflow: hidden;
-  background: rgba(7, 9, 14, 0.86);
-  border-color: rgba(16, 185, 129, 0.22);
+  --carousel-bg-img: url("imagens/HOME.jpg"); /* Troque por https://... para usar link externo */
+  --carousel-bg-tint: rgba(var(--cor-glow-rgb), 0.12);
 }
 
-body[data-clone="planilha"] .carousel-shell::before {
+body[data-clone="planilha"] .carousel-shell {
+  background: rgba(7, 9, 14, 0.86);
+  border-color: rgba(16, 185, 129, 0.22);
+  --carousel-bg-tint: rgba(16, 185, 129, 0.12);
+}
+
+body[data-clone="home"] .carousel-shell {
+  --carousel-bg-tint: rgba(6, 182, 212, 0.12);
+}
+
+body[data-clone="dashboard"] .carousel-shell {
+  --carousel-bg-tint: rgba(59, 130, 246, 0.12);
+}
+
+body[data-clone="supervisor"] .carousel-shell {
+  --carousel-bg-tint: rgba(2, 132, 199, 0.13);
+}
+
+body[data-clone="gerencia"] .carousel-shell {
+  background: rgba(7, 9, 15, 0.90);
+  border-color: rgba(96, 165, 250, 0.24);
+  --carousel-bg-tint: rgba(59, 130, 246, 0.13);
+}
+
+.carousel-shell::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -3297,16 +3321,15 @@ body[data-clone="planilha"] .carousel-shell::before {
       135deg,
       rgba(6, 9, 14, 0.78) 0%,
       rgba(4, 6, 10, 0.86) 55%,
-      rgba(16, 185, 129, 0.12) 100%
+      var(--carousel-bg-tint) 100%
     ),
-    /* Para usar link externo, substitua 'imagens/HOME.jpg' pela URL https://... */
-    url("imagens/HOME.jpg") center / cover no-repeat;
+    var(--carousel-bg-img) center / cover no-repeat;
   opacity: 0.28; /* 0.18 = bem sutil | 0.28 = equilibrado | 0.40 = mais visível */
   filter: blur(1px) saturate(0.85);
   pointer-events: none;
 }
 
-body[data-clone="planilha"] .carousel-shell > * {
+.carousel-shell > * {
   position: relative;
   z-index: 1;
 }

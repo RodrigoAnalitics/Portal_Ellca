@@ -805,7 +805,7 @@ body[data-clone="planilha"] .hero-banner {
       rgba(4, 6, 10, 0.95) 56%,
       rgba(16, 185, 129, 0.11) 100%
     ),
-    url('imagens/banco_de_dados.jpg') center/cover no-repeat;
+    url('imagens/HOME.jpg') center/cover no-repeat;
 }
 
 body[data-clone="gerencia"] .hero-banner {
@@ -816,7 +816,7 @@ body[data-clone="gerencia"] .hero-banner {
       rgba(4, 6, 10, 0.96) 56%,
       rgba(59, 130, 246, 0.13) 100%
     ),
-    url('imagens/gerencial_ellca.jpeg') center/cover no-repeat;
+    url('imagens/HOME.jpg') center/cover no-repeat;
 }
 
 .hero-banner::after {
@@ -2630,6 +2630,11 @@ html[data-theme="light"] .carousel-shell {
   -webkit-backdrop-filter: none;
 }
 
+body.theme-light .carousel-shell::before,
+html[data-theme="light"] .carousel-shell::before {
+  display: none !important;
+}
+
 body.theme-light .cat-btn,
 html[data-theme="light"] .cat-btn {
   background: #ffffff;
@@ -3270,4 +3275,38 @@ html[data-theme="light"] .hero-btn-menu-toggle:hover {
     height: 190px;
     min-height: 190px;
   }
+}
+
+/* ==========================================================================
+   15. IMAGEM DE FUNDO SUAVE (SEMI-TRANSPARENTE) NO CARROSSEL DE PLANILHAS
+   ========================================================================== */
+body[data-clone="planilha"] .carousel-shell {
+  position: relative;
+  overflow: hidden;
+  background: rgba(7, 9, 14, 0.86);
+  border-color: rgba(16, 185, 129, 0.22);
+}
+
+body[data-clone="planilha"] .carousel-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(6, 9, 14, 0.78) 0%,
+      rgba(4, 6, 10, 0.86) 55%,
+      rgba(16, 185, 129, 0.12) 100%
+    ),
+    /* Para usar link externo, substitua 'imagens/HOME.jpg' pela URL https://... */
+    url("imagens/HOME.jpg") center / cover no-repeat;
+  opacity: 0.28; /* 0.18 = bem sutil | 0.28 = equilibrado | 0.40 = mais visível */
+  filter: blur(1px) saturate(0.85);
+  pointer-events: none;
+}
+
+body[data-clone="planilha"] .carousel-shell > * {
+  position: relative;
+  z-index: 1;
 }

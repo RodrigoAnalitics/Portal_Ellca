@@ -805,6 +805,114 @@
         transform: none !important;
       }
     }
+
+    /* ==========================================================================
+       10. RODAPÉ EXECUTIVO (ESTILO CÁPSULA — PORTAL ELLCA)
+       ========================================================================== */
+    .ellca-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: var(--gap-bento);
+      padding: 12px 22px;
+      border-radius: var(--radius-xl);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      font-size: var(--fs-body);
+      animation: fadeSlideUp 0.65s var(--ease-spring) 0.44s both;
+    }
+    .footer-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-muted);
+    }
+    .footer-left strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+    .footer-dot {
+      color: var(--text-muted);
+      opacity: 0.65;
+    }
+    .footer-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+    .footer-support-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 15px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: var(--fs-body);
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease), border-color 0.2s var(--ease), background 0.2s var(--ease);
+    }
+    .footer-support-btn svg {
+      color: var(--bp-cyan);
+    }
+    [data-theme="light"] .footer-support-btn svg {
+      color: var(--bp-royal);
+    }
+    .footer-support-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+    }
+    .footer-user {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--text-muted);
+      font-size: var(--fs-body);
+      white-space: nowrap;
+    }
+    .footer-user strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+    .footer-logout-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      background: rgba(244, 63, 94, 0.12);
+      color: #f43f5e;
+      font-size: var(--fs-body);
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease), background 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+    [data-theme="light"] .footer-logout-btn {
+      background: rgba(254, 226, 226, 0.85);
+      border-color: rgba(248, 113, 113, 0.55);
+      color: #ef4444;
+    }
+    .footer-logout-btn:hover {
+      transform: translateY(-1px);
+      background: rgba(244, 63, 94, 0.20);
+      border-color: rgba(244, 63, 94, 0.55);
+    }
+    @media print {
+      .ellca-footer { display: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -831,9 +939,6 @@
       </div>
 
       <div class="top-actions">
-        <a href="../home.html" class="pill-btn" style="text-decoration:none;" title="Voltar ao Portal ELLCA">
-          <i data-lucide="arrow-left" style="width:13px;height:13px;"></i> Portal
-        </a>
         <div class="sync-badge">
           <span id="syncDot" class="sync-dot"></span>
           <span id="syncText">Conectando...</span>
@@ -854,6 +959,14 @@
           <i data-lucide="sun-moon" style="width:14px;height:14px;"></i>
           <span id="themeLabel">Escuro</span>
         </button>
+        <a href="../home.html" class="pill-btn" style="text-decoration:none;" title="Voltar ao Portal ELLCA">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5L12 3l9 7.5"></path>
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
+            <path d="M9 21v-6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v6"></path>
+          </svg>
+          Portal
+        </a>
       </div>
     </header>
 
@@ -1050,6 +1163,30 @@
         </table>
       </div>
     </section>
+
+    <!-- RODAPÉ EXECUTIVO -->
+    <footer class="ellca-footer">
+      <div class="footer-left">
+        <i data-lucide="shield" style="width:16px;height:16px;color:var(--text-muted);flex-shrink:0;"></i>
+        <span>Sistema ELLCA <strong>v2.5.0</strong></span>
+        <span class="footer-dot">&bull;</span>
+        <span>Módulo: <strong>Almoxarifado EPI &amp; EPC</strong></span>
+      </div>
+      <div class="footer-right">
+        <button type="button" class="footer-support-btn" onclick="alert('Suporte Portal ELLCA: entre em contato com o time de BI / TI.')" title="Suporte">
+          <i data-lucide="headphones" style="width:15px;height:15px;"></i>
+          <span>Suporte</span>
+        </button>
+        <div class="footer-user">
+          <i data-lucide="user-check" style="width:15px;height:15px;color:var(--text-muted);"></i>
+          <span>Olá, <strong>Rodrigo Lopes</strong></span>
+        </div>
+        <a href="../index.html" class="footer-logout-btn" title="Sair do sistema">
+          <i data-lucide="log-out" style="width:15px;height:15px;"></i>
+          <span>Sair</span>
+        </a>
+      </div>
+    </footer>
   </div>
 
   <!-- MODAL DE INSPEÇÃO -->

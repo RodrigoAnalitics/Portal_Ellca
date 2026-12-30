@@ -1164,8 +1164,9 @@
               const { chartArea, ctx: c } = ctx.chart;
               if (!chartArea) return "#0284c7";
               const g = c.createLinearGradient(0, chartArea.top, 0, chartArea.bottom);
-              g.addColorStop(0, "#0284c7");
-              g.addColorStop(1, "#06b6d4");
+              g.addColorStop(0, "#0c4a6e");
+              g.addColorStop(0.5, "#0284c7");
+              g.addColorStop(1, "#22d3ee");
               return g;
             },
             hoverBackgroundColor: "#0369a1"
@@ -1179,10 +1180,23 @@
             document.getElementById("filterFamilia").value = famEntries[els[0].index][0];
             applyFilters();
           },
-          plugins: { legend: { display: false } },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: "#0b192c",
+              titleColor: "#22d3ee",
+              bodyColor: "#f8fafc",
+              padding: 12,
+              cornerRadius: 10,
+              displayColors: false,
+              callbacks: {
+                label: (item) => `Capital: ${fmtBRL(item.raw)}`
+              }
+            }
+          },
           scales: {
             x: { grid: { display: false }, ticks: { color: textCol, font: { size: 10 }, maxRotation: 28, minRotation: 0 } },
-            y: { grid: { color: gridCol }, ticks: { color: textCol, font: { size: 10 }, callback: v => "R$" + (v / 1000).toFixed(1) + "k" } }
+            y: { grid: { display: false }, ticks: { color: textCol, font: { size: 10 }, callback: v => "R$" + (v / 1000).toFixed(1) + "k" } }
           }
         }
       });
@@ -1246,9 +1260,34 @@
           indexAxis: "y", responsive: true, maintainAspectRatio: false,
           layout: { padding: { right: 56 } },
           onClick: (_, els) => { if (els.length) abrirModal(top8[els[0].index]); },
-          plugins: { legend: { display: false } },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: "#0b192c",
+              titleColor: "#22d3ee",
+              bodyColor: "#f8fafc",
+              padding: 12,
+              cornerRadius: 10,
+              displayColors: false,
+              callbacks: {
+                title: (items) => {
+                  const idx = items[0].dataIndex;
+                  return top8[idx] ? top8[idx].descricao : "";
+                },
+                label: (item) => {
+                  const d = top8[item.dataIndex];
+                  if (!d) return "";
+                  return [
+                    `Capital: ${fmtBRL(d.total)}`,
+                    `Saldo: ${fmtNum(d.saldo)} un. · Unit.: ${fmtBRL(d.unitario)}`,
+                    `Família: ${d.familia} (${d.tipo})`
+                  ];
+                }
+              }
+            }
+          },
           scales: {
-            x: { grid: { color: gridCol }, ticks: { color: textCol, font: { size: 10 }, callback: v => "R$" + (v / 1000).toFixed(1) + "k" } },
+            x: { grid: { display: false }, ticks: { color: textCol, font: { size: 10 }, callback: v => "R$" + (v / 1000).toFixed(1) + "k" } },
             y: { grid: { display: false }, ticks: { color: textCol, font: { size: 9.5 } } }
           }
         }

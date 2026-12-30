@@ -22,10 +22,6 @@
       to { --border-angle: 360deg; }
     }
 
-    @keyframes spinIcon {
-      to { transform: rotate(360deg); }
-    }
-
     @keyframes revealUp {
       from { opacity: 0; transform: translateY(14px); }
       to { opacity: 1; transform: translateY(0); }
@@ -53,12 +49,12 @@
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
       --radius-lg: 20px;
       --radius-md: 14px;
-      --sidebar-w: 72px;
+      --sidebar-w: 74px;
 
       --bg-canvas: #04060A;
       --bg-glow-1: rgba(14, 165, 233, 0.17);
       --bg-glow-2: rgba(56, 189, 248, 0.10);
-      --surface-primary: linear-gradient(165deg, rgba(16, 24, 40, 0.94) 0%, rgba(9, 14, 24, 0.97) 100%);
+      --surface-primary: linear-gradient(165deg, rgba(16, 24, 40, 0.95) 0%, rgba(8, 13, 22, 0.98) 100%);
       --surface-secondary: #0b1220;
       --surface-input: #0a111f;
       --surface-hover: rgba(14, 165, 233, 0.14);
@@ -77,7 +73,7 @@
       --ring-track: rgba(23, 37, 84, 0.65);
       --logo-filter: drop-shadow(0 4px 12px rgba(56, 189, 248, 0.28));
       --shadow-card: 0 16px 36px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      --shadow-card-hover: 0 22px 46px rgba(0, 0, 0, 0.78), 0 0 24px rgba(14, 165, 233, 0.12);
+      --shadow-card-hover: 0 22px 46px rgba(0, 0, 0, 0.78), 0 0 24px rgba(14, 165, 233, 0.14);
       --shadow-floating: 0 26px 56px rgba(0, 0, 0, 0.88);
     }
 
@@ -85,7 +81,7 @@
       --bg-canvas: #EDF4FC;
       --bg-glow-1: rgba(0, 159, 227, 0.14);
       --bg-glow-2: rgba(0, 18, 71, 0.07);
-      --surface-primary: rgba(255, 255, 255, 0.94);
+      --surface-primary: rgba(255, 255, 255, 0.95);
       --surface-secondary: #FFFFFF;
       --surface-input: #F4F8FC;
       --surface-hover: rgba(0, 159, 227, 0.09);
@@ -124,6 +120,20 @@
     .font-display { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
     .font-mono-code { font-family: 'JetBrains Mono', monospace; }
 
+    .ico {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      shape-rendering: geometricPrecision;
+    }
+    .ico-sm { width: 13px; height: 13px; }
+    .ico-lg { width: 19px; height: 19px; }
+
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.35); border-radius: 999px; }
@@ -138,11 +148,8 @@
       pointer-events: none;
     }
 
-    /* ================= SIDEBAR LATERAL (ESTILO FATURAMENTO) ================= */
-    .app-shell {
-      display: flex;
-      min-height: 100vh;
-    }
+    /* ================= SIDEBAR LATERAL ================= */
+    .app-shell { display: flex; min-height: 100vh; }
 
     .side-rail {
       position: fixed;
@@ -164,13 +171,7 @@
       z-index: 90;
     }
 
-    .rail-group {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      width: 100%;
-    }
+    .rail-group { display: flex; flex-direction: column; align-items: center; gap: 7px; width: 100%; }
 
     .rail-logo {
       width: 52px;
@@ -181,22 +182,12 @@
       text-decoration: none;
       margin-bottom: 6px;
     }
-    .rail-logo img {
-      max-width: 48px;
-      max-height: 36px;
-      object-fit: contain;
-      filter: var(--logo-filter);
-    }
-    .rail-logo-fallback {
-      display: none;
-      font-weight: 800;
-      font-size: 13px;
-      color: var(--accent-primary);
-    }
+    .rail-logo img { max-width: 48px; max-height: 36px; object-fit: contain; filter: var(--logo-filter); }
+    .rail-logo-fallback { display: none; font-weight: 800; font-size: 12px; color: var(--accent-primary); }
 
     .rail-btn {
-      width: 46px;
-      height: 46px;
+      width: 50px;
+      height: 48px;
       border-radius: 15px;
       border: 1px solid transparent;
       background: transparent;
@@ -206,11 +197,11 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2px;
+      gap: 3px;
       cursor: pointer;
       font-size: 8.5px;
       font-weight: 700;
-      letter-spacing: 0.2px;
+      letter-spacing: 0.25px;
       transition: all 0.2s var(--ease);
     }
     .rail-btn:hover, .rail-btn.active {
@@ -230,7 +221,7 @@
       gap: 16px;
     }
 
-    /* ================= HEADER SUPERIOR LIMPO ================= */
+    /* ================= HEADER ================= */
     .top-header {
       display: flex;
       align-items: center;
@@ -246,43 +237,12 @@
       animation: revealUp 0.45s var(--ease) both;
     }
 
-    .header-left {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .header-logo-link {
-      display: inline-flex;
-      align-items: center;
-      text-decoration: none;
-    }
-    .header-logo-link img {
-      height: 36px;
-      width: auto;
-      object-fit: contain;
-      filter: var(--logo-filter);
-    }
-
-    .header-title {
-      font-size: clamp(16px, 1.8vw, 21px);
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      text-transform: uppercase;
-    }
-    .header-sub {
-      font-size: 11.5px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .header-left { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .header-logo-link { display: inline-flex; align-items: center; text-decoration: none; }
+    .header-logo-link img { height: 36px; width: auto; object-fit: contain; filter: var(--logo-filter); }
+    .header-title { font-size: clamp(16px, 1.8vw, 21px); font-weight: 800; letter-spacing: -0.025em; text-transform: uppercase; }
+    .header-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+    .header-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 
     .action-btn {
       height: 34px;
@@ -302,33 +262,13 @@
       text-decoration: none;
       transition: all 0.2s var(--ease);
     }
-    .action-btn:hover {
-      border-color: var(--accent-primary);
-      color: var(--accent-primary);
-      background: var(--surface-hover);
-      transform: translateY(-1px);
-    }
-    .action-btn.primary {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(2, 132, 199, 0.26));
-      border-color: var(--border-strong);
-      color: var(--accent-primary);
-    }
-    .action-btn.primary:hover {
-      background: linear-gradient(135deg, #38bdf8, #0284c7);
-      color: #ffffff;
-    }
-    .action-btn.emerald {
-      border-color: rgba(34, 197, 123, 0.38);
-      color: var(--accent-emerald);
-      background: rgba(34, 197, 123, 0.12);
-    }
-    .action-btn.rose {
-      border-color: rgba(248, 113, 113, 0.38);
-      color: var(--accent-rose);
-      background: rgba(248, 113, 113, 0.12);
-    }
+    .action-btn:hover { border-color: var(--accent-primary); color: var(--accent-primary); background: var(--surface-hover); transform: translateY(-1px); }
+    .action-btn.primary { background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(2, 132, 199, 0.26)); border-color: var(--border-strong); color: var(--accent-primary); }
+    .action-btn.primary:hover { background: linear-gradient(135deg, #38bdf8, #0284c7); color: #ffffff; }
+    .action-btn.emerald { border-color: rgba(34, 197, 123, 0.38); color: var(--accent-emerald); background: rgba(34, 197, 123, 0.12); }
+    .action-btn.rose { border-color: rgba(248, 113, 113, 0.38); color: var(--accent-rose); background: rgba(248, 113, 113, 0.12); }
 
-    /* ================= FAIXA DE STATUS & FILTROS ATIVOS ================= */
+    /* ================= STATUS & FILTROS ATIVOS ================= */
     .status-banner {
       display: none;
       align-items: center;
@@ -369,33 +309,33 @@
       font-weight: 700;
       font-size: 10px;
     }
-    .filter-chip button {
-      border: none;
-      background: transparent;
-      color: var(--accent-rose);
-      font-weight: 800;
-      cursor: pointer;
-    }
+    .filter-chip button { border: none; background: transparent; color: var(--accent-rose); font-weight: 800; cursor: pointer; }
 
-    /* ================= CARDS COM GLOW, TILT & VARREDURA ================= */
+    /* ================= CARDS REFINADOS ================= */
     .card-wrap { perspective: 1200px; height: 100%; }
     .card-box {
+      --accent-card: var(--accent-primary);
       position: relative;
       height: 100%;
       border-radius: var(--radius-lg);
       background: var(--surface-primary);
       border: 1px solid var(--border-subtle);
-      border-top-color: var(--border-top);
+      border-top: 2px solid color-mix(in srgb, var(--accent-card) 68%, transparent);
       box-shadow: var(--shadow-card);
       transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
       transition: transform 0.28s var(--ease), border-color 0.24s ease, box-shadow 0.28s var(--ease);
       overflow: hidden;
     }
+    .card-box.tone-emerald { --accent-card: var(--accent-emerald); }
+    .card-box.tone-amber { --accent-card: var(--accent-amber); }
+    .card-box.tone-indigo { --accent-card: var(--accent-indigo); }
+    .card-box.tone-rose { --accent-card: var(--accent-rose); }
+
     .card-box::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.13), transparent 65%);
+      background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent-card) 16%, transparent), transparent 65%);
       opacity: 0;
       transition: opacity 0.28s ease;
       pointer-events: none;
@@ -412,7 +352,7 @@
       inset: -1px;
       border-radius: calc(var(--radius-lg) + 1px);
       padding: 1px;
-      background: conic-gradient(from var(--border-angle), transparent 0deg, transparent 300deg, #0284c7 332deg, #38bdf8 352deg, transparent 360deg);
+      background: conic-gradient(from var(--border-angle), transparent 0deg, transparent 300deg, var(--accent-secondary) 332deg, var(--accent-card) 352deg, transparent 360deg);
       -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       -webkit-mask-composite: xor;
       mask-composite: exclude;
@@ -421,13 +361,7 @@
       pointer-events: none;
     }
 
-    .chart-sweep-layer {
-      position: relative;
-      height: 205px;
-      width: 100%;
-      overflow: hidden;
-      border-radius: 12px;
-    }
+    .chart-sweep-layer { position: relative; height: 205px; width: 100%; overflow: hidden; border-radius: 12px; }
     .chart-sweep-layer::after {
       content: "";
       position: absolute;
@@ -438,29 +372,36 @@
       animation: lightSweep 8.5s ease-in-out infinite;
       pointer-events: none;
     }
-    body.theme-light .chart-sweep-layer::after {
-      background: linear-gradient(90deg, transparent, rgba(0, 159, 227, 0.07), transparent);
-    }
+    body.theme-light .chart-sweep-layer::after { background: linear-gradient(90deg, transparent, rgba(0, 159, 227, 0.07), transparent); }
 
-    .card-inner {
-      position: relative;
-      z-index: 2;
-      padding: 16px 18px;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
+    .card-inner { position: relative; z-index: 2; padding: 16px 18px; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
 
-    /* ================= GRIDS ================= */
+    /* ================= GRIDS & KPIs ================= */
     .kpi-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
     .main-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 16px; }
     .col-stack { display: flex; flex-direction: column; gap: 16px; }
     .three-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 
-    .kpi-top { display: flex; align-items: center; justify-content: space-between; font-size: 10.5px; font-weight: 700; color: var(--text-secondary); margin-bottom: 8px; }
-    .kpi-val { font-size: clamp(20px, 1.9vw, 24px); font-weight: 800; letter-spacing: -0.025em; }
-    .kpi-foot { margin-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; font-size: 10px; color: var(--text-muted); }
+    .kpi-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .kpi-label-group { display: inline-flex; align-items: center; gap: 8px; font-size: 10.5px; font-weight: 700; color: var(--text-secondary); }
+    .kpi-ico-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: var(--accent-primary);
+    }
+    .tone-emerald .kpi-ico-badge { background: rgba(34, 197, 123, 0.12); border-color: rgba(34, 197, 123, 0.26); color: var(--accent-emerald); }
+    .tone-amber .kpi-ico-badge { background: rgba(251, 191, 36, 0.12); border-color: rgba(251, 191, 36, 0.26); color: var(--accent-amber); }
+    .tone-indigo .kpi-ico-badge { background: rgba(125, 211, 252, 0.12); border-color: rgba(125, 211, 252, 0.26); color: var(--accent-indigo); }
+    .tone-rose .kpi-ico-badge { background: rgba(248, 113, 113, 0.12); border-color: rgba(248, 113, 113, 0.26); color: var(--accent-rose); }
+
+    .kpi-val { font-size: clamp(21px, 1.9vw, 25px); font-weight: 800; letter-spacing: -0.025em; }
+    .kpi-foot { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; font-size: 10px; color: var(--text-muted); }
 
     .pill { padding: 2px 8px; border-radius: 999px; font-size: 9.5px; font-weight: 700; border: 1px solid transparent; }
     .pill-up { color: var(--accent-emerald); background: rgba(34, 197, 123, 0.14); border-color: rgba(34, 197, 123, 0.3); }
@@ -468,7 +409,8 @@
     .pill-down { color: var(--accent-rose); background: rgba(248, 113, 113, 0.14); border-color: rgba(248, 113, 113, 0.3); }
     .pill-info { color: var(--accent-primary); background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.3); }
 
-    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    .card-title-group { display: inline-flex; align-items: center; gap: 7px; }
     .card-title { font-size: 13px; font-weight: 700; }
     .card-sub { font-size: 10.5px; color: var(--text-muted); }
 
@@ -483,44 +425,12 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .btn-label-toggle.off {
-      background: transparent;
-      border-color: var(--border-subtle);
-      color: var(--text-muted);
-    }
+    .btn-label-toggle.off { background: transparent; border-color: var(--border-subtle); color: var(--text-muted); }
 
-    /* ================= SIMULADOR ================= */
-    .sim-drawer-panel {
-      display: none;
-      padding: 14px 18px;
-      border-radius: var(--radius-lg);
-      background: var(--surface-primary);
-      border: 1px solid var(--border-strong);
-      box-shadow: var(--shadow-card);
-    }
-    .sim-drawer-panel.open { display: block; animation: revealUp 0.25s var(--ease) both; }
-    .sim-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 10px; }
-    .sim-box { padding: 10px 12px; border-radius: 12px; background: var(--surface-input); border: 1px solid var(--border-subtle); }
-    .sim-box label { display: flex; justify-content: space-between; font-size: 10.5px; font-weight: 700; color: var(--text-secondary); margin-bottom: 6px; }
-    .sim-box input[type="range"] { width: 100%; accent-color: var(--accent-primary); }
-
-    /* ================= MATRIZ, SUPERVISORES & TABELA ================= */
+    /* ================= TABELAS, SUPERVISORES, GAUGE & ANÉIS ================= */
     .matrix-table, .detail-table { width: 100%; border-collapse: collapse; font-size: 11px; }
-    .matrix-table th, .detail-table th {
-      text-align: left;
-      padding: 8px;
-      font-size: 9.5px;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      border-bottom: 1px solid var(--border-subtle);
-      cursor: pointer;
-      user-select: none;
-    }
-    .matrix-table td, .detail-table td {
-      padding: 8px;
-      border-bottom: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
-    }
+    .matrix-table th, .detail-table th { text-align: left; padding: 8px; font-size: 9.5px; text-transform: uppercase; color: var(--text-muted); border-bottom: 1px solid var(--border-subtle); cursor: pointer; user-select: none; }
+    .matrix-table td, .detail-table td { padding: 8px; border-bottom: 1px solid var(--border-subtle); color: var(--text-secondary); }
     .matrix-table tr:hover td, .detail-table tr:hover td { background: var(--surface-hover); cursor: pointer; }
 
     .sla-track { width: 68px; height: 6px; border-radius: 999px; background: var(--ring-track); display: inline-block; overflow: hidden; vertical-align: middle; margin-right: 6px; }
@@ -541,6 +451,7 @@
       width: 34px;
       height: 34px;
       border-radius: 10px;
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
       color: #fff;
       font-size: 11px;
       font-weight: 800;
@@ -548,19 +459,8 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      overflow: hidden;
     }
-    .sup-avatar img { width: 100%; height: 100%; object-fit: cover; }
-    .sup-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 7px 9px;
-      border-radius: 11px;
-      cursor: pointer;
-      border: 1px solid transparent;
-    }
+    .sup-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 9px; border-radius: 11px; cursor: pointer; border: 1px solid transparent; }
     .sup-item:hover, .sup-item.active { background: var(--surface-hover); border-color: var(--border-strong); }
 
     .gauge-wrap { display: flex; flex-direction: column; align-items: center; justify-content: space-between; height: 205px; }
@@ -575,116 +475,31 @@
 
     .table-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
     .quick-pills { display: inline-flex; flex-wrap: wrap; gap: 5px; }
-    .quick-pill {
-      padding: 4px 11px;
-      border-radius: 999px;
-      border: 1px solid var(--border-subtle);
-      background: var(--surface-input);
-      color: var(--text-muted);
-      font-size: 10px;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .quick-pill { padding: 4px 11px; border-radius: 999px; border: 1px solid var(--border-subtle); background: var(--surface-input); color: var(--text-muted); font-size: 10px; font-weight: 700; cursor: pointer; }
     .quick-pill.active, .quick-pill:hover { border-color: var(--accent-primary); color: var(--accent-primary); background: var(--surface-hover); }
     .table-scroll { overflow: auto; max-height: 320px; border-radius: 12px; }
 
-    /* ================= MODAL DE FILTROS & DRAWERS ================= */
-    .overlay-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.68);
-      backdrop-filter: blur(6px);
-      z-index: 200;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
+    /* ================= MODAL & DRAWER ================= */
+    .overlay-backdrop { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.68); backdrop-filter: blur(6px); z-index: 200; display: none; align-items: center; justify-content: center; padding: 16px; }
     .overlay-backdrop.open { display: flex; }
-
-    .filter-modal {
-      width: min(780px, 100%);
-      max-height: 88vh;
-      overflow-y: auto;
-      border-radius: var(--radius-lg);
-      background: var(--surface-secondary);
-      border: 1px solid var(--border-strong);
-      box-shadow: var(--shadow-floating);
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
+    .filter-modal { width: min(780px, 100%); max-height: 88vh; overflow-y: auto; border-radius: var(--radius-lg); background: var(--surface-secondary); border: 1px solid var(--border-strong); box-shadow: var(--shadow-floating); padding: 20px; display: flex; flex-direction: column; gap: 14px; }
     .filter-modal-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     .filter-card { padding: 12px; border-radius: 14px; background: var(--surface-input); border: 1px solid var(--border-subtle); }
     .filter-card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--accent-primary); }
     .filter-checks { display: flex; flex-direction: column; gap: 4px; max-height: 170px; overflow-y: auto; }
     .filter-checks label { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--text-secondary); cursor: pointer; padding: 3px 4px; }
 
-    .side-drawer {
-      position: fixed;
-      top: 0;
-      right: 0;
-      width: min(410px, 92vw);
-      height: 100vh;
-      z-index: 220;
-      background: var(--surface-secondary);
-      border-left: 1px solid var(--border-strong);
-      box-shadow: var(--shadow-floating);
-      padding: 20px;
-      transform: translateX(100%);
-      transition: transform 0.26s var(--ease);
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
+    .side-drawer { position: fixed; top: 0; right: 0; width: min(410px, 92vw); height: 100vh; z-index: 220; background: var(--surface-secondary); border-left: 1px solid var(--border-strong); box-shadow: var(--shadow-floating); padding: 20px; transform: translateX(100%); transition: transform 0.26s var(--ease); overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
     .side-drawer.open { transform: translateX(0); }
-
     .drawer-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid var(--border-subtle); }
-    .close-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 999px;
-      border: 1px solid var(--border-subtle);
-      background: var(--surface-input);
-      color: var(--text-primary);
-      cursor: pointer;
-    }
+    .close-btn { width: 32px; height: 32px; border-radius: 999px; border: 1px solid var(--border-subtle); background: var(--surface-input); color: var(--text-primary); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
 
-    .footer-bar {
-      padding: 12px 18px;
-      border-radius: 16px;
-      background: var(--surface-primary);
-      border: 1px solid var(--border-subtle);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 11.5px;
-      color: var(--text-muted);
-    }
+    .footer-bar { padding: 12px 18px; border-radius: 16px; background: var(--surface-primary); border: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 11.5px; color: var(--text-muted); }
 
-    @media (max-width: 1280px) {
-      .kpi-grid { grid-template-columns: repeat(3, 1fr); }
-    }
-    @media (max-width: 1020px) {
-      .main-grid, .three-grid, .sim-grid, .filter-modal-grid { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 1280px) { .kpi-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 1020px) { .main-grid, .three-grid, .filter-modal-grid { grid-template-columns: 1fr; } }
     @media (max-width: 760px) {
-      .side-rail {
-        top: auto;
-        left: 10px;
-        right: 10px;
-        bottom: 10px;
-        width: auto;
-        height: 60px;
-        flex-direction: row;
-        border-radius: 20px;
-        padding: 0 10px;
-      }
+      .side-rail { top: auto; left: 10px; right: 10px; bottom: 10px; width: auto; height: 60px; flex-direction: row; border-radius: 20px; padding: 0 10px; }
       .rail-group { flex-direction: row; justify-content: space-around; }
       .rail-logo, .rail-btn span { display: none; }
       .main-stage { margin-left: 0; padding: 12px 12px 84px; }
@@ -748,25 +563,60 @@
   <section id="printExecutiveSheet" aria-hidden="true"></section>
 
   <div class="app-shell">
-    <!-- SIDEBAR LATERAL (ESTILO FATURAMENTO) -->
+    <!-- SIDEBAR LATERAL COM SVGs DUOTONE -->
     <aside class="side-rail" aria-label="Navegação lateral">
       <div class="rail-group">
         <a href="../home/home.html" class="rail-logo" title="Home">
           <img src="../logo_ellca.png" alt="Ellca" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
           <span class="rail-logo-fallback">ELLCA</span>
         </a>
-        <a href="../home/home.html" class="rail-btn" title="Home">⌂<span>Home</span></a>
-        <a href="../dashboard/dashboard.html" class="rail-btn" title="Dashboards">◫<span>Painéis</span></a>
-        <a href="../planilha/planilha.html" class="rail-btn" title="Planilhas">▤<span>Bases</span></a>
-        <a href="../faturamento/faturamento.html" class="rail-btn" title="Faturamento">₿<span>Fat.</span></a>
-        <a href="../medicao/medicao.html" class="rail-btn" title="Medição">◎<span>Med.</span></a>
-        <button type="button" class="rail-btn active ripple-target" id="railOpenFilters" title="Filtros">⚙<span>Filtros</span></button>
+
+        <a href="../home/home.html" class="rail-btn" title="Home">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z" /></svg>
+          <span>Home</span>
+        </a>
+
+        <a href="../dashboard/dashboard.html" class="rail-btn" title="Dashboards">
+          <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5" /><rect x="13" y="3" width="8" height="5" rx="1.5" /><rect x="13" y="10" width="8" height="11" rx="1.5" /><rect x="3" y="13" width="8" height="8" rx="1.5" /></svg>
+          <span>Painéis</span>
+        </a>
+
+        <a href="../planilha/planilha.html" class="rail-btn" title="Planilhas">
+          <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 10h18M9 4v16M15 4v16" /></svg>
+          <span>Bases</span>
+        </a>
+
+        <a href="../faturamento/faturamento.html" class="rail-btn" title="Faturamento">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M12 2v20M17 6.5A3.5 3.5 0 0 0 12 6.5c0 3 5 2.5 5 6a3.5 3.5 0 0 1-7 0" /></svg>
+          <span>Fat.</span>
+        </a>
+
+        <a href="../medicao/medicao.html" class="rail-btn" title="Medição">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="3" /><path d="M12 3.5V6M12 18v2.5M3.5 12H6M18 12h2.5" /></svg>
+          <span>Med.</span>
+        </a>
+
+        <button type="button" class="rail-btn active ripple-target" id="railOpenFilters" title="Filtros">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4-2v-4L3 5z" /></svg>
+          <span>Filtros</span>
+        </button>
       </div>
 
       <div class="rail-group">
-        <button type="button" class="rail-btn ripple-target" id="railRefresh" title="Atualizar">↻<span>Sync</span></button>
-        <button type="button" class="rail-btn ripple-target" id="railTheme" title="Alternar tema">◐<span>Tema</span></button>
-        <button type="button" class="rail-btn ripple-target" id="railCsv" title="Exportar CSV">↓<span>CSV</span></button>
+        <button type="button" class="rail-btn ripple-target" id="railRefresh" title="Atualizar">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-13.66 5.66L4 15.32" /><path d="M4 12a8 8 0 0 1 13.66-5.66L20 8.68" /><path d="M4 19v-3.68h3.68M20 5v3.68h-3.68" /></svg>
+          <span>Sync</span>
+        </button>
+
+        <button type="button" class="rail-btn ripple-target" id="railTheme" title="Alternar tema">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" /><path d="M12 2.5v2M12 19.5v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2.5 12h2M19.5 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></svg>
+          <span>Tema</span>
+        </button>
+
+        <button type="button" class="rail-btn ripple-target" id="railCsv" title="Exportar CSV">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M12 3v12M7.5 10.5L12 15l4.5-4.5" /><path d="M4 17.5v1.5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1.5" /></svg>
+          <span>CSV</span>
+        </button>
       </div>
     </aside>
 
@@ -784,13 +634,27 @@
         </div>
 
         <div class="header-actions">
-          <button type="button" class="action-btn primary ripple-target" id="btnAbrirFiltrosModal">Filtros</button>
-          <button type="button" class="action-btn ripple-target" id="btnAtualizarDados">Atualizar</button>
-          <button type="button" class="action-btn ripple-target" id="btnToggleSimulador">Simulador</button>
-          <button type="button" class="action-btn emerald ripple-target" id="btnImprimirRelatorio">Imprimir</button>
-          <button type="button" class="action-btn rose ripple-target" id="btnBaixarPdf">PDF</button>
+          <button type="button" class="action-btn primary ripple-target" id="btnAbrirFiltrosModal">
+            <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4-2v-4L3 5z" /></svg>
+            Filtros
+          </button>
+          <button type="button" class="action-btn ripple-target" id="btnAtualizarDados">
+            <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-13.66 5.66" /><path d="M4 12a8 8 0 0 1 13.66-5.66" /></svg>
+            Atualizar
+          </button>
+          <button type="button" class="action-btn emerald ripple-target" id="btnImprimirRelatorio">
+            <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M6 9V4h12v5" /><rect x="4" y="9" width="16" height="8" rx="2" /><path d="M6 14h12v6H6z" /></svg>
+            Imprimir
+          </button>
+          <button type="button" class="action-btn rose ripple-target" id="btnBaixarPdf">
+            <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" /><path d="M14 3v6h6M12 12v6M9.5 15.5L12 18l2.5-2.5" /></svg>
+            PDF
+          </button>
           <button type="button" class="action-btn ripple-target" id="btnToggleTheme">Tema Claro</button>
-          <a id="linkEditarPlanilha" href="https://docs.google.com/spreadsheets/d/1RrdaiA8uhiflOJ9Eag0sv0Oa6hoM-D28knNZRYbjtTo/edit?gid=369952144#gid=369952144" target="_blank" rel="noopener noreferrer" class="action-btn">Planilha</a>
+          <a id="linkEditarPlanilha" href="https://docs.google.com/spreadsheets/d/1RrdaiA8uhiflOJ9Eag0sv0Oa6hoM-D28knNZRYbjtTo/edit?gid=369952144#gid=369952144" target="_blank" rel="noopener noreferrer" class="action-btn">
+            <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 20h9" /><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" /></svg>
+            Planilha
+          </a>
         </div>
       </header>
 
@@ -801,57 +665,58 @@
 
       <div class="active-filters-strip" id="activeFiltersBar"></div>
 
-      <!-- SIMULADOR WHAT-IF -->
-      <section class="sim-drawer-panel" id="painelSimulador">
-        <div class="card-head">
-          <span class="card-title">Simulador de Recuperação de Estrutura</span>
-          <div style="display:flex; gap:8px; align-items:center;">
-            <span class="pill pill-up" id="simProjDispBadge">Projetada: 0,0%</span>
-            <span class="pill pill-info" id="simProjColabBadge">0 colab. ativos</span>
-            <button type="button" class="btn-label-toggle" id="btnResetSimulador">Resetar</button>
-          </div>
-        </div>
-        <div class="sim-grid">
-          <div class="sim-box"><label><span>Liberar Oficina</span><strong id="simLblOficina">0%</strong></label><input type="range" id="simSliderOficina" min="0" max="100" step="10" value="0" /></div>
-          <div class="sim-box"><label><span>Concluir Mobilização</span><strong id="simLblMob">0%</strong></label><input type="range" id="simSliderMob" min="0" max="100" step="10" value="0" /></div>
-          <div class="sim-box"><label><span>Cobertura Férias</span><strong id="simLblFerias">0%</strong></label><input type="range" id="simSliderFerias" min="0" max="100" step="10" value="0" /></div>
-        </div>
-      </section>
-
-      <!-- 6 KPIS -->
+      <!-- 6 KPIS REFINADOS -->
       <section class="kpi-grid">
         <div class="card-wrap"><div class="card-box"><div class="card-inner">
-          <div class="kpi-top"><span>Total Equipes</span><span class="pill pill-info" id="kpiDeltaBadge">0,0 p.p.</span></div>
+          <div class="kpi-top">
+            <span class="kpi-label-group"><span class="kpi-ico-badge"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M2.5 15V8.5A1.5 1.5 0 0 1 4 7h10l3.5 3.5V15" /><circle cx="7" cy="15.5" r="2" /><circle cx="17.5" cy="15.5" r="2" /></svg></span>Total Equipes</span>
+            <span class="pill pill-info" id="kpiDeltaBadge">0,0 p.p.</span>
+          </div>
           <div class="kpi-val font-display" id="kpiTotal">0</div>
           <div class="kpi-foot" id="pillsTotal"><span class="pill pill-up">Ativo: 0</span><span class="pill pill-warn">Mob: 0</span></div>
         </div></div></div>
 
-        <div class="card-wrap"><div class="card-box"><div class="card-inner">
-          <div class="kpi-top"><span>Equipes Ativas</span><span class="pill pill-up" id="badgeDispKpi">0,0%</span></div>
+        <div class="card-wrap"><div class="card-box tone-emerald"><div class="card-inner">
+          <div class="kpi-top">
+            <span class="kpi-label-group"><span class="kpi-ico-badge"><svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M8.5 12.2l2.3 2.3 4.7-4.8" /></svg></span>Equipes Ativas</span>
+            <span class="pill pill-up" id="badgeDispKpi">0,0%</span>
+          </div>
           <div class="kpi-val font-display" id="kpiAtivo">0</div>
           <div class="kpi-foot"><span>Prontidão</span><span id="heroReadinessDetail">0 ativas · 0 indisp.</span></div>
         </div></div></div>
 
-        <div class="card-wrap"><div class="card-box"><div class="card-inner">
-          <div class="kpi-top"><span>Em Oficina</span><span class="pill pill-warn" id="badgePctOficina">0,0%</span></div>
+        <div class="card-wrap"><div class="card-box tone-amber"><div class="card-inner">
+          <div class="kpi-top">
+            <span class="kpi-label-group"><span class="kpi-ico-badge"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></svg></span>Em Oficina</span>
+            <span class="pill pill-warn" id="badgePctOficina">0,0%</span>
+          </div>
           <div class="kpi-val font-display" id="kpiOficina">0</div>
           <div class="kpi-foot"><span>Manutenção</span><span id="infoFrotaResumo">0 pesadas · 0 leves</span></div>
         </div></div></div>
 
-        <div class="card-wrap"><div class="card-box"><div class="card-inner">
-          <div class="kpi-top"><span>Férias & Mobilizar</span><span class="pill pill-info" id="infoSupAtivos">0 lideranças</span></div>
+        <div class="card-wrap"><div class="card-box tone-indigo"><div class="card-inner">
+          <div class="kpi-top">
+            <span class="kpi-label-group"><span class="kpi-ico-badge"><svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 10h18" /></svg></span>Férias & Mobilizar</span>
+            <span class="pill pill-info" id="infoSupAtivos">0 lideranças</span>
+          </div>
           <div class="kpi-val font-display" id="kpiFeriasMob">0</div>
           <div class="kpi-foot" id="pillsFeriasMob"><span class="pill pill-info">Férias: 0</span><span class="pill pill-down">Mob: 0</span></div>
         </div></div></div>
 
-        <div class="card-wrap"><div class="card-box"><div class="card-inner">
-          <div class="kpi-top"><span>Efetivo Campo</span><span class="pill pill-info" id="badgeMediaColab">0,0 / eq.</span></div>
+        <div class="card-wrap"><div class="card-box tone-emerald"><div class="card-inner">
+          <div class="kpi-top">
+            <span class="kpi-label-group"><span class="kpi-ico-badge"><svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3" /><path d="M3.5 19a5.5 5.5 0 0 1 11 0" /><circle cx="16.5" cy="9.5" r="2.3" /></svg></span>Efetivo Campo</span>
+            <span class="pill pill-info" id="badgeMediaColab">0,0 / eq.</span>
+          </div>
           <div class="kpi-val font-display" id="kpiHeadcount">0</div>
           <div class="kpi-foot"><span>Estimado</span><span id="badgeHeadcountTotal">de 0 prev.</span></div>
         </div></div></div>
 
-        <div class="card-wrap"><div class="card-box"><div class="card-inner">
-          <div class="kpi-top"><span>Gap Meta 85%</span><span class="pill pill-up" id="badgeSlaStatus">NO ALVO</span></div>
+        <div class="card-wrap"><div class="card-box tone-rose"><div class="card-inner">
+          <div class="kpi-top">
+            <span class="kpi-label-group"><span class="kpi-ico-badge"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 3l9 16H3L12 3z" /><path d="M12 9v4.5M12 16.5h.01" /></svg></span>Gap Meta 85%</span>
+            <span class="pill pill-up" id="badgeSlaStatus">NO ALVO</span>
+          </div>
           <div class="kpi-val font-display" id="kpiGapMeta">0 eq.</div>
           <div class="kpi-foot"><span id="badgeConcentracao">Top: —</span><span id="infoMaiorGargalo">Sem gargalo</span></div>
         </div></div></div>
@@ -862,9 +727,12 @@
         <div class="col-stack">
           <div class="card-wrap"><div class="card-box"><div class="card-inner">
             <div class="card-head">
-              <div>
-                <div class="card-title">Evolução Histórica por Data</div>
-                <div class="card-sub" id="valorDestaqueCurva">0 ativas / 0 tot.</div>
+              <div class="card-title-group">
+                <svg class="ico" style="color:var(--accent-primary);" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8" /><path d="M17 7h4v4" /></svg>
+                <div>
+                  <div class="card-title">Evolução Histórica por Data</div>
+                  <div class="card-sub" id="valorDestaqueCurva">0 ativas / 0 tot.</div>
+                </div>
               </div>
               <button type="button" class="btn-label-toggle" data-chart-label="principal">Rótulos</button>
             </div>
@@ -873,7 +741,10 @@
 
           <div class="card-wrap" style="flex:1;"><div class="card-box"><div class="card-inner">
             <div class="card-head">
-              <span class="card-title">Matriz de Prontidão por Processo</span>
+              <div class="card-title-group">
+                <svg class="ico" style="color:var(--accent-primary);" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 10h18M9 4v16" /></svg>
+                <span class="card-title">Matriz de Prontidão por Processo</span>
+              </div>
               <span class="pill pill-info">Meta 85%</span>
             </div>
             <div style="overflow-x:auto;">
@@ -888,9 +759,12 @@
         </div>
 
         <div class="col-stack">
-          <div class="card-wrap"><div class="card-box"><div class="card-inner">
+          <div class="card-wrap"><div class="card-box tone-emerald"><div class="card-inner">
             <div class="card-head">
-              <span class="card-title">Briefing Executivo</span>
+              <div class="card-title-group">
+                <svg class="ico" style="color:var(--accent-emerald);" viewBox="0 0 24 24"><path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6L12 3z" /></svg>
+                <span class="card-title">Briefing Executivo</span>
+              </div>
               <span class="pill pill-up" id="pctDispBadge">0,0% disp.</span>
             </div>
             <p class="card-sub" id="textoInsightIA" style="line-height:1.55; color:var(--text-secondary);">Carregando leitura...</p>
@@ -899,15 +773,15 @@
 
           <div class="card-wrap" style="flex:1;"><div class="card-box"><div class="card-inner">
             <div class="card-head">
-              <span class="card-title">Supervisores</span>
+              <div class="card-title-group">
+                <svg class="ico" style="color:var(--accent-primary);" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.5" /><path d="M5.5 20a6.5 6.5 0 0 1 13 0" /></svg>
+                <span class="card-title">Supervisores</span>
+              </div>
               <span class="card-sub">Clique para filtrar</span>
             </div>
             <div class="sup-spotlight">
               <div style="display:flex; align-items:center; gap:10px; min-width:0;">
-                <div class="sup-avatar" id="supPhotoFrame">
-                  <img id="supPhotoImg" alt="" style="display:none;" />
-                  <span id="supPhotoInitials">SP</span>
-                </div>
+                <div class="sup-avatar"><span id="supPhotoInitials">SP</span></div>
                 <div style="min-width:0;">
                   <div style="font-size:12px; font-weight:700;" id="supSpotlightName">Visão Geral</div>
                   <div style="font-size:10px; color:var(--text-muted);" id="supSpotlightMeta">Selecione um supervisor</div>
@@ -922,8 +796,14 @@
 
       <!-- 3 GRÁFICOS MÉDIOS -->
       <section class="three-grid">
-        <div class="card-wrap"><div class="card-box"><div class="card-inner">
-          <div class="card-head"><span class="card-title">Disponibilidade</span><span class="card-sub" id="gaugeAtivoRatioTxt">0 / 0</span></div>
+        <div class="card-wrap"><div class="card-box tone-emerald"><div class="card-inner">
+          <div class="card-head">
+            <div class="card-title-group">
+              <svg class="ico" style="color:var(--accent-emerald);" viewBox="0 0 24 24"><path d="M12 20v-6" /><path d="M5 14a7 7 0 0 1 14 0" /><circle cx="12" cy="14" r="2" /></svg>
+              <span class="card-title">Disponibilidade</span>
+            </div>
+            <span class="card-sub" id="gaugeAtivoRatioTxt">0 / 0</span>
+          </div>
           <div class="gauge-wrap">
             <div class="gauge-svg-box">
               <svg viewBox="0 0 240 138" width="214" height="122">
@@ -946,7 +826,13 @@
         </div></div></div>
 
         <div class="card-wrap"><div class="card-box"><div class="card-inner">
-          <div class="card-head"><span class="card-title">Status Operacional</span><span class="card-sub">Anéis</span></div>
+          <div class="card-head">
+            <div class="card-title-group">
+              <svg class="ico" style="color:var(--accent-primary);" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="3.5" /></svg>
+              <span class="card-title">Status Operacional</span>
+            </div>
+            <span class="card-sub">Anéis</span>
+          </div>
           <div class="rings-wrap">
             <div class="rings-box">
               <canvas id="chartAneisStatus"></canvas>
@@ -961,7 +847,10 @@
 
         <div class="card-wrap"><div class="card-box"><div class="card-inner">
           <div class="card-head">
-            <span class="card-title">Equipes por Processo</span>
+            <div class="card-title-group">
+              <svg class="ico" style="color:var(--accent-primary);" viewBox="0 0 24 24"><path d="M5 20v-7M12 20V4M19 20v-11" /></svg>
+              <span class="card-title">Equipes por Processo</span>
+            </div>
             <button type="button" class="btn-label-toggle" data-chart-label="barrasProc">Rótulos</button>
           </div>
           <div class="chart-sweep-layer"><canvas id="chartBarrasProcessos"></canvas></div>
@@ -972,23 +861,32 @@
       <section class="three-grid">
         <div class="card-wrap"><div class="card-box"><div class="card-inner">
           <div class="card-head">
-            <span class="card-title">Tipo de Veículo</span>
+            <div class="card-title-group">
+              <svg class="ico" style="color:var(--accent-primary);" viewBox="0 0 24 24"><path d="M2.5 15V8.5A1.5 1.5 0 0 1 4 7h10l3.5 3.5V15" /><circle cx="7" cy="15.5" r="2" /><circle cx="17.5" cy="15.5" r="2" /></svg>
+              <span class="card-title">Tipo de Veículo</span>
+            </div>
             <button type="button" class="btn-label-toggle" data-chart-label="barrasVeic">Rótulos</button>
           </div>
           <div class="chart-sweep-layer"><canvas id="chartBarrasVeiculos"></canvas></div>
         </div></div></div>
 
-        <div class="card-wrap"><div class="card-box"><div class="card-inner">
+        <div class="card-wrap"><div class="card-box tone-amber"><div class="card-inner">
           <div class="card-head">
-            <span class="card-title">Ativas x Indisp. por Supervisor</span>
+            <div class="card-title-group">
+              <svg class="ico" style="color:var(--accent-amber);" viewBox="0 0 24 24"><path d="M4 20V10M12 20V4M20 20v-7" /></svg>
+              <span class="card-title">Ativas x Indisp. por Supervisor</span>
+            </div>
             <button type="button" class="btn-label-toggle" data-chart-label="supComp">Rótulos</button>
           </div>
           <div class="chart-sweep-layer"><canvas id="chartSupComparativo"></canvas></div>
         </div></div></div>
 
-        <div class="card-wrap"><div class="card-box"><div class="card-inner">
+        <div class="card-wrap"><div class="card-box tone-emerald"><div class="card-inner">
           <div class="card-head">
-            <span class="card-title">Efetivo por Processo</span>
+            <div class="card-title-group">
+              <svg class="ico" style="color:var(--accent-emerald);" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3" /><path d="M3.5 19a5.5 5.5 0 0 1 11 0" /></svg>
+              <span class="card-title">Efetivo por Processo</span>
+            </div>
             <button type="button" class="btn-label-toggle" data-chart-label="efetivoProc">Rótulos</button>
           </div>
           <div class="chart-sweep-layer"><canvas id="chartEfetivoProcesso"></canvas></div>
@@ -1037,14 +935,16 @@
     </main>
   </div>
 
-  <!-- MODAL DE FILTROS (ESTILO FATURAMENTO) -->
+  <!-- MODAL DE FILTROS -->
   <div class="overlay-backdrop" id="filterModalBackdrop">
     <div class="filter-modal">
       <div class="drawer-head">
         <strong style="font-size:15px;">Filtros Operacionais</strong>
         <div style="display:flex; gap:8px;">
           <button type="button" class="action-btn" id="btnLimparFiltros">Limpar</button>
-          <button type="button" class="close-btn" id="btnCloseFilterModal">✕</button>
+          <button type="button" class="close-btn" id="btnCloseFilterModal" aria-label="Fechar filtros">
+            <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12" /></svg>
+          </button>
         </div>
       </div>
       <input type="text" id="buscaRapida" placeholder="Buscar equipe, supervisor, veículo, equipamento..." style="height:36px; border-radius:999px; padding:0 14px; background:var(--surface-input); border:1px solid var(--border-subtle); color:var(--text-primary); outline:none;" />
@@ -1065,7 +965,9 @@
         <h2 id="drawerEqTitle" style="font-size:17px; font-weight:800;">Equipe</h2>
         <p id="drawerEqSubtitle" class="card-sub"></p>
       </div>
-      <button type="button" class="close-btn" id="btnCloseTeamDrawer">✕</button>
+      <button type="button" class="close-btn" id="btnCloseTeamDrawer" aria-label="Fechar detalhes">
+        <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12" /></svg>
+      </button>
     </div>
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
       <div class="filter-card"><div class="card-sub">Veículo</div><strong id="drawerVeic">—</strong></div>
@@ -1081,7 +983,7 @@
   <script>
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzHybDzDjWlikLTZuehRMGzKYiWjPzydHXJ0yLprFA0t17WZCt40tkqhm78XMmuFyk/exec";
     const CACHE_KEY = "ellca_estrutura_processo_cache_v1";
-    const PREFS_KEY = "ellca_estrutura_faturamento_prefs_v1";
+    const PREFS_KEY = "ellca_estrutura_faturamento_prefs_v2";
     const META_SLA_PCT = 85.0;
     const STATUS_OPCOES = [
       { valor: "ATIVO", rotulo: "ATIVO" },
@@ -1173,9 +1075,7 @@
       return true;
     }
 
-    async function carregarDados(manual = false) {
-      const btn = document.getElementById("btnAtualizarDados");
-      btn.textContent = "Atualizando...";
+    async function carregarDados() {
       try {
         const sep = APPS_SCRIPT_URL.includes("?") ? "&" : "?";
         const resp = await fetch(`${APPS_SCRIPT_URL}${sep}_t=${Date.now()}`, { cache: "no-store" });
@@ -1195,8 +1095,6 @@
           document.getElementById("statusAlertBanner").className = "status-banner visible error";
           document.getElementById("statusAlertText").textContent = "Sem conexão com o Apps Script; base de demonstração ativa.";
         }
-      } finally {
-        btn.textContent = "Atualizar";
       }
     }
 
@@ -1281,9 +1179,7 @@
       baseHist.forEach(r => {
         if (!r.dt) return;
         if (!porData[r.dt]) porData[r.dt] = { ativo: 0, indisp: 0, total: 0 };
-        porData[r.dt].total++;
-        porData[r.dt].ativo += r.ativo;
-        porData[r.dt].indisp += (r.oficina + r.ferias + r.mob);
+        porData[r.dt].total++; porData[r.dt].ativo += r.ativo; porData[r.dt].indisp += (r.oficina + r.ferias + r.mob);
       });
       const datasOrd = Object.keys(porData).sort((a, b) => chaveDataIso(a).localeCompare(chaveDataIso(b)));
       let deltaPp = 0;
@@ -1322,17 +1218,16 @@
       const topP = Object.entries(procCount).sort((a, b) => b[1] - a[1])[0];
       document.getElementById("badgeConcentracao").textContent = topP ? `Top: ${topP[0]} (${topP[1]})` : "Top: —";
 
-      ultimoEstado = { filtrados, total, ativo, oficina, ferias, mob, feriasMob, indisp, dispNum, dispPct, colabAtivos, colabTotal };
+      ultimoEstado = { filtrados, total, ativo, oficina, ferias, mob, feriasMob, indisp, dispNum, dispPct, colabAtivos, colabTotal, gap };
       renderMatriz(filtrados);
       renderSupervisores(filtrados);
       renderGauge(dispNum, indisp, ativo, total);
       renderCharts(datasOrd, porData, filtrados, total, ativo, oficina, feriasMob);
       renderTabela(filtrados);
-      renderBriefing(filtrados, ultimoEstado);
-      recalcularSim(ultimoEstado);
+      renderBriefing(ultimoEstado);
     }
 
-    function renderBriefing(filtrados, m) {
+    function renderBriefing(m) {
       const el = document.getElementById("textoInsightIA");
       if (!m.total) { el.textContent = "Sem equipes no recorte atual."; return; }
       const leituras = [
@@ -1376,8 +1271,7 @@
       document.getElementById("supSpotlightMeta").textContent = spot ? `${spot.ativo} ativas de ${spot.total}` : `${filtrados.reduce((a, b) => a + b.ativo, 0)} ativas de ${filtrados.length}`;
       const pctSpot = spot ? (spot.total ? Math.round((spot.ativo / spot.total) * 100) : 0) : (filtrados.length ? Math.round((filtrados.reduce((a, b) => a + b.ativo, 0) / filtrados.length) * 100) : 0);
       document.getElementById("supSpotlightBadge").textContent = `${pctSpot}%`;
-      const ini = (unico || "SP").split(/\s+/).slice(0, 2).map(x => x[0]).join("").toUpperCase();
-      document.getElementById("supPhotoInitials").textContent = ini;
+      document.getElementById("supPhotoInitials").textContent = (unico || "SP").split(/\s+/).slice(0, 2).map(x => x[0]).join("").toUpperCase();
 
       const box = document.getElementById("listaSupervisoresRight");
       box.innerHTML = list.map(([nome, d]) => {
@@ -1414,14 +1308,7 @@
         maintainAspectRatio: false,
         plugins: {
           legend: { display: false },
-          datalabels: {
-            display: () => rotulosAtivos[labelKey],
-            color: lbl,
-            font: { size: 9.5, weight: "700" },
-            anchor: horizontal ? "end" : "top",
-            align: horizontal ? "right" : "top",
-            formatter: v => v > 0 ? v : ""
-          }
+          datalabels: { display: () => rotulosAtivos[labelKey], color: lbl, font: { size: 9.5, weight: "700" }, anchor: horizontal ? "end" : "top", align: horizontal ? "right" : "top", formatter: v => v > 0 ? v : "" }
         },
         scales: {
           x: { stacked, grid: { display: false }, ticks: { color: tick, font: { size: 9.5 }, precision: 0 } },
@@ -1537,21 +1424,6 @@
       document.getElementById("teamDrawer").classList.add("open");
     }
 
-    function recalcularSim(estado = ultimoEstado) {
-      if (!estado) return;
-      const pOf = Number(document.getElementById("simSliderOficina").value) / 100;
-      const pMb = Number(document.getElementById("simSliderMob").value) / 100;
-      const pFe = Number(document.getElementById("simSliderFerias").value) / 100;
-      document.getElementById("simLblOficina").textContent = `${Math.round(pOf * 100)}%`;
-      document.getElementById("simLblMob").textContent = `${Math.round(pMb * 100)}%`;
-      document.getElementById("simLblFerias").textContent = `${Math.round(pFe * 100)}%`;
-      const novoAtivo = Math.min(estado.total, estado.ativo + estado.oficina * pOf + estado.mob * pMb + estado.ferias * pFe);
-      const pct = estado.total ? (novoAtivo / estado.total) * 100 : 0;
-      document.getElementById("simProjDispBadge").textContent = `Projetada: ${pct.toFixed(1).replace(".", ",")}%`;
-      const media = estado.filtrados.length ? estado.filtrados.reduce((a, b) => a + b.qtdColab, 0) / estado.filtrados.length : 2;
-      document.getElementById("simProjColabBadge").textContent = `~${Math.round(novoAtivo * media)} colab. ativos`;
-    }
-
     function exportarCsv() {
       const lista = ultimoEstado?.filtrados || [];
       if (!lista.length) return;
@@ -1569,7 +1441,6 @@
       window.print();
     }
 
-    // Eventos
     document.querySelectorAll(".card-wrap").forEach(wrap => {
       const box = wrap.querySelector(".card-box");
       wrap.addEventListener("mousemove", e => {
@@ -1601,18 +1472,15 @@
     document.getElementById("btnLimparFiltros").addEventListener("click", popularFiltros);
     document.querySelectorAll("[data-ms-all]").forEach(b => b.addEventListener("click", () => { const c = b.dataset.msAll; renderFiltro(c, multiFiltros[c].disponiveis); atualizarDashboard(); }));
     document.querySelectorAll("[data-ms-none]").forEach(b => b.addEventListener("click", () => { const c = b.dataset.msNone; renderFiltro(c, multiFiltros[c].disponiveis, []); atualizarDashboard(); }));
-    document.getElementById("btnAtualizarDados").addEventListener("click", () => carregarDados(true));
-    document.getElementById("railRefresh").addEventListener("click", () => carregarDados(true));
-    document.getElementById("btnRetryFetchBanner").addEventListener("click", () => carregarDados(true));
+    document.getElementById("btnAtualizarDados").addEventListener("click", carregarDados);
+    document.getElementById("railRefresh").addEventListener("click", carregarDados);
+    document.getElementById("btnRetryFetchBanner").addEventListener("click", carregarDados);
     document.getElementById("btnToggleTheme").addEventListener("click", () => aplicarTema(temaAtual === "dark" ? "light" : "dark"));
     document.getElementById("railTheme").addEventListener("click", () => aplicarTema(temaAtual === "dark" ? "light" : "dark"));
     document.getElementById("railCsv").addEventListener("click", exportarCsv);
     document.getElementById("btnImprimirRelatorio").addEventListener("click", imprimirRelatorio);
     document.getElementById("btnBaixarPdf").addEventListener("click", imprimirRelatorio);
-    document.getElementById("btnToggleSimulador").addEventListener("click", () => document.getElementById("painelSimulador").classList.toggle("open"));
-    ["simSliderOficina","simSliderMob","simSliderFerias"].forEach(id => document.getElementById(id).addEventListener("input", () => recalcularSim()));
-    document.getElementById("btnResetSimulador").addEventListener("click", () => { ["simSliderOficina","simSliderMob","simSliderFerias"].forEach(id => document.getElementById(id).value = 0); recalcularSim(); });
-    document.getElementById("btnGerarInsightIA").addEventListener("click", () => { variacaoIA++; if (ultimoEstado) renderBriefing(ultimoEstado.filtrados, ultimoEstado); });
+    document.getElementById("btnGerarInsightIA").addEventListener("click", () => { variacaoIA++; if (ultimoEstado) renderBriefing(ultimoEstado); });
     document.querySelectorAll("#quickStatusPills .quick-pill").forEach(b => b.addEventListener("click", () => {
       document.querySelectorAll("#quickStatusPills .quick-pill").forEach(x => x.classList.remove("active"));
       b.classList.add("active"); quickStatusFiltro = b.dataset.qstatus;
@@ -1634,7 +1502,7 @@
       const cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || "null");
       if (cached?.rows) processarMatriz(cached.rows, "cache");
     } catch (e) {}
-    carregarDados(false);
+    carregarDados();
   </script>
 </body>
 </html>

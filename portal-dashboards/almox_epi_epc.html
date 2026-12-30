@@ -754,7 +754,7 @@
             <div class="card-header">
               <div>
                 <div class="card-title">Concentração de Capital por Família</div>
-                <div class="card-subtitle">Curva de valor imobilizado com feixe animado (clique para filtrar)</div>
+                <div class="card-subtitle">Valor imobilizado em colunas (clique na barra para filtrar)</div>
               </div>
               <span class="badge epc">Ao Vivo</span>
             </div>
@@ -764,18 +764,35 @@
           </div>
 
           <div class="charts-row">
-            <div class="card">
-              <div class="card-header">
-                <div>
-                  <div class="card-title">Mix EPI vs. EPC</div>
-                  <div class="card-subtitle">Participação financeira por categoria</div>
+            <div class="card" style="display:flex;flex-direction:column;gap:14px;">
+              <div>
+                <div class="card-header" style="margin-bottom:8px;">
+                  <div>
+                    <div class="card-title">Mix EPI vs. EPC</div>
+                    <div class="card-subtitle">Participação financeira por categoria</div>
+                  </div>
+                </div>
+                <div class="chart-box" style="height:210px;">
+                  <canvas id="chartMixDonut"></canvas>
+                  <div class="donut-center" style="padding-bottom:16px;">
+                    <strong id="donutCenterVal" class="tabular">0%</strong>
+                    <span>EPI</span>
+                  </div>
                 </div>
               </div>
-              <div class="chart-box compact">
-                <canvas id="chartMixDonut"></canvas>
-                <div class="donut-center">
-                  <strong id="donutCenterVal" class="tabular">0%</strong>
-                  <span>EPI</span>
+              <div style="border-top:1px solid var(--border);padding-top:12px;">
+                <div class="card-header" style="margin-bottom:8px;">
+                  <div>
+                    <div class="card-title">Saúde do Estoque (Qtd. SKUs)</div>
+                    <div class="card-subtitle">Distribuição por status operacional</div>
+                  </div>
+                </div>
+                <div class="chart-box" style="height:175px;">
+                  <canvas id="chartStatusDonut"></canvas>
+                  <div class="donut-center" style="padding-bottom:16px;">
+                    <strong id="statusDonutVal" class="tabular">0%</strong>
+                    <span>OK</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1134,32 +1151,29 @@
 
       if (charts.area) charts.area.destroy();
       charts.area = new Chart(document.getElementById("chartFamiliaArea"), {
-        type: "line",
+        type: "bar",
         data: {
           labels: famEntries.map(f => f[0]),
           datasets: [{
             label: "Capital (R$)",
             data: famEntries.map(f => f[1]),
-            borderColor: "#0284c7",
-            borderWidth: 2.8,
-            tension: 0.36,
-            fill: true,
-            pointRadius: 4.5,
-            pointHoverRadius: 7,
-            pointBackgroundColor: "#06b6d4",
+            borderRadius: 8,
+            borderSkipped: false,
+            maxBarThickness: 54,
             backgroundColor: (ctx) => {
               const { chartArea, ctx: c } = ctx.chart;
-              if (!chartArea) return "rgba(2,132,199,0.16)";
+              if (!chartArea) return "#0284c7";
               const g = c.createLinearGradient(0, chartArea.top, 0, chartArea.bottom);
-              g.addColorStop(0, "rgba(2,132,199,0.28)");
-              g.addColorStop(1, "rgba(6,182,212,0.0)");
+              g.addColorStop(0, "#0284c7");
+              g.addColorStop(1, "#06b6d4");
               return g;
-            }
+            },
+            hoverBackgroundColor: "#0369a1"
           }]
         },
         options: {
           responsive: true, maintainAspectRatio: false,
-          layout: { padding: { top: 24, right: 16 } },
+          layout: { padding: { top: 26, right: 12, left: 4 } },
           onClick: (_, els) => {
             if (!els.length) return;
             document.getElementById("filterFamilia").value = famEntries[els[0].index][0];
@@ -1167,7 +1181,7 @@
           },
           plugins: { legend: { display: false } },
           scales: {
-            x: { grid: { display: false }, ticks: { color: textCol, font: { size: 10 } } },
+            x: { grid: { display: false }, ticks: { color: textCol, font: { size: 10 }, maxRotation: 28, minRotation: 0 } },
             y: { grid: { color: gridCol }, ticks: { color: textCol, font: { size: 10 }, callback: v => "R$" + (v / 1000).toFixed(1) + "k" } }
           }
         }
@@ -1188,6 +1202,31 @@
         options: {
           responsive: true, maintainAspectRatio: false, cutout: "68%",
           plugins: { legend: { position: "bottom", labels: { color: textCol, boxWidth: 10, font: { size: 11 } } } }
+        }
+      });
+
+      const stOk = filtrados.filter(d => d.status === "OK").length;
+      const stAt = filtrados.filter(d => d.status === "ATENCAO").length;
+      const stCr = filtrados.filter(d => d.status === "CRITICO").length;
+      const stZe = filtrados.filter(d => d.status === "ZERADO").length;
+      const stTotal = filtrados.length || 1;
+      document.getElementById("statusDonutVal").textContent = `${Math.round((stOk / stTotal) * 100)}%`;
+
+      if (charts.statusDonut) charts.statusDonut.destroy();
+      charts.statusDonut = new Chart(document.getElementById("chartStatusDonut"), {
+        type: "doughnut",
+        data: {
+          labels: ["OK", "Atenção", "Crítico", "Zerado"],
+          datasets: [{
+            data: [stOk, stAt, stCr, stZe],
+            backgroundColor: ["#10b981", "#f59e0b", "#f43f5e", "#94a3b8"],
+            borderWidth: 0,
+            hoverOffset: 5
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false, cutout: "68%",
+          plugins: { legend: { position: "bottom", labels: { color: textCol, boxWidth: 9, font: { size: 10 } } } }
         }
       });
 

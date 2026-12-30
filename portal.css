@@ -1,13 +1,3 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portal ELLCA — Vidro Colorido (Glassmorphism)</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <style>
 /* ==========================================================================
 1. VARIÁVEIS GLOBAIS DE LAYOUT, CORES ISOLADAS POR PÁGINA E ANIMAÇÕES
    ========================================================================== */
@@ -22,11 +12,11 @@
   --cor-borda-forte: rgba(191, 219, 254, 0.82);
   --cor-glow-rgb: 59, 130, 246;
   --cor-bg-rgb: 15, 23, 42;
-  --card-superficie-base: rgba(5, 9, 19, 0.22);
-  --card-superficie-ativa: rgba(7, 13, 27, 0.32);
-  /* Superfície de vidro para o card ativo no Carrossel 3D */
-  --card-3d-ativo-bg: rgba(7, 13, 27, 0.34);
-  --card-3d-ativo-topo: rgba(16, 32, 61, 0.44);
+  --card-superficie-base: rgba(5, 9, 19, 0.40);
+  --card-superficie-ativa: rgba(7, 13, 27, 0.54);
+  /* Superfície 100% opaca para o card ativo no Carrossel 3D */
+  --card-3d-ativo-bg: #070d1b;
+  --card-3d-ativo-topo: #10203d;
 
   /* Vidro colorido (tinted glassmorphism) */
   --glass-tint-alpha: 0.14;
@@ -41,12 +31,16 @@
   --page-pad-x: clamp(9px, 1.1vw, 18px);
   --page-gap: clamp(7px, 1.05vh, 11px);
 
-  /* [PROPORÇÃO DOS CARDS - MAIS LARGOS E MAIS BAIXOS/COMPACTOS] */
+  /* ========================================================================
+     [PROPORÇÃO DOS CARDS - MAIS LARGOS E MAIS BAIXOS/COMPACTOS]
+     ======================================================================== */
   --card-w: clamp(310px, 25.5vw, 412px);
   --card-h: auto;
   --card-img-h: clamp(112px, 13.8vh, 142px);
 
-  /* [PROPORÇÃO DOS CARDS NO MODO PALCO 3D - AJUSTADA] */
+  /* ========================================================================
+     [PROPORÇÃO DOS CARDS NO MODO PALCO 3D - AJUSTADA]
+     ======================================================================== */
   --card-3d-w: clamp(300px, 26vw, 404px);
   --card-3d-h: clamp(318px, 37vh, 344px);
 
@@ -73,10 +67,10 @@ body[data-clone="home"] {
   --cor-borda-forte: rgba(207, 250, 254, 0.84);
   --cor-glow-rgb: 6, 182, 212;
   --cor-bg-rgb: 8, 47, 73;
-  --card-superficie-base: rgba(5, 11, 20, 0.24);
-  --card-superficie-ativa: rgba(7, 15, 27, 0.34);
-  --card-3d-ativo-bg: rgba(6, 16, 29, 0.36);
-  --card-3d-ativo-topo: rgba(11, 44, 66, 0.46);
+  --card-superficie-base: rgba(5, 11, 20, 0.50);
+  --card-superficie-ativa: rgba(7, 15, 27, 0.64);
+  --card-3d-ativo-bg: #06101d;
+  --card-3d-ativo-topo: #0b2c42;
 }
 
 /* Tema 2: DASHBOARD — Azul safira + navy executivo */
@@ -90,10 +84,10 @@ body[data-clone="dashboard"] {
   --cor-borda-forte: rgba(191, 219, 254, 0.82);
   --cor-glow-rgb: 59, 130, 246;
   --cor-bg-rgb: 15, 23, 42;
-  --card-superficie-base: rgba(5, 9, 19, 0.24);
-  --card-superficie-ativa: rgba(7, 13, 27, 0.34);
-  --card-3d-ativo-bg: rgba(7, 13, 27, 0.36);
-  --card-3d-ativo-topo: rgba(16, 32, 61, 0.46);
+  --card-superficie-base: rgba(5, 9, 19, 0.50);
+  --card-superficie-ativa: rgba(7, 13, 27, 0.64);
+  --card-3d-ativo-bg: #070d1b;
+  --card-3d-ativo-topo: #10203d;
 }
 
 /* Tema 3: PLANILHAS — Obsidian Black + esmeralda sofisticado */
@@ -107,10 +101,10 @@ body[data-clone="planilha"] {
   --cor-borda-forte: rgba(167, 243, 208, 0.78);
   --cor-glow-rgb: 16, 185, 129;
   --cor-bg-rgb: 9, 13, 22;
-  --card-superficie-base: rgba(4, 6, 12, 0.26);
-  --card-superficie-ativa: rgba(7, 11, 22, 0.36);
-  --card-3d-ativo-bg: rgba(6, 10, 17, 0.38);
-  --card-3d-ativo-topo: rgba(13, 29, 24, 0.46);
+  --card-superficie-base: rgba(4, 6, 12, 0.54);
+  --card-superficie-ativa: rgba(7, 11, 22, 0.68);
+  --card-3d-ativo-bg: #060a11;
+  --card-3d-ativo-topo: #0d1d18;
 }
 
 /* Tema 4: SUPERVISOR — Azul cerúleo + marinho profundo */
@@ -124,10 +118,10 @@ body[data-clone="supervisor"] {
   --cor-borda-forte: rgba(186, 230, 253, 0.84);
   --cor-glow-rgb: 2, 132, 199;
   --cor-bg-rgb: 23, 37, 84;
-  --card-superficie-base: rgba(5, 10, 20, 0.24);
-  --card-superficie-ativa: rgba(7, 14, 28, 0.34);
-  --card-3d-ativo-bg: rgba(7, 14, 28, 0.36);
-  --card-3d-ativo-topo: rgba(20, 37, 82, 0.46);
+  --card-superficie-base: rgba(5, 10, 20, 0.50);
+  --card-superficie-ativa: rgba(7, 14, 28, 0.64);
+  --card-3d-ativo-bg: #070e1c;
+  --card-3d-ativo-topo: #142552;
 }
 
 /* Tema 5: GERÊNCIA — Midnight Black + azul royal elegante */
@@ -141,28 +135,110 @@ body[data-clone="gerencia"] {
   --cor-borda-forte: rgba(219, 234, 254, 0.84);
   --cor-glow-rgb: 59, 130, 246;
   --cor-bg-rgb: 10, 14, 24;
-  --card-superficie-base: rgba(4, 6, 12, 0.26);
-  --card-superficie-ativa: rgba(7, 11, 22, 0.36);
-  --card-3d-ativo-bg: rgba(7, 11, 22, 0.38);
-  --card-3d-ativo-topo: rgba(15, 27, 56, 0.46);
+  --card-superficie-base: rgba(4, 6, 12, 0.54);
+  --card-superficie-ativa: rgba(7, 11, 22, 0.68);
+  --card-3d-ativo-bg: #070b16;
+  --card-3d-ativo-topo: #0f1b38;
 }
 
-@property --sweep-angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
-@property --edge-a { syntax: "<color>"; initial-value: #3b82f6; inherits: false; }
-@property --edge-b { syntax: "<color>"; initial-value: #1e40af; inherits: false; }
-@property --edge-c { syntax: "<color>"; initial-value: #bfdbfe; inherits: false; }
+/* Propriedades customizadas animáveis para varredura cônica de borda */
+@property --sweep-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
 
+@property --edge-a {
+  syntax: "<color>";
+  initial-value: #3b82f6;
+  inherits: false;
+}
+
+@property --edge-b {
+  syntax: "<color>";
+  initial-value: #1e40af;
+  inherits: false;
+}
+
+@property --edge-c {
+  syntax: "<color>";
+  initial-value: #bfdbfe;
+  inherits: false;
+}
+
+/* Rotação contínua do feixe de borda */
 @keyframes borderSweepContinuous {
   from { --sweep-angle: 0deg; }
   to   { --sweep-angle: 360deg; }
 }
 
-@keyframes cardGlowRelay {
-  0%, 100% { opacity: 0.90; border-color: var(--cor-borda-suave); }
-  2%, 22% { opacity: 1; border-color: var(--cor-borda-forte); }
-  25% { opacity: 0.90; border-color: var(--cor-borda-suave); }
+/* Animação de passada apenas na horizontal ao avançar/voltar cards (sem sumir) */
+@keyframes slideTurnNext {
+  0%   { transform: translateX(0); }
+  35%  { transform: translateX(-22px); }
+  100% { transform: translateX(0); }
 }
 
+@keyframes slideTurnPrev {
+  0%   { transform: translateX(0); }
+  35%  { transform: translateX(22px); }
+  100% { transform: translateX(0); }
+}
+
+.cards-track.is-sliding-next .card-3d-wrap {
+  animation: slideTurnNext 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cards-track.is-sliding-prev .card-3d-wrap {
+  animation: slideTurnPrev 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Revezamento de brilho e superfície dos cards usando a cor do tema ativo */
+@keyframes cardGlowRelay {
+  0%, 100% {
+    opacity: 0.86;
+    background: linear-gradient(
+      165deg,
+      rgba(var(--cor-bg-rgb), 0.42) 0%,
+      rgba(var(--cor-glow-rgb), 0.06) 50%,
+      var(--card-superficie-base) 100%
+    );
+    border-color: var(--cor-borda-suave);
+    box-shadow:
+      0 14px 32px rgba(0, 0, 0, 0.52),
+      inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  }
+  2%, 22% {
+    opacity: 1;
+    background: linear-gradient(
+      165deg,
+      rgba(var(--cor-bg-rgb), 0.54) 0%,
+      rgba(var(--cor-glow-rgb), 0.14) 52%,
+      var(--card-superficie-ativa) 100%
+    );
+    border-color: var(--cor-borda-forte);
+    box-shadow:
+      0 22px 48px rgba(0, 0, 0, 0.70),
+      0 0 34px rgba(var(--cor-glow-rgb), 0.30),
+      0 0 12px rgba(var(--cor-glow-rgb), 0.20),
+      inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  }
+  25% {
+    opacity: 0.86;
+    background: linear-gradient(
+      165deg,
+      rgba(var(--cor-bg-rgb), 0.42) 0%,
+      rgba(var(--cor-glow-rgb), 0.06) 50%,
+      var(--card-superficie-base) 100%
+    );
+    border-color: var(--cor-borda-suave);
+    box-shadow:
+      0 14px 32px rgba(0, 0, 0, 0.52),
+      inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  }
+}
+
+/* Janela de visibilidade do feixe luminoso durante a vez de cada card */
 @keyframes borderBeamRelay {
   0%        { opacity: 0; }
   1.5%      { opacity: 1; }
@@ -170,6 +246,7 @@ body[data-clone="gerencia"] {
   25%, 100% { opacity: 0; }
 }
 
+/* Alterna tons de destaque no feixe mantendo fidelidade à paleta da página */
 @keyframes paletteCycle360 {
   0%, 24.99%  { --edge-a: var(--cor-primaria); --edge-b: var(--cor-secundaria); --edge-c: var(--cor-destaque); }
   25%, 49.99% { --edge-a: var(--cor-destaque); --edge-b: var(--cor-primaria); --edge-c: #ffffff; }
@@ -177,11 +254,15 @@ body[data-clone="gerencia"] {
   75%, 100%   { --edge-a: var(--cor-destaque); --edge-b: var(--cor-primaria); --edge-c: #ffffff; }
 }
 
+/* Pulso do indicador de status online */
 @keyframes pulseDot {
   0%, 100% { transform: scale(1); opacity: 1; }
   50% { transform: scale(1.35); opacity: 0.65; }
 }
 
+/* ==========================================================================
+2. RESET E FUNDO GLOBAL DA PÁGINA
+   ========================================================================== */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -200,368 +281,134 @@ body {
     radial-gradient(ellipse 78% 52% at 50% 98%, rgba(var(--cor-bg-rgb), 0.24) 0%, transparent 66%);
   color: #f8fafc;
   min-height: 100vh;
-  padding: calc(var(--page-pad-y) + env(safe-area-inset-top, 0px)) calc(var(--page-pad-x) + env(safe-area-inset-right, 0px)) calc(var(--page-pad-y) + env(safe-area-inset-bottom, 0px)) calc(var(--page-pad-x) + env(safe-area-inset-left, 0px));
+  min-height: 100dvh;
+  padding:
+    calc(var(--page-pad-y) + env(safe-area-inset-top, 0px))
+    calc(var(--page-pad-x) + env(safe-area-inset-right, 0px))
+    calc(var(--page-pad-y) + env(safe-area-inset-bottom, 0px))
+    calc(var(--page-pad-x) + env(safe-area-inset-left, 0px));
   display: flex;
   flex-direction: column;
+  overflow-y: auto;
   overflow-x: hidden;
 }
 
-.page-container {
-  max-width: var(--page-max-w);
-  width: 100%;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: var(--page-gap);
+/* Refino Black Premium para Planilha e Gerência */
+body[data-clone="planilha"] {
+  background-color: #030407;
+  background-image:
+    radial-gradient(ellipse 78% 54% at 15% 4%, rgba(24, 24, 27, 0.76) 0%, transparent 66%),
+    radial-gradient(ellipse 66% 48% at 86% 12%, rgba(16, 185, 129, 0.10) 0%, transparent 62%),
+    radial-gradient(ellipse 78% 56% at 50% 96%, rgba(9, 9, 11, 0.88) 0%, transparent 72%);
 }
 
-/* Navbar */
-.top-navbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px;
-  padding: 6px 4px;
-}
-.nav-brand-side { display: flex; align-items: center; gap: 10px; }
-.brand-logo { text-decoration: none; color: #fff; font-weight: 800; font-size: 16px; display: inline-flex; align-items: center; gap: 8px; }
-.module-pill {
-  display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px;
-  background: rgba(var(--cor-glow-rgb), 0.14); border: 1px solid var(--cor-borda-suave);
-  color: var(--cor-destaque); font-size: 9px; font-weight: 800; text-transform: uppercase;
-}
-.module-pill .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--cor-sucesso); animation: pulseDot 2s infinite; }
-.nav-links-side { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
-.top-nav-link {
-  text-decoration: none; color: #cbd5e1; font-size: 10px; font-weight: 700; text-transform: uppercase;
-  padding: 6px 11px; border: 1px solid transparent; border-radius: 8px; cursor: pointer; background: transparent;
-  transition: all 0.2s ease;
-}
-.top-nav-link:hover { color: var(--cor-destaque); background: rgba(var(--cor-glow-rgb), 0.14); }
-.top-nav-link.active {
-  color: var(--cor-destaque);
-  background: linear-gradient(90deg, rgba(var(--cor-bg-rgb), 0.34), rgba(var(--cor-glow-rgb), 0.16));
-  border-color: var(--cor-borda-suave);
+body[data-clone="gerencia"] {
+  background-color: #030407;
+  background-image:
+    radial-gradient(ellipse 78% 54% at 15% 4%, rgba(24, 24, 27, 0.78) 0%, transparent 66%),
+    radial-gradient(ellipse 66% 48% at 86% 12%, rgba(59, 130, 246, 0.12) 0%, transparent 62%),
+    radial-gradient(ellipse 78% 56% at 50% 96%, rgba(9, 9, 11, 0.90) 0%, transparent 72%);
 }
 
-/* Hero Banner */
-.hero-banner {
-  position: relative;
-  border-radius: 16px;
-  padding: 20px 24px;
-  background: linear-gradient(135deg, rgba(var(--cor-bg-rgb), 0.56) 0%, rgba(6, 10, 21, 0.78) 56%, rgba(var(--cor-bg-rgb), 0.44) 100%);
-  backdrop-filter: blur(20px) saturate(145%);
-  border: 1px solid rgba(56, 189, 248, 0.18);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  display: flex; flex-direction: column; gap: 14px; overflow: hidden;
-}
-.hero-top-split { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
-.hero-greeting-pill {
-  display: inline-flex; align-items: center; gap: 8px; font-size: 10px; font-weight: 700; color: #e0f2fe;
-  background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12);
-  padding: 4px 12px; border-radius: 999px; margin-bottom: 6px;
-}
-.hero-main-title { font-size: 17px; font-weight: 800; color: #fff; text-transform: uppercase; }
-.hero-main-title span { color: var(--cor-destaque); }
-.hero-subtitle { font-size: 11.5px; color: #cbd5e1; margin-top: 4px; }
-.hero-right-stats {
-  display: inline-flex; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.10);
-  border-radius: 12px; overflow: hidden;
-}
-.quick-stat-pill { padding: 10px 16px; min-width: 96px; }
-.quick-stat-pill + .quick-stat-pill { border-left: 1px solid rgba(255, 255, 255, 0.08); }
-.quick-stat-pill small { display: block; font-size: 8.5px; font-weight: 700; text-transform: uppercase; color: #cbd5e1; }
-.quick-stat-pill strong { display: block; font-size: 11px; font-weight: 800; color: #fff; margin-top: 2px; }
-.hero-actions-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.06); }
-.hero-segmented-control {
-  display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px;
-  background: rgba(4, 9, 20, 0.72); border: 1px solid rgba(255, 255, 255, 0.10);
-}
-.hero-seg-btn {
-  height: 28px; padding: 0 14px; border-radius: 999px; border: 1px solid transparent;
-  background: transparent; color: #94a3b8; font-size: 9.5px; font-weight: 700; text-transform: uppercase; cursor: pointer;
-}
-.hero-seg-btn.active {
-  background: linear-gradient(90deg, var(--cor-secundaria), var(--cor-primaria));
-  border-color: rgba(255, 255, 255, 0.20); color: #040d1e; font-weight: 800;
+body[data-clone="planilha"] .filter-toolbar,
+body[data-clone="planilha"] .carousel-shell {
+  background: rgba(7, 9, 14, 0.88);
+  border-color: rgba(148, 163, 184, 0.20);
 }
 
-/* Filter Toolbar */
-.filter-toolbar {
-  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
-  padding: 10px 16px; border-radius: 14px; background: rgba(11, 17, 32, 0.80);
-  border: 1px solid rgba(255, 255, 255, 0.09); backdrop-filter: blur(16px);
-}
-.category-pills { display: flex; gap: 8px; flex-wrap: wrap; }
-.cat-btn {
-  height: 30px; padding: 0 14px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(6, 10, 20, 0.76); color: #94a3b8; font-size: 10px; font-weight: 700; cursor: pointer;
-}
-.cat-btn.active {
-  background: linear-gradient(90deg, var(--cor-secundaria), var(--cor-primaria));
-  border-color: var(--cor-destaque); color: #040d1e; font-weight: 800;
-}
-.search-input {
-  height: 32px; width: 240px; padding: 0 12px; border-radius: 8px;
-  background: rgba(5, 10, 22, 0.90); border: 1px solid var(--cor-borda-suave); color: #f8fafc; font-size: 11px; outline: none;
+body[data-clone="gerencia"] .filter-toolbar,
+body[data-clone="gerencia"] .carousel-shell {
+  background: rgba(7, 9, 15, 0.90);
+  border-color: rgba(96, 165, 250, 0.24);
 }
 
-/* Carousel Shell & Cards */
-.carousel-shell {
-  position: relative; overflow: hidden; border-radius: 16px; background: rgba(9, 15, 29, 0.72);
-  border: 1px solid var(--cor-borda-suave); padding: 18px 22px; backdrop-filter: blur(16px);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.56); display: flex; flex-direction: column; gap: 14px;
+/* Botões da Gerência no padrão Azul Escuro Premium do Dashboard */
+body[data-clone="gerencia"] .hero-btn,
+body[data-clone="gerencia"] .hero-btn-gold {
+  background: linear-gradient(135deg, rgba(29, 78, 216, 0.28), rgba(15, 23, 42, 0.95));
+  border-color: rgba(96, 165, 250, 0.38);
+  color: #bfdbfe;
+  box-shadow: 0 4px 14px rgba(29, 78, 216, 0.16);
 }
-.cards-track {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; width: 100%;
-}
-.card-3d-wrap { perspective: 1200px; }
 
-/* Card Surface - Vidro Colorido (Tinted Glassmorphism) */
-.card-surface {
-  --sweep-angle: 0deg; --edge-a: var(--cor-primaria); --edge-b: var(--cor-secundaria); --edge-c: var(--cor-destaque);
-  position: relative; border-radius: 16px; overflow: hidden;
-  background:
-    radial-gradient(120% 90% at 15% 0%, rgba(var(--cor-glow-rgb), calc(var(--glass-tint-alpha) + 0.08)) 0%, transparent 58%),
-    linear-gradient(150deg, rgba(var(--cor-glow-rgb), var(--glass-tint-alpha)) 0%, rgba(var(--cor-bg-rgb), 0.42) 52%, rgba(4, 8, 18, var(--glass-base-alpha)) 100%) !important;
-  backdrop-filter: blur(var(--glass-blur)) saturate(185%) !important;
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(185%) !important;
-  border: 1px solid rgba(var(--cor-glow-rgb), 0.36) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, var(--glass-rim-alpha)), inset 0 0 26px rgba(var(--cor-glow-rgb), 0.12), 0 14px 34px rgba(0, 0, 0, 0.38) !important;
-  transition: transform 0.22s ease, box-shadow 0.32s ease, border-color 0.32s ease, background 0.32s ease;
+body[data-clone="gerencia"] .hero-btn:hover,
+body[data-clone="gerencia"] .hero-btn.active,
+body[data-clone="gerencia"] .hero-btn-gold:hover,
+body[data-clone="gerencia"] .hero-btn-gold.active {
+  background: linear-gradient(90deg, #1d4ed8, #3b82f6);
+  border-color: #dbeafe;
+  color: #040d1e;
+  box-shadow: 0 4px 16px rgba(59, 130, 246, 0.34);
 }
-.card-surface:hover {
-  transform: translateY(-4px);
-  background:
-    radial-gradient(130% 95% at 15% 0%, rgba(var(--cor-glow-rgb), calc(var(--glass-tint-hover) + 0.10)) 0%, transparent 60%),
-    linear-gradient(150deg, rgba(var(--cor-glow-rgb), var(--glass-tint-hover)) 0%, rgba(var(--cor-bg-rgb), 0.48) 54%, rgba(4, 8, 18, calc(var(--glass-base-alpha) + 0.06)) 100%) !important;
-  border-color: var(--cor-borda-forte) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.46), inset 0 0 32px rgba(var(--cor-glow-rgb), 0.20), 0 18px 42px rgba(0, 0, 0, 0.46), 0 0 26px rgba(var(--cor-glow-rgb), 0.26) !important;
+
+body[data-clone="gerencia"] .hero-btn-menu-toggle {
+  background: linear-gradient(90deg, #1d4ed8, #3b82f6);
+  border-color: #dbeafe;
+  color: #040d1e;
 }
+
+/* ==========================================================================
+   16. ADAPTAÇÃO VIDRO COLORIDO (TINTED GLASSMORPHISM)
+   ========================================================================== */
 body[data-clone="planilha"] .card-surface,
 body[data-clone="gerencia"] .card-surface {
   --glass-tint-alpha: 0.10;
   --glass-tint-hover: 0.18;
   --glass-base-alpha: 0.56;
 }
+
+.card-surface {
+  background:
+    radial-gradient(120% 90% at 15% 0%, rgba(var(--cor-glow-rgb), calc(var(--glass-tint-alpha) + 0.08)) 0%, transparent 58%),
+    linear-gradient(150deg, rgba(var(--cor-glow-rgb), var(--glass-tint-alpha)) 0%, rgba(var(--cor-bg-rgb), 0.42) 52%, rgba(4, 8, 18, var(--glass-base-alpha)) 100%) !important;
+  backdrop-filter: blur(var(--glass-blur)) saturate(185%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(185%) !important;
+  border: 1px solid rgba(var(--cor-glow-rgb), 0.36) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, var(--glass-rim-alpha)),
+    inset 0 0 26px rgba(var(--cor-glow-rgb), 0.12),
+    0 14px 34px rgba(0, 0, 0, 0.38) !important;
+}
+
+.card-surface:hover {
+  background:
+    radial-gradient(130% 95% at 15% 0%, rgba(var(--cor-glow-rgb), calc(var(--glass-tint-hover) + 0.10)) 0%, transparent 60%),
+    linear-gradient(150deg, rgba(var(--cor-glow-rgb), var(--glass-tint-hover)) 0%, rgba(var(--cor-bg-rgb), 0.48) 54%, rgba(4, 8, 18, calc(var(--glass-base-alpha) + 0.06)) 100%) !important;
+  border-color: var(--cor-borda-forte) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.46),
+    inset 0 0 32px rgba(var(--cor-glow-rgb), 0.20),
+    0 18px 42px rgba(0, 0, 0, 0.46),
+    0 0 26px rgba(var(--cor-glow-rgb), 0.26) !important;
+}
+
+/* Mantém os cards bloqueados foscos sem herdar a cor de vidro */
 .card-3d-wrap.card-sem-acesso .card-surface,
-.card-3d-wrap.card-sem-acesso .card-surface:hover {
+.card-3d-wrap.card-sem-acesso .card-surface:hover,
+.cards-track.mode-3d .card-3d-wrap.card-sem-acesso.slot-center .card-surface,
+.cards-track.mode-3d .card-3d-wrap.card-sem-acesso.slot-left .card-surface,
+.cards-track.mode-3d .card-3d-wrap.card-sem-acesso.slot-right .card-surface {
   background: rgba(8, 13, 24, 0.80) !important;
   border: 1px dashed rgba(226, 232, 240, 0.28) !important;
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35) !important;
-  transform: none;
-  cursor: not-allowed;
+  backdrop-filter: blur(12px) saturate(120%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(120%) !important;
 }
 
-.card-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
-.card-img-banner {
-  position: relative; width: 100%; height: 132px; border-radius: 10px;
-  background: linear-gradient(135deg, rgba(var(--cor-secundaria-rgb, 30, 64, 175), 0.45), rgba(var(--cor-glow-rgb), 0.25));
-  border: 1px solid rgba(255, 255, 255, 0.16); display: flex; align-items: center; justify-content: center;
-  color: rgba(255, 255, 255, 0.7); font-size: 11px; font-weight: 700; text-transform: uppercase; overflow: hidden;
-}
-.card-badge-tag {
-  position: absolute; top: 8px; left: 8px; padding: 3px 8px; border-radius: 6px;
-  font-size: 8.5px; font-weight: 800; text-transform: uppercase;
-  background: rgba(var(--cor-bg-rgb), 0.86); border: 1px solid var(--cor-borda-forte); color: var(--cor-destaque);
-}
-.card-title-txt { font-size: 12.5px; font-weight: 800; color: #fff; text-transform: uppercase; }
-.card-desc-txt { font-size: 11.5px; line-height: 1.45; color: #cbd5e1; min-height: 48px; }
-.kpi-pills-row { display: flex; gap: 6px; flex-wrap: wrap; }
-.kpi-pill-item {
-  padding: 3px 8px; border-radius: 6px; background: rgba(6, 16, 36, 0.52);
-  border: 1px solid var(--cor-borda-suave); font-size: 9px; font-weight: 700; color: #e2e8f0;
-}
-.kpi-success { color: var(--cor-sucesso); border-color: rgba(52, 211, 153, 0.35); }
-.btn-primary-card {
-  width: 100%; height: 36px; border-radius: 9px; border: 1px solid var(--cor-borda-suave);
-  background: linear-gradient(180deg, rgba(var(--cor-glow-rgb), 0.34) 0%, rgba(var(--cor-bg-rgb), 0.28) 100%);
-  color: #fff; font-size: 10px; font-weight: 800; text-transform: uppercase; cursor: pointer;
-}
-.btn-primary-card:hover {
-  background: linear-gradient(90deg, var(--cor-secundaria), var(--cor-primaria));
-  border-color: var(--cor-destaque); color: #040d1e;
-}
-.btn-glass-card {
-  width: 100%; height: 32px; border-radius: 9px; border: 1px solid var(--cor-borda-suave);
-  background: rgba(var(--cor-bg-rgb), 0.28); color: #e2e8f0; font-size: 9.5px; font-weight: 800; text-transform: uppercase; cursor: pointer;
-}
-.card-ribbon-bloqueado {
-  position: absolute; top: 12px; left: -28px; transform: rotate(-38deg); padding: 3px 32px;
-  font-size: 8px; font-weight: 900; text-transform: uppercase; color: #f8fafc;
-  background: rgba(15, 23, 42, 0.94); border-top: 1px solid rgba(226, 232, 240, 0.35); border-bottom: 1px solid rgba(226, 232, 240, 0.35);
+/* Preserva o Light Mode sem transparência */
+body.theme-light .card-surface,
+html[data-theme="light"] .card-surface {
+  background: #ffffff !important;
+  border-color: #d5e3f2 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
 }
 
-/* Light Mode */
-body.theme-light {
-  background-color: #f4f8fc;
-  background-image:
-    radial-gradient(ellipse 75% 52% at 12% 2%, rgba(0, 119, 200, 0.08) 0%, transparent 62%),
-    radial-gradient(ellipse 68% 48% at 88% 8%, rgba(6, 182, 212, 0.06) 0%, transparent 60%);
-  color: #0b1f3a;
+body.theme-light .card-3d-wrap.card-sem-acesso .card-surface,
+body.theme-light .card-3d-wrap.card-sem-acesso .card-surface:hover,
+html[data-theme="light"] .card-3d-wrap.card-sem-acesso .card-surface,
+html[data-theme="light"] .card-3d-wrap.card-sem-acesso .card-surface:hover {
+  background: #e2e8f0 !important;
+  border: 1px dashed #94a3b8 !important;
 }
-body.theme-light .hero-banner,
-body.theme-light .filter-toolbar,
-body.theme-light .carousel-shell,
-body.theme-light .card-surface {
-  background: #ffffff !important; border-color: #d5e3f2 !important;
-  backdrop-filter: none !important; box-shadow: none !important;
-}
-body.theme-light .hero-main-title,
-body.theme-light .card-title-txt,
-body.theme-light .quick-stat-pill strong { color: #0b1f3a; }
-body.theme-light .hero-subtitle,
-body.theme-light .card-desc-txt,
-body.theme-light .top-nav-link { color: #1e3a5f; }
-body.theme-light .card-3d-wrap.card-sem-acesso .card-surface { background: #e2e8f0 !important; border: 1px dashed #94a3b8 !important; }
-body.theme-light .btn-primary-card { background: linear-gradient(135deg, #0077c8, #005596); color: #fff; border-color: transparent; }
-
-.ellca-official-footer {
-  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
-  padding: 6px 4px; font-size: 10.5px; color: #94a3b8;
-}
-  </style>
-</head>
-<body data-clone="dashboard">
-  <div class="page-container">
-    <nav class="top-navbar">
-      <div class="nav-brand-side">
-        <a href="#" class="brand-logo">PORTAL ELLCA</a>
-        <span class="module-pill"><span class="dot"></span> Vidro Colorido Ativo</span>
-      </div>
-      <div class="nav-links-side" id="themeNav">
-        <button class="top-nav-link" data-theme-clone="home">Home</button>
-        <button class="top-nav-link active" data-theme-clone="dashboard">Dashboard</button>
-        <button class="top-nav-link" data-theme-clone="planilha">Planilha</button>
-        <button class="top-nav-link" data-theme-clone="supervisor">Supervisor</button>
-        <button class="top-nav-link" data-theme-clone="gerencia">Gerência</button>
-        <button class="top-nav-link" id="btnToggleLight">☀ Light / Dark</button>
-      </div>
-    </nav>
-
-    <header class="hero-banner">
-      <div class="hero-top-split">
-        <div>
-          <div class="hero-greeting-pill">Bem-vindo ao Portal ELLCA • Preview Tinted Glassmorphism</div>
-          <h1 class="hero-main-title">Central de Módulos <span>Operacionais</span></h1>
-          <p class="hero-subtitle">Alterne os temas no menu superior para testar o vidro colorido em cada aba.</p>
-        </div>
-        <div class="hero-right-stats">
-          <div class="quick-stat-pill"><small>Tema Atual</small><strong id="statTheme">DASHBOARD</strong></div>
-          <div class="quick-stat-pill"><small>Módulos</small><strong>4 Exemplos</strong></div>
-        </div>
-      </div>
-      <div class="hero-actions-row">
-        <div class="hero-segmented-control">
-          <button class="hero-seg-btn active" type="button">Grade</button>
-          <button class="hero-seg-btn" type="button">Palco 3D</button>
-        </div>
-      </div>
-    </header>
-
-    <section class="filter-toolbar">
-      <div class="category-pills">
-        <button class="cat-btn active">Todos</button>
-        <button class="cat-btn">Operação</button>
-        <button class="cat-btn">Frota</button>
-        <button class="cat-btn">SESMT</button>
-      </div>
-      <input type="search" class="search-input" placeholder="Pesquisar módulo..." />
-    </section>
-
-    <main class="carousel-shell">
-      <div class="cards-track">
-        <div class="card-3d-wrap">
-          <article class="card-surface">
-            <div class="card-body">
-              <div class="card-img-banner"><span class="card-badge-tag">Ativo</span>Faturamento</div>
-              <h2 class="card-title-txt">Dashboard de Faturamento</h2>
-              <p class="card-desc-txt">Acompanhamento de medições, metas mensais e indicadores financeiros em tempo real.</p>
-              <div class="kpi-pills-row">
-                <span class="kpi-pill-item kpi-success">Online</span>
-                <span class="kpi-pill-item">Atualizado</span>
-              </div>
-              <button class="btn-primary-card">Acessar Módulo</button>
-              <button class="btn-glass-card">Ver Detalhes</button>
-            </div>
-          </article>
-        </div>
-
-        <div class="card-3d-wrap">
-          <article class="card-surface">
-            <div class="card-body">
-              <div class="card-img-banner"><span class="card-badge-tag">Frota</span>Controle</div>
-              <h2 class="card-title-txt">Gestão de Frota</h2>
-              <p class="card-desc-txt">Monitoramento de veículos, portaria, disponibilidade operacional e manutenções.</p>
-              <div class="kpi-pills-row">
-                <span class="kpi-pill-item kpi-success">Online</span>
-                <span class="kpi-pill-item">Operação</span>
-              </div>
-              <button class="btn-primary-card">Acessar Módulo</button>
-              <button class="btn-glass-card">Ver Detalhes</button>
-            </div>
-          </article>
-        </div>
-
-        <div class="card-3d-wrap">
-          <article class="card-surface">
-            <div class="card-body">
-              <div class="card-img-banner"><span class="card-badge-tag">SESMT</span>Inspeções</div>
-              <h2 class="card-title-txt">Inspeções de Campo</h2>
-              <p class="card-desc-txt">Relatórios de segurança do trabalho, EPIs/EPCs e conformidade de equipes.</p>
-              <div class="kpi-pills-row">
-                <span class="kpi-pill-item kpi-success">Online</span>
-                <span class="kpi-pill-item">SESMT</span>
-              </div>
-              <button class="btn-primary-card">Acessar Módulo</button>
-              <button class="btn-glass-card">Ver Detalhes</button>
-            </div>
-          </article>
-        </div>
-
-        <div class="card-3d-wrap card-sem-acesso">
-          <article class="card-surface">
-            <div class="card-body">
-              <div class="card-img-banner">
-                <span class="card-ribbon-bloqueado">Sem Acesso</span>
-                Restrito
-              </div>
-              <h2 class="card-title-txt">Módulo Gerencial</h2>
-              <p class="card-desc-txt">Exemplo de card bloqueado mantendo aparência fosca sem herdar a cor de vidro.</p>
-              <div class="kpi-pills-row">
-                <span class="kpi-pill-item">Restrito</span>
-              </div>
-              <button class="btn-primary-card btn-abrir-mod" disabled>Acesso Bloqueado</button>
-              <button class="btn-glass-card">Solicitar Liberação</button>
-            </div>
-          </article>
-        </div>
-      </div>
-    </main>
-
-    <footer class="ellca-official-footer">
-      <div><strong>PORTAL ELLCA</strong> • Preview HTML com Vidro Colorido (Glassmorphism)</div>
-      <div>Todos os direitos reservados</div>
-    </footer>
-  </div>
-
-  <script>
-    const buttons = document.querySelectorAll('[data-theme-clone]');
-    const statTheme = document.getElementById('statTheme');
-    buttons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const clone = btn.getAttribute('data-theme-clone');
-        document.body.setAttribute('data-clone', clone);
-        statTheme.textContent = clone.toUpperCase();
-        buttons.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-      });
-    });
-
-    document.getElementById('btnToggleLight').addEventListener('click', () => {
-      document.body.classList.toggle('theme-light');
-    });
-  </script>
-</body>
-</html>

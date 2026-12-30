@@ -102,12 +102,14 @@
     .font-mono-code { font-family: 'JetBrains Mono', monospace; }
 
     .ico {
-      width: 16px; height: 16px; flex-shrink: 0;
-      fill: none; stroke: currentColor; stroke-width: 1.8;
+      width: 17px; height: 17px; flex-shrink: 0;
+      fill: none; stroke: currentColor; stroke-width: 1.65;
       stroke-linecap: round; stroke-linejoin: round;
       vector-effect: non-scaling-stroke;
+      shape-rendering: geometricPrecision;
     }
-    .ico-sm { width: 13px; height: 13px; }
+    .ico-sm { width: 14px; height: 14px; }
+    .ico-duotone { fill: currentColor; fill-opacity: 0.14; stroke: none; }
 
     ::-webkit-scrollbar { width: 5px; height: 5px; }
     ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); border-radius: 999px; }
@@ -119,7 +121,7 @@
       transform: scale(0); animation: rippleAnim 0.48s linear; pointer-events: none;
     }
 
-    /* ================= PAINEL LATERAL ================= */
+    /* ================= PAINEL LATERAL (SOMENTE AÇÕES INTERNAS) ================= */
     .app-shell { display: flex; min-height: 100vh; }
 
     .side-rail {
@@ -129,10 +131,10 @@
       display: flex; flex-direction: column; align-items: center; justify-content: space-between;
       padding: 10px 6px; z-index: 90;
     }
-    .rail-group { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; }
+    .rail-group { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; }
     .rail-logo {
       width: 48px; height: 38px; display: flex; align-items: center; justify-content: center;
-      text-decoration: none; margin-bottom: 3px; border-radius: 10px;
+      margin-bottom: 3px; border-radius: 10px;
       background: var(--surface-input); border: 1px solid var(--border-subtle);
     }
     .rail-logo img { max-width: 42px; max-height: 29px; object-fit: contain; filter: var(--logo-filter); }
@@ -140,9 +142,9 @@
     .rail-divider { width: 28px; height: 1px; background: var(--border-subtle); margin: 3px 0; }
 
     .rail-btn {
-      position: relative; width: 48px; height: 42px; border-radius: 10px;
+      position: relative; width: 48px; height: 44px; border-radius: 10px;
       border: 1px solid transparent; background: transparent; color: var(--text-secondary);
-      text-decoration: none; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
       cursor: pointer; font-size: 8px; font-weight: 700; letter-spacing: 0.2px;
       transition: all 0.16s var(--ease);
     }
@@ -202,7 +204,7 @@
     .filter-chip { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 999px; background: var(--surface-input); border: 1px solid var(--border-subtle); font-weight: 700; font-size: 9.5px; }
     .filter-chip button { border: none; background: transparent; color: var(--accent-rose); font-weight: 800; cursor: pointer; }
 
-    /* ================= CARDS LIMPOS (SEM BORDAS DECORATIVAS) ================= */
+    /* ================= CARDS LIMPOS ================= */
     .card-wrap { height: 100%; min-width: 0; }
     .card-box {
       position: relative; height: 100%; border-radius: var(--radius-lg);
@@ -224,7 +226,7 @@
     .kpi-grid .card-inner { padding: 9px 11px; }
     .kpi-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-bottom: 5px; min-width: 0; }
     .kpi-label-group { display: inline-flex; align-items: center; gap: 6px; font-size: 9.4px; font-weight: 700; color: var(--text-secondary); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .kpi-ico-badge { width: 20px; height: 20px; flex-shrink: 0; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; background: var(--surface-input); border: 1px solid var(--border-subtle); color: var(--text-secondary); }
+    .kpi-ico-badge { width: 22px; height: 22px; flex-shrink: 0; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; background: var(--surface-input); border: 1px solid var(--border-subtle); color: var(--accent-primary); }
 
     .kpi-val { font-size: clamp(17px, 1.4vw, 21px); font-weight: 800; letter-spacing: -0.025em; line-height: 1.1; }
     .kpi-foot { margin-top: 6px; padding-top: 5px; border-top: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: space-between; gap: 4px; flex-wrap: nowrap; font-size: 8.8px; color: var(--text-muted); min-width: 0; }
@@ -237,7 +239,7 @@
     .pill-info { color: var(--accent-primary); background: rgba(56, 189, 248, 0.12); border-color: rgba(56, 189, 248, 0.24); }
 
     .card-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 6px; flex-wrap: wrap; }
-    .card-title-group { display: inline-flex; align-items: center; gap: 6px; }
+    .card-title-group { display: inline-flex; align-items: center; gap: 7px; }
     .card-title { font-size: 11.8px; font-weight: 700; letter-spacing: -0.01em; }
     .card-sub { font-size: 9.4px; color: var(--text-muted); }
 
@@ -371,52 +373,47 @@
   <div class="toast-stack" id="toastStack" aria-live="polite"></div>
 
   <div class="app-shell">
-    <!-- PAINEL LATERAL -->
-    <aside class="side-rail" aria-label="Navegação lateral">
+    <!-- PAINEL LATERAL: APENAS AÇÕES INTERNAS -->
+    <aside class="side-rail" aria-label="Ações rápidas">
       <div class="rail-group">
-        <a href="../home/home.html" class="rail-logo" title="Home">
+        <div class="rail-logo" title="Ellca">
           <img src="../logo_ellca.png" alt="Ellca" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
           <span class="rail-logo-fallback">ELLCA</span>
-        </a>
+        </div>
         <div class="rail-divider"></div>
-        <a href="../home/home.html" class="rail-btn" title="Home">
-          <svg class="ico" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" /></svg>
-          <span>Home</span>
-        </a>
-        <a href="../dashboard/dashboard.html" class="rail-btn" title="Painéis">
-          <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5" /><rect x="13" y="3" width="8" height="5" rx="1.5" /><rect x="13" y="10" width="8" height="11" rx="1.5" /><rect x="3" y="13" width="8" height="8" rx="1.5" /></svg>
-          <span>Painéis</span>
-        </a>
-        <a href="../planilha/planilha.html" class="rail-btn" title="Planilhas">
-          <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 10h18M9 4v16M15 4v16" /></svg>
-          <span>Bases</span>
-        </a>
-        <a href="../faturamento/faturamento.html" class="rail-btn" title="Faturamento">
-          <svg class="ico" viewBox="0 0 24 24"><path d="M12 2v20M17 6.5A3.5 3.5 0 0 0 12 6.5c0 3 5 2.5 5 6a3.5 3.5 0 0 1-7 0" /></svg>
-          <span>Fat.</span>
-        </a>
-        <a href="../medicao/medicao.html" class="rail-btn" title="Medição">
-          <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="3" /><path d="M12 3.5V6M12 18v2.5M3.5 12H6M18 12h2.5" /></svg>
-          <span>Med.</span>
-        </a>
-        <button type="button" class="rail-btn active ripple-target" id="railOpenFilters" title="Filtros">
-          <svg class="ico" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4-2v-4z" /></svg>
+        <button type="button" class="rail-btn active ripple-target" id="railOpenFilters" title="Abrir filtros">
+          <svg class="ico" viewBox="0 0 24 24">
+            <path class="ico-duotone" d="M3.5 5.2h17l-6.6 7.4v5.8l-3.8-2.1v-3.7z" />
+            <path d="M3.5 5.2h17l-6.6 7.4v5.8l-3.8-2.1v-3.7z" />
+          </svg>
           <span>Filtros</span>
         </button>
       </div>
 
       <div class="rail-group">
         <div class="rail-divider"></div>
-        <button type="button" class="rail-btn ripple-target" id="railRefresh" title="Sincronizar">
-          <svg class="ico" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.36 6.36L3 16" /><path d="M3 12a9 9 0 0 1 15.36-6.36L21 8" /><path d="M3 20v-4h4M21 4v4h-4" /></svg>
+        <button type="button" class="rail-btn ripple-target" id="railRefresh" title="Sincronizar dados">
+          <svg class="ico" viewBox="0 0 24 24">
+            <path d="M20.5 12a8.5 8.5 0 0 1-14.5 6l-2.5-2.5" />
+            <path d="M3.5 12a8.5 8.5 0 0 1 14.5-6l2.5 2.5" />
+            <path d="M3.5 20.5v-5h5M20.5 3.5v5h-5" />
+          </svg>
           <span>Sync</span>
         </button>
-        <button type="button" class="rail-btn ripple-target" id="railTheme" title="Tema">
-          <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" /><path d="M12 2.5v2M12 19.5v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2.5 12h2M19.5 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></svg>
+        <button type="button" class="rail-btn ripple-target" id="railTheme" title="Alternar tema">
+          <svg class="ico" viewBox="0 0 24 24">
+            <circle class="ico-duotone" cx="12" cy="12" r="4.5" />
+            <circle cx="12" cy="12" r="4.5" />
+            <path d="M12 2.5v2.2M12 19.3v2.2M4.93 4.93l1.55 1.55M17.52 17.52l1.55 1.55M2.5 12h2.2M19.3 12h2.2M4.93 19.07l1.55-1.55M17.52 6.48l1.55-1.55" />
+          </svg>
           <span>Tema</span>
         </button>
-        <button type="button" class="rail-btn ripple-target" id="railCsv" title="CSV">
-          <svg class="ico" viewBox="0 0 24 24"><path d="M12 3v12M7.5 10.5 12 15l4.5-4.5" /><path d="M4 17.5V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1.5" /></svg>
+        <button type="button" class="rail-btn ripple-target" id="railCsv" title="Exportar CSV">
+          <svg class="ico" viewBox="0 0 24 24">
+            <rect class="ico-duotone" x="4" y="15" width="16" height="5" rx="2" />
+            <path d="M12 3.5v11.5M7.5 10.5 12 15l4.5-4.5" />
+            <path d="M4 16.5V18a2.5 2.5 0 0 0 2.5 2.5h11A2.5 2.5 0 0 0 20 18v-1.5" />
+          </svg>
           <span>CSV</span>
         </button>
       </div>
@@ -426,7 +423,7 @@
     <main class="main-stage">
       <header class="top-header">
         <div class="header-left">
-          <a href="../home/home.html" class="header-logo-link" title="Ellca"><img src="../logo_ellca.png" alt="Logo Ellca" /></a>
+          <span class="header-logo-link" title="Ellca"><img src="../logo_ellca.png" alt="Logo Ellca" /></span>
           <div>
             <h1 class="header-title font-display">Estrutura Operacional</h1>
             <div class="header-meta-row">
@@ -436,12 +433,23 @@
           </div>
         </div>
         <div class="header-actions">
-          <button type="button" class="action-btn primary ripple-target" id="btnAbrirFiltrosModal"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4-2v-4z" /></svg>Filtros</button>
-          <button type="button" class="action-btn ripple-target" id="btnAtualizarDados"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.36 6.36" /><path d="M3 12a9 9 0 0 1 15.36-6.36" /></svg>Atualizar</button>
-          <button type="button" class="action-btn emerald ripple-target" id="btnImprimirRelatorio"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M6 9V4h12v5" /><rect x="4" y="9" width="16" height="8" rx="2" /><path d="M6 14h12v6H6z" /></svg>Imprimir</button>
-          <button type="button" class="action-btn rose ripple-target" id="btnBaixarPdf"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" /><path d="M14 3v6h6M12 12v6M9.5 15.5 12 18l2.5-2.5" /></svg>PDF</button>
+          <button type="button" class="action-btn primary ripple-target" id="btnAbrirFiltrosModal">
+            <svg class="ico ico-sm" viewBox="0 0 24 24"><path class="ico-duotone" d="M3.5 5.2h17l-6.6 7.4v5.8l-3.8-2.1v-3.7z" /><path d="M3.5 5.2h17l-6.6 7.4v5.8l-3.8-2.1v-3.7z" /></svg>
+            Filtros
+          </button>
+          <button type="button" class="action-btn ripple-target" id="btnAtualizarDados">
+            <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 0 1-14.5 6" /><path d="M3.5 12a8.5 8.5 0 0 1 14.5-6" /><path d="M18 3.5v4h-4M6 20.5v-4h4" /></svg>
+            Atualizar
+          </button>
+          <button type="button" class="action-btn emerald ripple-target" id="btnImprimirRelatorio">
+            <svg class="ico ico-sm" viewBox="0 0 24 24"><rect class="ico-duotone" x="6" y="13.5" width="12" height="7" rx="1.2" /><path d="M6.5 9V4.5h11V9" /><rect x="3.5" y="9" width="17" height="7.5" rx="2" /><path d="M6.5 13.5h11v6.5h-11z" /></svg>
+            Imprimir
+          </button>
+          <button type="button" class="action-btn rose ripple-target" id="btnBaixarPdf">
+            <svg class="ico ico-sm" viewBox="0 0 24 24"><path class="ico-duotone" d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5z" /><path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5z" /><path d="M14 3.5v5h5M12 11.5v5.5M9.5 14.5 12 17l2.5-2.5" /></svg>
+            PDF
+          </button>
           <button type="button" class="action-btn ripple-target" id="btnToggleTheme">Tema Claro</button>
-          <a id="linkEditarPlanilha" href="https://docs.google.com/spreadsheets/d/1RrdaiA8uhiflOJ9Eag0sv0Oa6hoM-D28knNZRYbjtTo/edit?gid=369952144#gid=369952144" target="_blank" rel="noopener noreferrer" class="action-btn"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 20h9" /><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z" /></svg>Planilha</a>
         </div>
       </header>
 
@@ -454,37 +462,37 @@
       <!-- 6 KPIS -->
       <section class="kpi-grid">
         <div class="card-wrap"><div class="card-box"><div class="card-inner">
-          <div class="kpi-top"><span class="kpi-label-group"><span class="kpi-ico-badge"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M3 15V8.5A1.5 1.5 0 0 1 4.5 7H14l3.5 3.5V15" /><circle cx="7.5" cy="15.5" r="2" /><circle cx="17.5" cy="15.5" r="2" /></svg></span>Total Equipes</span><span class="pill pill-info" id="kpiDeltaBadge">0,0 p.p.</span></div>
+          <div class="kpi-top"><span class="kpi-label-group"><span class="kpi-ico-badge"><svg class="ico ico-sm" viewBox="0 0 24 24"><path class="ico-duotone" d="M3 8.5A1.5 1.5 0 0 1 4.5 7H14l3.5 3.5V16H3z" /><path d="M3 15V8.5A1.5 1.5 0 0 1 4.5 7H14l3.5 3.5V15" /><circle cx="7.5" cy="15.8" r="2.1" /><circle cx="17.5" cy="15.8" r="2.1" /></svg></span>Total Equipes</span><span class="pill pill-info" id="kpiDeltaBadge">0,0 p.p.</span></div>
           <div class="kpi-val font-display" id="kpiTotal">0</div>
           <div class="kpi-foot" id="pillsTotal"><span class="pill pill-up">Ativo: 0</span><span class="pill pill-warn">Mob: 0</span></div>
         </div></div></div>
 
         <div class="card-wrap"><div class="card-box"><div class="card-inner">
-          <div class="kpi-top"><span class="kpi-label-group"><span class="kpi-ico-badge"><svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="m8.5 12.2 2.3 2.3 4.7-4.8" /></svg></span>Equipes Ativas</span><span class="pill pill-up" id="badgeDispKpi">0,0%</span></div>
+          <div class="kpi-top"><span class="kpi-label-group"><span class="kpi-ico-badge" style="color:var(--accent-emerald);"><svg class="ico ico-sm" viewBox="0 0 24 24"><circle class="ico-duotone" cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="8.5" /><path d="m8.4 12.2 2.4 2.4 4.8-5" /></svg></span>Equipes Ativas</span><span class="pill pill-up" id="badgeDispKpi">0,0%</span></div>
           <div class="kpi-val font-display" id="kpiAtivo">0</div>
           <div class="kpi-foot"><span>Prontidão</span><span id="heroReadinessDetail">0 ativas · 0 indisp.</span></div>
         </div></div></div>
 
         <div class="card-wrap"><div class="card-box"><div class="card-inner">
-          <div class="kpi-top"><span class="kpi-label-group"><span class="kpi-ico-badge"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z" /></svg></span>Em Oficina</span><span class="pill pill-warn" id="badgePctOficina">0,0%</span></div>
+          <div class="kpi-top"><span class="kpi-label-group"><span class="kpi-ico-badge" style="color:var(--accent-amber);"><svg class="ico ico-sm" viewBox="0 0 24 24"><path class="ico-duotone" d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.5-3.5a5.8 5.8 0 0 1-7.6 7.6L6.9 20.1a2.1 2.1 0 0 1-3-3l6.7-6.7a5.8 5.8 0 0 1 7.6-7.6z" /><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.5-3.5a5.8 5.8 0 0 1-7.6 7.6L6.9 20.1a2.1 2.1 0 0 1-3-3l6.7-6.7a5.8 5.8 0 0 1 7.6-7.6z" /></svg></span>Em Oficina</span><span class="pill pill-warn" id="badgePctOficina">0,0%</span></div>
           <div class="kpi-val font-display" id="kpiOficina">0</div>
           <div class="kpi-foot"><span>Manutenção</span><span id="infoFrotaResumo">0 pesadas · 0 leves</span></div>
         </div></div></div>
 
         <div class="card-wrap"><div class="card-box"><div class="card-inner">
-          <div class="kpi-top"><span class="kpi-label-group"><span class="kpi-ico-badge"><svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 10h18" /></svg></span>Férias & Mob.</span><span class="pill pill-info" id="infoSupAtivos">0 lid.</span></div>
+          <div class="kpi-top"><span class="kpi-label-group"><span class="kpi-ico-badge" style="color:var(--accent-indigo);"><svg class="ico ico-sm" viewBox="0 0 24 24"><rect class="ico-duotone" x="3.5" y="5.5" width="17" height="14.5" rx="2.2" /><rect x="3.5" y="5.5" width="17" height="14.5" rx="2.2" /><path d="M16 3v4.2M8 3v4.2M3.5 10.2h17" /></svg></span>Férias & Mob.</span><span class="pill pill-info" id="infoSupAtivos">0 lid.</span></div>
           <div class="kpi-val font-display" id="kpiFeriasMob">0</div>
           <div class="kpi-foot" id="pillsFeriasMob"><span class="pill pill-info">Férias: 0</span><span class="pill pill-down">Mob: 0</span></div>
         </div></div></div>
 
         <div class="card-wrap"><div class="card-box"><div class="card-inner">
-          <div class="kpi-top"><span class="kpi-label-group"><span class="kpi-ico-badge"><svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3" /><path d="M3.5 19a5.5 5.5 0 0 1 11 0" /><circle cx="16.5" cy="9.5" r="2.3" /></svg></span>Efetivo Campo</span><span class="pill pill-info" id="badgeMediaColab">0,0 / eq.</span></div>
+          <div class="kpi-top"><span class="kpi-label-group"><span class="kpi-ico-badge" style="color:var(--accent-emerald);"><svg class="ico ico-sm" viewBox="0 0 24 24"><circle class="ico-duotone" cx="9.2" cy="8.5" r="3.2" /><circle cx="9.2" cy="8.5" r="3.2" /><path d="M3.5 19.2a5.7 5.7 0 0 1 11.4 0M16.6 6.7a2.6 2.6 0 0 1 0 5M20.5 19.2a4.6 4.6 0 0 0-3.3-4.4" /></svg></span>Efetivo Campo</span><span class="pill pill-info" id="badgeMediaColab">0,0 / eq.</span></div>
           <div class="kpi-val font-display" id="kpiHeadcount">0</div>
           <div class="kpi-foot"><span>Estimado</span><span id="badgeHeadcountTotal">de 0 prev.</span></div>
         </div></div></div>
 
         <div class="card-wrap"><div class="card-box"><div class="card-inner">
-          <div class="kpi-top"><span class="kpi-label-group"><span class="kpi-ico-badge"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 3 21 19H3z" /><path d="M12 9v4.5M12 16.5h.01" /></svg></span>Gap Meta 85%</span><span class="pill pill-up" id="badgeSlaStatus">NO ALVO</span></div>
+          <div class="kpi-top"><span class="kpi-label-group"><span class="kpi-ico-badge" style="color:var(--accent-rose);"><svg class="ico ico-sm" viewBox="0 0 24 24"><path class="ico-duotone" d="M12 3.5 21 19.2H3z" /><path d="M12 3.5 21 19.2H3z" /><path d="M12 9.2v4.3M12 16.5h.01" /></svg></span>Gap Meta 85%</span><span class="pill pill-up" id="badgeSlaStatus">NO ALVO</span></div>
           <div class="kpi-val font-display" id="kpiGapMeta">0 eq.</div>
           <div class="kpi-foot"><span id="badgeConcentracao">Top: —</span><span id="infoMaiorGargalo">Sem gargalo</span></div>
         </div></div></div>
@@ -495,14 +503,23 @@
         <div class="col-stack">
           <div class="card-wrap"><div class="card-box"><div class="card-inner">
             <div class="card-head">
-              <div class="card-title-group"><svg class="ico" style="color:var(--accent-primary);" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8" /><path d="M17 7h4v4" /></svg><div><div class="card-title">Evolução Histórica por Data</div><div class="card-sub" id="valorDestaqueCurva">0 ativas / 0 tot.</div></div></div>
+              <div class="card-title-group">
+                <svg class="ico" style="color:var(--accent-primary);" viewBox="0 0 24 24"><path class="ico-duotone" d="M3 17l6-6 4 4 8-8v12H3z" /><path d="m3 17 6-6 4 4 8-8" /><path d="M17 7h4v4" /></svg>
+                <div><div class="card-title">Evolução Histórica por Data</div><div class="card-sub" id="valorDestaqueCurva">0 ativas / 0 tot.</div></div>
+              </div>
               <div style="display:flex;align-items:center;gap:6px;"><span class="pill pill-up">Meta 85%</span><button type="button" class="btn-label-toggle" data-chart-label="principal">Rótulos</button></div>
             </div>
             <div class="chart-frame"><canvas id="chartEstruturaEvolucao"></canvas></div>
           </div></div></div>
 
           <div class="card-wrap" style="flex:1;"><div class="card-box"><div class="card-inner">
-            <div class="card-head"><div class="card-title-group"><svg class="ico" style="color:var(--accent-primary);" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 10h18M9 4v16" /></svg><span class="card-title">Matriz de Prontidão por Processo</span></div><span class="card-sub">Clique filtra</span></div>
+            <div class="card-head">
+              <div class="card-title-group">
+                <svg class="ico" style="color:var(--accent-primary);" viewBox="0 0 24 24"><rect class="ico-duotone" x="3.5" y="4.5" width="17" height="5" rx="1.2" /><rect x="3.5" y="4.5" width="17" height="15" rx="2" /><path d="M3.5 9.8h17M9.5 4.5v15" /></svg>
+                <span class="card-title">Matriz de Prontidão por Processo</span>
+              </div>
+              <span class="card-sub">Clique filtra</span>
+            </div>
             <div style="overflow:auto; max-height:132px; border-radius:var(--radius-md);">
               <table class="matrix-table"><thead><tr><th>Processo</th><th>Total</th><th>Ativas</th><th>Oficina</th><th>Férias/Mob.</th><th>Efetivo</th><th>SLA</th></tr></thead><tbody id="corpoMatrizProcessos"></tbody></table>
             </div>
@@ -511,13 +528,25 @@
 
         <div class="col-stack">
           <div class="card-wrap"><div class="card-box"><div class="card-inner">
-            <div class="card-head"><div class="card-title-group"><svg class="ico" style="color:var(--accent-emerald);" viewBox="0 0 24 24"><path d="m12 3 1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6z" /></svg><span class="card-title">Briefing Executivo</span></div><span class="pill pill-up" id="pctDispBadge">0,0% disp.</span></div>
+            <div class="card-head">
+              <div class="card-title-group">
+                <svg class="ico" style="color:var(--accent-emerald);" viewBox="0 0 24 24"><path class="ico-duotone" d="m12 3 2.1 5.4L19.5 10.5l-5.4 2.1L12 18l-2.1-5.4L4.5 10.5l5.4-2.1z" /><path d="m12 3 2.1 5.4L19.5 10.5l-5.4 2.1L12 18l-2.1-5.4L4.5 10.5l5.4-2.1z" /></svg>
+                <span class="card-title">Briefing Executivo</span>
+              </div>
+              <span class="pill pill-up" id="pctDispBadge">0,0% disp.</span>
+            </div>
             <p class="card-sub" id="textoInsightIA" style="line-height:1.48; color:var(--text-secondary);">Carregando leitura...</p>
             <button type="button" class="action-btn primary ripple-target" id="btnGerarInsightIA" style="margin-top:8px; justify-content:center;">Alternar Leitura</button>
           </div></div></div>
 
           <div class="card-wrap" style="flex:1;"><div class="card-box"><div class="card-inner">
-            <div class="card-head"><div class="card-title-group"><svg class="ico" style="color:var(--accent-primary);" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.5" /><path d="M5.5 20a6.5 6.5 0 0 1 13 0" /></svg><span class="card-title">Supervisores</span></div><span class="card-sub">Clique filtra</span></div>
+            <div class="card-head">
+              <div class="card-title-group">
+                <svg class="ico" style="color:var(--accent-primary);" viewBox="0 0 24 24"><circle class="ico-duotone" cx="12" cy="8" r="3.6" /><circle cx="12" cy="8" r="3.6" /><path d="M5.2 20a6.8 6.8 0 0 1 13.6 0" /></svg>
+                <span class="card-title">Supervisores</span>
+              </div>
+              <span class="card-sub">Clique filtra</span>
+            </div>
             <div class="sup-spotlight">
               <div style="display:flex; align-items:center; gap:8px; min-width:0;">
                 <div class="sup-avatar"><span id="supPhotoInitials">SP</span></div>
@@ -533,7 +562,13 @@
       <!-- 3 GRÁFICOS MÉDIOS -->
       <section class="three-grid">
         <div class="card-wrap"><div class="card-box"><div class="card-inner">
-          <div class="card-head"><div class="card-title-group"><svg class="ico" style="color:var(--accent-emerald);" viewBox="0 0 24 24"><path d="M12 20v-6M5 14a7 7 0 0 1 14 0" /><circle cx="12" cy="14" r="2" /></svg><span class="card-title">Disponibilidade</span></div><span class="card-sub" id="gaugeAtivoRatioTxt">0 / 0</span></div>
+          <div class="card-head">
+            <div class="card-title-group">
+              <svg class="ico" style="color:var(--accent-emerald);" viewBox="0 0 24 24"><path class="ico-duotone" d="M4.5 16a7.5 7.5 0 0 1 15 0z" /><path d="M4.5 16a7.5 7.5 0 0 1 15 0M12 16l3.2-4.2" /><circle cx="12" cy="16" r="1.6" /></svg>
+              <span class="card-title">Disponibilidade</span>
+            </div>
+            <span class="card-sub" id="gaugeAtivoRatioTxt">0 / 0</span>
+          </div>
           <div class="gauge-wrap">
             <div class="gauge-svg-box">
               <svg viewBox="0 0 220 124" width="196" height="110">
@@ -547,7 +582,13 @@
         </div></div></div>
 
         <div class="card-wrap"><div class="card-box"><div class="card-inner">
-          <div class="card-head"><div class="card-title-group"><svg class="ico" style="color:var(--accent-primary);" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="3.5" /></svg><span class="card-title">Status Operacional</span></div><span class="card-sub">Anéis</span></div>
+          <div class="card-head">
+            <div class="card-title-group">
+              <svg class="ico" style="color:var(--accent-primary);" viewBox="0 0 24 24"><circle class="ico-duotone" cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="3.6" /></svg>
+              <span class="card-title">Status Operacional</span>
+            </div>
+            <span class="card-sub">Anéis</span>
+          </div>
           <div class="rings-wrap">
             <div class="rings-box"><canvas id="chartAneisStatus"></canvas><div class="rings-center"><div style="font-size:13px; font-weight:800;" id="ringsTotalCenter">0</div><div style="font-size:8px; color:var(--text-muted);">Equipes</div></div></div>
             <div class="rings-legend" id="ringsLegendBottom"></div>
@@ -555,7 +596,13 @@
         </div></div></div>
 
         <div class="card-wrap"><div class="card-box"><div class="card-inner">
-          <div class="card-head"><div class="card-title-group"><svg class="ico" style="color:var(--accent-primary);" viewBox="0 0 24 24"><path d="M5 20v-7M12 20V4M19 20v-11" /></svg><span class="card-title">Equipes por Processo</span></div><button type="button" class="btn-label-toggle" data-chart-label="barrasProc">Rótulos</button></div>
+          <div class="card-head">
+            <div class="card-title-group">
+              <svg class="ico" style="color:var(--accent-primary);" viewBox="0 0 24 24"><rect class="ico-duotone" x="10.2" y="4.5" width="3.6" height="15" rx="1" /><path d="M5 19.5v-6.5M12 19.5V4.5M19 19.5v-10.5" /></svg>
+              <span class="card-title">Equipes por Processo</span>
+            </div>
+            <button type="button" class="btn-label-toggle" data-chart-label="barrasProc">Rótulos</button>
+          </div>
           <div class="chart-frame"><canvas id="chartBarrasProcessos"></canvas></div>
         </div></div></div>
       </section>
@@ -563,17 +610,35 @@
       <!-- 3 GRÁFICOS INFERIORES -->
       <section class="three-grid">
         <div class="card-wrap"><div class="card-box"><div class="card-inner">
-          <div class="card-head"><div class="card-title-group"><svg class="ico" style="color:var(--accent-primary);" viewBox="0 0 24 24"><path d="M3 15V8.5A1.5 1.5 0 0 1 4.5 7H14l3.5 3.5V15" /><circle cx="7.5" cy="15.5" r="2" /><circle cx="17.5" cy="15.5" r="2" /></svg><span class="card-title">Tipo de Veículo</span></div><button type="button" class="btn-label-toggle" data-chart-label="barrasVeic">Rótulos</button></div>
+          <div class="card-head">
+            <div class="card-title-group">
+              <svg class="ico" style="color:var(--accent-primary);" viewBox="0 0 24 24"><path class="ico-duotone" d="M3 8.5A1.5 1.5 0 0 1 4.5 7H14l3.5 3.5V16H3z" /><path d="M3 15V8.5A1.5 1.5 0 0 1 4.5 7H14l3.5 3.5V15" /><circle cx="7.5" cy="15.8" r="2.1" /><circle cx="17.5" cy="15.8" r="2.1" /></svg>
+              <span class="card-title">Tipo de Veículo</span>
+            </div>
+            <button type="button" class="btn-label-toggle" data-chart-label="barrasVeic">Rótulos</button>
+          </div>
           <div class="chart-frame"><canvas id="chartBarrasVeiculos"></canvas></div>
         </div></div></div>
 
         <div class="card-wrap"><div class="card-box"><div class="card-inner">
-          <div class="card-head"><div class="card-title-group"><svg class="ico" style="color:var(--accent-amber);" viewBox="0 0 24 24"><path d="M4 20V10M12 20V4M20 20v-7" /></svg><span class="card-title">Ativas x Indisp. por Supervisor</span></div><button type="button" class="btn-label-toggle" data-chart-label="supComp">Rótulos</button></div>
+          <div class="card-head">
+            <div class="card-title-group">
+              <svg class="ico" style="color:var(--accent-amber);" viewBox="0 0 24 24"><rect class="ico-duotone" x="4" y="10" width="4" height="9.5" rx="1" /><rect class="ico-duotone" x="16" y="12.5" width="4" height="7" rx="1" /><path d="M4 19.5V10M12 19.5V4.5M20 19.5v-7" /></svg>
+              <span class="card-title">Ativas x Indisp. por Supervisor</span>
+            </div>
+            <button type="button" class="btn-label-toggle" data-chart-label="supComp">Rótulos</button>
+          </div>
           <div class="chart-frame"><canvas id="chartSupComparativo"></canvas></div>
         </div></div></div>
 
         <div class="card-wrap"><div class="card-box"><div class="card-inner">
-          <div class="card-head"><div class="card-title-group"><svg class="ico" style="color:var(--accent-emerald);" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3" /><path d="M3.5 19a5.5 5.5 0 0 1 11 0" /></svg><span class="card-title">Efetivo por Processo</span></div><button type="button" class="btn-label-toggle" data-chart-label="efetivoProc">Rótulos</button></div>
+          <div class="card-head">
+            <div class="card-title-group">
+              <svg class="ico" style="color:var(--accent-emerald);" viewBox="0 0 24 24"><circle class="ico-duotone" cx="9.2" cy="8.5" r="3.2" /><circle cx="9.2" cy="8.5" r="3.2" /><path d="M3.5 19.2a5.7 5.7 0 0 1 11.4 0M16.6 6.7a2.6 2.6 0 0 1 0 5M20.5 19.2a4.6 4.6 0 0 0-3.3-4.4" /></svg>
+              <span class="card-title">Efetivo por Processo</span>
+            </div>
+            <button type="button" class="btn-label-toggle" data-chart-label="efetivoProc">Rótulos</button>
+          </div>
           <div class="chart-frame"><canvas id="chartEfetivoProcesso"></canvas></div>
         </div></div></div>
       </section>
@@ -648,7 +713,7 @@
   <script>
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzHybDzDjWlikLTZuehRMGzKYiWjPzydHXJ0yLprFA0t17WZCt40tkqhm78XMmuFyk/exec";
     const CACHE_KEY = "ellca_estrutura_processo_cache_v1";
-    const PREFS_KEY = "ellca_estrutura_faturamento_prefs_v5";
+    const PREFS_KEY = "ellca_estrutura_faturamento_prefs_v6";
     const META_SLA_PCT = 85.0;
     const STATUS_OPCOES = [
       { valor: "ATIVO", rotulo: "ATIVO" }, { valor: "OFICINA", rotulo: "OFICINA" },
@@ -885,8 +950,8 @@
           datalabels: { display: () => rotulosAtivos[labelKey], color: lbl, font: { size: 9, weight: "700" }, anchor: horizontal ? "end" : "top", align: horizontal ? "right" : "top", formatter: v => v > 0 ? v : "" }
         },
         scales: {
-          x: { stacked, grid: { display: false }, ticks: { color: tick, font: { size: 9 }, precision: 0 } },
-          y: { stacked, grid: { color: isLight ? "rgba(15,23,42,0.06)" : "rgba(148,163,184,0.07)" }, ticks: { color: tick, font: { size: 9 }, precision: 0 } }
+          x: { stacked, grid: { display: false }, border: { display: false }, ticks: { color: tick, font: { size: 9 }, precision: 0 } },
+          y: { stacked, grid: { display: false }, border: { display: false }, ticks: { color: tick, font: { size: 9 }, precision: 0 } }
         }
       };
     }

@@ -267,6 +267,26 @@
       font-family: inherit;
     }
 
+    .active-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(2, 132, 199, 0.12);
+      border: 1px solid rgba(2, 132, 199, 0.30);
+      color: var(--primary-dark);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .active-pill:hover {
+      background: rgba(244, 63, 94, 0.12);
+      border-color: rgba(244, 63, 94, 0.35);
+      color: #e11d48;
+    }
+
     /* 4 KPI CARDS NO TOPO */
     .kpi-grid {
       display: grid;
@@ -710,6 +730,7 @@
           <i data-lucide="rotate-ccw" style="width:13px;height:13px;"></i> Limpar
         </button>
       </section>
+      <div id="activeFilterPills" style="display:none;flex-wrap:wrap;gap:8px;align-items:center;margin-top:-8px;"></div>
 
       <!-- 4 KPI CARDS -->
       <section class="kpi-grid">
@@ -895,16 +916,16 @@
           <table>
             <thead>
               <tr>
-                <th onclick="sortBy('codigo')">Código</th>
-                <th onclick="sortBy('descricao')">Descrição</th>
-                <th onclick="sortBy('tipo')">Tipo</th>
-                <th onclick="sortBy('familia')">Família</th>
-                <th onclick="sortBy('ca')">CA</th>
-                <th onclick="sortBy('saldo')">Saldo</th>
-                <th onclick="sortBy('minimo')">Mínimo</th>
-                <th onclick="sortBy('unitario')">Vlr. Unit.</th>
-                <th onclick="sortBy('total')">Total</th>
-                <th onclick="sortBy('status')">Status</th>
+                <th data-sort="codigo" onclick="sortBy('codigo')">Código <span class="sort-ind"></span></th>
+                <th data-sort="descricao" onclick="sortBy('descricao')">Descrição <span class="sort-ind"></span></th>
+                <th data-sort="tipo" onclick="sortBy('tipo')">Tipo <span class="sort-ind"></span></th>
+                <th data-sort="familia" onclick="sortBy('familia')">Família <span class="sort-ind"></span></th>
+                <th data-sort="ca" onclick="sortBy('ca')">CA <span class="sort-ind"></span></th>
+                <th data-sort="saldo" onclick="sortBy('saldo')">Saldo <span class="sort-ind"></span></th>
+                <th data-sort="minimo" onclick="sortBy('minimo')">Mínimo <span class="sort-ind"></span></th>
+                <th data-sort="unitario" onclick="sortBy('unitario')">Vlr. Unit. <span class="sort-ind"></span></th>
+                <th data-sort="total" onclick="sortBy('total')">Total <span class="sort-ind"></span></th>
+                <th data-sort="status" onclick="sortBy('status')">Status <span class="sort-ind"></span></th>
               </tr>
             </thead>
             <tbody id="tableBody"></tbody>
@@ -1089,57 +1110,7 @@
     };
     Chart.register(dataLabelsPlugin);
 
-    // FEIXE DE LUZ ANIMADO NA CURVA PRINCIPAL
-    const neonTracerPlugin = {
-      id: "epiNeonTracer",
-      afterDatasetsDraw(chart) {
-        if (chart.config.type !== "line") return;
-        const { ctx } = chart;
-        const duration = 22.0;
-        const now = performance.now() / 1000;
-        const cycle = (now % duration) / duration;
-        const rawT = cycle <= 0.5 ? cycle * 2 : (1 - cycle) * 2;
-        const progress = rawT * rawT * (3 - 2 * rawT);
-        chart.data.datasets.forEach((ds, dsIdx) => {
-          const meta = chart.getDatasetMeta(dsIdx);
-          if (meta.hidden || !meta.data || meta.data.length < 2) return;
-          const pts = meta.data.map(p => ({ x: p.x, y: p.y }));
-          const scaled = progress * (pts.length - 1);
-          const i = Math.min(Math.floor(scaled), pts.length - 2);
-          const t = scaled - i;
-          const x = pts[i].x + (pts[i + 1].x - pts[i].x) * t;
-          const y = pts[i].y + (pts[i + 1].y - pts[i].y) * t;
-          ctx.save();
-          ctx.beginPath();
-          ctx.arc(x, y, 7.5, 0, Math.PI * 2);
-          ctx.fillStyle = "#06b6d4";
-          ctx.globalAlpha = 0.28;
-          ctx.fill();
-          ctx.beginPath();
-          ctx.arc(x, y, 3.8, 0, Math.PI * 2);
-          ctx.globalAlpha = 1;
-          ctx.fillStyle = "#ffffff";
-          ctx.lineWidth = 2;
-          ctx.strokeStyle = "#0284c7";
-          ctx.fill();
-          ctx.stroke();
-          ctx.restore();
-        });
-      }
-    };
-    Chart.register(neonTracerPlugin);
 
-    let lastFrame = 0;
-    function loopTracer(ts = 0) {
-      if (!document.hidden && ts - lastFrame >= 45) {
-        lastFrame = ts;
-        if (charts.area && charts.area.canvas && charts.area.canvas.offsetParent !== null) {
-          charts.area.draw();
-        }
-      }
-      requestAnimationFrame(loopTracer);
-    }
-    requestAnimationFrame(loopTracer);
 
     function renderCharts() {
       const textCol = "#64748b";
@@ -1177,7 +1148,9 @@
           layout: { padding: { top: 26, right: 12, left: 4 } },
           onClick: (_, els) => {
             if (!els.length) return;
-            document.getElementById("filterFamilia").value = famEntries[els[0].index][0];
+            const clickedFam = famEntries[els[0].index][0];
+            const sel = document.getElementById("filterFamilia");
+            sel.value = sel.value === clickedFam ? "ALL" : clickedFam;
             applyFilters();
           },
           plugins: {
@@ -1378,6 +1351,33 @@
             </tr>`).join("")
         : `<tr><td colspan="10" style="text-align:center;padding:24px;color:var(--text-muted);">Nenhum item encontrado para os filtros aplicados.</td></tr>`;
 
+      // Atualizar pílulas de filtros ativos
+      const pillsEl = document.getElementById("activeFilterPills");
+      const pills = [];
+      if (q) pills.push(`<span class="active-pill" onclick="document.getElementById('filterSearch').value='';applyFilters()">Busca: "${q}" ✕</span>`);
+      if (tipo !== "ALL") pills.push(`<span class="active-pill" onclick="document.getElementById('filterTipo').value='ALL';applyFilters()">Tipo: ${tipo} ✕</span>`);
+      if (fam !== "ALL") pills.push(`<span class="active-pill" onclick="document.getElementById('filterFamilia').value='ALL';applyFilters()">Família: ${fam} ✕</span>`);
+      if (status !== "ALL") pills.push(`<span class="active-pill" onclick="document.getElementById('filterStatus').value='ALL';applyFilters()">Status: ${status} ✕</span>`);
+      if (pills.length) {
+        pillsEl.style.display = "flex";
+        pillsEl.innerHTML = `<span style="font-size:11px;font-weight:700;color:var(--text-muted);">Filtros ativos:</span>` + pills.join("");
+      } else {
+        pillsEl.style.display = "none";
+        pillsEl.innerHTML = "";
+      }
+
+      // Atualizar setas de ordenação nos cabeçalhos
+      document.querySelectorAll("thead th[data-sort]").forEach(th => {
+        const ind = th.querySelector(".sort-ind");
+        if (!ind) return;
+        if (th.getAttribute("data-sort") === sortKey) {
+          ind.textContent = sortDir === 1 ? "▲" : "▼";
+          ind.style.color = "var(--primary)";
+        } else {
+          ind.textContent = "";
+        }
+      });
+
       updateCards3D();
       renderCharts();
     }
@@ -1425,15 +1425,21 @@
     }
 
     function exportarCSV() {
+      const escapeCSV = (val) => `"${String(val ?? "").replace(/"/g, '""')}"`;
       const rows = [
         ["Codigo", "Descricao", "Tipo", "Familia", "CA", "Saldo", "Minimo", "Unitario", "Total", "Status"],
-        ...filtrados.map(i => [i.codigo, `"${i.descricao}"`, i.tipo, i.familia, i.ca, i.saldo, i.minimo, i.unitario, i.total, i.status])
+        ...filtrados.map(i => [i.codigo, i.descricao, i.tipo, i.familia, i.ca, i.saldo, i.minimo, i.unitario, i.total, i.status])
       ];
-      const csv = "data:text/csv;charset=utf-8," + rows.map(r => r.join(",")).join("\n");
+      const csvContent = "\uFEFF" + rows.map(r => r.map(escapeCSV).join(";")).join("\r\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = encodeURI(csv);
+      a.href = url;
       a.download = "ellca_almox_epi_epc.csv";
+      document.body.appendChild(a);
       a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
     async function carregarPlanilhaOnline() {
